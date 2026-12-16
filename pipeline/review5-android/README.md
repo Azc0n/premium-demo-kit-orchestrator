@@ -1,41 +1,17 @@
-# Android promo studio · Review 5
+# Android capture (legacy Review 5)
 
-Здесь сохранены сценарии и локальные ресурсы для 32 английских роликов. Для пяти сцен записаны новые дубли в Android Emulator. В профилях остальных сцен сохранены настройки исходных съёмок. В этой папке нет мастер-файлов для публикации.
+For current exports, run [`./render.sh`](../../README.md) at the repository root.
 
-## Повторная запись
+These 32 English scenarios use a disposable `pixel-paywall` AVD with `adb root`, `timeout` on PATH and an offline Gradle cache. Prepare the [Android client](../../clients/android/README.md) first. From the repository root, use a fresh workspace and a free even port from 5554 to 5584.
 
-Подготовьте зависимости и инструменты по [инструкции клиента](../../clients/android/README.md). Запустите `.venv/bin/python tools/prepare.py` из корня проекта. Перейдите в `.local/project/pipeline/review5-android`. Для записи нужны утилита `timeout` в PATH и тестовый образ с поддержкой `adb root`.
-
-Сценарий использует локальную Android Studio, Java и Gradle в офлайн-режиме, AVD `pixel-paywall`, виртуальное окружение `pipeline/.venv` и утилиты из `pipeline/bin`. 
-
-```bash
+```sh
+.venv/bin/python tools/prepare.py
+cd .local/project/pipeline/review5-android
 REBUILD=1 PORT=5582 bash replay.sh rich_formatting
 PORT=5582 bash replay.sh effects todo
 SCALE=7 PORT=5584 bash replay.sh faster_download
 ```
 
-Первый запуск собирает демоверсию. Параметр REBUILD запускает повторную сборку. Выберите свободный чётный порт от 5554 до 5584. Каждый запуск использует свой временный экземпляр эмулятора с флагом `-read-only` и завершает его по окончании записи. Сценарии с двумя участниками записывают обе стороны. Для Effects сценарий временно меняет размер окна на 1206×2262 и возвращает физический размер 1206×2622 сразу после записи. Для Todo и Wallpapers добавляет в галерею AVD локальные фотографии.
+Each run starts and stops a read-only emulator. `REBUILD=1` forces a new build. `SCALE` slows capture. Effects temporarily resizes the screen, and Todo and Wallpapers import photos.
 
-В новом каталоге `bench/<batch>` каждый захват попадает в `clips/<feature>/out`. Там сохраняются исходный VP9, журнал, номера кадров, метки касаний и фрагмент в темпе демонстрации. SCALE меняет степень замедления при съёмке. На выходе нормализатор выбирает строго возрастающие номера исходных кадров. В `mp4` появляются предварительные версии 780×1170 при 60 кадрах в секунду. Детали проверки лежат в `logs/finish-*.txt`.
-
-## Монтаж
-
-Финальная сборка использует общий сценарий монтажа. В `post/hooks.json` перечислены 13 сцен Android с отдельными поправками к последовательности кадров. Одни и те же модули обслуживают состояния одинаковых компонентов в нескольких сценах. Вызов `fix(edit, i, frame)` получает номер кадра с нуля и исходное RGB-изображение, через `edit.still(n)` берёт ещё один кадр той же съёмки. Модуль применяется перед индикатором касания. После новой записи следует проверить совпадение фаз с номерами в каждом соответствующем модуле. Для Effects этот шаг удерживает клавиатуру под пролетающими частицами и замыкает сцену. Для PM No Forwards кривые вспышки, отскока и возврата уже применены в `scene.mkv` на этапе `finish.py scene`.
-
-Перезапись сохраняет поведение приложения. Порядок декодирования, детали частиц, готовность фотографий и положение касаний в новом дубле могут отличаться. В общем мастере также использованы отдельно подобранные касания, корректировки темпа, переходов и петель.
-
-## Что проверено
-
-- В `audit/profiles.json` записаны происхождение конфигураций, масштаб времени и SHA-256 файлов для всех 32 сцен.
-- Файлы `audit/comparison.json` и `audit/report.json` описывают независимое сравнение предыдущей версии и ручных исходников для 26 сцен. Остальные шесть проверялись в общем монтаже.
-- В `audit/verified.json` и `audit/preview-frames.json` перечислены пять новых захватов, попытки выбора кадров, состояние часов и швов предварительных MP4. Во всех 3840 декодированных кадрах предварительных версий нет идентичных соседних кадров. Начальные и конечные кадры каждого MP4 совпадают. При выборе кадра алгоритм отметил в Effects одну очень малую разницу между соседними фазами, в Todo таких пар было две. В обоих роликах взяты разные реальные кадры. Проверка предварительных MP4 не обнаружила задержек в движении.
-- Код интеграции включён в `clients/android`. В `audit/profiles.json` поле `configurations` относится к исходным съёмкам. Поле `portableConfigurations` хранит хеши после переноса путей.
-
-## Финальный монтаж
-
-В финальном Rich Formatting прокрутка выполняется в `post/scroll6.py`. Она использует снятые фрагменты редактора, зарегистрированные по общим строкам. Возврат в чат использует функцию из `article6.py`. В `bakery6.py` учтена последняя коррекция маски карты.
-
-Общий комплект для двух платформ сохранён в `../review5-ios/post`, включая настройки Message Privacy и 4 GB Uploads. В `../review5-ios/audit/frames` лежат все покадровые сравнения. Контрольные суммы и проверка финальных MP4 Android находятся в `audit/exports`.
-
-
-Для точного повтора используйте [команды экспорта](../../studio/README.md).
+Under `bench/<batch>/`, find raw video and timing data in `clips/<feature>/out`, previews in `mp4` and checks in `logs`. Check the zero-based [finishing hooks](post/hooks.json) against the new timing before applying tap overlays. See [profile hashes](audit/profiles.json), [preview checks](audit/verified.json), [exports](audit/exports) and the [frame audit](../review5-ios/audit/frames/README.md).

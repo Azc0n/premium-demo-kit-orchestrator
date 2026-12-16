@@ -1,17 +1,12 @@
-# Покадровая проверка · Review 5
+# Frame audit (legacy Review 5)
 
-В каждом из 64 TSV одна строка на момент времени. Время `seconds` отсчитывается от нуля, номер `frame` от единицы, как в плеере. Выберите нужный ролик в index.html, нажмите G и введите этот номер.
+For current exports, see [`./render.sh`](../../../../README.md).
 
-- `ref` обозначает исходный ручной ролик, `base` версию 4, `new` версию 5.
-- `luma` показывает среднюю яркость. `contrast` отражает средний модуль лапласиана, чувствительный к чётким границам букв и иконок.
-- `motion` показывает среднее абсолютное изменение яркости с предыдущего кадра.
-- `dx` и `dy` описывают среднее смещение отслеживаемых точек по горизонтали и вертикали в пересчёте на ширину 402 пункта. Направление вниз положительное.
-- `speed` берёт большее из модуля среднего перемещения и 75 % от третьего квартиля длин векторов. При недостатке точек записан ноль.
-- `return` ищет краткие всплески контраста с возвратом, `hold` отмечает возможную остановку в потоке движения. Выход панели, блик, касание и анимированный стикер тоже могут дать высокий балл. Для этих сигналов нужен просмотр фрагмента.
-- `error_v4` и `error_v5` показывают абсолютное отклонение скорости от эталона в одном кадре.
+Each TSV row represents one frame. The legacy player uses one-based `frame` numbers (press G to jump). Seconds, JSON indices and Python indices start at zero. The columns compare the manual reference (`ref`), Review 4 (`base`) and Review 5 (`new`).
 
-В summary.tsv поле `motion_distance` показывает среднее абсолютное расхождение со скоростью эталона после сглаживания по пяти кадрам. У 48 из 64 пар это значение уменьшилось. В отчёте среднее по роликам рассчитано с одинаковым весом для каждой сцены. Это ориентир для поиска расхождений в движении. Он зависит от шрифта, формы элементов и числа мелких движущихся объектов. Художественное качество и совпадение отступов оцениваются отдельно.
+- `luma` measures average brightness, `contrast` the mean absolute Laplacian and `motion` the mean absolute change in brightness from the previous frame.
+- `dx` and `dy` track average displacement at 402 points wide, with positive Y down. `speed` uses the larger of the mean displacement magnitude and 75% of the upper quartile of tracked distances. Too few points yield zero.
+- `return` flags brief contrast spikes and `hold` flags possible stalls. Inspect each in context, since taps, panels and stickers can trigger both.
+- `error_v4` and `error_v5` measure absolute speed differences from the reference. [Summary](summary.tsv) reports `motion_distance` after five-frame smoothing, weighted equally per clip.
 
-Для анализа каждый кадр приведён к яркостному изображению 288 × 432. Слои и мелкие детали дополнительно проверялись на увеличенных фрагментах. Проверка декодирования, временных меток и контрольных сумм первого и последнего кадра использует исходное разрешение.
-
-Индексы во внутренних JSON и Python начинаются с нуля. В соседней папке audit файл frame-pass.json содержит SHA-256 всех 192 исходных и итоговых файлов с путями к измерениям на этом Mac.
+Motion analysis uses 288 × 432 luma frames. Decode, timing and loop checks use full resolution. [Frame records](../frame-pass.json) contain the file hashes.

@@ -1,32 +1,22 @@
-# Локализация демонстраций Premium
+# Demo translations
 
-Запускайте команды из корня проекта. Для сборки словарей достаточно Python 3.9 или новее. Все языковые пакеты уже находятся в репозитории.
+Run `./render.sh` from the [repository root](../../../README.md) for the full set. Edit the sources below before generating new takes.
 
-```sh
-python3 pipeline/localize14/ui/bootstrap.py
-python3 pipeline/localize14/ui/bootstrap.py --check
-```
+- [Telegram language packs](../../assets/language-packs/) and [exports](exports/) supply interface text. [packs.py](packs.py) applies overrides and [post.py](post.py) builds captions.
+- [English scenes](../../clips/) and [localized profiles](../../l10n/) supply conversations. Add dialogue changes in `more/<language>.json`.
+- The `cast_*` tables, [casting.py](casting.py) and [personas.py](personas.py) keep local names consistent across messages, profiles and taps.
+- [ai_labels.py](ai_labels.py) defines compact names for the six AI styles.
 
-Первый запуск создаёт словари в `.local/locale14` и проверяет полноту переводов. Второй повторяет сборку во временном каталоге и сверяет файлы побайтово. Параметр `--output` позволяет выбрать другой каталог для обеих команд.
+## Check local changes
 
-## Где менять переводы
-
-* В `pipeline/assets/language-packs` и `pipeline/localize14/ui/exports` хранятся исходные пакеты Telegram. Правки интерфейса применяются в `packs.py`, подписи для монтажа формирует `post.py`.
-* В `pipeline/clips` лежат английские сценарии, в `pipeline/l10n` — базовые профили 17 переводов. Для белорусского и иврита их создаёт `bundles.py`.
-* В `ai_labels.py` заданы короткие подписи для ряда стилей в `ai_compose`. Проверка ниже сверяет порядок, состав и названия всех шести стилей на двух платформах.
-* Правки отдельных реплик добавляйте в `pipeline/localize14/ui/more/<код>.json`. Таблицы `cast_*` задают местные имена. Скрипты `casting.py` и `personas.py` согласуют имена в профилях, сообщениях и целях тапов.
-
-## Проверка перед записью
-
-На чистой копии установите зависимости проекта и выполните следующие команды. Для этого этапа нужны FFmpeg и библиотеки обработки видео. Симуляторы и Android SDK не запускаются.
+From a prepared checkout with the project virtual environment active, run
 
 ```sh
-python3 tools/prepare.py --dest .local/current
-export PATH="$PWD/.local/current/pipeline/bin:$PATH"
-python3 pipeline/localize14/ui/bootstrap.py
-python3 pipeline/localize14/ui/bootstrap.py --check
-python3 pipeline/localize14/ios/rebuild.py bootstrap
-python3 pipeline/localize14/ui/check_matrix.py
+P=pipeline/localize14
+python "$P/ui/bootstrap.py"
+python "$P/ui/bootstrap.py" --check
+python "$P/ios/rebuild.py" bootstrap
+python "$P/ui/check_matrix.py"
 ```
 
-На отдельной копии проверены 512 файлов локализации и 20 языковых пакетов для каждой платформы. Для 32 сцен собрано 700 профилей iOS и 700 профилей Android с учётом дополнительных дублей. Сверены 4 708 вхождений имён и 8 821 текстовое поле, где перевод отличается от оригинала. Проверка также выявляет внешние пути и различия в тайминге четырёх [сцен с отдельным монтажом](../polish/README.md). Скрипт выводит контрольные суммы профилей, сценариев и интерфейса. Два запуска с разными значениями `PYTHONHASHSEED` дали одинаковые суммы для каждого из 20 языков.
+The dictionary check rebuilds the packs in a temporary directory and compares them byte for byte. The matrix check compares both platforms with English without booting a device. Review missing strings, names, style order, external paths and timing differences before recording. For exported clips, follow the [review guide](../README.md).

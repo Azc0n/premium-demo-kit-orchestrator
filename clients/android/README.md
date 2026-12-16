@@ -1,52 +1,14 @@
-# Демо Telegram Premium на Android
+# Android demo client
 
-Снимок Android 13.4.7, сборка 7432. Демо-клиент записывает английские сценарии через Android Emulator. Сценарии, профили и монтаж Review 5 лежат в `../../pipeline`. Используйте отдельный эмулятор для съёмки. Инструменты подготовки меняют доступ к сети, разрешения, часы и настройки анимации эмулятора.
+Run [`./render.sh`](../../README.md) from the repository root for current captures. Use a dedicated emulator. Capture changes network access, permissions, the clock and animation settings.
 
-## Происхождение и объём изменений
+This snapshot uses [dkaraush/tmessages](https://github.com/dkaraush/tmessages/commit/ee5e9a7659a42aaea77ddd6d233b708adaab2781), version 13.4.7, build 7432. The [demo files](demo-files.txt) and [integration changes](demo-hooks.tsv) adapt the 13.2 demo to the updated profile, editor and chat UI. See the [upstream README](README-upstream.md) and [license](LICENSE).
 
-Основа — [dkaraush/tmessages, ветка beta/private](https://github.com/dkaraush/tmessages/commit/ee5e9a7659a42aaea77ddd6d233b708adaab2781), коммит `ee5e9a7659a42aaea77ddd6d233b708adaab2781` от 14 декабря 2026 года. Код демо перенесён с версии 13.2.0 на базе `40ffa06da478e107a1c09aaac764d72fe4348d42`. Перенос учитывает раздельные заголовки профиля, новую запись голоса, расположение вкладок, обновления AI-редактора, анимаций вложений и фона чата.
+## Manual arm64 build
 
-| Часть | Файлы | Физические строки |
-| --- | ---: | ---: |
-| `TMessagesProj/src/main/java/org/telegram/messenger/promodemo/` | 56 | 22 929 |
-| Изменения остального кода Java | 150 | 4 112 добавлено, 365 удалено |
-| Скрипты клиента в `Tools/promo-demo/` | 11 | 2 662 |
+The [bundled dependencies](../../docs/ANDROID_VENDOR.md) support the standard build. For a full source import, set `ANDROID_SOURCE` to the matching checkout with [pinned submodules](dependencies.lock.json). From `clients/android`, run `python3 bootstrap.py --verify-source "$ANDROID_SOURCE"` to check it, then `python3 bootstrap.py --from-dir "$ANDROID_SOURCE"` and `python3 bootstrap.py --check`.
 
-Учитываются физические строки с комментариями и пустыми строками. Список файлов режима и скриптов находится в `demo-files.txt`. Количество строк интеграции в каждом файле клиента указано в `demo-hooks.tsv` относительно зафиксированной базы. Из расчёта исключена очистка настроек сервисов в `BuildVars.java`.
-
-## Восстановление зависимостей
-
-[Инструкция к архиву для arm64](../../docs/ANDROID_VENDOR.md) описывает установку без отдельного клона исходного клиента. Используйте только архив для версии 13.4.7 с 8 894 зависимостями и двумя дополнительными файлами Gradle. SHA-256 исходных файлов приведены в `dependencies.tsv`. Для двух файлов архива применяются значения из `dependencies.demo.tsv`. В `libtwidget_rust.a` обезличен путь к кешу Rust, а из комментария в `openssl/pem.h` удалён пример открытого ключа. Параметры APK и подпись из исходного проекта не используются.
-
-### Полное восстановление из локальной копии
-
-Для полного импорта нужны 27 подмодулей и 66 готовых бинарных файлов из зафиксированного исходного дерева. В `dependencies.tsv` перечислены 47 087 файлов с размерами и SHA-256. В `dependencies.lock.json` приведены адреса подмодулей, их ревизии и хеши наборов файлов. В полном импорте действуют исходные хеши.
-
-Чтобы использовать уже имеющуюся копию, укажите в `ANDROID_SOURCE` каталог базовой ревизии 13.4.7 вместе с подмодулями. Выполняйте команды из `clients/android`. Каталог проекта для NDK и CMake удобнее разместить по пути без пробелов.
-
-```bash
-python3 bootstrap.py --from-dir "$ANDROID_SOURCE"
-python3 bootstrap.py --check
-```
-
-Первая команда проверяет все входные файлы до копирования. Она заполняет отсутствующие зависимости и создаёт локальный `gradle.properties` из безопасного шаблона. При расхождениях с существующими файлами импорт останавливается. Для предварительной сверки другой копии без записи есть режим `--verify-source`.
-
-Если локальной копии нет, при наличии доступа к исходному репозиторию получите ровно эту версию в отдельном каталоге. Вложенные подмодули сторонних проектов для сборки демо не требуются.
-
-```bash
-ANDROID_SOURCE="$(mktemp -d "$HOME/android-inputs.XXXXXXXX")"
-git clone --no-checkout --single-branch -b beta/private https://github.com/dkaraush/tmessages.git "$ANDROID_SOURCE"
-git -C "$ANDROID_SOURCE" checkout --detach ee5e9a7659a42aaea77ddd6d233b708adaab2781
-git -C "$ANDROID_SOURCE" submodule update --init --jobs 4
-python3 bootstrap.py --verify-source "$ANDROID_SOURCE"
-python3 bootstrap.py --from-dir "$ANDROID_SOURCE"
-```
-
-При расхождении SHA-256 убедитесь, что базовая ревизия и хеши подмодулей совпадают с зафиксированными. В `TMessagesProj/jni/prebuild` сохранены скрипты сборки нативных библиотек.
-
-## Сборка для промо
-
-Задайте `ND_TOOLCHAIN` на каталог с `jdk17/Contents/Home`, `android-sdk` и `avd`. Вместо него можно задать `JAVA_HOME`, `ANDROID_HOME` и `ANDROID_AVD_HOME` по отдельности. При необходимости задайте `ANDROID_SERIAL`. Используются JDK 17, Android SDK 36, NDK 27.2.12479018, CMake 3.22.1 и Gradle 9.9.2.
+Use JDK 17, Android SDK 36, NDK 27.2.12479018, CMake 3.22.1 and Gradle 9.9.2. Set `JAVA_HOME`, `ANDROID_HOME` and `ANDROID_AVD_HOME` for custom installations. Run in Bash from the prepared client directory.
 
 ```bash
 source Tools/promo-demo/android-env.sh
@@ -57,13 +19,4 @@ fi
 ./gradlew --max-workers 3 "${extra[@]}" -I Tools/promo-demo/arm64-only.init.gradle :TMessagesProj_App:assembleAfatDebug
 ```
 
-Для офлайн-сборки с заполненным кешем Gradle добавьте флаг `--offline`. Следующий шаг описан в `../../pipeline/review5-android/README.md`. Подробности автоматизации клиента сохранены в `docs/promo-demos-android.md`. Исторические сведения о старых версиях в этом документе относятся к предшествующим этапам работы.
-
-## Состав снимка
-
-- Исключены каталоги сборки, кеши, история Git, локальные настройки, приватные ключи, подпись, конфигурации сервисов Google и Huawei.
-- Обнулены идентификаторы и ключи сервисов в `BuildVars.java` и манифестах. Приложение для отладки использует штатную локальную подпись Android. Интеграции Google Services и Huawei включаются только при наличии соответствующих локальных файлов. Продакшен-подпись сюда не входит.
-- Из сторонних зависимостей исключены служебные каталоги, тестовые медиа Media3, файлы ключей и сертификатов. В репозитории находятся их списки для восстановления по контрольным суммам только для необходимых входных файлов.
-- Проверка Gitleaks в двух файлах `Cargo.lock` отметила зависимость `crypto_secretbox`. В архиве проверено совпадение с константой кадра `EB_AV1_KEY_PICTURE`. Секретов в этих совпадениях нет.
-
-Лицензия исходного клиента сохранена в `LICENSE`. В `README-upstream.md` сохранено исходное описание проекта.
+Debug builds use local Android signing. The snapshot omits production credentials and Google and Huawei service configurations. See [client automation](docs/promo-demos-android.md) and [legacy Review 5](../../pipeline/review5-android/README.md).
