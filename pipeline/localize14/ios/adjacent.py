@@ -178,21 +178,22 @@ def opening_phase(images, mapping, tags):
     # of this take. Keep the pause before the tap and the next action.
     pos = opening_positions(images, tags)
     mid, edge, threshold = (69, 80, 30) if tags else (71, 115, 43)
-    if not 0 < pos[mapping[mid]] <= edge-threshold:
-        # A fast opening can be two frames early even when its midpoint
-        # is outside the displacement threshold. Use the nearest recorded
-        # position, and put the time back in the pause before the push.
+    lifted = np.abs(np.diff(images[mapping[59:68]], axis=0)).mean((1, 2))
+    start = 60 + int(np.argmax(lifted > 1.65))
+    if not 0 < pos[mapping[mid]] <= edge-threshold or (tags and start == 60):
+        # The push can start on the very first sampled step. Only shift
+        # a measured early crossing with a settled tail. Keep each moving
+        # presentation, taking the extra slots from the pause at the end.
         if tags:
             candidate = min(range(64, 74), key=lambda i: abs(pos[mapping[i]]-edge))
-            if (candidate in (66, 67) and abs(pos[mapping[candidate]]-edge) < 19
+            if (candidate in (65, 66, 67) and abs(pos[mapping[candidate]]-edge) < 19
+                    and pos[mapping[candidate-1]] > pos[mapping[candidate]] > pos[mapping[candidate+1]] >= 0
                     and all(pos[mapping[i]] == 0 for i in range(88, 94))):
                 delay = mid-candidate
                 result = list(mapping)
                 result[60:93] = [mapping[59]]*delay + list(mapping[60:93-delay])
                 return result
         return mapping
-    lifted = np.abs(np.diff(images[mapping[59:68]], axis=0)).mean((1, 2))
-    start = 60 + int(np.argmax(lifted > 1.65))
     if not 61 <= start <= 64:
         return mapping
     delay = 3 if tags and start == 61 else 2
