@@ -33,13 +33,11 @@ def clean(f):
 
 class Slide:
     def __init__(self,t,e,shots):
-        name=shots[188].copy()
-        name[544:865,:300]=t.frame(177)[544:865,:300]
-        e.name.apply(name,192)
-        self.name=clean(name)
+        # Poses supplies the outgoing name page with the same emoji and
+        # avatar as the last stationary frame, before the single tap overlay.
         self.chat=clean(t.frame(0))
         profile=shots[241].copy()
-        e.profile.preload(t,profile)
+        profile[e.profile.wave]=e.profile.surfaces[0][e.profile.wave]
         for j,(roi,pressed) in e.profile.rings.items():
             profile[roi]=pressed if j==0 else e.profile.clear[roi]
         self.inpage=profile
@@ -82,7 +80,9 @@ class Slide:
         # the clean native back region before playing exactly one new ring.
         pink[:275,:199]=e.profile.surfaces[14][:275,:199]
         self.end=clean(pink)
-        self.finger=engine.Overlay([engine.Tap(0,'tap',205,56.5,364.2),engine.Tap(1,'tap',390,29.,80.)],
+        # Localized line wrapping moves the lifted avatar and its tap target.
+        ax,ay=e.lift.avatar
+        self.finger=engine.Overlay([engine.Tap(0,'tap',205,ax*402/780,ay*402/780),engine.Tap(1,'tap',390,29.,80.)],
                                    engine.RING,780/402,0,780,1170,log=lambda *args:None)
         # A tap has to land at the exact native centre on its down frame.
         s=self.finger.states

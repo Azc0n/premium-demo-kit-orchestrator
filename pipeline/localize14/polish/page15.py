@@ -2,6 +2,11 @@
 import cv2 as cv
 import numpy as np
 
+# Interior of the white card, in page coordinates. Include the leading
+# edge of @ (x=64), the entire QR glyph (to x=715) and their antialiasing
+# in the native colour exclusion, even as the page slides off screen.
+NATIVE_CARD=np.s_[752:941,48:732]
+
 # Leading edge and parallax sampled at 60 Hz in the English review.
 IN=(778,760,726,682,628,560,478,389,311,251,201,156,118,89,67,52,40,30,22,16,11,8,6,4,2.8,1.9,1.23,.71,.32,.08,0)
 OUT=(8,32,75,133,202,282,366,449,520,578,625,663,695,718,736,750,760,767,772,775,777,778.5,779.5,780)

@@ -32,8 +32,8 @@ FINISH_REVISION={
     ('iOS','gifts'):'loaded-collection-icons-1',
     ('iOS','wallpapers'):'full-profile-1',
     ('iOS','emoji_status'):'smooth-status-entry-1',
-    ('Android','peer_colors'):'lifted-message-1',
-    ('iOS','peer_colors'):'lifted-message-1',
+    ('Android','peer_colors'):'profile-contrast-static-2',
+    ('iOS','peer_colors'):'profile-handle-2',
 }
 
 def recipe(name,platform):

@@ -114,6 +114,15 @@ class Lift:
             result[q]=np.clip(.5+result[q]+delta*weight[...,None],0.,255.).astype('u1')
         return result
 
+    @staticmethod
+    def progress(i):
+        return .5-.5*np.cos(np.pi*np.clip((i-31.)/25.,0.,1.))
+
+    def placement(self,p):
+        left,top,right,_=self.a+(self.b-self.a)*p
+        scale=(right-left)/(self.b[2]-self.b[0])
+        return np.float32([[scale,0,left-scale*self.b[0]],[0,scale,top-scale*self.b[1]]])
+
     def apply(self,i,f):
         if i<=31:return f
         if i>=56:return self.stable(f)
@@ -127,10 +136,9 @@ class Lift:
             # successive exposures. Keep the live TGS and text, registering
             # each recorded position to one 25-frame trajectory.
             live=self.a+(self.b-self.a)*p
-            p=.5-.5*np.cos(np.pi*(i-31.)/25.)
+            p=self.progress(i)
         left,top,right,bottom=self.a+(self.b-self.a)*p
-        scale=(right-left)/(self.b[2]-self.b[0])
-        matrix=np.float32([[scale,0,left-scale*self.b[0]],[0,scale,top-scale*self.b[1]]])
+        matrix=self.placement(p)
         def project(img,warp):
             return cv.warpAffine(img,warp,(780,1170),flags=cv.INTER_LINEAR)
         def put(out,layer,m):
@@ -154,6 +162,11 @@ class Lift:
         # the perimeter and the temporarily obscured reaction strip need
         # the clean contour from the fully open native sheet.
         body=project(self.last,matrix)
+        # After the Android press fades out the recording can contain two
+        # overlapping exposures of the text. Carry the single settled local
+        # card through the remainder of the lift and into the selections.
+        if not self.ios and i>=45:
+            return put(bg,body,project(self.body,matrix))
         x,y,r,b=map(round,(left,top,right,bottom))
         end=b-13
         if not self.ios:
@@ -161,7 +174,7 @@ class Lift:
             dx,dy=left-k*live[0],top-k*live[1]
             transform=np.float32([[k,0.,dx],[0.,k,dy]])
             f=cv.warpAffine(f,transform,(780,1170),flags=cv.INTER_CUBIC)
-            if 36<=i<=47:
+            if i>=36:
                 # Do not clip the last pixels of the touch ring while
                 # excluding any early palette that obscured the chips.
                 end=min(b-78,round(k*796.+dy))

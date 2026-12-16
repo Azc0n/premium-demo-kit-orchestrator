@@ -69,8 +69,12 @@ class Profile:
         f[:h]=np.clip(.5+reference+(target-reference)*alpha[...,None],0,255).astype('u1')
 
 class PaletteMaterial:
-    def __init__(self):
+    def __init__(self,reference):
         peer9.prepare(self)
+        # A star on the teal background can resemble white title ink.
+        # Only preserve white where the same name is present on red too.
+        bright=np.uint8(reference[376:440].mean(axis=2)>165.)
+        self.title_ink=cv.dilate(bright,np.ones((3,3),'u1'))
     def clean(self,frame):
         # Sample the original colour at the same radial distance, avoiding
         # the whole area where translated names and statuses may be drawn.
@@ -88,7 +92,7 @@ class PaletteMaterial:
         # Live yellow hand and white native title. Neither has a fixed x.
         title=np.s_[376:440,:]
         white=np.min((scene[title]-clean[title])/np.maximum(255.-clean[title],5.),axis=2)
-        mask[title]*=np.clip((.22-white)*8.,0.,1.)
+        mask[title]*=np.where(self.title_ink,np.clip((.22-white)*8.,0.,1.),1.)
         hand=np.uint8((r[title]>198.)&(r[title]>b[title]+69.)&(g[title]>118.))
         mask[title]*=1.-cv.dilate(hand,np.ones((3,3),'u1'))
         mask[440:]=0.

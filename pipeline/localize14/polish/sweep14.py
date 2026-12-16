@@ -3,6 +3,7 @@ from collections import deque
 import cv2 as cv
 import numpy as np
 from colors.sweep import Palette,blit,soft,tint
+from page15 import NATIVE_CARD
 
 # The hand-authored versions share the exact same beats. The original name
 # controls are laid out in a different column order on Android.
@@ -118,7 +119,7 @@ class Pace(Palette):
         self.beats=PROFILE_TIMES if profile else NAME_TIMES
         self.lead=PROFILE_LEAD if profile else NAME_LEAD
         if profile:
-            y1,y2=(384,460) if ios else (374,446)
+            y1,y2=(384,460) if ios else (374,438)
             l,r=wave_bounds(shots,(285,325,371),y1,y2)
             self.left_wave=(l+r)<780
             start,end=(l-19,r+10) if self.left_wave else (l-10,r+19)
@@ -139,7 +140,7 @@ class Pace(Palette):
             base=self.surfaces[3]
             y,x=np.ogrid[:len(base),:780]
             mask=soft((np.hypot(x-390,y-264)-(116.5 if ios else 93.)+1.)/2.5)
-            if ios:mask[772:941,70:715]=0.
+            if ios:mask[NATIVE_CARD]=0.
             for index,colour in ((1,[65,159,72]),(2,[199,112,44])):
                 self.surfaces[index]=tint(base,original,np.array(colour),mask)
             self.surfaces[14]=self.exit_surface(self.rest,0)
@@ -148,6 +149,13 @@ class Pace(Palette):
                 area=self.surfaces[idx][self.wave]
                 area[:]=np.rint(self.ground(area))
             if not ios:
+                # Keep one fully decoded pose in page coordinates. The
+                # hand in the first recorded profile can still be loading.
+                hand=self.rest[self.wave]
+                if not self.loaded(hand):
+                    raise ValueError('Missing complete Android profile hand')
+                for idx in self.path:
+                    self.wave_on(self.surfaces[idx][self.wave],hand)
                 # The native Android back gesture is still approaching at
                 # frame 371. Avoid freezing its ring into earlier exposures.
                 q=np.s_[32:275,:188]
@@ -186,6 +194,13 @@ class Pace(Palette):
                                      (4,5,[54,124,225],[26,166,178])):
                 self.surfaces[self.path[j]]=tint(self.surfaces[self.path[origin]],np.array(src),np.array(goal),mask)
     def ground(self,area):
+        if not self.ios:
+            # The blue and purple profiles have radial gradients. Reconstruct
+            # the background between the two clean margins of the hand.
+            left=area[:,:4].mean(axis=1,keepdims=True)
+            right=area[:,-4:].mean(axis=1,keepdims=True)
+            w=np.linspace(0.,1.,area.shape[1],dtype='f')[None,:,None]
+            return left+(right-left)*w
         return (area[:,:5] if self.left_wave else area[:,-5:]).mean(1,keepdims=True)
     @staticmethod
     def loaded(patch):
@@ -195,23 +210,18 @@ class Pace(Palette):
     def wave_on(self,dst,live):
         bg=self.ground(live)
         delta=live.astype('f')-bg
-        alpha=np.clip(np.linalg.norm(delta,axis=2)/138.,0,1)
+        distance=np.linalg.norm(delta,axis=2)
+        alpha=np.clip(distance/138.,0,1)
         alpha=np.maximum(alpha,soft((live[:,:,0].astype('f')-202.)/43.)*soft((live[:,:,1].astype('f')-119.)/42.))
+        if not self.ios:
+            # Ignore small background residuals without trimming the fine
+            # motion strokes. Keep the profile gradient outside the glyph.
+            keep=soft((distance-5.)/12.)
+            delta*=keep[:,:,None]
+            alpha*=keep
+            dst[:]=np.clip(np.rint(dst+delta+(bg-dst)*alpha[:,:,None]),0,255)
+            return
         dst[:]=np.clip(np.rint(live+(dst-bg)*(1-alpha[:,:,None])),0,255)
-    def preload(self,t,profile):
-        # On AVD the TGS file can finish loading just after the slide has
-        # settled. Carry the first complete native pose back to the opening
-        # page. Do not retime any subsequent phase of the live animation.
-        area=profile[self.wave]
-        if self.loaded(area):return
-        for i,f in enumerate(t.stream(242,286),242):
-            live=f[self.wave]
-            if self.loaded(live):
-                self.first_wave=(i,live.copy())
-                area[:]=np.rint(self.ground(area))
-                self.wave_on(area,live)
-                return
-        raise ValueError('No complete wave in the profile entrance')
     def exit_surface(self,f,offset):
         src=f[self.span][:,offset:]
         y,x=np.ogrid[:len(src),:src.shape[1]]
@@ -219,7 +229,7 @@ class Pace(Palette):
         mask=soft((np.hypot(x-390,y-264)-radius+1.)/2.5)
         # Keep the live hand, white status glyphs and avatar in their own hues.
         mask*=soft((np.maximum(src[:,:,1],src[:,:,2]).astype('f')-src[:,:,0]-1.)/12.)
-        if self.ios:mask[772:941,70:715]=0.
+        if self.ios:mask[NATIVE_CARD]=0.
         return tint(src,*self.pink,mask)
     def exit(self,f):
         # Track the actual moving page. Only the portion still visible to the
@@ -261,11 +271,7 @@ class Pace(Palette):
         if not self.profile:opacity*=soft((self.last-i)/3.)
         mixed=cv.addWeighted(self.surfaces[a],1.-hue,self.surfaces[b],hue,0.)
         if self.profile:
-            q=self.wave
-            live=f[q]
-            if hasattr(self,'first_wave') and i<self.first_wave[0]:
-                live=self.first_wave[1]
-            self.wave_on(mixed[q],live)
+            if self.ios:self.wave_on(mixed[self.wave],f[self.wave])
         else:
             for zone in self.preserve:mixed[zone]=f[self.span][zone]
         if self.profile and not self.ios and i>=371 and not getattr(self,'graded_motion',False):
@@ -334,6 +340,9 @@ class Edit:
     def __init__(self,t):
         shots={n:t.frame(n) for n in (56,91,141,188,241,285,325,371)}
         from peer_lift import Lift
+        # On Android the card can still move by up to 3 px after f56.
+        # Register all poses to the last settled orange frame before f60.
+        if not t.ios:shots[56]=t.frame(59)
         self.lift=Lift(t,shots[56])
         self.material=None
         if not t.ios:
@@ -341,7 +350,7 @@ class Edit:
             # Each selection may introduce a native tile layer even on
             # profiles that opened without a background emoji.
             from profile15 import PaletteMaterial,decorative
-            self.material=PaletteMaterial()
+            self.material=PaletteMaterial(shots[285])
             for index in ((241,285,325,371) if decorative(t) else (285,325,371)):
                 shots[index]=self.material.clean(shots[index])
         self.name,self.profile=[Pace(t.ios,p,shots) for p in (False,True)]
@@ -375,17 +384,22 @@ class Edit:
             self.pages.still=(self.lift.stable(opening),closing)
         if not t.ios:
             from slide15 import Slide
+            from peer_status import restore_status
+            restore_status(shots,self.profile)
             self.slide=Slide(t,self,shots)
-            self.slide.name=self.lift.stable(self.slide.name)
+            from peer_poses import Poses
+            self.poses=Poses(self,shots,t)
         self.notes='Manual 7+7 palette timing (420 frames), 6 name changes at 64/85/107/129/152/173, 6 profile changes at 244/268/294/318/343/366. Preserved local text and native motion. Exit hold +%d frames.'%self.delay
         if self.slide:
-            self.notes=self.notes.split('Exit hold')[0]+'Profile page registered at all 28 incoming and all 28 outgoing positions from the English take.'
+            self.notes=self.notes.split('Exit hold')[0]+'Profile page registered at all 28 incoming and all 28 outgoing positions from the English take. Restored native online label and held Android emoji poses during both colour previews.'
         if self.pages:
-            self.notes=self.notes.split('Exit hold')[0]+'Foreground and parallax aligned at all 31 incoming and 24 outgoing positions. Retained status glyphs and native palette fade.'
+            self.notes=self.notes.split('Exit hold')[0]+'Foreground and parallax aligned at all 31 incoming and 24 outgoing positions. Retained status glyphs, full native handle, QR and native palette fade.'
         self.notes+=' Single lifted message and avatar over the cleared native wallpaper.'
     def __call__(self,i,f):
         if self.pages and (209<=i<=239 or 390<=i<=413):return self.pages.apply(i,f)
         if self.slide:
+            held=self.poses.apply(i,f)
+            if held is not None:return held
             projected=self.slide(i)
             if projected is not None:
                 if 236<=i<251:self.profile.apply(projected,i)
@@ -395,5 +409,7 @@ class Edit:
             f=self.tail[0].copy()
         self.name.apply(f,i)
         self.profile.apply(f,i)
-        if i<=208:return self.lift.apply(i,f)
+        if i<=208:
+            out=self.lift.apply(i,f)
+            return self.poses.preload(i,out) if self.slide else out
         return f
