@@ -1,0 +1,3 @@
+/* business_links: two strings the 13.2 English bundle ships broken ("%2 clicks"; a literal \u{2060} in the footer). */
+"Business.Links.ItemClickCount_any" = "%@ clicks";
+"Business.Links.SimpleLinkInfoUsernamePhone" = "You can also use a simple link for a chat with you — [t.me/%1$@](username) or [t.me/+%2$@](phone).";

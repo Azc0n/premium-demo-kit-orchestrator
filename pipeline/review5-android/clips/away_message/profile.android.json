@@ -1,0 +1,59 @@
+{
+  "_comment": "away_message clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile.java + PromoDemoSeeder.java + PromoDemoAway.java (tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/), docs/promo-demos-android.md 'away_message'. Paths are relative to this file; the wrapper pushes the folder (except out/). Run: Tools/promo-demo/paywall/record_android.py <this clip dir> --profile profile.android.json --lang en (PromoDemoScript executes script.json: start = the empty chat with Sweet Bakery, warm-up + reset, then go; taps.json written by the app from the controls' live positions).",
+  "_keys": [
+    "clock: the demo's now = the emulator clock and the frozen status-bar time 10:30 PM; the sent bubble and the away message read 10:30 PM; the date separator reads 'November 3' (decision D6, native); contacts[].lastSeen '8h' = TL_userStatusOffline(expires = now - 8 h) -> the native subtitle 'last seen today at 2:30 PM' (decision D5)",
+    "greetingSticker: the TGS of the empty chat's greeting card (staged as an animated sticker document, answered to messages.getStickers for the greeting emoticon and preloaded into the chat the script opens). STAND-IN: the official Waving Hand animated emoji (telegram-macos-master/Resources/tgs/business_greeting_message.tgs, 180 frames at 60 fps) until the user supplies the heart-balloon greeting sticker of the old clip (assets/greeting.tgs, 512x512 TGS)",
+    "contacts[].outgoingRead: the message the viewer sends counts as read at its confirmation (check-check, as the old clip): a chat without history has no read_outbox_max to seed",
+    "contacts[].emojiStatus: the cake status next to the name (static WEBP of Apple's glyph, decision D3); the avatar is the derived cake-on-pink art of business_hours (decision D2: the user's artwork replaces assets/sweet-bakery.jpg when supplied)",
+    "chatThanos false: the local delete of the loop reset uses the item animator's plain fade, not the GL dust effect (its clock is not the take's)",
+    "liquidGlass true: user decision G5 (Liquid Glass on for Android); theme Night = the built-in dark theme (storyboard: dark)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Night"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "greetingSticker": "assets/greeting-heart-balloon.tgs",
+  "datePillToday": true,
+  "greetingStickerEmoji": "👋",
+  "script": "script.json",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": false
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "premium": true,
+      "contact": false,
+      "lastSeen": "8h",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "outgoingRead": true,
+      "messages": []
+    }
+  ],
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "traceVisualClock": true
+}

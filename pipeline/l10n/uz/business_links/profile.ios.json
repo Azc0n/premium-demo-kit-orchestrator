@@ -1,0 +1,69 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "441234567890",
+  "username": "port",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Teleport Travelga xush kelibsiz",
+        "text": "Yulduzlararo sayohatlar kashshofi",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-space-ios.jpg"
+    }
+  ],
+  "businessLinks": [
+    {
+      "title": "Xavfsizlik",
+      "slug": "ZLsoBO93622",
+      "message": "Teleport Travel Marsga parvoz paytida yoʻlovchilar xavfsizligini qanday taʼminlaydi?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "Parvozdan oldin qanday tayyorgarlik kerak?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Assalomu alaykum! Marsga keyingi reysda boʻsh joylar bormi va narxlari haqida maʼlumot bera olasizmi?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html"
+    }
+  },
+  "sendTime": "9:41 PM",
+  "wallpaper": {
+    "colors": [
+      "#EFA3D8",
+      "#B39BF2",
+      "#8FDDEB",
+      "#F7C5DC"
+    ],
+    "intensity": 50,
+    "rotation": 0
+  }
+}

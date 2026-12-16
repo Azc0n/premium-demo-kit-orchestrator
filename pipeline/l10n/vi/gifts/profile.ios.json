@@ -1,0 +1,52 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "888992911",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "avatarPath": "assets/av/me.jpg",
+  "mapSnapshotPath": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/map.png",
+  "storyOrder": [],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "stories": [
+        {
+          "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/roxanne-2.jpg"
+        }
+      ],
+      "profileGifts": 11,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Mê mấy món sưu tầm mới trên hồ sơ của bạn quá!",
+          "time": "9:40 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Cảm ơn nhé! Xem bộ Indigo của mình này 🎁",
+          "time": "9:41:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/roberto.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Mình gửi tặng bạn một chiếc Papakha 🎩",
+          "time": "9:12 PM"
+        }
+      ]
+    }
+  ],
+  "starsBalance": 91531
+}

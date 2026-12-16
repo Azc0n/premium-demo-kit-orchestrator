@@ -1,0 +1,120 @@
+{
+  "feature": "pm_noforwards",
+  "region": "top",
+  "duration": 13.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Penelope"
+  },
+  "lead": 1.2,
+  "tail": 0.5,
+  "warmup": false,
+  "dustSweep": 0.05,
+  "beats": [
+    {
+      "t": -0.5,
+      "name": "playSticker",
+      "action": "command",
+      "params": {
+        "frame": 30,
+        "message": "sticker",
+        "rate": 1.0256410256410255
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.48,
+      "action": "tap",
+      "target": "nav.title"
+    },
+    {
+      "t": 1.447,
+      "action": "tap",
+      "target": "nav.button:@AccDescrMoreOptions"
+    },
+    {
+      "t": 2.94,
+      "action": "tap",
+      "target": "contextMenu.item:@DisableSharing"
+    },
+    {
+      "t": 4.91,
+      "action": "tap",
+      "target": "sheet.button:@DisableSharingInfoButton"
+    },
+    {
+      "t": 5.5,
+      "action": "command",
+      "name": "popupShowsRestrictedItemsOnce",
+      "hidden": true
+    },
+    {
+      "t": 6.865,
+      "action": "tap",
+      "target": "chat.message[3]"
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "redHighlight",
+      "params": {
+        "items": "@SaveToGallery,@Forward"
+      },
+      "hidden": true
+    },
+    {
+      "t": 8.38,
+      "action": "command",
+      "name": "removeRestrictedItems",
+      "params": {
+        "items": "@SaveToGallery,@Forward",
+        "collapseMs": 283,
+        "collapseCurve": [
+          0.35,
+          0.3,
+          0.35,
+          0.95
+        ],
+        "collapseDelayMs": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.87,
+      "action": "command",
+      "name": "closeMenu",
+      "hidden": true
+    },
+    {
+      "t": 10.5,
+      "action": "command",
+      "name": "hideMessages",
+      "hidden": true
+    },
+    {
+      "t": 11.0,
+      "action": "command",
+      "name": "resetNoForwards",
+      "hidden": true,
+      "params": {
+        "showMessages": true
+      }
+    },
+    {
+      "t": 11.25,
+      "action": "command",
+      "name": "showMessages",
+      "hidden": true
+    },
+    {
+      "t": 13.5,
+      "action": "end"
+    }
+  ],
+  "usefulHeight": 603,
+  "menuBottomDp": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 320000
+}

@@ -1,0 +1,30 @@
+{
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 1.65,
+      "x": 201,
+      "y": 271,
+      "kind": "tap",
+      "_target": "settings.row:Privacy and Security",
+      "_note": "T = frame 99 (cell highlight). x/y ESTIMATED: the Settings scroll is scripted to stop with the row centre at y≈271 pt (old ring centre 500/1070 × 603 → 282 pt; the old row was at 0.467 of the frame); the autopilot writes the live centre"
+    },
+    {
+      "t": 4.333,
+      "x": 201,
+      "y": 355,
+      "kind": "tap",
+      "_target": "settings.row:Messages",
+      "_note": "T = frame 260. ESTIMATED: the Privacy scroll stops with the Messages row centre at 0.589 × 603 = 355 pt (old 630/1070)"
+    },
+    {
+      "t": 6.017,
+      "x": 201,
+      "y": 215,
+      "kind": "tap",
+      "_target": "settings.row:My Contacts and Premium Users",
+      "_note": "T = frame 361 (✓ jumps). ESTIMATED from the 13.2 layout: status bar 59 + glass nav 44 + section header ≈30 + Everybody row 44 + half row 22 ≈ 199-215 pt (old 396/1070 × 603 = 223); the autopilot writes the live centre"
+    }
+  ],
+  "_note": "iOS positions in pt of the 402×874 screen (the clip keeps y 0-603). All coordinates are ESTIMATES from the current 13.2 layouts and the old ring centres; the autopilot log replaces them with the controls' live centres (translations and RTL shift them). The ring style is finish_clip.py's measured iOS-blue overlay; its approach starts 27 frames before T (frames 72 / 233 / 334), matching the storyboard's ring onsets 78 / 239 / 341 within the ±2-frame reading accuracy. Android positions: taps.android.json."
+}

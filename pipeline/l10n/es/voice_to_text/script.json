@@ -1,0 +1,169 @@
+{
+  "feature": "voice_to_text",
+  "region": "top",
+  "duration": 11.0,
+  "theme": "light",
+  "language": "es",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "autoConfirm": -1,
+  "stableMaxPixels": 120000,
+  "_options": "Android take (iOS: ios/script.json). The old 11.000 s timeline (storyboard pipeline/storyboards/voice_to_text.md, plan §3, Android onsets). Arrivals by `deliver` (profile arrivals: the voice and the round video with their transcripts), transcription answered by PromoDemoVoice after 0.9 / 0.45 / 1.1 s, the mic held 1.5 s (a real recording; the voice reads 0:03, decision 4), Emma's 👍 with the app's effect, the loop as the in-app slideReset (decision 3: the same picture as the planned slideToStart). The duck sticker is driven: frame 0 at -0.5 s (phase 30 at t0) and frame 42 at 8.0 s while it is off screen (phase 30 again at 11.0; 96 frames). stableMaxPixels: the sticker loops on the start screen.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.067,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Emma Torreaux",
+        "action": "recordAudio"
+      },
+      "hidden": true,
+      "note": "#4: 'recording a voice message...'"
+    },
+    {
+      "t": 1.0,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true,
+      "note": "#61: the 0:06 voice slides in"
+    },
+    {
+      "t": 2.333,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#141: the arc, the transcript at 3.25"
+    },
+    {
+      "t": 2.767,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Emma Torreaux",
+        "action": "none"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.75,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      },
+      "hidden": true,
+      "note": "#226: the 0:08 round video (muted autoplay)"
+    },
+    {
+      "t": 4.533,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#273: the circle collapses into the transcribed bubble at 5.0"
+    },
+    {
+      "t": 5.0,
+      "action": "longPress",
+      "target": "composer.mic",
+      "hold": 1.5,
+      "note": "#300-390: recording with the hold ring (DECISIONS 7/42, press ring f273-405); the release sends the 0:03 voice"
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "note": "✓✓ right after the release (no sending circle on the new bubble)"
+    },
+    {
+      "t": 7.217,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#434: 'Is sweet sriracha ok?' at 8.33"
+    },
+    {
+      "t": 7.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "sticker-off"
+      },
+      "hidden": true
+    },
+    {
+      "t": 8.0,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 43
+      },
+      "hidden": true,
+      "note": "off screen: row 6 — frame 43 (was 42) makes the captured f659 show f0's pose, so the forced seam copy holds one frame and skips none (take vt_and_s2_1: f659 one step behind f0, f660 = f0)"
+    },
+    {
+      "t": 9.0,
+      "action": "command",
+      "name": "addReaction",
+      "params": {
+        "emoji": "👍",
+        "from": "Emma Torreaux",
+        "effect": "long",
+        "effectDelay": 0.13
+      },
+      "hidden": true,
+      "note": "#540: Emma's 👍 chip and the effect"
+    },
+    {
+      "t": 10.0,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.467,
+        "distance": 790,
+        "effectFade": 0.35
+      },
+      "hidden": true,
+      "note": "#600-628: the conversation leaves upward, the start rises from below; distance 790 = list 922 dp - 132 (the delivered spacing, now without the 132-dp jump back); Emma's 👍 rides with the cover and fades by ~f612"
+    },
+    {
+      "t": 10.97,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 11.5,
+      "action": "end"
+    }
+  ]
+}

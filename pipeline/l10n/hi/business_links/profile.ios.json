@@ -1,0 +1,69 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "441234567890",
+  "username": "port",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Teleport Travel में आपका स्वागत है",
+        "text": "अंतरिक्ष यात्रा के अग्रणी",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-space-ios.jpg"
+    }
+  ],
+  "businessLinks": [
+    {
+      "title": "सुरक्षा",
+      "slug": "ZLsoBO93622",
+      "message": "मंगल की यात्रा के दौरान Teleport Travel यात्रियों की सुरक्षा कैसे सुनिश्चित करता है?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "उड़ान से पहले मुझे किस ट्रेनिंग की ज़रूरत होगी?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "नमस्ते! क्या मंगल की अगली फ़्लाइट के लिए सीटें उपलब्ध हैं, और क्या आप किराए की जानकारी दे सकते हैं?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html"
+    }
+  },
+  "sendTime": "9:41 PM",
+  "wallpaper": {
+    "colors": [
+      "#EFA3D8",
+      "#B39BF2",
+      "#8FDDEB",
+      "#F7C5DC"
+    ],
+    "intensity": 50,
+    "rotation": 0
+  }
+}

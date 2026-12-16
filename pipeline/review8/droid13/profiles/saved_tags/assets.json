@@ -1,0 +1,102 @@
+{
+  "packs": {},
+  "individual": [
+    "assets/emoji/RestrictedEmoji-109.tgs",
+    "assets/emoji/RestrictedEmoji-111.tgs",
+    "assets/emoji/RestrictedEmoji-167.tgs",
+    "assets/emoji/RestrictedEmoji-222.tgs",
+    "assets/emoji/RestrictedEmoji-228.tgs",
+    "assets/emoji/RestrictedEmoji-387.tgs",
+    "assets/emoji/RestrictedEmoji-484.tgs",
+    "assets/emoji/RestrictedEmoji-517.tgs",
+    "assets/emoji/RestrictedEmoji-564.tgs",
+    "assets/emoji/RestrictedEmoji-567.tgs",
+    "assets/emoji/RestrictedEmoji-569.tgs",
+    "assets/emoji/RestrictedEmoji-601.tgs",
+    "assets/emoji/RestrictedEmoji-606.tgs",
+    "assets/emoji/RestrictedEmoji-634.tgs",
+    "assets/emoji/RestrictedEmoji-636.tgs",
+    "assets/emoji/RestrictedEmoji-648.tgs",
+    "assets/emoji/RestrictedEmoji-689.tgs",
+    "assets/emoji/RestrictedEmoji-695.tgs",
+    "assets/emoji/RestrictedEmoji-726.tgs"
+  ],
+  "tgs": {
+    "assets/emoji/RestrictedEmoji-109.tgs": {
+      "sha256": "df1cc2b7980216a9f05a0688f349697fc36bd9860ee5f6feb668d5934dc53e3a",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/107 🤡 Clown Face (@pototsky_a)/🤡.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-111.tgs": {
+      "sha256": "6cab4928857eb4b6ba943460e3aa53ad650b100932cc709925d8524082742ded",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/109 👻 Ghost (@visvoid)/👻.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-167.tgs": {
+      "sha256": "655976b747655d0fddf9d2aa60acf885128ad42a6e09170d9529ad3cfe01d8b0",
+      "source": "Gifts and Emoji/APPLE EMOJI/2) РУКИ/39 ✍️ Writing Hand (@krosspodnos)/✍️.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-222.tgs": {
+      "sha256": "c425c01cd5048a207378c6107d2be9e051a88e9f13c3ef83171fc18906961f1a",
+      "source": "Gifts and Emoji/APPLE EMOJI/4) ОДЕЖДА И АКСЕССУАРЫ/33 🎓 Graduation Cap (@pototsky_a)/🎓.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-228.tgs": {
+      "sha256": "48ee524bae2ab63a47d6ffadaa1bd6de6b1ab40b53ba256aa3181535ad5e1145",
+      "source": "Gifts and Emoji/APPLE EMOJI/4) ОДЕЖДА И АКСЕССУАРЫ/41 💼 Briefcase (@DolkaSan)/💼.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-387.tgs": {
+      "sha256": "18359197646f50de647d9cd2796ceb797609a06ac61277684f76a20ecf9f0d58",
+      "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/52 ⭐ Star (@pavlek)/⭐.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-484.tgs": {
+      "sha256": "d078a783f29230c74f114a8622176d20d2e520b02d10211a72e018760db06ea9",
+      "source": "Gifts and Emoji/APPLE EMOJI/8) ЗАНЯТИЯ И СПОРТ/81 🏆 Trophy (Aleks_Shy) /🏆.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-517.tgs": {
+      "sha256": "6f53e8f889cce00153ab91303c688405b69c5f4d76df16393aa6ac07001e4f47",
+      "source": "Gifts and Emoji/APPLE EMOJI/9) ПУТЕШЕСТВИЯ И МЕСТА/45 ✈️ Airplane (alexkan86)/✈️.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-564.tgs": {
+      "sha256": "4e1df8c930d8b1dc3d70fe18d18eb8ef88f8e5c3cc740b436cc1b30b956e02c5",
+      "source": "tgs/RestrictedEmoji/565.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-567.tgs": {
+      "sha256": "b0fe51ff7b7bda8c121a8d74a2eb0daa9b94a33df814517adb201159bb29c1f0",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/43 💡 Light Bulb (@visvoid)/💡.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-569.tgs": {
+      "sha256": "eda98b2d236f54e2b93f7ed6d5f7c6c45ce50f4f99eaff193fc937858661e210",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/49 💸 Money with Wings (@visvoid)/💸.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-601.tgs": {
+      "sha256": "2998f9d9711f568b73139cd4e512113619989fc518bb78f7bc9e5217fcb07542",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/124 🔑 Key (@DolkaSan)/🔑.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-606.tgs": {
+      "sha256": "bfbdce03c27294954ddb84058c9a4d2a45ce1eae48aa934425082814b0a86f5d",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/136 🛍️ Shopping Bags (@nzh_cg)/🛍️ Shopping Bags (@nzh_cg).tgs"
+    },
+    "assets/emoji/RestrictedEmoji-634.tgs": {
+      "sha256": "22a5269fdf155f17850aa3d787e66f4430b22a92c5312e7100535b0b96d411f5",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/187 🗂️ Card Index Dividers (@zhgun)/🗂️.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-636.tgs": {
+      "sha256": "9b75c78222cd972776d7e55915a0b16a3ada1a1d1de5519db2de0e85d2835bd3",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/197 📚 Books (@lebedevanastas)/📚.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-648.tgs": {
+      "sha256": "0ab46cc1840020941d0f743ac5384b4d17519a5f72d05d95d3f071299fc879ff",
+      "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/1 ❤️Red Heart (@ValerieFortuna)/❤️.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-689.tgs": {
+      "sha256": "4b2f1feb0f56463146306d5c9df18a0e00e7e1bebf743d1344b4870e8a82d918",
+      "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/94 ❗ Red Exclamation Mark (@syrreel)/❗.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-695.tgs": {
+      "sha256": "88f8e740eae8690cdedaf2c2800b0a2cc26c6ade2da4ff372004e6bc4dc95276",
+      "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/109 ✅ Check Mark Button (@hello_yana)/✅ static.tgs"
+    },
+    "assets/emoji/RestrictedEmoji-726.tgs": {
+      "sha256": "2837888077aa87bb314fe4b8d1b300b680f8a5f1eb5089348b244fbd49b21085",
+      "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/265 💬 Speech Balloon (@syrreel)/💬.tgs"
+    }
+  }
+}

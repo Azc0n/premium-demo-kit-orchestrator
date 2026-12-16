@@ -1,0 +1,15 @@
+{
+  "_comment": "iOS, ESTIMATES from the current 13.2 layouts (no screenshots of Settings/Privacy/profile in pipeline/samples): old-clip px × 402/720 where the control still sits where it was, adjusted for the 13.2 Settings card order, the expanded-photo profile (status at the bottom-left of the 402-pt photo, glass buttons under it) and the chat laid out against the 603-pt crop line. The autopilot rewrites this file from the real control positions and actual touch times of the take.",
+  "_estimates": true,
+  "screen_width_pt": 402,
+  "taps": [
+    {"t": 1.3, "x": 201, "y": 286, "kind": "tap", "_what": "Settings → 'Privacy and Security' row after the 330-pt scroll (old 360,512 px)"},
+    {"t": 2.967, "x": 201, "y": 470, "kind": "tap", "_what": "Privacy and Security → 'Last Seen' row (2nd row of PRIVACY; old 360,855 px)"},
+    {"t": 4.367, "x": 201, "y": 262, "kind": "tap", "_what": "Last Seen → 'Nobody' radio row (old 360,470 px)"},
+    {"t": 6.1, "x": 362, "y": 418, "kind": "tap", "_what": "'Hide Read Time' switch after the 140-pt scroll (old 615,748 px → switch centre ≈ 362 pt)"},
+    {"t": 9.133, "x": 175, "y": 372, "kind": "tap", "_what": "'when?' pill after 'last seen recently' at the bottom-left of the expanded photo (old 328,812 px in a taller header)"},
+    {"t": 11.3, "x": 50, "y": 442, "kind": "tap", "_what": "'Message' glass button, first of five under the photo (old 88,918 px)"},
+    {"t": 12.1, "x": 262, "y": 319, "kind": "press", "hold": 0.9, "_what": "long press on the outgoing bubble 'Need our lecture notes?' (old 470,572 px); the real gesture starts at 12.65 so the menu opens at 13.0"},
+    {"t": 14.633, "x": 92, "y": 478, "kind": "tap", "_what": "tap on the blurred background outside the menu, lower-left (old 165,856 px)"}
+  ]
+}

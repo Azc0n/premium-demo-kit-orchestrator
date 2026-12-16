@@ -1,0 +1,322 @@
+{
+  "dependencies": {
+    "pipeline/review7/android_polish/render.py": "cea90bdda87447e1630bd002a1a1369ee28c9b6cf75583beacb5fd271af640cc",
+    "pipeline/review7/android_polish/edits.py": "e264ce2904107e82fb8dce05a56e51ff6e20c5517dd1ceb53c743abc9ab34482",
+    "pipeline/current/android_render.py": "9ef123002258ea26640de210c5425d2ef21ae157a87e7061d9189a702215e35b",
+    "pipeline/review5-android/finish.py": "b2b9d0bd25bd53d579433af8ab7edb1e3de784eab39f40a0ebddd8ca7f15576e",
+    "pipeline/review5-android/post/saved6.py": "68231d5da5105d364ba30053c102c8b8ecfe0fc54befc8167f1b683b64a378db",
+    "pipeline/review5-android/post/popups6.py": "658865df98ac98aa0e7b9b28062eb2822811dec3adee7fd43a7a34c50f76337c",
+    "pipeline/bin/ffprobe": "4d2b3075c9eba6c75f9c35b5453e80a4d34ff9118e7eacd1681f9457fd5c38e1",
+    "pipeline/review7/android_polish/away.py": "26badec6b3f2e289fbcc9935a135c0b81fd60b7f7b5efec811b666dd7d43e236"
+  },
+  "scenes": {
+    "ai_compose": {
+      "input": ".local/current-takes/Android/ai_compose/ai_compose.android.en.cut.mov",
+      "frames": 720,
+      "batch": "look_glass_ai",
+      "captureScale": 6.0,
+      "taps": [
+        {
+          "t": 2.94,
+          "x": 29,
+          "y": 533.3,
+          "kind": "tap"
+        },
+        {
+          "t": 4.28,
+          "x": 110.5,
+          "y": 235.2,
+          "kind": "tap"
+        },
+        {
+          "t": 8.16,
+          "x": 360,
+          "y": 560,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/ai_compose/profile.android.json": "05e140157b7a87055ef71f61f50dc2f32977d12d6c9405bcc730010c2be5d2c0",
+        "pipeline/review7/android_polish/profiles/ai_compose/script.json": "344d15b2b5b83dac06c3092d767bd79b725ada4d53f64ed107e9a17a90a0ec56",
+        ".local/current-takes/Android/ai_compose/ai_compose.android.en.cut.mov": "4aba2d84b01145289cab903f43916d53a408f2e27c98dea85294979c09af80e2"
+      },
+      "sha256": "5482dcbb98ae88255705c8011b4f48cac4570803ea160b264f6cc9e8de64d2c7"
+    },
+    "animated_emoji": {
+      "input": ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.cut.mov",
+      "frames": 450,
+      "batch": "fresh-20261214-203016-5588",
+      "captureScale": 6,
+      "taps": [
+        {
+          "t": 2.383,
+          "x": 32,
+          "y": 280,
+          "kind": "tap"
+        },
+        {
+          "t": 3.017,
+          "x": 29.5,
+          "y": 402.5,
+          "kind": "tap"
+        },
+        {
+          "t": 3.83,
+          "x": 191,
+          "y": 329,
+          "kind": "tap"
+        },
+        {
+          "t": 4.87,
+          "x": 372.5,
+          "y": 443.5,
+          "kind": "tap"
+        },
+        {
+          "t": 5.62,
+          "x": 373,
+          "y": 280,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/animated_emoji/profile.android.json": "07dc1f29fb5d58d1d437f835b2a0461a0bd157529d2e3909b9622c98b7a0a6e4",
+        "pipeline/review7/android_polish/profiles/animated_emoji/script.json": "9137ce159f89324c6622484d5d5c482d29bd083f7ece3b3c89f4f4f86794bda6",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.cut.mov": "308c09d2cfd569176c1f0ba77a47e4c4be1f1d0314c687e77783498e1dfeba76",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.raw.webm": "db82229995a969486cbb4001358611c35664cb2ffc9f6a89d223e1ab8dec7961",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.take.json": "1d91deb659b274d3d18f39d8226e0d07bb0096bdeb53fe7e86fcde05ceeda4d2",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.picks.json": "b0e647de7dd3164af6c7038afd707c25db09a6063fe971c0587eeacb1cdb2e7d",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.taps.json": "18089090c5137f10526095f74ecb92b857c6ed92497b855bd2480322b7aab001",
+        ".local/review7/android_polish/animated_emoji/animated_emoji.android.en.log": "2fefb980d464166727623dbb4b200e8110dc1275236d949c50f5b7a02194e417"
+      },
+      "sha256": "d8fbb0e12021027f1411deaf01ec99f143c529501e2e375e66f9a41bc7ef2459"
+    },
+    "animated_userpics": {
+      "input": ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.cut.mov",
+      "frames": 480,
+      "batch": "fresh-20261214-203016-5588",
+      "captureScale": 7,
+      "taps": [
+        {
+          "t": 1.708,
+          "x": 71,
+          "y": 376.7,
+          "kind": "tap"
+        },
+        {
+          "t": 3.75,
+          "x": 81,
+          "y": 108.0,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/animated_userpics/profile.android.json": "22a8a82577973642df8bb3db7a29b0175a64c7ed4eb484b518167ac1710ebf33",
+        "pipeline/review7/android_polish/profiles/animated_userpics/script.json": "cc705b8736b9b6033f67a734cf7ea3d7e34ea0ea8afb6cfd7d724d076ca57f02",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.cut.mov": "751286b1df569b43cc88e21cd7a6fee2cb8c6f818bd471ec342304237ecec458",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.raw.webm": "0106aae174f803a26a196fbc02b420e451afe65f98e9a3e4f41cfb25e745e31e",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.take.json": "373a521b9677103b1e0cb6dc5688590c670c921813a80a7e587603eb9e8c4dbc",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.picks.json": "3ce7021aa28bd03d2b98e8efb22b9512abde92a16d5d3f0e1421285155dad3bb",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.taps.json": "5ab548a129cdc9ab09a7255d1ef6c9471489b8038d96e662535e7ae207986dbb",
+        ".local/review7/android_polish/animated_userpics/animated_userpics.android.en.log": "7883fdf582c80969c113f5a4b3d2017d6e979dc848dc3eafbe5e890ecf54e073"
+      },
+      "sha256": "96b8e5a9f10cd46cecbe59b766d9a1f407509925de71876c00a735e7b35b816a"
+    },
+    "gifts": {
+      "input": ".local/current-takes/Android/gifts/gifts.android.en.cut.mov",
+      "frames": 690,
+      "batch": "a6gift",
+      "captureScale": 7.0,
+      "taps": [
+        {
+          "t": 2.663,
+          "x": 201,
+          "y": 516,
+          "kind": "tap"
+        },
+        {
+          "t": 3.365,
+          "x": 201,
+          "y": 567,
+          "kind": "tap"
+        },
+        {
+          "t": 3.975,
+          "x": 201,
+          "y": 567,
+          "kind": "tap"
+        },
+        {
+          "t": 9.05,
+          "x": 330,
+          "y": 359.3,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/gifts/profile.android.json": "d87ba14a7c3f096b1b87ccfa95391c18d93aedcd8668b835a6a5817cb8de340b",
+        "pipeline/review7/android_polish/profiles/gifts/script.android.json": "58e4958e5b4ef3d534e94183748da433a41ad1d4b2d6b9e8681f97ebbd34ed8a",
+        ".local/current-takes/Android/gifts/gifts.android.en.cut.mov": "b9aa0a31907d21b4a838d5f39582f5851cff79bc6a2489c31870aecbaa3c010d",
+        ".local/current-takes/Android/gifts/gifts.android.en.raw.webm": "94d3868d7290d7587a9307eb43f1d29bf047802e0c95e95bef125bf11b740b17"
+      },
+      "sha256": "c780ba831a0ce700214ce206adbfa2c85974587be086224d5ad16a9c03cbad8d"
+    },
+    "infinite_reactions": {
+      "input": ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.cut.mov",
+      "frames": 720,
+      "batch": "fresh-20261214-204653-5588",
+      "captureScale": 5,
+      "taps": [
+        {
+          "t": 1.833,
+          "x": 195.7,
+          "y": 292.5,
+          "kind": "tap"
+        },
+        {
+          "t": 3,
+          "x": 260,
+          "y": 154.3,
+          "kind": "drag",
+          "duration": 0.85,
+          "to": [
+            180,
+            154.3
+          ],
+          "easing": "easeInOutQuad"
+        },
+        {
+          "t": 7.167,
+          "x": 151.8,
+          "y": 154.8,
+          "kind": "press",
+          "hold": 1.11
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/infinite_reactions/profile.android.json": "41a2a8273f38553ad1bd3c5deb70b52744495b3c51dc5792c74ca6376e78f22d",
+        "pipeline/review7/android_polish/profiles/infinite_reactions/script.android.json": "339f164fc73b393c09c9d8d52bf01a51a848403276cffc91c8a17fa83c075d20",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.cut.mov": "f98f4adbd2c054b841a79a71f5d77d36f14ebf911248e44cb7c7ec804c4e1a98",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.raw.webm": "1d7da777ce3ce4ef8735b2780126993117538de2d7beeeeaea6dbff5b07cdcb8",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.take.json": "8a45b976b6f5eea6355721acc222b4e701347d7d450a0523b85de510faaa36d2",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.picks.json": "7656bbdb56046a7c79ec524d40e1c80cf2501deb82de287f4bf438bedc4ba84c",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.taps.json": "8628e04f6da1cf8368ca3c90c4ce037c1f04eda0416d2414d063139ec796fc63",
+        ".local/review7/android_polish/infinite_reactions/infinite_reactions.android.en.log": "06f0423f9b7532294371579365e670810254263b5324f8fbb8ecc9f80cf2745c"
+      },
+      "sha256": "0cb9e26d81af6be0b4ff3d15a228019e83a8a1802412bd391889427931042cf8"
+    },
+    "saved_tags": {
+      "input": ".local/review7/android_polish/saved_tags/saved_tags.android.en.cut.mov",
+      "frames": 601,
+      "batch": "fresh-20261214-203016-5588",
+      "captureScale": 6,
+      "taps": [
+        {
+          "t": 1.017,
+          "x": 201,
+          "y": 143.2,
+          "kind": "tap"
+        },
+        {
+          "t": 1.967,
+          "x": 241.7,
+          "y": 570.8,
+          "kind": "tap"
+        },
+        {
+          "t": 3.517,
+          "x": 188,
+          "y": 265,
+          "kind": "tap"
+        },
+        {
+          "t": 4.517,
+          "x": 335,
+          "y": 80,
+          "kind": "tap"
+        },
+        {
+          "t": 6.517,
+          "x": 223.7,
+          "y": 124,
+          "kind": "tap"
+        },
+        {
+          "t": 8.017,
+          "x": 223.7,
+          "y": 124,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/saved_tags/profile.android.json": "29f07ef3b31e5328fa84791a9142011e862fb564e6eee85de58793c1bfa55f15",
+        "pipeline/review7/android_polish/profiles/saved_tags/script.android.json": "6b2886e45c2cde4b2ba9dcc662eada660565bd4969bc99607a5b1a7e350a22b0",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.cut.mov": "144dcab4794a2c531a4216b551564ebd76acd163d9d2b2952e7893b792897cdf",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.raw.webm": "f76a00545cad8bd860431dee0990b3021629bd96bb35ac9b5f7d8960dc3482b7",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.take.json": "607e359eaf35566d7873b41b6a9096e26c08579db31d2d9b28a2af1e2cdcdfa4",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.picks.json": "520c8383daa3cdae48dea4c50adf952e093e9b4668ded466c8d134f73caad807",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.taps.json": "ef585c938a9706736d4c8a2624471abc7db06356d2fbf8e7f018ef2061b4daa8",
+        ".local/review7/android_polish/saved_tags/saved_tags.android.en.log": "cfd6d5939df03a2a34f1100079a580cb5185e2bd2edb40a153fb44c7181bfbf6"
+      },
+      "sha256": "3a05a1bc5940820f95f3c6908142247fc22216bb231fc2b6242a8d26f145d4ad"
+    },
+    "voice_to_text": {
+      "input": ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.cut.mov",
+      "frames": 450,
+      "batch": "fresh-20261214-203016-5588",
+      "captureScale": 7,
+      "taps": [
+        {
+          "t": 2.333,
+          "x": 204.3,
+          "y": 492,
+          "kind": "tap"
+        },
+        {
+          "t": 4.533,
+          "x": 282,
+          "y": 521,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/voice_to_text/profile.android.json": "d6277e0bfc6cac22951aefc00e94b007b74b71b75c11106bf67b9fc6f7c67396",
+        "pipeline/review7/android_polish/profiles/voice_to_text/script.json": "a126965676a9d9b1281f305c82264934c6ffaa7221860862be099f3d99b56161",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.cut.mov": "d86f73212ebd9f2a8c451ab89bb46fd5d45141c14a91248f1f61537081705f61",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.raw.webm": "6d9eaf05f8dfe75051052c15b4379fe8803b9fad737fe2db34fd90b9db12b682",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.take.json": "50875c133d55aa5fef87cb9c7b36d72b71605aca7ce659d7aaa4a96ef5b051e1",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.picks.json": "f233c2a137182fd021c2ad630563608de0359a08c6ac33c770d0015f9052c9d3",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.taps.json": "f0c18ed47eb4d4660db0fa57b3e86db135bc5283ce01b79c80ced30083e2d365",
+        ".local/review7/android_polish/voice_to_text/voice_to_text.android.en.log": "f4c2b140aeed74811bd4acee8a92eb5aa8ca1fcf9cf9268cf4dfb39bb57c4fc3"
+      },
+      "sha256": "4fffc88446450c3858f51fab17b251227c5147b7a5e0d306e80b6f20602f1a88"
+    },
+    "away_message": {
+      "input": ".local/current-takes/Android/away_message/away_message.android.en.cut.mov",
+      "frames": 270,
+      "batch": "a6bakery2",
+      "captureScale": 7.0,
+      "taps": [
+        {
+          "t": 0.45,
+          "x": 179,
+          "y": 572.3,
+          "kind": "tap"
+        },
+        {
+          "t": 1.517,
+          "x": 373,
+          "y": 572,
+          "kind": "tap"
+        }
+      ],
+      "sources": {
+        "pipeline/review7/android_polish/profiles/away_message/profile.android.json": "54bfff24e13ba22855925bd23d1d78ec5e076aa3d3ad6fed099abbe17d32c994",
+        "pipeline/review7/android_polish/profiles/away_message/script.json": "423bd1d90bd6a2a63f6e59967707b1bcac5898a9482a25f0652a2db9d29f50cc",
+        ".local/current-takes/Android/away_message/away_message.android.en.cut.mov": "270932b2b44a3d9bd4a7a4a76fcd749fedf5e89e47b55a5981c2e6db8318d156",
+        "pipeline/review5-android/post/reply6.py": "f9b39340b2ea26b59a592981935b1433d7468fbe77bf5d3e3887b643de02f894"
+      },
+      "sha256": "44e2d55091fbd07b544a19d5a70fc278e4a4fc67fa963236c636cf3e79432d61"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "screen_width_pt": 402,
+  "screen_height_pt": 874,
+  "density": 3,
+  "timeScale": 5,
+  "feature": "profile_badge",
+  "taps": [
+    {
+      "t": 0.4997,
+      "x": 29,
+      "y": 80,
+      "kind": "tap"
+    },
+    {
+      "t": 1.95,
+      "x": 201,
+      "y": 376.8,
+      "kind": "tap"
+    }
+  ],
+  "_note": "tap 0 (nav.back): t moved one frame later than the logged touch-down (0.483 -> 0.5), so the ring lands on the frame the pop starts (f30); at the logged time the ring's landing frame sat still on a still screen and read as a hold to verify (f29: 30|10|10028), an overlay artefact (the intermediate has 0 holds). The logged touches: .taps.logged.json"
+}

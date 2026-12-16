@@ -1,0 +1,75 @@
+{
+  "_comment": "message_privacy_legacy, Android take A: Stealth Duck (Premium, emoji status) on the 13.2 Settings tab → Privacy and Security → Messages → My Contacts and Premium users. Schema: tmessages-beta-private PromoDemoProfile/PromoDemoSeeder (debug.tg.promo_demo=<this folder>). Real keys only; unsupported needs are in _needs and carry a leading underscore where they stand.",
+  "script": "script.android.json",
+  "_script": "skeptic: the generic runner (PromoDemoScript, docs/promo-demos-android.md 'Generic script autopilot') replaces the invented autopilot.scenarios targets (settings.row:3, privacy.row:messages, privacyControl.row:myContacts, commands openChat/back/logGeometry-variant)",
+  "_needs": [
+    "\"me.emojiStatus\" (and contacts' emojiStatus) with an animated TGS: stage un-gzipped with a TL_photoPathSize thumb, register in AnimatedEmojiDrawable.getDocumentFetcher(0).putDocuments, set user.emoji_status = TL_emojiStatus(document_id) (PromoDemoSeeder.newUser :176-200, customEmoji() :569-617 handles webp only today; ~50 lines)",
+    "\"privacy\" block answered by a new PromoDemoPrivacy.respond wired next to PromoDemoQuote.respond in PromoDemo.handleRequest (:273): TL_account_getPrivacy per key, getGlobalPrivacySettings, getAccountTTL, messages.getDefaultHistoryTTL, contacts.getBlocked (count 9), account.getPassword (no password), account.getAuthorizations (4), setGlobalPrivacySettings → boolTrue (~120 lines). Without it every Privacy row shows the loading shimmer and is not clickable (PrivacySettingsActivity.java:1039-1053, 1095-1190)",
+    "\"mainconfig\" passthrough in PromoDemoSeeder.writeEarlyPreferences (:81): starsPaidMessagesAvailable=false hides the third 'Charge for Messages' row (PrivacyControlActivity.java:1544; default true at MessagesController.java:1741) — user decision 6 (~8 lines)",
+    "\"emojiStatusFrozen\": the status drawable holds its first frame (loop seam)",
+    "assets/stealth-duck.jpg and assets/duck-graduate.tgs must come from the user (plan.md §4)",
+    "runner fixes listed in script.android.json _needs (open settings → SettingsActivity; ★ label match)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "device-setup.sh sets the emulator clock and the frozen status-bar time (10:30) to this",
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "_comment": "'Blue' = the built-in light (day) theme; the chat wallpaper is the default slug 'd' with the bundled default_pattern.svg",
+    "base": "Blue"
+  },
+  "capture": {
+    "_comment": "slow-motion capture, sped up with real frames only (record.py / takes.py)",
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "_liquidGlass": "as the QR/quote clips (glass action bar); user decision 11 — set false for the 13.2 default look",
+  "startTab": "settings",
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "88806006659",
+    "avatarPath": "assets/stealth-duck.jpg",
+    "premium": true,
+    "isOnline": true,
+    "_emojiStatus": "duck-graduate"
+  },
+  "customEmoji": {
+    "_comment": "TGS support is in _needs (today: static webp only)",
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "_emojiStatusFrozen": true,
+  "_mainconfig": {
+    "starsPaidMessagesAvailable": false
+  },
+  "_privacy": {
+    "phoneNumber": "nobody",
+    "lastSeen": "nobody",
+    "profilePhotos": "everybody",
+    "forwards": "nobody",
+    "calls": "nobody",
+    "p2p": "contacts",
+    "voiceMessages": "everybody",
+    "messages": "everybody",
+    "birthday": "contacts",
+    "gifts": "everybody",
+    "bio": "everybody",
+    "music": "everybody",
+    "groups": "contacts",
+    "archiveAndMute": false,
+    "accountTtlDays": 180,
+    "autoDeleteMessages": 0,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false,
+    "_note": "PRIVACY_RULES_TYPE_* keys of ContactsController; 'messages' = TL_globalPrivacySettings.new_noncontact_peers_require_premium=false (reset before every take); Devices 4 as the old Android clip"
+  },
+  "contacts": [],
+  "starsPaidMessagesAvailable": false
+}

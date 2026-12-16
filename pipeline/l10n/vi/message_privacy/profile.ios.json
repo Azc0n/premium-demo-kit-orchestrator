@@ -1,0 +1,99 @@
+{
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Bạn có đến ăn tối không?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mẹ đang hỏi kìa"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Alo??"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Nhìn mấy quả cam này xem"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Mới mua ngoài chợ về"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Mai mình mang qua một ít nhé"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Chốt nhé?"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Cảm ơn nhiều lắm"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "Mùa hè này nhé, mình hứa đấy!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true
+}

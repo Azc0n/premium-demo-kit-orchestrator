@@ -1,0 +1,213 @@
+{
+  "feature": "todo",
+  "region": "top",
+  "duration": 10.0,
+  "theme": "light",
+  "language": "de",
+  "start": {
+    "screen": "chat",
+    "peer": "John's Surprise Party"
+  },
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "dustServiceMessages": true,
+  "stillBackground": true,
+  "sheetTopInset": 7,
+  "dustSpeed": 1.6,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). The old 10.000 s timeline (storyboard, plan §3); a finger beat's t = its first changed frame. The attachment sheet is laid out inside the 603 pt top window (sheetInCrop); Checklist is visible in the 7-tab glass bar without a scroll (plan §1), so the old bar scroll and its magnifier are dropped (decision 4); the five ticks are remote (remoteTodoCompletion); the loop is the real dust of the checklist and its five pills (clearChat dust + dustServiceMessages, decision 5). The party sticker is driven: frame 0 at -0.5 s (phase 30 at t0) and frame 31 at 8.2 s while it is off screen (phase 30 again at 10.0; 106 frames). sheetTopInset 7: the card rests ≈ 80 pt (its top is the inset + ≈ 73 pt) from the top (the old clip's tall sheet; the app's quarter of the screen leaves only two task rows above the tab bar). dustSpeed 2 and the deletion at 8.35 s: the app's dust grains live 2.1 s after the sweep. freezeHistory at 8.25 s: the history under a snapshot of itself until the dust starts (the deletion blocks the main thread ≈ 70 ms while the emoji move).",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.517,
+      "action": "tap",
+      "target": "composer.attach",
+      "note": "#31: the sheet comes up"
+    },
+    {
+      "t": 1.317,
+      "action": "tap",
+      "target": "sheet.button:Aufgabe",
+      "note": "#79: the gallery turns into New Checklist"
+    },
+    {
+      "t": 1.85,
+      "action": "type",
+      "target": "todo.title",
+      "text": "Überraschungsparty",
+      "rollIn": true,
+      "stagger": 0.025,
+      "note": "V5: earlier typing kills 15f dead lag"
+    },
+    {
+      "t": 2.15,
+      "action": "type",
+      "target": "todo.item[0]",
+      "text": "Cake",
+      "rollIn": true,
+      "stagger": 0.015
+    },
+    {
+      "t": 2.33,
+      "action": "type",
+      "target": "todo.item[1]",
+      "text": "Decorations",
+      "rollIn": true,
+      "stagger": 0.015
+    },
+    {
+      "t": 2.51,
+      "action": "type",
+      "target": "todo.item[2]",
+      "text": "Snacks",
+      "rollIn": true,
+      "stagger": 0.015
+    },
+    {
+      "t": 2.69,
+      "action": "type",
+      "target": "todo.item[3]",
+      "text": "Drinks",
+      "rollIn": true,
+      "stagger": 0.015
+    },
+    {
+      "t": 2.87,
+      "action": "type",
+      "target": "todo.item[4]",
+      "text": "Music",
+      "rollIn": true,
+      "stagger": 0.015
+    },
+    {
+      "t": 3.92,
+      "action": "tap",
+      "target": "todo.done",
+      "note": "V5.1: shifted -0.10s to eliminate f241 hold and close +6f lag"
+    },
+    {
+      "t": 4.18,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.5,
+      "action": "command",
+      "name": "remoteTodoCompletion",
+      "params": {
+        "itemId": 1,
+        "by": "Jennie"
+      },
+      "hidden": true,
+      "note": "#330"
+    },
+    {
+      "t": 6.0,
+      "action": "command",
+      "name": "remoteTodoCompletion",
+      "params": {
+        "itemId": 2,
+        "by": "James"
+      },
+      "hidden": true,
+      "note": "#360"
+    },
+    {
+      "t": 6.5,
+      "action": "command",
+      "name": "remoteTodoCompletion",
+      "params": {
+        "itemId": 3,
+        "by": "Roberto"
+      },
+      "hidden": true,
+      "note": "#390"
+    },
+    {
+      "t": 7.0,
+      "action": "command",
+      "name": "remoteTodoCompletion",
+      "params": {
+        "itemId": 4,
+        "by": "Jennie"
+      },
+      "hidden": true,
+      "note": "#420"
+    },
+    {
+      "t": 7.5,
+      "action": "command",
+      "name": "remoteTodoCompletion",
+      "params": {
+        "itemId": 5,
+        "by": "Emma Torreaux"
+      },
+      "hidden": true,
+      "note": "#450"
+    },
+    {
+      "t": 8.2,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 31
+      },
+      "hidden": true,
+      "note": "off screen: phase (28 + 108) mod 106 = 30 at 10.0, as at t0",
+      "_stage2": "row 6: F = (30 - round((9.983 - 8.2) x 60) + 2) mod 106 = 31 (the +2: the take's measured end lag) — the captured f599 shows f0's pose, so the forced seam copy holds one frame and skips none (28 skipped 3 phases)"
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "freezeHistory",
+      "hidden": true,
+      "note": "V5: aligned dust hold with REF"
+    },
+    {
+      "t": 9.05,
+      "action": "command",
+      "name": "clearChat",
+      "params": {
+        "dust": true
+      },
+      "hidden": true,
+      "note": "≈#502 (old #541): dust (2x faster: the app's grains live 2.1 s), the history slides back; clear before the loop point",
+      "_stage2": "DECISIONS 41: the dust starts ~f541 (old f541; was f505): the deletion + the pills' dust snapshots (83 ms with their plates drawn) put the start ~6 frames after the beat (take td_ios_s2_1: beat 8.933 -> dust f546); at dustSpeed 3 the cloud clears by ~f588 (old: last trace f592)"
+    },
+    {
+      "t": 9.98,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 10.5,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

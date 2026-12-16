@@ -1,0 +1,147 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "script": "script.C.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "dialogOrder": [
+    "Emma Torreaux",
+    "Roberto"
+  ],
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "합리적인 가격의 빈티지 스타일",
+        "text": "온라인과 브루클린 매장에서 빈티지 디자이너 의류를 매입·판매합니다.",
+        "stickerPath": "assets/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#89FBDB",
+          "#98A3EC",
+          "#99EAFF",
+          "#B4B3FD"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": []
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "배달 가능해요!",
+        "text": "2023년 “런던 최고의 맛집” 선정! 시그니처 피자를 배달과 포장으로 만나보세요.",
+        "stickerPath": "assets/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#EDE271",
+          "#EAA967",
+          "#EFBDA9",
+          "#F7F09A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "pinched"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "컴퓨터 및 스마트폰 수리",
+        "text": "깨진 화면, 블랙 스크린, 블루 스크린까지 모두 합리적인 가격에 수리해 드립니다!",
+        "stickerPath": "assets/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#A6D2AC",
+          "#D6E198",
+          "#84C8BC",
+          "#C0DF8A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "wrench"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "금요일 약속 그대로지?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "사진 보냈어요 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "statusBarIcons": "dark",
+  "languageFile": "lang.xml"
+}

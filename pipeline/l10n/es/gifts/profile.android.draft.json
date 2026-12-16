@@ -1,0 +1,66 @@
+{
+  "appLanguage": "es",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "profile",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "888992911",
+    "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "¡Me encantaron los nuevos coleccionables de tu perfil!",
+          "time": "10:29 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "¡Gracias! Mira mi set Indigo 🎁",
+          "time": "10:30:30 PM",
+          "read": true
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/roberto.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Te envié un Papakha 🎩",
+          "time": "10:12 PM",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "script": "script.json",
+  "languageFile": "lang.xml"
+}

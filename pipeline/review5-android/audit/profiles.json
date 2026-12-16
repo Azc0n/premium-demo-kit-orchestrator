@@ -1,0 +1,574 @@
+{
+  "advanced_chat_management": {
+    "take": "ac19",
+    "apk": [
+      "v19"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "3620d7d59ab33ebdbfc73d7ff7ec72afa1436ba1bbcf75e11d3daad4457052b6",
+      "script.json": "a5c70dce8e4a7db568d517a16be558b7f6b34c128cc6ab3116ecad35b2cbb208"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "3620d7d59ab33ebdbfc73d7ff7ec72afa1436ba1bbcf75e11d3daad4457052b6",
+      "script.json": "a5c70dce8e4a7db568d517a16be558b7f6b34c128cc6ab3116ecad35b2cbb208"
+    }
+  },
+  "ai_compose": {
+    "take": "join29",
+    "apk": [
+      "v26",
+      "v29"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "ee4bb257e2ab8f8707768554d87af52eb77de334e62b7950dac755746174bf0d",
+      "script.json": "b237b23e7e1eb05fef1f1ee817cb301fff4133895c32a894e72cbc1a51734ccd"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "ee4bb257e2ab8f8707768554d87af52eb77de334e62b7950dac755746174bf0d",
+      "script.json": "b237b23e7e1eb05fef1f1ee817cb301fff4133895c32a894e72cbc1a51734ccd"
+    }
+  },
+  "animated_emoji": {
+    "take": "spin30",
+    "apk": [
+      "v30"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "38e976a5735740c14774913ffbd2df2c861452375ee5af5cd7ae7e3f23e2b304",
+      "script.json": "7554ba38a83d6d20acdbe9b9cef419799973e28d65d98248dc80a31f2a3500c9"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "38e976a5735740c14774913ffbd2df2c861452375ee5af5cd7ae7e3f23e2b304",
+      "script.json": "7554ba38a83d6d20acdbe9b9cef419799973e28d65d98248dc80a31f2a3500c9"
+    }
+  },
+  "animated_userpics": {
+    "take": "av28",
+    "apk": [
+      "v28"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "28ecf127675acf11f9f17521788ed31bc7b0f1fb430c6daa600cafc56188f396",
+      "script.json": "b5fdaeb97f1c5df5e24dd5087fa8a4f081ed18cb2fcb1423561bdfeb0b6eace7"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "28ecf127675acf11f9f17521788ed31bc7b0f1fb430c6daa600cafc56188f396",
+      "script.json": "b5fdaeb97f1c5df5e24dd5087fa8a4f081ed18cb2fcb1423561bdfeb0b6eace7"
+    }
+  },
+  "away_message": {
+    "take": "greeting20",
+    "apk": [
+      "v20"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "2af7d6938b930b99c43ad5c8a37d8e2efc9831e98bd11af7d88578b586ebb4b0",
+      "script.json": "7a14fdd3157a544d33ad6c8e712a69275b09e2e14391f917c4c748677484c787"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "2af7d6938b930b99c43ad5c8a37d8e2efc9831e98bd11af7d88578b586ebb4b0",
+      "script.json": "7a14fdd3157a544d33ad6c8e712a69275b09e2e14391f917c4c748677484c787"
+    }
+  },
+  "business_bots": {
+    "take": "bot27",
+    "apk": [
+      "v27"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "6080eb270014692bac421effc8291f44fdb0ad8545c87fa1d32b2e789ccae895",
+      "script.json": "a47687b5e996a069e2272abfacf00f1c9c29269c16558bf8d7554b7513f52410"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "6080eb270014692bac421effc8291f44fdb0ad8545c87fa1d32b2e789ccae895",
+      "script.json": "a47687b5e996a069e2272abfacf00f1c9c29269c16558bf8d7554b7513f52410"
+    }
+  },
+  "business_hours": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      4.0
+    ],
+    "configurations": {
+      "profile.android.json": "1d61c10e448886f3c0dfa671c26344926bc30ed2bcfbfc40db9e0e669a70aa9b",
+      "script.json": "374681c3451a6caf8c064c931b97c6f63d6e5789eb1ed01f04d278c249f1fe2e"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "1d61c10e448886f3c0dfa671c26344926bc30ed2bcfbfc40db9e0e669a70aa9b",
+      "script.json": "374681c3451a6caf8c064c931b97c6f63d6e5789eb1ed01f04d278c249f1fe2e"
+    }
+  },
+  "business_intro": {
+    "take": "intro32",
+    "apk": [
+      "v32"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "c5290936e72d9d5efaf1530d2e64ab1e91ac5a2e6cb402f813cfd7110e9e2c36",
+      "script.json": "af0a0418100bad85f49bd1f4e0b43b2e851be1d651872f80565262d37286e1b8"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "c5290936e72d9d5efaf1530d2e64ab1e91ac5a2e6cb402f813cfd7110e9e2c36",
+      "script.json": "af0a0418100bad85f49bd1f4e0b43b2e851be1d651872f80565262d37286e1b8"
+    }
+  },
+  "business_links": {
+    "take": "link25",
+    "apk": [
+      "v25"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "87a2146648367d72cffdd30dd3321fc1ecd755b8f51a547cdbd8a483bd40f88a",
+      "script.json": "dea6c9bfb9ee4034537139ebb9dd3433710ff8f2a0a226480c087c91ad4ad93b"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "87a2146648367d72cffdd30dd3321fc1ecd755b8f51a547cdbd8a483bd40f88a",
+      "script.json": "dea6c9bfb9ee4034537139ebb9dd3433710ff8f2a0a226480c087c91ad4ad93b"
+    }
+  },
+  "business_location": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      4.0
+    ],
+    "configurations": {
+      "profile.android.json": "8ad2a0f1cb076162784e7b7024154e71afed238e4c745e920ed8a1b086d5e3ff",
+      "script.json": "66ddf485a8696795b02a9e11babeb1cb54c718cee56981deef44fc46cdc73335"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "8ad2a0f1cb076162784e7b7024154e71afed238e4c745e920ed8a1b086d5e3ff",
+      "script.json": "66ddf485a8696795b02a9e11babeb1cb54c718cee56981deef44fc46cdc73335"
+    }
+  },
+  "effects": {
+    "source": "review5",
+    "take": "party33b",
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "b65ae24e694fee5c79a771f65ad66259c9b9bcb065857471a3e40e04fe8b0e9f",
+      "script.json": "7e0ad0c926193bf7da5894cac966847939074b3df063422734874268d384ed82"
+    },
+    "apk": [
+      "v33"
+    ],
+    "portableConfigurations": {
+      "profile.android.json": "b65ae24e694fee5c79a771f65ad66259c9b9bcb065857471a3e40e04fe8b0e9f",
+      "script.json": "7e0ad0c926193bf7da5894cac966847939074b3df063422734874268d384ed82"
+    }
+  },
+  "emoji_status": {
+    "take": "es28",
+    "apk": [
+      "v28"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "3ad5e32e96bc2f73fe1960123ebb00811d3695029efe7e61e7e6225f3ed2a274",
+      "script.android.json": "4dea7a2972a4a06d1d48843dbbb3bd335b8f4a693d83f0ffa74ab94f8a06db0c"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "3ad5e32e96bc2f73fe1960123ebb00811d3695029efe7e61e7e6225f3ed2a274",
+      "script.android.json": "4dea7a2972a4a06d1d48843dbbb3bd335b8f4a693d83f0ffa74ab94f8a06db0c"
+    }
+  },
+  "faster_download": {
+    "source": "review5",
+    "take": "fast34b",
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "b29033f15a0cd2298c6ced0811b8eeac0ca509bd5dcce90584e90b206c55dd53",
+      "script.json": "29b26834a126b85f346afd398be73a34ed64581ca689d8c6a9decea25a8873e5"
+    },
+    "apk": [
+      "v34"
+    ],
+    "portableConfigurations": {
+      "profile.android.json": "b29033f15a0cd2298c6ced0811b8eeac0ca509bd5dcce90584e90b206c55dd53",
+      "script.json": "29b26834a126b85f346afd398be73a34ed64581ca689d8c6a9decea25a8873e5"
+    }
+  },
+  "folder_tags": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      4.0
+    ],
+    "configurations": {
+      "profile.android.json": "46deb436f68d9d248739974ebf6077f26fd16dc3c851bf0b201665346634faa2",
+      "script.json": "73ea94216a0fdbd4493bca1c5bd9b18b9acaad0c5a0409776bb2736a68818fe8"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "46deb436f68d9d248739974ebf6077f26fd16dc3c851bf0b201665346634faa2",
+      "script.json": "73ea94216a0fdbd4493bca1c5bd9b18b9acaad0c5a0409776bb2736a68818fe8"
+    }
+  },
+  "gifts": {
+    "take": "gift25",
+    "apk": [
+      "v25"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "1ed38c0379fa53d5a021959410b56eabf99e48410f48a69f874d856d1a4d0aa3",
+      "script.android.json": "fe02d7a5eddcebef85676d31e63fde7531332f6ad12cd95e786419e386370d6d"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "1ed38c0379fa53d5a021959410b56eabf99e48410f48a69f874d856d1a4d0aa3",
+      "script.android.json": "fe02d7a5eddcebef85676d31e63fde7531332f6ad12cd95e786419e386370d6d"
+    }
+  },
+  "greeting_message": {
+    "take": "greeting20",
+    "apk": [
+      "v20"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "fa02b8a5861bbee70d2b4be62cb260712cb8a8af21c14021bd27c02be751fef2",
+      "script.json": "93dfff9a72275b37b48a5df84330c56277191d5d1d5293f19c90e9a20f8d982c"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "fa02b8a5861bbee70d2b4be62cb260712cb8a8af21c14021bd27c02be751fef2",
+      "script.json": "93dfff9a72275b37b48a5df84330c56277191d5d1d5293f19c90e9a20f8d982c"
+    }
+  },
+  "infinite_reactions": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      5
+    ],
+    "configurations": {
+      "profile.android.json": "9ff8b84c24210a004f4f71ceeda4399cc84cb315ae655dd0ea939ec30e14e0e2",
+      "script.android.json": "7818e5eafe7ed581baa3045e33870a7168ce15d187aeb3e2eb5afb7c1a274f85"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "9ff8b84c24210a004f4f71ceeda4399cc84cb315ae655dd0ea939ec30e14e0e2",
+      "script.android.json": "7818e5eafe7ed581baa3045e33870a7168ce15d187aeb3e2eb5afb7c1a274f85"
+    }
+  },
+  "last_seen": {
+    "take": "ls21",
+    "apk": [
+      "v21"
+    ],
+    "scale": [
+      6.0,
+      6.0
+    ],
+    "configurations": {
+      "profile.android.A.json": "51105326f5238aaffe1b7278a5049075fe5425c501df16b6aede204831da1775",
+      "profile.android.B.json": "0a97fc0234ddb369d84ecb18232c44e98028c00f7f2a69dcd94612a344f72bfc",
+      "script.android.A.json": "eb45ad614d0694c96bb4a46a6184438758f4286fe67524eacb4f1bcb3f9c1e3c",
+      "script.android.B.json": "60df7d18eca15be62881bea6fe36fa82e131cf26570e631dc715d041fd2827b3"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.A.json": "a42db5406fb7cdd020ac2a95002b50c70540690da8b39180574994929451fea1",
+      "profile.android.B.json": "5684a484923f7a964b7846952021a8d99dfc1f282c08a0f1a68f463f1a433206",
+      "script.android.A.json": "eb45ad614d0694c96bb4a46a6184438758f4286fe67524eacb4f1bcb3f9c1e3c",
+      "script.android.B.json": "60df7d18eca15be62881bea6fe36fa82e131cf26570e631dc715d041fd2827b3"
+    }
+  },
+  "message_privacy": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      5,
+      4.0
+    ],
+    "configurations": {
+      "profile.android.json": "223e0e205967407d55182ef20b749e06ef8e00c696b61956b33dfb5e59321a0d",
+      "profile.owner.android.json": "3a8e6ffcb4a562868b9dcd96f969c59ac7b4e1f81d1d71c924b49f4b54caeb62",
+      "script.C.json": "03f9bc5d2eea1547fc67b21c663cef9fc298c3f767e700517afe5ae45fdaa557",
+      "script.S.json": "467bddfadc3641c1ddffb62b4babe2729f1c8fa61b9cfbee1b7150bb7e602023"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "223e0e205967407d55182ef20b749e06ef8e00c696b61956b33dfb5e59321a0d",
+      "profile.owner.android.json": "3a8e6ffcb4a562868b9dcd96f969c59ac7b4e1f81d1d71c924b49f4b54caeb62",
+      "script.C.json": "03f9bc5d2eea1547fc67b21c663cef9fc298c3f767e700517afe5ae45fdaa557",
+      "script.S.json": "467bddfadc3641c1ddffb62b4babe2729f1c8fa61b9cfbee1b7150bb7e602023"
+    }
+  },
+  "message_privacy_legacy": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      5,
+      5
+    ],
+    "configurations": {
+      "profile.android.A.json": "a28220755bd29d2fcd16847f28f8e447681da36af9524cdbfb570ede9b4fc3eb",
+      "profile.android.B.json": "80536303c20c4f232a4bfee6aecb86e1b375214650894339c68a03f3140896e2",
+      "script.android.A.json": "ca5b4dd1cc96386d717b96e29a2c1f39c05753bc668f939987642aee81f79b26",
+      "script.android.B.json": "47b8375ef2bf5550ac8effd6e32b69aa39400de9039d3889567a20732e8261b8"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.A.json": "a28220755bd29d2fcd16847f28f8e447681da36af9524cdbfb570ede9b4fc3eb",
+      "profile.android.B.json": "80536303c20c4f232a4bfee6aecb86e1b375214650894339c68a03f3140896e2",
+      "script.android.A.json": "ca5b4dd1cc96386d717b96e29a2c1f39c05753bc668f939987642aee81f79b26",
+      "script.android.B.json": "47b8375ef2bf5550ac8effd6e32b69aa39400de9039d3889567a20732e8261b8"
+    }
+  },
+  "more_upload": {
+    "take": "up29",
+    "apk": [
+      "v29"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "40e60c049d4e2162ba57b5954c436300cfb76779d76007c3d3e852d7a86d9097",
+      "script.json": "0bbd3c0c263d98cded13f10b9cb47d081608e5fc08ad8ebf7927d2c796ff7733"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "40e60c049d4e2162ba57b5954c436300cfb76779d76007c3d3e852d7a86d9097",
+      "script.json": "0bbd3c0c263d98cded13f10b9cb47d081608e5fc08ad8ebf7927d2c796ff7733"
+    }
+  },
+  "no_ads": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      5.0
+    ],
+    "configurations": {
+      "profile.android.json": "ee7a017cc4f1a72d21e5f88372d7e70196268f3e2964e3880248cc63bbab2c7c",
+      "script.android.json": "a3f0ef7a911cf305c07ea0d72c1f825841b81f21216c9cba712fe04b1ab45c7d"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "7e97b6be43275126dbe9c51f4101ed383575b08dd21b88edd03aaf272fad69de",
+      "script.android.json": "a3f0ef7a911cf305c07ea0d72c1f825841b81f21216c9cba712fe04b1ab45c7d"
+    }
+  },
+  "peer_colors": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      4.0
+    ],
+    "configurations": {
+      "profile.android.json": "43bf58409668422fcad89c64a2697ca6202a7c74f2e5711cc9eed31435880ba2",
+      "script.android.json": "da800300db05da4fa5c1de1c72f90979584631d96ac8d2a29fa963b79d453210"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "43bf58409668422fcad89c64a2697ca6202a7c74f2e5711cc9eed31435880ba2",
+      "script.android.json": "da800300db05da4fa5c1de1c72f90979584631d96ac8d2a29fa963b79d453210"
+    }
+  },
+  "pm_noforwards": {
+    "source": "review5",
+    "take": "pm34b",
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "93aeb9463f6f6a98af46bf733af6f9ebc2ce9b8fbecb91f50a815d224d43d4a8",
+      "script.android.json": "08ab1d48b65f7964863ecd6a047e2aa53118714f7cfaa83c18d8a60b8a8f67f2"
+    },
+    "apk": [
+      "v34"
+    ],
+    "portableConfigurations": {
+      "profile.android.json": "93aeb9463f6f6a98af46bf733af6f9ebc2ce9b8fbecb91f50a815d224d43d4a8",
+      "script.android.json": "08ab1d48b65f7964863ecd6a047e2aa53118714f7cfaa83c18d8a60b8a8f67f2"
+    }
+  },
+  "profile_badge": {
+    "take": "fit25",
+    "apk": [
+      "v25"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "9bb8fcd2bb680b60fea0ecc56e08e17fabcbbed2404d40ac439daf6e9b1fd363",
+      "script.json": "9e58e1e7a891af2116be92b25d09acc0beb7511383a0a479a0ea95973177fd8b"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "9bb8fcd2bb680b60fea0ecc56e08e17fabcbbed2404d40ac439daf6e9b1fd363",
+      "script.json": "9e58e1e7a891af2116be92b25d09acc0beb7511383a0a479a0ea95973177fd8b"
+    }
+  },
+  "quick_replies": {
+    "take": "quick26",
+    "apk": [
+      "v26"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "ee690ae79048c5b681dd485c9077f385f5c3ec1c8e005ceacc88b2a5c70ac378",
+      "script.json": "77d3cac68698335d249bade0c2ee7af612feab2ba92af2b0a1e6dbb5cd8d6d7c"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "ee690ae79048c5b681dd485c9077f385f5c3ec1c8e005ceacc88b2a5c70ac378",
+      "script.json": "77d3cac68698335d249bade0c2ee7af612feab2ba92af2b0a1e6dbb5cd8d6d7c"
+    }
+  },
+  "rich_formatting": {
+    "source": "review5",
+    "take": "art34",
+    "scale": [
+      8.0
+    ],
+    "configurations": {
+      "profile.android.json": "35c71be8852bfd3baf3c7bb7071e116a6c6698db01a1d194ce1511ea89869253",
+      "script.android.json": "4ff311938592e25014ce1e43d3681888cc8a08c6339f9233b58e926de610f239"
+    },
+    "apk": [
+      "v34"
+    ],
+    "portableConfigurations": {
+      "profile.android.json": "35c71be8852bfd3baf3c7bb7071e116a6c6698db01a1d194ce1511ea89869253",
+      "script.android.json": "4ff311938592e25014ce1e43d3681888cc8a08c6339f9233b58e926de610f239"
+    }
+  },
+  "saved_tags": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      6
+    ],
+    "configurations": {
+      "profile.android.json": "5cf08f53bd0872573b0ae2a0e261addcbd34f27f7cd50eb1731cfaa0ff683249",
+      "script.android.json": "cfa548756f144b6cebe15411b614dfe39f96c63828e89852ab2f31b0fcd580d7"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "5cf08f53bd0872573b0ae2a0e261addcbd34f27f7cd50eb1731cfaa0ff683249",
+      "script.android.json": "cfa548756f144b6cebe15411b614dfe39f96c63828e89852ab2f31b0fcd580d7"
+    }
+  },
+  "todo": {
+    "source": "review5",
+    "take": "list33",
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "ee260bdfd8ee10151e4895adc3ca0d35215bee350e33e6261defb802d3edae75",
+      "script.json": "4639682dd6ced8bd5f29f3a4069c8b289d3e17f0be967f64d7b2d64410f03d3e"
+    },
+    "apk": [
+      "v33"
+    ],
+    "portableConfigurations": {
+      "profile.android.json": "ee260bdfd8ee10151e4895adc3ca0d35215bee350e33e6261defb802d3edae75",
+      "script.json": "4639682dd6ced8bd5f29f3a4069c8b289d3e17f0be967f64d7b2d64410f03d3e"
+    }
+  },
+  "translations": {
+    "take": "tr28",
+    "apk": [
+      "v28"
+    ],
+    "scale": [
+      6.0
+    ],
+    "configurations": {
+      "profile.android.json": "f8a216b9a4e0714c3cd76ff858011cc7ecf63fa4be91aa35f3a65056dd29cc55",
+      "script.android.json": "bd37c1a8dabfa600d99fab0bfcccf79725a92b3a8547f6faced709520bb6f0dd"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "f8a216b9a4e0714c3cd76ff858011cc7ecf63fa4be91aa35f3a65056dd29cc55",
+      "script.android.json": "bd37c1a8dabfa600d99fab0bfcccf79725a92b3a8547f6faced709520bb6f0dd"
+    }
+  },
+  "voice_to_text": {
+    "take": "voice27",
+    "apk": [
+      "v27"
+    ],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "64e367709a52d73816df1fc1a2810038baba8531957ee8e783c4c3f6b30f66df",
+      "script.json": "fc29150180214e85227690023fa229b6ffb9a2d4f456ec0f32b905264b55edd1"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "64e367709a52d73816df1fc1a2810038baba8531957ee8e783c4c3f6b30f66df",
+      "script.json": "fc29150180214e85227690023fa229b6ffb9a2d4f456ec0f32b905264b55edd1"
+    }
+  },
+  "wallpapers": {
+    "take": "review3",
+    "apk": [],
+    "scale": [
+      7.0
+    ],
+    "configurations": {
+      "profile.android.json": "883581f137d4f1efa8b892ee01d68c8a3766c96c1498f98bc4d8092398f40327",
+      "script.android.json": "08d1120f580fae490ce7d91045752db581489f434f6a2839d2de4101d53311e5"
+    },
+    "source": "review4",
+    "portableConfigurations": {
+      "profile.android.json": "883581f137d4f1efa8b892ee01d68c8a3766c96c1498f98bc4d8092398f40327",
+      "script.android.json": "08d1120f580fae490ce7d91045752db581489f434f6a2839d2de4101d53311e5"
+    }
+  }
+}

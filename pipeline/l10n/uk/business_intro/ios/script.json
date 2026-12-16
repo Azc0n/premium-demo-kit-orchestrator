@@ -1,0 +1,112 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "uk",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). No touches. cardPop = a layer animation of the empty-chat card; switchChat = the next chat opened without animation (keepStack never) while the previous chat's live view, handed over by the navigation container, fades out linearly (a window snapshot lost the wallpaper and glass compositing: a darker first frame); commands 0.142 s ahead of the storyboard (the fade starts with the new chat's ready signal); the Caitlyn sticker restarted 9.0 s apart (playGreetingSticker at -1.0 and 8.0). Normalize: --anchor-beat 3 --anchor-offset 0.142 --anchor-region 0,40,402,80 --no-retime (the first switch's first fade step in the header band).",
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      },
+      "note": "phase: 9.0 s before the restart at 8.0"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.115,
+        "up": 0.283,
+        "hold": 0.217,
+        "down": 0.283
+      }
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "fade": 0.72,
+        "style": "lines"
+      },
+      "note": "stage 2 (lines): the old card's lines are wiped on the live old chat from the command (the old clip's onset f110 / f286 / f467), the next chat is pushed at 25 % of the switch, handed over at ~45 %",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 4.767,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "We Fix It",
+        "fade": 0.72,
+        "style": "lines"
+      },
+      "note": "stage 2 (lines): the old card's lines are wiped on the live old chat from the command (the old clip's onset f110 / f286 / f467), the next chat is pushed at 25 % of the switch, handed over at ~45 %",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 5.25,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 147
+      },
+      "note": "stage 2: the We Fix It chat now opens at ~5.15 s (pushed at 25 % of the switch): restarted 0.4 s later at frame 123 + 24, the same phase as before"
+    },
+    {
+      "t": 7.8,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "fade": 0.72,
+        "style": "lines"
+      },
+      "note": "V5: unified 0.72s dissolve, pushed slightly later to remove premature loop blank",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 8.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

@@ -1,0 +1,219 @@
+{
+  "appLanguage": "tr",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Merhaba, bugün kaça kadar açıksınız?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Her gün 11:00 – 20:00 saatleri arasında açığız",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Menüyü görebilir miyim?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "İşte güncel menümüz",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Rezervasyon yaptırmam gerekiyor mu?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "İşte güncel menümüz",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Her gün 11:00 – 20:00 saatleri arasında açığız"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Bu haftanın özeli taze mozzarellalı gnocchi al pomodoro, $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Rezervasyon almıyoruz – tüm masalar sırayla doluyor."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Herkesin tekrar geldiği favori lezzetlerimiz: yumurta Benedict, avokado tost ve özel flat white’ımız.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Herhangi bir alerjiniz veya beslenme kısıtlamanız varsa lütfen bize bildirin, size en uygun yemekleri önerelim."
+        },
+        {
+          "text": "Glutensiz: gnocchi, salatalar ve günün çorbası glutensiz olarak hazırlanabilir."
+        },
+        {
+          "text": "Sütsüz: pomodoro sosunu mozzarellasız isteyebilirsiniz, tüm kahvelerde yulaf sütü seçeneğimiz var."
+        },
+        {
+          "text": "Kuruyemiş alerjisi: pesto ve granolada kuruyemiş bulunur; diğer tüm yemekler kuruyemişsiz hazırlanır."
+        },
+        {
+          "text": "Vegan: avokado tost, mercimek kasesi ve domates çorbası tamamen vegandır."
+        },
+        {
+          "text": "Yumurta: yumurta Benedict, karbonara ve tiramisu yumurta içerir."
+        },
+        {
+          "text": "Kabuklu deniz ürünleri: yalnızca cuma paellasında bulunur."
+        },
+        {
+          "text": "Mutfağımız küçük olduğu için alerjen izleri tamamen önlenemeyebilir – lütfen garsonunuza bilgi verin."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Nakit, kredi/banka kartı ve mobil ödeme kabul ediyoruz. Fiş isterseniz belirtmeniz yeterli."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Evet, gel-al servisimiz var! Menümüzü buradan inceleyip siparişinizi gönderebilirsiniz – yaklaşık 20 dakikada hazır olur."
+        },
+        {
+          "text": "İşte güncel menümüz",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Teslim alma tezgâhtan – sadece adınızı söylemeniz yeterli."
+        },
+        {
+          "text": "$20 üzeri siparişlerde 2 km mesafeye kadar teslimat da yapıyoruz."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Görüşleriniz bizim için değerli! Deneyiminizi veya geliştirebileceğimiz noktaları bizimle paylaşın."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

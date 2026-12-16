@@ -1,0 +1,98 @@
+{
+  "feature": "advanced_chat_management",
+  "region": "top",
+  "duration": 6.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatList",
+    "folder": "all",
+    "scroll": "top"
+  },
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). 6.00 s, layout A of plan.md. Edit selects chats only in demo mode (the tabs do not enter editing); the Archive action is the selection toolbar's, below the 603 pt window (command archiveSelected, no ring, D2); the folder drag is the demo shortcut (command dragTab: the strip's own reorder steps driven by a clock — a synthetic touch on the glass strip is cancelled mid-drag; no menu, no editing look, the drop saves the order, D4); the loop reset is the demo cross-fade resetToStart.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "All tab, the archive row 'Duck Tales, Bird News, Blackwing, Rubber Duckman, Platypus', Pizza …"
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "nav.button:Edit",
+      "note": "selection checkboxes slide in, the nav shows Done"
+    },
+    {
+      "t": 0.85,
+      "action": "tap",
+      "target": "chatList.row:Pizza"
+    },
+    {
+      "t": 1.05,
+      "action": "tap",
+      "target": "chatList.row:Mr.Sticky"
+    },
+    {
+      "t": 1.25,
+      "action": "tap",
+      "target": "chatList.row:Shopping Assistant"
+    },
+    {
+      "t": 1.55,
+      "action": "command",
+      "name": "archiveSelected",
+      "note": "the toolbar's Archive (below the window): the 3 rows collapse, the archive row lists them first, selection ends; the undo toast below the window"
+    },
+    {
+      "t": 2.6,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "All",
+        "onto": "Family",
+        "duration": 0.6
+      },
+      "note": "All lifts and moves over Family (the strip's own reorder steps on a clock, smoothstep), Family slides into slot 1, the drop saves the order; the drag ring is logged from the tab's path"
+    },
+    {
+      "t": 3.55,
+      "action": "tap",
+      "target": "chatList.folder:Family",
+      "note": "the Family page (Mom, Little Sister, Cousin Mary, Dad, Uncle Scrooge) slides in"
+    },
+    {
+      "t": 5.0,
+      "action": "command",
+      "name": "resetToStart",
+      "params": {
+        "unarchive": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "settle": 0.3,
+        "fade": 0.45
+      },
+      "note": "cross-fade back to the start state (done by ~5.75)"
+    },
+    {
+      "t": 5.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 6.0,
+      "action": "end"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "_comment": "iOS offline demo profile draft for the no_ads paywall clip (schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift). Launch: --wallet-demo --demo-profile <this file> --demo-no-ads-script (new). The channel's title/avatar are never in frame (bottom 603 pt only). Posts are doubled (period 1 = older, period 2 = newer) so the second fling lands on a copy of the opening layout; the sponsored message belongs after period 1's sticker (index 4) and needs the hooks listed in _needs. Paths are relative to this file; relative asset paths point at the files that exist on disk.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "emoji": "🙂",
+  "colors": [
+    "#a1c4fd",
+    "#c2e9fb"
+  ],
+  "walletDemo": false,
+  "qrStudio": false,
+  "customEmoji": {
+    "bolt": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-390.tgs"
+  },
+  "contacts": [],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "subscriberCount": 128400,
+      "avatarPath": "@PROJECT@/pipeline/clips/no_ads/assets/8bit-times.jpg",
+      "muted": false,
+      "pinned": false,
+      "unread": 0,
+      "wallpaperPath": "@PROJECT@/pipeline/clips/no_ads/assets/bg4/Gaming.png",
+      "messages": [
+        {
+          "time": "9:41:01",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.mp4",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.jpg",
+            "duration": 6,
+            "width": 768,
+            "height": 432
+          },
+          "_filler": true
+        },
+        {
+          "time": "9:41:02",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/ducks/duck-catch-2.tgs",
+            "emoji": "😎"
+          },
+          "_filler": true
+        },
+        {
+          "time": "9:41:03",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "Best Game of 2022?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          }
+        },
+        {
+          "time": "9:41:04",
+          "text": "Playing “Cyberduck”, the new open-world RPG. Graphics 10/10, but a bit buggy 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/review/cyber-loop.mp4",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/no_ads/assets/review/cyberduck.jpg",
+            "duration": 6,
+            "width": 768,
+            "height": 432
+          }
+        },
+        {
+          "time": "9:41:05",
+          "text": "Downloaded more RAM, the next live stream will be extra-smooth.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ]
+        },
+        {
+          "time": "9:41:06",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.mp4",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.jpg",
+            "duration": 6,
+            "width": 768,
+            "height": 432
+          }
+        },
+        {
+          "time": "9:41:07",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/ducks/duck-catch-2.tgs",
+            "emoji": "😎"
+          }
+        },
+        {
+          "time": "9:41:08",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "Best Game of 2022?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          }
+        },
+        {
+          "time": "9:41:09",
+          "text": "Playing “Cyberduck”, the new open-world RPG. Graphics 10/10, but a bit buggy 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/review/cyber-loop.mp4",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/no_ads/assets/review/cyberduck.jpg",
+            "duration": 6,
+            "width": 768,
+            "height": 432
+          }
+        },
+        {
+          "time": "9:41:10",
+          "text": "Downloaded more RAM, the next live stream will be extra-smooth.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ]
+        },
+        {
+          "time": "9:41:11",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.mp4",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/no_ads/assets/review/duck-souls.jpg",
+            "duration": 6,
+            "width": 768,
+            "height": 432
+          }
+        },
+        {
+          "time": "9:41:12",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/no_ads/assets/ducks/duck-catch-2.tgs",
+            "emoji": "😎"
+          }
+        }
+      ],
+      "sponsored": {
+        "title": "TeleGamers",
+        "text": "TeleGamers is the home for digital champions.",
+        "buttonText": "View Channel",
+        "url": "https://t.me/telegamers",
+        "canReport": true,
+        "afterMessage": 6
+      }
+    }
+  ],
+  "reportDemo": {
+    "_comment": "Reuses the report demo's reaction seeding so the count pills draw icons (OfflineDemoReportProfile.swift). The pack folders exist on disk; bare emoji are resolved by prefix inside reactionPack.",
+    "reactionPack": "@PROJECT@/pipeline/assets/emoji/REACTIONS + INTERACTIVE 4/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "🐳",
+      "🤡",
+      "🕊",
+      "🥴",
+      "😍",
+      "🥱"
+    ]
+  },
+  "_needs": [
+    "channels[].sponsored: {title: 'TeleGamers', text: 'TeleGamers is the home for digital champions.', buttonText: 'View Channel', url: 'https://t.me/telegamers', canReport: true, afterMessage: 4} — seed the AdMessagesHistoryContext cache (cachedAdMessageStates) with one CachedMessage; afterMessage = demo-only fixed position after period 1's sticker (ChatHistoryEntriesForView appends ads at the end today)",
+    "channels[].readUpTo: 0 — the 'Unread Messages' divider after the first poll (the seeder marks every message read today; 'unread' only sets the badge count)",
+    "channels[].extraUnreadAfter: 5 — demo-only second 'Unread Messages' divider after period 2's poll (loop parity); .UnreadEntry's stableId is the constant 4<<40 (ChatHistoryEntry.swift:89-90), so the second one needs its own id; alternative: drop both dividers",
+    "[⚡](tg://emoji?name=bolt) inside plain 'text' → MessageTextEntity .CustomEmoji (today only 'markdown' rich messages resolve tg://emoji links; captions are plain text)",
+    "channels[].wallpaper: {patternPath: 'assets/gaming-pattern.tgv', colors: ['#E94EA2','#F6D365','#7B4DFF','#2FD6E8'], intensity: 50} — a real pattern-over-gradient wallpaper (.file + WallpaperSettings(colors:)); until then wallpaperPath is a flattened PNG from the user",
+    "noAds script section + launch argument --demo-no-ads-script: {chat: '8Bit Times', preRoll: 0.5, drift: 1, fling1: {start: 1.017, distance: 'toEnd'}, tapClose: 2.05, fling2: {start: 4.017, distance: 'period'}, videoSeek: {message: 1, position: 0.27}, warmUp: true, suppressToast: true, stickerKeepsPlaying: true} — new OfflineDemoNoAdsAutopilot.swift modelled on OfflineDemoQuoteAutopilot.swift",
+    "ASSETS from the user (paths above are placeholders): assets/cyberduck.mp4 + .jpg, assets/duck-souls.mp4 + .jpg (MP4 H.264 1280×720 24 fps ≥ 5 s muted), assets/utya-sunglasses.tgs (Utya in pink sunglasses, 512×512), assets/wallpaper-gaming.png (flattened 1206×2622) or the pattern TGV + colours",
+    "Premium account + sponsored cache: verify on the first build that the ad also renders for a Premium account offline (the context is not Premium-gated in code; the server normally returns no ads for Premium)",
+    "ad cache lifetime and the warm-up: the context honours cachedAdMessageStates only if its timestamp is < 5 min old (AdMessages.swift:457), and removeAd deletes the ad from the cache too (AdMessages.swift:605-628) → seed with timestamp = launch, take within 5 min, and warm up the scrolls only (or re-seed the ad in the reset) — a warm-up ✕ tap leaves no ad for the take"
+  ],
+  "markdownText": true,
+  "wallpaperPath": "@PROJECT@/pipeline/clips/no_ads/assets/bg4/Gaming.png"
+}

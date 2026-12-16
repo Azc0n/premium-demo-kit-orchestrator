@@ -1,0 +1,78 @@
+{
+  "feature": "no_ads",
+  "region": "bottom",
+  "duration": 4.667,
+  "theme": "light",
+  "language": "fr",
+  "start": {
+    "screen": "chat",
+    "peer": "8Bit Times",
+    "scroll": "message:10:281"
+  },
+  "lead": 0.5,
+  "tail": 0.3,
+  "warmup": true,
+  "_options": "Android take of the 280-frame timeline (the iOS script with Android dp): frame 0 = period 1's RAM post at 575 dp (message:8 from the newest), fling 1 lands the ad above the bottom bar, the ✕ hides it (Premium), fling 2 lands period 2's RAM post where period 1's was. Distances from the geometry probe (script.android.probe.json).",
+  "hidePagedown": true,
+  "stableMaxPixels": 1500000,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.017,
+      "action": "scroll",
+      "target": "chat",
+      "by": 907,
+      "duration": 0.95,
+      "easing": "fling",
+      "note": "fling 1: the ad above the bottom bar",
+      "_stage2": "DECISIONS 53: the start shows period 1's poll at the top (message 10 at 281 dp, as iOS: poll 281 pt) instead of message 8 at 575 dp, i.e. 316.7 dp lower; fling 1 is that much longer to land the ad where it did (590 -> 907)"
+    },
+    {
+      "t": 2.05,
+      "action": "tap",
+      "target": "chat.adClose",
+      "warmup": false,
+      "note": "the ad's ✕ (Premium hide)"
+    },
+    {
+      "t": 3.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "afterRemoval"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.017,
+      "action": "scroll",
+      "target": "chat",
+      "by": 400,
+      "duration": 0.62,
+      "easing": "fling",
+      "note": "V5: exact 400dp fling lands period 2 Cyberduck at exact 554dp & RAM at 832dp (kills 124dp overshoot & f270 double-exposure!)",
+      "_stage2": "fling 2 shorter by the same 317 dp (841 -> 524): the end is the start one period later"
+    },
+    {
+      "t": 4.667,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.967,
+      "action": "end"
+    }
+  ]
+}

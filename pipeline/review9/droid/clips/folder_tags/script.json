@@ -1,0 +1,164 @@
+{
+  "feature": "folder_tags",
+  "region": "top",
+  "duration": 3.5,
+  "frames": 210,
+  "fps": 60,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatList"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "stableMaxPixels": 20000,
+  "loop": {
+    "type": "cycle",
+    "note": "Stage 2: the 🍰 status is animated with a 3.5 s cycle (= the clip), so frame 210 equals frame 0; everything else as before (the effect is 0 at frames 0-1 and 180-209)."
+  },
+  "notes": [
+    "There are no user touches in this clip: no taps, no scrolls, no typing; taps.json has an empty list.",
+    "Times are clip seconds at 60 fps from the storyboard's iOS table (Android's old clip is within 1 frame; one timeline serves both). An effect beat's t is the LAST UNCHANGED frame: dim in changes frames 2-29 (beat at frame 1, 28 f), each spotlight slot changes frames s..s+27 (beat at s-1: grow 13 f to the peak at s+12, peak held s+12..s+14, shrink 14 f, at rest from s+28), dim out changes frames 152-179 (beat at 151), the list is the start state again from frame 180.",
+    "Easing: ease-in-out (cosine) on every ramp. Dim target: non-spotlight content at 30 % (blended towards white); kept at full strength: the status bar, the inactive folder-tab labels (Orders, Delivery, VIP, Feedback, the 'E…' peek) and every tag pill ('+N' included). Label: scale 1.15 about its centre, colour -> the folder colour (the pill colour). Pills of that folder: scale 1.05. Android header tint: dropped (plan.md decision 4: the 13.2 header is white, iOS has none).",
+    "Android: PromoDemoEffects 'dim' and 'spotlight' (in-app, on the demo clock; the geometry they use is logged as {\"event\":\"effect\"} lines: every hole of the dim, the label and pill rects of each spotlight, in dp of the 402x874 screen and in px). 'folderIndex' is the tab's position (0 = All Chats) so a translated profile needs no script change; 'folder' is the name for readers (used when folderIndex is absent).",
+    "iOS: the same beats are the input of the pipeline-side spotlight (plan.md §3.3) or of an in-app effect of the same names; the logged geometry of this take is the reference."
+  ],
+  "beats": [
+    {
+      "t": -0.7,
+      "action": "scroll",
+      "target": "chatList",
+      "by": 38,
+      "duration": 0.3,
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 180
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.0167,
+      "action": "effect",
+      "name": "dim",
+      "params": {
+        "to": 0.3,
+        "duration": 0.4667,
+        "easing": "easeInOut",
+        "colour": "#FFFFFF",
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "keep": [
+          "statusBar",
+          "chatList.folderTab:inactive",
+          "chatList.row:*.tag:*"
+        ]
+      },
+      "until": 0.5
+    },
+    {
+      "t": 0.5167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Orders",
+        "folderIndex": 1,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 1.0
+    },
+    {
+      "t": 1.0167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Delivery",
+        "folderIndex": 2,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 1.5
+    },
+    {
+      "t": 1.5167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "VIP",
+        "folderIndex": 3,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 2.0
+    },
+    {
+      "t": 2.0167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Feedback",
+        "folderIndex": 4,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 2.5
+    },
+    {
+      "t": 2.5167,
+      "action": "effect",
+      "name": "dim",
+      "params": {
+        "to": 1.0,
+        "duration": 0.4667,
+        "easing": "easeInOut"
+      },
+      "until": 3.0
+    },
+    {
+      "t": 3.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 4.0,
+      "action": "end"
+    }
+  ]
+}

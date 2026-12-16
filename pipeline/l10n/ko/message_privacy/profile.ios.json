@@ -1,0 +1,99 @@
+{
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "저녁 먹으러 와?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "엄마가 물어보셔"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "여보세요??"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "이 오렌지 좀 봐"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "시장에서 막 사 온 신선한 것"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "내일 좀 챙겨갈게"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "콜?"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "정말 감사합니다"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "올여름에 꼭 갈게요, 약속!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true
+}

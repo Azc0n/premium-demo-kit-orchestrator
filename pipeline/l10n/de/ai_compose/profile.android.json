@@ -1,0 +1,226 @@
+{
+  "appLanguage": "de",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Lass uns die Woche essen gehen"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Welcher Tag?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formell",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Kurz",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribal",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblisch",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "Am Donnerstag bindet mich die Mühsal, doch am Freitag bei Sonnenuntergang bin ich frei. Oder lasset uns am Samstag zur Mittagsstunde das Brot brechen. Denn wahrlich, es steht geschrieben: \"Ein fröhliches Herz tut dem Leibe wohl.\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "Donnerstag geht’s nicht, also Freitagabend oder Samstagnachmittag",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Donnerstag geht’s nicht, also Freitagabend 🌛 oder Samstagnachmittag 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 43,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 69,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "Ich hätte sagen sollen, dass ich am Sonntag und Montag auch frei habe – das sind meine freien Tage. Wohin willst du gehen?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 4,
+            "length": 5,
+            "old": "häte"
+          },
+          {
+            "type": "replace",
+            "offset": 16,
+            "length": 12,
+            "old": "sollen das"
+          },
+          {
+            "type": "replace",
+            "offset": 36,
+            "length": 18,
+            "old": "sonntag und montag"
+          },
+          {
+            "type": "replace",
+            "offset": 70,
+            "length": 5,
+            "old": "–das"
+          },
+          {
+            "type": "replace",
+            "offset": 100,
+            "length": 5,
+            "old": "Wo hin"
+          },
+          {
+            "type": "replace",
+            "offset": 116,
+            "length": 5,
+            "old": "gehn"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

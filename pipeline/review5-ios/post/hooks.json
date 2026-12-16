@@ -1,0 +1,80 @@
+{
+ "Android/business_hours": [
+  "bakery6"
+ ],
+ "Android/business_location": [
+  "bakery6"
+ ],
+ "iOS/business_location": [
+  "profile6"
+ ],
+ "iOS/business_hours": [
+  "profile6"
+ ],
+ "Android/saved_tags": [
+  "saved6"
+ ],
+ "Android/todo": [
+  "todo6"
+ ],
+ "iOS/ai_compose": [
+  "aidraft"
+ ],
+ "iOS/profile_badge": [
+  "badge6"
+ ],
+ "iOS/translations": [
+  "poplang",
+  "linkcap"
+ ],
+ "Android/effects": [
+  "effects6"
+ ],
+ "Android/peer_colors": [
+  "peer6"
+ ],
+ "Android/rich_formatting": [
+  "scroll6"
+ ],
+ "Android/greeting_message": [
+  "reply6"
+ ],
+ "Android/away_message": [
+  "reply6"
+ ],
+ "Android/business_intro": [
+  "intros6"
+ ],
+ "iOS/message_privacy": [
+  "paid"
+ ],
+ "Android/message_privacy": [
+  "paid"
+ ],
+ "iOS/business_links": [
+  "crown6"
+ ],
+ "Android/emoji_status": [
+  "popups6"
+ ],
+ "Android/infinite_reactions": [
+  "popups6"
+ ],
+ "Android/wallpapers": [
+  "walls6"
+ ],
+ "Android/more_upload": [
+  "androidupload"
+ ],
+ "iOS/rich_formatting": [
+  "titlehandles",
+  "title6",
+  "lens6"
+ ],
+ "iOS/business_intro": [
+  "introhold"
+ ],
+ "iOS/pm_noforwards": [
+  "unrollpm"
+ ]
+}

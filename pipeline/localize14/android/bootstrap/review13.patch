@@ -1,0 +1,50 @@
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SelectAnimatedEmojiDialog.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SelectAnimatedEmojiDialog.java
+@@ -6124,7 +6124,7 @@
+                 // Position both the native popup and the animated preview within the captured viewport.
+                 // This also keeps the final menu row and its touch target above the cut line.
+                 final int viewport = org.telegram.messenger.promodemo.PromoDemoScript.usefulHeightPx();
+-                if (viewport > 0) previewLayout.bottomMargin = Math.max(0, AndroidUtilities.displaySize.y - viewport);
++                if (viewport > 0) previewLayout.bottomMargin = Math.max(0, AndroidUtilities.displaySize.y - viewport - AndroidUtilities.dp(76));
+             }
+             contentView.addView(linearLayoutView, previewLayout);
+ 
+@@ -6305,6 +6305,27 @@
+             Utilities.stackBlurBitmap(bitmap, Math.max(10, Math.max(w, h) / 180));
+             blurBitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+             blurBitmap = bitmap;
++            // Keep the native menu items, bindings and duration callbacks.
++            // ItemOptions uses a 22dp radius, 8dp edge and 5dp row insets.
++            if (menuView != null && org.telegram.messenger.promodemo.PromoDemoEmojiStatusStage2.keepStatusBar()) {
++                var source = new org.telegram.utils.glass.source.GlassSourceBitmap();
++                source.setBitmap(bitmap);
++                menuView.setEdgeRowsInset(AndroidUtilities.dp(5));
++                var glass = new org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory(source)
++                    .create(menuView, true)
++                    .setColorProvider(org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.scrimMenuBackground(resourcesProvider))
++                    .setPadding(AndroidUtilities.dp(8))
++                    .setHasPadding(true)
++                    .setRadius(AndroidUtilities.dp(22));
++                menuView.setBackground(glass);
++                menuView.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> {
++                    int[] xy = new int[2];
++                    view.getLocationOnScreen(xy);
++                    org.telegram.ui.Components.blur3.utils.Blur3Utils.checkBitmapSourceMatrixScale(source, contentView);
++                    glass.setSourceOffset(xy[0],xy[1]);
++                });
++            }
++
+         }
+ 
+         private float showT;
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
+@@ -4222,7 +4222,7 @@
+             final float planned = org.telegram.messenger.promodemo.VisualClock.option("giftRollMs", 0) / 1000f;
+             final float bgT = planned > 0 ? backdropRoller.stepPreview(realTime, planned * .83f, 15) : backdropRoller.step(deltaTime, realTime > lerp(0.10f, 1.0f, durationT));
+             final float bg2T = planned > 0 ? backdropRoller2.stepPreview(realTime, planned * .81f, 17) : backdropRoller2.step(deltaTime, realTime > lerp(0.10f, 1.0f, durationT));
+-            final float symbolT = planned > 0 ? symbolRoller.stepPreview(realTime, planned * .92f, 18) : symbolRoller.step(deltaTime, backdropRoller.isAlmostFinished(.5f));
++            final float symbolT = planned > 0 ? symbolRoller.stepPreview(realTime, planned * .92f, 5) : symbolRoller.step(deltaTime, backdropRoller.isAlmostFinished(.5f));
+             final float modelT = planned > 0 ? modelRoller.stepPreview(realTime, planned * 1f, 21) : modelRoller.step(deltaTime, backdropRoller.isAlmostFinished(.5f) && symbolRoller.isAlmostFinished(.5f));
+ 
+             lastFrameTime = now;

@@ -1,0 +1,108 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "accentColor": "purple",
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-love.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "text": "Ого, посмотри, какой выбор острых соусов!",
+          "time": "9:40:30 PM",
+          "media": {
+            "type": "photo",
+            "path": "assets/sauce-shelf.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:40 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        }
+      ],
+      "avatarPath": "assets/emma.jpg"
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "phone": "",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "contact": true,
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "В пятницу всё в силе?",
+          "time": "8:12 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Дай знать!",
+          "time": "8:13 PM"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "voice",
+        "path": "assets/voice-6s.ogg",
+        "duration": 6,
+        "transcription": "Возьми поострее и что-нибудь помягче для моих родителей.",
+        "transcriptionDelay": 0.9
+      }
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "round",
+        "path": "assets/round-8s.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480,
+        "transcription": "Может, жгучую вишню или острый барбекю? Хотя не знаю, в соусах ты эксперт.",
+        "transcriptionDelay": 0.45
+      }
+    }
+  ],
+  "voiceToText": {
+    "outgoingTranscription": "Is sweet sriracha ok?",
+    "outgoingDelay": 1.1,
+    "recordedDuration": 3
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

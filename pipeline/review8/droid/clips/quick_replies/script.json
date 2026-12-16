@@ -1,0 +1,136 @@
+{
+  "feature": "quick_replies",
+  "region": "top",
+  "duration": 10.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Evelyn"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.3,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 150
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.47,
+      "action": "type",
+      "target": "composer.input",
+      "text": "/",
+      "rollIn": false,
+      "stagger": 0,
+      "params": {
+        "hintFade": false
+      }
+    },
+    {
+      "t": 1.5,
+      "action": "drag",
+      "target": "mentions.list",
+      "params": {
+        "by": [
+          0,
+          -180
+        ]
+      },
+      "duration": 1.0,
+      "easing": "easeInOutQuad",
+      "hidden": true,
+      "slop": false
+    },
+    {
+      "t": 2.831,
+      "action": "type",
+      "target": "composer.input",
+      "text": "reservation",
+      "rollIn": false,
+      "stagger": 0.022,
+      "params": {
+        "append": true,
+        "filterOnce": true
+      }
+    },
+    {
+      "t": 4.99,
+      "action": "tap",
+      "target": "mentions.row:/reservation"
+    },
+    {
+      "t": 5.683,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "from": "Evelyn",
+        "text": "Thanks! Do you have any specials?"
+      }
+    },
+    {
+      "t": 6.307,
+      "action": "type",
+      "target": "composer.input",
+      "text": "/",
+      "rollIn": false,
+      "stagger": 0,
+      "params": {
+        "hintFade": false
+      }
+    },
+    {
+      "t": 7.49,
+      "action": "tap",
+      "target": "mentions.row:/special"
+    },
+    {
+      "t": 8.0,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 60
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.3,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.667,
+        "distance": 790
+      }
+    },
+    {
+      "t": 9.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 10.0,
+      "action": "end"
+    }
+  ]
+}

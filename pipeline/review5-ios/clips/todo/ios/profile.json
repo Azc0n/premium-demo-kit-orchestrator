@@ -1,0 +1,135 @@
+{
+  "_comment": "todo clip (Checklists), iOS 13.2 offline demo profile (English). Same cast, content and STAND-INS as profile.android.json (decision 1: Emily = old 'Emily', Alice = 'Alice', Martin Lee = 'Martin Lee' and the sticker sender, Patrick Brown = 'Patrick Brown'; the party sticker = SalchichaDog 🎉; the 🎂 group avatar drawn from emoji + colours; the gallery = App Store seed photos added to the simulator's library). accentColor 'purple' = the preset's accent, bubble colour and pattern wallpaper (decision 3). Times at the status-bar 9:41 PM (sendTime 9:41:30 PM).",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "accentColor": "purple",
+  "_wallpaper": "DECISIONS 41: the app's bundled doodle over the purple preset's gradient (the preset's own pattern is a server file that never loads offline: a bare gradient); the same colours, intensity and doodle as the Android remake",
+  "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "cake": "@PROJECT@/pipeline/clips/todo/assets/cake.tgs",
+    "confetti": "@PROJECT@/pipeline/clips/todo/assets/confetti.tgs",
+    "popcorn": "@PROJECT@/pipeline/clips/todo/assets/popcorn.tgs",
+    "drink": "@PROJECT@/pipeline/clips/todo/assets/drink.tgs",
+    "disco": "@PROJECT@/pipeline/clips/todo/assets/disco.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/review/emily.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Alice",
+      "username": "jennie",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/jennie.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "lastName": ""
+    },
+    {
+      "firstName": "Martin",
+      "username": "james",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/review/martin.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "lastName": "Lee"
+    },
+    {
+      "firstName": "Patrick",
+      "username": "roberto",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/roberto.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "lastName": "Brown"
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/halbert.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/roxanne.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/todo/assets/penelope.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "John's Surprise Party",
+      "emoji": "🎂",
+      "colors": [
+        "#F27AB5",
+        "#8B5CF6"
+      ],
+      "memberCount": 8,
+      "onlineCount": 5,
+      "members": [
+        "Emily",
+        "Alice",
+        "Martin Lee",
+        "Patrick Brown",
+        "Halbert",
+        "Roxanne",
+        "Penelope"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Emily",
+          "text": "Don't forget, the party is this Friday!",
+          "time": "9:41:00 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Martin Lee",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/todo/assets/promo4/fiesta-pug.tgs",
+            "emoji": "🎉"
+          },
+          "time": "9:41:05 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Here's what we have so far",
+          "time": "9:41:10 PM"
+        }
+      ]
+    }
+  ],
+  "wallpaperPath": "@PROJECT@/pipeline/clips/todo/assets/bg4/Beach.png"
+}

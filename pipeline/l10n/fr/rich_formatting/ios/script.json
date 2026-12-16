@@ -1,0 +1,232 @@
+{
+  "feature": "rich_formatting",
+  "region": "top",
+  "duration": 14.0,
+  "theme": "light",
+  "language": "fr",
+  "start": {
+    "screen": "chat",
+    "peer": "Traveling Devs"
+  },
+  "lead": 1.0,
+  "tail": 0.6,
+  "warmup": true,
+  "usefulHeight": 603,
+  "editorInCrop": true,
+  "_options": "iOS take of the 840-frame timeline (plan §3, decisions: extra Heading 1 tap, flag in the draft, caret instead of the selection, swallowed send). The editor's photo, sections and prefilled table come from the seeded article's own blocks (OfflineDemoRichFormatting.swift).",
+  "_stage2": "DECISIONS 55 (iOS) + global rows (2026-11-15, pipeline/stage2/rich_formatting/ios/BRIEF.md). Changes against the stage-1 script: beat 4 (the draft) has no target, so the runner arms the placeholder fade (row 3: OfflineDemoScriptRunner arms it only for type beats without a target); beat 5 richEditorAnimate (new, OfflineDemoRichFormattingReveal.swift): the lead paragraph turns italic in the Heading 1 frame, the attach tap's photo flies out of the paperclip, the table tap's table fades in; beat 13 richEditorScroll (new): one render-server scroll from the photo (f305) to Send (f721) on the old clip's measured curve, replacing the stage-1 190-pt reveal scroll (6.2 s) and the toEnd scroll (6.7 s); beats 14, 17, 18 richEditorReveal (new) instead of richEditorInsert: the Dubai section, 'Things to Do' + its list and the rest fade in (the rest now in two steps, 6.55 / 6.8 s instead of one at 6.667 s, so the list follows its heading as in the old clip and no gap opens under the table). Beat indices 0-4 are unchanged (normalize --anchor-beat 4).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "type",
+      "target": "composer.input",
+      "text": "",
+      "rollIn": false,
+      "hidden": true,
+      "note": "an empty composer (a draft left by an aborted pass); keeps its target so no placeholder fade is armed for it"
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "richEditorArmPhoto",
+      "params": {
+        "photo": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.15,
+      "action": "command",
+      "name": "richEditorArmTable",
+      "params": {
+        "blocks": [
+          6
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "text": "Exploring the United Arab Emirates 🇦🇪\nFrom futuristic skylines to ancient desert settlements, the United Arab Emirates offers travelers an incredible blend of modern luxury, rich culture and breathtaking landscapes.",
+      "rollIn": true,
+      "stagger": 0.002,
+      "note": "the draft rolls in, the composer unfocused; stage 2: no target (it was composer.input), so 'Broadcast' fades over 100 ms from 2 frames after the beat (DECISIONS 3)"
+    },
+    {
+      "t": 1.6,
+      "action": "command",
+      "name": "richEditorAnimate",
+      "params": {
+        "italicBlock": 1,
+        "photoImage": "../assets/photos/dubai-skyline.jpg",
+        "photoDuration": 0.6,
+        "fade": 0.3
+      },
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 55): arms the italic lead for the Heading step, decodes the flight's picture (the same JPEG the profile seeds), installs the photo flight / table fade"
+    },
+    {
+      "t": 1.983,
+      "action": "tap",
+      "target": "composer.expand",
+      "note": "the article editor opens"
+    },
+    {
+      "t": 2.533,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "titleEnd"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.033,
+      "action": "tap",
+      "target": "editor.toolbar:add"
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "contextMenu.item:Titre"
+    },
+    {
+      "t": 4.35,
+      "action": "tap",
+      "target": "contextMenu.item:Titre 1",
+      "note": "the title becomes the H1 and (stage 2) the lead paragraph italic, in the same frame (f267)"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.983,
+      "action": "tap",
+      "target": "editor.toolbar:attach",
+      "note": "the armed photo, no attachment menu; stage 2: it flies out of the paperclip into its block (f305-f341), no caret reveal jump"
+    },
+    {
+      "t": 5.083,
+      "action": "command",
+      "name": "richEditorScroll",
+      "params": {
+        "from": 5.083,
+        "until": 12.017,
+        "curve": [
+          0.221,
+          0.0,
+          0.374,
+          0.755
+        ],
+        "endOffset": 2333.5,
+        "finalAt": 6.9
+      },
+      "hidden": true,
+      "note": "stage 2: one scroll from the photo to Send (old clip f301-f720: cubic-bezier fit of its per-frame shifts, rms 0.003); the take scrolls to the end the warm-up measured, endOffset (the stage-1 log's end) only without a warm-up"
+    },
+    {
+      "t": 5.75,
+      "action": "command",
+      "name": "richEditorReveal",
+      "params": {
+        "blocks": [
+          3,
+          4,
+          5
+        ],
+        "atEnd": true,
+        "stagger": 0.08,
+        "fade": 0.24
+      },
+      "hidden": true,
+      "note": "V5: delayed Dubai reveal cleanly before table pop"
+    },
+    {
+      "t": 5.96,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.0,
+      "action": "tap",
+      "target": "editor.toolbar:table",
+      "note": "V5: radial spring pop from table toolbar button"
+    },
+    {
+      "t": 6.45,
+      "action": "command",
+      "name": "richEditorReveal",
+      "params": {
+        "blocks": [
+          7,
+          8
+        ],
+        "atEnd": true,
+        "stagger": 0.08,
+        "fade": 0.24
+      },
+      "hidden": true,
+      "note": "'Things to Do' then its list"
+    },
+    {
+      "t": 6.72,
+      "action": "command",
+      "name": "richEditorReveal",
+      "params": {
+        "from": 9,
+        "atEnd": true,
+        "fade": 0.3
+      },
+      "hidden": true,
+      "note": "the rest of the article, below the fold (0.15 s after the list's timer, so a stall cannot put it before the list)"
+    },
+    {
+      "t": 11.983,
+      "action": "tap",
+      "target": "editor.send",
+      "note": "the ring; the send is the command (a synthetic touch does not reach the glass button); swallowed: the editor closes, the composer empties",
+      "touch": false
+    },
+    {
+      "t": 11.983,
+      "action": "command",
+      "name": "richEditorSend",
+      "hidden": true
+    },
+    {
+      "t": 13.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.6,
+      "action": "end"
+    }
+  ],
+  "stillBackground": true,
+  "maxFrameRate": 60
+}

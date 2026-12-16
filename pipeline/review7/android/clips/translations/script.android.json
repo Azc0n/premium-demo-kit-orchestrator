@@ -1,0 +1,89 @@
+{
+  "feature": "translations",
+  "region": "top",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "旅行讨论：中国",
+    "scroll": "message:2:148"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": false,
+  "stableMaxPixels": 250000,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 10,
+        "rate": 1.0
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.133333,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false
+    },
+    {
+      "t": 1.65,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 2,
+        "topOffset": 148,
+        "easing": "easeOut"
+      },
+      "duration": 0.22,
+      "hidden": true
+    },
+    {
+      "t": 4.733333,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false
+    },
+    {
+      "t": 5.166667,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 2,
+        "topOffset": 148,
+        "easing": "easeOut"
+      },
+      "duration": 0.22,
+      "hidden": true
+    },
+    {
+      "t": 6.416667,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ],
+  "hidePagedown": true
+}

@@ -1,0 +1,105 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). No touches. cardPop = a layer animation of the empty-chat card; switchChat = the next chat opened without animation (keepStack never) while the previous chat's live view, handed over by the navigation container, fades out linearly (a window snapshot lost the wallpaper and glass compositing: a darker first frame); commands 0.142 s ahead of the storyboard (the fade starts with the new chat's ready signal); the Caitlyn sticker restarted 9.0 s apart (playGreetingSticker at -1.0 and 8.0). Normalize: --anchor-beat 3 --anchor-offset 0.142 --anchor-region 0,40,402,80 --no-retime (the first switch's first fade step in the header band).",
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      },
+      "note": "phase: 9.0 s before the restart at 8.0"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.115,
+        "up": 0.283,
+        "hold": 0.217,
+        "down": 0.283
+      }
+    },
+    {
+      "t": 1.691,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "fade": 0.683
+      },
+      "note": "the fade starts ~0.142 s after the command (the new chat's ready signal): storyboard start at 1.833 s"
+    },
+    {
+      "t": 4.625,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "We Fix It",
+        "fade": 1.0
+      },
+      "note": "the fade starts ~0.142 s after the command (the new chat's ready signal): storyboard start at 4.767 s"
+    },
+    {
+      "t": 4.85,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 123
+      },
+      "note": "We Fix It's stand-in sticker barely moves in its frames ~118-163: phased so they fall inside the dissolve in (to 5.77) and the dissolve out (7.78-8.48), where the fade moves every frame"
+    },
+    {
+      "t": 7.641,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "fade": 0.7
+      },
+      "note": "the fade starts ~0.142 s after the command (the new chat's ready signal): storyboard start at 7.783 s"
+    },
+    {
+      "t": 8.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

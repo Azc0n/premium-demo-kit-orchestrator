@@ -1,0 +1,229 @@
+{
+  "_comment": "quick_replies clip, Android 13.2.0 promo-demo profile (English). New keys (PromoDemoQuickReplies.java): quickReplies [{shortcut, messages: [{text, media}]}] (messages.getQuickReplies + the local send), quickRepliesDemo {panelHeightDp (the '/' panel's first height, 3.5 rows: decision D10), animatedEmoji (the AnimatedEmojies set: 👋, decision D12)}; media type file + thumbnailPath (PromoDemoMedia). Planner draft in drafts/. STAND-INS (decision D1): Evelyn = no photo (initials, DECISIONS 11; was the Emma helmet photo), the café logo (rendered ☕ on black), the gnocchi / eggs Benedict photos (emoji renders), the menu cover (rendered), menu.pdf (a generated page padded to 1.23 MB so the bubble reads 1.2 MB).",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Hi, what are your hours today?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "We are open from 11 AM to 8 PM every day",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Can I see the menu?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Here’s our latest menu",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Do I need to make a reservation?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "_stage2": "DECISIONS 11: no photo — the helmet stand-in (Emma) is gone; the app draws its initials avatar until the supplied Evelyn photo",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Here’s our latest menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "We are open from 11 AM to 8 PM every day"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "This week’s special is gnocchi al pomodoro with fresh mozzarella, for $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ],
+      "_stage2": "DECISIONS 12: the caption follows the stand-in picture (spaghetti, tomato sauce, cheese) until the real gnocchi photo; was 'gnocchi al pomodoro with fresh mozzarella'"
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "We don’t take reservations – all tables are first come, first served."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Here are some of our customer favorites that keep everyone coming back: eggs Benedict, avocado toast and our signature flat white.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "If you have any dietary restrictions or allergies, please let us know so we can recommend the right dishes for you."
+        },
+        {
+          "text": "Gluten-free: our gnocchi, the salads and the daily soup can be prepared gluten-free."
+        },
+        {
+          "text": "Dairy-free: ask for the pomodoro sauce without mozzarella and the oat-milk option for any coffee."
+        },
+        {
+          "text": "Nut allergies: the pesto and the granola contain nuts; everything else is prepared nut-free."
+        },
+        {
+          "text": "Vegan: avocado toast, the lentil bowl and the tomato soup are fully vegan."
+        },
+        {
+          "text": "Eggs: the eggs Benedict, the carbonara and the tiramisu contain eggs."
+        },
+        {
+          "text": "Shellfish: only the Friday paella contains shellfish."
+        },
+        {
+          "text": "Our kitchen is small, so traces of allergens cannot be fully excluded – please tell your server."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "We accept cash, credit/debit cards, and mobile payments. Let us know if you need a receipt for your order."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Yes, we offer takeout! You can view our menu here and send us your order – we’ll have it ready in about 20 minutes."
+        },
+        {
+          "text": "Here’s our latest menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Pickup is at the counter – just tell us your name."
+        },
+        {
+          "text": "We also deliver within 2 km for orders over $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "We value your feedback! Please let us know about your experience or if there's anything we can improve."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 218,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "_chatThanos": "stage 2 (DECISIONS 40): the documented slideReset convention (docs/promo-demos-android.md; voice_to_text and animated_emoji have it): without it the reset's deletions dissolved in Thanos dust under the cover — the ghost 'Thanks!' fragment and the speckles at f560-f573",
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Unicorn.png",
+  "visualClock": {
+    "typingCaret": 1,
+    "singleText": 1
+  }
+}

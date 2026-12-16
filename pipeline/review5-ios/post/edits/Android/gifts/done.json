@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/gifts/out/dismissed.mkv",
+  "taps": "android5/raw/clips/gifts/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

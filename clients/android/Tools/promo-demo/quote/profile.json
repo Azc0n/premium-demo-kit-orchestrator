@@ -1,0 +1,173 @@
+{
+  "_comment": "Offline demo profile of the Android 'Quote Replies, Now in Articles' clip (after the iOS clip in telegram-ios-master/tools/promo-demo/quote-replies). Emma's article is article.md, made a rich message by the app's own markdown converter; the 'quote' section is the clip (PromoDemoQuote), 'autopilot.scenarios.quote' its choreography. Every name and text here is data; the UI wording is the app's own localization (appLanguage / languageFile).",
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "The demo's 'now': device-setup.sh sets the emulator clock and the frozen status-bar time (10:30, the Android convention) to this; record.py sets the clock again right before the take, so the sent reply reads 10:30 PM too.",
+    "date": "2026-10-27",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "_comment": "'Night' is the app's built-in dark theme (the closest to the iOS clip's dark appearance).",
+    "base": "Night"
+  },
+  "capture": {
+    "_comment": "Slow-motion capture: every animation runs timeScale times slower (system animator scales, the app's own clocks, Lottie, the send's confirmation, scripted gestures) and record.py speeds the take up timeScale times with real frames only.",
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "_performanceClass": "The emulator measures AVERAGE (4 vCPUs); a current phone is HIGH (blur, animations).",
+  "liquidGlass": true,
+  "_liquidGlass": "The Liquid Glass interface (Settings > Power Saving, off by default), as in the QR clip: glass header and composer.",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "15555550100",
+    "avatarPath": "me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "_comment": "[🐶](tg://emoji?name=dog) in article.md: a custom emoji from this webp (the iOS clip's).",
+    "dog": "emoji/dog.webp",
+    "pepe-heart": "emoji/pepe-heart.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "emma.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "markdownPath": "article.md",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "quote": {
+    "chat": "Emma",
+    "quote": "Launch day 🎉",
+    "reply": "Love this part! 🙌",
+    "usefulHeight": 1900,
+    "quoteLine": 0.515,
+    "highlightMs": 1200,
+    "confirmMs": 300,
+    "rollInMs": 220,
+    "rollInRiseDp": 8,
+    "hideSelectionReactions": true
+  },
+  "autopilot": {
+    "_comment": "Times in ms of the clip (the autopilot multiplies them by capture.timeScale; a press is held durationMs of the clip, Android's long-press delay itself runs in real time, 0.08 s of the clip). The beats follow the iOS clip: the message selected 0.6 s (iOS: the menu), the word 1.38 s, end handle 1.75-2.25 s, Quote 2.6 s, reply 3.55 s, Send 4.95 s, reply header 5.9 s, loop 8.0 s. Android selects text only in a selected message: the first long press selects the message, the second the word.",
+    "launchHoldMs": 600,
+    "clipMs": 8000,
+    "settleMs": 2000,
+    "scenarios": {
+      "quote": [
+        {
+          "at": 0,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 0
+          }
+        },
+        {
+          "at": 520,
+          "type": "press",
+          "target": "quote.start",
+          "durationMs": 230
+        },
+        {
+          "at": 1300,
+          "type": "press",
+          "target": "quote.start",
+          "durationMs": 150
+        },
+        {
+          "at": 1750,
+          "type": "drag",
+          "target": "selection.endHandle",
+          "anchor": "selection.end",
+          "toTarget": "quote.end",
+          "durationMs": 500,
+          "holdMs": 60,
+          "easing": "easeInOutQuad"
+        },
+        {
+          "at": 2600,
+          "type": "tap",
+          "target": "toolbar.quote",
+          "durationMs": 90
+        },
+        {
+          "at": 3550,
+          "type": "type",
+          "staggerMs": 42
+        },
+        {
+          "at": 4950,
+          "type": "tap",
+          "target": "composer.send",
+          "durationMs": 90
+        },
+        {
+          "at": 5900,
+          "type": "tap",
+          "target": "reply.header",
+          "durationMs": 90
+        },
+        {
+          "at": 7900,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 1
+          }
+        },
+        {
+          "at": 8600,
+          "type": "end"
+        }
+      ],
+      "warmup": [
+        {
+          "at": 0,
+          "type": "press",
+          "target": "quote.start",
+          "durationMs": 230
+        },
+        {
+          "at": 800,
+          "type": "press",
+          "target": "quote.start",
+          "durationMs": 150
+        },
+        {
+          "at": 1300,
+          "type": "drag",
+          "target": "selection.endHandle",
+          "anchor": "selection.end",
+          "toTarget": "quote.end",
+          "durationMs": 300,
+          "easing": "easeInOutQuad"
+        },
+        {
+          "at": 2200,
+          "type": "command",
+          "cmd": "clearSelection"
+        },
+        {
+          "at": 3000,
+          "type": "end"
+        }
+      ]
+    }
+  }
+}

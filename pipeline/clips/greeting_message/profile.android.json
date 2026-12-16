@@ -1,0 +1,55 @@
+{
+  "_comment": "greeting_message clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile.java + PromoDemoSeeder.java + PromoDemoAway.java (tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/), docs/promo-demos-android.md 'away_message' + 'greeting_message' + 'Stage 2'. Paths are relative to this file; the wrapper pushes the folder (except out/). Run: Tools/promo-demo/paywall/record_android.py <this clip dir> --profile profile.android.json --lang en (PromoDemoScript executes script.json). The planner's drafts are in drafts/.",
+  "_stage2": "2026-11-13, DECISIONS 32 — Android in line with iOS and the old clip: clock 10:30 AM (was PM: 'Good morning!' was stamped 10:30 PM; the status bar shows no AM/PM and stays 10:30); datePillToday (the pill reads 'Today', was 'November 3'); the bakery's status is 'recently' (subtitle 'last seen recently', was isOnline -> 'online') and keepLastSeen keeps it through the injected greeting (needs the MessagesController hook of stage2/android/hooks.json).",
+  "_keys": [
+    "clock: the demo's now = the emulator clock and the frozen status-bar time 10:30 (AM since stage 2); the sent bubble and the greeting read 10:30 AM; with datePillToday the date separator reads 'Today' (LocaleController.formatDateChat, demo-only; 13.2 itself writes 'November 3')",
+    "contacts[].firstName 'Sweet Bakery 🍰': the cake is part of the name (storyboard §5: a Unicode emoji, not a custom emoji); premium false: the old clip shows no star after the name (a premium user without an emoji status gets the blue star). lastSeen 'recently' = TL_userStatusRecently -> the subtitle 'last seen recently' (decision D10, DECISIONS 32). keepLastSeen true (profile level, demo-only): an incoming updateShortMessage from a user whose status has no expiry normally puts the user into MessagesController.onlinePrivacy, i.e. the injected greeting (warm-up and take) turned the subtitle into 'online' for 30 s real — it flipped inside the take and broke the loop; with the key the app skips that, so the subtitle is the same on every frame. 'last seen just now' (iOS) cannot be rendered by 13.2",
+    "greetingSticker: the empty chat's greeting card sticker = the user-supplied 'Hi' dino (NEEDED S1, pipeline/assets/stickers/S1 Cubigator /S1/…C2A8AAkjyYEsV-8TaeHRrmD0E.tgs, 512x512, 172 frames at 60 fps); its phase is the script's (playGreetingSticker frames 154 / 84)",
+    "contacts[].outgoingRead: the sent message reads ✓✓ at its confirmation (as the old clip)",
+    "avatarPath: the derived cake-on-pink art (decision D8; the user's artwork replaces assets/sweet-bakery.jpg — a stand-in, DECISIONS 17)",
+    "chatThanos false: the loop reset's local delete fades through the item animator, not the GL dust effect",
+    "theme Blue = the light default theme with the bundled doodle pattern on the green/yellow gradient (the old clip's wallpaper); liquidGlass true (G5)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "datePillToday": true,
+  "keepLastSeen": true,
+  "greetingSticker": "assets/hi-dino.tgs",
+  "greetingStickerEmoji": "👋",
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": false
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery 🍰",
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "premium": false,
+      "contact": false,
+      "outgoingRead": true,
+      "lastSeen": "recently",
+      "messages": []
+    }
+  ]
+}

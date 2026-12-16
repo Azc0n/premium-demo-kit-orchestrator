@@ -1,0 +1,147 @@
+{
+  "appLanguage": "uk",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "script": "script.W.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "dialogOrder": [
+    "Emma Torreaux",
+    "Roberto"
+  ],
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Доступний вінтажний стиль",
+        "text": "Ми купуємо та продаємо вінтажний дизайнерський одяг — онлайн і в нашому магазині в Брукліні.",
+        "stickerPath": "assets/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#89FBDB",
+          "#98A3EC",
+          "#99EAFF",
+          "#B4B3FD"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": []
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "У нас є доставка!",
+        "text": "Визнані «Найкращими в Лондоні» 2023 року — наші фірмові піци з доставкою та із собою.",
+        "stickerPath": "assets/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#EDE271",
+          "#EAA967",
+          "#EFBDA9",
+          "#F7F09A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "pinched"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Ремонт комп’ютерів і телефонів",
+        "text": "Розбитий екран, чорний чи синій екран — полагодимо все за доступними цінами!",
+        "stickerPath": "assets/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#A6D2AC",
+          "#D6E198",
+          "#84C8BC",
+          "#C0DF8A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "wrench"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "У п’ятницю все в силі?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Надіслав фото 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "statusBarIcons": "dark",
+  "languageFile": "lang.xml"
+}

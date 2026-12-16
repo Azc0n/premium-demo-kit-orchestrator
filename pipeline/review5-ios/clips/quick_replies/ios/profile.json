@@ -1,0 +1,189 @@
+{
+  "_comment": "quick_replies clip, iOS 13.2 offline demo profile (English). New key (OfflineDemoProfile.swift): quickReplies [{shortcut, messages}] (PreferencesKeys.shortcutMessages + QuickReplyCloud threads; a row tap copies the shortcut's messages into the chat: offlineDemoSendShortcut). Same content and STAND-INS as profile.android.json; times at the status-bar 9:41 PM (sendTime 9:41:30 PM).",
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/quick_replies/assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Hi, what are your hours today?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "We are open from 11 AM to 8 PM every day",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Can I see the menu?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Here’s our latest menu",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/quick_replies/assets/reference/coffee-384.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Do I need to make a reservation?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "_stage2": "DECISIONS 11: no photo (initials: true) — the helmet stand-in (Emma) is gone; the app draws its initials avatar until the supplied Evelyn photo",
+      "avatarPath": "@PROJECT@/pipeline/clips/quick_replies/assets/reference/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Here’s our latest menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/quick_replies/assets/reference/coffee-384.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "We are open from 11 AM to 8 PM every day"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "This week’s special is gnocchi al pomodoro with fresh mozzarella, for $16.50",
+          "media": {
+            "type": "photo",
+            "path": "@PROJECT@/pipeline/clips/quick_replies/assets/reference/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "We don’t take reservations – all tables are first come, first served."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Here are some of our customer favorites that keep everyone coming back: eggs Benedict, avocado toast and our signature flat white.",
+          "media": {
+            "type": "photo",
+            "path": "@PROJECT@/pipeline/clips/quick_replies/assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "If you have any dietary restrictions or allergies, please let us know so we can recommend the right dishes for you."
+        },
+        {
+          "text": "Gluten-free: our gnocchi, the salads and the daily soup can be prepared gluten-free."
+        },
+        {
+          "text": "Dairy-free: ask for the pomodoro sauce without mozzarella and the oat-milk option for any coffee."
+        },
+        {
+          "text": "Nut allergies: the pesto and the granola contain nuts; everything else is prepared nut-free."
+        },
+        {
+          "text": "Vegan: avocado toast, the lentil bowl and the tomato soup are fully vegan."
+        },
+        {
+          "text": "Eggs: the eggs Benedict, the carbonara and the tiramisu contain eggs."
+        },
+        {
+          "text": "Shellfish: only the Friday paella contains shellfish."
+        },
+        {
+          "text": "Our kitchen is small, so traces of allergens cannot be fully excluded – please tell your server."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "We accept cash, credit/debit cards, and mobile payments. Let us know if you need a receipt for your order."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Yes, we offer takeout! You can view our menu here and send us your order – we’ll have it ready in about 20 minutes."
+        },
+        {
+          "text": "Here’s our latest menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "@PROJECT@/pipeline/clips/quick_replies/assets/reference/coffee-384.jpg"
+          }
+        },
+        {
+          "text": "Pickup is at the counter – just tell us your name."
+        },
+        {
+          "text": "We also deliver within 2 km for orders over $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "We value your feedback! Please let us know about your experience or if there's anything we can improve."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM",
+  "_reference": "Source media for the gnocchi special and the menu thumbnail recovered from the original iOS promo. Telegram generates both message bubbles.",
+  "wallpaperPath": "@PROJECT@/pipeline/clips/quick_replies/assets/bg4/Unicorn.png"
+}

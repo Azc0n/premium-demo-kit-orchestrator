@@ -1,0 +1,113 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). No touches. cardPop = a layer animation of the empty-chat card; switchChat = the next chat opened without animation (keepStack never) while the previous chat's live view, handed over by the navigation container, fades out linearly (a window snapshot lost the wallpaper and glass compositing: a darker first frame); commands 0.142 s ahead of the storyboard (the fade starts with the new chat's ready signal); the Caitlyn sticker restarted 9.0 s apart (playGreetingSticker at -1.0 and 8.0). Normalize: --anchor-beat 3 --anchor-offset 0.142 --anchor-region 0,40,402,80 --no-retime (the first switch's first fade step in the header band).",
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 120
+      },
+      "note": "Open and close on the striped bags before the yellow bag appears."
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.105,
+        "up": 0.322,
+        "hold": 0.073,
+        "down": 0.478
+      }
+    },
+    {
+      "t": 1.891,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "fade": 0.721,
+        "style": "lines"
+      },
+      "note": "Sweep the live text in reading order, then hand off to the new sticker.",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 4.9167,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "We Fix It",
+        "fade": 0.721,
+        "style": "lines"
+      },
+      "note": "Sweep the live text in reading order, then hand off to the new sticker.",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 5.1997,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 158
+      },
+      "note": "Prepare the phone while the previous sticker is still visible. The desktop appears naturally in the next animation cycle."
+    },
+    {
+      "t": 7.9167,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "fade": 0.721,
+        "style": "lines"
+      },
+      "note": "Sweep the live text in reading order, then hand off to the new sticker.",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 8.1667,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 120
+      },
+      "note": "Open and close on the striped bags before the yellow bag appears."
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

@@ -1,0 +1,26 @@
+{
+  "firstName": "Alex",
+  "lastName": "Mercer",
+  "phone": "14155550199",
+  "emoji": "🦉",
+  "colors": ["#d4fc79", "#96e6a1"],
+  "contacts": [
+    {
+      "firstName": "Alicia", "lastName": "Torres", "phone": "14155550123",
+      "emoji": "🦊", "colors": ["#ff9a9e", "#fad0c4"], "isOnline": true,
+      "messages": [
+        {"incoming": true,  "text": "Hey Alex! Got two tickets for the Saturday show 🎟️", "age": 1560},
+        {"incoming": false, "text": "Amazing, you're the best 🙌", "age": 1440},
+        {"incoming": true,  "text": "Mine was 25 Grams, send it whenever 😊", "age": 180}
+      ]
+    },
+    {
+      "firstName": "Ben", "lastName": "Carter", "emoji": "🐻", "colors": ["#a1c4fd", "#c2e9fb"],
+      "messages": [
+        {"incoming": true,  "text": "Lunch tomorrow?", "age": 7800},
+        {"incoming": false, "text": "Sure, 1 pm at the usual place?", "age": 7200},
+        {"incoming": true,  "text": "Perfect 👍", "age": 7020}
+      ]
+    }
+  ]
+}

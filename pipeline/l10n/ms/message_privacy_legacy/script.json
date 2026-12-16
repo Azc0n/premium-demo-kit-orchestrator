@@ -1,0 +1,130 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "duration": 6.75,
+  "fps": 60,
+  "theme": "light",
+  "language": "ms",
+  "_take": "iOS take A (profile.ios.json, Stealth Duck). Clip time = script time. Ends past the first flip's edge-on (6.72 s, frame 403); frame 0 is reused from the second edge-on (9.72 s) to 10.5 s.",
+  "_needs": [
+    "an iOS generic script runner (none in telegram-ios-master: only OfflineDemoQuoteAutopilot / QrStudio scripts) resolving settings.row:<title> on PeerInfoScreen settings items and ItemListController item nodes",
+    "drag 'to': {target, centreY} — a stop-at-row rule; a schema extension (pipeline/docs/script-schema.md has from/to as target or point only)",
+    "command logGeometry with named elements (row rect of settings.row:Messages for the post lift)"
+  ],
+  "start": {
+    "screen": "settings",
+    "scroll": "top"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "notes": [
+    "Skeptic-corrected: one script per take and platform (no runner switches accounts inside a script; the Android parser ignores per-beat 'android' overrides). Post effects (rings, lift, flips) are NOT beats: an unknown effect name fails an Android take (PromoDemoEffects registry: dimHighlight only).",
+    "Scroll stops are resolved live: Privacy and Security centre y≈271 pt, Messages centre y≈355 pt (0.589 of the 603 pt window). Translations change the distance, never the duration."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "elements": [
+          "statusBar",
+          "settings.row:Privacy and Security",
+          "settings.header.emojiStatus"
+        ]
+      },
+      "note": "take A frame 0 = loop frame"
+    },
+    {
+      "t": 0.0,
+      "action": "wait",
+      "until": 0.267,
+      "note": "frames 2-15 hold"
+    },
+    {
+      "t": 0.267,
+      "action": "drag",
+      "from": [
+        201,
+        640
+      ],
+      "to": {
+        "target": "settings.row:Privacy and Security",
+        "centreY": 271
+      },
+      "duration": 1.167,
+      "easing": "decelerate",
+      "hidden": true,
+      "note": "frames 16-86, finger scroll, header collapses"
+    },
+    {
+      "t": 1.65,
+      "action": "tap",
+      "target": "settings.row:Privasi & Sekuriti",
+      "note": "T = frame 99 (highlight); push ≈1.78 s"
+    },
+    {
+      "t": 2.317,
+      "action": "wait",
+      "until": 2.7,
+      "note": "frames 139-161"
+    },
+    {
+      "t": 2.7,
+      "action": "drag",
+      "from": [
+        201,
+        640
+      ],
+      "to": {
+        "target": "settings.row:Messages",
+        "centreY": 355
+      },
+      "duration": 0.733,
+      "easing": "decelerate",
+      "hidden": true,
+      "note": "frames 162-205"
+    },
+    {
+      "t": 3.433,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "elements": [
+          "settings.row:Messages"
+        ]
+      },
+      "note": "row rect for the post lift 3.433-4.300 (frames 206-258)"
+    },
+    {
+      "t": 4.333,
+      "action": "tap",
+      "target": "settings.row:Mesej",
+      "note": "T = frame 260; push 4.35 s (261)"
+    },
+    {
+      "t": 4.883,
+      "action": "wait",
+      "until": 5.683,
+      "note": "frames 293-340"
+    },
+    {
+      "t": 6.017,
+      "action": "tap",
+      "target": "settings.row:Kenalan saya & pengguna Premium",
+      "note": "T = frame 361, ✓ jumps (animateChanges false, IncomingMessagePrivacyScreen.swift:438)"
+    },
+    {
+      "t": 6.067,
+      "action": "wait",
+      "until": 6.75,
+      "note": "hold through the flip's edge-on"
+    },
+    {
+      "t": 7.25,
+      "action": "end",
+      "note": "duration + tail"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Bu hafta akşam yemeği yiyelim"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Hangi gün?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Resmi",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Kısa",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Kabile",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "İncil",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Kurumsal",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Perşembe günü zahmete bağlıyım, lakin cuma gün batımında özgürüm. Yahut cumartesi öğle vaktinde ekmek bölüşelim. Zira hakikaten şöyle yazılmıştır: \"Neşeli yürek iyi ilaç gibidir.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Perşembe olmaz, o yüzden ya cuma akşamı ya da cumartesi öğleden sonra",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Perşembe olmaz, o yüzden ya cuma akşamı 🌛 ya da cumartesi öğleden sonra 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 40,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 73,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "Pazar ve pazartesi de müsait olduğumu söylemeliydim – o günler izinliyim. Nereye gitmek istersin?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 9,
+            "length": 12,
+            "old": "pazarteside"
+          },
+          {
+            "type": "replace",
+            "offset": 22,
+            "length": 6,
+            "old": "müsayit"
+          },
+          {
+            "type": "replace",
+            "offset": 29,
+            "length": 8,
+            "old": "oldugumu"
+          },
+          {
+            "type": "replace",
+            "offset": 38,
+            "length": 13,
+            "old": "sölemeliydim"
+          },
+          {
+            "type": "replace",
+            "offset": 63,
+            "length": 9,
+            "old": "izinlyim"
+          },
+          {
+            "type": "replace",
+            "offset": 74,
+            "length": 6,
+            "old": "Nerye"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "Android (en): the values the app logged on the delivered take (out/business_hours.android.en.taps.json, written by PromoDemoScript from the hours arrow's live position at the actual touch time); the wrapper passes that out/ file to finish_clip.py, this copy is the record. iOS: to be measured on the iOS take (the storyboard's old ring centre maps to ~(364, 286) pt of the 402 pt screen).",
+  "screen_width_pt": 402,
+  "screen_height_pt": 874,
+  "taps": [
+    {
+      "t": 0.5,
+      "x": 372,
+      "y": 264,
+      "kind": "tap"
+    },
+    {
+      "t": 2.483,
+      "x": 372,
+      "y": 264.3,
+      "kind": "tap"
+    }
+  ],
+  "_android": {
+    "measured": "2026-11-03 take: arrow centre (372, 264) dp with the bio expanded (hours row top 225.7 dp, 60.3 dp tall); ring frames 3-46 and 122-165 of the 210"
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "_comment": "gifts: draft of the --demo-qr-assets manifest (real keys of OfflineDemoQrStudioData: gifts, plainGifts, statusGift, emoji, backdrops, packs; see telegram-ios-master/tools/promo-demo/qr-studio/assets/qr-studio.json). File names point at the six collectibles on disk in A/qr-studio/assets (A = ../../../telegram-ios-master/tools/promo-demo); entries marked NEEDED must be fetched (qr-studio/fetch_assets.py) or replaced by the fallback. Backdrop colours: the names exist in A/qr-studio/backdrops80.json (centre/edge/pattern/text) - copy them in. Keys the manifest does not have today are listed under _needs.",
+  "emoji": [],
+  "packs": [],
+  "backdrops": "copy of A/qr-studio/backdrops80.json (80 entries)",
+  "statusGift": "WinterHat-29",
+  "gifts": [
+    {
+      "title": "Winter Hat",
+      "number": 29,
+      "slug": "WinterHat-29",
+      "issued": 3100,
+      "total": 5000,
+      "model": {
+        "name": "Marble Pedestal",
+        "file": "NEEDED: status-hat-model.tgs (white fur hat on a pedestal, 'XXIX'); fallback A/qr-studio/assets/AlgorithmCup-163-model.tgs"
+      },
+      "pattern": {
+        "name": "Crowns",
+        "file": "NEEDED: crowns-pattern.tgs; fallback AlgorithmCup-163-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Navy Blue",
+        "center": "#from backdrops80",
+        "edge": "#",
+        "pattern": "#",
+        "text": "#"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Plush Pepe",
+      "number": 831,
+      "slug": "PlushPepe-831",
+      "issued": 2800,
+      "total": 3000,
+      "model": {
+        "name": "Black",
+        "file": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/PlushPepe-831-model.tgs"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/PlushPepe-831-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Electric Purple"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Durov's Cap",
+      "number": 1704,
+      "slug": "DurovsCap-1704",
+      "issued": 4710,
+      "total": 5000,
+      "model": {
+        "name": "Seabreeze",
+        "file": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/DurovsCap-1704-model.tgs"
+      },
+      "pattern": {
+        "name": "Leaves",
+        "file": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/DurovsCap-1704-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Shamrock Green"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Spartan Helmet",
+      "number": 77,
+      "slug": "SpartanHelmet-77",
+      "issued": 4800,
+      "total": 5000,
+      "model": {
+        "name": "Gold",
+        "file": "NEEDED; fallback NekoHelmet-12714-model.tgs"
+      },
+      "pattern": {
+        "name": "Spears",
+        "file": "NEEDED; fallback NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Roman Silver"
+      },
+      "_pinned": false
+    },
+    {
+      "title": "Swag Bag",
+      "number": 412,
+      "slug": "SwagBag-412",
+      "issued": 9000,
+      "total": 10000,
+      "model": {
+        "name": "MEME",
+        "file": "NEEDED; fallback JollyChimp-68652-model.tgs"
+      },
+      "pattern": {
+        "name": "Graffiti",
+        "file": "NEEDED; fallback JollyChimp-68652-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Coral Red"
+      },
+      "_pinned": false
+    },
+    {
+      "title": "Crystal Glove",
+      "number": 5,
+      "slug": "CrystalGlove-5",
+      "issued": 48000,
+      "total": 50000,
+      "model": {
+        "name": "Silver",
+        "file": "NEEDED; fallback ResistanceDog-4293-model.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "NEEDED; fallback ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Sky Blue"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Holly Bow",
+      "number": 310,
+      "slug": "HollyBow-310",
+      "issued": 3900,
+      "total": 4100,
+      "model": {
+        "name": "Green",
+        "file": "NEEDED; fallback AlgorithmCup-163-model.tgs"
+      },
+      "pattern": {
+        "name": "Berries",
+        "file": "NEEDED; fallback AlgorithmCup-163-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Pine Green"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Wristwatch",
+      "number": 88,
+      "slug": "Wristwatch-88",
+      "issued": 14000,
+      "total": 15000,
+      "model": {
+        "name": "Steel",
+        "file": "NEEDED; fallback JollyChimp-68652-model.tgs"
+      },
+      "pattern": {
+        "name": "Gears",
+        "file": "NEEDED; fallback JollyChimp-68652-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Roman Silver"
+      },
+      "_pinned": true
+    },
+    {
+      "title": "Notebook",
+      "number": 12,
+      "slug": "Notebook-12",
+      "issued": 34000,
+      "total": 35000,
+      "model": {
+        "name": "Black",
+        "file": "NEEDED; fallback ResistanceDog-4293-model.tgs"
+      },
+      "pattern": {
+        "name": "Pens",
+        "file": "NEEDED; fallback ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Pacific Green"
+      },
+      "_pinned": false
+    },
+    {
+      "title": "Snoop Cigar",
+      "number": 9,
+      "slug": "SnoopCigar-9",
+      "issued": 14500,
+      "total": 15000,
+      "model": {
+        "name": "Gold",
+        "file": "NEEDED; fallback NekoHelmet-12714-model.tgs"
+      },
+      "pattern": {
+        "name": "Smoke",
+        "file": "NEEDED; fallback NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Mexican Pink"
+      },
+      "_pinned": false
+    },
+    {
+      "title": "Golden Apple",
+      "number": 3,
+      "slug": "GoldenApple-3",
+      "issued": 89000,
+      "total": 90000,
+      "model": {
+        "name": "Gold",
+        "file": "NEEDED; fallback DurovsCap-1704-model.tgs"
+      },
+      "pattern": {
+        "name": "Leaves",
+        "file": "NEEDED; fallback DurovsCap-1704-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Purple"
+      },
+      "_pinned": false
+    },
+    {
+      "_note": "… 16 more collectibles to reach 30 (the ribbons of rows 1-4 in the storyboard: 1 of 15K, 3K, 5K / 5K, 10K, 50K / 4.1K, 15K, 3K / 35K, 15K, 90K); repeat the on-disk models on other backdrops"
+    }
+  ],
+  "plainGifts": [
+    {
+      "title": "Papakha",
+      "file": "NEEDED: papakha-plain.tgs (white fur hat); fallback A/qr-studio/assets/NekoHelmet-12714-model.tgs",
+      "stars": 500,
+      "_upgradable": "true -> canUpgrade; with upgradeStars (prepaid) the features-page button reads 'Confirm' on iOS (GiftViewScreen.swift:5873) and Android; plain 'Upgrade' needs upgradeStars nil + a demo commitUpgrade branch (decision 3)",
+      "_availability": "1 of 15K: 14,500 of 15,000 issued"
+    },
+    {
+      "title": "Hero",
+      "file": "NEEDED: chibi-hero.tgs; fallback RestrictedEmoji-xxx.tgs (any animated emoji)",
+      "stars": 250,
+      "_availability": "1 of 4.1K"
+    },
+    {
+      "title": "Dog in Cap",
+      "file": "NEEDED: dog-cap-shades.tgs; fallback ResistanceDog-4293-model.tgs",
+      "stars": 300,
+      "_availability": "1 of 3K"
+    }
+  ],
+  "_needs": [
+    {
+      "key": "gifts[].pinned",
+      "why": "own collectibles are seeded unpinned (OfflineDemoQrStudio.swift:187); the cover needs 6 pinned"
+    },
+    {
+      "key": "gifts[].backdropId",
+      "why": "backdrop ids are indices today; keep, but the slug-named backdrop lookup must resolve from backdrops80"
+    },
+    {
+      "key": "plainGifts[].upgradable / availability",
+      "why": "canUpgrade: true + availability 14,500/15,000 + either prepaid upgradeStars (button 'Confirm', GiftViewScreen.swift:5873) or no upgradeStars with a demo commit branch (button 'Upgrade', :5852) (OfflineDemoQrStudio.swift:221-223, GiftViewScreen.swift:600)"
+    },
+    {
+      "key": "collections",
+      "shape": [
+        {
+          "title": "Electric Purple",
+          "icon": "PlushPepe-831",
+          "gifts": [
+            "PlushPepe-831",
+            "GoldenApple-3"
+          ]
+        },
+        {
+          "title": "Plush Pepe",
+          "icon": "PlushPepe-831",
+          "gifts": [
+            "PlushPepe-831"
+          ]
+        },
+        {
+          "title": "Indigo",
+          "icon": "Notebook-12",
+          "gifts": [
+            "Notebook-12"
+          ]
+        }
+      ],
+      "why": "own chip row 'All Gifts / Electric Purple / Plush Pepe / In…'"
+    },
+    {
+      "key": "catalogue",
+      "shape": [
+        {
+          "title": "Snoop Dogg",
+          "file": "NEEDED snoop-dogg.tgs",
+          "stars": 1000,
+          "resale": 600000
+        },
+        {
+          "title": "Swag Bag",
+          "file": "NEEDED swag-bag.tgs",
+          "stars": 1000,
+          "resale": 240000
+        },
+        {
+          "title": "Snoop Cigar",
+          "file": "NEEDED snoop-cigar.tgs",
+          "stars": 750,
+          "resale": 120000
+        },
+        {
+          "title": "Papakha",
+          "file": "papakha-plain.tgs",
+          "stars": 500,
+          "upgradeStars": 25
+        },
+        {
+          "title": "Neko Helmet",
+          "file": "NekoHelmet model",
+          "stars": 2000,
+          "resale": 1297
+        }
+      ],
+      "why": "StarGiftsList cache (StarGifts.swift:1345): the appearance chips (resale > 0) and the resale screen's gift"
+    },
+    {
+      "key": "upgradePreview",
+      "shape": {
+        "gift": "Papakha",
+        "models": [
+          "NEEDED ~15 Papakha model TGS: MMA Gloves (preview), Rug & Tea, Stealth Hood (final) …; fallback: the six on-disk models"
+        ],
+        "patterns": [
+          "NEEDED ~15: Crowns, Paws, Stars, Clover …; fallback: six on-disk patterns"
+        ],
+        "backdrops": [
+          "Neon Blue",
+          "Electric Purple",
+          "Pure Gold",
+          "Shamrock Green",
+          "Pacific Green",
+          "Desert Sand",
+          "Mexican Pink",
+          "Roman Silver",
+          "Silver Blue"
+        ]
+      },
+      "why": "answer to getStarGiftUpgradePreview offline (StarGifts.swift:1840); the carousel and the rolling table use these"
+    },
+    {
+      "key": "upgradeResult",
+      "shape": {
+        "title": "Papakha",
+        "number": 2893,
+        "slug": "Papakha-2893",
+        "model": {
+          "name": "Stealth Hood",
+          "file": "NEEDED papakha-stealth-hood.tgs",
+          "permille": 10
+        },
+        "pattern": {
+          "name": "Clover",
+          "file": "NEEDED clover-pattern.tgs",
+          "permille": 10
+        },
+        "backdrop": {
+          "name": "Silver Blue",
+          "permille": 10
+        },
+        "issued": 14500,
+        "total": 15000
+      },
+      "why": "answer to upgradeStarGift offline (StarGifts.swift:1686); written into cachedProfileGifts in place of the plain gift"
+    },
+    {
+      "key": "resale",
+      "shape": {
+        "gift": "Neko Helmet",
+        "count": 1297,
+        "listings": [
+          {
+            "number": 3164,
+            "stars": 3638,
+            "backdrop": "Celtic Blue"
+          },
+          {
+            "number": 8669,
+            "stars": 3713
+          },
+          {
+            "number": 13951,
+            "stars": 3713
+          },
+          {
+            "number": 4604,
+            "stars": 3724
+          },
+          {
+            "number": 14126,
+            "stars": 3724
+          },
+          {
+            "number": 5545,
+            "stars": 3937
+          },
+          {
+            "number": 8402,
+            "stars": 3937
+          },
+          {
+            "number": 12332,
+            "stars": 4043
+          },
+          {
+            "number": 3587,
+            "stars": 4244
+          },
+          {
+            "number": 5504,
+            "stars": 4244,
+            "_model": "winged helmet NEEDED"
+          },
+          {
+            "number": 9125,
+            "stars": 4255
+          },
+          {
+            "number": 4544,
+            "stars": 4256
+          },
+          {
+            "number": 4598,
+            "stars": 4256,
+            "_model": "strawberry helmet NEEDED"
+          },
+          {
+            "number": 6278,
+            "stars": 4256
+          },
+          {
+            "number": 6524,
+            "stars": 4256
+          },
+          {
+            "number": 8346,
+            "stars": 4256
+          },
+          {
+            "number": 8962,
+            "stars": 4256
+          },
+          {
+            "number": 9158,
+            "stars": 4256
+          },
+          {
+            "_note": "… 6 more rows for the 2.5-row scroll"
+          }
+        ]
+      },
+      "why": "answer to getResaleStarGifts offline (StarGifts.swift:4363); each listing = NekoHelmet model on a different backdrop/pattern"
+    }
+  ]
+}

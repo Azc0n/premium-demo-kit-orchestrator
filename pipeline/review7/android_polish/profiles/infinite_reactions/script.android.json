@@ -1,0 +1,290 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 12.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "message:8:104"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 690000,
+  "usefulHeight": 682,
+  "beats": [
+    {
+      "t": -0.9,
+      "action": "command",
+      "name": "pinPackEmoji",
+      "params": {
+        "packs": [
+          "FoxEmoji",
+          "HandEmoji",
+          "FrogEmoji",
+          "DuckEmoji",
+          "RoboEmoji"
+        ]
+      },
+      "hidden": true,
+      "note": "stage 3: the panel's Fox / Hand / Frog / Duck emoji decoded before the panels open (both opened with an empty Fox section ~0.5 s)"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 90,
+        "rate": 1,
+        "stickerEmoji": "🚀"
+      },
+      "hidden": true,
+      "note": "v2: exact 21.00 s Android duration — 7 rocket loops (1260 frames) over f0-f1259"
+    },
+    {
+      "t": -0.383,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "note": "stage 3: inline + big custom emoji from frame 0 23 frames before f0 (the same offset as the end's restart before f989)"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji",
+          "Guys"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.716667,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.65,
+      "params": {
+        "toMessage": 5,
+        "topOffset": 112,
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "t": 1.833333,
+      "action": "tap",
+      "target": "chat.message:🤚 Telemoji"
+    },
+    {
+      "t": 3.0,
+      "action": "drag",
+      "target": "reactions.barEnd",
+      "duration": 0.85,
+      "params": {
+        "by": [
+          -80,
+          0
+        ]
+      },
+      "easing": "easeInOutQuad",
+      "slop": false
+    },
+    {
+      "t": 4.35,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Frog Emoji",
+        "duration": 1.13
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.616667,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Fox Emoji",
+        "duration": 1.05
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.083333,
+      "action": "command",
+      "name": "closeMenu",
+      "params": {},
+      "hidden": true,
+      "warmupOnly": true
+    },
+    {
+      "t": 7.166667,
+      "action": "longPress",
+      "target": "reactions.tile:Fox Emoji/12",
+      "hold": 1.6,
+      "warmup": false
+    },
+    {
+      "t": 8.983333,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "mine": true,
+            "count": 11
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 9.133333,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-skull",
+            "count": 1,
+            "reactor": "Henry"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 9.283333,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-oio",
+            "count": 13
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 9.433333,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-cherry",
+            "count": 9
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 9.583333,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 6
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 10.6,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "stickerEmoji": "🚀",
+        "frame": 37,
+        "rate": 1.0
+      }
+    },
+    {
+      "t": 10.833333,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.63,
+      "params": {
+        "toMessage": 8,
+        "topOffset": 104,
+        "easing": "easeOut"
+      }
+    },
+    {
+      "t": 11.5,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "🤚 Telemoji"
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.6,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: f1236 -> f1258 = frame 22, f1259 = f0 (frame 23)"
+    },
+    {
+      "t": 11.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 12.0,
+      "action": "end",
+      "warmup": false
+    }
+  ],
+  "hidePagedown": true,
+  "frames": 720
+}

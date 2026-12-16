@@ -1,0 +1,173 @@
+{
+  "feature": "animated_emoji",
+  "region": "bottom",
+  "duration": 10.0,
+  "theme": "light",
+  "language": "hi",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "keyboard": true,
+  "stillBackground": true,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "autoConfirm": 0.05,
+  "stableMaxPixels": 200000,
+  "_options": "Android take (iOS: ios/script.json). The old 10.000 s timeline (plan §3), the BOTTOM 603 dp window: the system keyboard up at the start (openKeyboard in the lead), the emoji panel opened by the composer's emoji button, two picks from Telemoji, a scroll of 3.5 rows, Send; the Robo Emoji tab (the old Fox Emoji slot) while typing, two picks, Send; the loop: both sent messages removed under a slide and the keyboard back up (slideReset + openKeyboard).",
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "openKeyboard",
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true,
+      "note": "every chat emoji at frame 0: phase 30 at t0"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 1.033,
+      "action": "type",
+      "target": "composer.input",
+      "text": "मैं लगभग भूल ही गया था ",
+      "rollIn": false,
+      "stagger": 0.034,
+      "note": "#62"
+    },
+    {
+      "t": 2.383,
+      "action": "tap",
+      "target": "composer.emoji",
+      "note": "#143: the emoji panel replaces the keyboard"
+    },
+    {
+      "t": 2.4,
+      "action": "command",
+      "name": "emojiPanelToPack",
+      "params": {
+        "pack": "Telemoji"
+      },
+      "hidden": true,
+      "note": "the panel opens on Telemoji (Android lists the standard emoji first)"
+    },
+    {
+      "t": 3.017,
+      "action": "tap",
+      "target": "emoji.tile:Telemoji:😀",
+      "note": "#181"
+    },
+    {
+      "t": 3.517,
+      "action": "scroll",
+      "target": "emoji",
+      "by": 171.5,
+      "duration": 0.967,
+      "easing": "easeOut",
+      "hidden": true,
+      "note": "#211-269: 3.5 rows"
+    },
+    {
+      "t": 4.533,
+      "action": "tap",
+      "target": "emoji.tile:Telemoji:😱",
+      "note": "#272"
+    },
+    {
+      "t": 5.483,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "#329"
+    },
+    {
+      "t": 6.0,
+      "action": "tap",
+      "target": "emoji.tab:RoboEmoji",
+      "note": "#360: the panel goes to the pack"
+    },
+    {
+      "t": 6.033,
+      "action": "type",
+      "target": "composer.input",
+      "text": "हम मॉल से एक ले सकते हैं ",
+      "rollIn": false,
+      "stagger": 0.02,
+      "note": "#362"
+    },
+    {
+      "t": 7.033,
+      "action": "tap",
+      "target": "emoji.tile:RoboEmoji:1",
+      "note": "#422"
+    },
+    {
+      "t": 7.533,
+      "action": "tap",
+      "target": "emoji.tile:RoboEmoji:16",
+      "note": "#452"
+    },
+    {
+      "t": 8.233,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "#494"
+    },
+    {
+      "t": 9.4,
+      "action": "command",
+      "name": "openKeyboard",
+      "hidden": true,
+      "note": "the keyboard replaces the panel before the slide (DECISIONS 45)"
+    },
+    {
+      "t": 9.55,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.4,
+        "distance": 266
+      },
+      "hidden": true,
+      "note": "#573-597: the sent messages leave, the start rises (old rewind f569-596); ends at rest by f597",
+      "_stage2": "DECISIONS 45: the keyboard opens first (9.40, while the panel is up) and the slide starts once the chat has resized, so the sent messages never re-enter (they came back f575-585 when the keyboard resized the chat during the slide); the cover is placed from its own laid-out frame (the 11 fix) Distance 266 dp = the composer's top (537 dp) − the bottom window's top (271 dp): the start follows right behind the leaving messages (take s2q1: 6 frames of an empty chat, f584-589, with the list's height)"
+    },
+    {
+      "t": 9.6,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 7
+      },
+      "hidden": true,
+      "note": "in the rewind slide: 7 + 23 = 30 at f599, as at t0"
+    },
+    {
+      "t": 9.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 10.5,
+      "action": "end"
+    }
+  ],
+  "_stage2": "DECISIONS 45: rewind in order (keyboard first at 9.40, slideReset at 9.55 after the resize) and no pending clock on the sent bubbles (autoConfirm 0.05: each send confirmed 0.05 clip-s after it is held; the confirmSentMessages beats at 5.783 / 8.533 left the clock ~15 frames)"
+}

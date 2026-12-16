@@ -1,0 +1,701 @@
+{
+  "appLanguage": "fa",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true
+  },
+  "customEmoji": {
+    "⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "✅": "assets/emoji/RestrictedEmoji-695.tgs",
+    "✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "🏆": "اهداف",
+    "🔑": "رمزها",
+    "📚": "مطالعه",
+    "✈️": "سفر"
+  },
+  "savedTags": {
+    "searchCaret": false,
+    "searchArrows": false,
+    "landTopInset": 3,
+    "landMaxShift": 75,
+    "applyBurst": false,
+    "applyFlyMs": 300,
+    "authorOnMedia": true
+  },
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 400,
+        "text": "OKRs سه‌ماهه اول: انتشار بازطراحی، استخدام دو مهندس، کاهش ۱۰٪ ریزش.",
+        "tags": [
+          "⭐",
+          "🎓",
+          "💼",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 396,
+        "text": "ورود ادمین روتر وای‌فای: برچسب روی جعبه را ببین.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 392,
+        "text": "لیست مطالعه: Deep Work، Atomic Habits، The Pragmatic Programmer.",
+        "tags": [
+          "📚",
+          "⭐",
+          "💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 388,
+        "text": "پرواز BA2491 LHR → KGL، ۲۲ دسامبر، ۲۱:۳۵. صندلی 14A.",
+        "tags": [
+          "✈️",
+          "⏰",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 384,
+        "text": "کدهای پشتیبان توی گاوصندوق، طبقه دوم هستن.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 380,
+        "text": "دندانپزشکی، ۱۲ ژانویه ساعت ۱۰:۰۰. کارت بیمه یادت نره.",
+        "tags": [
+          "⏰",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 376,
+        "text": "بودجه ماهانه: اجاره ۱٬۴۵۰ · خواربار ۴۰۰ · پس‌انداز ۶۰۰.",
+        "tags": [
+          "💸",
+          "💼",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 372,
+        "text": "اسلایدهای دفاع پایان‌نامه، نسخه نهایی v7.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 368,
+        "text": "تمدید بیمه ماشین تا ۵ فوریه.",
+        "tags": [
+          "💸",
+          "⏰",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 364,
+        "text": "لیست سفر لیسبون: شارژر، مبدل، ضدآفتاب، کلاه.",
+        "tags": [
+          "✈️",
+          "🛍️",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 360,
+        "text": "کد رزرو هتل 8841-PRG، تحویل اتاق از ۱۵:۰۰.",
+        "tags": [
+          "✈️",
+          "🔑",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 356,
+        "text": "جزوه کلاس: ترمودینامیک، هفته ۳.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 352,
+        "text": "پیش‌نویس: تیم عزیز، از همه شما برای این سال فوق‌العاده سپاسگزارم…",
+        "tags": [
+          "✍️",
+          "💼",
+          "💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 348,
+        "text": "ایده‌های وبلاگ: عادت‌های دورکاری، جلسات غیرهمزمان، جمعه‌های کار عمیق.",
+        "tags": [
+          "✍️",
+          "💡",
+          "🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 344,
+        "text": "راهنمای رمز ادمین: اولین حیوان خانگی + پلاک خیابان.",
+        "tags": [
+          "🔑",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 340,
+        "text": "ایده کادو برای مامان: شال ابریشمی، کتاب باغبانی، یک روز اسپا.",
+        "tags": [
+          "🛍️",
+          "❤️",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 336,
+        "text": "ساختار مقاله: مقدمه، سه استدلال، نتیجه‌گیری.",
+        "tags": [
+          "🎓",
+          "✍️",
+          "📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 332,
+        "text": "یادداشت جلسه روزانه، ۱۲ ژانویه: موانع برطرف شد، دمو پنج‌شنبه.",
+        "tags": [
+          "💼",
+          "✍️",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 328,
+        "text": "کلید بازیابی GitHub: داخل مدیر رمز عبور، پوشه کار.",
+        "tags": [
+          "🔑",
+          "💼",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 324,
+        "text": "مرور هفتگی هر جمعه ساعت ۱۶:۰۰.",
+        "tags": [
+          "⏰",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 320,
+        "text": "ورود مشترک سرویس استریم — قبل از تغییرش از دن بپرس.",
+        "tags": [
+          "🔑",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 318,
+        "text": "یادآوری رمز اپلیکیشن بانک: سال آشنایی ما + ۷.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 317,
+        "text": "مطالعه سمینار: فصل‌های ۴ تا ۶ تا دوشنبه.",
+        "tags": [
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 316,
+        "text": "رمز درِ دفتر اول هر ماه عوض می‌شه — ایمیل رو چک کن.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 315,
+        "text": "صفحه مدیریت پرینتر: نام کاربری admin، کلید در ویکی IT است.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "time": "8:55 AM",
+        "daysAgo": 315,
+        "text": "سرزمین تپه‌های چشم‌نواز و گوریل‌های باشکوه، با وعده ماجراجویی فراموش‌نشدنی در قلب آفریقا.",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-tall.jpg"
+        },
+        "tags": [
+          "✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "7:45 AM",
+        "daysAgo": 283,
+        "text": "چادر، کیسه خواب، کفش کوهنوردی، کوله‌پشتی، قمقمه، آجیل، جعبه کمک‌های اولیه، نقشه و قطب‌نما، چراغ‌قوه، بارانی",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "time": "11:30 AM",
+        "daysAgo": 279,
+        "text": "فقط دو چیز: یک نقشه و یک قطب‌نما. حالا بالاخره می‌تونی سطل زباله و سبد لباس چرک‌ها رو بدون آدرس پرسیدن پیدا کنی.\n\nبا عشق، همسرت 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "از مرکز خرید چی بخریم؟"
+        },
+        "tags": [
+          "🛍️",
+          "🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "6:10 PM",
+        "daysAgo": 277,
+        "text": "لیست خرید: شیر، نان، و اون چیزی که به محض ورود به مغازه یادم می‌ره.",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "tags": [
+          "🏆",
+          "❗"
+        ],
+        "markdownPath": "markdown/workout.md"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "8:25 PM",
+        "text": "برای افزایش تمرکز و دوری از حواس‌پرتی، زیر آب درس بخوانید.",
+        "tags": [
+          "💡",
+          "📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "میلیونر شدن. نقشه: بردن لاتاری. نقشه جایگزین: میلیاردر شدن.",
+        "tags": [
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "9:41:30 PM",
+        "text": "فردا سالگرده. هدیه بخر، نه فقط گلدان!",
+        "tags": []
+      }
+    ],
+    "wallpaper": {
+      "imagePath": "wallpapers/gradient.jpg"
+    }
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "NY24 Party",
+    "Sarah",
+    "Jessica",
+    "Foodie Friends",
+    "David",
+    "Mark"
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "الان دارم می‌بینمش!"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:35 PM",
+          "text": "کسی رویداد اخیر رو دید؟"
+        }
+      ],
+      "stories": [
+        {
+          "type": "photo",
+          "path": "stories/sarah.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:10 PM",
+          "text": "صبح بخیر! بعداً قهوه؟"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:30 PM",
+          "text": "امیدوارم به اندازه من از روزت لذت ببری."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "اشکالی نداره دوستم رو هم دعوت کنم؟"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "hidden": true,
+      "profileColor": 1
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "incoming": true,
+          "read": true,
+          "time": "9:38 PM",
+          "text": "اسپیکرها رو کی میاره؟"
+        },
+        {
+          "from": "Jennie",
+          "incoming": true,
+          "read": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:12 PM",
+          "text": "فردا ناهار؟"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:14 PM",
+          "text": "من هستم!"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:16 PM",
+          "text": "منم همین‌طور"
+        },
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:20 PM",
+          "text": "لطفاً یه جایی نزدیک دفتر"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:23 PM",
+          "text": "تایلندی؟"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:26 PM",
+          "text": "دیروز تایلندی خوردم 😅"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:29 PM",
+          "text": "کسی نزدیک دفتر یه رستوران وگان خوب می‌شناسه؟"
+        }
+      ]
+    }
+  ],
+  "script": "script.android.json",
+  "availableReactions": [
+    {
+      "emoji": "👻",
+      "title": "Ghost",
+      "path": "assets/emoji/RestrictedEmoji-111.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

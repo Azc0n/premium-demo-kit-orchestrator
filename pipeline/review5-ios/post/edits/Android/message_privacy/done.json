@@ -1,0 +1,5 @@
+{
+  "src": "four/fine/clips/message_privacy/out/composed.mkv",
+  "taps": "four/fine/clips/message_privacy/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

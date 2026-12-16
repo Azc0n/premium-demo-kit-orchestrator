@@ -1,0 +1,210 @@
+{
+ "feature": "todo",
+ "region": "top",
+ "duration": 10.0,
+ "theme": "light",
+ "language": "en",
+ "start": {
+  "screen": "chat",
+  "peer": "John's Surprise Party"
+ },
+ "usefulHeight": 603,
+ "sheetInCrop": true,
+ "dustServiceMessages": true,
+ "stillBackground": true,
+ "sheetTopInset": 7,
+ "dustSpeed": 2.0,
+ "lead": 2.5,
+ "tail": 0.5,
+ "warmup": true,
+ "_options": "iOS take (Android: ../script.json). The old 10.000 s timeline (storyboard, plan §3); a finger beat's t = its first changed frame. The attachment sheet is laid out inside the 603 pt top window (sheetInCrop); Checklist is visible in the 7-tab glass bar without a scroll (plan §1), so the old bar scroll and its magnifier are dropped (decision 4); the five ticks are remote (remoteTodoCompletion); the loop is the real dust of the checklist and its five pills (clearChat dust + dustServiceMessages, decision 5). The party sticker is driven: frame 0 at -0.5 s (phase 30 at t0) and frame 46 at 8.5 s while it is off screen (phase 30 again at 10.0; 106 frames). sheetTopInset 7: the card rests ≈ 80 pt (its top is the inset + ≈ 73 pt) from the top (the old clip's tall sheet; the app's quarter of the screen leaves only two task rows above the tab bar). dustSpeed 2 and the deletion at 8.35 s: the app's dust grains live 2.1 s after the sweep. freezeHistory at 8.25 s: the history under a snapshot of itself until the dust starts (the deletion blocks the main thread ≈ 70 ms while the emoji move).",
+ "beats": [
+  {
+   "t": -0.5,
+   "action": "command",
+   "name": "playSticker",
+   "params": {
+    "frame": 0
+   },
+   "hidden": true
+  },
+  {
+   "t": 0.02,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "t0"
+   }
+  },
+  {
+   "t": 0.517,
+   "action": "tap",
+   "target": "composer.attach",
+   "note": "#31: the sheet comes up"
+  },
+  {
+   "t": 1.317,
+   "action": "tap",
+   "target": "sheet.button:Checklist",
+   "note": "#79: the gallery turns into New Checklist"
+  },
+  {
+   "t": 2.083,
+   "action": "type",
+   "target": "todo.title",
+   "text": "Surprise Party",
+   "rollIn": true,
+   "stagger": 0.038,
+   "note": "#125-156, no keyboard"
+  },
+  {
+   "t": 2.35,
+   "action": "type",
+   "target": "todo.item[0]",
+   "text": "[🎂](tg://emoji?name=cake) Cake",
+   "rollIn": true,
+   "stagger": 0.02
+  },
+  {
+   "t": 2.55,
+   "action": "type",
+   "target": "todo.item[1]",
+   "text": "[🎊](tg://emoji?name=confetti) Decorations",
+   "rollIn": true,
+   "stagger": 0.02
+  },
+  {
+   "t": 2.75,
+   "action": "type",
+   "target": "todo.item[2]",
+   "text": "[🍿](tg://emoji?name=popcorn) Snacks",
+   "rollIn": true,
+   "stagger": 0.02
+  },
+  {
+   "t": 2.95,
+   "action": "type",
+   "target": "todo.item[3]",
+   "text": "[🍹](tg://emoji?name=drink) Drinks",
+   "rollIn": true,
+   "stagger": 0.02
+  },
+  {
+   "t": 3.15,
+   "action": "type",
+   "target": "todo.item[4]",
+   "text": "[🪩](tg://emoji?name=disco) Music",
+   "rollIn": true,
+   "stagger": 0.02
+  },
+  {
+   "t": 4.017,
+   "action": "tap",
+   "target": "todo.done",
+   "note": "#241: the composer closes, the Group Checklist bubble comes in"
+  },
+  {
+   "t": 4.3,
+   "action": "command",
+   "name": "confirmSentMessages",
+   "params": {
+    "read": true
+   },
+   "hidden": true
+  },
+  {
+   "t": 5.5,
+   "action": "command",
+   "name": "remoteTodoCompletion",
+   "params": {
+    "itemId": 1,
+    "by": "Jennie"
+   },
+   "hidden": true,
+   "note": "#330"
+  },
+  {
+   "t": 6.0,
+   "action": "command",
+   "name": "remoteTodoCompletion",
+   "params": {
+    "itemId": 2,
+    "by": "James"
+   },
+   "hidden": true,
+   "note": "#360"
+  },
+  {
+   "t": 6.5,
+   "action": "command",
+   "name": "remoteTodoCompletion",
+   "params": {
+    "itemId": 3,
+    "by": "Roberto"
+   },
+   "hidden": true,
+   "note": "#390"
+  },
+  {
+   "t": 7.0,
+   "action": "command",
+   "name": "remoteTodoCompletion",
+   "params": {
+    "itemId": 4,
+    "by": "Jennie"
+   },
+   "hidden": true,
+   "note": "#420"
+  },
+  {
+   "t": 7.5,
+   "action": "command",
+   "name": "remoteTodoCompletion",
+   "params": {
+    "itemId": 5,
+    "by": "Emma Torreaux"
+   },
+   "hidden": true,
+   "note": "#450"
+  },
+  {
+   "t": 8.2,
+   "action": "command",
+   "name": "playSticker",
+   "params": {
+    "frame": 28
+   },
+   "hidden": true,
+   "note": "off screen: phase (28 + 108) mod 106 = 30 at 10.0, as at t0"
+  },
+  {
+   "t": 8.25,
+   "action": "command",
+   "name": "freezeHistory",
+   "hidden": true,
+   "note": "the chat held still (the old clip froze its final hold) until the dust has started: the deletion's ≈ 70 ms of snapshots is then a pause, not a dropped frame"
+  },
+  {
+   "t": 8.35,
+   "action": "command",
+   "name": "clearChat",
+   "params": {
+    "dust": true
+   },
+   "hidden": true,
+   "note": "≈#502 (old #541): dust (2x faster: the app's grains live 2.1 s), the history slides back; clear before the loop point"
+  },
+  {
+   "t": 9.98,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "end"
+   }
+  },
+  {
+   "t": 10.5,
+   "action": "end"
+  }
+ ]
+}

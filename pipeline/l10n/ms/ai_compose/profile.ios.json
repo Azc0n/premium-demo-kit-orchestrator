@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Jom makan malam minggu ini"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Hari apa?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Rasmi",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Ringkas",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Puak",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Kitabiah",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Korporat",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Pada hari Khamis aku terikat dengan jerih payah, namun pada Jumaat kala senja aku bebas. Atau marilah kita menjamu roti saat mentari tinggi hari Sabtu. Kerana sesungguhnya termaktub: \"Hati yang gembira bagaikan ubat yang mujarab.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Khamis saya tak boleh, jadi Jumaat malam atau Sabtu petang",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Khamis saya tak boleh, jadi Jumaat malam 🌛 atau Sabtu petang 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 41,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 62,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "Sepatutnya saya beritahu yang saya juga lapang hari Ahad dan Isnin – itu hari cuti saya. Awak nak pergi ke mana?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 0,
+            "length": 10,
+            "old": "Sepatutnye"
+          },
+          {
+            "type": "replace",
+            "offset": 16,
+            "length": 8,
+            "old": "bagitau"
+          },
+          {
+            "type": "replace",
+            "offset": 52,
+            "length": 4,
+            "old": "ahad"
+          },
+          {
+            "type": "replace",
+            "offset": 61,
+            "length": 5,
+            "old": "isnin"
+          },
+          {
+            "type": "replace",
+            "offset": 67,
+            "length": 5,
+            "old": "–itu"
+          },
+          {
+            "type": "replace",
+            "offset": 104,
+            "length": 7,
+            "old": "kemana"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

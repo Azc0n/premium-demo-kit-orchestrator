@@ -1,0 +1,83 @@
+{
+  "feature": "no_ads",
+  "region": "bottom",
+  "duration": 4.667,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "8Bit Times",
+    "scroll": "message:10:281"
+  },
+  "lead": 0.5,
+  "tail": 0.3,
+  "warmup": false,
+  "hidePagedown": true,
+  "stableMaxPixels": 1500000,
+  "beats": [
+    {
+      "t": -0.33,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 4,
+        "rate": 1.0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.69,
+      "action": "scroll",
+      "target": "chat",
+      "by": 862,
+      "duration": 1.15,
+      "easing": "fling"
+    },
+    {
+      "t": 2.05,
+      "action": "tap",
+      "target": "chat.adClose",
+      "warmup": false
+    },
+    {
+      "t": 3.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "afterRemoval"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.99,
+      "action": "scroll",
+      "target": "chat",
+      "by": 445,
+      "duration": 0.62,
+      "easing": "fling"
+    },
+    {
+      "t": 4.667,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.967,
+      "action": "end"
+    }
+  ]
+}

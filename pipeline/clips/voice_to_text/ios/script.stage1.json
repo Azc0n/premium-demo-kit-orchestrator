@@ -1,0 +1,166 @@
+{
+ "feature": "voice_to_text",
+ "region": "top",
+ "duration": 11.0,
+ "theme": "light",
+ "language": "en",
+ "start": {
+  "screen": "chat",
+  "peer": "Emma Torreaux"
+ },
+ "usefulHeight": 603,
+ "stillBackground": true,
+ "lead": 2.5,
+ "tail": 0.5,
+ "warmup": true,
+ "_options": "iOS take (Android: ../script.json). The old 11.000 s timeline (plan §3); a finger beat's t = its touch. Arrivals by `deliver` (profile arrivals: the voice and the round video with their transcripts; transcribeAudio answered locally after 0.9 / 0.45 / 1.1 s), the mic held 1.5 s (a real simulator recording, sent as 0:03 with a scripted waveform, decision 4), Emma's 👍 stored unseen (the chat plays its effect), the loop as the in-app slideReset (decision 3). The duck sticker is driven: frame 0 at -0.5 s (phase 30 at t0) and frame 42 at 8.0 s while it is off screen (phase 30 again at 11.0; 96 frames).",
+ "beats": [
+  {
+   "t": -0.5,
+   "action": "command",
+   "name": "playSticker",
+   "params": {
+    "frame": 0
+   },
+   "hidden": true
+  },
+  {
+   "t": 0.02,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "start"
+   }
+  },
+  {
+   "t": 0.067,
+   "action": "command",
+   "name": "setActivity",
+   "params": {
+    "peer": "Emma Torreaux",
+    "action": "recordAudio"
+   },
+   "hidden": true,
+   "note": "#4: 'recording a voice message...'"
+  },
+  {
+   "t": 1.0,
+   "action": "command",
+   "name": "deliver",
+   "params": {
+    "message": 0
+   },
+   "hidden": true,
+   "note": "#61: the 0:06 voice slides in"
+  },
+  {
+   "t": 2.333,
+   "action": "tap",
+   "target": "chat.message[0].transcribe",
+   "note": "#141: the arc, the transcript at 3.25"
+  },
+  {
+   "t": 2.767,
+   "action": "command",
+   "name": "setActivity",
+   "params": {
+    "peer": "Emma Torreaux",
+    "action": "none"
+   },
+   "hidden": true
+  },
+  {
+   "t": 3.75,
+   "action": "command",
+   "name": "deliver",
+   "params": {
+    "message": 1
+   },
+   "hidden": true,
+   "note": "#226: the 0:08 round video (muted autoplay)"
+  },
+  {
+   "t": 4.533,
+   "action": "tap",
+   "target": "chat.message[0].transcribe",
+   "note": "#273: the circle collapses into the transcribed bubble at 5.0"
+  },
+  {
+   "t": 5.0,
+   "action": "longPress",
+   "target": "composer.mic",
+   "hold": 1.5,
+   "hidden": true,
+   "note": "#300-390: recording (no ring, as the old clip); the release sends the 0:03 voice"
+  },
+  {
+   "t": 6.55,
+   "action": "command",
+   "name": "confirmSentMessages",
+   "hidden": true,
+   "note": "✓✓ right after the release (no sending circle on the new bubble)",
+   "params": {
+    "read": true
+   }
+  },
+  {
+   "t": 7.217,
+   "action": "tap",
+   "target": "chat.message[0].transcribe",
+   "note": "#434: 'Is sweet sriracha ok?' at 8.33"
+  },
+  {
+   "t": 7.95,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "sticker-off"
+   },
+   "hidden": true
+  },
+  {
+   "t": 8.0,
+   "action": "command",
+   "name": "playSticker",
+   "params": {
+    "frame": 42
+   },
+   "hidden": true,
+   "note": "off screen: phase (42 + 180) mod 96 = 30 at 11.0"
+  },
+  {
+   "t": 9.0,
+   "action": "command",
+   "name": "addReaction",
+   "params": {
+    "emoji": "👍",
+    "from": "Emma Torreaux",
+    "big": false
+   },
+   "hidden": true,
+   "note": "#540: Emma's 👍 chip and the effect"
+  },
+  {
+   "t": 10.0,
+   "action": "command",
+   "name": "slideReset",
+   "params": {
+    "duration": 0.467
+   },
+   "hidden": true,
+   "note": "#600-628: the conversation leaves upward, the start rises from below"
+  },
+  {
+   "t": 10.97,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "end"
+   }
+  },
+  {
+   "t": 11.5,
+   "action": "end"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "appLanguage": "ru",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "timezone": "Asia/Dubai",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "mapSnapshotPath": "assets/map.png",
+  "mapImagePath": "assets/map-full.jpg",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Сладкая пекарня",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "recently",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "bio": "Сладкая пекарня предлагает изысканный выбор тортов, выпечки и хлеба ручной работы по традиционным рецептам из лучших ингредиентов.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Пекарный остров, Сладкая ул., Дубай, ОАЭ",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:30 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:31 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:32 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-4.jpg",
+          "time": "8:33 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:34 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:35 AM"
+        }
+      ],
+      "sharedMediaTabs": [
+        "media",
+        "files",
+        "links",
+        "music",
+        "voice"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Добро пожаловать в Сладкую пекарню! Свежая выпечка каждое утро.",
+          "time": "8:30 AM",
+          "weekday": "Sat"
+        },
+        {
+          "incoming": false,
+          "text": "Вы принимаете заказы на торты?",
+          "time": "9:40 AM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Да! Пришлите вашу идею, и мы испечём торт.",
+          "time": "9:41 AM",
+          "weekday": "Mon"
+        }
+      ]
+    }
+  ],
+  "languageFile": "lang.xml"
+}

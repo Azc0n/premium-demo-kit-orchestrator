@@ -1,0 +1,118 @@
+{
+  "appLanguage": "uz",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "devicePermissions": [
+    "android.permission.RECORD_AUDIO"
+  ],
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-love.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "text": "Voy-dod, mana bu achchiq souslar tanloviga qara!",
+          "time": "10:30 PM",
+          "media": {
+            "type": "photo",
+            "path": "assets/sauce-shelf.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        }
+      ],
+      "avatarPath": "assets/emma.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "voice",
+        "path": "assets/voice-6s.ogg",
+        "duration": 6,
+        "transcription": "Achchiqrogʻidan va ota-onam uchun kamroq achchiq birortasidan ol.",
+        "transcriptionDelay": 0.9
+      }
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "round",
+        "path": "assets/round-8s.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480,
+        "transcription": "Balki olovli olcha yoki achchiq barbekyu? Toʻgʻrisi bilmayman, souslar boʻyicha mutaxassis sensan.",
+        "transcriptionDelay": 0.45
+      }
+    }
+  ],
+  "voiceToText": {
+    "outgoingTranscription": "Is sweet sriracha ok?",
+    "outgoingDelay": 1.1,
+    "reaction": {
+      "emoji": "👍",
+      "title": "Thumbs Up",
+      "static": "assets/thumbsup-static.webp",
+      "appear": "assets/thumbsup-appear.tgs",
+      "select": "assets/thumbsup-select.tgs",
+      "activate": "assets/thumbsup-activate.tgs",
+      "effect": "assets/thumbsup-effect.tgs",
+      "center": "assets/thumbsup-center.tgs"
+    },
+    "recordedDuration": 3
+  },
+  "languageFile": "lang.xml"
+}

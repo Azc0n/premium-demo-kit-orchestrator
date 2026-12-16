@@ -1,0 +1,41 @@
+{
+  "Android/business_hours": [
+    "bakery6"
+  ],
+  "Android/business_location": [
+    "bakery6"
+  ],
+  "Android/saved_tags": [
+    "saved6"
+  ],
+  "Android/business_intro": [
+    "intros6"
+  ],
+  "Android/greeting_message": [
+    "reply6"
+  ],
+  "Android/away_message": [
+    "reply6"
+  ],
+  "Android/peer_colors": [
+    "peer6"
+  ],
+  "Android/wallpapers": [
+    "walls6"
+  ],
+  "Android/emoji_status": [
+    "popups6"
+  ],
+  "Android/infinite_reactions": [
+    "popups6"
+  ],
+  "Android/todo": [
+    "todo6"
+  ],
+  "Android/effects": [
+    "effects6"
+  ],
+  "Android/rich_formatting": [
+    "scroll6"
+  ]
+}

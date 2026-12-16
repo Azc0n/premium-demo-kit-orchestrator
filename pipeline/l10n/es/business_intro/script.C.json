@@ -1,0 +1,51 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "es",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 150000,
+  "beats": [
+    {
+      "t": -1.1,
+      "action": "command",
+      "name": "restartIntroSticker"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "effect",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.115,
+        "up": 0.283,
+        "hold": 0.217,
+        "down": 0.283
+      }
+    },
+    {
+      "t": 7.9,
+      "action": "command",
+      "name": "restartIntroSticker"
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

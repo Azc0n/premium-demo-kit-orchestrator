@@ -1,0 +1,219 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "안녕하세요, 오늘 영업시간이 어떻게 되나요?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "매일 오전 11시부터 오후 8시까지 영업합니다",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "메뉴 좀 볼 수 있을까요?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "최신 메뉴판입니다",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "미리 예약해야 하나요?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "최신 메뉴판입니다",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "매일 오전 11시부터 오후 8시까지 영업합니다"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "이번 주 스페셜은 신선한 모차렐라를 곁들인 뇨키 알 포모도로($16.50)입니다",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "예약은 받지 않으며 선착순으로 입장하실 수 있습니다."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "단골 손님들이 꾸준히 찾는 인기 메뉴는 에그 베네딕트, 아보카도 토스트, 시그니처 플랫 화이트입니다.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "식단 제한이나 알레르기가 있으시면 말씀해 주세요. 알맞은 메뉴를 추천해 드리겠습니다."
+        },
+        {
+          "text": "글루텐 프리: 뇨키, 샐러드, 오늘의 수프는 글루텐 프리로 준비 가능합니다."
+        },
+        {
+          "text": "유제품 제외: 모차렐라 없는 포모도로 소스와 모든 커피의 오트밀크 옵션을 요청해 주세요."
+        },
+        {
+          "text": "견과류 알레르기: 페스토와 그래놀라에는 견과류가 들어가며, 나머지 메뉴는 견과류 없이 조리됩니다."
+        },
+        {
+          "text": "비건: 아보카도 토스트, 렌틸 보울, 토마토 수프는 완전 비건 메뉴입니다."
+        },
+        {
+          "text": "달걀: 에그 베네딕트, 카르보나라, 티라미수에는 달걀이 포함되어 있습니다."
+        },
+        {
+          "text": "갑각류: 금요일 파에야에만 갑각류가 포함됩니다."
+        },
+        {
+          "text": "주방이 협소해 알레르기 유발 성분의 미량 혼입을 완전히 배제하기 어렵습니다 – 직원에게 미리 말씀해 주세요."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "현금, 신용/체크카드, 모바일 결제가 모두 가능합니다. 영수증이 필요하시면 말씀해 주세요."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "네, 포장 가능합니다! 여기서 메뉴를 보시고 주문해 주시면 약 20분 안에 준비해 드립니다."
+        },
+        {
+          "text": "최신 메뉴판입니다",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "픽업은 카운터에서 하시면 됩니다 – 성함만 말씀해 주세요."
+        },
+        {
+          "text": "$20 이상 주문 시 반경 2km 이내 배달도 가능합니다."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "소중한 의견을 기다립니다! 이용 경험이나 개선할 점이 있다면 편하게 알려주세요."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,50 @@
+{
+  "appLanguage": "uz",
+  "script": "script.S.json",
+  "theme": {
+    "base": "Blue"
+  },
+  "liquidGlass": true,
+  "performanceClass": "high",
+  "capture": {
+    "timeScale": 5
+  },
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "me": {
+    "kind": "user",
+    "firstName": "Alice",
+    "username": "alice",
+    "phone": "14155550123",
+    "premium": true,
+    "avatarPath": "assets/avatars/alice.jpg"
+  },
+  "paidMessagesDefaultStars": 750,
+  "removeFeeExceptions": [
+    "Emma Watson"
+  ],
+  "contacts": [
+    {
+      "kind": "user",
+      "firstName": "Emma",
+      "lastName": "Watson",
+      "username": "emma",
+      "avatarPath": "assets/avatars/emma.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:30 PM",
+          "text": "Salom, Alisa!"
+        }
+      ]
+    }
+  ],
+  "languageFile": "lang.xml"
+}

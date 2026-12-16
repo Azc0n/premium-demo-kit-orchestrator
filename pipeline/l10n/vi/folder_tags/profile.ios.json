@@ -1,0 +1,283 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "emojiStatus": "cake",
+  "folderTags": true,
+  "folderTabCounters": false,
+  "folderTabInset": 12,
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "Chào tiệm! Đơn của mình đang giao chưa?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:55 PM",
+          "text": "Đơn hàng sẽ đến sau 5 phút."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Chào bạn!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:54 PM",
+          "text": "Mình đặt bánh thiết kế riêng được không?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:53 PM",
+          "text": "Mê mẫu bánh sinh nhật quá trời!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:20 PM",
+          "text": "Tiệm có món nào không gluten không?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:52 PM",
+          "text": "Có ạ, tiệm có sẵn bánh mì không gluten!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:51 PM",
+          "text": "Mong tiệm thêm nhiều món thuần chay hơn nhé."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:10 PM",
+          "text": "Bánh của bạn đã sẵn sàng để nhận."
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Tuyệt, mình rõ rồi."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "emoji": "🧁",
+      "colors": [
+        "#f6a1b8",
+        "#c86dd7"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36:10 PM",
+          "text": "Hẹn gặp ở buổi thử bánh Thứ Sáu nhé!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "emoji": "🥐",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35:20 PM",
+          "text": "Tiệm làm bánh cưới cho 80 người được không?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "emoji": "🍪",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34:30 PM",
+          "text": "Cảm ơn, bánh quy ngon tuyệt."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "emoji": "🥯",
+      "colors": [
+        "#ffecd2",
+        "#fcb69f"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33:40 PM",
+          "text": "Bánh mì sourdough đã có hàng lại chưa?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "emoji": "🍩",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32:50 PM",
+          "text": "Dịch vụ tuyệt vời như mọi khi."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "emoji": "🥧",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31:00 PM",
+          "text": "Chủ nhật tiệm có giao hàng không?"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Đơn hàng",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Giao hàng",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Phản hồi",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Sự kiện",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Khiếu nại",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Bán sỉ",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ]
+}

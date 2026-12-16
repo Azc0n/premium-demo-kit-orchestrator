@@ -1,0 +1,158 @@
+{
+  "appLanguage": "kk",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "22:30",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "appConfig": {
+    "stargifts_collections_limit": 0
+  },
+  "mainconfig": {
+    "scheduledHintShows": 3,
+    "scheduledOrNoSoundHintShows": 3,
+    "replyingOptionsHintShown": true,
+    "forwardingOptionsHintShown": true
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "leopard-ring": "assets/leopard-ring.webp",
+    "pig": "assets/pig.tgs"
+  },
+  "dialogOrder": [
+    "Penelope"
+  ],
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "phone": "",
+      "avatarPath": "assets/penelope.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "justNow",
+      "emojiStatus": "leopard-ring",
+      "bio": "Үнемі күн батуы мен жаңа жерлерді іздеуде.",
+      "birthday": "01-04",
+      "music": {
+        "path": "assets/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168
+      },
+      "profileColor": 2,
+      "profileBackgroundEmoji": "pig",
+      "profileGifts": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/recital-program.pdf",
+            "name": "Recital program.pdf"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:13 PM",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 7
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "assets/cat-1.jpg",
+              "assets/cat-2.jpg",
+              "assets/cat-3.jpg",
+              "assets/cat-4.jpg",
+              "assets/cat-5.jpg"
+            ]
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41:10 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/dino.webp",
+            "emoji": "🦖"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41:30 PM",
+          "media": {
+            "type": "call",
+            "incoming": true,
+            "duration": 60
+          }
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/penelope-wallpaper.jpg"
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:00 PM",
+          "pinned": true
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:05 PM",
+          "pinned": true
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:10 PM",
+          "pinned": true
+        }
+      ]
+    }
+  ],
+  "noforwards": {
+    "chat": "Penelope",
+    "cropLineDp": 603,
+    "stillBackground": true
+  },
+  "script": "script.android.json",
+  "hideSelectionReactions": true,
+  "hideSendMoney": true,
+  "languageFile": "lang.xml"
+}

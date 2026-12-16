@@ -1,0 +1,5 @@
+{
+  "src": "five/ios/ai_compose/trimmed.mp4",
+  "taps": "five/ios/ai_compose/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Salom, bugun soat nechagacha ochiqsizlar?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Har kuni soat 11:00 dan 20:00 gacha ochiqmiz",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Menyuni koʻrsam boʻladimi?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Mana eng yangi menyumiz",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Stol band qilish kerakmi?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Mana eng yangi menyumiz",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Har kuni soat 11:00 dan 20:00 gacha ochiqmiz"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Bu haftaning maxsus taomi — yangi motsarellali nyokki al pomodoro, $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Stol band qilinmaydi — barcha stollar jonli navbat tartibida."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Mehmonlarimiz eng koʻp yoqtiradigan taomlar: Benedikt tuxumi, avokado tosti va maxsus flet-uayt.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Agar allergiya yoki maxsus parhez cheklovlaringiz boʻlsa, bizga ayting — sizga mos taomlarni tavsiya qilamiz."
+        },
+        {
+          "text": "Glyutensiz: nyokki, salatlar va kun shoʻrvasini glyutensiz tayyorlashimiz mumkin."
+        },
+        {
+          "text": "Sutsiz: pomodoro sousini motsarellasiz soʻrang, istalgan qahvani suli suti bilan tayyorlaymiz."
+        },
+        {
+          "text": "Yongʻoq allergiyasi: pesto va granolada yongʻoq bor, qolgan barcha taomlar yongʻoqsiz tayyorlanadi."
+        },
+        {
+          "text": "Vegan: avokado tosti, yasmiqli boul va pomidor shoʻrvasi toʻliq vegan."
+        },
+        {
+          "text": "Tuxum: Benedikt tuxumi, karbonara va tiramisuda tuxum bor."
+        },
+        {
+          "text": "Dengiz mahsulotlari: faqat juma kungi paelyada qisqichbaqasimonlar bor."
+        },
+        {
+          "text": "Oshxonamiz kichik, shu bois allergen izlarini butunlay istisno qilib boʻlmaydi — ofitsiantga ayting."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Naqd pul, bank kartalari va mobil toʻlovlarni qabul qilamiz. Chek kerak boʻlsa, ayting."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Ha, oʻzingiz bilan olib ketishingiz mumkin! Menyuni shu yerda koʻrib buyurtma yuboring — taxminan 20 daqiqada tayyor boʻladi."
+        },
+        {
+          "text": "Mana eng yangi menyumiz",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Olib ketish peshtaxtada — ismingizni aytsangiz kifoya."
+        },
+        {
+          "text": "$20 dan yuqori buyurtmalarni 2 km radiusda yetkazib beramiz."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Fikringiz biz uchun muhim! Taassurotlaringiz va nimani yaxshilashimiz mumkinligini yozib qoldiring."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep reserve for live emulators even during multi-surface composition.
+exec "$ANDROID_REVIEW_FFMPEG" -cpucount 2 -filter_threads 1 -filter_complex_threads 1 "$@"

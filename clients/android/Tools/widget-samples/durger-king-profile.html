@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:#f8eadd}
+body{font:15px/1.3 system-ui,sans-serif;color:#3a1a0e}
+#page{display:flex;flex-direction:column;min-height:var(--tg-viewport-height,640px)}
+#top{position:relative;padding:calc(env(safe-area-inset-top) + 18px) 16px 64px;background:linear-gradient(160deg,#e3303f 0%,#ef5a35 55%,#f7882c 100%);text-align:center;color:#fff;overflow:hidden}
+.sp{position:absolute;color:rgba(255,255,255,.75);font-size:22px;line-height:1}
+#burger{font-size:116px;line-height:1.05;margin-top:4px}
+#logo{display:block;margin:-30px auto 0;width:300px;height:74px}
+#tag{margin-top:14px;font-size:17px;letter-spacing:.2px}
+#sheet{flex:1;margin-top:-30px;background:#f8eadd;border-radius:28px 28px 0 0;padding:22px 16px calc(env(safe-area-inset-bottom) + 16px);position:relative}
+#tabs{display:flex;gap:8px;overflow:hidden}
+.tab{flex:none;padding:0 18px;height:40px;border-radius:20px;background:#fff;color:#3a1a0e;font:600 16px system-ui,sans-serif}
+.tab.on{background:#e3303f;color:#fff}
+h2{margin:22px 2px 14px;font:800 21px ui-rounded,system-ui,sans-serif}
+.card{display:flex;align-items:center;background:#fff;border-radius:22px;padding:12px;margin-bottom:10px}
+.ic{flex:none;width:68px;height:68px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.tx{flex:1;min-width:0;margin:0 10px 0 14px}
+.t{font:800 18px ui-rounded,system-ui,sans-serif}
+.s{color:#9a8f88;font-size:14px;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p{color:#e3303f;font:800 16px ui-rounded,system-ui,sans-serif}
+.add{flex:none;width:42px;height:42px;border-radius:21px;padding:0;background:#e3303f;color:#fff;font:400 28px/42px system-ui,sans-serif}
+.q{flex:none;display:flex;align-items:center;background:#fdeceb;border-radius:21px;height:42px}
+.q button{width:38px;height:42px;padding:0;background:none;color:#e3303f;font:600 24px system-ui,sans-serif}
+.q b{min-width:18px;text-align:center;font-size:16px}
+#sum{display:none;align-items:center;justify-content:space-between;margin-top:6px;padding:14px 16px;border-radius:18px;background:#3a1a0e;color:#fff;font-weight:600}
+#sum.on{display:flex}
+#bar{height:10px;border-radius:5px;background:#f1d8c4;margin:10px 0 4px}
+#bar div{height:10px;border-radius:5px;background:linear-gradient(90deg,#f7882c,#e3303f);transition:width .4s}
+</style>
+</head>
+<body>
+<div id="page">
+<div id="top">
+<span class="sp" style="left:20%;top:30%">✦</span><span class="sp" style="left:8%;top:42%;font-size:13px">✦</span>
+<span class="sp" style="left:30%;top:22%;font-size:14px">✦</span><span class="sp" style="left:14%;top:58%;font-size:15px">✦</span>
+<span class="sp" style="right:18%;top:36%">✦</span><span class="sp" style="right:26%;top:22%;font-size:15px">✦</span>
+<span class="sp" style="right:8%;top:50%;font-size:13px">✦</span><span class="sp" style="right:13%;top:63%;font-size:15px">✦</span>
+<div id="burger">🍔</div>
+<svg id="logo" viewBox="0 0 300 74"><defs><text id="w" x="150" y="54" font-family="ui-rounded,system-ui,sans-serif" font-size="50" font-weight="900" font-style="italic" text-anchor="middle">DurgerKing</text></defs>
+<g fill="#4a1d0c"><use href="#w" x="-4"/><use href="#w" x="4"/><use href="#w" y="-4"/><use href="#w" y="4"/><use href="#w" x="-3" y="-3"/><use href="#w" x="3" y="-3"/><use href="#w" x="-3" y="3"/><use href="#w" x="3" y="3"/><use href="#w" y="7"/><use href="#w" x="3" y="6"/><use href="#w" x="-3" y="6"/></g>
+<use href="#w" fill="#fff3df"/></svg>
+<div id="tag">Fictional fast food. Real good mood.</div>
+</div>
+<div id="sheet">
+<div id="tabs"></div>
+<h2 id="h"></h2>
+<div id="list"></div>
+<div id="sum"><span id="sumt"></span><span id="clr">Clear</span></div>
+</div>
+</div>
+<script>
+var TW=typeof TelegramWidget!='undefined'?TelegramWidget:null;
+var M=[['b','🍔','#fde5c3','Classic Durger','Flame-grilled, extra pickles',4.99],['f','🍟','#fdf1b8','Golden Fries','Crispy and lightly salted',2.49],['s','🥤','#fde0e6','Berry Shake','Strawberry and vanilla',3.29]];
+var D=[['c','🍱','#e3f2d9','Combo Meal','Durger, fries and a shake',8.99],['d','🍦','#e2ecfb','2 Cones','Soft serve, any flavour',2.99],['n','🍗','#fde5c3','Nugget Box','Nine pieces, two dips',4.49]];
+var T=[['Menu',"Today's picks"],['Deals','Hot deals'],['Near me','Nearby'],['Rewards','Your rewards']];
+var all={};M.concat(D).forEach(function(x){all[x[0]]=x});
+var cart={},tab=0;
+try{cart=JSON.parse(localStorage.getItem('cart')||'{}')}catch(e){}
+function hap(){try{TW&&TW.HapticFeedback.impactOccurred('light')}catch(e){}}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function card(ic,bg,t,s,p,right){var c=el('div','card'),i=el('div','ic',ic);i.style.background=bg;c.appendChild(i);var x=el('div','tx');x.appendChild(el('div','t',t));x.appendChild(el('div','s',s));if(p)x.appendChild(el('div','p',p));c.appendChild(x);if(right)c.appendChild(right);return c}
+function qty(id){var n=cart[id]||0;if(!n){var a=el('button','add','+');a.onclick=function(){set(id,1)};return a}
+var q=el('div','q'),m=el('button',null,'−'),pl=el('button',null,'+');m.onclick=function(){set(id,n-1)};pl.onclick=function(){set(id,n+1)};q.appendChild(m);q.appendChild(el('b',null,n));q.appendChild(pl);return q}
+function set(id,n){if(n>0)cart[id]=n;else delete cart[id];try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}hap();draw()}
+function total(){var n=0,s=0;for(var k in cart){if(all[k]){n+=cart[k];s+=cart[k]*all[k][5]}}return[n,s]}
+function draw(){var tb=document.getElementById('tabs'),l=document.getElementById('list');tb.textContent='';l.textContent='';
+T.forEach(function(t,i){var b=el('button','tab'+(i==tab?' on':''),t[0]);b.onclick=function(){if(tab!=i){tab=i;hap();draw()}};tb.appendChild(b)});
+document.getElementById('h').textContent=T[tab][1];var tt=total();
+if(tab<2)(tab?D:M).forEach(function(x){l.appendChild(card(x[1],x[2],x[3],x[4],'$'+x[5].toFixed(2),qty(x[0])))});
+else if(tab==2){l.appendChild(card('📍','#fde0e6','Durger King Central','0.4 km · open until 23:00'));l.appendChild(card('🚗','#e2ecfb','Durger King Drive','2.1 km · open 24 hours'))}
+else{var pts=Math.round(tt[1]*10),c=card('⭐','#fdf1b8',pts+' points','Free fries at 100 points'),bar=el('div');bar.id='bar';var f=el('div');f.style.width=Math.min(100,pts)+'%';bar.appendChild(f);c.querySelector('.tx').appendChild(bar);l.appendChild(c)}
+var sm=document.getElementById('sum');sm.className=tt[0]?'on':'';document.getElementById('sumt').textContent='Your order · '+tt[0]+(tt[0]==1?' item · $':' items · $')+tt[1].toFixed(2)}
+document.getElementById('clr').onclick=function(){cart={};set('',0)};
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+{
+  "appLanguage": "vi",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "script": "script.P.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "dialogOrder": [
+    "Emma Torreaux",
+    "Roberto"
+  ],
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Thời trang Vintage Giá tốt",
+        "text": "Chúng tôi mua bán trang phục thiết kế vintage cả trực tuyến và tại cửa hàng ở Brooklyn.",
+        "stickerPath": "assets/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#89FBDB",
+          "#98A3EC",
+          "#99EAFF",
+          "#B4B3FD"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": []
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Có giao hàng!",
+        "text": "Được vinh danh “Best of London” 2023, pizza đặc trưng của chúng tôi có sẵn dịch vụ giao hàng và mang về.",
+        "stickerPath": "assets/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#EDE271",
+          "#EAA967",
+          "#EFBDA9",
+          "#F7F09A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "pinched"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Sửa Máy tính & Điện thoại",
+        "text": "Vỡ màn hình, màn hình đen hay xanh – chúng tôi sửa tất cả với giá phải chăng!",
+        "stickerPath": "assets/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#A6D2AC",
+          "#D6E198",
+          "#84C8BC",
+          "#C0DF8A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "wrench"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Thứ Sáu này vẫn như hẹn nhé?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Đã gửi ảnh cho bạn rồi nhé 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "statusBarIcons": "dark",
+  "languageFile": "lang.xml"
+}

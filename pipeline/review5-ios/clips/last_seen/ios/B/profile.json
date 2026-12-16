@@ -1,0 +1,192 @@
+{
+  "_comment": "last_seen (iOS) — OfflineDemoProfile draft, English. Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift (header comment) + docs/promo-demos.md. Paths are relative to this file; assets/ holds the user-supplied files (see plan.md §4), fallbacks point at tools/promo-demo/appstore. Keys the schema cannot express yet are listed in _needs. Record after 09:41 local, in a fixed window (e.g. 10:41-11:40: the chat title then reads 'last seen 1 hour ago'); 24-hour gives '09:41', 12-hour '9:41 AM' (plan §5).",
+  "_needs": [
+    {
+      "key": "contacts[].lastSeen",
+      "value": "recentlyHidden",
+      "seeds": "TelegramUserPresence(status: .recently(isHidden: true)) → the 'when?' badge (PeerInfoData.swift:1285)",
+      "estimate": "~8 lines"
+    },
+    {
+      "key": "privacy",
+      "value": {
+        "lastSeen": "everybody",
+        "phoneNumber": "nobody",
+        "profilePhoto": "everybody",
+        "bio": "everybody",
+        "groups": "everybody",
+        "calls": "everybody",
+        "forwards": "everybody",
+        "voiceMessages": "everybody",
+        "birthday": "contacts",
+        "giftsAutoSave": "everybody",
+        "savedMusic": "everybody",
+        "hideReadTime": false,
+        "accountTtlDays": 180,
+        "messageAutoremove": null,
+        "blockedCount": 9,
+        "devices": 3,
+        "twoStep": false
+      },
+      "seeds": "TelegramOfflineDemo.accountPrivacySettings answered in _internal_requestAccountPrivacySettings (UpdatedAccountPrivacySettings.swift:57) + GlobalPrivacySettings preferences entry; counts via BlockedPeersContext / ActiveSessionsContext / twoStepAuthData stubs (optional)",
+      "estimate": "~60 + ~50 lines"
+    },
+    {
+      "key": "contacts[].messages[].readTime",
+      "value": "9:30:20",
+      "seeds": "TelegramOfflineDemo.outboxReadDates[MessageId] answered in _internal_messageReadStats (MessageReadStats.swift:30) → 'read today at 9:30'",
+      "estimate": "~25 lines"
+    },
+    {
+      "key": "contacts[].revealLastSeen",
+      "value": "9:41",
+      "seeds": "the demo action behind the 'when?' badge (PeerInfoScreen.swift:2400): presence → .present(until: today 9:41) + DustEffectLayer over the old subtitle + OfflineDemoRollInTextView of the new one",
+      "estimate": "~90 lines"
+    },
+    {
+      "key": "chatUsefulHeight",
+      "value": 603,
+      "seeds": "OfflineDemoQuoteScript.layoutWithKeyboardSpace made generic (the chat lays out against the crop line) + contextMenuKeepsTallMessageInPlace",
+      "estimate": "~15 lines"
+    },
+    {
+      "key": "lastSeenScript",
+      "value": {
+        "segment": "A|B",
+        "lead": 1.5,
+        "warmUp": true
+      },
+      "seeds": "OfflineDemoLastSeenAutopilot (launch argument --demo-last-seen-script A|B), beats from script.json",
+      "estimate": "~350 lines"
+    },
+    {
+      "key": "emojiStatus (self)",
+      "value": "duck-graduate",
+      "seeds": "offlineDemoUser(... emojiStatusFileId:) for the self user (OfflineDemoAccount.swift:385)",
+      "estimate": "~6 lines"
+    },
+    {
+      "key": "startTab",
+      "value": "settings",
+      "seeds": "segment A launch hook selecting the Settings tab (no such key on iOS today)",
+      "estimate": "~10 lines"
+    },
+    {
+      "key": "(no key) demo accessors",
+      "value": "PeerInfoScreenImpl",
+      "seeds": "public demo accessors for the Settings rows, the subtitle badge, the header Message button and the subtitle snapshot (all internal to the PeerInfoScreen module); OfflineDemoBeatClock made internal",
+      "estimate": "~40 lines"
+    }
+  ],
+  "firstName": "Stealth",
+  "lastName": "Duck",
+  "phone": "888 0600 6659",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "_avatarPath_fallback": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "emojiStatus": "duck-graduate",
+  "_emojiStatus": "self emoji status is not a schema key today (contacts have emojiStatus); if the self status is wanted, add it (~6 lines) — the Settings header shows it after the name",
+  "customEmoji": {
+    "duck-graduate": "assets/promo4/091.tgs",
+    "owl-book": "assets/owl-book.tgs",
+    "_fallback_duck-graduate": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/emoji/pepe-heart.webp",
+    "_fallback_owl-book": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/emoji/leopard-ring.webp",
+    "_fallback_duck-graduate_animated": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-257.tgs",
+    "_fallback_owl-book_animated": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs"
+  },
+  "chatUsefulHeight": 730,
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 3,
+    "twoStep": false
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia-full.jpg",
+      "_avatarPath_fallback": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/penelope.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "",
+      "lastSeen": "recentlyHidden",
+      "revealLastSeen": "9:41",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28:10 AM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/promo4/wave-smiling.tgs",
+            "emoji": "👋",
+            "_fallback": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30:05 AM",
+          "text": "Need our lecture notes?",
+          "readTime": "9:30:20"
+        },
+        {
+          "incoming": true,
+          "time": "9:31:12 AM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/puppy-yep.tgs",
+            "emoji": "👍",
+            "_fallback": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-230.tgs"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32:18 AM",
+          "text": "Here you go harvard.edu/cs50/lecture-notes-2024",
+          "readTime": "9:32:30",
+          "media": {
+            "type": "webpage",
+            "url": "https://harvard.edu/cs50/lecture-notes-2024",
+            "displayUrl": "harvard.edu/cs50/lecture-notes-2024",
+            "siteName": "LectureNotes.pdf",
+            "description": "7.6 MB",
+            "imagePath": "assets/lecture-notes-thumb.jpg"
+          }
+        }
+      ],
+      "_avatarPath_fallback2": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/alicia.jpg",
+      "phone": "",
+      "wallpaperPath": "assets/bg4/Animals.png"
+    }
+  ],
+  "reportDemo": {
+    "_comment": "reuses the report demo's reaction seeding (OfflineDemoReportProfile.swift) so the context menu's reaction bar has icons; order = the storyboard's bar; skeptic: points at the staged reactions/ folder (the whole pack resolves ❤ to ❤️‍🔥 Heart on Fire, readdir order)",
+    "reactionPack": "reactions",
+    "reactions": [
+      "👍",
+      "👎",
+      "❤",
+      "🌭",
+      "🐳",
+      "💩",
+      "🤯"
+    ]
+  },
+  "lastSeenScript": {
+    "segment": "A",
+    "lead": 1.5,
+    "warmUp": true,
+    "chat": "Alicia",
+    "bubble": "Need our lecture notes?"
+  },
+  "privacyStub": true,
+  "demoNow": "today 14:30",
+  "_avatarPath_stage2": "assets/me.jpg",
+  "avatarPath": "assets/stealth-duck-original.jpg",
+  "wallpaperPath": "assets/bg4/Animals.png"
+}

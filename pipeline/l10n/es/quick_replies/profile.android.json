@@ -1,0 +1,219 @@
+{
+  "appLanguage": "es",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Hola, ¿cuál es su horario hoy?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Abrimos todos los días de 11:00 a 20:00",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "¿Puedo ver el menú?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Aquí tienes nuestro nuevo menú",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "¿Necesito hacer reserva?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Aquí tienes nuestro nuevo menú",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Abrimos todos los días de 11:00 a 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "El especial de esta semana son ñoquis al pomodoro con mozzarella fresca por $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "No aceptamos reservas – las mesas se asignan por orden de llegada."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Estos son los favoritos de nuestros clientes: huevos Benedict, tostada de aguacate y nuestro flat white especial.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Si tienes alguna alergia o restricción alimentaria, avísanos para recomendarte los platos ideales."
+        },
+        {
+          "text": "Sin gluten: nuestros ñoquis, ensaladas y la sopa del día se preparan sin gluten."
+        },
+        {
+          "text": "Sin lácteos: pide la salsa pomodoro sin mozzarella y leche de avena en cualquier café."
+        },
+        {
+          "text": "Frutos secos: el pesto y la granola contienen nueces; todo lo demás se prepara sin frutos secos."
+        },
+        {
+          "text": "Vegano: la tostada de aguacate, el bol de lentejas y la sopa de tomate son 100% veganos."
+        },
+        {
+          "text": "Huevo: los huevos Benedict, la carbonara y el tiramisú llevan huevo."
+        },
+        {
+          "text": "Mariscos: solo la paella del viernes contiene mariscos."
+        },
+        {
+          "text": "Nuestra cocina es pequeña y puede haber trazas de alérgenos – avisa a tu mesero."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Aceptamos efectivo, tarjetas de crédito/débito y pagos móviles. Avísanos si necesitas factura."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "¡Sí, tenemos comida para llevar! Mira nuestro menú y envíanos tu pedido – estará listo en unos 20 minutos."
+        },
+        {
+          "text": "Aquí tienes nuestro nuevo menú",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Recoge tu pedido en el mostrador – solo dinos tu nombre."
+        },
+        {
+          "text": "También enviamos a 2 km en pedidos mayores a $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "¡Valoramos tu opinión! Cuéntanos tu experiencia o qué podemos mejorar."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

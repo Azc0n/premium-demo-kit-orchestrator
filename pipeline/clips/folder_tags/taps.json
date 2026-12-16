@@ -1,0 +1,5 @@
+{
+  "screen_width_pt": 402,
+  "taps": [],
+  "_note": "folder_tags has no user touches (the storyboard's 21 rows all say 'tap indicator: no'); nothing is composited by finish_clip.py. The element rectangles the spotlight effect needs are NOT taps: they come from the app's logGeometry command (see plan.md §3.3). Estimated positions (pt, 402 x 874 screen, from the 13.2 sample screenshots, to be replaced by the logged values): iOS tab-label centres y≈138: All 40, Orders 100, Delivery 176, VIP 241, Feedback 311, Events 392 (cut at 386); rows from y=162, pitch 76, pill line at row top + 56. Android (dp): tab labels y≈183: All 39, Orders 98, Delivery 173, VIP 238, Feedback 308, Events 388 (cut at 398); rows from y≈205, pitch 74, pill line at row bottom − 21.7."
+}

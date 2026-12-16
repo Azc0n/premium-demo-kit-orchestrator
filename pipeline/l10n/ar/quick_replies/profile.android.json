@@ -1,0 +1,219 @@
+{
+  "appLanguage": "ar",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "مرحباً، ما هي ساعات عملكم اليوم؟",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "نفتح يومياً من 11 صباحاً حتى 8 مساءً",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "هل يمكنني رؤية القائمة؟",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "إليك أحدث قائمة لدينا",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "هل أحتاج إلى حجز مسبق؟",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "إليك أحدث قائمة لدينا",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "نفتح يومياً من 11 صباحاً حتى 8 مساءً"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "طبق هذا الأسبوع المميز هو نيوكي بالبومودورو مع موزاريلا طازجة، بسعر $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "لا نستقبل حجوزات – جميع الطاولات بأولوية الحضور."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "إليك أبرز أطباقنا المفضلة لدى الزبائن: بيض بنديكت، وتوست الأفوكادو، وقهوة فلات وايت المميزة لدينا.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "إذا كانت لديك أي قيود غذائية أو حساسية، يرجى إخبارنا لنرشّح لك الأطباق المناسبة."
+        },
+        {
+          "text": "خالٍ من الغلوتين: يمكن تحضير النيوكي والسلطات والشوربة اليومية خالية من الغلوتين."
+        },
+        {
+          "text": "خالٍ من الألبان: اطلب صلصة البومودورو بدون موزاريلا وخيار حليب الشوفان لأي قهوة."
+        },
+        {
+          "text": "حساسية المكسرات: البيستو والغرانولا يحتويان على مكسرات؛ وكل ما عدا ذلك يُحضّر خالياً منها."
+        },
+        {
+          "text": "نباتي صرف: توست الأفوكادو، ووعاء العدس، وشوربة الطماطم نباتية بالكامل."
+        },
+        {
+          "text": "البيض: بيض بنديكت والكاربونارا والتيراميسو تحتوي على البيض."
+        },
+        {
+          "text": "المحاريات: الباييلا يوم الجمعة فقط تحتوي على محاريات."
+        },
+        {
+          "text": "مطبخنا صغير، لذا لا يمكن استبعاد آثار مسببات الحساسية تماماً – يرجى إبلاغ النادل."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "نقبل الدفع نقداً وبالبطاقات البنكية وعبر الهاتف. أخبرنا إذا كنت تحتاج إيصالاً لطلبك."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "نعم، نوفر طلبات الاستلام! يمكنك تصفّح القائمة هنا وإرسال طلبك – وسنجهّزه خلال نحو 20 دقيقة."
+        },
+        {
+          "text": "إليك أحدث قائمة لدينا",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "الاستلام من المنضدة – فقط أخبرنا باسمك."
+        },
+        {
+          "text": "نوصل أيضاً ضمن نطاق 2 كم للطلبات التي تتجاوز $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "نقدّر رأيك! يرجى إخبارنا بتجربتك أو إن كان هناك ما يمكننا تحسينه."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,91 @@
+{
+  "firstName": "Stealth",
+  "lastName": "Duck",
+  "phone": "888 0600 6659",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emojiStatus": "duck-graduate",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs",
+    "owl-book": "assets/owl-book.tgs"
+  },
+  "chatUsefulHeight": 603,
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 3,
+    "twoStep": false
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "25-jähriger Fotograf aus Rom",
+      "lastSeen": "recentlyHidden",
+      "revealLastSeen": "9:41",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28",
+          "media": {
+            "type": "sticker",
+            "path": "assets/wave-hand.tgs",
+            "emoji": "👋"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30",
+          "text": "Brauchst du unsere Mitschriften?",
+          "readTime": "9:30:20"
+        },
+        {
+          "incoming": true,
+          "time": "9:31",
+          "media": {
+            "type": "sticker",
+            "path": "assets/yep-puppy.tgs",
+            "emoji": "👍"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32",
+          "text": "Hier bitte cs50.harvard.edu/notes",
+          "readTime": "9:32:30"
+        }
+      ],
+      "phone": ""
+    }
+  ],
+  "reportDemo": {
+    "reactionPack": "reactions",
+    "reactions": [
+      "👍",
+      "👎",
+      "❤",
+      "🌭",
+      "🐳",
+      "💩",
+      "🤯"
+    ]
+  },
+  "lastSeenScript": {
+    "segment": "A",
+    "lead": 1.5,
+    "warmUp": true,
+    "chat": "Alicia",
+    "bubble": "Brauchst du unsere Mitschriften?"
+  },
+  "privacyStub": true,
+  "demoNow": "today 14:30",
+  "avatarPath": "assets/stealth-duck.jpg"
+}

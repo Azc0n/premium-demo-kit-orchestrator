@@ -1,0 +1,189 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "avatarPath": "assets/avatars/me.jpg",
+  "qrStudio": false,
+  "walletDemo": false,
+  "markdownText": true,
+  "translationLatency": 0.22,
+  "customEmoji": {
+    "calendar": "assets/emoji/calendar-630.tgs",
+    "thinking": "assets/emoji/thinking-067.tgs",
+    "flushed": "assets/emoji/flushed-057.tgs",
+    "shiba-wow": "assets/emoji/dog-230.tgs"
+  },
+  "reportDemo": {
+    "reactions": [
+      {
+        "emoji": "💛",
+        "path": "assets/emoji/yellow-heart-650.tgs"
+      },
+      {
+        "emoji": "💙",
+        "path": "assets/emoji/blue-heart-653.tgs"
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Melissa",
+      "lastName": "Chen",
+      "avatarPath": "assets/avatars/melissa-chen.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "phone": ""
+    },
+    {
+      "firstName": "Wu",
+      "lastName": "Wei Qi",
+      "avatarPath": "assets/avatars/wu-wei-qi.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "phone": ""
+    },
+    {
+      "firstName": "赵艺萌",
+      "avatarPath": "assets/avatars/zhao-yimeng.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "phone": ""
+    }
+  ],
+  "channels": [
+    {
+      "title": "Чим займемось?",
+      "username": "chymzaimemos",
+      "subscriberCount": 439093,
+      "messages": [
+        {
+          "time": "9:41:00 PM",
+          "views": 55000,
+          "read": true,
+          "text": "[📅](tg://emoji?name=calendar) **Події на тиждень 15 - 21 травня.**\n\n_15 травня, понеділок_\n\nВідкриття нової виставки у **The Clothed Room**. Нові архівні картини Олега Голосія та ретроспектива творчості митця. У день відкриття - лекція від кураторки Дарини Перстненко.\n\n_17 травня, середа_\n\nКонцерт гурту **Днівне Навчання** в новому клубі **Батіг і Пиріг**. В програмі всі старі хіти і новий альбом, який вийде онлайн лише через місяць. Квитки вже майже закінчились, всім зацікавленим рекомендуємо поквапитись.\n\nПоказ фільму **Ліхтенштейн, Ліхтенштейн** у кінотеатрі **Березень** за участі режисера Григоріо Лубіча. Перед показом буде коротка Q&A сесія та анонс нового проекту режисера. Квитки за [посиланням](https://t.me/chymzaimemos).\n\n_19 травня, п'ятниця_\n\nВідкриття нового ресторану **Це Для Гостів** на вул. Вейтарська, 21. Новий проєкт від авторів закладу **Столик на Двох** працював у тестовому режимі, але тепер відкривається для всіх. У меню - перепілка з буряковим пюре, різотто з печерицями та еклери з лавандовим кремом. Ресторан описують як \"висока кухня по доступним цінам\".",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 47000
+            },
+            {
+              "emoji": "💙",
+              "count": 36000
+            }
+          ],
+          "translations": {
+            "en": "[📅](tg://emoji?name=calendar) **Events for the week of 15 - 21 of May**\n\n_May 15th, Monday_\n\nThe opening of a new exhibition in **The Clothed Room**. Archival works of Oleh Holosiy and a retrospective of the artist's paintings. On the opening day - a lecture from the curator Darina Perstnenko.\n\n_May 17th, Wednesday_\n\nA concert from **Daily Studies** in the new club **Whip and Pie**. Including all the old hits and the new album, only releasing online in a month. Tickets are almost out, so we recommend you hurry up.\n\nA screening of **Liechtenstein, Liechtenstein** in the **March** cinema with the director Hryhorio Lubich. Before the screening, a short Q&A session and the announcement of the director's new project. Tickets available at the [link](https://t.me/chymzaimemos).\n\n_May 19th, Friday_\n\nThe opening of a new restaurant **It's for the Guests** on Veytarska st. 21. The new project from the creators of **Table for Two** has been working in test mode but will now open to everyone. The menu includes quail with beet puree, risotto with mushrooms and eclairs with lavender cream. The restaurant is described as \"high-end cuisine for a reasonable price\".",
+            "id": "[📅](tg://emoji?name=calendar) **Acara minggu 15 - 21 Mei**\n\n_15 Mei, Senin_\n\nPembukaan pameran baru di **The Clothed Room**. Karya arsip Oleh Holosiy dan retrospektif lukisan sang seniman. Di hari pembukaan, ada kuliah dari kurator Darina Perstnenko.\n\n_17 Mei, Rabu_\n\nKonser **Daily Studies** di klub baru **Whip and Pie**. Membawakan lagu hits lama dan album baru yang baru rilis online sebulan lagi. Tiket hampir habis, jadi segera pesan.\n\nPemutaran film **Liechtenstein, Liechtenstein** di bioskop **March** bersama sutradara Hryhorio Lubich. Sebelumnya ada sesi tanya jawab singkat dan pengumuman proyek baru sang sutradara. Tiket tersedia di [tautan ini](https://t.me/chymzaimemos).\n\n_19 Mei, Jumat_\n\nPembukaan restoran baru **It's for the Guests** di Jl. Veytarska 21. Proyek baru dari pendiri **Table for Two** ini sebelumnya beroperasi terbatas dan kini dibuka untuk umum. Menunya mencakup burung puyuh dengan pure bit, risotto jamur, dan eclair krim lavender. Restoran ini dikenal sebagai \"hidangan kelas atas dengan harga terjangkau\"."
+          }
+        },
+        {
+          "time": "9:41:05 PM",
+          "views": 49000,
+          "read": true,
+          "text": "[🤔](tg://emoji?name=thinking) **Чи правда, що відкриється заклад мережі Taco Bull?**\n\nПо місцевим каналам поширюється новина, нібито відома мережа **Taco Bull** збирається відкрити дві локації - у **Ocean's Eleven Plaza** та **ТЦ Карнавал**. Нажаль, офіційного підтвердження поки що немає, але любителі мексиканської кухні можуть відвідати щось із нашого списку [Топ 5 місць з мексиканською їжею в місті](https://t.me/chymzaimemos).",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 35000
+            },
+            {
+              "emoji": "💙",
+              "count": 31000
+            }
+          ],
+          "translations": {
+            "en": "[🤔](tg://emoji?name=thinking) **Is it true that Taco Bull is opening in the city?**\n\nLocal channels are spreading news that the famous chain **Taco Bull** is going to open two branches here - in **Ocean's Eleven Plaza** and the **Carnival Mall**. Sadly, there is no official confirmation for now but lovers of Mexican cuisine can visit some place from our list [Top 5 places with Mexican food in the city](https://t.me/chymzaimemos).",
+            "id": "[🤔](tg://emoji?name=thinking) **Benarkah Taco Bull akan buka di kota ini?**\n\nChannel lokal ramai mengabarkan jaringan terkenal **Taco Bull** akan membuka dua cabang di sini – di **Ocean's Eleven Plaza** dan **Carnival Mall**. Sayangnya belum ada konfirmasi resmi, namun pencinta kuliner Meksiko bisa mengunjungi pilihan di daftar kami [5 Tempat Kuliner Meksiko Terbaik di Kota](https://t.me/chymzaimemos)."
+          }
+        },
+        {
+          "time": "9:41:10 PM",
+          "views": 49000,
+          "read": true,
+          "text": "[😳](tg://emoji?name=flushed) **Легендарна книгарня Сторінка відкриє другий заклад.**\n\nОдна з найдавніших книгарень міста - **Сторінка** - планує розширення. В другого закладу, назву якого поки не розкривають, буде той же формат - книгарня з примірниками від малих видавництв, кав'ярня зі свіжообсмаженою кавою та невелика сцена, де проходитимуть презентації книг, поетичні вечори та літературні лекції. Новий заклад має відкритися на Подолі, щоб охопити нову частину міста. Подробиці незабаром.",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 35000
+            },
+            {
+              "emoji": "💙",
+              "count": 31000
+            }
+          ],
+          "translations": {
+            "en": "[😳](tg://emoji?name=flushed) **The legendary bookstore Page is opening a second store.**\n\nOne of the city's oldest bookstores - **Page** - is planning an expansion. The second store, the name of which hasn't been revealed yet, will have the same format - a bookstores with releases from small publishers, a café with freshly roasted coffee and a small stage, where book presentations, poetry evenings and literary lectures will be held. The new store is set to open in the Podil area to cover a new part of town. More details coming soon.",
+            "id": "[😳](tg://emoji?name=flushed) **Toko buku legendaris Page membuka cabang kedua.**\n\nSalah satu toko buku tertua di kota – **Page** – berencana berekspansi. Cabang kedua yang namanya belum diungkapkan ini tetap mengusung format serupa: buku dari penerbit independen, kafe dengan kopi sangrai segar, serta panggung kecil untuk peluncuran buku, malam puisi, dan diskusi sastra. Cabang baru ini akan dibuka di kawasan Podil untuk menjangkau area baru di kota. Info lengkap segera menyusul."
+          }
+        }
+      ],
+      "emoji": "🚲",
+      "avatarPath": "assets/avatars/chym-zaimemos.jpg",
+      "wallpaperPath": "assets/wallpaper-ukraine.jpg",
+      "translateFrom": "uk"
+    }
+  ],
+  "groups": [
+    {
+      "title": "旅行讨论：中国",
+      "memberCount": 512,
+      "members": [
+        "Melissa",
+        "Wu",
+        "赵艺萌"
+      ],
+      "messages": [
+        {
+          "from": "Melissa",
+          "time": "9:41:00 PM",
+          "read": true,
+          "text": "我一直想去中国，但我不太喜欢大城市。你能推荐一些能够放松度假的目的地吗？",
+          "translations": {
+            "en": "I’ve always wanted to go to China, but big cities aren’t my thing. Any recommendations for a relaxing vacation?",
+            "ar": "لطالما أردت الذهاب إلى الصين، ولكنّي لا أفضل المدن الكبيرة، هل من اقتراحاتٍ لأجل عطلةٍ مريحة؟",
+            "id": "Aku selalu ingin ke Tiongkok, tapi kurang suka kota besar. Ada rekomendasi tempat liburan yang santai?"
+          }
+        },
+        {
+          "from": "Wu",
+          "time": "9:41:05 PM",
+          "read": true,
+          "text": "阳朔！那里非常适合背包客和自然爱好者，还有很多有趣的景点。乘船游览漓江可以欣赏到当地的崇山峻岭和绵延丘陵，令人惊叹。[🐶](tg://emoji?name=shiba-wow)",
+          "replyTo": 0,
+          "translations": {
+            "en": "Yangshuo! It’s perfect for backpackers and nature lovers, with plenty of entertaining attractions. Boat trips on the Li River offer amazing views of the craggy peaks and rolling hills that define the region.[🐶](tg://emoji?name=shiba-wow)",
+            "ar": "يانغشو! إنه مكان مثالي للرحالة ومحبي الطبيعة، ويحتوي على العديد من الوجهات الترفيهية، توفر رحلات القوارب على نهر Li مناظر رائعة للقمم الصخرية والتلال المنحدرة التي تحد المنطقة.[🐶](tg://emoji?name=shiba-wow)",
+            "id": "Yangshuo! Cocok banget untuk backpacker dan pencinta alam, dengan banyak aktivitas seru. Naik perahu di Sungai Li menyuguhkan pemandangan puncak karst dan perbukitan hijau khas kawasan ini.[🐶](tg://emoji?name=shiba-wow)"
+          }
+        },
+        {
+          "from": "Wu",
+          "time": "9:41:10 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/heart-sticker.tgs",
+            "emoji": "❤️"
+          }
+        }
+      ],
+      "emoji": "🇨🇳",
+      "translateFrom": "zh",
+      "avatarPath": "assets/avatars/china-travel.jpg",
+      "wallpaperPath": "assets/wallpaper-china.jpg",
+      "wallpaper": {
+        "colors": [
+          "#F8BA96",
+          "#F29BB8",
+          "#FCD6A4",
+          "#EC9FA8"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      }
+    }
+  ],
+  "retranslationLatency": 0.0
+}

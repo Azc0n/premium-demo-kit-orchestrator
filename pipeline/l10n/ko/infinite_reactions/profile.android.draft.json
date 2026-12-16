@@ -1,0 +1,444 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "sunglasses-pink": "assets/RestrictedEmoji-031.tgs",
+    "frog": "assets/RestrictedEmoji-245.tgs",
+    "hand-clap": "assets/RestrictedEmoji-131.tgs",
+    "letter-o": "assets/letter-o.tgs",
+    "letter-m": "assets/letter-m.tgs",
+    "letter-g": "assets/letter-g.tgs",
+    "duck-monocle": "assets/RestrictedEmoji-029.tgs",
+    "big-angel-cherry": "assets/RestrictedEmoji-012.tgs",
+    "big-party-duck": "assets/RestrictedEmoji-034.tgs",
+    "react-purple-cat": "assets/RestrictedEmoji-231.tgs",
+    "react-pink-bunny": "assets/RestrictedEmoji-235.tgs",
+    "react-fox-wink": "assets/RestrictedEmoji-036.tgs",
+    "react-purple-devil-duck": "assets/RestrictedEmoji-105.tgs",
+    "react-glasses-cherry": "assets/RestrictedEmoji-030.tgs",
+    "react-laughing-duck": "assets/RestrictedEmoji-007.tgs",
+    "react-fox": "assets/RestrictedEmoji-234.tgs",
+    "react-cherry": "assets/RestrictedEmoji-411.tgs",
+    "react-purple-owl": "assets/RestrictedEmoji-259.tgs",
+    "react-pink-face": "assets/RestrictedEmoji-018.tgs",
+    "react-party-fox": "assets/RestrictedEmoji-034.tgs",
+    "react-moon": "assets/RestrictedEmoji-374.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Roxanne",
+      "lastName": "",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Maria",
+      "lastName": "",
+      "username": "maria",
+      "avatarPath": "assets/jennie.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "James",
+      "lastName": "",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Charlie",
+      "lastName": "",
+      "username": "charlie",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Alexandra",
+      "lastName": "",
+      "username": "alexandra",
+      "avatarPath": "assets/penelope.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Michael",
+      "lastName": "",
+      "username": "michael",
+      "avatarPath": "assets/dwayne.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Henry",
+      "lastName": "",
+      "username": "henry",
+      "avatarPath": "assets/roberto.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "",
+      "username": "daniel",
+      "avatarPath": "assets/halbert.jpg",
+      "premium": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "Weekend Plans",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 256,
+      "members": [
+        "Roxanne",
+        "Maria",
+        "James",
+        "Charlie",
+        "Alexandra",
+        "Michael",
+        "Henry",
+        "Daniel"
+      ],
+      "supergroup": true,
+      "creator": true,
+      "onlineCount": 114,
+      "messages": [
+        {
+          "from": "Roxanne",
+          "time": "9:12 PM",
+          "read": true,
+          "text": "😇🥳",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "big-angel-cherry",
+              "offset": 0,
+              "length": 2
+            },
+            {
+              "type": "customEmoji",
+              "name": "big-party-duck",
+              "offset": 2,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "from": "Maria",
+          "time": "9:12 PM",
+          "read": true,
+          "text": "주말이 다가온다 😎",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "sunglasses-pink",
+              "offset": 18,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "from": "James",
+          "time": "9:14 PM",
+          "read": true,
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/rocket-fox.tgs",
+            "emoji": "🚀"
+          }
+        },
+        {
+          "from": "Charlie",
+          "time": "9:14 PM",
+          "read": true,
+          "text": "이번 주말에 재밌는 행사 있나요? 🐸",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "frog",
+              "offset": 35,
+              "length": 2
+            }
+          ],
+          "reactions": [
+            {
+              "customEmoji": "react-purple-cat",
+              "count": 14
+            },
+            {
+              "customEmoji": "react-pink-bunny",
+              "count": 10
+            }
+          ],
+          "canSeeList": false
+        },
+        {
+          "from": "Alexandra",
+          "time": "9:16 PM",
+          "read": true,
+          "replyTo": 3,
+          "text": "👏 Telemoji Fest 🐸",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "hand-clap",
+              "offset": 0,
+              "length": 2
+            },
+            {
+              "type": "customEmoji",
+              "name": "frog",
+              "offset": 17,
+              "length": 2
+            }
+          ],
+          "reactions": [
+            {
+              "customEmoji": "react-fox-wink",
+              "count": 22
+            },
+            {
+              "customEmoji": "react-purple-devil-duck",
+              "count": 14
+            }
+          ],
+          "canSeeList": false
+        },
+        {
+          "from": "Michael",
+          "time": "9:16 PM",
+          "read": true,
+          "text": "와, 역대 최고의 모션 이펙트 축제 아닌가요?",
+          "reactions": [
+            {
+              "customEmoji": "react-glasses-cherry",
+              "count": 12
+            },
+            {
+              "customEmoji": "react-laughing-duck",
+              "count": 10
+            }
+          ],
+          "canSeeList": false
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:17 PM",
+          "read": true,
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/cat-crystal-ball.tgs",
+            "emoji": "🐱"
+          }
+        },
+        {
+          "from": "Henry",
+          "time": "9:18 PM",
+          "read": true,
+          "text": "얘들아 대박\n농부들이 축제에 반대했다는 얘기 들었어? 주변에 사과나무가 너무 많대!",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "letter-o",
+              "offset": 6,
+              "length": 1
+            },
+            {
+              "type": "customEmoji",
+              "name": "letter-m",
+              "offset": 7,
+              "length": 1
+            },
+            {
+              "type": "customEmoji",
+              "name": "letter-g",
+              "offset": 8,
+              "length": 1
+            }
+          ],
+          "reactions": [
+            {
+              "customEmoji": "react-fox",
+              "count": 24
+            },
+            {
+              "customEmoji": "react-cherry",
+              "count": 24
+            },
+            {
+              "customEmoji": "react-purple-owl",
+              "count": 24
+            },
+            {
+              "customEmoji": "frog",
+              "count": 12
+            }
+          ],
+          "canSeeList": false
+        },
+        {
+          "from": "Daniel",
+          "time": "9:18 PM",
+          "read": true,
+          "text": "아니, 이 신사분들은 품위라고는 전혀 없군 🧐",
+          "entities": [
+            {
+              "type": "customEmoji",
+              "name": "duck-monocle",
+              "offset": 48,
+              "length": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Weekend Plans"
+  ],
+  "infiniteReactions": {
+    "chat": "Weekend Plans",
+    "usefulHeight": 1809,
+    "hideEmojiPackButton": true,
+    "keepStickersPlaying": true,
+    "reactions": {
+      "pack": "assets/reactions",
+      "list": [
+        "👍",
+        "👎",
+        "❤️",
+        "🔥",
+        "🥰",
+        "👏",
+        "😁",
+        "🤔"
+      ],
+      "top": [
+        "👍",
+        "👎",
+        "❤️",
+        "🔥",
+        "🥰",
+        "👏",
+        "😁",
+        "🤔"
+      ],
+      "recent": [
+        "custom:fox-star-eyes"
+      ]
+    },
+    "emojiPacks": "assets/qr-studio.json",
+    "genericEffects": "assets/generic-effects",
+    "popIns": [
+      {
+        "atMs": 6600,
+        "message": 1,
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactors": [
+              "Charlie"
+            ]
+          }
+        ]
+      },
+      {
+        "atMs": 6800,
+        "message": 1,
+        "reactions": [
+          {
+            "customEmoji": "react-party-fox",
+            "count": 1,
+            "reactors": [
+              "Alexandra"
+            ]
+          }
+        ]
+      },
+      {
+        "atMs": 12000,
+        "message": 4,
+        "reactions": [
+          {
+            "customEmoji": "fox-star-eyes",
+            "count": 11
+          }
+        ]
+      },
+      {
+        "atMs": 12100,
+        "message": 4,
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 11
+          }
+        ]
+      },
+      {
+        "atMs": 12250,
+        "message": 4,
+        "reactions": [
+          {
+            "customEmoji": "react-cherry",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "atMs": 12400,
+        "message": 4,
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 2,
+            "reactors": [
+              "Michael",
+              "Henry"
+            ]
+          }
+        ]
+      },
+      {
+        "atMs": 12550,
+        "message": 4,
+        "reactions": [
+          {
+            "customEmoji": "react-moon",
+            "count": 2,
+            "reactors": [
+              "Daniel",
+              "Roxanne"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "script": "script.android.json",
+  "languageFile": "lang.xml"
+}

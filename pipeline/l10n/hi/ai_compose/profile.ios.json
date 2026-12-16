@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "इस हफ़्ते डिनर पर चलें"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "किस दिन?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "औपचारिक",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "संक्षिप्त",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "कबीलाई",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "ज़ेन",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "बाइबिल",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "कॉर्प",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "बृहस्पतिवार को मैं श्रम के बंधन में हूँ, परंतु शुक्रवार को सूर्यास्त पर मुक्त होऊँगा। अथवा आइए शनिवार के मध्याह्न सूर्य तले साथ भोजन करें। क्योंकि सत्य ही लिखा है: \"प्रसन्न मन औषधि के समान लाभकारी होता है।\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "गुरुवार को नहीं हो पाएगा, तो या तो शुक्रवार शाम या शनिवार दोपहर",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "गुरुवार को नहीं हो पाएगा, तो या तो शुक्रवार शाम 🌛 या शनिवार दोपहर 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 48,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 67,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "मुझे यह भी बताना चाहिए था कि मैं रविवार और सोमवार को भी फ़्री हूँ – ये मेरी छुट्टी के दिन हैं। तुम कहाँ जाना चाहते हो?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 17,
+            "length": 5,
+            "old": "चाहीए"
+          },
+          {
+            "type": "replace",
+            "offset": 26,
+            "length": 2,
+            "old": "की"
+          },
+          {
+            "type": "replace",
+            "offset": 29,
+            "length": 3,
+            "old": "मै"
+          },
+          {
+            "type": "replace",
+            "offset": 33,
+            "length": 6,
+            "old": "रवीवार"
+          },
+          {
+            "type": "replace",
+            "offset": 43,
+            "length": 6,
+            "old": "सोमवर"
+          },
+          {
+            "type": "replace",
+            "offset": 99,
+            "length": 4,
+            "old": "कहा"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

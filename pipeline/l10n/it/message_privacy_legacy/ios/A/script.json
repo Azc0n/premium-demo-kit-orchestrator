@@ -1,0 +1,83 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "duration": 6.8,
+  "theme": "light",
+  "language": "it",
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "start": {
+    "screen": "settings",
+    "scroll": 0
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.267,
+      "action": "scroll",
+      "target": "settings",
+      "by": 380,
+      "duration": 1.1,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 1.72,
+      "action": "tap",
+      "target": "settings.row:Privacy e sicurezza"
+    },
+    {
+      "t": 2.5,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 200,
+        "offset": -1
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.8,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 0,
+        "offset": 440
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.35,
+      "action": "tap",
+      "target": "settings.row:Messaggi"
+    },
+    {
+      "t": 6.0,
+      "action": "tap",
+      "target": "settings.row:Contatti e utenti Premium",
+      "warmup": false
+    },
+    {
+      "t": 6.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.3,
+      "action": "end"
+    }
+  ]
+}

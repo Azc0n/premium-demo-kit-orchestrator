@@ -1,0 +1,340 @@
+{
+  "_comment": "advanced_chat_management clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile/PromoDemoSeeder (+ contacts[].archived), PromoDemoMedia (sticker, photo), PromoDemoFolderTags (folders). Planner drafts in drafts/. The 13 + 5 duck-mascot avatars (NEEDED A3) are STAND-INS (decision D1: shoot with placeholders): App Store people for the family and rendered emoji-on-gradient JPEGs for the businesses and ducks, same file names as the drafts (assets/<name>.jpg) so the originals drop in. One text set (iOS's, typos fixed: D6); Mr.Sticky without a space (D5); 12-hour times (D7); Mom online everywhere (D8); four folders (D9); static avatars (D10); Family retimed below Donald (D11). Archived chats are dated yesterday so the archive row lists the newly archived chats first.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": false,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Pizza",
+    "Mr.Sticky",
+    "Shopping Assistant",
+    "Mom",
+    "Charlie",
+    "Martin Fleming",
+    "James Pond",
+    "Canard McDuck",
+    "Donald",
+    "Little Sister",
+    "Cousin Mary",
+    "Dad",
+    "Uncle Scrooge",
+    "Duck Tales",
+    "Bird News",
+    "Blackwing",
+    "Rubber Duckman",
+    "Platypus"
+  ],
+  "contacts": [
+    {
+      "firstName": "Pizza",
+      "avatarPath": "assets/reference/pizza.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:45 PM",
+          "text": "Your order is nearby! 🍕"
+        }
+      ]
+    },
+    {
+      "firstName": "Mr.Sticky",
+      "avatarPath": "assets/reference/mr-sticky.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-1.tgs",
+            "emoji": "😄"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Shopping Assistant",
+      "avatarPath": "assets/reference/shopping-assistant.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "3:30 PM",
+          "text": "Alright, see you at the Mall."
+        }
+      ]
+    },
+    {
+      "firstName": "Mom",
+      "avatarPath": "assets/reference/mom.jpg",
+      "isOnline": true,
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "read": false,
+          "time": "3:29 PM",
+          "text": "Don’t forget your lunchbox 😋"
+        }
+      ]
+    },
+    {
+      "firstName": "Charlie",
+      "avatarPath": "assets/reference/charlie.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "12:30 PM",
+          "text": "Nah, I know a better place."
+        }
+      ]
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Fleming",
+      "avatarPath": "assets/reference/martin-fleming.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:00 AM",
+          "text": "How many shrimps do you have to eat?"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "lastName": "Pond",
+      "avatarPath": "assets/reference/james-pond.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:45 AM",
+          "text": "",
+          "media": {
+            "type": "photo",
+            "path": "assets/photo.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Canard",
+      "lastName": "McDuck",
+      "avatarPath": "assets/reference/canard-mcduck.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 AM",
+          "text": "Lightning fast, just like Telegram!"
+        }
+      ]
+    },
+    {
+      "firstName": "Donald",
+      "avatarPath": "assets/donald.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:19 AM",
+          "text": "Quack."
+        }
+      ]
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "assets/reference/little-sister.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:15 AM",
+          "text": "Yay, you are awesome!"
+        }
+      ]
+    },
+    {
+      "firstName": "Cousin Mary",
+      "avatarPath": "assets/reference/cousin-mary.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:05 AM",
+          "text": "I saw a raccoon yesterday",
+          "media": {
+            "type": "photo",
+            "path": "assets/raccoon.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Dad",
+      "avatarPath": "assets/reference/dad.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "8:40 AM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-2.tgs",
+            "emoji": "🤔"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Uncle Scrooge",
+      "avatarPath": "assets/reference/uncle-scrooge.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:00 AM",
+          "text": "Have you seen my lucky coin?"
+        }
+      ]
+    },
+    {
+      "firstName": "Duck Tales",
+      "avatarPath": "assets/duck-tales.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "6:00 PM",
+          "text": "New episode tonight!",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Bird News",
+      "avatarPath": "assets/bird-news.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "5:00 PM",
+          "text": "Breaking: seeds on sale",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Blackwing",
+      "avatarPath": "assets/blackwing.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "4:00 PM",
+          "text": "I am the night.",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Rubber Duckman",
+      "avatarPath": "assets/rubber-duckman.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "3:00 PM",
+          "text": "Squeak",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Platypus",
+      "avatarPath": "assets/platypus.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "2:00 PM",
+          "text": "Perry here.",
+          "weekday": "Tue"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Family",
+      "chats": [
+        "Mom",
+        "Little Sister",
+        "Cousin Mary",
+        "Dad",
+        "Uncle Scrooge"
+      ]
+    },
+    {
+      "title": "Work",
+      "chats": [
+        "Shopping Assistant"
+      ]
+    },
+    {
+      "title": "Games",
+      "chats": [
+        "Donald"
+      ]
+    },
+    {
+      "title": "News",
+      "chats": [
+        "Bird News"
+      ]
+    }
+  ],
+  "traceVisualClock": true
+}

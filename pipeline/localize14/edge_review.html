@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Границы чата · Telegram Premium</title>
+<style>
+:root{color-scheme:dark;--accent:#a59aff;--muted:#a7acba;--panel:#1c202a}
+*{box-sizing:border-box}body{font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#101216;color:#f4f6fa;max-width:1640px;margin:auto;padding:clamp(14px,3.5vw,45px)}
+header,.step,.top,footer,.tools,figcaption,.frame{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{font-weight:600;color:#cbc7ff}a{text-decoration:none;color:#86d1ff}a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,3vw,46px);margin:.55em 0 0;line-height:1.1;letter-spacing:-.035em}
+p{margin:8px 0 22px;color:var(--muted)}
+select,button{background:var(--panel);border:1px solid #363b47;border-radius:11px;padding:10px 13px;font:inherit;font-weight:500;color:inherit;cursor:pointer;height:46px}
+select{min-width:0;text-overflow:ellipsis}button{padding:0 15px}
+button:hover,select:hover{background:#2e3241}button:disabled{opacity:.35;cursor:auto}
+#lang{flex:1}#point{flex:3}.top{margin:26px 0 14px;align-items:flex-end}.top h2{margin:0;font-size:21px}
+.frame{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.step{gap:6px}.step button{height:38px;min-width:48px;font-variant-numeric:tabular-nums}
+#tick{display:inline-block;min-width:100px;text-align:center;color:white;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}
+figcaption{padding:9px 0;font-weight:600}figcaption small{font-weight:400;color:var(--muted)}
+.after figcaption{color:#90e8cd}.crop{overflow:hidden;width:100%;background:#050507;line-height:0}
+img{display:block;width:100%;height:auto;transform:translateY(-33.33333%)}
+footer{flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid #303542}
+.mini{font-size:14px;max-width:850px;margin-top:19px}#player{font-weight:600}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.tools,.top{display:grid;gap:8px;grid-template-columns:1fr}.tools{grid-template-columns:1fr auto auto}#lang{grid-column:1/-1}#point{width:100%}.step{justify-content:center}header{font-size:14px}.frame{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><span>★ &nbsp; Telegram Premium</span><a href="../index.html">Все ролики ↗</a></header>
+<h1>Как сообщения проходят под панелями</h1>
+<p id="count"></p>
+<div class="tools">
+<select id="lang" aria-label="Язык"></select>
+<select id="point" aria-label="Сцена и участок"></select>
+<button id="prev" aria-label="Предыдущий участок">←</button>
+<button id="next" aria-label="Следующий участок">→</button>
+</div>
+<div class="top">
+<h2 id="label"></h2>
+<div class="frame">
+<span id="clock"></span>
+<div class="step">
+<button id="less" aria-label="Предыдущий кадр">−1</button>
+<b id="tick"></b>
+<button id="more" aria-label="Следующий кадр">+1</button>
+</div>
+</div>
+</div>
+<div class="grid">
+<figure><figcaption>До правки <small>Предыдущая сборка</small></figcaption>
+<div class="crop"><img id="before" alt="Участок кадра до правки"></div></figure>
+<figure class="after"><figcaption>Сейчас <small id="current"></small></figcaption>
+<div class="crop"><img id="after" alt="Тот же участок в текущей сборке"></div></figure>
+</div>
+<footer><a id="player">Посмотреть в ролике ↗</a>
+<a id="english">Сравнить с английским ↗</a><a id="pair">Сравнить iOS и Android ↗</a><a href="../verification.json">Отчёт проверки</a></footer>
+<p class="mini">В каждой паре показан один и тот же участок двух версий на одной и той же отметке времени. Стрелки ← и → переключают три соседних кадра. Сравнение охватывает выбранные моменты, включая переходы длительностью в несколько кадров. Номер кадра совпадает со счётчиком проигрывателя.</p>
+<script>
+const report=__REPORT__;
+const $=id=>document.getElementById(id), langs=$('lang'), points=$('point'), list=report.points;
+for (const [key,title] of Object.entries(report.languages))langs.add(new Option(title,key));
+list.forEach(([p,n,t,y,comment,title],i)=>points.add(new Option(p+' · '+title+' — '+comment,i)));
+const args=location.hash.slice(1).split('/');
+langs.value=Object.hasOwn(report.languages,args[0])?args[0]:'ru';
+points.selectedIndex=list[+args[1]]?+args[1]:0;
+$('count').textContent=Object.keys(report.languages).length+' языков · '+Object.keys(report.films).length+' роликов · 60 кадров/с';
+$('current').textContent='Review '+report.edition;
+let sub=0;
+function step(offset){
+ sub=Math.max(-1,Math.min(1,offset));
+ const i=points.selectedIndex, [platform,scene,frame,y,note,title]=list[i], now=frame+sub;
+ const file=report.films[[langs.value,platform,scene].join('/')];
+ $('label').textContent=note;
+ $('clock').textContent=platform+' · '+(now/60).toFixed(3).replace('.',',')+' с';
+ $('tick').textContent='Кадр '+(now+1);
+ $('less').disabled=sub===-1;
+ $('more').disabled=sub===1;
+ for(const k of ['before','after']){
+  const image=$(k);
+  image.parentNode.style.aspectRatio='780/'+Math.min(530,1170-y);
+  image.style.transform='translateY('+(-(sub+1)*100/3)+'%)';
+  const src='frames/'+langs.value+'-'+i+'-'+k+'.jpg';
+  if(image.getAttribute('src')!==src)image.src=src;
+ }
+ $('player').href='../'+file.file+'#t='+((now+.1)/60).toFixed(5);
+ const anchor='../index.html#'+langs.value+'/'+scene+'/';
+ $('pair').href=anchor+'pair/'+(now+1);
+ $('english').hidden=langs.value==='en';
+ $('english').href=anchor+platform.toLowerCase()+'/'+(now+1);
+ location.hash=langs.value+'/'+i;
+}
+function choose(direction){points.selectedIndex=(points.selectedIndex+direction+list.length)%list.length;step(0)}
+$('prev').onclick=()=>choose(-1);
+$('next').onclick=()=>choose(1);
+langs.onchange=points.onchange=()=>step(0);
+$('less').onclick=()=>step(sub-1);
+$('more').onclick=()=>step(sub+1);
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+  e.preventDefault();
+  step(sub+(e.key==='ArrowRight'?1:-1));
+ }
+});
+step(0);
+</script>
+</body></html>

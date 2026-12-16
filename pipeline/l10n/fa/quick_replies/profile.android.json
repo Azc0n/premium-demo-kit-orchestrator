@@ -1,0 +1,219 @@
+{
+  "appLanguage": "fa",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "سلام، ساعت کاری امروزتون چطوریه؟",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "همه‌روزه از ساعت ۱۱ صبح تا ۸ شب باز هستیم",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "می‌شه منو رو ببینم؟",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "این هم جدیدترین منوی ما",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "آیا لازم است میز رزرو کنم؟",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "این هم جدیدترین منوی ما",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "همه‌روزه از ساعت ۱۱ صبح تا ۸ شب باز هستیم"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "پیشنهاد ویژه این هفته نیوکی آل پومودورو با موزارلای تازه است، به قیمت $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "رزرو نداریم – میزها به ترتیب ورود ارائه می‌شوند."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "این‌ها پرطرفدارترین انتخاب‌های مشتریان ما هستند: تخم‌مرغ بندیکت، تست آووکادو و فلت وایت اختصاصی ما.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "اگر محدودیت غذایی یا حساسیت دارید، لطفاً به ما بگویید تا غذاهای مناسب را پیشنهاد دهیم."
+        },
+        {
+          "text": "بدون گلوتن: نیوکی، سالادها و سوپ روز ما می‌توانند بدون گلوتن تهیه شوند."
+        },
+        {
+          "text": "بدون لبنیات: سس پومودورو بدون موزارلا و شیر جو دوسر را برای هر قهوه‌ای بخواهید."
+        },
+        {
+          "text": "حساسیت به مغزها: پستو و گرانولا حاوی مغز هستند؛ بقیه غذاها بدون مغز تهیه می‌شوند."
+        },
+        {
+          "text": "وگان: تست آووکادو، کاسه عدس و سوپ گوجه‌فرنگی کاملاً وگان هستند."
+        },
+        {
+          "text": "تخم‌مرغ: تخم‌مرغ بندیکت، کاربونارا و تیرامیسو حاوی تخم‌مرغ هستند."
+        },
+        {
+          "text": "صدف و سخت‌پوستان: فقط پائیای جمعه شامل سخت‌پوستان است."
+        },
+        {
+          "text": "آشپزخانه ما کوچک است و امکان وجود ردپایی از مواد حساسیت‌زا هست – لطفاً به گارسون اطلاع دهید."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "پرداخت نقدی، کارت بانکی و پرداخت موبایلی می‌پذیریم. اگر رسید سفارش می‌خواهید به ما بگویید."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "بله، سرویس بیرون‌بر داریم! می‌توانید منو را اینجا ببینید و سفارشتان را بفرستید – حدود ۲۰ دقیقه دیگر آماده می‌شود."
+        },
+        {
+          "text": "این هم جدیدترین منوی ما",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "تحویل سفارش از پیشخوان است – فقط اسمتان را بگویید."
+        },
+        {
+          "text": "برای سفارش‌های بالای $20 تا شعاع ۲ کیلومتری ارسال هم داریم."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "نظر شما برای ما ارزشمند است! لطفاً تجربه‌تان را با ما در میان بگذارید یا بگویید چه چیزی را بهتر کنیم."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

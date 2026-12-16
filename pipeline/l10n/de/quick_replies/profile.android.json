@@ -1,0 +1,219 @@
+{
+  "appLanguage": "de",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Hi, wie sind heute eure Öffnungszeiten?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Wir haben täglich von 11 bis 20 Uhr geöffnet",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Darf ich die Karte sehen?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Hier ist unsere aktuelle Karte",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Muss ich reservieren?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Hier ist unsere aktuelle Karte",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Wir haben täglich von 11 bis 20 Uhr geöffnet"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Unser Wochengericht: Gnocchi al Pomodoro mit frischem Mozzarella für $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Wir nehmen keine Reservierungen an – freie Platzwahl nach Ankunft."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Die beliebtesten Klassiker unserer Gäste: Eggs Benedict, Avocado-Toast und unser hauseigener Flat White.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Falls Sie Allergien oder Unverträglichkeiten haben, sagen Sie uns gern Bescheid – wir empfehlen passende Gerichte."
+        },
+        {
+          "text": "Glutenfrei: Gnocchi, Salate und die Tagessuppe bereiten wir gern glutenfrei zu."
+        },
+        {
+          "text": "Milchfrei: Pomodoro-Soße ohne Mozzarella und Hafermilch für jeden Kaffee möglich."
+        },
+        {
+          "text": "Nussallergie: Pesto und Granola enthalten Nüsse; alles andere wird nussfrei zubereitet."
+        },
+        {
+          "text": "Vegan: Avocado-Toast, Linsen-Bowl und Tomatensuppe sind komplett vegan."
+        },
+        {
+          "text": "Eier: Eggs Benedict, Carbonara und Tiramisu enthalten Ei."
+        },
+        {
+          "text": "Schalentiere: Nur die Freitags-Paella enthält Schalentiere."
+        },
+        {
+          "text": "Unsere Küche ist klein, Spuren von Allergenen sind möglich – bitte geben Sie im Service Bescheid."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Wir akzeptieren Bargeld, EC-/Kreditkarten und mobiles Bezahlen. Sagen Sie gern Bescheid, wenn Sie eine Quittung brauchen."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Ja, auch zum Mitnehmen! Schauen Sie in unsere Karte und senden Sie uns Ihre Bestellung – in ca. 20 Minuten abholbereit."
+        },
+        {
+          "text": "Hier ist unsere aktuelle Karte",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Abholung am Tresen – einfach Ihren Namen nennen."
+        },
+        {
+          "text": "Wir liefern auch im Umkreis von 2 km ab $20 Bestellwert."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Ihr Feedback ist uns wichtig! Teilen Sie uns gern Ihre Erfahrung oder Verbesserungsvorschläge mit."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

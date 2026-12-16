@@ -1,0 +1,96 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "안녕!",
+          "read": true,
+          "time": "10:30:10 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "이번 주 토요일 저녁 7시에 생일 파티 하는데 꼭 와줬으면 좋겠어! 올 수 있으면 알려줘. 💃",
+          "read": true,
+          "time": "10:30:20 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": false,
+          "text": "초대해 줘서 고마워! 같이 축하할 생각에 벌써 설레. 토요일에 봐! 🥰",
+          "read": true,
+          "time": "10:30:30 PM",
+          "weekday": "Mon"
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-math-ios.jpg"
+      }
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "정말 고마워요! 따뜻한 축하 덕분에 행복한 한 해가 될 것 같아요.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "languageFile": "lang.xml"
+}

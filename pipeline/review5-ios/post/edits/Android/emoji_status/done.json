@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/emoji_status/out/emoji_status.android.en.cut.mov",
+  "taps": "android5/raw/clips/emoji_status/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

@@ -1,0 +1,226 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "이번 주에 저녁 같이 먹어요"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "무슨 요일이 좋아요?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "격식체",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "짧게",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "부족체",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "젠",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "성경체",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "회사체",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "목요일에는 수고에 매여 있으나, 금요일 해 질 녘에는 자유로워지리라. 아니면 토요일 해가 중천에 뜰 때 함께 떡을 떼자꾸나. 진실로 기록되었으되 \"마음의 즐거움은 양약이라\" 하였느니라.",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "목요일은 안 되고, 금요일 저녁 또는 토요일 오후 가능해요",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "목요일은 안 되고, 금요일 저녁 🌛 또는 토요일 오후 🌞 가능해요",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 18,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 31,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "일요일이랑 월요일도 시간 된다고 말했어야 했는데 – 그때가 쉬는 날이거든요. 어디로 가고 싶어요?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 0,
+            "length": 3,
+            "old": "일료일"
+          },
+          {
+            "type": "replace",
+            "offset": 14,
+            "length": 3,
+            "old": "됀다고"
+          },
+          {
+            "type": "replace",
+            "offset": 23,
+            "length": 3,
+            "old": "햇는데"
+          },
+          {
+            "type": "replace",
+            "offset": 29,
+            "length": 3,
+            "old": "그떼가"
+          },
+          {
+            "type": "replace",
+            "offset": 36,
+            "length": 5,
+            "old": "날이거등요"
+          },
+          {
+            "type": "replace",
+            "offset": 50,
+            "length": 3,
+            "old": "십어요"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

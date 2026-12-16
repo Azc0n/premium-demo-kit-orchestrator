@@ -1,0 +1,1759 @@
+{
+  "advanced_chat_management": {},
+  "business_bots": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        7
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -4.3,
+            "action": "command",
+            "name": "parkHeaderLottie",
+            "params": {
+              "frame": 0,
+              "prerender": true
+            },
+            "note": "the robot's frames rendered ahead off the main thread (its costly frame ~28 dropped a display frame when rendered during playback)"
+          },
+          {
+            "t": -0.6,
+            "action": "command",
+            "name": "parkHeaderLottie",
+            "params": {
+              "frame": 0
+            },
+            "note": "on frame 0 for t0"
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            }
+          },
+          {
+            "t": 0.033,
+            "action": "command",
+            "name": "restartHeaderLottie",
+            "params": {
+              "frame": 0,
+              "renderServer": true
+            },
+            "note": "the robot plays once (3.0 s), from just after the typing: the field's own update right at the type beat blocks the main thread ~40 ms, which froze a moving robot for one frame (f32 hold)",
+            "_stage2": "DECISIONS 39: the robot moves from f2 as the old one did — its prerendered frames played on the render server, so the field's 40 ms main-thread update at the typing beat no longer freezes it"
+          },
+          {
+            "t": 0.39,
+            "action": "type",
+            "target": "chatbots.field",
+            "text": "t.me/flowersbot24",
+            "rollIn": true,
+            "stagger": 0.015,
+            "params": {
+              "glyph": 0.22
+            },
+            "note": "the field's own query (0.4 s debounce) resolves from the cache"
+          },
+          {
+            "t": 1.458,
+            "action": "tap",
+            "target": "chatbots.add",
+            "note": "V5.1: aligned with REF (+0.16s vs -10f early)"
+          },
+          {
+            "t": 1.508,
+            "action": "open",
+            "screen": "chat",
+            "peer": "Daniel Copper",
+            "note": "the app's push"
+          },
+          {
+            "t": 2.52,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0
+            }
+          },
+          {
+            "t": 3.64,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 1
+            }
+          },
+          {
+            "t": 4.58,
+            "action": "tap",
+            "target": "chat.botPause",
+            "note": "STOP → START, 'bot paused'"
+          },
+          {
+            "t": 5.02,
+            "action": "type",
+            "target": "composer.input",
+            "text": "Of course! I can help.",
+            "rollIn": true,
+            "stagger": 0.016,
+            "params": {
+              "glyph": 0.165,
+              "blur": true,
+              "hintFadeLag": -1,
+              "hintFade": true
+            }
+          },
+          {
+            "t": 5.8,
+            "action": "tap",
+            "target": "composer.send"
+          },
+          {
+            "t": 5.99,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "params": {
+              "read": true,
+              "newest": true
+            },
+            "note": "V5.1: newest:true assigns Cloud ID above arrivals so sent bubble stays visible at bottom!"
+          },
+          {
+            "t": 6.373,
+            "action": "command",
+            "name": "parkHeaderLottie",
+            "params": {
+              "holdOnly": true
+            },
+            "note": "only the fresh screen's robot is held"
+          },
+          {
+            "t": 6.433,
+            "action": "command",
+            "name": "returnToStart",
+            "params": {
+              "fade": 0.305,
+              "drift": 4
+            },
+            "note": "Native navigation pop to Chatbots before the loop hold."
+          },
+          {
+            "t": 6.933,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 7.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "bouquet"
+        ],
+        "{project}/pipeline/assets/emoji/REACTIONS + INTERACTIVE 4/REACTIONS + INTERACTIVE/INTERACTIVE/💐 Bouquet (@serafuzzya)/1) Эмодзи 💐/💐.tgs"
+      ],
+      [
+        [
+          "contacts",
+          1,
+          "messages",
+          0,
+          "text"
+        ],
+        "Do you have water lilies? [💐](tg://emoji?name=bouquet)"
+      ],
+      [
+        [
+          "arrivals",
+          0,
+          "text"
+        ],
+        "Here are two options."
+      ],
+      [
+        [
+          "arrivals",
+          1,
+          "text"
+        ],
+        "Can I talk to a florist?"
+      ]
+    ]
+  },
+  "business_intro": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        6
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -1.0,
+            "action": "command",
+            "name": "playGreetingSticker",
+            "params": {
+              "frame": 120
+            },
+            "note": "Open and close on the striped bags before the yellow bag appears."
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            }
+          },
+          {
+            "t": 0.5,
+            "action": "command",
+            "name": "cardPop",
+            "params": {
+              "scale": 1.105,
+              "up": 0.322,
+              "hold": 0.073,
+              "down": 0.478
+            }
+          },
+          {
+            "t": 1.891,
+            "action": "command",
+            "name": "switchChat",
+            "params": {
+              "peer": "Pizzeria Napoli",
+              "fade": 0.721,
+              "style": "lines"
+            },
+            "note": "Sweep the live text in reading order, then hand off to the new sticker.",
+            "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+          },
+          {
+            "t": 4.9167,
+            "action": "command",
+            "name": "switchChat",
+            "params": {
+              "peer": "Caitlyn's Closet",
+              "fade": 0.721,
+              "style": "lines"
+            },
+            "note": "Sweep the live text in reading order, then hand off to the new sticker.",
+            "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+          },
+          {
+            "t": 5.1667,
+            "action": "command",
+            "name": "playGreetingSticker",
+            "params": {
+              "frame": 120
+            },
+            "note": "Open and close on the striped bags before the yellow bag appears."
+          },
+          {
+            "t": 5.95,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 6.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "businessIntro",
+          "text"
+        ],
+        "Shop vintage designer clothes\nonline or in Brooklyn."
+      ],
+      [
+        [
+          "contacts",
+          1,
+          "businessIntro",
+          "text"
+        ],
+        "Order a fresh pizza for\ndelivery or pickup."
+      ]
+    ]
+  },
+  "business_links": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        8.75
+      ],
+      [
+        [
+          "beats",
+          5,
+          "text"
+        ],
+        "Any seats to Mars?"
+      ],
+      [
+        [
+          "beats",
+          5,
+          "stagger"
+        ],
+        0.031
+      ],
+      [
+        [
+          "beats",
+          6,
+          "t"
+        ],
+        3.2
+      ],
+      [
+        [
+          "beats",
+          7,
+          "t"
+        ],
+        3.25
+      ],
+      [
+        [
+          "beats",
+          8,
+          "t"
+        ],
+        3.45
+      ],
+      [
+        [
+          "beats",
+          9,
+          "t"
+        ],
+        5.657
+      ],
+      [
+        [
+          "beats",
+          10,
+          "t"
+        ],
+        5.668
+      ],
+      [
+        [
+          "beats",
+          11,
+          "t"
+        ],
+        6.7
+      ],
+      [
+        [
+          "beats",
+          12,
+          "t"
+        ],
+        7.0
+      ],
+      [
+        [
+          "beats",
+          13,
+          "t"
+        ],
+        7.43
+      ],
+      [
+        [
+          "beats",
+          13,
+          "params",
+          "text"
+        ],
+        "Two seats left 🚀"
+      ],
+      [
+        [
+          "beats",
+          14,
+          "t"
+        ],
+        8.07
+      ],
+      [
+        [
+          "beats",
+          15,
+          "t"
+        ],
+        8.257
+      ],
+      [
+        [
+          "beats",
+          16,
+          "t"
+        ],
+        8.7
+      ],
+      [
+        [
+          "beats",
+          17,
+          "t"
+        ],
+        8.75
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "businessLinksDemo",
+          "resolve",
+          "HFyrJH87434",
+          "message"
+        ],
+        "Any seats to Mars?"
+      ]
+    ]
+  },
+  "effects": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        12.5
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -1.65,
+            "action": "command",
+            "name": "keyboardInCrop",
+            "params": {},
+            "hidden": true
+          },
+          {
+            "t": -1.2,
+            "action": "type",
+            "text": "Happy birthday! Have an amazing day!",
+            "rollIn": false,
+            "stagger": 0,
+            "hidden": true,
+            "note": "the draft at t0 (set at once, no focus)"
+          },
+          {
+            "t": -0.9,
+            "action": "command",
+            "name": "prerenderEffects",
+            "hidden": true,
+            "note": "stage 2 (DECISIONS 46, 'no dropped frames'): message effects play from prerendered frames on the render server; the warm-up pass's first play of each effect renders them (the simulator's renderer dropped a frame every ~10 frames during the strawberry effect)"
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "start"
+            }
+          },
+          {
+            "t": 0.65,
+            "action": "longPress",
+            "target": "composer.send",
+            "hold": 0.45
+          },
+          {
+            "t": 1.8,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "menu"
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.1,
+            "action": "tap",
+            "target": "reactions.expand"
+          },
+          {
+            "t": 2.82,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "picker"
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.93,
+            "action": "scroll",
+            "target": "effectPicker",
+            "by": 396,
+            "duration": 0.75,
+            "hidden": true,
+            "params": {
+              "revealCurve": true
+            }
+          },
+          {
+            "t": 3.73,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "stickers"
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.16,
+            "action": "tap",
+            "target": "effectPicker.sticker[7]"
+          },
+          {
+            "t": 6.12,
+            "action": "tap",
+            "target": "sendMenu.send"
+          },
+          {
+            "t": 6.23,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "hidden": true
+          },
+          {
+            "t": 8.58,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0,
+              "after": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.316667,
+            "action": "command",
+            "name": "clearChat",
+            "params": {
+              "dust": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.75,
+            "action": "type",
+            "text": "Happy birthday! Have an amazing day!",
+            "rollIn": true,
+            "stagger": 0.011,
+            "hidden": true,
+            "params": {
+              "glyph": 0.2,
+              "blur": true,
+              "hintFade": true,
+              "hintFadeLag": -1.8
+            }
+          },
+          {
+            "t": 12.45,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "arrivals",
+          0,
+          "text"
+        ],
+        "Thank you! Can’t wait to see you!"
+      ]
+    ]
+  },
+  "faster_download": {},
+  "folder_tags": {},
+  "last_seen/A": {},
+  "last_seen/B": {
+    "profile.json": [
+      [
+        [
+          "reportDemo",
+          "reactionPack"
+        ],
+        "{project}/pipeline/clips/last_seen/reactions"
+      ]
+    ]
+  },
+  "message_privacy/C": {
+    "script.json": [
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.0,
+            "action": "command",
+            "name": "setRequirement",
+            "params": {
+              "peer": "Alice",
+              "premium": false,
+              "stars": 100
+            },
+            "hidden": true,
+            "note": "behind the settings face: Alice charges 100 Stars"
+          },
+          {
+            "t": 6.4,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "faceC"
+            },
+            "hidden": true
+          },
+          {
+            "t": 8.8,
+            "action": "type",
+            "text": "I love your channel!",
+            "rollIn": true,
+            "stagger": 0.01,
+            "note": "f540: no keyboard, the send button with the price",
+            "staggerNote": "the old clip rolls a message in within ~0.4 s (2026-11-06; 0.042 left the text rolling in at Send)",
+            "_stage2": "DECISIONS 50: typing ends before Send (last glyph ≈ 9.55 s, the send tap 9.733 s; the alert opened over a half-typed text)",
+            "params": {
+              "glyph": 0.245,
+              "blur": true
+            }
+          },
+          {
+            "t": 9.733,
+            "action": "tap",
+            "target": "composer.send",
+            "note": "f584: Confirm Payment + the balance"
+          },
+          {
+            "t": 11.233,
+            "action": "tap",
+            "target": "alert.button:Pay for 1 Message",
+            "note": "f674: paid, the bubble"
+          },
+          {
+            "t": 11.45,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "hidden": true,
+            "params": {
+              "read": true
+            },
+            "_stage2": "DECISIONS 50: ✓✓ (read) — the bubbles kept one ✓ after Alice replied"
+          },
+          {
+            "t": 11.767,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0,
+              "now": true
+            },
+            "hidden": true,
+            "note": "Thanks so much"
+          },
+          {
+            "t": 11.867,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 1,
+              "now": true
+            },
+            "hidden": true,
+            "note": "the sticker"
+          },
+          {
+            "t": 16.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 17.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  },
+  "message_privacy/S": {
+    "script.json": [
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.74,
+            "action": "tap",
+            "target": "settings.row:Charge for Messages",
+            "note": "f239: Charge for Messages, the price slider (750 Stars) and Remove Fee appear"
+          },
+          {
+            "t": 2.22,
+            "action": "drag",
+            "from": "settings.slider",
+            "to": "settings.sliderValue:100",
+            "duration": 0.517,
+            "easing": "easeInOut",
+            "note": "f300-331: the slider to 100 Stars"
+          },
+          {
+            "t": 6.5,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 7.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  },
+  "message_privacy_legacy/A": {},
+  "message_privacy_legacy/B": {},
+  "more_upload": {},
+  "no_ads": {},
+  "pm_noforwards": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        11.4
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 129,
+              "rate": 0.935672514619883,
+              "period": 684,
+              "renderServer": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.35,
+            "action": "tap",
+            "target": "nav.title",
+            "note": "V5: retimed +0.30s to align with REF"
+          },
+          {
+            "t": 1.433333,
+            "action": "tap",
+            "target": "profile.action:more"
+          },
+          {
+            "t": 2.9,
+            "action": "tap",
+            "target": "contextMenu.item:Disable Sharing"
+          },
+          {
+            "t": 4.883333,
+            "action": "tap",
+            "target": "sheet.button:Disable Sharing"
+          },
+          {
+            "t": 5.85,
+            "action": "command",
+            "name": "contextMenuShowsRestrictedItemsOnce",
+            "hidden": true,
+            "note": "the next message menu is built as if sharing were still enabled"
+          },
+          {
+            "t": 6.416667,
+            "action": "longPress",
+            "target": "chat.message[3]",
+            "hold": 0.75
+          },
+          {
+            "t": 7.466667,
+            "action": "command",
+            "name": "redHighlight",
+            "params": {
+              "items": "Copy,Forward,Share,Save Image"
+            },
+            "hidden": true
+          },
+          {
+            "t": 8.3,
+            "action": "command",
+            "name": "removeRestrictedItems",
+            "params": {
+              "items": "Copy,Forward,Share,Save Image",
+              "speed": 1.64,
+              "hideAfterFrames": 3,
+              "collapseDelay": 0.195,
+              "tipDelay": 0.0
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.866667,
+            "action": "command",
+            "name": "dismissOverlays",
+            "hidden": true
+          },
+          {
+            "t": 10.55,
+            "action": "command",
+            "name": "resetNoForwards",
+            "hidden": true,
+            "params": {
+              "showMessages": true
+            },
+            "note": "under the composited scene: delete the service pill, clear the flags, re-scroll to the bottom, sticker at frame 0"
+          },
+          {
+            "t": 11.9,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  },
+  "profile_badge": {},
+  "quick_replies": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        7
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "emoji",
+              "frame": 140
+            },
+            "hidden": true,
+            "_stage2": "DECISIONS 40 + 6: the 👋 waves the whole clip — driven one frame per display tick (wave.tgs: 180 frames at 60 fps, waves over 0-117, rests 118-179); phase 170 at t0 (at rest across the seam: the loop's last frame is a copy of the first): waves f10-f127 (the expanded panel covers it from ~f118), again f190-f307 (the collapse reveals it ~f185), rests while the send scrolls it away — as the old clip"
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            }
+          },
+          {
+            "t": 0.68,
+            "action": "type",
+            "target": "composer.input",
+            "text": "/",
+            "rollIn": true,
+            "stagger": 0.0,
+            "note": "the '/' rolls in (set plainly, it is drawn one frame before the panel starts moving: a still frame)",
+            "params": {
+              "glyph": 0.21,
+              "blur": true,
+              "hintFadeLag": -1
+            }
+          },
+          {
+            "t": 1.63,
+            "action": "type",
+            "target": "composer.input",
+            "text": "sp",
+            "rollIn": true,
+            "stagger": 0.15,
+            "params": {
+              "append": true,
+              "filterOnce": true,
+              "glyph": 0.157,
+              "blur": true
+            },
+            "note": "Leave the slash in place, reveal the shortcut name, then filter the list once."
+          },
+          {
+            "t": 3.38,
+            "action": "tap",
+            "target": "quickReplies.row:/special",
+            "note": "Tap the specials row after the panel settles."
+          },
+          {
+            "t": 5.0,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "emoji",
+              "frame": 50
+            },
+            "hidden": true,
+            "note": "off screen (the photo send has scrolled it far up): (50 + 120) mod 180 = 170 at 10.0 = t0's phase; the reset slide brings it in at rest (phases 145-169), it starts waving 10 frames after the seam"
+          },
+          {
+            "t": 6.18,
+            "action": "command",
+            "name": "slideReset",
+            "params": {
+              "duration": 0.66,
+              "distance": 510
+            },
+            "note": "Return within the list, then hold without a cut before the next loop."
+          },
+          {
+            "t": 6.95,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 7.0,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          5,
+          "text"
+        ],
+        "Do you have any specials?"
+      ],
+      [
+        [
+          "quickReplies",
+          2,
+          "messages",
+          0,
+          "text"
+        ],
+        "This week’s special is gnocchi with fresh mozzarella for $16.50."
+      ]
+    ]
+  },
+  "rich_formatting": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        11
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "type",
+            "target": "composer.input",
+            "text": "",
+            "rollIn": false,
+            "hidden": true,
+            "note": "an empty composer (a draft left by an aborted pass); keeps its target so no placeholder fade is armed for it"
+          },
+          {
+            "t": 0.1,
+            "action": "command",
+            "name": "richEditorArmPhoto",
+            "params": {
+              "photo": 0
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.15,
+            "action": "command",
+            "name": "richEditorArmTable",
+            "params": {
+              "blocks": [
+                6
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.567,
+            "action": "type",
+            "text": "Exploring the United Arab Emirates 🇦🇪\n\nFrom futuristic skylines to ancient desert settlements, the United Arab Emirates offers travelers an incredible blend of modern luxury, rich culture and breathtaking landscapes.",
+            "rollIn": true,
+            "stagger": 0.000885,
+            "note": "Reveal the whole draft as the panel opens. Keep the flag with the heading and leave an empty line before the lead.",
+            "params": {
+              "glyph": 0.174,
+              "blur": true,
+              "hintFade": true,
+              "hintFadeLag": -2.5,
+              "growLines": false
+            }
+          },
+          {
+            "t": 0.8166666666666667,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "emoji": "reveal-pencil",
+              "target": "composer.expand",
+              "size": 174,
+              "directTGS": "{project}/pipeline/review5-ios/clips/rich_formatting/extra/writing-hand-effect.tgs",
+              "mirror": false
+            },
+            "hidden": true,
+            "note": "Play the original Telegram writing effect at 60 fps around the composer button."
+          },
+          {
+            "t": 1.6,
+            "action": "command",
+            "name": "richEditorAnimate",
+            "params": {
+              "italicBlock": 2,
+              "photoImage": "../assets/review/dubai.jpg",
+              "photoDuration": 0.55,
+              "fade": 0.3
+            },
+            "hidden": true,
+            "note": "stage 2 (DECISIONS 55): arms the italic lead for the Heading step, decodes the flight's picture (the same JPEG the profile seeds), installs the photo flight / table fade"
+          },
+          {
+            "t": 1.983,
+            "action": "tap",
+            "target": "composer.expand",
+            "note": "the article editor opens"
+          },
+          {
+            "t": 2.43,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "release": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.5,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "titleEnd"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.033,
+            "action": "tap",
+            "target": "editor.toolbar:add"
+          },
+          {
+            "t": 3.983,
+            "action": "tap",
+            "target": "contextMenu.item:Heading"
+          },
+          {
+            "t": 4.35,
+            "action": "tap",
+            "target": "contextMenu.item:Heading 1",
+            "note": "the title becomes the H1 and (stage 2) the lead paragraph italic, in the same frame (f267)"
+          },
+          {
+            "t": 4.95,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.983,
+            "action": "tap",
+            "target": "editor.toolbar:attach",
+            "note": "the armed photo, no attachment menu; stage 2: it flies out of the paperclip into its block (f305-f341), no caret reveal jump"
+          },
+          {
+            "t": 5.083,
+            "action": "command",
+            "name": "richEditorScroll",
+            "params": {
+              "from": 5.083,
+              "until": 8.53,
+              "curve": [
+                0.31,
+                0.01,
+                0.563,
+                1.0
+              ],
+              "endOffset": 747.0,
+              "finalAt": 6.9
+            },
+            "hidden": true,
+            "note": "stage 2: one scroll from the photo to Send (old clip f301-f720: cubic-bezier fit of its per-frame shifts, rms 0.003); the take scrolls to the end the warm-up measured, endOffset (the stage-1 log's end) only without a warm-up"
+          },
+          {
+            "t": 5.51,
+            "action": "command",
+            "name": "richEditorReveal",
+            "params": {
+              "blocks": [
+                3,
+                4,
+                5
+              ],
+              "atEnd": true,
+              "stagger": 0.098,
+              "fade": 0.255
+            },
+            "hidden": true,
+            "note": "V5: delayed Dubai reveal cleanly before table pop"
+          },
+          {
+            "t": 5.96,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.0,
+            "action": "tap",
+            "target": "editor.toolbar:table",
+            "note": "V5: radial spring pop from table toolbar button"
+          },
+          {
+            "t": 6.61,
+            "action": "command",
+            "name": "richEditorReveal",
+            "params": {
+              "blocks": [
+                7,
+                8
+              ],
+              "atEnd": true,
+              "stagger": 0.146,
+              "fade": 0.285
+            },
+            "hidden": true,
+            "note": "'Things to Do' then its list"
+          },
+          {
+            "t": 8.983,
+            "action": "tap",
+            "target": "editor.send",
+            "note": "the ring; the send is the command (a synthetic touch does not reach the glass button); swallowed: the editor closes, the composer empties",
+            "touch": false
+          },
+          {
+            "t": 8.983,
+            "action": "command",
+            "name": "richEditorSend",
+            "hidden": true
+          },
+          {
+            "t": 10.8,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.6,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "reportDemo",
+          "reactionPack"
+        ],
+        "{project}/pipeline/clips/rich_formatting/assets/reactions"
+      ]
+    ]
+  },
+  "todo": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        8.7
+      ],
+      [
+        [
+          "dustSpeed"
+        ],
+        2.0
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            }
+          },
+          {
+            "t": 0.425,
+            "action": "tap",
+            "target": "composer.attach",
+            "note": "#31: the sheet comes up"
+          },
+          {
+            "t": 1.317,
+            "action": "tap",
+            "target": "sheet.button:Checklist",
+            "note": "#79: the gallery turns into New Checklist"
+          },
+          {
+            "t": 1.85,
+            "action": "type",
+            "target": "todo.title",
+            "text": "Surprise Party",
+            "rollIn": true,
+            "stagger": 0.031,
+            "note": "V5: earlier typing kills 15f dead lag"
+          },
+          {
+            "t": 2.35,
+            "action": "type",
+            "target": "todo.item[0]",
+            "text": "[🎂](tg://emoji?name=cake) Cake",
+            "rollIn": true,
+            "stagger": 0.018,
+            "params": {
+              "glyph": 0.3
+            }
+          },
+          {
+            "t": 2.6,
+            "action": "type",
+            "target": "todo.item[1]",
+            "text": "[🍿](tg://emoji?name=popcorn) Snacks",
+            "rollIn": true,
+            "stagger": 0.018,
+            "params": {
+              "glyph": 0.3
+            }
+          },
+          {
+            "t": 2.85,
+            "action": "type",
+            "target": "todo.item[2]",
+            "text": "[🪩](tg://emoji?name=disco) Music",
+            "rollIn": true,
+            "stagger": 0.018,
+            "params": {
+              "glyph": 0.3
+            }
+          },
+          {
+            "t": 3.65,
+            "action": "tap",
+            "target": "todo.done",
+            "note": "V5.1: shifted -0.10s to eliminate f241 hold and close +6f lag"
+          },
+          {
+            "t": 3.93,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "params": {
+              "read": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 5,
+            "action": "command",
+            "name": "remoteTodoCompletion",
+            "params": {
+              "itemId": 1,
+              "by": "Alice"
+            },
+            "hidden": true,
+            "note": "#330"
+          },
+          {
+            "t": 5.5,
+            "action": "command",
+            "name": "remoteTodoCompletion",
+            "params": {
+              "itemId": 2,
+              "by": "Martin Lee"
+            },
+            "hidden": true,
+            "note": "#360"
+          },
+          {
+            "t": 6,
+            "action": "command",
+            "name": "remoteTodoCompletion",
+            "params": {
+              "itemId": 3,
+              "by": "Patrick Brown"
+            },
+            "hidden": true,
+            "note": "#390"
+          },
+          {
+            "t": 6.7,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 64
+            },
+            "hidden": true,
+            "note": "off screen: phase (28 + 108) mod 106 = 30 at 10.0, as at t0",
+            "_stage2": "row 6: F = (30 - round((9.983 - 8.2) x 60) + 2) mod 106 = 31 (the +2: the take's measured end lag) — the captured f599 shows f0's pose, so the forced seam copy holds one frame and skips none (28 skipped 3 phases)"
+          },
+          {
+            "t": 7.328,
+            "action": "command",
+            "name": "freezeHistory",
+            "hidden": true,
+            "note": "V5: aligned dust hold with REF"
+          },
+          {
+            "t": 7.426,
+            "action": "command",
+            "name": "clearChat",
+            "params": {
+              "dust": true
+            },
+            "hidden": true,
+            "note": "≈#502 (old #541): dust (2x faster: the app's grains live 2.1 s), the history slides back; clear before the loop point",
+            "_stage2": "DECISIONS 41: the dust starts ~f541 (old f541; was f505): the deletion + the pills' dust snapshots (83 ms with their plates drawn) put the start ~6 frames after the beat (take td_ios_s2_1: beat 8.933 -> dust f546); at dustSpeed 3 the cloud clears by ~f588 (old: last trace f592)"
+          },
+          {
+            "t": 8.68,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 9.2,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  },
+  "translations": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        6.5
+      ],
+      [
+        [
+          "start",
+          "peer"
+        ],
+        "旅行讨论：中国"
+      ],
+      [
+        [
+          "start",
+          "scroll"
+        ],
+        "bottom"
+      ],
+      [
+        [
+          "warmup"
+        ],
+        false
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 1.0,
+            "action": "tap",
+            "target": "chat.translateBar",
+            "warmup": false,
+            "note": "f90: Translate to English"
+          },
+          {
+            "t": 5.26,
+            "action": "command",
+            "name": "resetTranslation",
+            "hidden": true,
+            "params": {
+              "peer": "旅行讨论：中国"
+            }
+          },
+          {
+            "t": 6.48,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.9,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  },
+  "wallpapers": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        12.4
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 156,
+              "rate": 1.0026954177897573,
+              "period": 742,
+              "renderServer": true
+            },
+            "hidden": true,
+            "_stage2": "row 6 / DECISIONS 56 (no triple exposure): the 😂 (profile: assets/lol-186.tgs = lol.tgs retimed to 186 frames) from prerendered frames on the render server, one table of N-2 = 928 clip frames holding 5 loops (rate 930/928 >= 1: no sticker frame repeats, 2 skipped over the clip). Armed at clip frame -30: key 0 = (156 + round(30 x 1.00216)) mod 186 = frame 0 (185 if the beat ticks one frame late): both in the tears-full window (185, 0-5). f929 shows key 928 = key 0; the step f928 -> f929 is an ordinary +1."
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true,
+            "note": "stage 3: the 🇫🇷 / 😋 inline emoji from frame 0 at -0.5 s (f0 shows frame 30)"
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "applyForBothLock",
+            "params": {
+              "lock": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "followChatWallpaper",
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "wallpapersSetup",
+            "params": {
+              "deferUpload": true,
+              "uploadDuration": 0.485,
+              "holdUploadingWallpaper": true,
+              "prerenderEffect": "❤️‍🔥"
+            },
+            "hidden": true,
+            "_stage2": "OfflineDemoWallpapersStage2.swift: the Apply tap closes the preview at once and parks the upload (startWallpaperUpload starts it); 0 → 100 % in 0.65 s (the old clip: ~13 % at f674 → 100 % at f713); the chat keeps its wallpaper until 100 %; the ❤️‍🔥 effect frames rendered off the main thread during the warm-up."
+          },
+          {
+            "t": 0.82,
+            "action": "tap",
+            "target": "nav.title",
+            "note": "V5: pulled -0.18s earlier to align with REF"
+          },
+          {
+            "t": 1.533333,
+            "action": "tap",
+            "target": "profile.action:More"
+          },
+          {
+            "t": 2.483333,
+            "action": "tap",
+            "target": "contextMenu.item:Change Wallpaper"
+          },
+          {
+            "t": 3.45,
+            "action": "tap",
+            "target": "sheet.button:Choose Wallpaper from Photos"
+          },
+          {
+            "t": 4.1,
+            "action": "tap",
+            "x": 201,
+            "y": 455
+          },
+          {
+            "t": 5.166667,
+            "action": "tap",
+            "x": 364,
+            "y": 102
+          },
+          {
+            "t": 5.5,
+            "action": "drag",
+            "from": {
+              "x": 298,
+              "y": 442
+            },
+            "to": {
+              "x": 218,
+              "y": 442
+            },
+            "duration": 0.85
+          },
+          {
+            "t": 6.15,
+            "action": "command",
+            "name": "applyForBothLock",
+            "params": {
+              "lock": false
+            },
+            "hidden": true
+          },
+          {
+            "t": 7.55,
+            "action": "tap",
+            "x": 201,
+            "y": 567
+          },
+          {
+            "t": 8.233333,
+            "action": "command",
+            "name": "startWallpaperUpload",
+            "hidden": true
+          },
+          {
+            "t": 8.9,
+            "action": "command",
+            "name": "setPresence",
+            "params": {
+              "peer": "Alicia",
+              "state": "online"
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.183333,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0,
+              "now": true,
+              "unseen": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.283333,
+            "action": "command",
+            "name": "playEmojiEffect",
+            "params": {
+              "emoji": "❤️‍🔥",
+              "fadeAt": 11.35,
+              "fade": 0.24
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.616667,
+            "action": "command",
+            "name": "resetWallpaperChat",
+            "params": {
+              "peer": "Alicia"
+            },
+            "hidden": true,
+            "_stage2": "was 15.18: the app's deletion + scroll back + 0.3 s wallpaper cross-fade need ~32 frames to rest (stage-1 take: still moving at f929, 93 % of the scroll 17 frames after the start); from f891 they rest by ~f924 and f929 equals f0 without a dissolve"
+          },
+          {
+            "t": 11.8,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true,
+            "warmup": false
+          },
+          {
+            "action": "command",
+            "hidden": true,
+            "t": 11.8,
+            "name": "restoreStatusBar",
+            "params": {}
+          },
+          {
+            "t": 12.35,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.9,
+            "action": "end"
+          }
+        ]
+      ]
+    ]
+  }
+}

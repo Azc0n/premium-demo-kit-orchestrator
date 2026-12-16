@@ -1,0 +1,169 @@
+{
+  "feature": "faster_download",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Garth Yates",
+    "scroll": "message:11:121"
+  },
+  "usefulHeight": 662,
+  "stillBackground": true,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": false,
+  "_options": "iOS take (Android: ../script.json). As Android; bubbleZoom is a command on iOS; message indices count the loaded history from the newest (chat.historyMessage[n]). Re-take 2026-11-08: no warm-up (the take after the warm-up reset lost PDF#1: the reset re-stores the scripted-file messages, whose late history updates move the list).",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 0,
+        "rate": 1.003717472118959
+      },
+      "hidden": true,
+      "note": "both stickers on one clock: three loops (540 sticker frames) over 538 clip frames — the normaliser maps f0 from a fresh capture and the rest one capture behind, so f539 shows the phase of f538 = f0's (take fd_ios_s2_1 at 540/539: seam 1.98/255)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.633,
+      "action": "tap",
+      "target": "chat.historyMessage[11].fileButton",
+      "note": "f38: ZIP#1's download button"
+    },
+    {
+      "t": 0.683,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 11,
+        "scale": 1.16,
+        "duration": 0.27
+      },
+      "hidden": true,
+      "note": "f41-57"
+    },
+    {
+      "t": 2.0,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 11,
+        "scale": 1.0,
+        "duration": 0.22
+      },
+      "hidden": true,
+      "note": "f120-133"
+    },
+    {
+      "t": 2.685,
+      "action": "tap",
+      "target": "chat.historyMessage[7].fileButton",
+      "note": "The PDF stays within the frame, so the first tap and second do not require an intermediate scroll."
+    },
+    {
+      "t": 2.765,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 7,
+        "scale": 1.185,
+        "duration": 0.27
+      },
+      "hidden": true,
+      "note": "f165-181"
+    },
+    {
+      "t": 4.02,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 7,
+        "scale": 1.0,
+        "duration": 0.28
+      },
+      "hidden": true,
+      "note": "f241-258"
+    },
+    {
+      "t": 4.312,
+      "action": "scroll",
+      "target": "chat",
+      "by": 190,
+      "duration": 0.45,
+      "easing": "easeInOut",
+      "hidden": true,
+      "note": "Keep both simultaneous counters in view until the ZIP reaches 3.9 GB. Center the video below the racer and PDF before the final tap."
+    },
+    {
+      "t": 5.1,
+      "action": "tap",
+      "target": "chat.historyMessage[6].mediaButton",
+      "note": "f306: the video chip (D3)"
+    },
+    {
+      "t": 5.1,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 6,
+        "scale": 1.115,
+        "duration": 0.2
+      },
+      "hidden": true,
+      "note": "Expand the video from the leading top corner and keep the PDF above it."
+    },
+    {
+      "t": 7.75,
+      "action": "command",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 6,
+        "scale": 1.0,
+        "duration": 0.3
+      },
+      "hidden": true,
+      "note": "f465-483 (the shrink starts at 2.9 GB)"
+    },
+    {
+      "t": 8.322,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 6,
+        "topOffset": -132.0
+      },
+      "duration": 0.412,
+      "easing": "easeInOut",
+      "hidden": true,
+      "note": "Track the video until its 253 pt height leaves the next ZIP at y=121 pt. The ZIP itself starts just outside the measured viewport."
+    },
+    {
+      "t": 9.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.5,
+      "action": "end"
+    }
+  ],
+  "hidePagedown": true,
+  "_stage2": "The first two counters remain fully visible until the shared handoff to the video at frame 266.",
+  "maxFrameRate": 60
+}

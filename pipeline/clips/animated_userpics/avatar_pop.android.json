@@ -1,0 +1,31 @@
+{
+  "video": "assets/skye-avatar-60fps.mp4",
+  "pops": [
+    {
+      "start": 18,
+      "peak_start": 36,
+      "peak_end": 80,
+      "end": 94,
+      "x_pt": 37.0,
+      "y_pt": 376.7,
+      "peak_x_pt": 76.0,
+      "peak_y_pt": 376.7,
+      "r_small_pt": 27.0,
+      "r_big_pt": 66.0,
+      "video_offset_frames": 30
+    },
+    {
+      "start": 168,
+      "peak_start": 186,
+      "peak_end": 240,
+      "end": 254,
+      "x_pt": 81.0,
+      "y_pt": 80.0,
+      "peak_x_pt": 116.0,
+      "peak_y_pt": 112.0,
+      "r_small_pt": 21.0,
+      "r_big_pt": 58.0,
+      "video_offset_frames": 30
+    }
+  ]
+}

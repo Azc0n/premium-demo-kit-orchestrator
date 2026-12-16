@@ -1,0 +1,70 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "ru",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "PrivacyControlActivity",
+      "rulesType": 10
+    }
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Take S of message_privacy (the owner's Privacy > Messages; plan §3.0): clip time; its frames 0-59, 211-389 and frame 0 again at the end are used by finish_clip.py compose (cube rotations to and from take C).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.467,
+      "action": "tap",
+      "target": "settings.row:@PrivacyMessagesContactsAndPremium",
+      "note": "f28: row 2 selected",
+      "params": {
+        "click": true
+      }
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "settings.row:@PrivateMessagesChargePrice",
+      "note": "f239: Charge for Messages, the price slider (750 Stars) and Remove Fee appear",
+      "params": {
+        "click": true
+      }
+    },
+    {
+      "t": 5.0,
+      "action": "drag",
+      "from": "settings.slider",
+      "to": "settings.sliderValue:100",
+      "duration": 0.517,
+      "easing": "easeInOutQuad",
+      "note": "f300-331: the slider to 100 Stars",
+      "slop": false
+    },
+    {
+      "t": 6.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ]
+}

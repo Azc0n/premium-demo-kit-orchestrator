@@ -1,0 +1,126 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "datePillToday": true,
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/blossom-original.tgs",
+    "coral": "assets/tulip-original.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/reference/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/reference/daniel.jpg",
+      "contact": false,
+      "isOnline": true,
+      "outgoingRead": true,
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Hi, I need a flower bouquet for my girlfriend Ariel. [🌸](tg://emoji?name=jellyfish)\n\nI guess she likes water lilies, kelp and corals [🌷](tg://emoji?name=coral)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Daniel Copper"
+  ],
+  "bots": {
+    "search": [
+      "Flower Bot"
+    ],
+    "robotSet": {
+      "name": "tg_superplaceholders_android_2",
+      "path": "assets/robot.tgs",
+      "emoji": "🤖🏝️"
+    },
+    "searchDelay": 0.067,
+    "searchPlaceholder": false,
+    "selectDelay": 0.5,
+    "headerAttach": false,
+    "hintFadeLag": 0
+  },
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "Here you go! Is there something else she might like?",
+      "photos": [
+        "assets/reference/album1-a.jpg",
+        "assets/reference/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "She did mention that she likes fireworks once…"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "These bouquets will surely blow her mind! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/reference/album2-pompom.jpg",
+        "assets/reference/album2-explosion.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Oh wow. I-I think I need some help here…"
+    }
+  ],
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Default.png",
+  "visualClock": {
+    "singleText": 1,
+    "messageHeaderFade": 65
+  },
+  "demoLook": {
+    "glassBlurDp": 27,
+    "bubble": "#E0FFC7",
+    "outgoingTime": "#409445",
+    "messageTime": "11:45"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_comment": "animated_emoji clip, Android 13.2.0 promo-demo profile (English). Emma Torreaux (App Store cast); installed emoji packs (emojiPacks, PromoDemoEmoji) — STAND-INS: Apple-style animated smileys for Telemoji and the designers' Love Icons / Mad Emoji / Robo Emoji / Ninny Emoji packs in the old Cherry / Utya / Fox / Frog slots, the supplied Skull pack; message emoji are pack items (tg://emoji?name=pack:<shortName>/<n>). Planner draft: drafts/profile.android.json.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "emojiPacks": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "dir": "assets/telemoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/loveicons"
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "dir": "assets/mademoji"
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/foxpack"
+    },
+    {
+      "title": "Ninny Emoji",
+      "shortName": "NinnyEmoji",
+      "dir": "assets/ninnyemoji"
+    },
+    {
+      "title": "Skull Emoji",
+      "shortName": "SkullEmoji",
+      "dir": "assets/skullemoji"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-love.jpg"
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😎](tg://emoji?name=pack:Telemoji/32)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "You coming to the party tomorrow? [💀](tg://emoji?name=pack:SkullEmoji/1)[🥳](tg://emoji?name=pack:Telemoji/35)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "I still need to buy her a present [🐸](tg://emoji?name=pack:NinnyEmoji/1)[😍](tg://emoji?name=pack:Telemoji/18)[🍒](tg://emoji?name=pack:LoveIcons/1)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "_stage3_fox": "REFERENCE-REVIEW: RoboEmoji slot = the real fox pack (assets/foxpack). Previous: profile.android.json.pre-stage3-fox."
+}

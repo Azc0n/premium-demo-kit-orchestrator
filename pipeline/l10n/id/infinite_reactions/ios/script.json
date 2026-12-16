@@ -1,0 +1,356 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 16.5,
+  "theme": "light",
+  "language": "id",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "message:7:110"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take of the 990-frame timeline (plan §3). The panel's packs come from assets/qr-studio.json (--qr-assets); other users' reactions are scripted (addReactions); the end restores the reactions snapshotted at t 0 (resetReactions) while the chat scrolls back to the top.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "contentBelowExpandedReactions",
+      "params": {
+        "on": true
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 0,
+        "rate": 1.0920121334681496,
+        "renderServer": true
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "snapshotReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji Fest",
+          "Guys, OMG"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.7,
+      "action": "press",
+      "target": "chat.message:Akhir pekan sebentar",
+      "hold": 0.42,
+      "note": "REF f42-67: menu + reaction bar"
+    },
+    {
+      "t": 2.7,
+      "action": "tap",
+      "target": "reactions.expand",
+      "note": "V5: aligned expand with REF"
+    },
+    {
+      "t": 3.15,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Frog Emoji",
+        "duration": 1.25,
+        "easing": "easeInOut"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.55,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 1.25,
+        "easing": "easeOut"
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.95,
+      "action": "tap",
+      "target": "reactions.tile:duckemoji:duck-sweat",
+      "note": "REF f357: duck burst lands"
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactor": "Oliver"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.82,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 1,
+            "reactor": "Emma"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.2,
+      "action": "scroll",
+      "target": "chat",
+      "by": 300,
+      "duration": 0.5,
+      "easing": "easeInOut",
+      "note": "V5: scroll to Telemoji Fest"
+    },
+    {
+      "t": 8.18,
+      "action": "press",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "hold": 0.38,
+      "note": "REF f491-514: 45 Reactions menu"
+    },
+    {
+      "t": 9.12,
+      "action": "command",
+      "name": "pullReactionBar",
+      "params": {
+        "distance": 42,
+        "duration": 0.85
+      },
+      "note": "REF f547-598: pull-down stretch to full panel"
+    },
+    {
+      "t": 10.22,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Fox Emoji",
+        "duration": 0.48,
+        "easing": "easeOut"
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.95,
+      "action": "press",
+      "target": "reactions.tile:foxemoji:fox-star-eyes",
+      "hold": 0.72,
+      "note": "REF f657-700: giant fox reaction effect"
+    },
+    {
+      "t": 12.25,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-love-heart",
+            "count": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.5,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-party-popper",
+            "count": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.75,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-blue-star",
+            "count": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 13.0,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-skull",
+            "count": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 13.25,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 6
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 13.85,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.16
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.02,
+      "action": "scroll",
+      "target": "chat",
+      "by": 385,
+      "duration": 0.46,
+      "easing": "easeInOut",
+      "note": "REF f841-869: scroll to Guys, OMG"
+    },
+    {
+      "t": 14.62,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-fox-mindblown"
+    },
+    {
+      "t": 14.9,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-pink-cherry"
+    },
+    {
+      "t": 15.18,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-quack-duck"
+    },
+    {
+      "t": 15.44,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-purple-owl"
+    },
+    {
+      "t": 15.92,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.14
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 15.95,
+      "action": "command",
+      "name": "resetReactions",
+      "hidden": true
+    },
+    {
+      "t": 15.98,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.42,
+      "easing": "easeOut",
+      "params": {
+        "toMessage": 7,
+        "topOffset": 110,
+        "track": true
+      }
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 16.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.0,
+      "action": "end"
+    }
+  ],
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "maxFrameRate": 60,
+  "_stage3": "2026-11-25 (Claude), DECISIONS 57 + 13: packs from assets/s3qr (no Love Icons, real fox / duck sections, Mad Emoji after Duck so its header reaches the top), chevron 2.80, skull 12.30, effects faded + scroll back 15.70-16.15 (rests before the seam), rocket and custom emoji in phase at the seam (no dissolve), maxFrameRate 60. Previous: script.json.pre-stage3."
+}

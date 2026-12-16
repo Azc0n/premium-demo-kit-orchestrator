@@ -1,0 +1,136 @@
+{
+  "gifts": [
+    {
+      "title": "Plush Pepe",
+      "number": 2133,
+      "slug": "PlushPepe-2133",
+      "issued": 2825,
+      "total": 2861,
+      "model": {
+        "name": "Midas Pepe",
+        "file": "PlushPepe-2133-model.tgs"
+      },
+      "pattern": {
+        "name": "Symbol",
+        "file": "PlushPepe-2133-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Onyx Black",
+        "center": "#4d5254",
+        "edge": "#313638",
+        "pattern": "#000000",
+        "text": "#a9abad"
+      }
+    },
+    {
+      "title": "Easter Egg",
+      "number": 89633,
+      "slug": "EasterEgg-89633",
+      "issued": 164041,
+      "total": 173176,
+      "model": {
+        "name": "Flowers",
+        "file": "EasterEgg-89633-model.tgs"
+      },
+      "pattern": {
+        "name": "Dagger",
+        "file": "EasterEgg-89633-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Electric Purple",
+        "center": "#ca70c6",
+        "edge": "#9662d4",
+        "pattern": "#620fb4",
+        "text": "#ebceff"
+      }
+    },
+    {
+      "title": "Easter Egg",
+      "number": 63440,
+      "slug": "EasterEgg-63440",
+      "issued": 164041,
+      "total": 173176,
+      "model": {
+        "name": "Crown Prince",
+        "file": "EasterEgg-63440-model.tgs"
+      },
+      "pattern": {
+        "name": "Baphomet",
+        "file": "EasterEgg-63440-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Chestnut",
+        "center": "#be6f54",
+        "edge": "#994838",
+        "pattern": "#601508",
+        "text": "#fec6b9"
+      }
+    },
+    {
+      "title": "Evil Eye",
+      "number": 62468,
+      "slug": "EvilEye-62468",
+      "issued": 74689,
+      "total": 85204,
+      "model": {
+        "name": "Grinch Gaze",
+        "file": "EvilEye-62468-model.tgs"
+      },
+      "pattern": {
+        "name": "Candle",
+        "file": "EvilEye-62468-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Onyx Black",
+        "center": "#4d5254",
+        "edge": "#313638",
+        "pattern": "#000000",
+        "text": "#a9abad"
+      }
+    },
+    {
+      "title": "Evil Eye",
+      "number": 1160,
+      "slug": "EvilEye-1160",
+      "issued": 74689,
+      "total": 85204,
+      "model": {
+        "name": "Red Ring",
+        "file": "EvilEye-1160-model.tgs"
+      },
+      "pattern": {
+        "name": "Scarecrow",
+        "file": "EvilEye-1160-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Jade Green",
+        "center": "#55c49c",
+        "edge": "#3b9977",
+        "pattern": "#044931",
+        "text": "#befee7"
+      }
+    },
+    {
+      "title": "Durov’s Cap",
+      "number": 1704,
+      "slug": "DurovsCap-1704",
+      "issued": 4710,
+      "total": 4774,
+      "model": {
+        "name": "Seabreeze",
+        "file": "DurovsCap-1704-model.tgs"
+      },
+      "pattern": {
+        "name": "Ouroboros",
+        "file": "DurovsCap-1704-pattern.tgs"
+      },
+      "backdrop": {
+        "name": "Neon Blue",
+        "center": "#7596f9",
+        "edge": "#6862e4",
+        "pattern": "#2828bc",
+        "text": "#cfddff"
+      }
+    }
+  ]
+}

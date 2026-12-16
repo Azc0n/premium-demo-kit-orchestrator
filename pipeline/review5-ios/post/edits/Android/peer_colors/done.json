@@ -1,0 +1,5 @@
+{
+  "src": "android4/raw/clips/peer_colors/out/peer_colors.android.en.cut.mov",
+  "taps": "six/edits/Android/peer_colors/custom.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

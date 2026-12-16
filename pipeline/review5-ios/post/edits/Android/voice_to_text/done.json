@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/voice_to_text/out/voice_to_text.android.en.cut.mov",
+  "taps": "android5/raw/clips/voice_to_text/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

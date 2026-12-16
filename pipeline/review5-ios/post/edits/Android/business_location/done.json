@@ -1,0 +1,5 @@
+{
+  "src": "android4/raw/clips/business_location/out/business_location.android.en.cut.mov",
+  "taps": "six/edits/Android/business_location/custom.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

@@ -1,0 +1,3787 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "The demo's now: device clock and the frozen status-bar time (10:30, the Android convention, decision 8); message times read 10:30 PM.",
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "_comment": "'Blue' is the built-in day theme (the old clip's blue action bar).",
+    "base": "Blue"
+  },
+  "capture": {
+    "_comment": "Slow-motion capture at 5x, sped up with real frames only (takes.py normalize).",
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.android.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/avatars/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "calendar": "assets/emoji/calendar-630.tgs",
+    "thinking": "assets/emoji/thinking-067.tgs",
+    "flushed": "assets/emoji/flushed-057.tgs",
+    "shiba-wow": "assets/emoji/dog-230.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Melissa",
+      "lastName": "Chen",
+      "avatarPath": "assets/avatars/melissa-chen.jpg",
+      "contact": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Wu",
+      "lastName": "Wei Qi",
+      "avatarPath": "assets/avatars/wu-wei-qi.jpg",
+      "contact": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "赵艺萌",
+      "avatarPath": "assets/avatars/zhao-yimeng.jpg",
+      "contact": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 001",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 002",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 003",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 004",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 005",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 006",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 007",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 008",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 009",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 010",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 011",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 012",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 013",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 014",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 015",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 016",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 017",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 018",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 019",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 020",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 021",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 022",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 023",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 024",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 025",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 026",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 027",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 028",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 029",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 030",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 031",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 032",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 033",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 034",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 035",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 036",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 037",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 038",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 039",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 040",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 041",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 042",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 043",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 044",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 045",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 046",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 047",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 048",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 049",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 050",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 051",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 052",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 053",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 054",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 055",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 056",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 057",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 058",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 059",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 060",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 061",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 062",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 063",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 064",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 065",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 066",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 067",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 068",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 069",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 070",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 071",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 072",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 073",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 074",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 075",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 076",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 077",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 078",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 079",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 080",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 081",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 082",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 083",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 084",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 085",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 086",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 087",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 088",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 089",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 090",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 091",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 092",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 093",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 094",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 095",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 096",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 097",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 098",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 099",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 100",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 101",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 102",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 103",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 104",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 105",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 106",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 107",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 108",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 109",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 110",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 111",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 112",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 113",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 114",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 115",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 116",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 117",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 118",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 119",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 120",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 121",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 122",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 123",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 124",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 125",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 126",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 127",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 128",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 129",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 130",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 131",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 132",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 133",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 134",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 135",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 136",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 137",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 138",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 139",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 140",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 141",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 142",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 143",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 144",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 145",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 146",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 147",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 148",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 149",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 150",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 151",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 152",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 153",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 154",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 155",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 156",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 157",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 158",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 159",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 160",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 161",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 162",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 163",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 164",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 165",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 166",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 167",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 168",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 169",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 170",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 171",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 172",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 173",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 174",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 175",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 176",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 177",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 178",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 179",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 180",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 181",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 182",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 183",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 184",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 185",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 186",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 187",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 188",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 189",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 190",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 191",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 192",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 193",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 194",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 195",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 196",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 197",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 198",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 199",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 200",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 201",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 202",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 203",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 204",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 205",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 206",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 207",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 208",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 209",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 210",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 211",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 212",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 213",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 214",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 215",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 216",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 217",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 218",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 219",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 220",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 221",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 222",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 223",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 224",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 225",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 226",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 227",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 228",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 229",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 230",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 231",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 232",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 233",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 234",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 235",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 236",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 237",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 238",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 239",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 240",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 241",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 242",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 243",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 244",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 245",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 246",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 247",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 248",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 249",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 250",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 251",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 252",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 253",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 254",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 255",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 256",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 257",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 258",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 259",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 260",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 261",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 262",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 263",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 264",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 265",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 266",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 267",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 268",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 269",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 270",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 271",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 272",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 273",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 274",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 275",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 276",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 277",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 278",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 279",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 280",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 281",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 282",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 283",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 284",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 285",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 286",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 287",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 288",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 289",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 290",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 291",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 292",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 293",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 294",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 295",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 296",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 297",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 298",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 299",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 300",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 301",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 302",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 303",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 304",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 305",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 306",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 307",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 308",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 309",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 310",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 311",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 312",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 313",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 314",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 315",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 316",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 317",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 318",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 319",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 320",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 321",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 322",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 323",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 324",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 325",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 326",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 327",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 328",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 329",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 330",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 331",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 332",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 333",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 334",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 335",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 336",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 337",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 338",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 339",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 340",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 341",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 342",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 343",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 344",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 345",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 346",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 347",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 348",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 349",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 350",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 351",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 352",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 353",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 354",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 355",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 356",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 357",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 358",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 359",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 360",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 361",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 362",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 363",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 364",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 365",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 366",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 367",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 368",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 369",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 370",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 371",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 372",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 373",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 374",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 375",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 376",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 377",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 378",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 379",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 380",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 381",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 382",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 383",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 384",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 385",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 386",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 387",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 388",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 389",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 390",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 391",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 392",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 393",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 394",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 395",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 396",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 397",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 398",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 399",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 400",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 401",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 402",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 403",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 404",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 405",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 406",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 407",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 408",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 409",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 410",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 411",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 412",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 413",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 414",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 415",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 416",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 417",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 418",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 419",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 420",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 421",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 422",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 423",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 424",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 425",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 426",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 427",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 428",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 429",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 430",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 431",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 432",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 433",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 434",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 435",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 436",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 437",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 438",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 439",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 440",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 441",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 442",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 443",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 444",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 445",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 446",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 447",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 448",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 449",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 450",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 451",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 452",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 453",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 454",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 455",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 456",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 457",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 458",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 459",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 460",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 461",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 462",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 463",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 464",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 465",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 466",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 467",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 468",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 469",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 470",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 471",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 472",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 473",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 474",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 475",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 476",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 477",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 478",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 479",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 480",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 481",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 482",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 483",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 484",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 485",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 486",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 487",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 488",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 489",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 490",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 491",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 492",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 493",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 494",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 495",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 496",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 497",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 498",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 499",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 500",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 501",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 502",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 503",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 504",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 505",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 506",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 507",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Guest 508",
+      "contact": false,
+      "isOnline": false,
+      "lastSeen": "recently"
+    }
+  ],
+  "channels": [
+    {
+      "title": "Чим займемось?",
+      "username": "chymzaimemos",
+      "subscriberCount": 439093,
+      "messages": [
+        {
+          "time": "10:30 PM",
+          "views": 55000,
+          "read": true,
+          "text": "[📅](tg://emoji?name=calendar) **Події на тиждень 15 - 21 травня.**\n\n_15 травня, понеділок_\n\nВідкриття нової виставки у **The Clothed Room**. Нові архівні картини Олега Голосія та ретроспектива творчості митця. У день відкриття - лекція від кураторки Дарини Перстненко.\n\n_17 травня, середа_\n\nКонцерт гурту **Днівне Навчання** в новому клубі **Батіг і Пиріг**. В програмі всі старі хіти і новий альбом, який вийде онлайн лише через місяць. Квитки вже майже закінчились, всім зацікавленим рекомендуємо поквапитись.\n\nПоказ фільму **Ліхтенштейн, Ліхтенштейн** у кінотеатрі **Березень** за участі режисера Григоріо Лубіча. Перед показом буде коротка Q&A сесія та анонс нового проекту режисера. Квитки за [посиланням](https://t.me/chymzaimemos).\n\n_19 травня, п'ятниця_\n\nВідкриття нового ресторану **Це Для Гостів** на вул. Вейтарська, 21. Новий проєкт від авторів закладу **Столик на Двох** працював у тестовому режимі, але тепер відкривається для всіх. У меню - перепілка з буряковим пюре, різотто з печерицями та еклери з лавандовим кремом. Ресторан описують як \"висока кухня по доступним цінам\".",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 47000
+            },
+            {
+              "emoji": "💙",
+              "count": 36000
+            }
+          ],
+          "translations": {
+            "en": "[📅](tg://emoji?name=calendar) **Events for the week of 15 - 21 of May**\n\n_May 15th, Monday_\n\nThe opening of a new exhibition in **The Clothed Room**. Archival works of Oleh Holosiy and a retrospective of the artist's paintings. On the opening day - a lecture from the curator Darina Perstnenko.\n\n_May 17th, Wednesday_\n\nA concert from **Daily Studies** in the new club **Whip and Pie**. Including all the old hits and the new album, only releasing online in a month. Tickets are almost out, so we recommend you hurry up.\n\nA screening of **Liechtenstein, Liechtenstein** in the **March** cinema with the director Hryhorio Lubich. Before the screening, a short Q&A session and the announcement of the director's new project. Tickets available at the [link](https://t.me/chymzaimemos).\n\n_May 19th, Friday_\n\nThe opening of a new restaurant **It's for the Guests** on Veytarska st. 21. The new project from the creators of **Table for Two** has been working in test mode but will now open to everyone. The menu includes quail with beet puree, risotto with mushrooms and eclairs with lavender cream. The restaurant is described as \"high-end cuisine for a reasonable price\"."
+          }
+        },
+        {
+          "time": "10:30 PM",
+          "views": 49000,
+          "read": true,
+          "text": "[🤔](tg://emoji?name=thinking) **Чи правда, що відкриється заклад мережі Taco Bull?**\n\nПо місцевим каналам поширюється новина, нібито відома мережа **Taco Bull** збирається відкрити дві локації - у **Ocean's Eleven Plaza** та **ТЦ Карнавал**. Нажаль, офіційного підтвердження поки що немає, але любителі мексиканської кухні можуть відвідати щось із нашого списку [Топ 5 місць з мексиканською їжею в місті](https://t.me/chymzaimemos).",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 35000
+            },
+            {
+              "emoji": "💙",
+              "count": 31000
+            }
+          ],
+          "translations": {
+            "en": "[🤔](tg://emoji?name=thinking) **Is it true that Taco Bull is opening in the city?**\n\nLocal channels are spreading news that the famous chain **Taco Bull** is going to open two branches here - in **Ocean's Eleven Plaza** and the **Carnival Mall**. Sadly, there is no official confirmation for now but lovers of Mexican cuisine can visit some place from our list [Top 5 places with Mexican food in the city](https://t.me/chymzaimemos)."
+          }
+        },
+        {
+          "time": "10:30 PM",
+          "views": 49000,
+          "read": true,
+          "text": "[😳](tg://emoji?name=flushed) **Легендарна книгарня Сторінка відкриє другий заклад.**\n\nОдна з найдавніших книгарень міста - **Сторінка** - планує розширення. В другого закладу, назву якого поки не розкривають, буде той же формат - книгарня з примірниками від малих видавництв, кав'ярня зі свіжообсмаженою кавою та невелика сцена, де проходитимуть презентації книг, поетичні вечори та літературні лекції. Новий заклад має відкритися на Подолі, щоб охопити нову частину міста. Подробиці незабаром.",
+          "reactions": [
+            {
+              "emoji": "💛",
+              "count": 35000
+            },
+            {
+              "emoji": "💙",
+              "count": 31000
+            }
+          ],
+          "translations": {
+            "en": "[😳](tg://emoji?name=flushed) **The legendary bookstore Page is opening a second store.**\n\nOne of the city's oldest bookstores - **Page** - is planning an expansion. The second store, the name of which hasn't been revealed yet, will have the same format - a bookstores with releases from small publishers, a café with freshly roasted coffee and a small stage, where book presentations, poetry evenings and literary lectures will be held. The new store is set to open in the Podil area to cover a new part of town. More details coming soon."
+          }
+        }
+      ],
+      "emoji": "🚲",
+      "avatarPath": "assets/avatars/chym-zaimemos.jpg",
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Math.png"
+      },
+      "translateFrom": "uk",
+      "fullChannel": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "旅行讨论：中国",
+      "memberCount": 512,
+      "members": [
+        "Melissa",
+        "Wu",
+        "赵艺萌",
+        "Guest 001",
+        "Guest 002",
+        "Guest 003",
+        "Guest 004",
+        "Guest 005",
+        "Guest 006",
+        "Guest 007",
+        "Guest 008",
+        "Guest 009",
+        "Guest 010",
+        "Guest 011",
+        "Guest 012",
+        "Guest 013",
+        "Guest 014",
+        "Guest 015",
+        "Guest 016",
+        "Guest 017",
+        "Guest 018",
+        "Guest 019",
+        "Guest 020",
+        "Guest 021",
+        "Guest 022",
+        "Guest 023",
+        "Guest 024",
+        "Guest 025",
+        "Guest 026",
+        "Guest 027",
+        "Guest 028",
+        "Guest 029",
+        "Guest 030",
+        "Guest 031",
+        "Guest 032",
+        "Guest 033",
+        "Guest 034",
+        "Guest 035",
+        "Guest 036",
+        "Guest 037",
+        "Guest 038",
+        "Guest 039",
+        "Guest 040",
+        "Guest 041",
+        "Guest 042",
+        "Guest 043",
+        "Guest 044",
+        "Guest 045",
+        "Guest 046",
+        "Guest 047",
+        "Guest 048",
+        "Guest 049",
+        "Guest 050",
+        "Guest 051",
+        "Guest 052",
+        "Guest 053",
+        "Guest 054",
+        "Guest 055",
+        "Guest 056",
+        "Guest 057",
+        "Guest 058",
+        "Guest 059",
+        "Guest 060",
+        "Guest 061",
+        "Guest 062",
+        "Guest 063",
+        "Guest 064",
+        "Guest 065",
+        "Guest 066",
+        "Guest 067",
+        "Guest 068",
+        "Guest 069",
+        "Guest 070",
+        "Guest 071",
+        "Guest 072",
+        "Guest 073",
+        "Guest 074",
+        "Guest 075",
+        "Guest 076",
+        "Guest 077",
+        "Guest 078",
+        "Guest 079",
+        "Guest 080",
+        "Guest 081",
+        "Guest 082",
+        "Guest 083",
+        "Guest 084",
+        "Guest 085",
+        "Guest 086",
+        "Guest 087",
+        "Guest 088",
+        "Guest 089",
+        "Guest 090",
+        "Guest 091",
+        "Guest 092",
+        "Guest 093",
+        "Guest 094",
+        "Guest 095",
+        "Guest 096",
+        "Guest 097",
+        "Guest 098",
+        "Guest 099",
+        "Guest 100",
+        "Guest 101",
+        "Guest 102",
+        "Guest 103",
+        "Guest 104",
+        "Guest 105",
+        "Guest 106",
+        "Guest 107",
+        "Guest 108",
+        "Guest 109",
+        "Guest 110",
+        "Guest 111",
+        "Guest 112",
+        "Guest 113",
+        "Guest 114",
+        "Guest 115",
+        "Guest 116",
+        "Guest 117",
+        "Guest 118",
+        "Guest 119",
+        "Guest 120",
+        "Guest 121",
+        "Guest 122",
+        "Guest 123",
+        "Guest 124",
+        "Guest 125",
+        "Guest 126",
+        "Guest 127",
+        "Guest 128",
+        "Guest 129",
+        "Guest 130",
+        "Guest 131",
+        "Guest 132",
+        "Guest 133",
+        "Guest 134",
+        "Guest 135",
+        "Guest 136",
+        "Guest 137",
+        "Guest 138",
+        "Guest 139",
+        "Guest 140",
+        "Guest 141",
+        "Guest 142",
+        "Guest 143",
+        "Guest 144",
+        "Guest 145",
+        "Guest 146",
+        "Guest 147",
+        "Guest 148",
+        "Guest 149",
+        "Guest 150",
+        "Guest 151",
+        "Guest 152",
+        "Guest 153",
+        "Guest 154",
+        "Guest 155",
+        "Guest 156",
+        "Guest 157",
+        "Guest 158",
+        "Guest 159",
+        "Guest 160",
+        "Guest 161",
+        "Guest 162",
+        "Guest 163",
+        "Guest 164",
+        "Guest 165",
+        "Guest 166",
+        "Guest 167",
+        "Guest 168",
+        "Guest 169",
+        "Guest 170",
+        "Guest 171",
+        "Guest 172",
+        "Guest 173",
+        "Guest 174",
+        "Guest 175",
+        "Guest 176",
+        "Guest 177",
+        "Guest 178",
+        "Guest 179",
+        "Guest 180",
+        "Guest 181",
+        "Guest 182",
+        "Guest 183",
+        "Guest 184",
+        "Guest 185",
+        "Guest 186",
+        "Guest 187",
+        "Guest 188",
+        "Guest 189",
+        "Guest 190",
+        "Guest 191",
+        "Guest 192",
+        "Guest 193",
+        "Guest 194",
+        "Guest 195",
+        "Guest 196",
+        "Guest 197",
+        "Guest 198",
+        "Guest 199",
+        "Guest 200",
+        "Guest 201",
+        "Guest 202",
+        "Guest 203",
+        "Guest 204",
+        "Guest 205",
+        "Guest 206",
+        "Guest 207",
+        "Guest 208",
+        "Guest 209",
+        "Guest 210",
+        "Guest 211",
+        "Guest 212",
+        "Guest 213",
+        "Guest 214",
+        "Guest 215",
+        "Guest 216",
+        "Guest 217",
+        "Guest 218",
+        "Guest 219",
+        "Guest 220",
+        "Guest 221",
+        "Guest 222",
+        "Guest 223",
+        "Guest 224",
+        "Guest 225",
+        "Guest 226",
+        "Guest 227",
+        "Guest 228",
+        "Guest 229",
+        "Guest 230",
+        "Guest 231",
+        "Guest 232",
+        "Guest 233",
+        "Guest 234",
+        "Guest 235",
+        "Guest 236",
+        "Guest 237",
+        "Guest 238",
+        "Guest 239",
+        "Guest 240",
+        "Guest 241",
+        "Guest 242",
+        "Guest 243",
+        "Guest 244",
+        "Guest 245",
+        "Guest 246",
+        "Guest 247",
+        "Guest 248",
+        "Guest 249",
+        "Guest 250",
+        "Guest 251",
+        "Guest 252",
+        "Guest 253",
+        "Guest 254",
+        "Guest 255",
+        "Guest 256",
+        "Guest 257",
+        "Guest 258",
+        "Guest 259",
+        "Guest 260",
+        "Guest 261",
+        "Guest 262",
+        "Guest 263",
+        "Guest 264",
+        "Guest 265",
+        "Guest 266",
+        "Guest 267",
+        "Guest 268",
+        "Guest 269",
+        "Guest 270",
+        "Guest 271",
+        "Guest 272",
+        "Guest 273",
+        "Guest 274",
+        "Guest 275",
+        "Guest 276",
+        "Guest 277",
+        "Guest 278",
+        "Guest 279",
+        "Guest 280",
+        "Guest 281",
+        "Guest 282",
+        "Guest 283",
+        "Guest 284",
+        "Guest 285",
+        "Guest 286",
+        "Guest 287",
+        "Guest 288",
+        "Guest 289",
+        "Guest 290",
+        "Guest 291",
+        "Guest 292",
+        "Guest 293",
+        "Guest 294",
+        "Guest 295",
+        "Guest 296",
+        "Guest 297",
+        "Guest 298",
+        "Guest 299",
+        "Guest 300",
+        "Guest 301",
+        "Guest 302",
+        "Guest 303",
+        "Guest 304",
+        "Guest 305",
+        "Guest 306",
+        "Guest 307",
+        "Guest 308",
+        "Guest 309",
+        "Guest 310",
+        "Guest 311",
+        "Guest 312",
+        "Guest 313",
+        "Guest 314",
+        "Guest 315",
+        "Guest 316",
+        "Guest 317",
+        "Guest 318",
+        "Guest 319",
+        "Guest 320",
+        "Guest 321",
+        "Guest 322",
+        "Guest 323",
+        "Guest 324",
+        "Guest 325",
+        "Guest 326",
+        "Guest 327",
+        "Guest 328",
+        "Guest 329",
+        "Guest 330",
+        "Guest 331",
+        "Guest 332",
+        "Guest 333",
+        "Guest 334",
+        "Guest 335",
+        "Guest 336",
+        "Guest 337",
+        "Guest 338",
+        "Guest 339",
+        "Guest 340",
+        "Guest 341",
+        "Guest 342",
+        "Guest 343",
+        "Guest 344",
+        "Guest 345",
+        "Guest 346",
+        "Guest 347",
+        "Guest 348",
+        "Guest 349",
+        "Guest 350",
+        "Guest 351",
+        "Guest 352",
+        "Guest 353",
+        "Guest 354",
+        "Guest 355",
+        "Guest 356",
+        "Guest 357",
+        "Guest 358",
+        "Guest 359",
+        "Guest 360",
+        "Guest 361",
+        "Guest 362",
+        "Guest 363",
+        "Guest 364",
+        "Guest 365",
+        "Guest 366",
+        "Guest 367",
+        "Guest 368",
+        "Guest 369",
+        "Guest 370",
+        "Guest 371",
+        "Guest 372",
+        "Guest 373",
+        "Guest 374",
+        "Guest 375",
+        "Guest 376",
+        "Guest 377",
+        "Guest 378",
+        "Guest 379",
+        "Guest 380",
+        "Guest 381",
+        "Guest 382",
+        "Guest 383",
+        "Guest 384",
+        "Guest 385",
+        "Guest 386",
+        "Guest 387",
+        "Guest 388",
+        "Guest 389",
+        "Guest 390",
+        "Guest 391",
+        "Guest 392",
+        "Guest 393",
+        "Guest 394",
+        "Guest 395",
+        "Guest 396",
+        "Guest 397",
+        "Guest 398",
+        "Guest 399",
+        "Guest 400",
+        "Guest 401",
+        "Guest 402",
+        "Guest 403",
+        "Guest 404",
+        "Guest 405",
+        "Guest 406",
+        "Guest 407",
+        "Guest 408",
+        "Guest 409",
+        "Guest 410",
+        "Guest 411",
+        "Guest 412",
+        "Guest 413",
+        "Guest 414",
+        "Guest 415",
+        "Guest 416",
+        "Guest 417",
+        "Guest 418",
+        "Guest 419",
+        "Guest 420",
+        "Guest 421",
+        "Guest 422",
+        "Guest 423",
+        "Guest 424",
+        "Guest 425",
+        "Guest 426",
+        "Guest 427",
+        "Guest 428",
+        "Guest 429",
+        "Guest 430",
+        "Guest 431",
+        "Guest 432",
+        "Guest 433",
+        "Guest 434",
+        "Guest 435",
+        "Guest 436",
+        "Guest 437",
+        "Guest 438",
+        "Guest 439",
+        "Guest 440",
+        "Guest 441",
+        "Guest 442",
+        "Guest 443",
+        "Guest 444",
+        "Guest 445",
+        "Guest 446",
+        "Guest 447",
+        "Guest 448",
+        "Guest 449",
+        "Guest 450",
+        "Guest 451",
+        "Guest 452",
+        "Guest 453",
+        "Guest 454",
+        "Guest 455",
+        "Guest 456",
+        "Guest 457",
+        "Guest 458",
+        "Guest 459",
+        "Guest 460",
+        "Guest 461",
+        "Guest 462",
+        "Guest 463",
+        "Guest 464",
+        "Guest 465",
+        "Guest 466",
+        "Guest 467",
+        "Guest 468",
+        "Guest 469",
+        "Guest 470",
+        "Guest 471",
+        "Guest 472",
+        "Guest 473",
+        "Guest 474",
+        "Guest 475",
+        "Guest 476",
+        "Guest 477",
+        "Guest 478",
+        "Guest 479",
+        "Guest 480",
+        "Guest 481",
+        "Guest 482",
+        "Guest 483",
+        "Guest 484",
+        "Guest 485",
+        "Guest 486",
+        "Guest 487",
+        "Guest 488",
+        "Guest 489",
+        "Guest 490",
+        "Guest 491",
+        "Guest 492",
+        "Guest 493",
+        "Guest 494",
+        "Guest 495",
+        "Guest 496",
+        "Guest 497",
+        "Guest 498",
+        "Guest 499",
+        "Guest 500",
+        "Guest 501",
+        "Guest 502",
+        "Guest 503",
+        "Guest 504",
+        "Guest 505",
+        "Guest 506",
+        "Guest 507",
+        "Guest 508"
+      ],
+      "messages": [
+        {
+          "from": "Melissa",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "我一直想去中国，但我不太喜欢大城市。你能推荐一些能够放松度假的目的地吗？",
+          "translations": {
+            "en": "I’d love to visit China, but not a big city. Where can I go for a relaxing vacation?",
+            "ar": "أريد زيارة الصين بعيدًا عن صخب المدن.\nأين أجد مكانًا هادئًا للاسترخاء؟"
+          }
+        },
+        {
+          "from": "Wu",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "阳朔！那里非常适合背包客和自然爱好者。乘船游览漓江，可以欣赏连绵的丘陵和壮丽的山峰。[🐶](tg://emoji?name=shiba-wow)",
+          "replyTo": 0,
+          "translations": {
+            "en": "Yangshuo! Backpackers and nature lovers can enjoy a boat trip on the Li River among the hills and rocky peaks. [🐶](tg://emoji?name=shiba-wow)",
+            "ar": "يانغشو! إنها مثالية للرحالة ومحبي الطبيعة. استمتع برحلة بالقارب على نهر لي بين التلال والقمم الصخرية. [🐶](tg://emoji?name=shiba-wow)"
+          }
+        },
+        {
+          "from": "Wu",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/lantern.tgs",
+            "emoji": "❤️"
+          }
+        }
+      ],
+      "emoji": "🇨🇳",
+      "translateFrom": "zh",
+      "avatarPath": "assets/avatars/china-travel.jpg",
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Valentine.png"
+      },
+      "onlineCount": 256
+    }
+  ],
+  "_comment": "translations, Android 13.2.0 promo-demo profile (English). Channel 'Чим займемось?' (Ukrainian, 3 posts with bold/italic/links/custom emoji, views, 💛/💙 reactions) and group '旅行讨论：中国' (Chinese, Melissa's question, Wu's reply with the quote, a sticker); both 'translateFrom' (PromoDemoTranslations: translatable at start, off), every text with canned 'translations' (markdown-lite, answered after translationLatencyMs). The banner message is delivered by the script (deliverIncomingMessage). STAND-INS: the three people's photos (App Store avatars), the channel/group avatars (emoji), the sticker (the 💛 emoji animation for the heart lantern), the default wallpapers. Planner drafts in drafts/.",
+  "markdownText": true,
+  "translationLatencyMs": 260,
+  "availableReactions": [
+    {
+      "emoji": "💛",
+      "title": "Yellow Heart",
+      "path": "assets/emoji/yellow-heart-650.tgs"
+    },
+    {
+      "emoji": "💙",
+      "title": "Blue Heart",
+      "path": "assets/emoji/blue-heart-653.tgs"
+    }
+  ],
+  "dialogOrder": [
+    "旅行讨论：中国",
+    "Чим займемось?"
+  ],
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "translationSweeps": [
+    [
+      91,
+      128
+    ],
+    [
+      298,
+      335
+    ],
+    [
+      449,
+      486
+    ]
+  ],
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Math.png",
+  "sceneWallpaperByPeer": {
+    "旅行讨论：中国": "assets/review-bg/Valentine.png",
+    "Чим займемось?": "assets/review-bg/Math.png"
+  },
+  "visualClock": {
+    "messageHeaderFade": 58
+  },
+  "demoLook": {
+    "glassBlurDp": 18,
+    "hideStickerTime": true,
+    "messageTime": "10:30"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "feature": "business_bots",
+  "region": "top",
+  "duration": 7.517,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatbots"
+  },
+  "usefulHeight": 603,
+  "lead": 4.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). Start: the Chatbots screen pushed over Settings without animation (start.screen chatbots). The chat is the app's own push; arrivals are stored by deliver; the loop returns to a fresh Chatbots screen under the chat's live view fading out.",
+  "beats": [
+    {
+      "t": -4.3,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0,
+        "prerender": true
+      },
+      "note": "the robot's frames rendered ahead off the main thread (its costly frame ~28 dropped a display frame when rendered during playback)"
+    },
+    {
+      "t": -0.6,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "on frame 0 for t0"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.033,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 0,
+        "renderServer": true
+      },
+      "note": "the robot plays once (3.0 s), from just after the typing: the field's own update right at the type beat blocks the main thread ~40 ms, which froze a moving robot for one frame (f32 hold)",
+      "_stage2": "DECISIONS 39: the robot moves from f2 as the old one did — its prerendered frames played on the render server, so the field's 40 ms main-thread update at the typing beat no longer freezes it"
+    },
+    {
+      "t": 0.39,
+      "action": "type",
+      "target": "chatbots.field",
+      "text": "t.me/flowersbot24",
+      "rollIn": true,
+      "stagger": 0.015,
+      "params": {
+        "glyph": 0.26
+      },
+      "note": "the field's own query (0.4 s debounce) resolves from the cache"
+    },
+    {
+      "t": 1.54,
+      "action": "tap",
+      "target": "chatbots.add",
+      "note": "V5.1: aligned with REF (+0.16s vs -10f early)"
+    },
+    {
+      "t": 1.59,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Daniel Copper",
+      "note": "the app's push"
+    },
+    {
+      "t": 2.21,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      }
+    },
+    {
+      "t": 3.07,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      }
+    },
+    {
+      "t": 3.76,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 2
+      }
+    },
+    {
+      "t": 4.44,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 3
+      }
+    },
+    {
+      "t": 5.26,
+      "action": "tap",
+      "target": "chat.botPause",
+      "note": "STOP → START, 'bot paused'"
+    },
+    {
+      "t": 5.71,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Hold on, I’ll fix your flowers!",
+      "rollIn": true,
+      "stagger": 0.009,
+      "params": {
+        "glyph": 0.174,
+        "blur": true
+      }
+    },
+    {
+      "t": 6.31,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 6.47,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true,
+        "newest": true
+      },
+      "note": "V5.1: newest:true assigns Cloud ID above arrivals so sent bubble stays visible at bottom!"
+    },
+    {
+      "t": 6.89,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "holdOnly": true
+      },
+      "note": "only the fresh screen's robot is held"
+    },
+    {
+      "t": 6.95,
+      "action": "command",
+      "name": "returnToStart",
+      "params": {
+        "fade": 0.233,
+        "drift": 4
+      },
+      "note": "Native navigation pop to Chatbots before the loop hold."
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 7.517,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60,
+  "_v2_timing": "shifted 1.4..6.5 beats by +0.16s to align with REF peaks"
+}

@@ -1,0 +1,111 @@
+{
+  "feature": "advanced_chat_management",
+  "region": "top",
+  "duration": 4.75,
+  "theme": "light",
+  "language": "kk",
+  "start": {
+    "screen": "chatList"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Android take (iOS: ios/script.json). Stage 2 (DECISIONS 35/36, MY-REMARKS 07): 4.75 s, a staged in-app animation, no finger (no rings, DECISIONS 7): archiveFly flies the three row cards into the Archived Chats row (the chats archived at takeoff, the list's own animated update), dragTab carries All Chats as an opaque 1.5x pill to slot 2 while the Family page slides in, dragTab back carries it to slot 1 while the All Chats page slides in from the left, unarchiveFly brings the three cards back down into their rows (unarchived as they land). The end state is the start state (seam). Stage 1: script.stage1.json.",
+  "loop": {
+    "kind": "in-app reverse",
+    "note": "the tab moves back and the three chats fly back out of the archive (unarchived as they land): the last frame is the first"
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "start: All Chats, the archive row 'Duck Tales, Bird News, Blackwing…', Pizza …"
+    },
+    {
+      "t": 0.533,
+      "action": "command",
+      "name": "archiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "delays": [
+          0.0,
+          0.133,
+          0.217
+        ],
+        "scales": [
+          0.69,
+          0.745,
+          0.555
+        ],
+        "frames": 22
+      },
+      "note": "old f32 / f40 / f45: the three rows fly as cards into the Archived Chats row, ~22 frames each; the rows below rise"
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "@FilterAllChats",
+        "onto": "Family",
+        "duration": 0.667,
+        "select": "onto"
+      },
+      "note": "old f110-f150: All Chats lifts as an opaque 1.5x pill and moves to slot 2, Family slides into slot 1 (40 %), the Family page slides in (15 %), the pill sets down into the tab (last fifth), the order saved"
+    },
+    {
+      "t": 3.167,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "@FilterAllChats",
+        "onto": "Family",
+        "duration": 0.667,
+        "select": "dragged"
+      },
+      "note": "the way back: All Chats lifts in slot 2 and moves to slot 1, the All Chats page slides in from the left"
+    },
+    {
+      "t": 3.8,
+      "action": "command",
+      "name": "unarchiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "delays": [
+          0.0,
+          0.133,
+          0.217
+        ],
+        "frames": 22,
+        "landingLead": 8
+      },
+      "note": "the three cards come out of the archive row and land in their rows; each chat unarchived 8 frames before its card lands"
+    },
+    {
+      "t": 4.7,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "must equal t0"
+    },
+    {
+      "t": 4.75,
+      "action": "end",
+      "note": "duration; tail 0.5 s"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "appLanguage": "fr",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Bonjour, vos horaires aujourd’hui ?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Nous sommes ouverts tous les jours de 11 h à 20 h",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Puis-je voir la carte ?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Voici notre nouvelle carte",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Faut-il réserver ?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Voici notre nouvelle carte",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Nous sommes ouverts tous les jours de 11 h à 20 h"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Le plat de la semaine : gnocchis al pomodoro et mozzarella fraîche à 16,50 $",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Pas de réservation – les tables sont attribuées par ordre d’arrivée."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Voici les favoris de nos clients : œufs Bénédicte, toast à l’avocat et notre flat white maison.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "En cas d’allergies ou de régime particulier, prévenez-nous pour que nous vous conseillions les bons plats."
+        },
+        {
+          "text": "Sans gluten : nos gnocchis, salades et la soupe du jour peuvent être préparés sans gluten."
+        },
+        {
+          "text": "Sans lactose : demandez la sauce pomodoro sans mozzarella et le lait d’avoine pour tout café."
+        },
+        {
+          "text": "Fruits à coque : le pesto et le granola contiennent des noix ; tout le reste est préparé sans fruits à coque."
+        },
+        {
+          "text": "Végan : le toast à l’avocat, le bol de lentilles et la soupe de tomates sont 100 % végans."
+        },
+        {
+          "text": "Œufs : les œufs Bénédicte, la carbonara et le tiramisu contiennent des œufs."
+        },
+        {
+          "text": "Crustacés : seule la paella du vendredi en contient."
+        },
+        {
+          "text": "Notre cuisine est petite, des traces d’allergènes sont possibles – prévenez votre serveur."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Nous acceptons espèces, cartes bancaires et paiement mobile. Dites-nous si vous souhaitez un reçu."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Oui, nous faisons à emporter ! Consultez la carte ici et envoyez votre commande – prête en 20 minutes environ."
+        },
+        {
+          "text": "Voici notre nouvelle carte",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Retrait au comptoir – donnez simplement votre nom."
+        },
+        {
+          "text": "Livraison aussi dans un rayon de 2 km dès 20 $ d’achat."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Votre avis compte ! Racontez-nous votre expérience ou dites-nous ce que nous pouvons améliorer."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

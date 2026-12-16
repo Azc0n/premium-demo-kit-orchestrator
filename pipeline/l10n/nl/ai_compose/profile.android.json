@@ -1,0 +1,220 @@
+{
+  "appLanguage": "nl",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Zullen we deze week uit eten gaan?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Welke dag?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formeel",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Kort",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Stamstijl",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Bijbels",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Zakelijk",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "Op donderdag ben ik gebonden aan zwoegen, maar op vrijdag bij zonsondergang ben ik vrij. Of laat ons brood breken bij zaterdagmiddags hoge zon. Want voorwaar staat er geschreven: \"Een vrolijk hart doet goed als een medicijn.\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "Donderdag kan ik niet, dus vrijdagavond of zaterdagmiddag",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Donderdag kan ik niet, dus vrijdagavond 🌛 of zaterdagmiddag 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 40,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 61,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "Ik had moeten zeggen dat ik zondag en maandag ook vrij ben – dat zijn mijn vrije dagen. Waar wil je heen?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 7,
+            "length": 6,
+            "old": "moete"
+          },
+          {
+            "type": "replace",
+            "offset": 14,
+            "length": 6,
+            "old": "zegge"
+          },
+          {
+            "type": "replace",
+            "offset": 59,
+            "length": 5,
+            "old": "–dat"
+          },
+          {
+            "type": "replace",
+            "offset": 70,
+            "length": 10,
+            "old": "me vrije"
+          },
+          {
+            "type": "replace",
+            "offset": 93,
+            "length": 6,
+            "old": "wilt je"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

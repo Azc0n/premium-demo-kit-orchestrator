@@ -1,0 +1,848 @@
+{
+  "baseComparison": "bbe92758dcd4cdb962a366e80d9f6bea403cea05",
+  "upstreamBranch": "master",
+  "previousDemoBase": "8b1c60e7c4e06121170f0b74aa181022db736d75",
+  "versions": {
+    "app": "13.5.1",
+    "xcode": "27.1",
+    "deploy_xcode": "27.1",
+    "bazel": "9.2.0:dd466352a3e4d3581b8898740ee1ff208866ccbe25f8d367c5dcb950219587e6",
+    "macos": "27"
+  },
+  "upstreamGitlinks": {
+    "build-system/bazel-rules/apple_support": "872de7149cfbcaaf854c7867e98b6d4798ba0d27",
+    "build-system/bazel-rules/rules_apple": "485016eb5b0948cc17307064e7977a6d68e94046",
+    "build-system/bazel-rules/rules_swift": "dd10a2497a691237eb9716586acee1a9c4fe3e59",
+    "build-system/bazel-rules/rules_xcodeproj": "f6a54168d19f917d0630e7d4efa8f2f9fa0ddc36",
+    "submodules/TgVoipWebrtc/tgcalls": "dcdf2fb86e03d3ebc935df769c23ba15b80b2cb1",
+    "submodules/tlottie/tlottie": "92df98dc209bc39b1e567ec74a8c86a0af5239de",
+    "third-party/dav1d/dav1d": "330e20672e85f9de1678dccd6957845898ef57a1",
+    "third-party/libvpx/libvpx": "83cecfe89e44e098c894674009aae53742143978",
+    "third-party/mtproto-engine": "f2807beb89bc0d33dd4613a1d6297fa1096f7362",
+    "third-party/td/td": "e894536b2f46caad93f997448d2daff9431b19dd",
+    "third-party/tinyasr/tinyasr": "529f4b15dcef77c7f05787aa0f056b9a29fc5dc5",
+    "third-party/tinylid/tinylid": "64739ceb84a49d2b57bf2b017ac5a70cb6659a4f",
+    "third-party/wallet-engine/wallet-engine": "88df18f89229e1dd6da624ada8fef66906211830",
+    "third-party/webrtc/webrtc": "f52456fd658c01de0551d23a44ebfffe0f35c128"
+  },
+  "dependencyOverrides": {
+    "submodules/TgVoipWebrtc/tgcalls": {
+      "bundled": "9437d612ae67620d25ae5cbd96c91ed0f831ed5a",
+      "reason": "The GitLab revision is private. The simulator build omits the call video resolution setter unavailable in the public source."
+    }
+  },
+  "sources": "bundled",
+  "optionalTestData": {
+    "third-party/tinyasr/tinyasr/models": "third-party/tinyasr/models.lock.json"
+  },
+  "demoFiles": [
+    "submodules/TelegramCallsUI/Sources/OfflineDemoGroupCall.swift",
+    "submodules/TelegramCore/Sources/Account/OfflineDemoAccount.swift",
+    "submodules/TelegramCore/Sources/Account/OfflineDemoMessageEffects.swift",
+    "submodules/TelegramCore/Sources/Account/OfflineDemoQrStudio.swift",
+    "submodules/TelegramCore/Sources/Account/OfflineDemoReportDemo.swift",
+    "submodules/TelegramCore/Sources/Account/OfflineDemoScriptedDownloads.swift",
+    "submodules/TelegramCore/Sources/Network/OfflineNetworkEngine.swift",
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingOfflineDemo.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoArchiveFly.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoAvatarVideo.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoChatDissolve.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoEmojiStatus.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoEmojiStatusReturn.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoFolderTagsGeometry.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoFrameRateCap.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoLocationZoom.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoNoForwardsDust.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoPeerColorStudio.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoProfile.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoQuoteAutopilot.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoReportProfile.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoRichFormatting.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoRichFormattingReveal.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoSavedTags.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoScript.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoScriptRunner.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoSplitClear.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoStarFlight.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoTargets.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoTouch.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoVideoChat.swift",
+    "submodules/TelegramUI/Sources/OfflineDemoWallpapersStage2.swift",
+    "submodules/WalletContext/Sources/WalletOfflineDemo.swift",
+    "tools/promo-demo/changes.py",
+    "tools/promo-demo/composite.html",
+    "tools/promo-demo/devices.js",
+    "tools/promo-demo/engine.js",
+    "tools/promo-demo/measure_bezel.py",
+    "tools/promo-demo/mesh_palette.py",
+    "tools/promo-demo/paywall/normalize_take.py",
+    "tools/promo-demo/paywall/record_ios.sh",
+    "tools/promo-demo/qr-studio/fetch_assets.py",
+    "tools/promo-demo/qr-studio/make_demo_tgs.py",
+    "tools/promo-demo/qr-studio/make_heart_tgs.py",
+    "tools/promo-demo/quote-replies/finish.py",
+    "tools/promo-demo/quote-replies/record.sh",
+    "tools/promo-demo/record.sh",
+    "tools/promo-demo/relaunch.sh",
+    "tools/promo-demo/render.js",
+    "tools/promo-demo/resign_fake_profiles.py",
+    "tools/promo-demo/setup_simulator.sh",
+    "tools/promo-demo/snap.js",
+    "tools/promo-demo/snapsize.js",
+    "tools/promo-demo/wallet-stickers/gestures.py"
+  ],
+  "changedNative": {
+    "submodules/AccountContext/Sources/AccountContext.swift": {
+      "added": 39,
+      "removed": 0
+    },
+    "submodules/AccountContext/Sources/FetchMediaUtils.swift": {
+      "added": 20,
+      "removed": 0
+    },
+    "submodules/AnimatedStickerNode/Sources/AnimatedStickerNode.swift": {
+      "added": 43,
+      "removed": 6
+    },
+    "submodules/AttachmentUI/Sources/AttachmentContainer.swift": {
+      "added": 18,
+      "removed": 4
+    },
+    "submodules/AttachmentUI/Sources/AttachmentController.swift": {
+      "added": 76,
+      "removed": 1
+    },
+    "submodules/BrowserUI/Sources/BrowserMarkdown.swift": {
+      "added": 22,
+      "removed": 5
+    },
+    "submodules/BrowserUI/Sources/BrowserScreen.swift": {
+      "added": 2,
+      "removed": 2
+    },
+    "submodules/BrowserUI/Sources/BrowserWebContent.swift": {
+      "added": 29,
+      "removed": 3
+    },
+    "submodules/ChatListUI/Sources/ChatListController.swift": {
+      "added": 299,
+      "removed": 0
+    },
+    "submodules/ChatListUI/Sources/ChatListControllerNode.swift": {
+      "added": 6,
+      "removed": 1
+    },
+    "submodules/ChatListUI/Sources/Node/ChatListItem.swift": {
+      "added": 56,
+      "removed": 2
+    },
+    "submodules/ChatMessageInteractiveMediaBadge/Sources/ChatMessageInteractiveMediaBadge.swift": {
+      "added": 131,
+      "removed": 1
+    },
+    "submodules/ChatSendMessageActionUI/Sources/ChatSendMessageContextScreen.swift": {
+      "added": 13,
+      "removed": 1
+    },
+    "submodules/Components/ReactionButtonListComponent/Sources/ReactionButtonListComponent.swift": {
+      "added": 51,
+      "removed": 8
+    },
+    "submodules/Components/ResizableSheetComponent/Sources/ResizableSheetComponent.swift": {
+      "added": 9,
+      "removed": 6
+    },
+    "submodules/Components/SheetComponent/Sources/SheetComponent.swift": {
+      "added": 11,
+      "removed": 5
+    },
+    "submodules/Display/Source/ListView.swift": {
+      "added": 7,
+      "removed": 2
+    },
+    "submodules/Display/Source/NativeWindowHostView.swift": {
+      "added": 9,
+      "removed": 1
+    },
+    "submodules/Display/Source/Navigation/NavigationContainer.swift": {
+      "added": 6,
+      "removed": 0
+    },
+    "submodules/Display/Source/NavigationTransitionCoordinator.swift": {
+      "added": 6,
+      "removed": 1
+    },
+    "submodules/Display/Source/WindowContent.swift": {
+      "added": 9,
+      "removed": 0
+    },
+    "submodules/InstantPageUI/Sources/InstantPageMultiTextAdapter.swift": {
+      "added": 27,
+      "removed": 24
+    },
+    "submodules/ItemListAddressItem/Sources/ItemListAddressItem.swift": {
+      "added": 17,
+      "removed": 0
+    },
+    "submodules/ItemListUI/Sources/Items/ItemListCheckboxItem.swift": {
+      "added": 2,
+      "removed": 1
+    },
+    "submodules/ItemListUI/Sources/Items/ItemListDisclosureItem.swift": {
+      "added": 2,
+      "removed": 1
+    },
+    "submodules/ListMessageItem/Sources/ListMessageFileItemNode.swift": {
+      "added": 8,
+      "removed": 1
+    },
+    "submodules/LocationResources/Sources/MapResources.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/LocationUI/Sources/LocationMapNode.swift": {
+      "added": 52,
+      "removed": 5
+    },
+    "submodules/LocationUI/Sources/LocationUtils.swift": {
+      "added": 4,
+      "removed": 0
+    },
+    "submodules/LocationUI/Sources/LocationViewController.swift": {
+      "added": 32,
+      "removed": 0
+    },
+    "submodules/LocationUI/Sources/LocationViewControllerNode.swift": {
+      "added": 95,
+      "removed": 17
+    },
+    "submodules/RadialStatusNode/Sources/RadialCloudProgressContentNode.swift": {
+      "added": 19,
+      "removed": 1
+    },
+    "submodules/ReactionSelectionNode/Sources/ReactionContextNode.swift": {
+      "added": 30,
+      "removed": 7
+    },
+    "submodules/ReactionSelectionNode/Sources/ReactionSelectionNode.swift": {
+      "added": 4,
+      "removed": 0
+    },
+    "submodules/SearchBarNode/Sources/SearchBarNode.swift": {
+      "added": 3,
+      "removed": 1
+    },
+    "submodules/SemanticStatusNode/Sources/SemanticStatusNodeProgressContext.swift": {
+      "added": 17,
+      "removed": 2
+    },
+    "submodules/SettingsUI/Sources/Privacy and Security/IncomingMessagePrivacyScreen.swift": {
+      "added": 3,
+      "removed": 1
+    },
+    "submodules/TelegramCallsUI/Sources/PresentationCallManager.swift": {
+      "added": 14,
+      "removed": 0
+    },
+    "submodules/TelegramCallsUI/Sources/VideoChatScreen.swift": {
+      "added": 3,
+      "removed": 2
+    },
+    "submodules/TelegramCore/Sources/Account/Account.swift": {
+      "added": 22,
+      "removed": 4
+    },
+    "submodules/TelegramCore/Sources/Network/Network.swift": {
+      "added": 4,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/PendingMessages/EnqueueMessage.swift": {
+      "added": 6,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/PendingMessages/PendingPeerMediaUploadManager.swift": {
+      "added": 52,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/State/AccountStateManager.swift": {
+      "added": 14,
+      "removed": 1
+    },
+    "submodules/TelegramCore/Sources/State/UserLimitsConfiguration.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/AccountData/TelegramEngineAccountData.swift": {
+      "added": 27,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/AdMessages.swift": {
+      "added": 49,
+      "removed": 1
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/LoadMessagesIfNecessary.swift": {
+      "added": 5,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/MessageReadStats.swift": {
+      "added": 15,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/ReportContent.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/SearchMessages.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/StoryListContext.swift": {
+      "added": 3,
+      "removed": 1
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/Transcription.swift": {
+      "added": 31,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Messages/Translate.swift": {
+      "added": 9,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Payments/StarGifts.swift": {
+      "added": 38,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Payments/StarGiftsCollections.swift": {
+      "added": 33,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Payments/Stars.swift": {
+      "added": 8,
+      "removed": 1
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/ChannelMembers.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/ChatOnlineMembers.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/CopyProtection.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/NoPaidMessagesToken.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/ShareTheme.swift": {
+      "added": 2,
+      "removed": 2
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Peers/TelegramEnginePeers.swift": {
+      "added": 9,
+      "removed": 0
+    },
+    "submodules/TelegramCore/Sources/TelegramEngine/Privacy/UpdatedAccountPrivacySettings.swift": {
+      "added": 27,
+      "removed": 0
+    },
+    "submodules/TelegramStringFormatting/Sources/Geo.swift": {
+      "added": 12,
+      "removed": 2
+    },
+    "submodules/TelegramStringFormatting/Sources/PresenceStrings.swift": {
+      "added": 3,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/Chat/ChatEmptyNode/Sources/ChatEmptyNode.swift": {
+      "added": 29,
+      "removed": 7
+    },
+    "submodules/TelegramUI/Components/Chat/ChatHistoryListViewBackend/Sources/ChatHistoryListViewBackend.swift": {
+      "added": 7,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatHistoryListViewBackend/Sources/CoreListChatHistoryBackend.swift": {
+      "added": 11,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatInputPanelNode/Sources/ChatInputPanelNode.swift": {
+      "added": 3,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatInputTextNode/Sources/ChatInputTextNode.swift": {
+      "added": 12,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageAnimatedStickerItemNode/Sources/ChatMessageAnimatedStickerItemNode.swift": {
+      "added": 45,
+      "removed": 4
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageBubbleItemNode/Sources/ChatMessageBubbleItemNode.swift": {
+      "added": 167,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageDateAndStatusNode/Sources/StringForMessageTimestampStatus.swift": {
+      "added": 16,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageInteractiveFileNode/Sources/ChatMessageInteractiveFileNode.swift": {
+      "added": 126,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageInteractiveMediaNode/Sources/ChatMessageInteractiveMediaNode.swift": {
+      "added": 21,
+      "removed": 5
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageItemImpl/Sources/ChatMessageDateHeader.swift": {
+      "added": 2,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageItemView/Sources/ChatMessageItemView.swift": {
+      "added": 57,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageMediaBubbleContentNode/Sources/ChatMessageMediaBubbleContentNode.swift": {
+      "added": 13,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessagePaymentAlertController/Sources/ChatMessagePaymentAlertController.swift": {
+      "added": 6,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageRichDataBubbleContentNode/Sources/ChatMessageRichDataBubbleContentNode.swift": {
+      "added": 43,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift": {
+      "added": 62,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/Chat/ChatSearchNavigationContentNode/Sources/ChatSearchNavigationContentNode.swift": {
+      "added": 13,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/Chat/ChatTextInputPanelNode/Sources/ChatTextInputPanelNode.swift": {
+      "added": 128,
+      "removed": 19
+    },
+    "submodules/TelegramUI/Components/ChatThemeScreen/Sources/ChatThemeScreen.swift": {
+      "added": 113,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/ChatTitleView/Sources/ChatTitleComponent.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/ChatTitleView/Sources/ChatTitleView.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/ComposeTodoScreen/Sources/ComposeTodoScreen.swift": {
+      "added": 48,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/ContentReportScreen/Sources/ContentReportScreen.swift": {
+      "added": 155,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/ContextControllerImpl/Sources/ContextControllerActionsStackNode.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/ContextControllerImpl/Sources/ContextControllerExtractedPresentationNode.swift": {
+      "added": 34,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/DustEffect/Sources/DustEffectLayer.swift": {
+      "added": 5,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/EmojiStatusComponent/Sources/EmojiStatusComponent.swift": {
+      "added": 8,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/EmojiStatusSelectionComponent/Sources/EmojiStatusPreviewScreen.swift": {
+      "added": 105,
+      "removed": 12
+    },
+    "submodules/TelegramUI/Components/EmojiTextAttachmentView/Sources/EmojiTextAttachmentView.swift": {
+      "added": 35,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/EntityKeyboard/Sources/EmojiPagerContentComponent.swift": {
+      "added": 72,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/EntityKeyboard/Sources/EntityKeyboardTopPanelComponent.swift": {
+      "added": 5,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Gifts/GiftAnimationComponent/Sources/GiftCompositionComponent.swift": {
+      "added": 157,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Gifts/GiftStoreScreen/Sources/GiftStoreScreen.swift": {
+      "added": 5,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Gifts/GiftStoreScreen/Sources/StarsFilterComponent.swift": {
+      "added": 14,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Gifts/GiftViewScreen/Sources/GiftViewScreen.swift": {
+      "added": 200,
+      "removed": 81
+    },
+    "submodules/TelegramUI/Components/Gifts/GiftViewScreen/Sources/SlotsComponent.swift": {
+      "added": 58,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/GlassBackgroundComponent/Sources/GlassBackgroundComponent.swift": {
+      "added": 26,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/GlassBackgroundComponent/Sources/TouchEffect.swift": {
+      "added": 24,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/GlobalControlPanelsContext/Sources/GlobalControlPanelsContext.swift": {
+      "added": 8,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/HorizontalTabsComponent/Sources/HorizontalTabsComponent.swift": {
+      "added": 332,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/InteractiveTextComponent/Sources/InteractiveTextComponent.swift": {
+      "added": 9,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/InteractiveTextComponent/Sources/InteractiveTextNodeWithEntities.swift": {
+      "added": 10,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/LottieAnimationCache/Sources/LottieAnimationCache.swift": {
+      "added": 3,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/LottieComponent/Sources/LottieComponent.swift": {
+      "added": 85,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/PeerInfo/MessagePriceItem/Sources/MessagePriceItem.swift": {
+      "added": 105,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerCopyProtectionInfoScreen/Sources/PeerCopyProtectionInfoScreen.swift": {
+      "added": 39,
+      "removed": 11
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoCoverComponent/Sources/PeerInfoCoverComponent.swift": {
+      "added": 33,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoData/Sources/PeerInfoData.swift": {
+      "added": 18,
+      "removed": 4
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenActionItem.swift": {
+      "added": 15,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenAddressItem.swift": {
+      "added": 21,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenBusinessHoursItem.swift": {
+      "added": 40,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenDisclosureItem.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenLabeledValueItem.swift": {
+      "added": 17,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/ListItems/PeerInfoScreenSwitchItem.swift": {
+      "added": 17,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoExpansionDestination.swift": {
+      "added": 2,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoHeaderNode.swift": {
+      "added": 60,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift": {
+      "added": 151,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenItem.swift": {
+      "added": 7,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenPerformButtonAction.swift": {
+      "added": 6,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift": {
+      "added": 14,
+      "removed": 5
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoVisualMediaPaneNode/Sources/GiftsListView.swift": {
+      "added": 92,
+      "removed": 14
+    },
+    "submodules/TelegramUI/Components/PeerInfo/PeerInfoVisualMediaPaneNode/Sources/PeerInfoGiftsPaneNode.swift": {
+      "added": 68,
+      "removed": 7
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Actions/ProfileChatSettingsHandler.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/Actions/ProfileSharingHandler.swift": {
+      "added": 6,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/ProfileBusinessHoursRowView.swift": {
+      "added": 2,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/ProfileLocationRowContent.swift": {
+      "added": 1,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/ProfileScreen.swift": {
+      "added": 21,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/PeerInfo/ProfileScreen/Sources/ProfileScreenComponent.swift": {
+      "added": 59,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/QrStudioScreen/Sources/QrStudioCodePillView.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/QrStudioScreen/Sources/QrStudioEmojiTabView.swift": {
+      "added": 37,
+      "removed": 5
+    },
+    "submodules/TelegramUI/Components/QrStudioScreen/Sources/QrStudioGlassButtonView.swift": {
+      "added": 10,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/QrStudioScreen/Sources/QrStudioScreen.swift": {
+      "added": 135,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/QrStudioScreen/Sources/QrStudioSheetView.swift": {
+      "added": 12,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/RichTextAttachmentScreen/Sources/RichTextActionBarComponent.swift": {
+      "added": 5,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/RichTextAttachmentScreen/Sources/RichTextAttachmentScreen.swift": {
+      "added": 214,
+      "removed": 11
+    },
+    "submodules/TelegramUI/Components/Settings/AutomaticBusinessMessageSetupScreen/Sources/BusinessLinksSetupScreen.swift": {
+      "added": 20,
+      "removed": 18
+    },
+    "submodules/TelegramUI/Components/Settings/ChatbotSetupScreen/Sources/ChatbotSetupScreen.swift": {
+      "added": 66,
+      "removed": 9
+    },
+    "submodules/TelegramUI/Components/Settings/PeerNameColorScreen/Sources/GiftListItemComponent.swift": {
+      "added": 22,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Settings/PeerNameColorScreen/Sources/PeerNameColorProfilePreviewItem.swift": {
+      "added": 12,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Settings/PeerNameColorScreen/Sources/UserApperanceScreen.swift": {
+      "added": 4,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/Settings/WallpaperGalleryScreen/Sources/WallpaperGalleryItem.swift": {
+      "added": 4,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/Settings/WallpaperGalleryScreen/Sources/WallpaperGalleryToolbarNode.swift": {
+      "added": 60,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/Settings/WallpaperGridScreen/Sources/WallpaperUtils.swift": {
+      "added": 26,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/StaticGlassBackground/Sources/StaticGlassBackgroundView.swift": {
+      "added": 19,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/TextFieldComponent/Sources/TextFieldComponent.swift": {
+      "added": 5,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingScreen.swift": {
+      "added": 70,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingStyleSelectionComponent.swift": {
+      "added": 55,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingTextAreaComponent.swift": {
+      "added": 79,
+      "removed": 8
+    },
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingTextComponent.swift": {
+      "added": 243,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/TextProcessingScreen/Sources/TextProcessingTranslateContentComponent.swift": {
+      "added": 73,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Components/TranslateHeaderPanelComponent/Sources/ChatTranslationPanelNode.swift": {
+      "added": 29,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Components/Wallet/WalletScreen/Sources/WalletCollectiblesGridView.swift": {
+      "added": 32,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Components/Wallet/WalletScreen/Sources/WalletGiftStickerCoordinator.swift": {
+      "added": 13,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/AppDelegate.swift": {
+      "added": 46,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Sources/ApplicationContext.swift": {
+      "added": 4,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/Chat/ChatControllerLoadDisplayNode.swift": {
+      "added": 10,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Sources/Chat/ChatControllerMediaRecording.swift": {
+      "added": 8,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Sources/Chat/ChatControllerNavigationButtonAction.swift": {
+      "added": 3,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Sources/Chat/ChatControllerOpenMessageContextMenu.swift": {
+      "added": 20,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Sources/ChatController.swift": {
+      "added": 33,
+      "removed": 5
+    },
+    "submodules/TelegramUI/Sources/ChatControllerNode.swift": {
+      "added": 100,
+      "removed": 15
+    },
+    "submodules/TelegramUI/Sources/ChatControllerOpenAttachmentMenu.swift": {
+      "added": 68,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/ChatControllerRemoveAd.swift": {
+      "added": 62,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/ChatHistoryEntriesForView.swift": {
+      "added": 25,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/ChatHistoryListNode.swift": {
+      "added": 81,
+      "removed": 2
+    },
+    "submodules/TelegramUI/Sources/ChatHistoryNavigationButtons.swift": {
+      "added": 6,
+      "removed": 0
+    },
+    "submodules/TelegramUI/Sources/ChatInterfaceStateContextMenus.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/ChatInterfaceStateInputPanels.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/ChatManagingBotTitlePanelNode.swift": {
+      "added": 23,
+      "removed": 4
+    },
+    "submodules/TelegramUI/Sources/ChatMessageTransitionNode.swift": {
+      "added": 104,
+      "removed": 12
+    },
+    "submodules/TelegramUI/Sources/ChatSearchTitleAccessoryPanelNode.swift": {
+      "added": 24,
+      "removed": 3
+    },
+    "submodules/TelegramUI/Sources/CommandChatInputContextPanelNode.swift": {
+      "added": 92,
+      "removed": 6
+    },
+    "submodules/TelegramUI/Sources/OpenResolvedUrl.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/TelegramUI/Sources/SharedAccountContext.swift": {
+      "added": 7,
+      "removed": 2
+    },
+    "submodules/TemporaryCachedPeerDataManager/Sources/PeerChannelMemberCategoriesContextsManager.swift": {
+      "added": 5,
+      "removed": 0
+    },
+    "submodules/TextSelectionNode/Sources/TextSelectionNode.swift": {
+      "added": 60,
+      "removed": 0
+    },
+    "submodules/WalletContext/Sources/WalletCardStickers.swift": {
+      "added": 3,
+      "removed": 2
+    },
+    "submodules/WalletContext/Sources/WalletContext.swift": {
+      "added": 34,
+      "removed": 0
+    },
+    "submodules/WalletContext/Sources/WalletContextImpl.swift": {
+      "added": 1,
+      "removed": 0
+    },
+    "submodules/WalletContext/Sources/WalletModels.swift": {
+      "added": 2,
+      "removed": 1
+    },
+    "submodules/WalletContext/Sources/WalletStreaming.swift": {
+      "added": 1,
+      "removed": 1
+    },
+    "submodules/WallpaperBackgroundNode/Sources/WallpaperEdgeEffectNodeImpl.swift": {
+      "added": 13,
+      "removed": 5
+    }
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 16.5,
+  "frames": 990,
+  "fps": 60,
+  "theme": "light",
+  "language": "kk",
+  "takes": {
+    "S": {
+      "profile": {
+        "ios": "profile.owner.ios.json",
+        "android": "profile.owner.android.json"
+      },
+      "start": {
+        "screen": "privacy.messages",
+        "value": "everybody",
+        "android": {
+          "screen": "settings",
+          "params": {
+            "page": "PrivacyControlActivity",
+            "rulesType": 10
+          }
+        }
+      },
+      "lead": 2.0,
+      "tail": 0.5,
+      "warmup": true,
+      "clock": "clip"
+    },
+    "C": {
+      "profile": {
+        "ios": "profile.ios.json",
+        "android": "profile.android.json"
+      },
+      "start": {
+        "screen": "chat",
+        "peer": "Alice",
+        "layout": "keyboardSpaceBelow:603",
+        "requirement": "premium",
+        "android": {
+          "screen": "chat",
+          "peer": "Alice",
+          "params": {
+            "keyboardSpaceBelow": 603,
+            "stillBackground": true
+          }
+        }
+      },
+      "lead": 2.0,
+      "tail": 0.5,
+      "warmup": false,
+      "clock": "clip",
+      "_warmup": "[skeptic] false: a full warm-up leaves 'Don't ask again', the 100-Stars requirement, injected messages and a lower balance behind (the reset restores none of them) -> the recorded 1st send would show no alert and face B / the Android lock card would be wrong. Pre-roll instead: open the chat, type + clear once."
+    }
+  },
+  "composition": [
+    {
+      "from": 0.0,
+      "to": 1.0,
+      "face": "S"
+    },
+    {
+      "from": 1.0,
+      "to": 1.517,
+      "effect": "cube",
+      "direction": "left",
+      "outgoing": "S",
+      "incoming": "C",
+      "easing": "easeInOut"
+    },
+    {
+      "from": 1.517,
+      "to": 3.0,
+      "face": "C"
+    },
+    {
+      "from": 3.0,
+      "to": 3.517,
+      "effect": "cube",
+      "direction": "right",
+      "outgoing": "C",
+      "incoming": "S",
+      "easing": "easeInOut"
+    },
+    {
+      "from": 3.517,
+      "to": 6.5,
+      "face": "S"
+    },
+    {
+      "from": 6.5,
+      "to": 7.017,
+      "effect": "cube",
+      "direction": "left",
+      "outgoing": "S",
+      "incoming": "C",
+      "easing": "easeInOut"
+    },
+    {
+      "from": 7.017,
+      "to": 16.0,
+      "face": "C"
+    },
+    {
+      "from": 16.0,
+      "to": 16.483,
+      "effect": "cube",
+      "direction": "right",
+      "outgoing": "C",
+      "incoming": "S@0.000",
+      "easing": "easeInOut",
+      "note": "the incoming face is take S's frame 0 (the reset start state); the rotation must end exactly on it"
+    },
+    {
+      "from": 16.483,
+      "to": 16.5,
+      "face": "S@0.000",
+      "note": "static frame(s) identical to frame 0 -> loop"
+    }
+  ],
+  "loop": {
+    "type": "composite",
+    "note": "The scenario ends on the start screen in its initial state because the final cube lands on take S's frame 0 (the old clip did the same: it returned to 'Everybody' with the short footer). Nothing in either take needs resetting inside the clip. finish_clip.py's compose step ends the last rotation on that frame and holds it for the remaining frame(s), so the delivered last frame is bit-identical to the first (--seam force). Status bar clocks: 9:41 (iOS) / 10:30 (Android) on every frame of both takes."
+  },
+  "notes": [
+    "Two takes per platform (S = owner on Privacy > Messages, C = sender in Alice's chat) because the owner must be Premium and the sender must not be; the four cube rotations are a finishing-pipeline effect (plan.md 3.3), as in the old clip.",
+    "Take C is one continuous recording: it starts on the premium-locked face (B), a hidden command switches Alice's requirement to 100 Stars at t=4.0 while the settings face is on screen, and the paid flow runs from 9.0 s.",
+    "All times are clip seconds at 60 fps from the storyboard (iOS table; Android within +-1 frame: 0.117/3.983/9.733/11.217).",
+    "Touch-down times (frame): row 2 @28, Charge @239, knob press @300 then drag to 331, send @584, Pay @674, send @825. Rings/discs are composited from taps.json.",
+    "Dropped post effects: placeholder emphasis (428-535), flying stars + avatar bursts, send-button star, Dynamic Island morph, iOS lock shackle (plan.md 3.3; decision 2 keeps the stars as a pipeline lottie overlay if that effect gets built).",
+    "Demo-only tweaks (plan.md 3.4): initial charge 750, composer on the crop line, alert centred in the window, hidden pre-check of 'Don't ask again', confirm (checkmarks) 0.3 s after each paid send, Android clocks under the time scale, still wallpaper.",
+    "[skeptic] Beat fields follow pipeline/docs/script-schema.md exactly (text/rollIn/stagger/name at the beat's top level). The Android runner (PromoDemoScript) runs one script per profile and has no 'takes': it plays script.S.json / script.C.json, generated from this master; iOS's new autopilot may read this file and filter by 'take'. Android 13.2 shows the 'Message Sent' toast after EVERY paid send (StarsController.beforeSendingMessage -> showPaidMessageToast); see plan.md decision 11."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "take": "S",
+      "action": "command",
+      "params": {
+        "elements": [
+          "statusBar",
+          "nav",
+          "settings.row:*",
+          "settings.slider",
+          "settings.footer"
+        ]
+      },
+      "note": "positioned; log live rects (pt/dp) of the rows, the slider track/knob and the footer",
+      "name": "logGeometry"
+    },
+    {
+      "t": 0.0,
+      "take": "C",
+      "action": "command",
+      "params": {
+        "elements": [
+          "statusBar",
+          "nav.avatar",
+          "chat.emptyCard",
+          "composer",
+          "composer.send"
+        ]
+      },
+      "note": "positioned on the premium-locked chat (face B); composer region = the keyboard-space layout",
+      "name": "logGeometry"
+    },
+    {
+      "t": 0.0,
+      "take": "S",
+      "action": "wait",
+      "until": 0.467,
+      "note": "frames 0-27: Privacy > Messages, Everybody selected"
+    },
+    {
+      "t": 0.467,
+      "take": "S",
+      "action": "tap",
+      "target": "settings.row:Privacy.Messages.ValueContactsAndPremium",
+      "params": {
+        "androidTarget": "settings.row:@PrivacyMessagesContactsAndPremium"
+      },
+      "note": "touch-down frame 28 (ring from 8); checkmark/radio moves to row 2"
+    },
+    {
+      "t": 0.8,
+      "take": "S",
+      "action": "wait",
+      "until": 1.0,
+      "note": "hold, row 2 selected"
+    },
+    {
+      "t": 1.0,
+      "action": "effect",
+      "target": "screen",
+      "params": {
+        "direction": "left",
+        "outgoing": "S",
+        "incoming": "C"
+      },
+      "until": 1.517,
+      "note": "post: cube rotation to Alice's chat (premium-locked)",
+      "name": "cube",
+      "_post": "composition only (finish_clip compose); not sent to either app"
+    },
+    {
+      "t": 1.517,
+      "take": "C",
+      "action": "wait",
+      "until": 3.0,
+      "note": "face B: 'Subscribe to Premium to message Alice. / Get Premium', bottom panel 'Only Premium users can message Alice. / Learn more...'; Android lock lottie plays once"
+    },
+    {
+      "t": 3.0,
+      "action": "effect",
+      "target": "screen",
+      "params": {
+        "direction": "right",
+        "outgoing": "C",
+        "incoming": "S"
+      },
+      "until": 3.517,
+      "note": "post: back to the settings",
+      "name": "cube",
+      "_post": "composition only (finish_clip compose); not sent to either app"
+    },
+    {
+      "t": 3.517,
+      "take": "S",
+      "action": "wait",
+      "until": 3.983,
+      "note": "hold, row 2 selected"
+    },
+    {
+      "t": 3.983,
+      "take": "S",
+      "action": "tap",
+      "target": "settings.row:Privacy.Messages.ChargeForMessages",
+      "params": {
+        "androidTarget": "settings.row:@PrivateMessagesChargePrice"
+      },
+      "note": "touch-down frame 239 (ring from 217); footer changes, price slider (750 Stars) + Remove Fee sections appear"
+    },
+    {
+      "t": 4.0,
+      "take": "C",
+      "action": "command",
+      "params": {
+        "peer": "Alice",
+        "stars": 100
+      },
+      "hidden": true,
+      "note": "hidden (the settings face is on screen): Alice now charges 100 Stars; lock card 'Alice charges *100 for each message. / Buy Stars', placeholder 'Message for *100'",
+      "name": "setRequirement"
+    },
+    {
+      "t": 4.333,
+      "take": "S",
+      "action": "wait",
+      "until": 5.0,
+      "note": "hold: Charge for Messages, 750 Stars"
+    },
+    {
+      "t": 5.0,
+      "take": "S",
+      "action": "drag",
+      "from": "settings.slider.knob",
+      "to": "settings.slider.value:100",
+      "duration": 0.517,
+      "easing": "easeInOut",
+      "params": {
+        "androidFrom": "settings.slider",
+        "androidTo": "settings.sliderValue:100",
+        "pressRing": true
+      },
+      "note": "ring approaches from frame 277, contracts on the knob at 300, follows the finger to 331, fades by 347; label 750 Stars -> 100 Stars, footer value cross-fades"
+    },
+    {
+      "t": 5.8,
+      "take": "S",
+      "action": "wait",
+      "until": 6.5,
+      "note": "hold at 100 Stars (this is take S's last used frame)"
+    },
+    {
+      "t": 6.5,
+      "action": "effect",
+      "target": "screen",
+      "params": {
+        "direction": "left",
+        "outgoing": "S",
+        "incoming": "C"
+      },
+      "until": 7.017,
+      "note": "post: into the paid chat",
+      "name": "cube",
+      "_post": "composition only (finish_clip compose); not sent to either app"
+    },
+    {
+      "t": 7.017,
+      "take": "C",
+      "action": "wait",
+      "until": 9.0,
+      "note": "face C hold; the old placeholder-emphasis effect (7.133-8.933) is dropped"
+    },
+    {
+      "t": 9.0,
+      "take": "C",
+      "action": "type",
+      "note": "no keyboard; field grows to 2 lines; send pill '*100' appears",
+      "text": "Сәлем! Арнаңды қатты жақсы көретінімді айтқым келді!",
+      "rollIn": true,
+      "stagger": 0.042
+    },
+    {
+      "t": 9.733,
+      "take": "C",
+      "action": "tap",
+      "target": "composer.send",
+      "note": "touch-down frame 584 (ring from 566); Confirm Payment alert + balance pill (9500) appear at 585"
+    },
+    {
+      "t": 10.5,
+      "take": "C",
+      "action": "tap",
+      "target": "alert.check:Chat.PaidMessage.Confirm.DontAskAgain",
+      "hidden": true,
+      "params": {
+        "androidTarget": "alert.button:@MessageLockedStarsConfirmMessageDontAsk"
+      },
+      "note": "pre-check 'Don't ask again' as the old clip shows it; no ring"
+    },
+    {
+      "t": 11.233,
+      "take": "C",
+      "action": "tap",
+      "target": "alert.button:Chat.PaidMessage.Confirm.PayForMessage",
+      "params": {
+        "androidTarget": "alert.button:1 хатқа төлеу"
+      },
+      "note": "touch-down frame 674 (ring from 653); alert + pill dismiss, outgoing bubble (clock) + 'Today' chip at 676"
+    },
+    {
+      "t": 11.45,
+      "take": "C",
+      "action": "command",
+      "note": "demo-only: checkmarks at 687 (the product holds a paid message while Undo is possible)",
+      "name": "confirmSentMessages"
+    },
+    {
+      "t": 11.767,
+      "take": "C",
+      "action": "command",
+      "params": {
+        "key": "reply1",
+        "text": "Көп рақмет"
+      },
+      "note": "incoming 'Thanks so much 9:41'",
+      "name": "injectIncoming"
+    },
+    {
+      "t": 11.867,
+      "take": "C",
+      "action": "command",
+      "params": {
+        "key": "sticker",
+        "sticker": "media/husky-kiss.tgs"
+      },
+      "note": "incoming animated sticker (husky blowing a kiss); list scrolls up",
+      "name": "injectIncoming"
+    },
+    {
+      "t": 13.0,
+      "take": "C",
+      "action": "type",
+      "note": "2nd message; send pill '*100'",
+      "text": "Мен Италияданмын, жақында бізге де видео түсіруге келерсің деп үміттенемін",
+      "rollIn": true,
+      "stagger": 0.042
+    },
+    {
+      "t": 13.75,
+      "take": "C",
+      "action": "tap",
+      "target": "composer.send",
+      "note": "touch-down frame 825 (ring from 806); no alert ('Don't ask again'); toast 'Message Sent / You paid 100 Stars / Undo' slides down from the top (826)"
+    },
+    {
+      "t": 14.1,
+      "take": "C",
+      "action": "command",
+      "note": "demo-only: checkmarks at 846",
+      "name": "confirmSentMessages"
+    },
+    {
+      "t": 14.5,
+      "take": "C",
+      "action": "command",
+      "params": {
+        "key": "reply2",
+        "text": "Осы жазда, уәде беремін!"
+      },
+      "note": "incoming 'This summer, I promise! 9:41'; toast stays, sticker loops",
+      "name": "injectIncoming"
+    },
+    {
+      "t": 14.5,
+      "take": "C",
+      "action": "wait",
+      "until": 16.0,
+      "note": "hold"
+    },
+    {
+      "t": 16.0,
+      "action": "effect",
+      "target": "screen",
+      "params": {
+        "direction": "right",
+        "outgoing": "C",
+        "incoming": "S@0.000"
+      },
+      "until": 16.483,
+      "note": "post: back to Privacy > Messages in its initial state = frame 0",
+      "name": "cube",
+      "_post": "composition only (finish_clip compose); not sent to either app"
+    },
+    {
+      "t": 16.483,
+      "action": "wait",
+      "until": 16.5,
+      "note": "frame(s) identical to frame 0 (loop)"
+    },
+    {
+      "t": 7.0,
+      "take": "S",
+      "action": "end",
+      "note": "take S recording stop (6.5 s + 0.5 s tail)"
+    },
+    {
+      "t": 16.5,
+      "take": "C",
+      "action": "end",
+      "note": "take C recording stop (16.0 s + 0.5 s tail)"
+    }
+  ]
+}

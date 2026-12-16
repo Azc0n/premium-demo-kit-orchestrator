@@ -1,0 +1,23 @@
+{
+  "_comment": "Tap overlay input for pipeline/tools/finish_clip.py. The old clip has NO tap indicators; this single ring marks the one user action of the remake, the Premium ✕ on the sponsored message (plan §6 decision 2). Coordinates are ESTIMATES in pt of the full 402×874 screen for the current layout (the clip keeps y 271…874): the ad card sits above the iOS glass 'Mute' panel (panel top ≈ 790 pt, home indicator below) with the ✕ 32×32 pt at the card's top-right (ChatMessageBubbleItemNode.swift:5167-5170); on Android the ✕ is NOT inside the card: it is the round 32 dp side button OUTSIDE the bubble at its top-right (SIDE_BUTTON_SPONSORED_CLOSE, ChatMessageCell.java:18783-18784, centre = sideStartX/Y + 16 dp), with a '⋯' button under it when can_report. The autopilot log replaces x/y with the control's live centre; t = finger-down = the frame the app reacts (storyboard f123).",
+  "screen_width_pt": 402,
+  "estimated": true,
+  "taps": [
+    {
+      "t": 2.05,
+      "x": 284,
+      "y": 672,
+      "kind": "tap",
+      "note": "✕ of the 'Sponsored · What is this? / TeleGamers' card; ring approaches from ≈ 1.60 s; the dust starts at ≈ 2.08 s"
+    }
+  ],
+  "android_estimate": [
+    {
+      "t": 2.05,
+      "x": 352,
+      "y": 668,
+      "kind": "tap",
+      "note": "side ✕ right of the 'Ad · what's this? / TeleGamers' bubble, near the bubble's top (centre ≈ bubble right + 6…22 dp, top + 22 dp); estimate only — the autopilot log gives the live centre"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "theme": "light",
+  "language": "fr",
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "duration": 16.0,
+  "start": {
+    "screen": "profile",
+    "peer": "Alicia"
+  },
+  "usefulHeight": 603,
+  "_options": "Android segment B (as iOS B, the clip's clock): Alicia's profile, the when? pill (a ring; the reveal is the command), Message, the menu with the read date.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "hidden": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.133,
+      "action": "tap",
+      "target": "profile.statusPill",
+      "params": {
+        "touch": false
+      }
+    },
+    {
+      "t": 9.6,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "time": "9:41"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.3,
+      "action": "tap",
+      "target": "profile.action:Message"
+    },
+    {
+      "t": 12.65,
+      "action": "tap",
+      "target": "chat.message:Besoin des notes de cours ?"
+    },
+    {
+      "t": 14.633,
+      "action": "command",
+      "name": "closeMenu",
+      "hidden": true
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.4,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 40000
+}

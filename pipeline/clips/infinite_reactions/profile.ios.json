@@ -1,0 +1,296 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "customEmoji": {
+    "fox-grin": "assets/emoji/fox-05.tgs",
+    "frog": "assets/emoji/frog-01.tgs",
+    "hand-yellow": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-131.tgs",
+    "big-pink-stareyes": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-033.tgs",
+    "big-frog-block": "assets/emoji/frog-01.tgs",
+    "big-duck-grin": "assets/emoji/duck-02.tgs",
+    "big-fox-thinking": "assets/emoji/fox-29.tgs",
+    "react-purple-cat": "assets/emoji/frog-18.tgs",
+    "react-pink-bunny": "assets/emoji/apple-halo.tgs",
+    "react-fox-wow": "assets/emoji/fox-28.tgs",
+    "react-duck-tongue": "assets/emoji/duck-08.tgs",
+    "react-pink-cherry": "assets/emoji/apple-shiny.tgs",
+    "react-skull": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-112.tgs",
+    "react-fox-mindblown": "assets/emoji/fox-28.tgs",
+    "react-quack-duck": "assets/emoji/duck-16.tgs",
+    "react-purple-owl": "assets/emoji/purple-owl.tgs",
+    "react-pink-oio": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-057.tgs",
+    "react-rainbow-skull": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-111.tgs",
+    "react-pink-face": "assets/emoji/apple-nerd.tgs",
+    "fox-star-eyes": "assets/emoji/fox-20.tgs",
+    "duck-sweat": "assets/emoji/duck-04.tgs",
+    "react-love-heart": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-648.tgs",
+    "react-party-popper": "@PROJECT@/pipeline/assets/emoji/APPLE EMOJI 3/10) ОБЪЕКТЫ/145 🎉 Party Popper (@visvoid)/🎉.tgs",
+    "react-blue-star": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-387.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "James",
+      "lastName": "",
+      "username": "james",
+      "avatarPath": "assets/av/james-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "rocket sticker sender (old: young man, yellow frame glasses)",
+      "nameColor": 3
+    },
+    {
+      "firstName": "Charlotte",
+      "lastName": "",
+      "username": "charlotte",
+      "avatarPath": "assets/av/charlotte-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "msg 1 and 'Wow…' (old: woman in sunglasses + pink cap)",
+      "nameColor": 2
+    },
+    {
+      "firstName": "Roxanne",
+      "lastName": "",
+      "username": "roxanne",
+      "avatarPath": "assets/av/roxanne-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "the 4 big emoji + apple sticker (old: teal-background woman)",
+      "nameColor": 1
+    },
+    {
+      "firstName": "Oliver",
+      "lastName": "",
+      "username": "oliver",
+      "avatarPath": "assets/av/oliver-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "'Are there any events…' (old: dark-haired man, teal bg)",
+      "nameColor": 3
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "",
+      "username": "emma",
+      "avatarPath": "assets/av/emma-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "the reply 'Telemoji Fest' (old: purple beanie, camera)",
+      "nameColor": 5
+    },
+    {
+      "firstName": "Henry",
+      "lastName": "",
+      "username": "henry",
+      "avatarPath": "assets/av/henry-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "'Guys, OMG…' (old: man in cap, red jacket)",
+      "nameColor": 6
+    },
+    {
+      "firstName": "Penelope",
+      "lastName": "",
+      "username": "penelope",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/penelope.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "reactor avatar in pills / '45 Reactions' row"
+    },
+    {
+      "firstName": "Halbert",
+      "lastName": "",
+      "username": "halbert",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/halbert.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "reactor avatar"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Weekend Plans",
+      "avatarPath": "assets/av/weekend-original.jpg",
+      "wallpaperPath": "assets/weekend_wallpaper.png",
+      "memberCount": 256,
+      "onlineCount": 128,
+      "members": [
+        "James",
+        "Charlotte",
+        "Roxanne",
+        "Oliver",
+        "Emma",
+        "Henry",
+        "Penelope",
+        "Halbert"
+      ],
+      "pinned": false,
+      "muted": false,
+      "messages": [
+        {
+          "from": "James",
+          "time": "9:23:05 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/rocket-right.tgs",
+            "emoji": "🚀"
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:11 PM",
+          "text": "Weekend is coming [🦊](tg://emoji?name=fox-grin)"
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:17 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/faces.tgs",
+            "emoji": "🤩"
+          }
+        },
+        {
+          "from": "Oliver",
+          "time": "9:23:23 PM",
+          "text": "Are there any events\nthis weekend? [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-purple-cat",
+              "count": 22
+            },
+            {
+              "customEmoji": "react-pink-bunny",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "from": "Emma",
+          "time": "9:23:29 PM",
+          "replyTo": 3,
+          "text": "[🤚](tg://emoji?name=hand-yellow) Telemoji Fest [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-wow",
+              "count": 27
+            },
+            {
+              "customEmoji": "react-duck-tongue",
+              "count": 18
+            }
+          ],
+          "readStats": {
+            "reactionCount": 45,
+            "peers": [
+              "Penelope",
+              "Halbert",
+              "Charlotte"
+            ]
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:35 PM",
+          "text": "Wow, is this the best motion effect related fest ever?",
+          "reactions": [
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 20
+            },
+            {
+              "customEmoji": "react-skull",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:41 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/peach-right.tgs",
+            "emoji": "🍎"
+          }
+        },
+        {
+          "from": "Henry",
+          "time": "9:23:47 PM",
+          "text": "Guys, OMG\nHave you heard the farmers vetoed the fest? They said there were too many apple trees around!",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-mindblown",
+              "count": 65
+            },
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 47
+            },
+            {
+              "customEmoji": "react-quack-duck",
+              "count": 25
+            },
+            {
+              "customEmoji": "react-purple-owl",
+              "count": 12
+            }
+          ]
+        }
+      ],
+      "creator": true,
+      "wallpaper": {
+        "colors": [
+          "#9DD4ED",
+          "#C1C6F0",
+          "#D5BCED",
+          "#E7B4D3"
+        ],
+        "intensity": 35,
+        "rotation": 0
+      }
+    }
+  ],
+  "reportDemo": {
+    "_comment": "Existing key (OfflineDemoReportProfile.swift:79-83): seeds AvailableReactions + CloudTopReactions from the designers' pack folder; the channel is optional. 8 entries: the 7 of the bar plus 🤔 revealed by the pull.",
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍",
+      "👎",
+      "❤️",
+      "🔥",
+      "🥰",
+      "👏",
+      "😁",
+      "🤔",
+      "❤️‍🔥",
+      "🤩",
+      "🤯",
+      "😍",
+      "🎉",
+      "🤣",
+      "😇",
+      "😎",
+      "💯",
+      "👀",
+      "🙏",
+      "😢",
+      "😱",
+      "🤬",
+      "🥴",
+      "🌚"
+    ],
+    "_skeptic": "With all 8 in CloudTopReactions the panel has NO POPULAR section (EmojiPagerContentSignals.swift:882-925 skips items already in the top row; seedOfflineDemoReactions writes every asset to both lists, OfflineDemoReportDemo.swift:205-231). Needs the new 'topCount' (only the first N go to CloudTopReactions) plus ≥ 9 more designer emoji in 'reactions' (the folder has 71).",
+    "topCount": 8,
+    "_topCount": "NOT SUPPORTED today (~5 lines in seedOfflineDemoReactions)"
+  },
+  "premiumReactionsPerMessage": 3,
+  "topReactionCount": 8,
+  "hideEmojiPackTip": true,
+  "loopStickers": true
+}

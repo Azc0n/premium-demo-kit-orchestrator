@@ -1,0 +1,283 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "emojiStatus": "cake",
+  "folderTags": true,
+  "folderTabCounters": false,
+  "folderTabInset": 12,
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "Hoi! Is mijn bestelling al onderweg?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:55 PM",
+          "text": "Bezorging is er over 5 minuten."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Hey!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:54 PM",
+          "text": "Kan ik een taart op maat bestellen?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:53 PM",
+          "text": "Het ontwerp van de verjaardagstaart was fantastisch!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:20 PM",
+          "text": "Hebben jullie iets glutenvrij?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:52 PM",
+          "text": "Ja, we hebben glutenvrij brood op voorraad!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:51 PM",
+          "text": "Graag meer vegan opties."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:10 PM",
+          "text": "Je taart staat klaar om opgehaald te worden."
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Top, duidelijk."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "emoji": "🧁",
+      "colors": [
+        "#f6a1b8",
+        "#c86dd7"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36:10 PM",
+          "text": "Tot vrijdag bij de proeverij!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "emoji": "🥐",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35:20 PM",
+          "text": "Kunnen jullie een bruidstaart voor 80 personen maken?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "emoji": "🍪",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34:30 PM",
+          "text": "Bedankt, de koekjes waren perfect."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "emoji": "🥯",
+      "colors": [
+        "#ffecd2",
+        "#fcb69f"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33:40 PM",
+          "text": "Is het zuurdesembrood er weer?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "emoji": "🍩",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32:50 PM",
+          "text": "Topservice, zoals altijd."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "emoji": "🥧",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31:00 PM",
+          "text": "Bezorgen jullie op zondag?"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Bestellingen",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Bezorging",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Feedback",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Events",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Klachten",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Groothandel",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ]
+}

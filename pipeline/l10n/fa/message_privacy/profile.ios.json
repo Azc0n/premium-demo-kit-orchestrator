@@ -1,0 +1,99 @@
+{
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "برای شام میای؟"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "مامان داره می‌پرسه"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "الو؟؟"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "این پرتقال‌ها رو ببین"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "تازه از بازار"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "فردا کمی می‌آرم"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "قبوله؟"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "خیلی ممنونم"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "همین تابستان، قول می‌دهم!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true
+}

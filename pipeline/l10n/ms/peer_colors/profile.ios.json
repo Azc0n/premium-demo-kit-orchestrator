@@ -1,0 +1,186 @@
+{
+  "firstName": "Monika",
+  "lastName": "Lockwood",
+  "phone": "14155550199",
+  "username": "monika",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "customEmoji": {
+    "nerd": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-030.tgs",
+    "fox": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-234.tgs",
+    "owl": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs",
+    "wave": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs",
+    "pattern-boar": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-243.tgs",
+    "pattern-pumpkin": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-117.tgs",
+    "pattern-croc": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs",
+    "pattern-heart": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-648.tgs",
+    "pattern-coffee": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-454.tgs",
+    "pattern-ghost": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-111.tgs",
+    "pattern-cat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-324.tgs",
+    "profile-whale": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-292.tgs",
+    "profile-palette": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-495.tgs",
+    "profile-cap": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-222.tgs",
+    "profile-star": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-387.tgs",
+    "profile-bat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-260.tgs",
+    "profile-koala": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-239.tgs",
+    "profile-balloon": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-609.tgs"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "🔥",
+      "🤩"
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "lastName": "Fox",
+      "username": "sarahfox1995",
+      "avatarPath": "assets/av/sarah-fox.jpg",
+      "premium": true,
+      "isOnline": true,
+      "bio": "Artis dari London.",
+      "emojiStatus": "wave",
+      "profileColor": 5,
+      "profileBackgroundEmoji": "profile-whale",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "11:02 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:03 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:04 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-3.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:05 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-4.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:06 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-5.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:07 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-6.jpg"
+          }
+        }
+      ],
+      "nameColor": 1,
+      "backgroundEmoji": "pattern-boar",
+      "phone": ""
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Copper",
+      "username": "martin",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 5
+    },
+    {
+      "firstName": "Diana",
+      "username": "diana",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/roxanne.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 3
+    }
+  ],
+  "groups": [
+    {
+      "title": "Dragon Tales",
+      "avatarPath": "assets/av/dragon-tales.jpg",
+      "memberCount": 127,
+      "onlineCount": 42,
+      "members": [
+        "Martin",
+        "Sarah",
+        "Diana"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Martin",
+          "time": "12:39 PM",
+          "text": "Main DND minggu depan [🤓](tg://emoji?name=nerd)"
+        },
+        {
+          "incoming": false,
+          "time": "12:39 PM",
+          "text": "Saya buat keputusan jadi Tiefling"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "text": "Ada idea seni watak?"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "replyTo": 2,
+          "text": "Lihat laman ini untuk cipta watak. Contoh tag di bawah [🦊](tg://emoji?name=fox)",
+          "reactions": [
+            {
+              "emoji": "🔥",
+              "count": 8
+            },
+            {
+              "emoji": "🤩",
+              "count": 5
+            }
+          ],
+          "media": {
+            "type": "webpage",
+            "url": "https://herocreator.example/wizard-tiefling",
+            "displayUrl": "herocreator.example",
+            "siteName": "Hero Creator",
+            "title": "Wizard Tiefling",
+            "description": "Garis seni tegas, warna terang, susun atur panel halus, Tiefling, jubah hijau, perisai kulit, potret fantasi, helaian watak, seni konsep",
+            "imagePath": "assets/photos/tiefling.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "from": "Diana",
+          "time": "12:42 PM",
+          "text": "Wah, saya suka sangat! [🦉](tg://emoji?name=owl)"
+        }
+      ]
+    }
+  ],
+  "fullPeerColors": true
+}

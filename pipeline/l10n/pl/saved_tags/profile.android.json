@@ -1,0 +1,701 @@
+{
+  "appLanguage": "pl",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true
+  },
+  "customEmoji": {
+    "⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "✅": "assets/emoji/RestrictedEmoji-695.tgs",
+    "✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "🏆": "Cele",
+    "🔑": "Hasła",
+    "📚": "Nauka",
+    "✈️": "Podróże"
+  },
+  "savedTags": {
+    "searchCaret": false,
+    "searchArrows": false,
+    "landTopInset": 3,
+    "landMaxShift": 75,
+    "applyBurst": false,
+    "applyFlyMs": 300,
+    "authorOnMedia": true
+  },
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 400,
+        "text": "OKRs Q1: wdrożyć redesign, zatrudnić dwóch inżynierów, zmniejszyć churn o 10%.",
+        "tags": [
+          "⭐",
+          "🎓",
+          "💼",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 396,
+        "text": "Login admina routera Wi-Fi: na naklejce na obudowie.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 392,
+        "text": "Do przeczytania: Deep Work, Atomic Habits, Pragmatyczny programista.",
+        "tags": [
+          "📚",
+          "⭐",
+          "💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 388,
+        "text": "Lot BA2491 LHR → KGL, 22 gru, 21:35. Miejsce 14A.",
+        "tags": [
+          "✈️",
+          "⏰",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 384,
+        "text": "Kody zapasowe są w sejfie, druga półka.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 380,
+        "text": "Dentysta, 12 sty 10:00. Zabierz kartę ubezpieczenia.",
+        "tags": [
+          "⏰",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 376,
+        "text": "Budżet miesięczny: czynsz 1450 · zakupy 400 · oszczędności 600.",
+        "tags": [
+          "💸",
+          "💼",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 372,
+        "text": "Slajdy na obronę pracy, wersja końcowa v7.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 368,
+        "text": "Odnowienie ubezpieczenia auta do 5 lut.",
+        "tags": [
+          "💸",
+          "⏰",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 364,
+        "text": "Lista do Lizbony: ładowarka, adapter, krem z filtrem, kapelusz.",
+        "tags": [
+          "✈️",
+          "🛍️",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 360,
+        "text": "Rezerwacja hotelu 8841-PRG, zameldowanie od 15:00.",
+        "tags": [
+          "✈️",
+          "🔑",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 356,
+        "text": "Notatki z wykładu: Termodynamika, tydzień 3.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 352,
+        "text": "Szkic: Drogi zespole, dziękuję wszystkim za niesamowity rok…",
+        "tags": [
+          "✍️",
+          "💼",
+          "💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 348,
+        "text": "Pomysły na blog: rytuały pracy zdalnej, asynchroniczne stand-upy, piątki na pracę głęboką.",
+        "tags": [
+          "✍️",
+          "💡",
+          "🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 344,
+        "text": "Podpowiedź do hasła admina: pierwsze zwierzątko + numer ulicy.",
+        "tags": [
+          "🔑",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 340,
+        "text": "Pomysły na prezent dla mamy: jedwabna apaszka, książka o ogrodnictwie, dzień w spa.",
+        "tags": [
+          "🛍️",
+          "❤️",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 336,
+        "text": "Plan eseju: wstęp, trzy argumenty, zakończenie.",
+        "tags": [
+          "🎓",
+          "✍️",
+          "📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 332,
+        "text": "Notatki ze stand-upu, 12 sty: blokery usunięte, demo w czwartek.",
+        "tags": [
+          "💼",
+          "✍️",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 328,
+        "text": "Klucz odzyskiwania GitHub: w menedżerze haseł, folder Praca.",
+        "tags": [
+          "🔑",
+          "💼",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 324,
+        "text": "Cotygodniowe podsumowanie w każdy piątek o 16:00.",
+        "tags": [
+          "⏰",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 320,
+        "text": "Wspólny login do streamingu — zapytaj Dana przed zmianą.",
+        "tags": [
+          "🔑",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 318,
+        "text": "Przypomnienie PIN-u do banku: rok poznania + 7.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 317,
+        "text": "Lektura na seminarium: rozdziały 4–6 do poniedziałku.",
+        "tags": [
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 316,
+        "text": "Kod do drzwi biura zmienia się 1-go — sprawdź maila.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 315,
+        "text": "Panel admina drukarki: użytkownik admin, klucz na wiki IT.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "time": "8:55 AM",
+        "daysAgo": 315,
+        "text": "Kraina malowniczych wzgórz i majestatycznych goryli – niezapomniana przygoda w sercu Afryki.",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-tall.jpg"
+        },
+        "tags": [
+          "✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "7:45 AM",
+        "daysAgo": 283,
+        "text": "Namiot, śpiwór, buty trekkingowe, plecak, bidon, bakalie, apteczka, mapa i kompas, latarka, odzież przeciwdeszczowa",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "time": "11:30 AM",
+        "daysAgo": 279,
+        "text": "Tylko dwie rzeczy: mapa i kompas. Teraz w końcu trafisz do kosza na śmieci i na pranie bez pytania o drogę.\n\nCałuję, Twoja żona 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "Co kupić w galerii?"
+        },
+        "tags": [
+          "🛍️",
+          "🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "6:10 PM",
+        "daysAgo": 277,
+        "text": "Lista zakupów: mleko, chleb i ta rzecz, o której zapomnę zaraz po wejściu do sklepu.",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "tags": [
+          "🏆",
+          "❗"
+        ],
+        "markdownPath": "markdown/workout.md"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "8:25 PM",
+        "text": "Ucz się pod wodą, by zwiększyć skupienie i uciec od rozpraszaczy.",
+        "tags": [
+          "💡",
+          "📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "Zostać milionerem. Plan: wygrać w totka. Plan B: zostać miliarderem.",
+        "tags": [
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "9:41:30 PM",
+        "text": "Jutro rocznica. Kup prezent, nie tylko kwiatek!",
+        "tags": []
+      }
+    ],
+    "wallpaper": {
+      "imagePath": "wallpapers/gradient.jpg"
+    }
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "NY24 Party",
+    "Sarah",
+    "Jessica",
+    "Foodie Friends",
+    "David",
+    "Mark"
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Właśnie oglądam!"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:35 PM",
+          "text": "Oglądał ktoś ostatnią prezentację?"
+        }
+      ],
+      "stories": [
+        {
+          "type": "photo",
+          "path": "stories/sarah.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:10 PM",
+          "text": "Hej z rana! Kawa później?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:30 PM",
+          "text": "Mam nadzieję, że masz dziś równie udany dzień co ja."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Mogę zaprosić znajomego?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "hidden": true,
+      "profileColor": 1
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "incoming": true,
+          "read": true,
+          "time": "9:38 PM",
+          "text": "Kto przynosi głośniki?"
+        },
+        {
+          "from": "Jennie",
+          "incoming": true,
+          "read": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:12 PM",
+          "text": "Lunch jutro?"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:14 PM",
+          "text": "Wchodzę w to!"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:16 PM",
+          "text": "Też"
+        },
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:20 PM",
+          "text": "Gdzieś blisko biura, proszę"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:23 PM",
+          "text": "Tajskie?"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:26 PM",
+          "text": "Jadłem wczoraj tajskie 😅"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:29 PM",
+          "text": "Ktoś zna dobrą knajpę wegańską blisko biura?"
+        }
+      ]
+    }
+  ],
+  "script": "script.android.json",
+  "availableReactions": [
+    {
+      "emoji": "👻",
+      "title": "Ghost",
+      "path": "assets/emoji/RestrictedEmoji-111.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "Android (en): the values the app logged on the delivered take (out/business_location.android.en.taps.json, written by PromoDemoScript from the controls' live positions at the actual touch times; the wrapper passes that out/ file to finish_clip.py, this copy is the record). Tap 1 = the location row's 44 dp map thumbnail (ProfileLocationCell.promoDemoThumbCenter: the info card is inset 12 dp, the thumbnail 16 dp from its right edge, 8 dp from the row's top; the row's top is 286 dp with the bio expanded), tap 2 = the Location screen's glass back pill (SimpleActionBar back button). iOS: to be measured on the iOS take (the storyboard's old ring centre maps to ~(355, 349) pt of the 402 pt screen; the close is the card's glass X).",
+  "screen_width_pt": 402,
+  "screen_height_pt": 874,
+  "taps": [
+    {
+      "t": 0.5,
+      "x": 352,
+      "y": 316,
+      "kind": "tap"
+    },
+    {
+      "t": 2.483,
+      "x": 29,
+      "y": 80,
+      "kind": "tap"
+    }
+  ],
+  "_android": {
+    "measured": "2026-11-03 take 2: thumbnail centre (352, 316) dp (location row top 286 dp, 61.7 dp tall; bio expanded), back pill centre (29, 80) dp on the Location screen; ring frames 3-46 and 122-165 of the 210"
+  }
+}

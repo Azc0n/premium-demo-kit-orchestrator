@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/ai_compose/out/ai_compose.android.en.cut.mov",
+  "taps": "android5/raw/clips/ai_compose/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

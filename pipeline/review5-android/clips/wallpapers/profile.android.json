@@ -1,0 +1,383 @@
+{
+  "_comment": "wallpapers clip, Android 13.2.0 promo-demo profile (English). Real PromoDemoProfile/PromoDemoSeeder keys only (docs/promo-demos-android.md, Tools/promo-demo/quote/profile.json). Pushed by device-setup.sh with assets/ beside it; Tools/promo-demo/paywall/record_android.py runs script.android.json (generic PromoDemoScript autopilot). Status bar 10:30 (SystemUI demo mode, from 'clock'); message times 10:30 PM so the bubbles match the clock ('10:30' alone parses as 10:30 AM). The self user has no avatarPath on purpose: stories/avatars/me.jpg is Alicia's face.",
+  "_stage2": "DECISIONS 56 (Android) — pipeline/stage2/wallpapers/android/BRIEF.md. wallpaperUpload.progressMs 700 + progressCurve (fitted to the old clip's digits: 0 % at f602, 50 % f619, 80 % f630, 100 % f644): the 'Setting new wallpaper… N%' roll (PromoDemoWallpapers.driveUpload / shownUploadProgress); the file's parts are answered when the roll ends, uploadWallPaper and setChatWallPaper after partMs (50) each. wallpaperUnlock.lock: the preview's 'Apply for Me and Alicia' shows the lock until the script's unlockApply (PromoDemoWallpaperUnlock). Everything else unchanged.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "script": "script.android.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "phone": "888911922",
+    "username": "alex",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "moon",
+      "avatarPath": "assets/alicia-original.jpg",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "text": "Just landed in Paris [🇫🇷](tg://emoji?name=flag-fr)",
+          "read": true,
+          "media": {
+            "type": "photo",
+            "path": "assets/paris-original.jpg"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "text": "What's first, The Louvre?",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "text": "Probably croissants [😋](tg://emoji?name=yum)",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/lol-pixels.tgs",
+            "emoji": "😂"
+          }
+        }
+      ],
+      "bio": "25 y.o. photographer from Rome",
+      "chatTheme": "🏠"
+    }
+  ],
+  "dialogOrder": [
+    "Alicia"
+  ],
+  "customEmoji": {
+    "flag-fr": "assets/flag-fr.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "chatThemes": [
+    {
+      "emoticon": "🌷",
+      "title": "Tulip",
+      "accent": "e5568b",
+      "messageColors": [
+        "f9d3df",
+        "f5bfd0"
+      ],
+      "colors": [
+        "f9c5d1",
+        "f3a6b8",
+        "fad4c0",
+        "f7b2c4"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "ff7aa8",
+        "messageColors": [
+          "8a3355",
+          "a3405f"
+        ],
+        "colors": [
+          "3a1b28",
+          "5a2a3c",
+          "2e1520",
+          "4a2232"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Unicorn.png"
+    },
+    {
+      "emoticon": "👨‍🏫",
+      "title": "Teacher",
+      "accent": "2f9e62",
+      "messageColors": [
+        "d6f1d2",
+        "c3e8bd"
+      ],
+      "colors": [
+        "9fd5a8",
+        "6ebf8b",
+        "c9e8b4",
+        "88c99a"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "4fc282",
+        "messageColors": [
+          "2f5e3b",
+          "386e45"
+        ],
+        "colors": [
+          "15281b",
+          "1f3a27",
+          "112116",
+          "1a3022"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Math.png"
+    },
+    {
+      "emoticon": "🏠",
+      "title": "Home",
+      "accent": "007aff",
+      "messageColors": [
+        "e1ffc7"
+      ],
+      "colors": [
+        "dbddbb",
+        "6ba587",
+        "d5d88d",
+        "88b884"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "3e88f7",
+        "messageColors": [
+          "2e4a2b"
+        ],
+        "colors": [
+          "1b2a1e",
+          "243a28",
+          "1f2f1f",
+          "162319"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Default.png"
+    },
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c7b7f5",
+        "9b8ce8",
+        "d9c8fa",
+        "b39df2"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Valentine.png"
+    },
+    {
+      "emoticon": "💎",
+      "title": "Diamond",
+      "accent": "1d9be0",
+      "messageColors": [
+        "d3effc",
+        "bfe5f9"
+      ],
+      "colors": [
+        "a8ddf5",
+        "7cc5ee",
+        "c7eaf8",
+        "93cff2"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "4fb8f2",
+        "messageColors": [
+          "1f4d6e",
+          "255a80"
+        ],
+        "colors": [
+          "0f2433",
+          "163447",
+          "0c1d2a",
+          "14303f"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Beach.png"
+    },
+    {
+      "emoticon": "🎄",
+      "title": "Christmas",
+      "accent": "d8423c",
+      "messageColors": [
+        "def0d0",
+        "cbe7b8"
+      ],
+      "colors": [
+        "8fc79a",
+        "4f9e62",
+        "c9e3b0",
+        "6cb07a"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "f2625b",
+        "messageColors": [
+          "5a2422",
+          "6a2b28"
+        ],
+        "colors": [
+          "10251a",
+          "1a3a26",
+          "0d2015",
+          "163221"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Christmas.png"
+    },
+    {
+      "emoticon": "⛄",
+      "title": "Snowman",
+      "accent": "3c8dd8",
+      "messageColors": [
+        "e3f1fd",
+        "d0e7fb"
+      ],
+      "colors": [
+        "dcebf7",
+        "b9d6ee",
+        "eaf3fa",
+        "c8dff2"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "6aaeef",
+        "messageColors": [
+          "26425e",
+          "2d4d6c"
+        ],
+        "colors": [
+          "141f2a",
+          "1d2b3a",
+          "111a24",
+          "1a2633"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Winter.png"
+    },
+    {
+      "emoticon": "🐥",
+      "title": "Chick",
+      "accent": "e0a21e",
+      "messageColors": [
+        "fff4c9",
+        "ffecab"
+      ],
+      "colors": [
+        "fbe7a1",
+        "f7d46b",
+        "fdf0c4",
+        "f9dd86"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "f5bd3c",
+        "messageColors": [
+          "5e4818",
+          "6e5520"
+        ],
+        "colors": [
+          "2a2210",
+          "3a2f16",
+          "221b0c",
+          "332913"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      },
+      "reviewImage": "assets/review-bg/Animals.png"
+    }
+  ],
+  "themePattern": "assets/pattern.svg",
+  "wallpaperUpload": {
+    "partMs": 50,
+    "progressMs": 700,
+    "progressDelayMs": 0,
+    "progressCurve": [
+      0.05,
+      0.1,
+      0.6,
+      0.85
+    ],
+    "holdUntilDone": true,
+    "fadeMs": 250
+  },
+  "wallpaperUnlock": {
+    "lock": true
+  },
+  "quickRepliesDemo": {
+    "animatedEmoji": {
+      "❤️‍🔥": "assets/heart-on-fire.tgs"
+    }
+  },
+  "emojiEffects": {
+    "❤️‍🔥": "assets/heart-on-fire-effect.tgs"
+  },
+  "visualClock": {
+    "downloadPeriodMs": 1667
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Default.png",
+  "sceneWallpaperByTheme": {
+    "🌷": "assets/review-bg/Unicorn.png",
+    "👨‍🏫": "assets/review-bg/Math.png",
+    "🏠": "assets/review-bg/Default.png",
+    "💜": "assets/review-bg/Valentine.png",
+    "💎": "assets/review-bg/Beach.png",
+    "🎄": "assets/review-bg/Christmas.png",
+    "⛄": "assets/review-bg/Winter.png",
+    "🐥": "assets/review-bg/Animals.png"
+  }
+}

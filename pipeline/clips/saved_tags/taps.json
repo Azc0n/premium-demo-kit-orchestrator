@@ -1,0 +1,49 @@
+{
+  "screen_width_pt": 402,
+  "_note": "ESTIMATES in pt of the full 402x874 iOS screen (3 px/pt), from the 13.2 sample screenshot and the component metrics in plan.md §7; the autopilot log replaces every x/y with the control's live centre at the actual touch time. Android dp differ slightly (chat-list row centre y≈201, tag-search icon ≈ (332, 73), chips y≈123) and are logged separately. t = touch-down frame / 60 (the frame in which the app first reacts); the ring's approach starts ≈0.4 s earlier, matching the storyboard's ring onsets (39, 91, 187, 250, 369, 459). The chip-strip scroll (5.017-5.967) and the pop (9.433) have no indicator.",
+  "taps": [
+    {
+      "t": 1.017,
+      "x": 200,
+      "y": 158,
+      "kind": "tap",
+      "_what": "Saved Messages row, on the preview text (first row, rows from y≈120, pitch 76)"
+    },
+    {
+      "t": 1.967,
+      "x": 260,
+      "y": 560,
+      "kind": "press",
+      "hold": 0.033,
+      "_what": "newest outgoing bubble 'Anniversary tomorrow…' at the bottom of the 603 pt window; ring approach 91-117, T = 118, menu opens at 2.000 (frame 120)"
+    },
+    {
+      "t": 3.517,
+      "x": 240,
+      "y": 190,
+      "kind": "tap",
+      "_what": "✅ in the tag picker above the lifted bubble (5th item at ≈40 pt pitch from x≈60; position depends on the count order — live-resolved)"
+    },
+    {
+      "t": 4.517,
+      "x": 364,
+      "y": 86,
+      "kind": "tap",
+      "_what": "tag-search glass button, nav bar right (44 pt, 16 pt from the edge)"
+    },
+    {
+      "t": 6.517,
+      "x": 265,
+      "y": 130,
+      "kind": "tap",
+      "_what": "'✈️ Travel 4' chip after the strip scroll (⏰ at the left edge; chip panel y≈110-150)"
+    },
+    {
+      "t": 8.017,
+      "x": 95,
+      "y": 130,
+      "kind": "tap",
+      "_what": "'🛍️ 5' chip, second from the left after the scroll"
+    }
+  ]
+}

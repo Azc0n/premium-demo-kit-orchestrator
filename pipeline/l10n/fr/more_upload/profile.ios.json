@@ -1,0 +1,188 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "avatarPath": "assets/me.jpg",
+  "qrStudio": false,
+  "customEmoji": {
+    "party": "assets/party.tgs",
+    "starstruck": "assets/starstruck.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "phone": "",
+      "avatarPath": "assets/alicia.jpg",
+      "premium": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Arthur",
+      "username": "arthur",
+      "phone": "",
+      "avatarPath": "assets/arthur.jpg",
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Mario",
+      "username": "mario",
+      "phone": "",
+      "avatarPath": "assets/mario.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NYC Trip",
+      "emoji": "🗽",
+      "colors": [
+        "#5ac8fa",
+        "#007aff"
+      ],
+      "memberCount": 4,
+      "members": [
+        "Alicia",
+        "Arthur",
+        "Mario"
+      ],
+      "messages": [
+        {
+          "from": "Mario",
+          "time": "9:41:00 PM",
+          "text": "De retour de voyage ! 🗽"
+        },
+        {
+          "from": "Arthur",
+          "time": "9:41:03 PM",
+          "text": "Quelqu’un a filmé le pont de nuit ?"
+        },
+        {
+          "from": "Alicia",
+          "time": "9:41:06 PM",
+          "text": "Oui, je te l’envoie"
+        },
+        {
+          "from": "Alicia",
+          "time": "9:41:09 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "from": "Alicia",
+          "time": "9:41:12 PM",
+          "text": "Je suis allé à NYC et j’ai ramené plein de plans",
+          "media": {
+            "type": "video",
+            "path": "assets/nyc-drone.mp4",
+            "thumbnailPath": "assets/nyc-drone-thumb.jpg",
+            "duration": 14,
+            "width": 640,
+            "height": 400,
+            "size": 4294967296,
+            "download": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0.369
+                ],
+                [
+                  9.8,
+                  0.97
+                ],
+                [
+                  120,
+                  0.97
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "from": "Arthur",
+          "time": "9:41:15 PM",
+          "text": "4 Go ?",
+          "replyTo": 4
+        },
+        {
+          "from": "Mario",
+          "time": "9:41:18 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/whale.tgs",
+            "emoji": "🐳"
+          }
+        },
+        {
+          "from": "Mario",
+          "time": "9:41:21 PM",
+          "text": "Grande ville, gros fichiers [🤩](tg://emoji?name=starstruck)",
+          "replyTo": 5
+        }
+      ]
+    }
+  ],
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "time": "9:30:00 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/recent/DataClustering.zip",
+          "name": "DataClustering.zip",
+          "size": 540016640
+        }
+      },
+      {
+        "incoming": false,
+        "time": "9:30:05 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/recent/Telegram.apk",
+          "name": "Telegram.apk",
+          "size": 67528294
+        }
+      },
+      {
+        "incoming": false,
+        "time": "9:30:10 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/recent/Contest.zip",
+          "name": "Contest.zip",
+          "size": 66060288
+        }
+      },
+      {
+        "incoming": false,
+        "time": "9:30:15 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/recent/Budget2022.doc",
+          "name": "Budget2022.doc",
+          "size": 15360
+        }
+      },
+      {
+        "incoming": false,
+        "time": "9:30:20 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/recent/Presets.zip",
+          "name": "Presets.zip",
+          "size": 4294967296
+        }
+      }
+    ]
+  }
+}

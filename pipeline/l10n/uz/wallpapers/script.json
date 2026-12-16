@@ -1,0 +1,232 @@
+{
+  "feature": "wallpapers",
+  "region": "top",
+  "duration": 15.5,
+  "theme": "light",
+  "language": "uz",
+  "_comment": "iOS take (pipeline/docs/script-schema.md v1). The Android twin is script.android.json (PromoDemoScript reads only `t`, `name` for command/effect and `from`/`to` for drag). Targets are resolved live; every command/effect/target below except the schema's standard ones is new demo infrastructure (plan.md section 2.2).",
+  "start": {
+    "screen": "chat",
+    "peer": "Alicia",
+    "scroll": "bottom",
+    "layout": "whole app in a 402x603 window (--demo-window-height 603, to be written); composer unfocused; photo message at the top, LOL sticker at the bottom; chat theme 🏠 (green pattern); subtitle 'last seen just now'"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returnTo": "start",
+    "how": "at 15.18 the hidden resetToStart command removes the ❤️‍🔥 and the service row without animation, clears the chat wallpaper with the chat's own 0.25 s cross-fade back to the 🏠 pattern, sets the presence back to 'last seen just now' and scrolls the list to the start geometry; restartAnimations puts the LOL sticker and the 🇫🇷/😋 emoji at frame 0 exactly 0.32 s before the seam, the same offset the lead beat used before t0 (finish_clip.py verify --loop; geometry at t0 and end must be equal)",
+    "animatedAcrossSeam": "LOL sticker, 🇫🇷 and 😋 custom emoji: restarted at t0-0.32 and end-0.32"
+  },
+  "beats": [
+    {
+      "t": -0.32,
+      "action": "command",
+      "name": "restartAnimations",
+      "note": "lead beat: sticker + custom emoji from frame 0, same offset as before the seam"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "geometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "must equal the end line"
+    },
+    {
+      "t": 1.0,
+      "action": "tap",
+      "target": "nav.title",
+      "note": "ring from 0.60; the profile opens at 1.02 (avatar flies to the cover)"
+    },
+    {
+      "t": 1.7,
+      "action": "tap",
+      "target": "profile.action:more",
+      "note": "the ••• capsule (ring from 1.35, press 1.53-1.67); the glass menu morphs out. The menu also lists Send Gift and Send Money (decision 14)"
+    },
+    {
+      "t": 2.6,
+      "action": "tap",
+      "target": "contextMenu.item:@UserInfo.ChangeWallpaper",
+      "note": "ring from 2.15; menu + profile pop back to the chat, Select Theme sheet slides up 2.60-2.92"
+    },
+    {
+      "t": 3.32,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💜"
+      },
+      "note": "programmatic step (no ring in the old clip); chat previews purple/pink; button becomes 'Apply Theme'"
+    },
+    {
+      "t": 3.47,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💎"
+      }
+    },
+    {
+      "t": 3.6,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🎄"
+      }
+    },
+    {
+      "t": 3.77,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "⛄"
+      }
+    },
+    {
+      "t": 3.97,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🐥"
+      }
+    },
+    {
+      "t": 4.4,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🏠"
+      },
+      "note": "back on the initial theme: the button reads 'Choose Wallpaper from Photos' again"
+    },
+    {
+      "t": 5.02,
+      "action": "tap",
+      "target": "sheet.button:@Conversation.Theme.SetPhotoWallpaper",
+      "note": "ring from 4.50; the 'Choose Wallpaper' glass picker slides up, chat dims"
+    },
+    {
+      "t": 5.68,
+      "action": "tap",
+      "target": "picker.asset[4]",
+      "note": "ring from 5.35; row 2 column 2 = the Eiffel-with-flowers photo (5th newest); zooms into the modal preview card (status bar white-on-black)"
+    },
+    {
+      "t": 6.68,
+      "action": "tap",
+      "target": "preview.dayNight",
+      "note": "ring from 6.30; moon → sun; photo dims, bubbles recolour, the slider fades in at 0.7"
+    },
+    {
+      "t": 7.3,
+      "action": "drag",
+      "from": "preview.slider:0.70",
+      "to": "preview.slider:0.20",
+      "duration": 0.87,
+      "easing": "easeInOut",
+      "note": "darker; the disc follows the thumb"
+    },
+    {
+      "t": 8.27,
+      "action": "drag",
+      "from": "preview.slider:0.20",
+      "to": "preview.slider:0.70",
+      "duration": 0.62,
+      "easing": "easeInOut",
+      "note": "lighter; ring fades ~8.50"
+    },
+    {
+      "t": 9.05,
+      "action": "effect",
+      "name": "unlockLock",
+      "params": {
+        "button": "preview.applyForBoth",
+        "lockOpen": 0.15,
+        "border": 0.27,
+        "dust": 0.57,
+        "recentre": 0.3
+      },
+      "until": 10.6,
+      "note": "demo-only overlay (old clip post): premium_unlock Lottie (shackle 9.05-9.20), border run 9.17-9.43, dust 9.43-10.00, label re-centres; bold shimmer dropped"
+    },
+    {
+      "t": 11.02,
+      "action": "tap",
+      "target": "preview.applyForBoth",
+      "note": "'Apply for Me and Alicia' (ring from 10.63); the card drops into the chat 11.02-11.35"
+    },
+    {
+      "t": 11.37,
+      "action": "command",
+      "name": "wallpaperUploadProfile",
+      "params": {
+        "duration": 0.6,
+        "steps": [
+          0.2,
+          0.5,
+          0.8,
+          1.0
+        ]
+      },
+      "note": "offline stub: 'Setting new wallpaper…' with rolling % 11.37-11.95; at 11.97 cross-fade to the photo, ring → ✓, 'You set a new wallpaper for Alicia and you.'"
+    },
+    {
+      "t": 12.07,
+      "action": "command",
+      "name": "setPresence",
+      "params": {
+        "peer": "Alicia",
+        "value": "online"
+      },
+      "note": "subtitle cross-fades 'last seen just now' → 'online' 12.07-12.20"
+    },
+    {
+      "t": 12.35,
+      "action": "command",
+      "name": "injectIncoming",
+      "params": {
+        "from": "Alicia",
+        "text": "❤️‍🔥",
+        "unread": true
+      },
+      "note": "list scrolls up; the SUPER effect auto-plays 12.53-15.17 (✓ on the thumbnail fades 12.60-12.70)"
+    },
+    {
+      "t": 15.18,
+      "action": "command",
+      "name": "resetToStart",
+      "params": {
+        "wallpaperCrossfade": 0.25,
+        "presence": "justNow",
+        "removeMessages": [
+          "service",
+          "❤️‍🔥"
+        ]
+      },
+      "note": "hidden loop reset; static from 15.45"
+    },
+    {
+      "t": 15.18,
+      "action": "command",
+      "name": "restartAnimations",
+      "note": "same offset before the seam as the lead beat"
+    },
+    {
+      "t": 15.45,
+      "action": "command",
+      "name": "geometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 16.0,
+      "action": "end",
+      "note": "duration + tail"
+    }
+  ]
+}

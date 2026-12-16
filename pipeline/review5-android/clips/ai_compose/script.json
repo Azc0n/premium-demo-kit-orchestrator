@@ -1,0 +1,181 @@
+{
+  "feature": "ai_compose",
+  "region": "top",
+  "duration": 19.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Emily Parker"
+  },
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stillBackground": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.05,
+  "stableMaxPixels": 200000,
+  "_options": "Android take (iOS: ios/script.json). The old 19.500 s timeline (plan §3). Plain typing, one character per frame (the field grows line by line and the ✨ button pops in at line 3); the AI Editor laid out inside the 603 dp window (sheetInCrop); styles and results answered by PromoDemoAiCompose after their latencies; sends confirmed by the script; the loop deletes both sent messages with the app's dust (clearChat). The frog is driven (144 frames). Loop phase: the frog (144 frames) and the big 😋 (180) are driven from -0.5 s (phase 30 at t0) and kept in phase: the 😋 re-seeked under the AI sheet at 15.0, the frog driven 1296/1169 ≈ 1.109× (9 loops in the clip; every frame still new) so that the captured f1169 equals f0 (one repeated frame at the loop, no skip). Stage 2: see _stage2.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 0,
+        "rate": 1.1086399
+      },
+      "hidden": true,
+      "note": "the frog at 1296/1169 frames per clip frame: exactly 9 loops from f0 to f1169 (no seek on screen)"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 0
+      },
+      "hidden": true,
+      "note": "the big 😋 driven too (180 frames): phase 30 at t0"
+    },
+    {
+      "t": -0.4,
+      "action": "command",
+      "name": "aiBurst",
+      "hidden": true,
+      "params": {
+        "path": "assets/ai-burst.tgs",
+        "from": 0,
+        "to": 88,
+        "rate": 1,
+        "sizeDp": 175,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "mirror": false,
+        "dxDp": 0,
+        "dyDp": 0,
+        "fadeFrames": 12
+      },
+      "note": "stage 2 (row 43): parsed in the lead; plays at the ✨ pop (third line, ≈ f105) to ≈ f165, before the ✨ ring (f151) ends its approach; anchor = the effect's splash origin (355,265)/512"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.55,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Thursday I'm busy, but Friday I'm free all evening – or we can do lunch on Saturday around noon instead.",
+      "rollIn": true,
+      "stagger": 0.01175,
+      "note": "#33: the field grows 1→4 lines, ✨ at line 3",
+      "params": {
+        "glyph": 0.205,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 2.94,
+      "action": "tap",
+      "target": "composer.ai",
+      "note": "#178: the AI Editor opens on Style"
+    },
+    {
+      "t": 4.0,
+      "action": "tap",
+      "target": "sheet.button:Biblical",
+      "note": "#240: shimmer 0.9 s"
+    },
+    {
+      "t": 7.0,
+      "action": "tap",
+      "target": "sheet.button:Short",
+      "note": "#420: shimmer 1.2 s"
+    },
+    {
+      "t": 9.0,
+      "action": "tap",
+      "target": "sheet.button:emojify",
+      "note": "#540: 🌛 🌞 after 0.17 s"
+    },
+    {
+      "t": 10.0,
+      "action": "tap",
+      "target": "sheet.send",
+      "note": "#600: the sheet closes, the bubble lands"
+    },
+    {
+      "t": 11.05,
+      "action": "type",
+      "target": "composer.input",
+      "text": "I should of said that im also available sunday and monday –there my days off. Wear do you want to go?",
+      "rollIn": true,
+      "stagger": 0.0148,
+      "note": "#663",
+      "params": {
+        "glyph": 0.235,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 12.94,
+      "action": "tap",
+      "target": "composer.ai",
+      "note": "#779"
+    },
+    {
+      "t": 14.0,
+      "action": "tap",
+      "target": "sheet.button:Fix",
+      "note": "#840: the corrections after 0.2 s"
+    },
+    {
+      "t": 15.0,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 121
+      },
+      "hidden": true,
+      "note": "under the AI sheet: (121 + 269) mod 180 = 30 at f1169 = t0's"
+    },
+    {
+      "t": 16.98,
+      "action": "tap",
+      "target": "sheet.send",
+      "note": "#1019"
+    },
+    {
+      "t": 18.35,
+      "action": "command",
+      "name": "clearChat",
+      "hidden": true,
+      "note": "stage 2: first dust frame f1102 (old f1110); hold on both messages f1037-1101 = 65 f (old 65); dustSweep 0.05 → grains gone ≈ f1157"
+    },
+    {
+      "t": 19.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 20.0,
+      "action": "end"
+    }
+  ],
+  "dustSweep": 0.05,
+  "_stage2": "DECISIONS 43 (+6, 11): the burst around ✨ = command aiBurst (armed in the lead, plays at the ✨ pop ≈ f105: the app's ✍️ SUPER-emoji effect, frames 0-84 at 1.4x ≈ f105-165, mirrored to the right, last 12 f fading; the old clip f84-160 showed the same markers/letters for ~1.3 s); sends confirmed 0.05 s after they are held (autoConfirm: the bubbles land with ✓✓ as in the old clip — the clock was visible f608-621 / f1026-1039, inside the holds); deletion 18.0 → 18.35 s (first dust frame f1102: hold on both messages f1037-1101 = 65 f, as the old f1045-1109 — the 13.2 send settles 8 f sooner) with dustSweep 0.05 (all grains released at once, as the old clip; grains gone ≈ f1157 instead of ≈ f1185, so the seam stays natural). Streams and the one-by-one Fix are profile keys (aiResponses[].stream). Loop drivers unchanged (row 6: the seam is natural, keep it)."
+}

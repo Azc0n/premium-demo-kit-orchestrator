@@ -1,0 +1,539 @@
+{
+  "script": "script.android.json",
+  "appLanguage": "kk",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "bolt": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-390.tgs"
+  },
+  "dialogOrder": [
+    "8Bit Times"
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "subscriberCount": 128400,
+      "avatarPath": "assets/8bit-times.jpg",
+      "muted": false,
+      "unread": 0,
+      "messages": [
+        {
+          "time": "9:40:50 AM",
+          "text": "Утя Duck Souls ойынын бас бармақсыз өткен алғашқы ойыншы болды. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:40:51 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:00 AM",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "2022 жылдың үздік ойыны?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:01 AM",
+          "text": "«Cyberduck» жаңа ашық әлемді RPG ойнап жатырмын. Графика 10/10, бірақ сәл ақау бар 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/cyberduck.mp4",
+            "thumbnailPath": "assets/cyberduck.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:02 AM",
+          "text": "Тағы жедел жад жүктеп алдым, келесі стрим мінсіз өтеді.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ],
+          "read": true
+        },
+        {
+          "time": "9:41:03 AM",
+          "text": "Утя Duck Souls ойынын бас бармақсыз өткен алғашқы ойыншы болды. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:04 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:05 AM",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "2022 жылдың үздік ойыны?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:06 AM",
+          "text": "«Cyberduck» жаңа ашық әлемді RPG ойнап жатырмын. Графика 10/10, бірақ сәл ақау бар 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/cyberduck.mp4",
+            "thumbnailPath": "assets/cyberduck.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:07 AM",
+          "text": "Тағы жедел жад жүктеп алдым, келесі стрим мінсіз өтеді.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ],
+          "read": true
+        },
+        {
+          "time": "9:41:08 AM",
+          "text": "Утя Duck Souls ойынын бас бармақсыз өткен алғашқы ойыншы болды. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:09 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        }
+      ],
+      "sponsored": {
+        "title": "TeleGamers",
+        "text": "TeleGamers — цифрлық чемпиондардың мекені.",
+        "buttonText": "Арнаны көру",
+        "url": "https://t.me/telegamers",
+        "canReport": true,
+        "afterMessage": 6
+      },
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming.jpg"
+      }
+    }
+  ],
+  "autopilot": {
+    "launchHoldMs": 600,
+    "clipMs": 4667,
+    "settleMs": 300,
+    "scenarios": {
+      "noAds": [
+        {
+          "at": -3000,
+          "type": "command",
+          "cmd": "openChat",
+          "args": {
+            "chat": "8Bit Times"
+          }
+        },
+        {
+          "at": -2000,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "to": "start",
+            "note": "start = end − 61 − D1 (D1 = EN 753 dp scaled by the live layout)"
+          }
+        },
+        {
+          "at": -500,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "linear",
+            "dpPerFrame": 1,
+            "until": 1017
+          }
+        },
+        {
+          "at": -270,
+          "type": "command",
+          "cmd": "videoSeek",
+          "args": {
+            "message": 1,
+            "positionMs": 0
+          }
+        },
+        {
+          "at": 0,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 0
+          }
+        },
+        {
+          "at": 1017,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "fling1",
+            "accelDp": [
+              1,
+              2.5,
+              4.5,
+              6.5,
+              9,
+              12,
+              16.5,
+              22,
+              29.5,
+              37.5,
+              46,
+              50
+            ],
+            "decelFactor": 0.9,
+            "total": "toEnd",
+            "endMs": 1983
+          }
+        },
+        {
+          "at": 2050,
+          "type": "tap",
+          "target": "chat.adClose",
+          "durationMs": 60
+        },
+        {
+          "at": 4017,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "fling2",
+            "accelDp": [
+              1,
+              2.5,
+              3.5,
+              4.5,
+              5.5,
+              6,
+              7,
+              8,
+              9.5,
+              12,
+              21,
+              37.5,
+              53
+            ],
+            "decelDp": [
+              50,
+              38.5,
+              30,
+              24,
+              20,
+              17,
+              14.5,
+              12.5,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6.5,
+              6,
+              5,
+              4.5,
+              4,
+              3.5,
+              3,
+              3,
+              2.5,
+              2,
+              2,
+              1.5,
+              1.5
+            ],
+            "then": {
+              "curve": "linear",
+              "dpPerFrame": 1
+            },
+            "total": "period"
+          }
+        },
+        {
+          "at": 4667,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 1
+          }
+        },
+        {
+          "at": 5000,
+          "type": "end"
+        }
+      ],
+      "warmup": [
+        {
+          "at": 0,
+          "type": "command",
+          "cmd": "openChat",
+          "args": {
+            "chat": "8Bit Times"
+          }
+        },
+        {
+          "at": 800,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "linear",
+            "dpPerFrame": 20,
+            "total": "period"
+          }
+        },
+        {
+          "at": 2500,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "to": "start"
+          }
+        },
+        {
+          "at": 3500,
+          "type": "end"
+        }
+      ]
+    }
+  },
+  "markdownText": true,
+  "availableReactions": [
+    {
+      "emoji": "🐳",
+      "title": "Whale",
+      "path": "assets/emoji/whale.tgs"
+    },
+    {
+      "emoji": "🤡",
+      "title": "Clown Face",
+      "path": "assets/emoji/clown.tgs"
+    },
+    {
+      "emoji": "🕊",
+      "title": "Dove",
+      "path": "assets/emoji/dove.tgs"
+    },
+    {
+      "emoji": "🥴",
+      "title": "Woozy Face",
+      "path": "assets/emoji/woozy.tgs"
+    },
+    {
+      "emoji": "😍",
+      "title": "Smiling Face with Heart-Eyes",
+      "path": "assets/emoji/heart-eyes.tgs"
+    },
+    {
+      "emoji": "🥱",
+      "title": "Yawning Face",
+      "path": "assets/emoji/yawning.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

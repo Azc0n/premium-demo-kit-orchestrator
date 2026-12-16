@@ -1,0 +1,147 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "device clock and frozen status-bar time (10:30, Android convention); device-setup.sh reads only date/time (no hourFormat key). Skeptic: 24-hour gives '09:41', 12-hour '9:41 AM' (plan §5, decision 10); 24-hour needs `adb shell settings put system time_12_24 24`.",
+    "date": "2026-10-27",
+    "time": "10:30"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "settings",
+  "chat": {
+    "usefulHeight": 2184
+  },
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "888 0600 6659",
+    "premium": true,
+    "emojiStatus": "duck-graduate",
+    "_stage2": "DECISIONS 54 / 11: no photo — me.jpg is the same face as Alicia's; the app's initials avatar until the supplied Stealth Duck file"
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs",
+    "owl-book": "assets/owl-book.tgs",
+    "_fallback_duck-graduate": "../../../tmessages-beta-private/Tools/promo-demo/quote/emoji/pepe-heart.webp",
+    "_fallback_owl-book": "../../../tmessages-beta-private/Tools/promo-demo/quote/emoji/dog.webp",
+    "_fallback_duck-graduate_animated": "assets/RestrictedEmoji-257.tgs",
+    "_fallback_owl-book_animated": "assets/RestrictedEmoji-259.tgs"
+  },
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia-full.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "25 y.o. photographer from Rome",
+      "lastSeen": "recentlyHidden",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/wave-smiling.tgs",
+            "emoji": "👋"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30",
+          "read": true,
+          "text": "Need our lecture notes?",
+          "readTime": "9:30"
+        },
+        {
+          "incoming": true,
+          "time": "9:31",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/puppy-original.tgs",
+            "emoji": "👍"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32",
+          "read": true,
+          "text": "Here you go! 👇",
+          "readTime": "9:32",
+          "media": {
+            "type": "file",
+            "path": "assets/LectureNotes.pdf",
+            "name": "LectureNotes.pdf",
+            "size": 7969177
+          }
+        }
+      ]
+    }
+  ],
+  "script": "script.android.B.json",
+  "availableReactions": [
+    {
+      "emoji": "👍",
+      "title": "👍",
+      "path": "assets/reaction-0.tgs"
+    },
+    {
+      "emoji": "👎",
+      "title": "👎",
+      "path": "assets/reaction-1.tgs"
+    },
+    {
+      "emoji": "❤",
+      "title": "❤",
+      "path": "assets/reaction-2.tgs"
+    },
+    {
+      "emoji": "🌭",
+      "title": "🌭",
+      "path": "assets/reaction-3.tgs"
+    },
+    {
+      "emoji": "🐳",
+      "title": "🐳",
+      "path": "assets/reaction-4.tgs"
+    },
+    {
+      "emoji": "💩",
+      "title": "💩",
+      "path": "assets/reaction-5.tgs"
+    },
+    {
+      "emoji": "🤯",
+      "title": "🤯",
+      "path": "assets/reaction-6.tgs"
+    }
+  ],
+  "lastSeenPill": true,
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Animals.png",
+  "demoLook": {
+    "glassBlurDp": 27,
+    "hideStickerTime": true
+  }
+}

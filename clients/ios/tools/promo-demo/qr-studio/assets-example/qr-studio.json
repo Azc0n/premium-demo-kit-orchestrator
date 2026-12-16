@@ -1,0 +1,24 @@
+{
+  "emoji": [
+    {"emoji": "❤️", "name": "Red Heart", "file": "heart.tgs"},
+    {"emoji": "⭐", "name": "Star", "file": "star.tgs"},
+    {"emoji": "💎", "name": "Gem Stone", "file": "gem.tgs"},
+    {"emoji": "✨", "name": "Sparkles", "file": "sparkles.tgs"}
+  ],
+  "packs": [
+    {"title": "Example Pack", "shortName": "ExamplePack", "emoji": [
+      {"emoji": "❤️", "name": "Red Heart", "file": "heart.tgs"},
+      {"emoji": "⭐", "name": "Star", "file": "star.tgs"}
+    ]}
+  ],
+  "gifts": [
+    {"title": "Example Gem", "number": 42, "slug": "ExampleGem-42", "issued": 900, "total": 2000,
+     "model": {"name": "Classic", "file": "gem.tgs"},
+     "pattern": {"name": "Stars", "file": "star.tgs"},
+     "backdrop": {"id": 7, "name": "Deep Sea", "center": "#2b6cb0", "edge": "#0b1f3a", "pattern": "#6fa8ff", "text": "#bfd8ff"}}
+  ],
+  "backdrops": [
+    {"id": 0, "name": "Black", "center": "#363738", "edge": "#0e0f0f", "pattern": "#6c6868", "text": "#8c8f91"},
+    {"id": 1, "name": "Royal Blue", "center": "#3a7bd5", "edge": "#0d2b5c", "pattern": "#7fb2ff", "text": "#d6e6ff"}
+  ]
+}

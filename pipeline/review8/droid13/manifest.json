@@ -1,0 +1,959 @@
+{
+  "scenes": {
+    "animated_userpics": {
+      "frames": 480,
+      "taps": [
+        {
+          "t": 1.708,
+          "x": 65,
+          "y": 376.7,
+          "kind": "tap"
+        },
+        {
+          "t": 3.75,
+          "x": 84,
+          "y": 109,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 8.0,
+      "batch": "fresh-20261214-232318-5588",
+      "input": ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/animated_userpics/profile.android.json": "a649078698bf10d91051a5245af7f24de77017f5fbc5f3babfb2a1236b222556",
+        "pipeline/review8/droid13/profiles/animated_userpics/script.json": "aa55ffe99181461ddb4334fb720e78e8c9688635fd3d8c362745fc74f9a1d1be",
+        "pipeline/review8/droid13/profiles/animated_userpics/assets.json": "0b13f5a741e14facd53fd602a6fd660cea1764d4d5c6accb3c3050b08ad0666a",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.cut.mov": "7e6d41bd9cd1a8ae309186c24df46f342352dc0782ec11e2a7af1d994d576c34",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.raw.webm": "84a15e61685f270aea25bd5e5668bb82fd7602af9724ec5ca523c57d744666a7",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.picks.json": "64fe655e7f301a254c67d39b9a31505e6b897f785c132f331b5dcb536aac52de",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.log": "5f9ef7143f25673184f8dd15ee6b9bef18ec11de81805203688a2d3be7d8e14a",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.take.json": "34f7cb649ae38337331bed1d170380f9ed279a7c6c1b929442edeedb59d749d4",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/animated_userpics.android.en.taps.json": "00cfd779863ac7771cc23728be606f310ed7d70dc6d7d512e640a2e308ec3bfc",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/assets/review-bg/Valentine.png": "1ef3c92f243a4e952b5107944dec2b0a8432a37d05fae0caf2c574b5c09f5924",
+        ".local/review8/droid13/fresh-20261214-232318-5588/animated_userpics/assets/skye-8.mp4": "b7d4fe73b6acdd4b7192effc3ac550420e0f65402bbc139934e9591f871103b4"
+      },
+      "sha256": "f211a45a0686ecc51da78ceb43b24e34e951d73bd40c4073c5167ad4b3d3b4bd",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "animated_emoji": {
+      "frames": 450,
+      "taps": [
+        {
+          "t": 2.383,
+          "x": 32,
+          "y": 280,
+          "kind": "tap"
+        },
+        {
+          "t": 3.017,
+          "x": 29.5,
+          "y": 402.5,
+          "kind": "tap"
+        },
+        {
+          "t": 3.83,
+          "x": 191,
+          "y": 329,
+          "kind": "tap"
+        },
+        {
+          "t": 4.87,
+          "x": 372.5,
+          "y": 443.5,
+          "kind": "tap"
+        },
+        {
+          "t": 5.62,
+          "x": 373,
+          "y": 280,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 6.0,
+      "batch": "fresh-20261214-214241-5588",
+      "dissolve": 3,
+      "input": ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/animated_emoji/profile.android.json": "f31475196c258a51736394ced9310174f4fff142cf7cedf21cc19c56d32a6d13",
+        "pipeline/review8/droid13/profiles/animated_emoji/script.json": "04426864bee140592f5e0b745e9d9c873bf4b6b9dea1676196600c3c8d6be141",
+        "pipeline/review8/droid13/profiles/animated_emoji/assets.json": "959e909bc0ae459a039bd8535734c6c766dce1d2f942fc77a1856a35e60323e2",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.cut.mov": "8dc29cf52da2ce363b1cfe31a3f6fc168016532c60f2818f92c0597105cf58cc",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.raw.webm": "a4e8c2a8862daa8b9f48d32c4421b1237d5fe642693640917bf1e3d51f8575e1",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.picks.json": "06812b97bb84f6f4a2782651b68d7f78e7937f2b06b8a38b4de08d71b35f5fd1",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.log": "d3e4cf081ed0a53caca718e8cdf1d0c34f7db3357c981a7b836432986d607eb5",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.take.json": "459738a61aaaa769a6773191af02ee19e8f3daf4d318d9ea38ab29e80f63fcee",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/animated_emoji.android.en.taps.json": "18089090c5137f10526095f74ecb92b857c6ed92497b855bd2480322b7aab001",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/assets/review-bg/Unicorn.png": "24f702a602d8dccacaa350dfd40052b26f40bcbff337d869ccce1dd9c48eaff9",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/assets/telemoji/32_😎.tgs": "05e8acdb82ddf3cb157c53aa3f81f04a75f6c5f0f7d19ad9abe47685791c0d73",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/assets/telemoji/01_😀.tgs": "761921586998ac383e334ed9efd4d797685b3b8206ee5b5be77531caac386a26",
+        ".local/review8/droid13/fresh-20261214-214241-5588/animated_emoji/assets/packs6/FredThePug/16_🎉.tgs": "3a177aa18d1bce6a649a126466217ecf454b4dbad1f21a1bb930d9096c720a3d"
+      },
+      "sha256": "75430a052a2385b1f1c8509179f56979c3ed4e6fece003065c1c1cefadb59beb",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "ai_compose": {
+      "frames": 1080,
+      "taps": [
+        {
+          "t": 2.931,
+          "x": 31.5,
+          "y": 533.3,
+          "kind": "tap"
+        },
+        {
+          "t": 4.02,
+          "x": 110.5,
+          "y": 343.8,
+          "kind": "tap"
+        },
+        {
+          "t": 6.15,
+          "x": 305.7,
+          "y": 427.7,
+          "kind": "tap"
+        },
+        {
+          "t": 7.34,
+          "x": 360,
+          "y": 560,
+          "kind": "tap"
+        },
+        {
+          "t": 10.6,
+          "x": 31.5,
+          "y": 512.3,
+          "kind": "tap"
+        },
+        {
+          "t": 11.82,
+          "x": 321.7,
+          "y": 263.5,
+          "kind": "tap"
+        },
+        {
+          "t": 14.9,
+          "x": 360,
+          "y": 560,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 6.0,
+      "batch": "fresh-20261215-000402-5588",
+      "input": ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/ai_compose/profile.android.json": "dd9e963c3ad4676456167336b9f64db9e8feab5c1acfc6eff52698b4348ce796",
+        "pipeline/review8/droid13/profiles/ai_compose/script.json": "d5d00861a586ac32cc98d019308cc4ffa8e9cc23e59e43f039866c81e60bdeef",
+        "pipeline/review8/droid13/profiles/ai_compose/assets.json": "a20ae2a531aaf005e327750e30ea105d9845526bd8762bd1c4f1a7bb8b0dcb21",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.cut.mov": "c01823d0bf214e0498b46fc4868de02e9efe4b424f0d26f76fafbe271705a39d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.raw.webm": "e41ac741885e63e69d527c14a91309fee15e90b325ca12005a8e8f36d1e74fbe",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.picks.json": "ce7ec4438879543799990012206cc3e9f5921065a13528b760d0aaef2e3ae434",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.log": "4d7959ed5ab3dd5af0437557a2b0f84987e40cbb76432433ae6d59bcd20dc6a3",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.take.json": "c22f537ce65147f5d73e419c1af0a186016c88c13ed63d3643f8fc893f83e181",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/ai_compose.android.en.taps.json": "254b0de24602c77b9f376871298f49af087c671fdc434822cf277776a05460a7",
+        ".local/review8/droid13/fresh-20261215-000402-5588/ai_compose/assets/review-bg/Gaming.png": "1978183d18576495a7e2af90f1c9b45df3051a6c50c0da376498ddd277a41121"
+      },
+      "sha256": "c8cda3202065214302d53537a602ac979107b4dd81674fcaa9b6a302f209080b",
+      "apk": ".local/review8/droid13/pre/v8f.apk"
+    },
+    "voice_to_text": {
+      "frames": 660,
+      "taps": [
+        {
+          "t": 2.334,
+          "x": 204.3,
+          "y": 492,
+          "kind": "tap"
+        },
+        {
+          "t": 4.533,
+          "x": 282,
+          "y": 521,
+          "kind": "tap"
+        },
+        {
+          "t": 5,
+          "x": 373,
+          "y": 572,
+          "kind": "press",
+          "hold": 1.5
+        },
+        {
+          "t": 7.217,
+          "x": 364,
+          "y": 492,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 7.0,
+      "batch": "fresh-20261214-232318-5588",
+      "input": ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/voice_to_text/profile.android.json": "fa4d0da58c30dbe6c96f658e73bdc3a38259c7a734c47dec2138f142c140f1e7",
+        "pipeline/review8/droid13/profiles/voice_to_text/script.json": "9f3ab3bc161cdea9ff4d226fb8f4959c69b588c09b991d3cb2fc9d2aa6bd06e7",
+        "pipeline/review8/droid13/profiles/voice_to_text/assets.json": "e862386f2efe12c7f0e6d73261fde60579aeafab4be98a964a521166e6d1f467",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.cut.mov": "c41de1638a007a7b97869c936396cb14e7e9b24f697b38a23a7b93eaa850d12f",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.raw.webm": "f043ede07c77cb90e1c2ae408ae7d999c48aebcf87f09f447849feb5d24244a3",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.picks.json": "2dc3ec034de97f5dcc9d6bf2ec8963e4713bb9a942b0e7e991c67cb2febaa092",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.log": "b59b1b67c8e13bba549872a069dafa0e550b769695315109807baecc5c713c89",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.take.json": "defc5d74166b365c7e05f4139897e55b38336dda29114189920f4e7c9d04358d",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/voice_to_text.android.en.taps.json": "c20801b8606e58af8718d0cbaed00876176d6871c60d18656e39776db061fdfb",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/assets/review-bg/Valentine.png": "1ef3c92f243a4e952b5107944dec2b0a8432a37d05fae0caf2c574b5c09f5924",
+        ".local/review8/droid13/fresh-20261214-232318-5588/voice_to_text/assets/thumbsup-effect.tgs": "05c567e41ad7c53c5bec357531603ff1cc7a5d02500fe0b80eef545be7de4fb0",
+        "pipeline/review8/studio/voice3d.py": "82a11a9b28eb63612ca0fb9d6df73b8ca9989f75f26d45448703fc3b4d807754",
+        ".local/review8/studio/voice/000.png": "5c82f0585ae8ac41b7b3db2f134a7952dd01cf8f759ff16f57ce9212e73670a1",
+        ".local/review8/studio/voice/001.png": "4eb54368aa577b493b5cc63a0577f5e90b50d8b4ee16caf8bad1a20fc79803a6",
+        ".local/review8/studio/voice/002.png": "f4b937639bd3010528195911b0db99b783a827f053b8a730f0355938a404892b",
+        ".local/review8/studio/voice/003.png": "bcf7e5e146c4a1ef43c43f0ce2faa40754396d3b721e6b6055ae5ee6895f0260",
+        ".local/review8/studio/voice/004.png": "41a6cfe3ec1da2dfd4c174dc55f31860dd63375bdd7cc89c1378bc8368411a54",
+        ".local/review8/studio/voice/005.png": "eb4c1b21ec55d9c5bab96feaad16ad3181ccb16ce686abe492e02be750b265c4",
+        ".local/review8/studio/voice/006.png": "8354de684802891011ed9daf26babea0019f56f620c6a91e527da047f5ab5466",
+        ".local/review8/studio/voice/007.png": "dbf76d81ea14b20a661ab9d9ed7003ac7c868f3ab32a0223eb41bcb2e01a9030",
+        ".local/review8/studio/voice/008.png": "8b32d86ffe01b54a33800188d68b046c0558522712313c9a3906202f23842e03",
+        ".local/review8/studio/voice/009.png": "aab33d6c8b981fa6f02532500ff8b720d933dac2486f6e0954f24726476e4fcf",
+        ".local/review8/studio/voice/010.png": "6a22afbe592b9594529e41c42dea416c862073b738a65da43b57b5f60a8b0d2b",
+        ".local/review8/studio/voice/011.png": "6b63fb49589dddecf4479cac7f553a6792c40840f699a5a54ff1d647c17ffb12",
+        ".local/review8/studio/voice/012.png": "89089462e514bf7f482e488b7c1bfeb6b8bd6668049bc0fbbcf8a28405c09614",
+        ".local/review8/studio/voice/013.png": "50c9f6d39f037ddea25ac2b275d77fe136a90101a786632b8c61f9fb2de361cd",
+        ".local/review8/studio/voice/014.png": "d0cb96c90e8336c46c445efee433727775c787fc0103f38bf302a2c14aa7487b",
+        ".local/review8/studio/voice/015.png": "a9627b2fd2438ae056f1b17658182c6f0967d0ca7639b738859d8939e703f79f",
+        ".local/review8/studio/voice/016.png": "ea04fd5b185bb02c3a47c632b95ee7d95af78d1457721be22c3e5d73c9401cc2",
+        ".local/review8/studio/voice/017.png": "4da234099429336f6c439c8fed068eba39f863190a7230d51dbc5aef999a92f5",
+        ".local/review8/studio/voice/018.png": "8dd39e8980f990679dd026aa9c1b99c695bd066ba4495312de9a911304f91665",
+        ".local/review8/studio/voice/019.png": "9a4f28a5670ad97a7599dc7efdb54049453a357094284e55c25b040115efc9f7",
+        ".local/review8/studio/voice/020.png": "748619e2d1a1abfd63986e57ede7055699174ca2edfa4d67598d606cd812a05f",
+        ".local/review8/studio/voice/021.png": "580d71d0e02d354c09edf69fb659d98a685d1de285f29310991490763f88b3c7",
+        ".local/review8/studio/voice/022.png": "9dd6d1b71823ccb5120e9a541139424e5f78a695b201d8db030c0d1902e155f8",
+        ".local/review8/studio/voice/023.png": "2dd535c3df5c8ad6fc7671917269433076f28c1cf8d119a28eb51afb0756e391",
+        ".local/review8/studio/voice/024.png": "d2806c3fccf900778884d2715047f4895fcbe9d091c36ad45f2b88b4f29ebb82",
+        ".local/review8/studio/voice/025.png": "04127c4ed1a7ea1e5123e4f4e9fd06c08a95b3b3aff03f2144076dc998fe5faf",
+        ".local/review8/studio/voice/026.png": "fca970061c7084b55e832a7d8f06cd220c5021055a4be0ab8692aa3bafa81cab",
+        ".local/review8/studio/voice/027.png": "e939b9ddcbe24d9494c5a9c1fd1aff83033e39887ca499d528da634629299206",
+        ".local/review8/studio/voice/028.png": "1b22ea1802cc4e28e3b1ba7838a64caac9316217be205c0c92bebe9f38044da0",
+        ".local/review8/studio/voice/029.png": "86525abf4e3448164bd035aeda02237b566bb7d3b4fdfdbd5d28d5bf53dfe8fc",
+        ".local/review8/studio/voice/030.png": "10553f79e6df821f3fc8ac88d02b2d6d462ad022cc219b6a7090c55386c2b0fb",
+        ".local/review8/studio/voice/031.png": "4db982831649e28f4d1413c3dc40f38d302daf45a3e1337e45afadc4743b2031",
+        ".local/review8/studio/voice/032.png": "fe94c65ea770c66776b10e7eab62fccabec0b3aa58926a0ee07a1fa18b524f67",
+        ".local/review8/studio/voice/033.png": "37612dfca0da6b0d1a5196896f8469e3b994fb4bc54214e4784f54345570bb81",
+        ".local/review8/studio/voice/034.png": "ad1a2853c655438ce359e093e0bb1e442f9ef565b924608b95ea50639953079c",
+        ".local/review8/studio/voice/035.png": "10cc0771f2dd8caaee4e6764c8e9ffdc212a37d52b887a30f636c6c3269bb412",
+        ".local/review8/studio/voice/036.png": "dbe6e1ae18a97760a5d7f5ed9a14e48c680e6083bd0a7fba407f04dc1a3053b2",
+        ".local/review8/studio/voice/037.png": "4b32288626efacc9621af94a553cfaf0b414ade7d21d359eb68cbf21279e483f",
+        ".local/review8/studio/voice/038.png": "cd37852961f0df29f6efab1982cfcc68002cd6ffb09e57ea7c4812d759e74512",
+        ".local/review8/studio/voice/039.png": "432d5d0d2cce6945ffc7104eff85c8708903dda23e1b259074508475d42f849b",
+        ".local/review8/studio/voice/040.png": "7b8ddc267b2966416eeb67332fe3b008fd37a2f63f941d0e8b7f1e1051154f93",
+        ".local/review8/studio/voice/041.png": "a59b7d97c513f9830691b504deac404340bbe74ab6e3086f5e9a957dd503d381",
+        ".local/review8/studio/voice/042.png": "60b1fa877f2c331226698fd849edea05362516eab47653fcc87210b993aebf16",
+        ".local/review8/studio/voice/043.png": "aea9681887e8603135302fbc39f799856f80cfb70554703097e1cfc8d6b2fe8f",
+        ".local/review8/studio/voice/044.png": "1235f59b0a9d3c12d293829294d4f8875804645a30a45dc40b1ff46beffedc98",
+        ".local/review8/studio/voice/045.png": "64d9ead0045920e04956041cb64f56875d4b3fdb72e91eef13b2fa18f3c57e86",
+        ".local/review8/studio/voice/046.png": "1d2fc392ae420b8b7c072f9f512bd806ed0ae65c472e87ec4da89e85203019e4",
+        ".local/review8/studio/voice/047.png": "079a2cd13ab6583300b887b717a9439537ebaa99e7d23489f913caa8cb8fe8a7",
+        ".local/review8/studio/voice/048.png": "baa3ad417719caf79a0a80982edc3e75ae46371abc5c547b03d146e2e5699ea9",
+        ".local/review8/studio/voice/049.png": "37ee5785302c4b9e4816422059b9023b853e2d7bac0555ee4e255b01dace08e5",
+        ".local/review8/studio/voice/050.png": "cb8107c8305ac674010263d7b93315993334dc53bb71f2cb72dd81c60180c2d4",
+        ".local/review8/studio/voice/051.png": "b9bfbaab8fd5c66e2c671469caa55cabfdca09a71c8e0db472f6c8ea11ff482f",
+        ".local/review8/studio/voice/052.png": "9cce147c5465cd4e4fda70c96588ac89fc77106fb3b571f71694a04259a6fe7c",
+        ".local/review8/studio/voice/053.png": "a454fc0a1d05f990316e819e26bb8bec9332ecc1b15fa298033fb7632809171a",
+        ".local/review8/studio/voice/054.png": "3103fd08d8167642aa30d009a3d54a41772e637bc4ac70cd00d488414dcdeb92",
+        ".local/review8/studio/voice/055.png": "9450751fd69c28a233578d37f1722762d704b4370bac07ace478ffba94755c84",
+        ".local/review8/studio/voice/056.png": "7e9b8901dd1c6b71b3af0d40464c5818525875b3aaa65600fbf9dc37f2037c1a",
+        ".local/review8/studio/voice/057.png": "7bd18cc399bc193d7eb8c4ee2ee6261f47a07cab3cc216a32edb4ac0a775829c",
+        ".local/review8/studio/voice/058.png": "9d1e1d330cbf0deafa89a60de8aac83fc53956d0320cd3afff329806ae21b5fe",
+        ".local/review8/studio/voice/059.png": "16b8199e96f31edbeb87802234252dd8025fc44709245678bc6db70c4ede8b8e",
+        ".local/review8/studio/voice/060.png": "b9546d2dcbc6cd1d19edce7fba1e16fe12b881558f954ea074c7d3a3d268ebb5",
+        ".local/review8/studio/voice/061.png": "f6e687027836fe56004379b327db581f53b05592d541ea8a204a523b88861098",
+        ".local/review8/studio/voice/062.png": "09358aef4a0ae11873b610eb80dbea4fa734e796b2c73ad6e4934e70b354d9f0",
+        ".local/review8/droid13/pre/thumb-burst/000.png": "ee309fd366a3f83fccc955410582de4df80076da20a84a51900ce8f420c1cc04",
+        ".local/review8/droid13/pre/thumb-burst/001.png": "93a6bee88246926accbf7446475839b94ab472bb6a860762d08956927caec188",
+        ".local/review8/droid13/pre/thumb-burst/002.png": "b593e60fbd4b4875782616740043a09d26a377b9e211a6796150020a334254d1",
+        ".local/review8/droid13/pre/thumb-burst/003.png": "8fb7e91328fc25cea5385766423214667a1686d51f9fc52c89aff9c2300e11a6",
+        ".local/review8/droid13/pre/thumb-burst/004.png": "01007ed550eafd76d0fa1cd765883ea1d75d31a52d37c4d95d56b19cc71ef416",
+        ".local/review8/droid13/pre/thumb-burst/005.png": "f9247daaa0fbcb1e25277c803b42ec20a43bc460411273e00837d775bcf45331",
+        ".local/review8/droid13/pre/thumb-burst/006.png": "d646a9ddd1a40db4f350152a49d5787e859c081cf8fea783eb158411245de023",
+        ".local/review8/droid13/pre/thumb-burst/007.png": "c69e32dddedc98a4bed273abfa4020843550b5c7a963b656f47c85ef78b829a1",
+        ".local/review8/droid13/pre/thumb-burst/008.png": "f4767ccd34bf144d8b1db6ccf6d77f05967e0b6525b7f49b1211b149b614b788",
+        ".local/review8/droid13/pre/thumb-burst/009.png": "d9fc9ce37ea2c48daa93fd30f85410d1ac15427c7810a50c992b7ac6a4637911",
+        ".local/review8/droid13/pre/thumb-burst/010.png": "ba43713d613660aa764bdcc2ac87a5202e8a180cfdac6855894f1bcdc7e93d98",
+        ".local/review8/droid13/pre/thumb-burst/011.png": "5fcc2e634b31dbd2a9acb1a9ac347ca68546d71aa5c4d682fe1fc095105939de",
+        ".local/review8/droid13/pre/thumb-burst/012.png": "33ad27c3c1345db35be54bd480e84c6984b2307d9385591724be93e5cb22ab07",
+        ".local/review8/droid13/pre/thumb-burst/013.png": "02dc9bfb7777d3668c4f5f6a222b043fa9c760fac4cdc009f9271a797f5ae2e8",
+        ".local/review8/droid13/pre/thumb-burst/014.png": "c5886bb22bf11ef98bdca27b3e746db9782a8f43a3e29329448eb5695297cd2d",
+        ".local/review8/droid13/pre/thumb-burst/015.png": "76f7edb4b47a53ea6c3170a75c0a653f5451c015a8b30cfe2d88523bf1951d43",
+        ".local/review8/droid13/pre/thumb-burst/016.png": "136d9d7432b5556938c1a984898e1e37a8406d263349b0340d7274baacdcc4fc",
+        ".local/review8/droid13/pre/thumb-burst/017.png": "91123502de5acb6dca1e76e9bbc9a2b9bcd09245e9f0cab4246661dbeeac840a",
+        ".local/review8/droid13/pre/thumb-burst/018.png": "6337513b7d4eb7d7c8aa59f7ab21a74ebc0d05fd5f1da4825abe8fd61cc19099",
+        ".local/review8/droid13/pre/thumb-burst/019.png": "1a1055b3101a590a404aa2ea292043e3b1377d628386c1ad64e9241f3ae8fb27",
+        ".local/review8/droid13/pre/thumb-burst/020.png": "4619534be0bc8d7aef2400c63809d1e2b5166280f2a02efb7c5372195c081f28",
+        ".local/review8/droid13/pre/thumb-burst/021.png": "1b7e68ccf5a3df7dcca59c573f751c51a48940469c3bf488c1ee627639e5dce6",
+        ".local/review8/droid13/pre/thumb-burst/022.png": "43ca1f6a135ea377cf5d7bde97c202617d28cc0fc66bb7b0dbcb8a0b2134f97b",
+        ".local/review8/droid13/pre/thumb-burst/023.png": "fc0d9fab7ed7feecbeafc39499ba48d21a90cffe589e102c4aec6004f0a1e9c3",
+        ".local/review8/droid13/pre/thumb-burst/024.png": "e7fc919b3b67ec32a1dbc7435d98df857ed66e50b6d8a91c89f6a9145d1d8d4a",
+        ".local/review8/droid13/pre/thumb-burst/025.png": "f117fe72dd043dcdc493df4776ef68358fc666ce6b03dce4631c8b334df5a6c0",
+        ".local/review8/droid13/pre/thumb-burst/026.png": "3ee1f04759aad68e0706ca7995f4725c7b6a70459a199eb56af4a89da7e46b45",
+        ".local/review8/droid13/pre/thumb-burst/027.png": "20c591cee6b07e642a697c2fd828f8f0c3c69e07737e0343a8f7508c4ea4e36e",
+        ".local/review8/droid13/pre/thumb-burst/028.png": "3ed3d892fa017fdbeb346b8c98b3e7a11e60bee033a6964c96ee413972fa70a7",
+        ".local/review8/droid13/pre/thumb-burst/029.png": "37ab023b373015b5a99401c39756c3924d7dfdc3bd251d8e2b2fa7c36f8da238",
+        ".local/review8/droid13/pre/thumb-burst/030.png": "55465785a3e2b782999c943bb6c5c304a26957cef881befd3afea9d6f11a7e5e",
+        ".local/review8/droid13/pre/thumb-burst/031.png": "c735322b87f5a649f1b8f4275c36be8e386fea7bc863bb9d06b243618b1d91dc",
+        ".local/review8/droid13/pre/thumb-burst/032.png": "a0cee35eb2b680b50add1f2ad6da589b884a4235ff3bf1030749788b2f217bcb",
+        ".local/review8/droid13/pre/thumb-burst/033.png": "c935ef8e1475eb88b2ffd4907565636f958258160ddd273dceac9635ccd0847d",
+        ".local/review8/droid13/pre/thumb-burst/034.png": "273f7e206e23572257ca65e9100b082d3e9993908f911a24cb3349ff9de94e0a",
+        ".local/review8/droid13/pre/thumb-burst/035.png": "7f227c37e2229de84f141150dbbe4c23f57b9869bd59e2532dd35a5b3bdd806e",
+        ".local/review8/droid13/pre/thumb-burst/036.png": "13e24cf5ca8c54f6500d1cc63ce481153d56c58b03f982752170775bc217800c",
+        ".local/review8/droid13/pre/thumb-burst/037.png": "557a1abf70aeaa0caa288fded36876448658e7c2c412612d4246b4d8ec0d0656",
+        ".local/review8/droid13/pre/thumb-burst/038.png": "6815006d8f4b651c73220a25fa2c96a99e52ab977900c65707106ad18a8a8e7f",
+        ".local/review8/droid13/pre/thumb-burst/039.png": "c1c5151f694dbf098c8d56860864d7e8b1ae4f9a703de3fc01ec7060c0af544e",
+        ".local/review8/droid13/pre/thumb-burst/040.png": "3972d8a596f445865371402efb0bec7f16294073551c5d31df34d14e1a91c928",
+        ".local/review8/droid13/pre/thumb-burst/041.png": "3bb1ea04ce57d21b773fe02da5cb21c9813cbcaf41059896a460546cd7bd83a1",
+        ".local/review8/droid13/pre/thumb-burst/042.png": "aa13ea6436aaa1d8d5afabab00473dacbf5e9873d21f033a0d0a63e8d3e63794",
+        ".local/review8/droid13/pre/thumb-burst/043.png": "95d5b49d6e1f6e8de40444429515f4e944494f0244d69307cef43218f75437c3",
+        ".local/review8/droid13/pre/thumb-burst/044.png": "a0d5d608dcf3e143669929032aa91923fec00e864f5449646efdf8a8a996ce47"
+      },
+      "sha256": "72757fc6f31d0e39612306a31195f55ad120530a39527bf1a568a2d34681cb97",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "business_hours": {
+      "frames": 210,
+      "taps": [
+        {
+          "t": 0.501,
+          "x": 372,
+          "y": 278,
+          "kind": "tap"
+        },
+        {
+          "t": 2.483,
+          "x": 372,
+          "y": 278.3,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 4.0,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/business_hours/profile.android.json": "0217297b6327f4ad603c036bcf0a218e563deb2e45c9efe822eef8c3dd756b1d",
+        "pipeline/review8/droid13/profiles/business_hours/script.json": "f6b32cb7b0e7944519522c898ffb724b98034bf3f91879c770cda6260368c393",
+        "pipeline/review8/droid13/profiles/business_hours/assets.json": "02ec0436662efeab1f21be3995096c6ca8041009a96b777ce6fa812e3c11be09",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.cut.mov": "c70e809344808266a7400210f01c49211cc1311a7aea8d71e3fc81550ba9e5f0",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.raw.webm": "d771dcf8d64f08caad0a712289888368ebd24b6972577db594e6e6bfdd51be24",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.picks.json": "69e0f2ac70d8317bab25b5883b63428f8806f3c054830e1666400045164f1912",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.log": "109577026bb2098280ea8275abeee92b687dcee564b2e5cce96f1098fa7b577f",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.take.json": "fb9a0f7ac6367e928f4605d716e8560d85fe504f5c054ad00886870fc7aad5d8",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_hours/business_hours.android.en.taps.json": "c37e697b645d50974ff8c75871aa8a0c1e90e3d83d9899fd4a95a5c0b4731f2c"
+      },
+      "sha256": "cc3aeadad2a0902b7e4f88d4372f6db7798ffaf105e127c6c2358a134d17fac1",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "business_location": {
+      "frames": 210,
+      "taps": [
+        {
+          "t": 0.467,
+          "x": 352,
+          "y": 330,
+          "kind": "tap"
+        },
+        {
+          "t": 2.467,
+          "x": 29,
+          "y": 80,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 4.0,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/business_location/profile.android.json": "3c9049180ca72099927fb85f95bb24e94343acb638ba54a05267649296259bc8",
+        "pipeline/review8/droid13/profiles/business_location/script.json": "2188f9a1fcbb0d0a61c14b9d6b18326537f50d455ae7b11b0121596fcd19b1b6",
+        "pipeline/review8/droid13/profiles/business_location/assets.json": "02ec0436662efeab1f21be3995096c6ca8041009a96b777ce6fa812e3c11be09",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.cut.mov": "02cfeac60e7e309a4f5312483fe9f54a95666bbe1bec67ce99f564bbd77dcbc2",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.raw.webm": "0b6d4d476def322389292da70667f2cd3e29b939a69157781eacbcc4bbb1da8f",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.picks.json": "5d937bbb06695b7cdeaf68af80d363f334b598bc3d63524bf0d066a1b6547b73",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.log": "5f7e31a70c3142c6e88ab0f0f51204917cfb7b5c2c9d9f5d86cbcaa4cac01619",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.take.json": "e9026f942a02a51cff3cc10485f838b657fecefc0ad059475e1289e5fa35865a",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/business_location.android.en.taps.json": "adf4d7ed37dcd5edc42f8f607c81bffb550d7d0c3bac29d9a97e9d65894e698e",
+        ".local/review8/droid13/fresh-20261214-220813-5588/business_location/assets/map-full.jpg": "0116fa10e6e77bd24f1c40a619c45c97436033cac074d024a941fde0d788bba0"
+      },
+      "sha256": "814545286aff28c65c02e3a272a45d374b9271a60cba2ccdac6c6277ff34962d",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "emoji_status": {
+      "frames": 1170,
+      "taps": [
+        {
+          "t": 0.88,
+          "x": 239,
+          "y": 211.6,
+          "kind": "tap"
+        },
+        {
+          "t": 1.65,
+          "x": 149.5,
+          "y": 372.5,
+          "kind": "tap"
+        },
+        {
+          "t": 3.651,
+          "x": 239,
+          "y": 211.6,
+          "kind": "tap"
+        },
+        {
+          "t": 7.29,
+          "x": 330.7,
+          "y": 350.5,
+          "kind": "press",
+          "hold": 0.19
+        },
+        {
+          "t": 8.535,
+          "x": 201,
+          "y": 366,
+          "kind": "tap"
+        },
+        {
+          "t": 14.65,
+          "x": 353.5,
+          "y": 134,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 6.0,
+      "batch": "fresh-20261214-230426-5588",
+      "input": ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/emoji_status/profile.android.json": "c76eee273a36be7880df65bb54a050024db0fe8f5bc175d5941ea523749f518d",
+        "pipeline/review8/droid13/profiles/emoji_status/script.android.json": "4ed40888acf069755efe8f56666737d76725228bc84dffc34694c9c3f623a611",
+        "pipeline/review8/droid13/profiles/emoji_status/assets.json": "ea6ba060bc1ed13e07edd661204b95fe459143fcd0876583eab5ead5dac2394d",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.cut.mov": "24dca3ba3938aafa54e2cee7314154b150e891fb7c9d0a60b10e12899a48272e",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.raw.webm": "ae35b198917bad716a8a7cbc337d33f241ea670f8d5222cec1ddbd7690cffc79",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.picks.json": "8985a2cb9bdc94e54a99aba91d7e67fced9c83f8f7087676a28cf2d45a08c211",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.log": "aaf360094c43f6bdb603a68723d873b7b0c7fc8f7cfd3815eb06d3b1d5c47564",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.take.json": "56fd3b982c410ef11ab799f8a703bfc7a9a645387eafe2193f735a47daf04c77",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/emoji_status.android.en.taps.json": "f208c4c747933a401ded216d0b287eba371f549bc6a9c6000d85e9fd807d1ad6",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/assets/review-bg/Beach.png": "b711ab55a7cbdc38770db9b3225c7539b2d3a0d73a70fc78e5f8982b5a5f1d04",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/assets/review-bg/Default.png": "8761e0a3767823ab66b8b7f915f1b6ec6f6a40c38741cc19532c3ab4fe709015",
+        ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/assets/apacks/DuckEmoji/14-bird-6.tgs": "e9cd9ce0546a34197796eadcc2ca41cf3f1e5f1f08f86d88ed292e95181df0db",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.cut.mov": "589f844605cf60f8423b903153e1ddf8db87b862e0005dcc532e21ec2fd8503e",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.log": "ffe07dd4e7f2461d7e3edf5ca6506165cb726bb8d976955954cdef7c8144a9b0",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.picks.json": "9f00555997074af40f1fecb76205fce3a00aa41aadf4edbc888a39fc4b6e7af2",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.raw.webm": "022aab2594dd4a5278ea0d11c5b3b2bdf6cf5069fe162fa61a4e45af69f13e05",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.take.json": "a4cf8f6e8e6897d8570629b57bb76bd7bbab5d86e46556b527f581f56be182ca",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.taps.json": "3d7545d22964e60853c2b73e7137f4c4700ba1c9f3ed6eda9943efda1f69c867",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/profile.android.json": "c76eee273a36be7880df65bb54a050024db0fe8f5bc175d5941ea523749f518d",
+        "pipeline/review8/droid13/profiles/emoji_status/group/profile.android.json": "c76eee273a36be7880df65bb54a050024db0fe8f5bc175d5941ea523749f518d",
+        ".local/review8/droid13/fresh-20261215-002557-5588/status-group/script.android.json": "4ed40888acf069755efe8f56666737d76725228bc84dffc34694c9c3f623a611",
+        "pipeline/review8/droid13/profiles/emoji_status/group/script.android.json": "4ed40888acf069755efe8f56666737d76725228bc84dffc34694c9c3f623a611"
+      },
+      "sha256": "34d0aaf152d213245f977e478cc99cf99c5e54b9828d38be4b7ef27e68b89441",
+      "apk": ".local/review8/droid/pre/v8a.apk",
+      "group": {
+        "input": ".local/review8/droid13/fresh-20261215-002557-5588/status-group/emoji_status.android.en.cut.mov",
+        "apk": ".local/review8/droid13/pre/v8g.apk",
+        "offset": 0,
+        "range": [
+          762,
+          1168
+        ],
+        "assets": ".local/review8/droid13/fresh-20261214-230426-5588/emoji_status/assets"
+      }
+    },
+    "gifts": {
+      "frames": 1140,
+      "taps": [
+        {
+          "t": 2.663,
+          "x": 201,
+          "y": 516,
+          "kind": "tap"
+        },
+        {
+          "t": 3.365,
+          "x": 201,
+          "y": 567,
+          "kind": "tap"
+        },
+        {
+          "t": 3.975,
+          "x": 201,
+          "y": 567,
+          "kind": "tap"
+        },
+        {
+          "t": 7.733,
+          "x": 201.0,
+          "y": 567.4,
+          "kind": "tap"
+        },
+        {
+          "t": 9.05,
+          "x": 330,
+          "y": 359.3,
+          "kind": "tap"
+        },
+        {
+          "t": 10.05,
+          "x": 201,
+          "y": 359.3,
+          "kind": "tap"
+        },
+        {
+          "t": 12.2833,
+          "x": 256.7,
+          "y": 245.3,
+          "kind": "tap"
+        },
+        {
+          "t": 13.7663,
+          "x": 342.2,
+          "y": 245.3,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 7.0,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/gifts/profile.android.json": "2f33de5532dd3401f920d7a249e28c1bbb800d1844d9540a5e273cf632d332e8",
+        "pipeline/review8/droid13/profiles/gifts/script.android.json": "24949247e0991a67d64d1ae4acb649e0b0a86f3779a8a70da12eb393cb565f57",
+        "pipeline/review8/droid13/profiles/gifts/assets.json": "f76fe433ef3c03394caa095ff33923be2656843fe72de154d3870fcf0c9cc7e5",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.cut.mov": "e5a26acb606acb02a0ecce38b34bc350268ddb77cd45c9ba2564039b3a99395c",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.raw.webm": "18b606bb7fc53e7169273e1ec8ee5722e4889c009e6dcba2aa68dba776ea06eb",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.picks.json": "0d769432416072c1d1f846d8e4bfe522219ff2a207658fab080a5cf3e586e6ee",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.log": "8639b51bea60faa5b5668360a3e35066be825e2a87cdacd5d1ea48991e084926",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.take.json": "f4e0034cd13c0eedc97f9fe5e3a3165a6bf52ce4c9f3f16ad4ac22ef6d6857a7",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/gifts.android.en.taps.json": "9db54da54b8e92c4537abcfa724938284abff2d495623e97058370dfa6672350",
+        ".local/review8/droid13/fresh-20261214-220813-5588/gifts/assets/av/emma.jpg": "c236627b0f9bf99e3274717cbea44d6efd02fcbf0ecfe8fbc5f3dc5f47b3bf73",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/av/emma.jpg": "c236627b0f9bf99e3274717cbea44d6efd02fcbf0ecfe8fbc5f3dc5f47b3bf73",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/av/me.jpg": "57313036b54b5b9ce161be4d80e10ca69a44eec05fb8f576f1e9009197b3c1a5",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/av/roberto.jpg": "5f70569929d39a877713f0acc3c9d750d8a3f2a52020591d319f2a8121f3e068",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/av/ron.jpg": "1f87a1b643ab3f30befd2a14807fa8d85f822ec686dbd37bec5769c47a17c76f",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/AlgorithmCup-163-pattern.tgs": "02fd8bdff166d42a16d24d46604198187446eab229bf2873fe87ef0da50a0053",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/AstralShard-3885.tgs": "eb5dca235f51e8b2de39c1c178c9fe43169f9ad22787397f7c315033ad4e7f0c",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/DurovsCap-1704-model.tgs": "3a749904bc6a3b090af0ee25989f1bceec18c72285262237ef823cdf73632d51",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/DurovsCap-1704-pattern.tgs": "9adc02018ede2c53eff315715ebc667763150487b3cf3e52ef1e7ccca8bc6eb6",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/DurovsCap-3648.tgs": "f749c8f9f0b04c22c2a9c8b72e17624efcf945ed8d189ce8889599a2e35f72b2",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/HeartLocket-3651.tgs": "607ccd384b3ad91233ec720c5bfac0d73b9f5cc5f71527466f671655409e8d7d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/JollyChimp-68652-pattern.tgs": "490f1a748b54464fade84725ac4e5f0a47be58b21ad9f29a9491013a86ecd836",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/LowRider-3891.tgs": "338ce4ba319c71119ac2b71358ce99ba7853f72997d3bcded1a6f37781404e74",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/NekoHelmet-12714-pattern.tgs": "2c9daff47eb7676f6dc62f5d97de471b47f6944cacd3eb05553fb0824176cb5f",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PerfumeBottle-3889.tgs": "b3310e0749481f305f2a558516089e601c2ab3b29d429561a5063576d0580ee3",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PlushPepe-005.tgs": "1f82347acea7e17fed05b12732eed23fec7edc4ae952d0fcdc5e63edadbb3bd1",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PlushPepe-008.tgs": "50ecfd506f01ce10979ef0c61c6bc5ec95010c9899a9a75fe91319e1595c0774",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PlushPepe-048.tgs": "e309275554fbf4e21a4e9d6cc8a79d787e2a8a3e1a38a68e2966a66d64f6b9e7",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PlushPepe-831-model.tgs": "084246ba6c8a1c485bf8ac6c9666f6348da65683f1e20d4dc0ed837b57a549f8",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/PlushPepe-831-pattern.tgs": "b16b5dfe53b82a2a0ae6b439a4e75c835e71f88f54eb506e2fd2b2f6fbe3f8e3",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/RecordPlayer-3884.tgs": "cee3aeffb469d9eec575427f7113f35c2a1a72fc60d40d0ed6f3c7b32d8144a4",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/ResistanceDog-4293-pattern.tgs": "1a752aef7b3e3fa6a7caf9a30c7c6794033976c63f82c4133dfd4246060808ce",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/SnoopCigar-3654.tgs": "d1d93ff81e46af88bd6ecc9003e7e52628d0b1b59f5bd6badfda18960ecff311",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/SnoopDogg-3731.tgs": "45ee002ba712a55093aafe4fdc31b6da1d48586200b7537134a688fbd6c7cf93",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/StarNotepad-3734.tgs": "430451b13f1b098d6623222d33be34341539c5b572bb4e03389459009fe61897",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/SwagBag-3893.tgs": "be3538eaaf43c557ff71356b8d90e170cf3a15364b57fffd3d4ff6a2e63c712f",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/SwissWatch-3646.tgs": "9d19aff6bcc9a5b65a40f1107e549d33da819ec3b5ae5b589cfb499d48d8be04",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/WestsideSign-3650.tgs": "b3aaa501a1ebc04edb1bfd09a1e8b905650bd3d73ec01d7f9703a2882c365da2",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/gifts-heroic-helmet.tgs": "b2b7f957dd2a0be4ebd8b02fe76ee9bae53f4e4577b669b0e38acfcab992629d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/collect/gifts-neko-helmet.tgs": "27b586750ad6c284c08ab0fb27de1779fc154b97545fa3b3cf21d2047afdcead",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/gifts.android.json": "c9ca4475ca8c3ec46d6bba50fd470995b7245cfdac7ae4084b0bb38e2be82f18",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/qr-studio.json": "6b451194b8de90ed8858e2c9ceef27c4b355963d2e29e85ed74ef7ad6fbf32fb",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/AlgorithmCup-163-model.tgs": "22d3a5f4a2ba59c53e754d3a6d4d5c50d317896b436392ba2cb74fea909cacc6",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/AlgorithmCup-163-pattern.tgs": "02fd8bdff166d42a16d24d46604198187446eab229bf2873fe87ef0da50a0053",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/DurovsCap-1704-model.tgs": "3a749904bc6a3b090af0ee25989f1bceec18c72285262237ef823cdf73632d51",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/DurovsCap-1704-pattern.tgs": "9adc02018ede2c53eff315715ebc667763150487b3cf3e52ef1e7ccca8bc6eb6",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/JollyChimp-68652-model.tgs": "c139be7448a4123d909de43baaf9a987b27f365611a10af6f38839d1cac37cbc",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/JollyChimp-68652-pattern.tgs": "490f1a748b54464fade84725ac4e5f0a47be58b21ad9f29a9491013a86ecd836",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/NekoHelmet-12714-model.tgs": "b03faa2b6f920bf3820c2e99f97f971db871a2fa63f80f34f27da49f4929d2f0",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/NekoHelmet-12714-pattern.tgs": "2c9daff47eb7676f6dc62f5d97de471b47f6944cacd3eb05553fb0824176cb5f",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/PlushPepe-831-model.tgs": "084246ba6c8a1c485bf8ac6c9666f6348da65683f1e20d4dc0ed837b57a549f8",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/PlushPepe-831-pattern.tgs": "b16b5dfe53b82a2a0ae6b439a4e75c835e71f88f54eb506e2fd2b2f6fbe3f8e3",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/ResistanceDog-4293-model.tgs": "a7a2f388c80682a06db3d146e2a847f3e4994fd5d29803e748b5f813251ba33a",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/ResistanceDog-4293-pattern.tgs": "1a752aef7b3e3fa6a7caf9a30c7c6794033976c63f82c4133dfd4246060808ce",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/RestrictedEmoji-603.tgs": "9a64d1d4b6cd7f0dcc2fc2012f54db64f564d5f7ff9bc05029764cc781030332",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/dog.tgs": "9eb64cb33f7abb84a5f9926cac3e563fea7d1c740915072cad18d132f2df4942",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/heroic-helmet.tgs": "b2b7f957dd2a0be4ebd8b02fe76ee9bae53f4e4577b669b0e38acfcab992629d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-01.tgs": "d6cd4f33e034cec8c6398c270325621bf61f1c9942999848ab183359bb4523a2",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-02.tgs": "1dc30230a9a7c453f8595f3c46dfa2e93ad3eb701a6927e6076af784ddce3622",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-03.tgs": "25607c68e62764fe341b3076a2185180bd29ee99649bcf78f06ead43abb8ec1a",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-04.tgs": "924ef0e24e801a64d45d75151b1f3f513f1f96fd2ef426cc7ed181c0290f582d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-05.tgs": "ac90cb1edd176f2c421be77f5d043bb912d2d7b307ea0e185e5731e893cea69b",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-06.tgs": "6306c1119dcc4807d58543f54a2ede92f89d60d1be66c5f6c63a4446e064f180",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-07.tgs": "26fa77d3fb41f963259c84093afebc5d42d921e24c0cd73f75ef30f44a10ef39",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-08.tgs": "3d6ab8b90cad691fbfa967b1fb93851152f4432bc7d72721a89fb48056da1093",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-09.tgs": "e6f9319ddbfaea199b9fc82d939b7bde120ba3632ebd60c288b3e6ee3a286ed0",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-10.tgs": "4ce258ae6194c20e0bf595741fc002d474db41935083fc4330d4acd27fdd8394",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-11.tgs": "5000863bfa71852f18b6d29c887781037cfc9a213918f9f961dedb11b9dd1939",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-12.tgs": "3f4ffb8e8a6cd5535bc461aaddcbaa1503e97d3db7bb0cc4dfe1bd2799a5750b",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-13.tgs": "95ed87e04b555db23810fe92104ab8c6c812ab90a0e5cfb7d7c1f53b58bf666b",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-14.tgs": "3e5845f0fbd291b6b07fce7c4f6a4bccd666c71475c33588940c2f9fdb6256ee",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-15.tgs": "d2d12d9731c815d759009ce2159342f4d23c4ff8f8c01295eeb574a1846257be",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-16.tgs": "a8c4e7cd689bf620ecac66c9ca835365c2911cf2f8e1a75b97d169b52c0aebdd",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-17.tgs": "3ee9fbf5eb37d45beb937c6ca0cf6d5382e361671a2a6d91f55b46f0a2e7bf58",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-18.tgs": "29783d4e50a9dc3dd113e12753e022a4af31cbcf50d47077f91e71dd2a2aca6c",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-19.tgs": "4338aac38f0329d55553bfff9ff1ae432a5626f8611d55757bece2538dba46a0",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-20.tgs": "760d4dcd7dfd01dff6e7756abee9d824903ba1e4a12b37b84c14ed32ba810813",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-21.tgs": "98844821e662c049e344a27b7e858f62e1f603f2b1d12415e80a805679d97382",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-22.tgs": "c3872c7fde14b01a1627fbc4f5569318775371589c7d67b969675e4a18364172",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-23.tgs": "6eba1c822d480f4df28909a79145a96a8a33ef670c131e1801dbc2cd33db7803",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/neko-24.tgs": "3f6f19bacb7a82ec2ccbd2f68fbec9bdb0a0b1d2014317ac2adc9f8a1c1561c2",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-01.tgs": "e309275554fbf4e21a4e9d6cc8a79d787e2a8a3e1a38a68e2966a66d64f6b9e7",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-02.tgs": "1f82347acea7e17fed05b12732eed23fec7edc4ae952d0fcdc5e63edadbb3bd1",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-03.tgs": "f3c12318e1927d6e2817a336b6fb05737a587fc6f5fd9bdda06e92d5676952cc",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-04.tgs": "2b1f670dd9779bfcac154c6dd63813578503861eb44347b6009b6b600b283a8b",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-05.tgs": "816aa96514c69ebbf17fac31bae85a49cd85695d34343df7e4ce674e170eb315",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-06.tgs": "b5bc81197c0bcf525a902c23e3ea159c3b29fcd715652c74458d40b8069bc720",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-07.tgs": "50ecfd506f01ce10979ef0c61c6bc5ec95010c9899a9a75fe91319e1595c0774",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-08.tgs": "39a4112eb2786384a8b2217db1737cce673199ce89838f283b06e0f7672b8b8c",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-09.tgs": "97fe382a7ac2e72e9721add08e534428e3342f132ab8bca90ac6fdc8650ecc62",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-10.tgs": "705ad7328518b7584bb93c71576c8d434275903180c24ebc2b53f9fa184e63b0",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-11.tgs": "33e9db9d902b40114c85fd1c006f637d1675a2025dbf15251cd9911e883cdfe2",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/pepe-12.tgs": "9b3f82ab09b6e273d45b558d4e5be13856c25762580f2f54007cfcc42a38ecff",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/top_hat.tgs": "85005d6c941868cdfb6feb72d90f0f9e10f058dbe7880ecbaca94d0cf5aed49d",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/assets/tgs/wrapped.tgs": "410c249d7a53e498a1dbc9e5151d2afc8df5a48d80f843a584764b7168dd75a1",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.cut.mov": "3300ec12cbf803ba60540297f0ce1d35cd887a3b2fc3c87156ad8e5e424bbb61",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.log": "cdf86844188f17ba6ff079366007cdf25ee8efbb09c366fdf6e7a2055bafb412",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.picks.json": "7146216d0b2c9aad3dfad0aa50eafcd9d380e0302bd3a5895a364498c61bf25b",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.raw.webm": "0358fc57c93b00de67a8ca0f35ee378bbb53fc857f414e489a39c450788074cb",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.take.json": "27e9271a77b51252e3775a3b1c179f70d21309fb37667d05a9400d7235935909",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.taps.json": "496800f8ebe9a1423cdcec7e3e729217517f993fcce0a9a73223a0613367cc09",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/profile.android.json": "5dcef056eb61b732e16748c1be8775715e1bbc80a7af69c9c7d27ae8f9776c79",
+        "pipeline/review8/droid13/profiles/gifts/collections/profile.android.json": "5dcef056eb61b732e16748c1be8775715e1bbc80a7af69c9c7d27ae8f9776c79",
+        ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/script.android.json": "51aa077fff4293defe134cca96ef69c26ffb5adf43ebedfd95c274ce62f19e55",
+        "pipeline/review8/droid13/profiles/gifts/collections/script.android.json": "51aa077fff4293defe134cca96ef69c26ffb5adf43ebedfd95c274ce62f19e55"
+      },
+      "sha256": "83536094ff7a45f7f0b299d8aad2f7fb30471d05c7f101d446cdbd18109e32c2",
+      "apk": ".local/review8/droid/pre/v8a.apk",
+      "collections": {
+        "input": ".local/review8/droid13/fresh-20261215-000402-5588/gifts-pages/gifts.android.en.cut.mov",
+        "apk": ".local/review8/droid13/pre/v8f.apk",
+        "offset": 617,
+        "range": [
+          687,
+          930
+        ]
+      }
+    },
+    "infinite_reactions": {
+      "frames": 1020,
+      "taps": [
+        {
+          "t": 0.58,
+          "x": 176.2,
+          "y": 276.7,
+          "kind": "tap"
+        },
+        {
+          "t": 2,
+          "x": 296,
+          "y": 130,
+          "kind": "tap"
+        },
+        {
+          "t": 5.6,
+          "x": 151.8,
+          "y": 118.5,
+          "kind": "tap"
+        },
+        {
+          "t": 8.25,
+          "x": 164.0,
+          "y": 308.0,
+          "kind": "tap"
+        },
+        {
+          "t": 9.65,
+          "x": 260,
+          "y": 154.3,
+          "kind": "drag",
+          "duration": 0.85,
+          "to": [
+            180,
+            154.3
+          ],
+          "easing": "easeInOutQuad"
+        },
+        {
+          "t": 12,
+          "x": 296.8,
+          "y": 154.8,
+          "kind": "press",
+          "hold": 1.11
+        }
+      ],
+      "captureScale": 5,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/infinite_reactions/profile.android.json": "3317271eddc8cead2e17eaa13611b6ca2236001ce7ed66ab117b04433cdd39b2",
+        "pipeline/review8/droid13/profiles/infinite_reactions/script.android.json": "6fbdc092c74c860568ac4f60911e20609e527dc57236eb822a0074407a76a6c9",
+        "pipeline/review8/droid13/profiles/infinite_reactions/assets.json": "65125845e819e06aa4c63f25c0e12cc24905bef27ccbeb4208aa56a118175486",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.cut.mov": "cfc39e9a4333dc200002c04bbf30a4ed36d7952a6161c2be529391eb3128cb36",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.raw.webm": "68f4454073e5a185b066ee9a6e11785a9f948bb40ea3b42e8f82607723fd548e",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.picks.json": "94b92c5e0faee5889119261cfb10836f5fbca8091933a2d92d50ecde6ff29fc4",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.log": "d39b9f8b8c4ae3bbf20c05fa0aedc54022c32c7c40dae4b239d0c9e3cea866b5",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.take.json": "c50c2f2788a5708681d0091580d1d04f00f7bb21079314dde157e0e6e4318db3",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/infinite_reactions.android.en.taps.json": "f48a956827466490f87f6ff0ba9a827ab38928baf64db32867a28397d1d5772f",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/assets/review-bg/Beach.png": "b711ab55a7cbdc38770db9b3225c7539b2d3a0d73a70fc78e5f8982b5a5f1d04",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/assets/packsnight/DuckEmoji/04-duck.tgs": "6e33bd752e5fee15feaa8f22c1c7fdbdd968e91c5b131e13c1eb7beb1aa3b664",
+        ".local/review8/droid13/fresh-20261214-220813-5588/infinite_reactions/assets/packs6/FredThePug/16_🎉.tgs": "3a177aa18d1bce6a649a126466217ecf454b4dbad1f21a1bb930d9096c720a3d"
+      },
+      "sha256": "6c2533ff2d037269982a127d40a5a3b22325e6c49aef9c485d093eae0ecc3c6e",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "peer_colors": {
+      "frames": 420,
+      "taps": [
+        {
+          "t": 0.5,
+          "x": 181.7,
+          "y": 362.8,
+          "kind": "tap"
+        },
+        {
+          "t": 1.13,
+          "x": 48,
+          "y": 505,
+          "kind": "tap"
+        },
+        {
+          "t": 1.92,
+          "x": 48,
+          "y": 555,
+          "kind": "tap"
+        },
+        {
+          "t": 2.721,
+          "x": 303,
+          "y": 555,
+          "kind": "tap"
+        },
+        {
+          "t": 3.42,
+          "x": 55.6,
+          "y": 353.7,
+          "kind": "tap"
+        },
+        {
+          "t": 4.02,
+          "x": 178,
+          "y": 511,
+          "kind": "tap"
+        },
+        {
+          "t": 4.92,
+          "x": 222,
+          "y": 557,
+          "kind": "tap"
+        },
+        {
+          "t": 5.84,
+          "x": 266,
+          "y": 557,
+          "kind": "tap"
+        },
+        {
+          "t": 6.3,
+          "x": 29,
+          "y": 80,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 6.0,
+      "batch": "fresh-20261214-231611-5588",
+      "dissolve": 5,
+      "input": ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/peer_colors/profile.android.json": "af4a75c930829b3baad186332bf86016bde4ded5f66ca2b9b420a2521c5a4646",
+        "pipeline/review8/droid13/profiles/peer_colors/script.android.json": "28807906934cbed8ffa5c283229d0d5099c040838712f941b3b142e42db8c029",
+        "pipeline/review8/droid13/profiles/peer_colors/assets.json": "266e7e88edc6ab29933f6ac2c4c9b3a919fe175ccfa8dc0602154211d0978c89",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.cut.mov": "ff33f5e2bad3fa18715b6de1bd9e41fda7e1f9f72fceb7882ec8965d74d8ce70",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.raw.webm": "705a9c915c6767177b58e56edbb08bc050a5ac05249439f37ccd8a378e790f6f",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.picks.json": "04b43f9148d4fb6b7701706554e86669b4b36bd21e5fe9436c30b22fed084820",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.log": "566592118878d1754a44bc90dbd31ea8f44c670654d9905eede883bc35e0f513",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.take.json": "3de44447c1108c6b134d5e9f14388c8cdbab8e7afcfab3abde130b7e782f7dc7",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/peer_colors.android.en.taps.json": "a2aaa50419e8508cbad4e61c73b740f9190abc85a7712477acd4a8785e312ebc",
+        ".local/review8/droid13/fresh-20261214-231611-5588/peer_colors/assets/review-bg/Default.png": "8761e0a3767823ab66b8b7f915f1b6ec6f6a40c38741cc19532c3ab4fe709015"
+      },
+      "sha256": "95dade947bb0053a1abbb7c55e172ae7113da1b80aea5af2cde58b9c51b793ac",
+      "apk": ".local/review8/droid13/pre/v8e.apk"
+    },
+    "saved_tags": {
+      "frames": 601,
+      "taps": [
+        {
+          "t": 1.017,
+          "x": 201,
+          "y": 143.2,
+          "kind": "tap"
+        },
+        {
+          "t": 1.967,
+          "x": 241.7,
+          "y": 570.8,
+          "kind": "tap"
+        },
+        {
+          "t": 3.517,
+          "x": 188,
+          "y": 265,
+          "kind": "tap"
+        },
+        {
+          "t": 4.517,
+          "x": 335,
+          "y": 80,
+          "kind": "tap"
+        },
+        {
+          "t": 6.517,
+          "x": 223.7,
+          "y": 124,
+          "kind": "tap"
+        },
+        {
+          "t": 8.017,
+          "x": 223.7,
+          "y": 124,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 6,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/saved_tags/profile.android.json": "eae6c5e6b8fd5d485dc0fcb80aad4c4ca421561204be32ad17222197747b53c2",
+        "pipeline/review8/droid13/profiles/saved_tags/script.android.json": "0fea418fa0207050f2be0a9428f89992c1185a196c808cb0f05f888465735d0a",
+        "pipeline/review8/droid13/profiles/saved_tags/assets.json": "c16e4fdbb91ca5ab9c3da3c5c13449aee5005f4ea1435169aa7b5fafc5df7b82",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.cut.mov": "892f2fa6ac937ac5b8ee0b7a5fc07ad17d4e9d70266e12e1f7471143d77be2f3",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.raw.webm": "e688ca209c524e330f13723f1305a17296525e25a46b4d50ed42831bc07db78b",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.picks.json": "04441cdb78bc424266a7b8cfabb7f76567a2eee767b60557c47a5eb8345b1b2e",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.log": "f5ec2ffd2dd0bd06015b57aafbf232fad2d886434fdb06421d4a4d49b6b57fb6",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.take.json": "db3ce25456a2554d688842df38f16e0f14cdb6f513d1115f3d5fcabb6fe7310d",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/saved_tags.android.en.taps.json": "ef585c938a9706736d4c8a2624471abc7db06356d2fbf8e7f018ef2061b4daa8",
+        ".local/review8/droid13/fresh-20261214-220813-5588/saved_tags/assets/review-bg/Animals.png": "546fa7c621024ea1a67599bf45a7a8e5d753b9124e18e47ec5335db8c5f9856b"
+      },
+      "sha256": "6120abc3d44b0206a1b09f0a6e54c0ac7611e882768768717fe1b63fb9b43bf3",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "away_message": {
+      "frames": 270,
+      "taps": [
+        {
+          "t": 0.45,
+          "x": 179,
+          "y": 572.3,
+          "kind": "tap"
+        },
+        {
+          "t": 1.517,
+          "x": 373,
+          "y": 572,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 7.0,
+      "batch": "fresh-20261214-225339-5588",
+      "input": ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/away_message/profile.android.json": "32adb74424cdd0f84f37d4ddde105f3c93097939fc0d7c7c659545731ba6eef2",
+        "pipeline/review8/droid13/profiles/away_message/script.json": "0dc22d49c9493daeb2eb8912b0710cce71b1d25820670fa321df3ca999a09005",
+        "pipeline/review8/droid13/profiles/away_message/assets.json": "501c954c15943b45adc099e2493eb693bb4bdbe89966e7c911a67d060b2c3ad3",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.cut.mov": "4cf8a3bf6301df229e98e176a1fc2ab391d73067b1c089d090c9ab467fccda6a",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.raw.webm": "09f35a88ce48253dbd43b5839bdcfefc70a820dac6a8d81e516b4ddd8d701950",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.picks.json": "07a1507c043249e016ec4e8e8d191704db1196c5d5d23974303cc7bae9cb8b13",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.log": "d182fc75d1ffaa9c4666a3976eaf966679da99154ca2b8adb2038cf5144019ee",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.take.json": "ee705633da00b3774ac8760f3960b3b6d694b20c2ac597f1420cc2c8d7567ccf",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/away_message.android.en.taps.json": "6a1fbdcae7aeb641d19377f74ede087c701308661a3c4c51e821905f8b54cf59",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/assets/review8/cake.tgs": "14cff249a81f7b4335575221ffd8cd9b84d20cddd06fadcb8f252303b5de1402",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/assets/review8/moon.tgs": "108e9ac41c50059ce01f932902883c24e8a35023d67789a7e34fb78ceb26d08c",
+        ".local/review8/droid13/fresh-20261214-225339-5588/away_message/assets/review8/duck-wave.tgs": "71119c9939e83479b6678c99494900a1f15a7af6c36a625edab43c1e06e059e0"
+      },
+      "sha256": "a41b916001cd25000c3c888778619a96080a828307e217b518879b3f472f4137",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    },
+    "greeting_message": {
+      "frames": 270,
+      "taps": [
+        {
+          "t": 0.5,
+          "x": 179,
+          "y": 572.3,
+          "kind": "tap"
+        },
+        {
+          "t": 1.5,
+          "x": 373,
+          "y": 572,
+          "kind": "tap"
+        }
+      ],
+      "captureScale": 7.0,
+      "batch": "fresh-20261214-220813-5588",
+      "input": ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.cut.mov",
+      "sources": {
+        "pipeline/review8/droid13/profiles/greeting_message/profile.android.json": "5ee3477627b5ac2adc4c11a4f59490ee3013f81de5dbf81056f33d413b4ab573",
+        "pipeline/review8/droid13/profiles/greeting_message/script.json": "963893b42e1611f0ce7567c47ebfe9dc82b04c18c2a7c15c99cfc24c69b5f3c4",
+        "pipeline/review8/droid13/profiles/greeting_message/assets.json": "eb2a911daf6bb800d37069d62c222f0a9fca9294c58cfc83f036fd5d5b1335de",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.cut.mov": "6c8c6cd986cd4c46fd639c7fe331111be476ad833840980b3d8338d33db3125e",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.raw.webm": "8eb5baf5e99a64ad95b40fda169a90f6b5911b3c590b1874225a5b75e25055c4",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.picks.json": "74a870cc936f8ac9fd154a036d3e5619b41b1683d3a9734a366732ecc56b891b",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.log": "cd32f74cac81639c8953b462563c2413cb835faa5ec11326ad723db55fcb56d5",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.take.json": "d2fcb89593d6d723a2e3810807fdad97807390723425a0e4c835add9a3df64c3",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/greeting_message.android.en.taps.json": "10f7e8c0e560cffe4470a3d216d4f18a743857fae08da083bf02606d047c71c3",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/assets/review-bg/Default.png": "8761e0a3767823ab66b8b7f915f1b6ec6f6a40c38741cc19532c3ab4fe709015",
+        ".local/review8/droid13/fresh-20261214-220813-5588/greeting_message/assets/review8/cake.tgs": "14cff249a81f7b4335575221ffd8cd9b84d20cddd06fadcb8f252303b5de1402"
+      },
+      "sha256": "df3a53c48787e785081e4d80b91f1a8f0396e72e68bf9fc5828e3dd323083c9d",
+      "apk": ".local/review8/droid/pre/v8a.apk"
+    }
+  },
+  "dependencies": {
+    ".local/review8/droid/pre/v8a.apk": "47c7729f799219354108dd33fb17fb41bd6e53c772dfbae8f02a8337b1a8ba52",
+    ".local/review8/droid13/pre/v8e.apk": "3e76b2a9a160f3baaae3e832d6774428a796f82624cc67f1e3eb7b9c008a830a",
+    ".local/review8/droid13/pre/v8f.apk": "ab8bf88f3ad80a7ce15524cf9baa81e5c2fc2601cb9d9e471463cb73acc466cd",
+    ".local/review8/droid13/pre/v8g.apk": "15f5c5be40607400514189ea814225b7aa35d97ab337464a00ce29ef483a372a",
+    "pipeline/review8/droid13/ai8.py": "7d925b78a567984d22936107b1082ca1aee8722ce281fb69b985c84b91d6c17b",
+    "pipeline/review8/droid13/anchor8.py": "a2af2b3769aebc841a3202bef1885babcaf3d6d7fec1f5ac0be1132b636058e5",
+    "pipeline/review8/droid13/burst.py": "8ff02d3ae35fbffc2aa8ee9163166cd05df7069ce45c79a03fcbe9c175e6592b",
+    "pipeline/review8/droid13/call8.py": "4afa6b1ee642bfc677f67fbdd51d757f6bc26cf12026419f9db1b7e7a99eb60c",
+    "pipeline/review8/droid13/chip8.py": "7f4b8ed1fe3c0e6ad12579472547ce812858b984a4511bf5c2bbd43c455dd0cd",
+    "pipeline/review8/droid13/collections8.py": "c34f745697c2a7686cd30ec0679bc2c4aaf6ad2cef1afa5884219eb841a18b70",
+    "pipeline/review8/droid13/color8.py": "c19f41777610c6f89efcc1ec47c338fa7caabb390154ed5de631dfc134e99663",
+    "pipeline/review8/droid13/compact.py": "6a5d1cdbdfdf99eaa0caff77f500de10df7d812205bdc75a5fabe3d1c9339c2b",
+    "pipeline/review8/droid13/cycles.py": "54d53f45f49b70aa73439451f3299d0b25ba84319d711a030c7fb0196d2d8417",
+    "pipeline/review8/droid13/delivery8.py": "c1c99a765af642dd755b90e598dfaecda2ad4a0a87b6424d6a2c84d500892b19",
+    "pipeline/review8/droid13/emoji8.py": "58349e23c01f041f9c63a669eb29ffc0ce467907843112347003c0ad3513db07",
+    "pipeline/review8/droid13/frames8.py": "ea65040529077a4001adfef93b51c68b53f20d8d18419a710e71d938b7a57a76",
+    "pipeline/review8/droid13/frost8.py": "c92dc6affec22097db718795f2896c1d0ff5535aabfc916dbcc4a89cb91e7c52",
+    "pipeline/review8/droid13/gifts8.py": "c92c0394b58e8d4438cdac867f14c02663d3767f333653e303b42f4a7db7efd4",
+    "pipeline/review8/droid13/glass8.py": "cb1f9601fd7266311e02c70e7aa5c8a2f4a5b4bf13f6488d68c0625a1fc88d53",
+    "pipeline/review8/droid13/hours8.py": "74f2972641fefd221244039ee7768d79e1286bc3744baccaeddddf180acf8213",
+    "pipeline/review8/droid13/location8.py": "adf8e5ea7b603f82e0859010b88f222fde09707b8fb9e855e53b5a10fe0f5c45",
+    "pipeline/review8/droid13/phase8.py": "fb970c5b780fc7f67b39bbb0cdf7b1069e536c54806447fdb2e7798ce2439e61",
+    "pipeline/review8/droid13/picker8.py": "689233034714226bffd77e021a5516d8dfce29fb2a770ff4288e27d64ddf33c0",
+    "pipeline/review8/droid13/portrait8.py": "17d19b42eb56b607b24347d76b94b19b626ca56fb08b4183ae37eb7b45f38653",
+    "pipeline/review8/droid13/pre8.py": "07f47afae3f8b8df01e97e055533c65c84eda7d137bd0a92e0e09548d1fbde84",
+    "pipeline/review8/droid13/reactions8.py": "5276f62d0ef1261208f9c7373f1ef6a55997460a80463476be22f72d69d2fbe6",
+    "pipeline/review8/droid13/reels8.py": "0ec44ff090966cc71a4daefb562523dacf114dc2896284b056574dc9832296d3",
+    "pipeline/review8/droid13/render.py": "448262b4e9063e18c6a50d649e19fbc004ee1b52d9aa99bfd1de1aa5d606212c",
+    "pipeline/review8/droid13/reply8.py": "e56066961bc29f4c91db63300dd3e9d1a4840630836b9481bd69a0ed6cada692",
+    "pipeline/review8/droid13/shop8.py": "60a0578f36d609c1d57095c20b96f70ac8d1445d963d66cb4919fd04b4b70659",
+    "pipeline/review8/droid13/speaker8.py": "56d23d19dcc1c549e4f7ffd386273aeb7962b4fd64f80354faef2a6413f9ee16",
+    "pipeline/review8/droid13/status8.py": "e512949539da4ffeef797aa4e5fe61f3b2012430815e36139e6eea9caa1dd1dc",
+    "pipeline/review8/droid13/timer8.py": "80f37e5d2dc6065e00c94cc5c91d2837b1247bc96371799d93f0847032ddac16",
+    "pipeline/review8/droid13/toast8.py": "27d05cefe26978acb3d9089f59bbec669a817156758cd144b3d22690aae19916",
+    "pipeline/review8/droid13/userpics.py": "d8ccf0ef23279a5e1d2ed4bae3d159c34fb9693baea4634a13764c1d83533f29",
+    "pipeline/review8/droid13/voice8.py": "cb25ee7c34a90e82dd9a7329c88bfcd8f00ff1a76298b1ba41dbf931fb41748d",
+    "pipeline/review8/droid13/withdraw8.py": "f22eff744b7be3818e27014c01aec1eaf5a230f9b3037339554928073a1eace7",
+    "pipeline/review8/droid13/README.md": "2c9a1f4256b64c55deac82d3a5fe0d004109748554b901b453398057030b8fe0",
+    "pipeline/current/android_render.py": "9ef123002258ea26640de210c5425d2ef21ae157a87e7061d9189a702215e35b",
+    "pipeline/review7/android_polish/edits.py": "e264ce2904107e82fb8dce05a56e51ff6e20c5517dd1ceb53c743abc9ab34482",
+    "pipeline/review5-android/finish.py": "b2b9d0bd25bd53d579433af8ab7edb1e3de784eab39f40a0ebddd8ca7f15576e",
+    "pipeline/bin/ffprobe": "4d2b3075c9eba6c75f9c35b5453e80a4d34ff9118e7eacd1681f9457fd5c38e1",
+    "pipeline/review5-android/post/saved6.py": "68231d5da5105d364ba30053c102c8b8ecfe0fc54befc8167f1b683b64a378db",
+    "pipeline/review5-android/post/peer6.py": "95a1473b1811684857f692c16ad15fff61a71b8a24a40dae530d8f74db46125a",
+    "pipeline/review5-android/post/reply6.py": "f9b39340b2ea26b59a592981935b1433d7468fbe77bf5d3e3887b643de02f894",
+    "pipeline/review5-android/post/bakery6.py": "de8a5cc34e9d72b4b9524a3318cc56c3a30a5c179084060068f569238484b868",
+    "pipeline/review5-android/post/popups6.py": "658865df98ac98aa0e7b9b28062eb2822811dec3adee7fd43a7a34c50f76337c"
+  }
+}

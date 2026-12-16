@@ -1,0 +1,34 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 2.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "profile",
+    "peer": "me"
+  },
+  "lead": 4.0,
+  "tail": 0.5,
+  "warmup": false,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "beats": [
+    {
+      "t": 0.983,
+      "action": "command",
+      "name": "openAppearance",
+      "hidden": true
+    },
+    {
+      "t": 1.4,
+      "action": "scroll",
+      "target": "top",
+      "by": 220,
+      "duration": 0.5,
+      "easing": "easeInOut"
+    }
+  ],
+  "frames": 150
+}

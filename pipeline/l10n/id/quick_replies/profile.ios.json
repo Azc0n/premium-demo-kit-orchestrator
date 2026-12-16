@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Hai, hari ini buka jam berapa?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Kami buka setiap hari pukul 11.00 sampai 20.00",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Boleh lihat menunya?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Ini menu terbaru kami",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Perlu reservasi dulu?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Ini menu terbaru kami",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Kami buka setiap hari pukul 11.00 sampai 20.00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Menu spesial minggu ini: gnocchi al pomodoro dengan mozzarella segar, seharga $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Kami tidak menerima reservasi – meja dilayani sesuai urutan kedatangan."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Menu favorit pelanggan kami yang selalu bikin kangen: eggs Benedict, roti panggang alpukat, dan flat white andalan kami.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Jika Anda punya pantangan makan atau alergi, beri tahu kami agar kami bisa merekomendasikan hidangan yang tepat."
+        },
+        {
+          "text": "Bebas gluten: gnocchi, salad, dan sup harian kami dapat disajikan bebas gluten."
+        },
+        {
+          "text": "Bebas susu: minta saus pomodoro tanpa mozzarella dan opsi susu oat untuk semua kopi."
+        },
+        {
+          "text": "Alergi kacang: pesto dan granola mengandung kacang; menu lainnya disiapkan bebas kacang."
+        },
+        {
+          "text": "Vegan: roti panggang alpukat, mangkuk lentil, dan sup tomat sepenuhnya vegan."
+        },
+        {
+          "text": "Telur: eggs Benedict, carbonara, dan tiramisu mengandung telur."
+        },
+        {
+          "text": "Kerang: hanya paella hari Jumat yang mengandung kerang."
+        },
+        {
+          "text": "Dapur kami kecil, jadi jejak alergen tidak bisa sepenuhnya dihindari – harap beri tahu pelayan."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Kami menerima tunai, kartu kredit/debit, dan pembayaran seluler. Beri tahu kami jika Anda butuh struk."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Ya, bisa dibawa pulang! Lihat menu kami di sini dan kirim pesanan Anda – siap dalam sekitar 20 menit."
+        },
+        {
+          "text": "Ini menu terbaru kami",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Pengambilan di kasir – cukup sebutkan nama Anda."
+        },
+        {
+          "text": "Kami juga melayani antar dalam radius 2 km untuk pesanan di atas $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Kami menghargai masukan Anda! Beri tahu kami pengalaman Anda atau hal yang bisa kami tingkatkan."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

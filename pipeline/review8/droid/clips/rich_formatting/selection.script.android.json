@@ -1,0 +1,99 @@
+{
+  "feature": "rich_formatting",
+  "region": "top",
+  "duration": 3.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Traveling Devs"
+  },
+  "lead": 1.0,
+  "tail": 0.6,
+  "warmup": false,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "stableMaxPixels": 0,
+  "beats": [
+    {
+      "t": -0.4,
+      "action": "command",
+      "name": "aiBurst",
+      "hidden": true,
+      "params": {
+        "path": "assets/ai-burst.tgs",
+        "from": 0,
+        "to": 88,
+        "rate": 1,
+        "sizeDp": 175,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "mirror": false,
+        "dxDp": 0,
+        "dyDp": 0,
+        "fadeFrames": 10
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "richEditorArmPhoto",
+      "params": {
+        "block": 2
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.15,
+      "action": "command",
+      "name": "richEditorArmTable",
+      "params": {
+        "block": 6
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Exploring the United Arab Emirates 🇦🇪\n\nFrom futuristic skylines to ancient desert settlements, the United Arab Emirates offers travelers an incredible blend of modern luxury, rich culture and breathtaking landscapes.",
+      "rollIn": true,
+      "stagger": 0.00325,
+      "params": {
+        "glyph": 0.138,
+        "maxLines": 11,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 1.983,
+      "action": "tap",
+      "target": "composer.expand"
+    },
+    {
+      "t": 2.68,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "titleAll"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.5,
+      "action": "end"
+    }
+  ],
+  "statusBarFrom": 0.853
+}

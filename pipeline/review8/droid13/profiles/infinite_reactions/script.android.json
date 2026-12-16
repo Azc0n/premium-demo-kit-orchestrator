@@ -1,0 +1,376 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 17.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "message:8:104"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 690000,
+  "usefulHeight": 682,
+  "beats": [
+    {
+      "t": -0.9,
+      "action": "command",
+      "name": "pinPackEmoji",
+      "params": {
+        "packs": [
+          "HandEmoji",
+          "DuckEmoji",
+          "RabbitEmoji",
+          "FroggoInLove",
+          "FredThePug",
+          "MadEmoji"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 90,
+        "rate": 1,
+        "stickerEmoji": "🚀"
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.383,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji",
+          "Guys"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.58,
+      "action": "tap",
+      "target": "chat.message:Weekend is coming"
+    },
+    {
+      "t": 2.0,
+      "action": "tap",
+      "target": "reactions.expand"
+    },
+    {
+      "t": 2.65,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Froggo in Love",
+        "duration": 1.13
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.0,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 1.13
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.48,
+      "action": "command",
+      "name": "closeMenu",
+      "params": {},
+      "hidden": true,
+      "warmupOnly": true
+    },
+    {
+      "t": 5.6,
+      "action": "tap",
+      "target": "reactions.tile:Duck Emoji/4",
+      "warmup": false
+    },
+    {
+      "t": 6.35,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactor": "Charlie"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 6.65,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 1,
+            "reactor": "Alexandra"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 7.35,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.65,
+      "params": {
+        "toMessage": 5,
+        "topOffset": 112,
+        "easing": "easeInOut"
+      },
+      "warmup": false
+    },
+    {
+      "t": 8.15,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "stickerEmoji": "🐱",
+        "frame": 7,
+        "rate": 1.0
+      },
+      "warmup": false
+    },
+    {
+      "t": 8.25,
+      "action": "tap",
+      "target": "chat.message:🤚 Telemoji",
+      "warmup": false
+    },
+    {
+      "t": 9.65,
+      "action": "drag",
+      "target": "reactions.barEnd",
+      "duration": 0.85,
+      "params": {
+        "by": [
+          -80,
+          0
+        ]
+      },
+      "warmup": false,
+      "easing": "easeInOutQuad",
+      "slop": false
+    },
+    {
+      "t": 10.85,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Fred the Pug",
+        "duration": 0.78
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 12.0,
+      "action": "longPress",
+      "target": "reactions.tile:Fred the Pug/16",
+      "hold": 1.47,
+      "warmup": false
+    },
+    {
+      "t": 13.55,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "mine": true,
+            "count": 11
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 13.79,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-skull",
+            "count": 1,
+            "reactor": "Henry"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.06,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-oio",
+            "count": 8
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.3,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-cherry",
+            "count": 6
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.55,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 4
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 15.76,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming"
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 15.88,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "stickerEmoji": "🚀",
+        "frame": 53,
+        "rate": 1.0
+      }
+    },
+    {
+      "t": 16.0,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.67,
+      "params": {
+        "toMessage": 8,
+        "topOffset": 104,
+        "easing": "easeOut"
+      },
+      "warmup": false
+    },
+    {
+      "t": 16.6,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 16.7,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "🤚 Telemoji"
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 16.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 17.0,
+      "action": "end",
+      "warmup": false
+    }
+  ],
+  "hidePagedown": true,
+  "frames": 1020
+}

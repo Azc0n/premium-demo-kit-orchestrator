@@ -1,0 +1,6031 @@
+[
+  {
+    "key": "away_message",
+    "batch": "a6bakery2",
+    "final": true,
+    "notes": "Ответ пекарни в две строки. Бирюзовая заливка, 9:41 на обеих репликах и в шапке.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 300,
+      "missed": 0,
+      "max_shift": 0.72571428571432,
+      "start": 16.158,
+      "fps": 54.26,
+      "raw_frames": 2846,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 7,
+        "ratioMedian": 1.0001,
+        "min": 0.9978,
+        "max": 1.0033
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 270,
+    "sourceSha256": "270932b2b44a3d9bd4a7a4a76fcd749fedf5e89e47b55a5981c2e6db8318d156",
+    "sourceSeam": 0.0274,
+    "sourcePeaks": [
+      [
+        95,
+        5.645
+      ],
+      [
+        248,
+        5.505
+      ],
+      [
+        125,
+        3.496
+      ],
+      [
+        138,
+        1.432
+      ],
+      [
+        265,
+        1.302
+      ],
+      [
+        16,
+        1.185
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.45,
+        "x": 179,
+        "y": 572.3,
+        "kind": "tap"
+      },
+      {
+        "t": 1.517,
+        "x": 373,
+        "y": 572,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 270,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 270,
+      "seam": 0.0,
+      "lastMotion": [
+        1.25926,
+        1.09109,
+        0.92947,
+        0.91535
+      ],
+      "firstMotion": [
+        0.64994,
+        0.53836,
+        0.43935,
+        0.37771
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          95,
+          5.697
+        ],
+        [
+          248,
+          5.519
+        ],
+        [
+          125,
+          3.378
+        ],
+        [
+          265,
+          1.345
+        ],
+        [
+          138,
+          1.295
+        ],
+        [
+          15,
+          1.274
+        ]
+      ],
+      "flips": [
+        [
+          249,
+          0.528
+        ],
+        [
+          125,
+          0.489
+        ],
+        [
+          92,
+          0.383
+        ],
+        [
+          264,
+          0.156
+        ],
+        [
+          15,
+          0.137
+        ],
+        [
+          104,
+          0.116
+        ]
+      ],
+      "rests": [
+        [
+          146,
+          240
+        ],
+        [
+          108,
+          117
+        ]
+      ],
+      "sha256": "16016ab5afb545d20c0b3e1ff27c377220b067b6acdd5203dc0e3553592dfdcc",
+      "verify": 0
+    }
+  },
+  {
+    "key": "greeting_message",
+    "batch": "a6bakery2",
+    "final": true,
+    "notes": "Короткое приветствие. Время 9:41 и мягкий фон панели ввода.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 300,
+      "missed": 0,
+      "max_shift": 0.765714285714308,
+      "start": 16.165,
+      "fps": 53.79,
+      "raw_frames": 2820,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 7,
+        "ratioMedian": 1.0001,
+        "min": 0.9956,
+        "max": 1.0033
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 270,
+    "sourceSha256": "7465d58ceafd0605581af5140c7cd56a3027c3acfff05f7ed02ed7cf3a1fadde",
+    "sourceSeam": 0.0412,
+    "sourcePeaks": [
+      [
+        244,
+        5.55
+      ],
+      [
+        93,
+        4.806
+      ],
+      [
+        127,
+        3.645
+      ],
+      [
+        140,
+        1.287
+      ],
+      [
+        256,
+        1.036
+      ],
+      [
+        5,
+        0.776
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.5,
+        "x": 179,
+        "y": 572.3,
+        "kind": "tap"
+      },
+      {
+        "t": 1.5,
+        "x": 373,
+        "y": 572,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 270,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 270,
+      "seam": 0.0,
+      "lastMotion": [
+        0.79925,
+        0.65848,
+        0.59654,
+        0.82071
+      ],
+      "firstMotion": [
+        0.57745,
+        0.63647,
+        0.71504,
+        0.75222
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          244,
+          5.192
+        ],
+        [
+          93,
+          4.147
+        ],
+        [
+          127,
+          3.565
+        ],
+        [
+          140,
+          1.253
+        ],
+        [
+          256,
+          1.03
+        ],
+        [
+          23,
+          0.855
+        ]
+      ],
+      "flips": [
+        [
+          126,
+          0.8
+        ],
+        [
+          243,
+          0.709
+        ],
+        [
+          92,
+          0.557
+        ],
+        [
+          5,
+          0.128
+        ],
+        [
+          47,
+          0.12
+        ],
+        [
+          68,
+          0.113
+        ]
+      ],
+      "rests": [
+        [
+          147,
+          238
+        ],
+        [
+          107,
+          118
+        ]
+      ],
+      "sha256": "4675201667dc9ff8ca3d55f8e0ee9d4649c573692e9b246d687f8ad2487e855d",
+      "verify": 0
+    }
+  },
+  {
+    "key": "animated_userpics",
+    "batch": "a9",
+    "final": true,
+    "notes": "Перенос аватара и движение лица проверены по фазам. В крупном плане усреднение трёх смежных кадров камеры уменьшает чередование короткого и длинного шага движения.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 510,
+      "missed": 0,
+      "max_shift": 0.8771428571428328,
+      "start": 9.184000000000001,
+      "fps": 52.44,
+      "raw_frames": 3655,
+      "increasing": true
+    },
+    "clock": {
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ChatMessageCell": {
+        "samples": 16,
+        "ratioMedian": 0.9984,
+        "min": 0.9957,
+        "max": 1.0054
+      },
+      "SvgPlaceholder": {
+        "samples": 2,
+        "ratioMedian": 0.9995,
+        "min": 0.9989,
+        "max": 1.0
+      },
+      "MediaActionDrawable": {
+        "samples": 3,
+        "ratioMedian": 0.9989,
+        "min": 0.9977,
+        "max": 1.0
+      },
+      "TranscribeButton": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 0.9998,
+        "min": 0.9996,
+        "max": 1.0
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 480,
+    "sourceSha256": "6b0f43c415f1060e671781b13974369696f4a0d19be381080bec2931a54914c2",
+    "sourceSeam": 0.0046,
+    "sourcePeaks": [
+      [
+        450,
+        32.131
+      ],
+      [
+        113,
+        26.118
+      ],
+      [
+        232,
+        19.347
+      ],
+      [
+        125,
+        7.212
+      ],
+      [
+        182,
+        4.833
+      ],
+      [
+        324,
+        4.342
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.708,
+        "x": 71,
+        "y": 376.7,
+        "kind": "tap"
+      },
+      {
+        "t": 3.75,
+        "x": 81,
+        "y": 108.0,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 480,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 480,
+      "seam": 0.0,
+      "lastMotion": [
+        0.02347,
+        0.00683,
+        0.01193,
+        0.16409
+      ],
+      "firstMotion": [
+        0.00727,
+        0.00621,
+        0.01095,
+        0.01346
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          450,
+          32.484
+        ],
+        [
+          113,
+          27.276
+        ],
+        [
+          232,
+          19.6
+        ],
+        [
+          125,
+          7.406
+        ],
+        [
+          182,
+          4.652
+        ],
+        [
+          151,
+          3.756
+        ]
+      ],
+      "flips": [
+        [
+          449,
+          5.931
+        ],
+        [
+          112,
+          5.882
+        ],
+        [
+          232,
+          1.831
+        ],
+        [
+          175,
+          1.213
+        ],
+        [
+          163,
+          0.709
+        ],
+        [
+          187,
+          0.672
+        ]
+      ],
+      "rests": [
+        [
+          2,
+          3
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          472,
+          473
+        ]
+      ],
+      "verify": 0,
+      "batch": "a9",
+      "sha256": "f4a51445aab311f73804a3b484538954f3df93caad5c9cbd638d81d47fede837"
+    }
+  },
+  {
+    "key": "gifts",
+    "batch": "a6gift",
+    "final": true,
+    "notes": "В одном профиле улучшаем подарок и выбираем оформление. Раздельные переходы подписей, мягкое появление и скрытие уведомления, прямое раскрытие экрана оформления, плавный выбор цвета и возврат к исходному профилю из той же записи.",
+    "captureScale": 7.0,
+    "sourceFrames": 690,
+    "sourceSha256": "b9aa0a31907d21b4a838d5f39582f5851cff79bc6a2489c31870aecbaa3c010d",
+    "taps": [
+      {
+        "t": 2.663,
+        "x": 201,
+        "y": 516,
+        "kind": "tap"
+      },
+      {
+        "t": 3.365,
+        "x": 201,
+        "y": 567,
+        "kind": "tap"
+      },
+      {
+        "t": 3.975,
+        "x": 201,
+        "y": 567,
+        "kind": "tap"
+      },
+      {
+        "t": 9.05,
+        "x": 330,
+        "y": 359.3,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 690,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 690,
+      "seam": 0.0,
+      "lastMotion": [
+        0.0155,
+        0.01143,
+        0.00818,
+        0.18726
+      ],
+      "firstMotion": [
+        0.03372,
+        0.04485,
+        0.04723,
+        0.06148
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          56,
+          27.603
+        ],
+        [
+          645,
+          21.808
+        ],
+        [
+          68,
+          20.477
+        ],
+        [
+          474,
+          20.19
+        ],
+        [
+          176,
+          18.261
+        ],
+        [
+          486,
+          16.086
+        ]
+      ],
+      "flips": [
+        [
+          477,
+          5.237
+        ],
+        [
+          60,
+          4.274
+        ],
+        [
+          183,
+          3.984
+        ],
+        [
+          646,
+          3.868
+        ],
+        [
+          522,
+          3.55
+        ],
+        [
+          48,
+          2.971
+        ]
+      ],
+      "rests": [
+        [
+          684,
+          689
+        ],
+        [
+          84,
+          86
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          96,
+          98
+        ],
+        [
+          128,
+          130
+        ],
+        [
+          125,
+          126
+        ]
+      ],
+      "verify": 0,
+      "batch": "a6gift",
+      "sha256": "0ba20648066c3c549be6972123bbc47e668c5ba179863b730ba10035441a5f3a"
+    },
+    "source": {
+      "missed": 0,
+      "raw_frames": 5656
+    }
+  },
+  {
+    "key": "voice_to_text",
+    "batch": "look_glass_voice",
+    "final": true,
+    "notes": "Реальный дубль с фазой стикера без подмен, сиреневыми кнопками, временем 10:30 и радиусом 18 dp.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 0.26285714285715955,
+      "start": 9.175,
+      "fps": 53.94,
+      "raw_frames": 3579,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 71,
+        "ratioMedian": 1.0,
+        "min": 0.9934,
+        "max": 1.0064
+      },
+      "RecordStatusDrawable": {
+        "samples": 19,
+        "ratioMedian": 0.9989,
+        "min": 0.9957,
+        "max": 1.0054
+      },
+      "MediaActionDrawable": {
+        "samples": 25,
+        "ratioMedian": 1.0,
+        "min": 0.9945,
+        "max": 1.0054
+      },
+      "TranscribeButton": {
+        "samples": 16,
+        "ratioMedian": 1.0014,
+        "min": 0.9933,
+        "max": 1.0033
+      },
+      "SeekBarWaveform": {
+        "samples": 9,
+        "ratioMedian": 1.0022,
+        "min": 0.9945,
+        "max": 1.0033
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 450,
+    "sourceSha256": "2a98b0d889af088403d5141cda4084339efe05f9ac97b91031a204432fb9ce49",
+    "sourceSeam": 0.7598,
+    "sourcePeaks": [
+      [
+        412,
+        33.447
+      ],
+      [
+        228,
+        23.55
+      ],
+      [
+        64,
+        21.715
+      ],
+      [
+        397,
+        18.966
+      ],
+      [
+        303,
+        17.032
+      ],
+      [
+        199,
+        13.351
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.333,
+        "x": 204.3,
+        "y": 492,
+        "kind": "tap"
+      },
+      {
+        "t": 4.533,
+        "x": 282,
+        "y": 521,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        1.44983,
+        1.36577,
+        1.10312,
+        1.26511
+      ],
+      "firstMotion": [
+        0.94403,
+        0.92487,
+        1.00948,
+        1.32686
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          412,
+          33.945
+        ],
+        [
+          228,
+          24.345
+        ],
+        [
+          64,
+          21.914
+        ],
+        [
+          397,
+          19.665
+        ],
+        [
+          303,
+          17.593
+        ],
+        [
+          199,
+          13.499
+        ]
+      ],
+      "flips": [
+        [
+          412,
+          7.541
+        ],
+        [
+          394,
+          5.378
+        ],
+        [
+          64,
+          4.934
+        ],
+        [
+          227,
+          4.921
+        ],
+        [
+          303,
+          3.593
+        ],
+        [
+          198,
+          1.542
+        ]
+      ],
+      "rests": [],
+      "sha256": "a57d3542568e64f7f4862cefabf3bdf34fed8fd5d9cfef154741aaeb01683420",
+      "verify": 0
+    }
+  },
+  {
+    "key": "ai_compose",
+    "batch": "look_glass_ai",
+    "final": true,
+    "notes": "Реальный Android 13.4.7, 12 секунд. Одно сокращение. Радиус стекла 18 dp, 9:41 PM, синий акцент, эффект AI внутри кнопки.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 750,
+      "missed": 0,
+      "max_shift": 0.2500000000000213,
+      "start": 8.178,
+      "fps": 54.52,
+      "raw_frames": 4601,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 91,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0055
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "LoadingDrawable": {
+        "samples": 8,
+        "ratioMedian": 1.0,
+        "min": 0.9989,
+        "max": 1.0033
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 720,
+    "sourceSha256": "4aba2d84b01145289cab903f43916d53a408f2e27c98dea85294979c09af80e2",
+    "sourceSeam": 0.0619,
+    "sourcePeaks": [
+      [
+        491,
+        37.145
+      ],
+      [
+        188,
+        18.541
+      ],
+      [
+        57,
+        10.518
+      ],
+      [
+        86,
+        10.287
+      ],
+      [
+        661,
+        7.311
+      ],
+      [
+        649,
+        6.536
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.94,
+        "x": 29,
+        "y": 533.3,
+        "kind": "tap"
+      },
+      {
+        "t": 4.28,
+        "x": 110.5,
+        "y": 235.2,
+        "kind": "tap"
+      },
+      {
+        "t": 8.16,
+        "x": 360,
+        "y": 560,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 720,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 720,
+      "seam": 0.0,
+      "lastMotion": [
+        1.38941,
+        1.64388,
+        1.53198,
+        1.97662
+      ],
+      "firstMotion": [
+        1.53212,
+        1.71553,
+        1.42829,
+        1.10655
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          491,
+          37.358
+        ],
+        [
+          188,
+          18.617
+        ],
+        [
+          57,
+          10.397
+        ],
+        [
+          86,
+          10.354
+        ],
+        [
+          661,
+          7.25
+        ],
+        [
+          649,
+          6.587
+        ]
+      ],
+      "flips": [
+        [
+          190,
+          5.409
+        ],
+        [
+          491,
+          3.454
+        ],
+        [
+          85,
+          0.953
+        ],
+        [
+          57,
+          0.883
+        ],
+        [
+          699,
+          0.544
+        ],
+        [
+          661,
+          0.37
+        ]
+      ],
+      "rests": [],
+      "sha256": "2bf626f1c351ad003ace2b5883d3280fccbbb5f342a06b45bbb248c71a03fe40",
+      "verify": 0
+    }
+  },
+  {
+    "key": "animated_emoji",
+    "batch": "look_glass_keyboard",
+    "final": true,
+    "notes": "Сиреневый акцент, часы 10:30. Размытие 18 dp под вкладками панели эмодзи в реальном клиенте.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 1.039999999999992,
+      "start": 17.782,
+      "fps": 48.54,
+      "raw_frames": 3217,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 73,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.005
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "Telemoji",
+        "count": 80
+      },
+      {
+        "name": "LoveIcons",
+        "count": 8
+      },
+      {
+        "name": "MadEmoji",
+        "count": 8
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 48
+      },
+      {
+        "name": "NinnyEmoji",
+        "count": 16
+      },
+      {
+        "name": "SkullEmoji",
+        "count": 16
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 450,
+    "sourceSha256": "b39c8c329f7ab9738c46229bf842a022d3cece99c98496e3b9edfd3f60410dea",
+    "sourceSeam": 0.0723,
+    "sourcePeaks": [
+      [
+        255,
+        23.804
+      ],
+      [
+        427,
+        18.911
+      ],
+      [
+        239,
+        16.817
+      ],
+      [
+        439,
+        9.874
+      ],
+      [
+        146,
+        9.743
+      ],
+      [
+        342,
+        7.917
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.383,
+        "x": 32,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 3.017,
+        "x": 29.5,
+        "y": 402.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.83,
+        "x": 191,
+        "y": 329,
+        "kind": "tap"
+      },
+      {
+        "t": 4.87,
+        "x": 372.5,
+        "y": 443.5,
+        "kind": "tap"
+      },
+      {
+        "t": 5.62,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        5.84836,
+        4.70123,
+        1.177,
+        0.52343
+      ],
+      "firstMotion": [
+        0.40668,
+        0.37845,
+        0.3954,
+        0.43003
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          255,
+          24.754
+        ],
+        [
+          427,
+          19.078
+        ],
+        [
+          239,
+          16.775
+        ],
+        [
+          439,
+          10.05
+        ],
+        [
+          146,
+          9.752
+        ],
+        [
+          342,
+          8.104
+        ]
+      ],
+      "flips": [
+        [
+          254,
+          14.279
+        ],
+        [
+          237,
+          6.994
+        ],
+        [
+          428,
+          4.965
+        ],
+        [
+          442,
+          2.765
+        ],
+        [
+          146,
+          2.668
+        ],
+        [
+          346,
+          1.109
+        ]
+      ],
+      "rests": [
+        [
+          411,
+          412
+        ]
+      ],
+      "sha256": "bc12a91630cddefb465d861dc86bbbef46a79aedc8df443509e012e0be688f0b",
+      "verify": 0
+    }
+  },
+  {
+    "key": "peer_colors",
+    "batch": "a2",
+    "final": true,
+    "notes": "Имя и профиль меняют цвет, возврат в чат виден. В кадрах 31–44 закрыта вторая неподвижная копия аватара. Кривые выезда и возврата профиля привязаны к кадрам 207 и 378 с переходом в начало за последние 7 кадров.",
+    "captureScale": 4.0,
+    "source": {
+      "count": 450,
+      "missed": 0,
+      "max_shift": 1.8150000000000333,
+      "start": 6.21,
+      "fps": 47.33,
+      "raw_frames": 1769,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 8,
+        "ratioMedian": 1.0,
+        "min": 0.9999,
+        "max": 1.0012
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0001
+      },
+      "ImageReceiver": {
+        "samples": 2,
+        "ratioMedian": 1.0001,
+        "min": 1.0,
+        "max": 1.0003
+      },
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 0.9999,
+        "min": 0.9999,
+        "max": 0.9999
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 420,
+    "sourceSha256": "10c5af8c56f86ec3296bd251fe7ef9023eacaf04e6a3a047da3bba5c7608a57f",
+    "sourceSeam": 0.53,
+    "sourcePeaks": [
+      [
+        380,
+        25.811
+      ],
+      [
+        41,
+        24.022
+      ],
+      [
+        211,
+        15.51
+      ],
+      [
+        53,
+        11.01
+      ],
+      [
+        223,
+        6.093
+      ],
+      [
+        255,
+        5.559
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.5,
+        "x": 189.2,
+        "y": 345.3,
+        "kind": "tap"
+      },
+      {
+        "t": 1.2,
+        "x": 201,
+        "y": 505,
+        "kind": "tap"
+      },
+      {
+        "t": 2.367,
+        "x": 48,
+        "y": 555,
+        "kind": "tap"
+      },
+      {
+        "t": 3.42,
+        "x": 44.6,
+        "y": 360.3,
+        "kind": "tap"
+      },
+      {
+        "t": 4.167,
+        "x": 178,
+        "y": 511,
+        "kind": "tap"
+      },
+      {
+        "t": 5.334,
+        "x": 266,
+        "y": 557,
+        "kind": "tap"
+      },
+      {
+        "t": 6.3,
+        "x": 29,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 420,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 420,
+      "seam": 0.0,
+      "lastMotion": [
+        0.09559,
+        0.08173,
+        0.08256,
+        0.44948
+      ],
+      "firstMotion": [
+        0.01425,
+        0.02226,
+        0.0014,
+        0.01011
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          213,
+          26.934
+        ],
+        [
+          41,
+          23.869
+        ],
+        [
+          387,
+          23.122
+        ],
+        [
+          399,
+          15.409
+        ],
+        [
+          228,
+          11.983
+        ],
+        [
+          53,
+          11.201
+        ]
+      ],
+      "flips": [
+        [
+          382,
+          6.0
+        ],
+        [
+          41,
+          5.273
+        ],
+        [
+          213,
+          3.364
+        ],
+        [
+          395,
+          2.571
+        ],
+        [
+          227,
+          2.406
+        ],
+        [
+          53,
+          0.764
+        ]
+      ],
+      "rests": [
+        [
+          89,
+          121
+        ],
+        [
+          159,
+          184
+        ],
+        [
+          350,
+          359
+        ],
+        [
+          362,
+          368
+        ],
+        [
+          407,
+          412
+        ],
+        [
+          374,
+          378
+        ],
+        [
+          264,
+          265
+        ],
+        [
+          370,
+          371
+        ]
+      ],
+      "verify": 0,
+      "batch": "a2",
+      "sha256": "ed716776848ddccd5075511f55f2f2e365a1297c70f02d828a9249ac791ea2f8"
+    }
+  },
+  {
+    "key": "business_location",
+    "batch": "a2",
+    "final": true,
+    "notes": "Увеличение миниатюры и обратное сворачивание от маркера карты. Сохраняются его координаты, читаемы адрес, Directions и обратная навигация, часы неподвижны.",
+    "captureScale": 4.0,
+    "source": {
+      "count": 240,
+      "missed": 0,
+      "max_shift": 0.8600000000000119,
+      "start": 6.1690000000000005,
+      "fps": 54.34,
+      "raw_frames": 1260,
+      "increasing": true
+    },
+    "clock": {},
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 210,
+    "sourceSha256": "e3d02430a97bfeaf633268e5c49e1f27d04164979b3c22206202ea3e2ba7b290",
+    "sourceSeam": 0.0377,
+    "sourcePeaks": [
+      [
+        153,
+        25.259
+      ],
+      [
+        35,
+        15.754
+      ],
+      [
+        47,
+        5.071
+      ],
+      [
+        167,
+        0.94
+      ],
+      [
+        62,
+        0.377
+      ],
+      [
+        105,
+        0.141
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.467,
+        "x": 352,
+        "y": 330,
+        "kind": "tap"
+      },
+      {
+        "t": 2.467,
+        "x": 29,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 210,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 210,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00066,
+        0.00072,
+        0.00069,
+        0.34433
+      ],
+      "firstMotion": [
+        0.00053,
+        0.00085,
+        0.00385,
+        0.01455
+      ],
+      "dups": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "peaks": [
+        [
+          154,
+          25.757
+        ],
+        [
+          34,
+          24.479
+        ],
+        [
+          46,
+          6.692
+        ],
+        [
+          209,
+          0.344
+        ],
+        [
+          21,
+          0.311
+        ],
+        [
+          60,
+          0.301
+        ]
+      ],
+      "flips": [
+        [
+          34,
+          2.512
+        ],
+        [
+          153,
+          2.244
+        ],
+        [
+          46,
+          0.398
+        ],
+        [
+          165,
+          0.035
+        ],
+        [
+          6,
+          0.015
+        ],
+        [
+          125,
+          0.012
+        ]
+      ],
+      "rests": [
+        [
+          50,
+          127
+        ],
+        [
+          166,
+          209
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "verify": 0,
+      "batch": "a2",
+      "sha256": "12fc729c5ec64bc3f984d8a91de8da71b5ed64fa3d9a0e84984843e44754b8e5"
+    }
+  },
+  {
+    "key": "business_hours",
+    "batch": "a2",
+    "final": true,
+    "notes": "Возвращены однострочный адрес и темп V4. Общая граница маскирует строки дней недели под адресом. Раскрытие с 31-го кадра, закрытие с 153-го.",
+    "captureScale": 4.0,
+    "source": {
+      "count": 240,
+      "missed": 0,
+      "max_shift": 0.7600000000000229,
+      "start": 6.161,
+      "fps": 54.24,
+      "raw_frames": 1260,
+      "increasing": true
+    },
+    "clock": {},
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 210,
+    "sourceSha256": "f780855f7d6954d88fe02210006155e161f6a7561c8096e54902208db9c75d11",
+    "sourceSeam": 0.0098,
+    "sourcePeaks": [
+      [
+        32,
+        18.298
+      ],
+      [
+        163,
+        12.364
+      ],
+      [
+        175,
+        4.924
+      ],
+      [
+        44,
+        1.452
+      ],
+      [
+        151,
+        0.073
+      ],
+      [
+        17,
+        0.042
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.5,
+        "x": 372,
+        "y": 278,
+        "kind": "tap"
+      },
+      {
+        "t": 2.483,
+        "x": 372,
+        "y": 278.3,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 210,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 210,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00077,
+        0.00085,
+        0.00054,
+        0.28088
+      ],
+      "firstMotion": [
+        0.00076,
+        0.00029,
+        0.00162,
+        0.00324
+      ],
+      "dups": [
+        121
+      ],
+      "peaks": [
+        [
+          32,
+          18.527
+        ],
+        [
+          163,
+          12.088
+        ],
+        [
+          175,
+          5.499
+        ],
+        [
+          44,
+          1.421
+        ],
+        [
+          209,
+          0.281
+        ],
+        [
+          143,
+          0.256
+        ]
+      ],
+      "flips": [
+        [
+          32,
+          2.915
+        ],
+        [
+          163,
+          2.576
+        ],
+        [
+          44,
+          0.055
+        ],
+        [
+          175,
+          0.047
+        ],
+        [
+          7,
+          0.016
+        ],
+        [
+          126,
+          0.015
+        ]
+      ],
+      "rests": [
+        [
+          47,
+          128
+        ],
+        [
+          179,
+          209
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "verify": 0,
+      "batch": "a2",
+      "sha256": "ba38a64195b164331ff9f6e4403a6e2e59e746c75a36fa08ac77aec74c3623fd"
+    }
+  },
+  {
+    "key": "animated_userpics",
+    "batch": "a1",
+    "final": false,
+    "notes": "В кадрах 230–255 поверх видео профиля остаётся маленькая круглая аватарка, фаза ролика начинается заново.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 510,
+      "missed": 0,
+      "max_shift": 1.1085714285714434,
+      "start": 9.168,
+      "fps": 52.84,
+      "raw_frames": 3690,
+      "increasing": true
+    },
+    "clock": {
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ChatMessageCell": {
+        "samples": 16,
+        "ratioMedian": 0.9989,
+        "min": 0.9934,
+        "max": 1.0066
+      },
+      "SvgPlaceholder": {
+        "samples": 2,
+        "ratioMedian": 1.0033,
+        "min": 1.0,
+        "max": 1.0066
+      },
+      "MediaActionDrawable": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "TranscribeButton": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 1.0004,
+        "min": 1.0,
+        "max": 1.0008
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0001,
+        "min": 1.0001,
+        "max": 1.0001
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 480,
+    "sourceSha256": "21ae7baa14ef44ac5172f0c21af9b67f5e8a6b1915c82357452a85359c2d3fbd",
+    "sourceSeam": 0.0179,
+    "sourcePeaks": [
+      [
+        450,
+        31.972
+      ],
+      [
+        114,
+        26.25
+      ],
+      [
+        242,
+        21.466
+      ],
+      [
+        230,
+        8.929
+      ],
+      [
+        126,
+        5.941
+      ],
+      [
+        187,
+        4.457
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.708,
+        "x": 71,
+        "y": 376.7,
+        "kind": "tap"
+      },
+      {
+        "t": 3.75,
+        "x": 81,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 480,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 480,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00336,
+        0.00546,
+        0.01848,
+        0.21604
+      ],
+      "firstMotion": [
+        0.00102,
+        0.01179,
+        0.01118,
+        0.01385
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          450,
+          32.288
+        ],
+        [
+          114,
+          27.35
+        ],
+        [
+          242,
+          21.78
+        ],
+        [
+          230,
+          9.42
+        ],
+        [
+          126,
+          6.021
+        ],
+        [
+          384,
+          4.415
+        ]
+      ],
+      "flips": [
+        [
+          113,
+          5.977
+        ],
+        [
+          450,
+          5.082
+        ],
+        [
+          233,
+          1.423
+        ],
+        [
+          175,
+          1.065
+        ],
+        [
+          189,
+          0.946
+        ],
+        [
+          163,
+          0.708
+        ]
+      ],
+      "rests": [
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          404,
+          405
+        ]
+      ],
+      "sha256": "5de00ef02d712701e02827ceed6b23cb9601a112c42c7498fb2b3b70f82d09fa",
+      "verify": 0
+    }
+  },
+  {
+    "key": "animated_emoji",
+    "batch": "a1",
+    "final": false,
+    "notes": "В кадрах 157–359 вместо полного ряда вкладок видны только три. Панель Telegram! содержит пару значков и большие пропуски. Отправка сообщений срабатывает.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 630,
+      "missed": 0,
+      "max_shift": 0.7499999999999574,
+      "start": 11.167,
+      "fps": 52.53,
+      "raw_frames": 3953,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 81,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0055
+      },
+      "ImageReceiver": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9978,
+        "max": 1.0001
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "Telemoji",
+        "count": 80
+      },
+      {
+        "name": "LoveIcons",
+        "count": 8
+      },
+      {
+        "name": "MadEmoji",
+        "count": 8
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 48
+      },
+      {
+        "name": "NinnyEmoji",
+        "count": 16
+      },
+      {
+        "name": "SkullEmoji",
+        "count": 16
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 600,
+    "sourceSha256": "439ab3ceff607a877772d923d6b02233cc3a27988367748eaffecfc3e098f15e",
+    "sourceSeam": 0.088,
+    "sourcePeaks": [
+      [
+        582,
+        17.359
+      ],
+      [
+        386,
+        15.4
+      ],
+      [
+        374,
+        14.957
+      ],
+      [
+        146,
+        9.09
+      ],
+      [
+        594,
+        8.945
+      ],
+      [
+        499,
+        8.159
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.383,
+        "x": 32,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 3.017,
+        "x": 29.5,
+        "y": 402.5,
+        "kind": "tap"
+      },
+      {
+        "t": 4.533,
+        "x": 176.5,
+        "y": 573.8,
+        "kind": "tap"
+      },
+      {
+        "t": 5.483,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 6,
+        "x": 191,
+        "y": 329,
+        "kind": "tap"
+      },
+      {
+        "t": 7.033,
+        "x": 29.5,
+        "y": 394.5,
+        "kind": "tap"
+      },
+      {
+        "t": 7.533,
+        "x": 372.5,
+        "y": 443.5,
+        "kind": "tap"
+      },
+      {
+        "t": 8.233,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 600,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 600,
+      "seam": 0.0,
+      "lastMotion": [
+        4.12626,
+        1.89236,
+        0.37732,
+        0.61563
+      ],
+      "firstMotion": [
+        0.40881,
+        0.38057,
+        0.39335,
+        0.43161
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          582,
+          17.675
+        ],
+        [
+          386,
+          16.046
+        ],
+        [
+          374,
+          14.992
+        ],
+        [
+          594,
+          9.26
+        ],
+        [
+          146,
+          9.119
+        ],
+        [
+          499,
+          8.34
+        ]
+      ],
+      "flips": [
+        [
+          374,
+          6.683
+        ],
+        [
+          579,
+          4.526
+        ],
+        [
+          591,
+          3.232
+        ],
+        [
+          386,
+          2.289
+        ],
+        [
+          146,
+          2.229
+        ],
+        [
+          499,
+          1.043
+        ]
+      ],
+      "rests": [],
+      "sha256": "6163451df8a14f5adba5876c77b1b4acde8a9307e3bf3a63bcd9b7384656cf3b",
+      "verify": 0
+    }
+  },
+  {
+    "key": "emoji_status",
+    "batch": "a1",
+    "final": false,
+    "notes": "На открытии пикера и возврате затемнение возникает скачком. В профиле вместо фотографий мигает загрузка.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 690,
+      "missed": 2,
+      "max_shift": 7.820000000000036,
+      "start": 8.275,
+      "fps": 44.93,
+      "raw_frames": 3516,
+      "increasing": true
+    },
+    "clock": {
+      "FlickerLoadingView": {
+        "samples": 85,
+        "ratioMedian": 1.0,
+        "min": 0.9945,
+        "max": 1.0055
+      },
+      "CloseProgressDrawable2": {
+        "samples": 3,
+        "ratioMedian": 0.9999,
+        "min": 0.9998,
+        "max": 1.0
+      },
+      "AnimatedEmojiEffect": {
+        "samples": 34,
+        "ratioMedian": 1.0,
+        "min": 0.9945,
+        "max": 1.0053
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "DuckEmoji",
+        "count": 56
+      },
+      {
+        "name": "HandEmoji",
+        "count": 16
+      },
+      {
+        "name": "LoveIcons",
+        "count": 32
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 32
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 660,
+    "sourceSha256": "b2dcfc0064f416714508abdbc9ad2c3eb0669b50e58bd17863f96068f244a535",
+    "sourceSeam": 1.1065,
+    "sourcePeaks": [
+      [
+        221,
+        122.643
+      ],
+      [
+        54,
+        121.14
+      ],
+      [
+        106,
+        83.666
+      ],
+      [
+        445,
+        11.642
+      ],
+      [
+        331,
+        8.393
+      ],
+      [
+        317,
+        7.776
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.88,
+        "x": 239,
+        "y": 211.6,
+        "kind": "tap"
+      },
+      {
+        "t": 1.65,
+        "x": 149.5,
+        "y": 372.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.65,
+        "x": 239,
+        "y": 211.6,
+        "kind": "tap"
+      },
+      {
+        "t": 7.29,
+        "x": 330.7,
+        "y": 350.5,
+        "kind": "press",
+        "hold": 0.19
+      },
+      {
+        "t": 8.536,
+        "x": 201,
+        "y": 366,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 660,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 660,
+      "seam": 0.0,
+      "lastMotion": [
+        0.12345,
+        0.09376,
+        0.19695,
+        1.42698
+      ],
+      "firstMotion": [
+        0.00159,
+        0.00056,
+        0.00117,
+        0.00166
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          54,
+          120.992
+        ],
+        [
+          227,
+          17.079
+        ],
+        [
+          110,
+          13.623
+        ],
+        [
+          445,
+          11.66
+        ],
+        [
+          331,
+          8.516
+        ],
+        [
+          317,
+          7.879
+        ]
+      ],
+      "flips": [
+        [
+          296,
+          0.861
+        ],
+        [
+          331,
+          0.75
+        ],
+        [
+          366,
+          0.678
+        ],
+        [
+          519,
+          0.663
+        ],
+        [
+          350,
+          0.647
+        ],
+        [
+          446,
+          0.624
+        ]
+      ],
+      "rests": [
+        [
+          1,
+          32
+        ],
+        [
+          635,
+          658
+        ],
+        [
+          252,
+          255
+        ],
+        [
+          612,
+          615
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          482,
+          483
+        ],
+        [
+          487,
+          488
+        ],
+        [
+          628,
+          629
+        ]
+      ],
+      "sha256": "f3ae1a6229e1a50a8bf440f72ad66784d17ee8a9d83d73218183b719ef682701",
+      "verify": 1
+    }
+  },
+  {
+    "key": "greeting_message",
+    "batch": "a1",
+    "final": false,
+    "notes": "Предыдущая сборка до поправки цвета и размытия. В кадрах 30–38 убрано наложение первой буквы на подсказку Message. Реплика целиком вылетает над кнопкой, затем раскрывается приветствие Sweet Bakery в две строки. В конце возвращается анимированный стикер.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 300,
+      "missed": 0,
+      "max_shift": 0.9285714285714367,
+      "start": 16.168,
+      "fps": 49.3,
+      "raw_frames": 2587,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 7,
+        "ratioMedian": 0.9999,
+        "min": 0.9978,
+        "max": 1.0033
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 270,
+    "sourceSha256": "32311730b3456097588983441dacbf044eb8183a7a41a17ce17e3defeff52920",
+    "sourceSeam": 0.1245,
+    "sourcePeaks": [
+      [
+        246,
+        5.205
+      ],
+      [
+        94,
+        4.649
+      ],
+      [
+        126,
+        4.005
+      ],
+      [
+        138,
+        2.114
+      ],
+      [
+        28,
+        0.874
+      ],
+      [
+        4,
+        0.852
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.5,
+        "x": 179,
+        "y": 572.3,
+        "kind": "tap"
+      },
+      {
+        "t": 1.5,
+        "x": 373,
+        "y": 572,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 270,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 270,
+      "seam": 0.0,
+      "lastMotion": [
+        0.77984,
+        0.65779,
+        0.61543,
+        0.84185
+      ],
+      "firstMotion": [
+        0.597,
+        0.65686,
+        0.74949,
+        0.78571
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          246,
+          4.984
+        ],
+        [
+          94,
+          4.153
+        ],
+        [
+          126,
+          3.834
+        ],
+        [
+          138,
+          1.94
+        ],
+        [
+          23,
+          0.853
+        ],
+        [
+          269,
+          0.842
+        ]
+      ],
+      "flips": [
+        [
+          125,
+          0.936
+        ],
+        [
+          246,
+          0.765
+        ],
+        [
+          92,
+          0.423
+        ],
+        [
+          137,
+          0.148
+        ],
+        [
+          5,
+          0.115
+        ],
+        [
+          59,
+          0.113
+        ]
+      ],
+      "rests": [
+        [
+          147,
+          238
+        ],
+        [
+          107,
+          118
+        ]
+      ],
+      "verify": 0,
+      "batch": "a1",
+      "sha256": "3ceaa6dfc6b8b858d4e6024318a67b036ed773aa4daba3f5a948db046b7ea513"
+    }
+  },
+  {
+    "key": "emoji_status",
+    "batch": "a3",
+    "final": true,
+    "notes": "В профиле фотографии. При первом касании выбран утёнок за ноутбуком, при втором после прокрутки — утёнок в академической шапочке на два дня. Видны восемь разных вкладок и прокручиваемый список, в профиле 16 паков. Кривая затемнения по кадрам 53–67, 105–117, 220–234, промежуточный кадр 257 восстановлен по соседним. Второе касание профиля выровнено на x=246,3.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 690,
+      "missed": 0,
+      "max_shift": 0.9400000000000119,
+      "start": 8.157,
+      "fps": 49.43,
+      "raw_frames": 3867,
+      "increasing": true
+    },
+    "clock": {
+      "CloseProgressDrawable2": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9998,
+        "max": 1.0002
+      },
+      "AnimatedEmojiEffect": {
+        "samples": 34,
+        "ratioMedian": 1.0,
+        "min": 0.9945,
+        "max": 1.0055
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "DuckEmoji",
+        "count": 56
+      },
+      {
+        "name": "HandEmoji",
+        "count": 16
+      },
+      {
+        "name": "LoveIcons",
+        "count": 32
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 32
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 660,
+    "sourceSha256": "bff612009b2d9b0a546fd16c5db7e5719e50e00c66b7526cf889b9d9ecff212a",
+    "sourceSeam": 0.0775,
+    "sourcePeaks": [
+      [
+        221,
+        123.478
+      ],
+      [
+        54,
+        117.108
+      ],
+      [
+        108,
+        102.05
+      ],
+      [
+        444,
+        13.712
+      ],
+      [
+        516,
+        10.838
+      ],
+      [
+        335,
+        7.142
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.88,
+        "x": 239,
+        "y": 211.6,
+        "kind": "tap"
+      },
+      {
+        "t": 1.65,
+        "x": 149.5,
+        "y": 372.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.65,
+        "x": 246.3,
+        "y": 211.6,
+        "kind": "tap"
+      },
+      {
+        "t": 7.29,
+        "x": 330.7,
+        "y": 350.5,
+        "kind": "press",
+        "hold": 0.19
+      },
+      {
+        "t": 8.535,
+        "x": 201,
+        "y": 366,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 660,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 660,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00568,
+        0.00421,
+        0.00504,
+        0.11856
+      ],
+      "firstMotion": [
+        0.00062,
+        0.01388,
+        0.01622,
+        0.02438
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          61,
+          16.063
+        ],
+        [
+          227,
+          15.92
+        ],
+        [
+          444,
+          13.608
+        ],
+        [
+          112,
+          12.508
+        ],
+        [
+          516,
+          10.869
+        ],
+        [
+          334,
+          7.158
+        ]
+      ],
+      "flips": [
+        [
+          515,
+          1.159
+        ],
+        [
+          334,
+          0.898
+        ],
+        [
+          373,
+          0.798
+        ],
+        [
+          446,
+          0.641
+        ],
+        [
+          310,
+          0.596
+        ],
+        [
+          353,
+          0.493
+        ]
+      ],
+      "rests": [
+        [
+          1,
+          32
+        ],
+        [
+          633,
+          659
+        ],
+        [
+          252,
+          255
+        ],
+        [
+          611,
+          614
+        ]
+      ],
+      "verify": 0,
+      "batch": "a3",
+      "sha256": "3db750a2524da1de982be60bbbcf5378235a897395b9e6a4a9b8fe0dcc36b1cc"
+    }
+  },
+  {
+    "key": "away_message",
+    "batch": "a1",
+    "final": false,
+    "notes": "Предыдущая сборка до поправки цвета и размытия. Первые буквы больше не пересекаются с подсказкой Message, касания приходятся на 27 и 91. После отправки появляются две строки про закрытую пекарню и время ответа. Возврат к сердечку плавный.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 300,
+      "missed": 0,
+      "max_shift": 0.5228571428570814,
+      "start": 16.177,
+      "fps": 48.98,
+      "raw_frames": 2568,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 7,
+        "ratioMedian": 1.0001,
+        "min": 0.9945,
+        "max": 1.0033
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 270,
+    "sourceSha256": "9d390173318246bc1280bb281660e63f6c91b9f05f79824f67a7e628cd88ee2a",
+    "sourceSeam": 0.0327,
+    "sourcePeaks": [
+      [
+        96,
+        5.752
+      ],
+      [
+        248,
+        5.518
+      ],
+      [
+        125,
+        3.643
+      ],
+      [
+        138,
+        1.487
+      ],
+      [
+        264,
+        1.31
+      ],
+      [
+        16,
+        1.192
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.45,
+        "x": 179,
+        "y": 572.3,
+        "kind": "tap"
+      },
+      {
+        "t": 1.517,
+        "x": 373,
+        "y": 572,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 270,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 270,
+      "seam": 0.0,
+      "lastMotion": [
+        1.25915,
+        1.09121,
+        0.93072,
+        0.9343
+      ],
+      "firstMotion": [
+        0.65225,
+        0.54267,
+        0.44137,
+        0.38041
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          96,
+          5.517
+        ],
+        [
+          248,
+          5.497
+        ],
+        [
+          125,
+          3.41
+        ],
+        [
+          138,
+          1.349
+        ],
+        [
+          265,
+          1.34
+        ],
+        [
+          15,
+          1.278
+        ]
+      ],
+      "flips": [
+        [
+          125,
+          0.559
+        ],
+        [
+          244,
+          0.472
+        ],
+        [
+          94,
+          0.34
+        ],
+        [
+          263,
+          0.157
+        ],
+        [
+          15,
+          0.142
+        ],
+        [
+          72,
+          0.063
+        ]
+      ],
+      "rests": [
+        [
+          145,
+          240
+        ],
+        [
+          108,
+          117
+        ]
+      ],
+      "verify": 0,
+      "batch": "a1",
+      "sha256": "1ee9ed1eb6380511ac5986af8993fd122b7711421cc6e54b0e6b2c416a4e924a"
+    }
+  },
+  {
+    "key": "animated_emoji",
+    "batch": "a4",
+    "final": false,
+    "notes": "Сетка Telemoji заполнена, посылается одно сообщение с двумя эмодзи, но f72–125 увеличенная кнопка заслоняет ввод, а в строке вкладок заметны пробелы.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 1.0499999999999687,
+      "start": 17.813000000000002,
+      "fps": 49.22,
+      "raw_frames": 3300,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 71,
+        "ratioMedian": 1.0,
+        "min": 0.9959,
+        "max": 1.0055
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "Telemoji",
+        "count": 80
+      },
+      {
+        "name": "LoveIcons",
+        "count": 8
+      },
+      {
+        "name": "MadEmoji",
+        "count": 8
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 48
+      },
+      {
+        "name": "NinnyEmoji",
+        "count": 16
+      },
+      {
+        "name": "SkullEmoji",
+        "count": 16
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 450,
+    "sourceSha256": "88217077214b1aabbc75554c04667b010c8f3d852a7df80451c0d0d84f8d1762",
+    "sourceSeam": 0.0504,
+    "sourcePeaks": [
+      [
+        256,
+        23.768
+      ],
+      [
+        427,
+        17.29
+      ],
+      [
+        236,
+        16.101
+      ],
+      [
+        442,
+        9.719
+      ],
+      [
+        146,
+        8.299
+      ],
+      [
+        341,
+        7.856
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.383,
+        "x": 32,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 3.017,
+        "x": 29.5,
+        "y": 402.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.83,
+        "x": 191,
+        "y": 329,
+        "kind": "tap"
+      },
+      {
+        "t": 4.87,
+        "x": 372.5,
+        "y": 443.5,
+        "kind": "tap"
+      },
+      {
+        "t": 5.62,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        3.58682,
+        2.12185,
+        0.32515,
+        0.59081
+      ],
+      "firstMotion": [
+        0.40607,
+        0.37897,
+        0.39257,
+        0.43001
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          256,
+          24.773
+        ],
+        [
+          427,
+          17.528
+        ],
+        [
+          236,
+          16.07
+        ],
+        [
+          442,
+          9.891
+        ],
+        [
+          146,
+          8.346
+        ],
+        [
+          341,
+          7.657
+        ]
+      ],
+      "flips": [
+        [
+          254,
+          12.703
+        ],
+        [
+          237,
+          7.842
+        ],
+        [
+          429,
+          3.778
+        ],
+        [
+          441,
+          2.648
+        ],
+        [
+          145,
+          2.492
+        ],
+        [
+          85,
+          1.043
+        ]
+      ],
+      "rests": [],
+      "sha256": "43169985c9f536f246384dac0db3391667c4a322a9f17d6fd5f41d29918b1ca9",
+      "verify": 0
+    }
+  },
+  {
+    "key": "voice_to_text",
+    "batch": "a4",
+    "final": false,
+    "notes": "Первая и вторая расшифровки читаются, кнопки идут в реальном времени. В кадре 361 повторный playSticker заменяет WOW на super без перехода. Кадр 382 не прошёл проверку равномерности.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 0.5228571428571424,
+      "start": 9.161,
+      "fps": 45.92,
+      "raw_frames": 3049,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 72,
+        "ratioMedian": 0.9989,
+        "min": 0.9933,
+        "max": 1.0054
+      },
+      "RecordStatusDrawable": {
+        "samples": 19,
+        "ratioMedian": 0.9989,
+        "min": 0.9946,
+        "max": 1.0064
+      },
+      "MediaActionDrawable": {
+        "samples": 25,
+        "ratioMedian": 1.0,
+        "min": 0.9934,
+        "max": 1.0054
+      },
+      "TranscribeButton": {
+        "samples": 16,
+        "ratioMedian": 1.0007,
+        "min": 0.9945,
+        "max": 1.0033
+      },
+      "SeekBarWaveform": {
+        "samples": 9,
+        "ratioMedian": 1.0011,
+        "min": 0.9956,
+        "max": 1.0033
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 450,
+    "sourceSha256": "72ba0dcf252f334de34ef9e9961264e7319aa846b7fb4bab24fe0f85e541a8a9",
+    "sourceSeam": 0.1301,
+    "sourcePeaks": [
+      [
+        412,
+        35.428
+      ],
+      [
+        228,
+        23.682
+      ],
+      [
+        64,
+        22.784
+      ],
+      [
+        395,
+        19.35
+      ],
+      [
+        303,
+        16.951
+      ],
+      [
+        199,
+        13.613
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.333,
+        "x": 225.3,
+        "y": 492,
+        "kind": "tap"
+      },
+      {
+        "t": 4.533,
+        "x": 282,
+        "y": 521,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        1.44788,
+        1.38861,
+        1.1496,
+        1.49447
+      ],
+      "firstMotion": [
+        1.4421,
+        1.00452,
+        1.32029,
+        1.44528
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          412,
+          35.879
+        ],
+        [
+          228,
+          24.538
+        ],
+        [
+          64,
+          23.145
+        ],
+        [
+          395,
+          20.021
+        ],
+        [
+          303,
+          17.512
+        ],
+        [
+          199,
+          13.879
+        ]
+      ],
+      "flips": [
+        [
+          412,
+          7.171
+        ],
+        [
+          397,
+          5.03
+        ],
+        [
+          64,
+          5.008
+        ],
+        [
+          227,
+          4.79
+        ],
+        [
+          303,
+          3.559
+        ],
+        [
+          198,
+          1.585
+        ]
+      ],
+      "rests": [],
+      "sha256": "4beedafd78d05a204a33af391b0ea8ab60ec9f7c2f396bf384d59f7654f83802",
+      "verify": 1
+    }
+  },
+  {
+    "key": "peer_colors",
+    "batch": "a1",
+    "final": false,
+    "notes": "Сценарий остановился при поиске nav.back. В дубле a2 повторный выход в чат проверен.",
+    "captureScale": 4.0,
+    "source": null,
+    "clock": {},
+    "logErrors": [
+      "nav.back: the back button is not visible"
+    ],
+    "picker": [],
+    "sourceFrames": 0,
+    "plannedFrames": 420,
+    "sourceSha256": null,
+    "sourceSeam": null,
+    "sourcePeaks": [],
+    "taps": [],
+    "render": null
+  },
+  {
+    "key": "saved_tags",
+    "batch": "a1",
+    "final": false,
+    "notes": "После прогрева с фильтром остался список найденных сообщений. На кадре 118 не найдена целевая реплика Anniversary, на 211 отсутствует панель реакций.",
+    "captureScale": 6,
+    "source": null,
+    "clock": {},
+    "logErrors": [
+      "chat.message[0]: message 30 (\"Workout plan for this we…\") is not on screen",
+      "reactions.item:✅: no reactions bar on screen"
+    ],
+    "picker": [],
+    "sourceFrames": 0,
+    "plannedFrames": 601,
+    "sourceSha256": null,
+    "sourceSeam": null,
+    "sourcePeaks": [],
+    "taps": [],
+    "render": null
+  },
+  {
+    "key": "animated_userpics",
+    "batch": "a5",
+    "final": false,
+    "notes": "Двойной аватар исчез, но кадры 242–445 на развёрнутом профиле содержат одинаковую фазу видео, видны два кадра пустого заголовка. Подтверждено сравнением с skye-reel.mp4.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 510,
+      "missed": 0,
+      "max_shift": 1.4971428571429815,
+      "start": 9.189,
+      "fps": 52.36,
+      "raw_frames": 3670,
+      "increasing": true
+    },
+    "clock": {
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ChatMessageCell": {
+        "samples": 16,
+        "ratioMedian": 0.9989,
+        "min": 0.9958,
+        "max": 1.0055
+      },
+      "SvgPlaceholder": {
+        "samples": 2,
+        "ratioMedian": 1.0027,
+        "min": 1.0,
+        "max": 1.0055
+      },
+      "MediaActionDrawable": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9977,
+        "max": 1.0055
+      },
+      "TranscribeButton": {
+        "samples": 1,
+        "ratioMedian": 0.9999,
+        "min": 0.9999,
+        "max": 0.9999
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 1.0009,
+        "min": 1.0,
+        "max": 1.0019
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 480,
+    "sourceSha256": "f70b12deb08f5791db24dbc8164932943153db3b7c2491c0c0e1cb31541789f0",
+    "sourceSeam": 0.013,
+    "sourcePeaks": [
+      [
+        451,
+        31.792
+      ],
+      [
+        113,
+        25.81
+      ],
+      [
+        232,
+        21.104
+      ],
+      [
+        125,
+        8.047
+      ],
+      [
+        184,
+        3.828
+      ],
+      [
+        152,
+        3.717
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.708,
+        "x": 71,
+        "y": 376.7,
+        "kind": "tap"
+      },
+      {
+        "t": 3.75,
+        "x": 81,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 480,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 480,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00396,
+        0.0206,
+        0.00586,
+        0.17933
+      ],
+      "firstMotion": [
+        0.00073,
+        0.01917,
+        0.01312,
+        0.01152
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          451,
+          31.831
+        ],
+        [
+          113,
+          26.955
+        ],
+        [
+          232,
+          21.438
+        ],
+        [
+          125,
+          8.078
+        ],
+        [
+          180,
+          3.985
+        ],
+        [
+          152,
+          3.743
+        ]
+      ],
+      "flips": [
+        [
+          113,
+          6.085
+        ],
+        [
+          450,
+          6.041
+        ],
+        [
+          233,
+          1.637
+        ],
+        [
+          175,
+          1.064
+        ],
+        [
+          187,
+          0.732
+        ],
+        [
+          163,
+          0.574
+        ]
+      ],
+      "rests": [
+        [
+          245,
+          445
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          62,
+          64
+        ],
+        [
+          66,
+          68
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          470,
+          471
+        ]
+      ],
+      "sha256": "1259aa78c57bfc9c1f1b128afa1dd5e9860ce1ea78fa3b323dbcef9d29efd742",
+      "verify": 0
+    }
+  },
+  {
+    "key": "infinite_reactions",
+    "batch": "a1",
+    "final": false,
+    "notes": "Резервный дубль на 21 секунду. Сетка и вкладки заполнены, обе реакции показаны. В кадре 612 перезапускается стикер кота, при втором раскрытии движение резко меняется. Нужен короткий дубль без этого перезапуска.",
+    "captureScale": 5,
+    "source": {
+      "count": 1290,
+      "missed": 0,
+      "max_shift": 0.5040000000000191,
+      "start": 7.186999999999999,
+      "fps": 53.52,
+      "raw_frames": 6209,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 127,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0044
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "CloseProgressDrawable2": {
+        "samples": 2,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ImageReceiver": {
+        "samples": 15,
+        "ratioMedian": 1.0,
+        "min": 0.997,
+        "max": 1.0016
+      },
+      "AnimatedEmojiEffect": {
+        "samples": 17,
+        "ratioMedian": 1.0,
+        "min": 0.9978,
+        "max": 1.0033
+      },
+      "SvgPlaceholder": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "FoxEmoji",
+        "count": 32
+      },
+      {
+        "name": "HandEmoji",
+        "count": 4
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 32
+      },
+      {
+        "name": "FrogEmoji",
+        "count": 32
+      },
+      {
+        "name": "DuckEmoji",
+        "count": 40
+      },
+      {
+        "name": "MadEmoji",
+        "count": 32
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 1260,
+    "sourceSha256": "b4300aef119674a4e1fef80c9edf56850f976005489a8d2bf57ad43f7b2b2721",
+    "sourceSeam": 0.1937,
+    "sourcePeaks": [
+      [
+        1184,
+        27.414
+      ],
+      [
+        1020,
+        27.391
+      ],
+      [
+        328,
+        25.54
+      ],
+      [
+        1197,
+        21.234
+      ],
+      [
+        571,
+        19.753
+      ],
+      [
+        559,
+        16.056
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.15,
+        "x": 176.2,
+        "y": 267.2,
+        "kind": "tap"
+      },
+      {
+        "t": 2.95,
+        "x": 296,
+        "y": 130,
+        "kind": "tap"
+      },
+      {
+        "t": 7.69,
+        "x": 151.8,
+        "y": 118.5,
+        "kind": "tap"
+      },
+      {
+        "t": 10.2,
+        "x": 195.7,
+        "y": 292.5,
+        "kind": "tap"
+      },
+      {
+        "t": 11.5,
+        "x": 260,
+        "y": 154.3,
+        "kind": "drag",
+        "duration": 0.85,
+        "to": [
+          180,
+          154.3
+        ],
+        "easing": "easeInOutQuad"
+      },
+      {
+        "t": 13.151,
+        "x": 151.8,
+        "y": 243.2,
+        "kind": "press",
+        "hold": 1.11
+      },
+      {
+        "t": 17.53,
+        "x": 95.7,
+        "y": 504.7,
+        "kind": "tap"
+      },
+      {
+        "t": 17.801,
+        "x": 155,
+        "y": 504.7,
+        "kind": "tap"
+      },
+      {
+        "t": 18.07,
+        "x": 214.3,
+        "y": 504.7,
+        "kind": "tap"
+      },
+      {
+        "t": 18.4,
+        "x": 273.7,
+        "y": 504.7,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 1260,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 1260,
+      "seam": 0.0,
+      "lastMotion": [
+        1.39012,
+        1.33811,
+        1.61035,
+        2.40814
+      ],
+      "firstMotion": [
+        2.10723,
+        1.65133,
+        1.37723,
+        1.75122
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          1020,
+          27.865
+        ],
+        [
+          1184,
+          27.38
+        ],
+        [
+          328,
+          24.708
+        ],
+        [
+          1197,
+          21.231
+        ],
+        [
+          571,
+          19.778
+        ],
+        [
+          559,
+          16.218
+        ]
+      ],
+      "flips": [
+        [
+          320,
+          9.796
+        ],
+        [
+          1185,
+          7.479
+        ],
+        [
+          1018,
+          6.49
+        ],
+        [
+          1197,
+          5.584
+        ],
+        [
+          575,
+          5.154
+        ],
+        [
+          562,
+          4.529
+        ]
+      ],
+      "rests": [],
+      "sha256": "376cb379dacb423523ff4a0564053cafae5e055791af74fee8ddd7972e00dd26",
+      "verify": 0
+    }
+  },
+  {
+    "key": "animated_emoji",
+    "batch": "a5",
+    "final": false,
+    "notes": "После уменьшения кнопки поле ввода остаётся видимым. Сетка заполнена, но в заголовке вместо ряда вкладок видны часы, системный смайл и отдельно лиса. Кадр 25 не прошёл проверку равномерности.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 0.8999999999999986,
+      "start": 17.768,
+      "fps": 53.38,
+      "raw_frames": 3577,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 72,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0055
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "Telemoji",
+        "count": 80
+      },
+      {
+        "name": "LoveIcons",
+        "count": 8
+      },
+      {
+        "name": "MadEmoji",
+        "count": 8
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 48
+      },
+      {
+        "name": "NinnyEmoji",
+        "count": 16
+      },
+      {
+        "name": "SkullEmoji",
+        "count": 16
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 450,
+    "sourceSha256": "81e45fd5ea55e523f3986375e572a68e23e2feada640bf54473af44506d4e9a6",
+    "sourceSeam": 0.0586,
+    "sourcePeaks": [
+      [
+        255,
+        24.157
+      ],
+      [
+        236,
+        17.149
+      ],
+      [
+        428,
+        15.465
+      ],
+      [
+        442,
+        9.639
+      ],
+      [
+        342,
+        8.429
+      ],
+      [
+        147,
+        8.3
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.383,
+        "x": 32,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 3.017,
+        "x": 29.5,
+        "y": 402.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.83,
+        "x": 191,
+        "y": 329,
+        "kind": "tap"
+      },
+      {
+        "t": 4.87,
+        "x": 372.5,
+        "y": 443.5,
+        "kind": "tap"
+      },
+      {
+        "t": 5.62,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        3.89965,
+        2.09257,
+        0.3502,
+        0.58298
+      ],
+      "firstMotion": [
+        0.40538,
+        0.37931,
+        0.38308,
+        0.4221
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          255,
+          25.086
+        ],
+        [
+          236,
+          17.102
+        ],
+        [
+          428,
+          15.738
+        ],
+        [
+          442,
+          9.813
+        ],
+        [
+          342,
+          8.355
+        ],
+        [
+          147,
+          8.298
+        ]
+      ],
+      "flips": [
+        [
+          254,
+          14.086
+        ],
+        [
+          236,
+          7.11
+        ],
+        [
+          430,
+          3.656
+        ],
+        [
+          442,
+          2.464
+        ],
+        [
+          145,
+          1.984
+        ],
+        [
+          342,
+          1.438
+        ]
+      ],
+      "rests": [],
+      "sha256": "fd6fd8e3e89bc095607bd7a10bc5bdb103fd37f0d728229e7adbbb9eaf96cc0c",
+      "verify": 1
+    }
+  },
+  {
+    "key": "business_hours",
+    "batch": "a1",
+    "final": false,
+    "notes": "В исходной записи на кадрах 35–37 край строки адреса накладывается на расписание. Для финала выбран a2 с раздельным раскрытием строк.",
+    "captureScale": 4.0,
+    "source": {
+      "count": 240,
+      "missed": 0,
+      "max_shift": 0.835000000000008,
+      "start": 6.184,
+      "fps": 53.62,
+      "raw_frames": 1248,
+      "increasing": true
+    },
+    "clock": {},
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 210,
+    "sourceSha256": "0827ee4e79f99867b6d4550d7d5770d15b8047cb50bccb9e0008ec14bd080585",
+    "sourceSeam": 0.0108,
+    "sourcePeaks": [
+      [
+        33,
+        18.55
+      ],
+      [
+        164,
+        12.081
+      ],
+      [
+        176,
+        4.926
+      ],
+      [
+        45,
+        1.242
+      ],
+      [
+        152,
+        1.064
+      ],
+      [
+        200,
+        0.044
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.5,
+        "x": 372,
+        "y": 278,
+        "kind": "tap"
+      },
+      {
+        "t": 2.483,
+        "x": 372,
+        "y": 278.3,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 210,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 210,
+      "seam": 0.0,
+      "lastMotion": [
+        0.00543,
+        0.00927,
+        0.00702,
+        0.38795
+      ],
+      "firstMotion": [
+        0.00138,
+        0.00135,
+        0.00346,
+        0.00981
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          33,
+          18.497
+        ],
+        [
+          164,
+          12.013
+        ],
+        [
+          176,
+          4.896
+        ],
+        [
+          45,
+          1.25
+        ],
+        [
+          152,
+          1.095
+        ],
+        [
+          209,
+          0.388
+        ]
+      ],
+      "flips": [
+        [
+          32,
+          2.807
+        ],
+        [
+          163,
+          2.504
+        ],
+        [
+          175,
+          0.295
+        ],
+        [
+          44,
+          0.042
+        ],
+        [
+          7,
+          0.017
+        ],
+        [
+          126,
+          0.015
+        ]
+      ],
+      "rests": [
+        [
+          61,
+          127
+        ],
+        [
+          181,
+          208
+        ],
+        [
+          50,
+          59
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "sha256": "afb163a012d00528f44b2a0df004f39389b44d7b7233b597d10cfe84074192e0",
+      "verify": 0
+    }
+  },
+  {
+    "key": "business_location",
+    "batch": "a1",
+    "final": false,
+    "notes": "В резервном дубле карта раскрывается, но адрес занимает всю строку до самого маркера. В a2 выбран вариант с адресом в две строки и плавной привязкой к миниатюре.",
+    "captureScale": 4.0,
+    "source": {
+      "count": 240,
+      "missed": 0,
+      "max_shift": 1.1999999999999744,
+      "start": 6.152,
+      "fps": 54.88,
+      "raw_frames": 1287,
+      "increasing": true
+    },
+    "clock": {},
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 210,
+    "sourceSha256": "50e7e17ff979958f3dd42b1596be2d83a769d44af76a7ee879a2ac6713b0566f",
+    "sourceSeam": 0.0402,
+    "sourcePeaks": [
+      [
+        152,
+        25.568
+      ],
+      [
+        36,
+        18.379
+      ],
+      [
+        48,
+        4.069
+      ],
+      [
+        167,
+        0.962
+      ],
+      [
+        64,
+        0.404
+      ],
+      [
+        131,
+        0.136
+      ]
+    ],
+    "taps": [
+      {
+        "t": 0.467,
+        "x": 352,
+        "y": 330,
+        "kind": "tap"
+      },
+      {
+        "t": 2.467,
+        "x": 29,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 210,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 210,
+      "seam": 0.0,
+      "lastMotion": [
+        0.0096,
+        0.00804,
+        0.00431,
+        0.30532
+      ],
+      "firstMotion": [
+        0.00119,
+        0.00165,
+        0.00464,
+        0.01842
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          152,
+          25.33
+        ],
+        [
+          36,
+          18.073
+        ],
+        [
+          48,
+          3.977
+        ],
+        [
+          165,
+          1.048
+        ],
+        [
+          60,
+          0.662
+        ],
+        [
+          180,
+          0.543
+        ]
+      ],
+      "flips": [
+        [
+          152,
+          2.558
+        ],
+        [
+          38,
+          1.647
+        ],
+        [
+          165,
+          0.053
+        ],
+        [
+          56,
+          0.049
+        ],
+        [
+          69,
+          0.026
+        ],
+        [
+          6,
+          0.017
+        ]
+      ],
+      "rests": [
+        [
+          61,
+          126
+        ],
+        [
+          181,
+          208
+        ],
+        [
+          170,
+          179
+        ],
+        [
+          52,
+          59
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "sha256": "59059832d12cda584576ed1d7d2f646dcc1be3224114a2ce8c0c12a59474614b",
+      "verify": 0
+    }
+  },
+  {
+    "key": "saved_tags",
+    "batch": "a6",
+    "final": true,
+    "notes": "Тег уходит из меню на Anniversary, затем эта же реплика видна в выдаче. Тег снимает фильтр вторым касанием. Вместо пустых кадров использованы полностью загруженные результаты. Для восьмой отметки взята цифра 8 соседнего счётчика с актуальным цветом. Список и меню раскрываются по кривым saved6.",
+    "captureScale": 6,
+    "source": {
+      "count": 631,
+      "missed": 0,
+      "max_shift": 0.9299999999999642,
+      "start": 14.177,
+      "fps": 53.99,
+      "raw_frames": 4234,
+      "increasing": true
+    },
+    "clock": {
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ChatMessageCell": {
+        "samples": 18,
+        "ratioMedian": 1.0,
+        "min": 0.9945,
+        "max": 1.0044
+      },
+      "FireworksOverlay": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9994,
+        "max": 1.0008
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "CloseProgressDrawable2": {
+        "samples": 8,
+        "ratioMedian": 1.0,
+        "min": 0.9989,
+        "max": 1.0022
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 601,
+    "sourceSha256": "1f7d322d621f6d3e324398be1d91072fec2e764c3c934176892e3cb390a38be8",
+    "sourceSeam": 0.0096,
+    "sourcePeaks": [
+      [
+        568,
+        38.833
+      ],
+      [
+        69,
+        37.601
+      ],
+      [
+        218,
+        16.023
+      ],
+      [
+        397,
+        11.954
+      ],
+      [
+        497,
+        8.819
+      ],
+      [
+        122,
+        8.421
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.017,
+        "x": 201,
+        "y": 143.2,
+        "kind": "tap"
+      },
+      {
+        "t": 1.967,
+        "x": 241.7,
+        "y": 570.8,
+        "kind": "tap"
+      },
+      {
+        "t": 3.517,
+        "x": 188,
+        "y": 265,
+        "kind": "tap"
+      },
+      {
+        "t": 4.517,
+        "x": 335,
+        "y": 80,
+        "kind": "tap"
+      },
+      {
+        "t": 6.517,
+        "x": 223.7,
+        "y": 124,
+        "kind": "tap"
+      },
+      {
+        "t": 8.017,
+        "x": 223.7,
+        "y": 124,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 601,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 601,
+      "seam": 0.0,
+      "lastMotion": [
+        0.03511,
+        0.01647,
+        0.01021,
+        0.25684
+      ],
+      "firstMotion": [
+        0.00018,
+        0.00076,
+        0.00168,
+        0.00159
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          66,
+          37.405
+        ],
+        [
+          576,
+          33.343
+        ],
+        [
+          392,
+          19.013
+        ],
+        [
+          80,
+          18.603
+        ],
+        [
+          482,
+          16.068
+        ],
+        [
+          218,
+          15.859
+        ]
+      ],
+      "flips": [
+        [
+          66,
+          6.506
+        ],
+        [
+          577,
+          4.769
+        ],
+        [
+          80,
+          3.608
+        ],
+        [
+          217,
+          1.356
+        ],
+        [
+          485,
+          1.168
+        ],
+        [
+          395,
+          1.003
+        ]
+      ],
+      "rests": [
+        [
+          502,
+          572
+        ],
+        [
+          413,
+          459
+        ],
+        [
+          1,
+          39
+        ],
+        [
+          140,
+          173
+        ],
+        [
+          356,
+          369
+        ],
+        [
+          87,
+          97
+        ],
+        [
+          241,
+          249
+        ],
+        [
+          291,
+          299
+        ]
+      ],
+      "verify": 0,
+      "batch": "a6",
+      "sha256": "eccffbf8935c3a2f9c2f48fb67703c6eedf9794342af32cfbf3400c1ce27b8d6"
+    }
+  },
+  {
+    "key": "animated_userpics",
+    "batch": "a7",
+    "final": false,
+    "notes": "Видеопрофиль снова движется, но в исходном skye-reel видны две монтажные склейки на кадрах 273 и 455. После переноса в профиль они приходятся на кадры 244 и 426. В шапке чата при увеличении пока закрыта первая буква имени.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 510,
+      "missed": 0,
+      "max_shift": 1.0542857142856323,
+      "start": 9.172,
+      "fps": 52.83,
+      "raw_frames": 3692,
+      "increasing": true
+    },
+    "clock": {
+      "TypingDotsDrawable": {
+        "samples": 1,
+        "ratioMedian": 1.0001,
+        "min": 1.0001,
+        "max": 1.0001
+      },
+      "ChatMessageCell": {
+        "samples": 16,
+        "ratioMedian": 0.9989,
+        "min": 0.9968,
+        "max": 1.0043
+      },
+      "SvgPlaceholder": {
+        "samples": 2,
+        "ratioMedian": 1.0005,
+        "min": 1.0,
+        "max": 1.0011
+      },
+      "MediaActionDrawable": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9988,
+        "max": 1.0011
+      },
+      "TranscribeButton": {
+        "samples": 1,
+        "ratioMedian": 0.9999,
+        "min": 0.9999,
+        "max": 0.9999
+      },
+      "FireworksOverlay": {
+        "samples": 2,
+        "ratioMedian": 1.0006,
+        "min": 1.0,
+        "max": 1.0011
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 480,
+    "sourceSha256": "4cd50f44c135993a0f04592487500ec0071141a3a488df4d061d520ace45703c",
+    "sourceSeam": 0.0174,
+    "sourcePeaks": [
+      [
+        450,
+        31.672
+      ],
+      [
+        113,
+        25.12
+      ],
+      [
+        426,
+        24.697
+      ],
+      [
+        244,
+        21.632
+      ],
+      [
+        232,
+        19.507
+      ],
+      [
+        125,
+        6.804
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.708,
+        "x": 71,
+        "y": 376.7,
+        "kind": "tap"
+      },
+      {
+        "t": 3.75,
+        "x": 81,
+        "y": 80,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 480,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 480,
+      "seam": 0.0,
+      "lastMotion": [
+        0.02351,
+        0.00556,
+        0.01758,
+        0.22016
+      ],
+      "firstMotion": [
+        0.00086,
+        0.01215,
+        0.01117,
+        0.01419
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          450,
+          31.942
+        ],
+        [
+          113,
+          26.175
+        ],
+        [
+          426,
+          25.124
+        ],
+        [
+          244,
+          21.916
+        ],
+        [
+          232,
+          19.795
+        ],
+        [
+          125,
+          6.956
+        ]
+      ],
+      "flips": [
+        [
+          112,
+          6.137
+        ],
+        [
+          449,
+          4.626
+        ],
+        [
+          415,
+          2.513
+        ],
+        [
+          305,
+          1.809
+        ],
+        [
+          233,
+          1.577
+        ],
+        [
+          400,
+          1.476
+        ]
+      ],
+      "rests": [
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          250,
+          251
+        ],
+        [
+          280,
+          281
+        ]
+      ],
+      "sha256": "ccce615d1417b1ac21327311fa83d026f82591b3988e8d8ad0af7d95b5ac660f",
+      "verify": 1
+    }
+  },
+  {
+    "key": "animated_emoji",
+    "batch": "a8",
+    "final": false,
+    "notes": "Предыдущая сборка до поправки цвета и размытия. Видны десять разных цветных вкладок, обе сетки Telemoji и Fox заполнены. Кнопка не перекрывает текст. Касания 143, 181, 230, 292 и 337 ведут к сообщению с двумя выбранными эмодзи. В последние три кадра выполнен переход к началу.",
+    "captureScale": 6.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 0.5499999999999616,
+      "start": 17.774,
+      "fps": 48.61,
+      "raw_frames": 3243,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 72,
+        "ratioMedian": 1.0,
+        "min": 0.9959,
+        "max": 1.0055
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "Telemoji",
+        "count": 80
+      },
+      {
+        "name": "LoveIcons",
+        "count": 8
+      },
+      {
+        "name": "MadEmoji",
+        "count": 8
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 48
+      },
+      {
+        "name": "NinnyEmoji",
+        "count": 16
+      },
+      {
+        "name": "SkullEmoji",
+        "count": 16
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 450,
+    "sourceSha256": "43c881743f1f3781740cc0eb425fafb3fbfe5189f724a065767edb63f22646ce",
+    "sourceSeam": 0.5754,
+    "sourcePeaks": [
+      [
+        255,
+        24.057
+      ],
+      [
+        239,
+        16.932
+      ],
+      [
+        428,
+        15.855
+      ],
+      [
+        147,
+        10.653
+      ],
+      [
+        441,
+        10.634
+      ],
+      [
+        342,
+        8.054
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.383,
+        "x": 32,
+        "y": 280,
+        "kind": "tap"
+      },
+      {
+        "t": 3.017,
+        "x": 29.5,
+        "y": 402.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3.83,
+        "x": 191,
+        "y": 329,
+        "kind": "tap"
+      },
+      {
+        "t": 4.87,
+        "x": 372.5,
+        "y": 443.5,
+        "kind": "tap"
+      },
+      {
+        "t": 5.62,
+        "x": 373,
+        "y": 280,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        5.58734,
+        3.8816,
+        0.99265,
+        0.42028
+      ],
+      "firstMotion": [
+        0.57396,
+        0.48371,
+        0.42392,
+        0.39968
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          255,
+          25.004
+        ],
+        [
+          239,
+          16.875
+        ],
+        [
+          428,
+          16.057
+        ],
+        [
+          441,
+          10.854
+        ],
+        [
+          147,
+          10.618
+        ],
+        [
+          342,
+          8.233
+        ]
+      ],
+      "flips": [
+        [
+          254,
+          14.094
+        ],
+        [
+          239,
+          8.363
+        ],
+        [
+          429,
+          4.043
+        ],
+        [
+          441,
+          3.498
+        ],
+        [
+          146,
+          2.824
+        ],
+        [
+          341,
+          1.027
+        ]
+      ],
+      "rests": [],
+      "verify": 0,
+      "batch": "a8",
+      "sha256": "9388509ce9c876f182dfb9a66d27298b5d4efe8fb61881258385b08ee27e25c8"
+    }
+  },
+  {
+    "key": "infinite_reactions",
+    "batch": "a7",
+    "final": false,
+    "notes": "Короткая версия показывает лису в одном жесте. С f235 до f280 видно незаполненное место в паке Robo Emoji.",
+    "captureScale": 5,
+    "source": {
+      "count": 750,
+      "missed": 0,
+      "max_shift": 0.4399999999999409,
+      "start": 7.162,
+      "fps": 49.2,
+      "raw_frames": 3493,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 78,
+        "ratioMedian": 1.0,
+        "min": 0.9967,
+        "max": 1.0044
+      },
+      "FireworksOverlay": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ImageReceiver": {
+        "samples": 8,
+        "ratioMedian": 1.0,
+        "min": 0.9996,
+        "max": 1.0044
+      },
+      "AnimatedEmojiEffect": {
+        "samples": 12,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0044
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "HandEmoji",
+        "count": 4
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 32
+      },
+      {
+        "name": "FrogEmoji",
+        "count": 32
+      },
+      {
+        "name": "DuckEmoji",
+        "count": 40
+      },
+      {
+        "name": "FoxEmoji",
+        "count": 32
+      },
+      {
+        "name": "MadEmoji",
+        "count": 32
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 720,
+    "sourceSha256": "2f2ab7ebad7a6a338bf4499ac0833268722bee79718a8e53b6440c8662d613ba",
+    "sourceSeam": 1.7925,
+    "sourcePeaks": [
+      [
+        298,
+        23.662
+      ],
+      [
+        652,
+        21.416
+      ],
+      [
+        68,
+        20.955
+      ],
+      [
+        392,
+        19.253
+      ],
+      [
+        310,
+        18.578
+      ],
+      [
+        664,
+        17.116
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.833,
+        "x": 195.7,
+        "y": 292.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3,
+        "x": 260,
+        "y": 154.3,
+        "kind": "drag",
+        "duration": 0.85,
+        "to": [
+          180,
+          154.3
+        ],
+        "easing": "easeInOutQuad"
+      },
+      {
+        "t": 7.167,
+        "x": 151.8,
+        "y": 154.8,
+        "kind": "press",
+        "hold": 1.11
+      }
+    ],
+    "render": {
+      "frames": 720,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 720,
+      "seam": 0.0,
+      "lastMotion": [
+        1.20091,
+        1.28081,
+        1.23298,
+        3.078
+      ],
+      "firstMotion": [
+        2.09832,
+        1.64848,
+        1.37718,
+        1.70437
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          298,
+          23.128
+        ],
+        [
+          652,
+          21.497
+        ],
+        [
+          68,
+          21.001
+        ],
+        [
+          392,
+          19.726
+        ],
+        [
+          310,
+          17.98
+        ],
+        [
+          664,
+          17.162
+        ]
+      ],
+      "flips": [
+        [
+          392,
+          10.628
+        ],
+        [
+          72,
+          5.45
+        ],
+        [
+          653,
+          5.441
+        ],
+        [
+          671,
+          4.477
+        ],
+        [
+          60,
+          4.055
+        ],
+        [
+          301,
+          3.062
+        ]
+      ],
+      "rests": [],
+      "sha256": "0a4809c772d127763ee5425dbe2061a18a8466f4b961903348bd0cedd46055a1",
+      "verify": 0
+    }
+  },
+  {
+    "key": "voice_to_text",
+    "batch": "a6",
+    "final": false,
+    "notes": "Предыдущая сборка до поправки цвета и размытия. Оба нажатия на →A и результаты распознавания видны. По 16 измерениям скорость кнопки составляет 1,0006 от штатной. Перезапуск утёнка скрыт во время прокрутки. Пропущенные фазы восстанавливает первый 132-кадровый цикл того же стикера из записи. Шов совмещён с кадром 450 через наиболее спокойную фазу у кадра 441.",
+    "captureScale": 7.0,
+    "source": {
+      "count": 480,
+      "missed": 0,
+      "max_shift": 0.36000000000001364,
+      "start": 9.175,
+      "fps": 52.82,
+      "raw_frames": 3511,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 71,
+        "ratioMedian": 0.9989,
+        "min": 0.9937,
+        "max": 1.0054
+      },
+      "RecordStatusDrawable": {
+        "samples": 19,
+        "ratioMedian": 0.9989,
+        "min": 0.9957,
+        "max": 1.0054
+      },
+      "MediaActionDrawable": {
+        "samples": 25,
+        "ratioMedian": 0.9998,
+        "min": 0.9945,
+        "max": 1.0054
+      },
+      "TranscribeButton": {
+        "samples": 16,
+        "ratioMedian": 1.0006,
+        "min": 0.9945,
+        "max": 1.0033
+      },
+      "SeekBarWaveform": {
+        "samples": 9,
+        "ratioMedian": 1.0005,
+        "min": 0.9934,
+        "max": 1.0033
+      },
+      "ImageReceiver": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "logErrors": [],
+    "picker": [],
+    "sourceFrames": 450,
+    "sourceSha256": "ae31eb9ff638df0c4c84f1410c5b0367393fda87ac1da759b9aadc8934b97bf5",
+    "sourceSeam": 0.9839,
+    "sourcePeaks": [
+      [
+        409,
+        33.366
+      ],
+      [
+        229,
+        22.819
+      ],
+      [
+        63,
+        22.327
+      ],
+      [
+        397,
+        19.579
+      ],
+      [
+        304,
+        17.988
+      ],
+      [
+        200,
+        13.0
+      ]
+    ],
+    "taps": [
+      {
+        "t": 2.333,
+        "x": 225.3,
+        "y": 492,
+        "kind": "tap"
+      },
+      {
+        "t": 4.533,
+        "x": 282,
+        "y": 521,
+        "kind": "tap"
+      }
+    ],
+    "render": {
+      "frames": 450,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 450,
+      "seam": 0.0,
+      "lastMotion": [
+        1.38418,
+        1.11976,
+        0.75741,
+        1.4852
+      ],
+      "firstMotion": [
+        0.91478,
+        1.00344,
+        1.3207,
+        1.44366
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          409,
+          33.919
+        ],
+        [
+          229,
+          23.805
+        ],
+        [
+          63,
+          22.673
+        ],
+        [
+          397,
+          20.313
+        ],
+        [
+          304,
+          18.486
+        ],
+        [
+          200,
+          13.26
+        ]
+      ],
+      "flips": [
+        [
+          412,
+          8.654
+        ],
+        [
+          396,
+          5.097
+        ],
+        [
+          65,
+          4.869
+        ],
+        [
+          227,
+          4.686
+        ],
+        [
+          303,
+          3.64
+        ],
+        [
+          197,
+          1.199
+        ]
+      ],
+      "rests": [],
+      "verify": 0,
+      "batch": "a6",
+      "sha256": "d5b9c0722b722423b53d5b2d4eb60df7b1b19c494374e9cf669d062540034012"
+    }
+  },
+  {
+    "key": "infinite_reactions",
+    "batch": "a10",
+    "final": true,
+    "notes": "Одна панель, прокрутка от Robo и Frog к Fox. Значки Robo видны уже на раскрытии. Удержание разворачивает большую лису, затем прилетают другие реакции. При появлении меню анимируются обе панели, движение кота не прерывается.",
+    "captureScale": 5,
+    "source": {
+      "count": 750,
+      "missed": 0,
+      "max_shift": 0.308000000000078,
+      "start": 7.172000000000001,
+      "fps": 51.98,
+      "raw_frames": 3690,
+      "increasing": true
+    },
+    "clock": {
+      "ChatMessageCell": {
+        "samples": 77,
+        "ratioMedian": 1.0,
+        "min": 0.9956,
+        "max": 1.0044
+      },
+      "FireworksOverlay": {
+        "samples": 1,
+        "ratioMedian": 0.9999,
+        "min": 0.9999,
+        "max": 0.9999
+      },
+      "CloseProgressDrawable2": {
+        "samples": 1,
+        "ratioMedian": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ImageReceiver": {
+        "samples": 3,
+        "ratioMedian": 1.0,
+        "min": 0.9995,
+        "max": 1.0
+      },
+      "AnimatedEmojiEffect": {
+        "samples": 12,
+        "ratioMedian": 1.0,
+        "min": 0.9967,
+        "max": 1.0022
+      }
+    },
+    "logErrors": [],
+    "picker": [
+      {
+        "name": "HandEmoji",
+        "count": 4
+      },
+      {
+        "name": "RoboEmoji",
+        "count": 32
+      },
+      {
+        "name": "FrogEmoji",
+        "count": 32
+      },
+      {
+        "name": "DuckEmoji",
+        "count": 40
+      },
+      {
+        "name": "FoxEmoji",
+        "count": 32
+      },
+      {
+        "name": "MadEmoji",
+        "count": 32
+      },
+      {
+        "name": "RabbitEmoji",
+        "count": 16
+      },
+      {
+        "name": "Hands4Friends",
+        "count": 16
+      },
+      {
+        "name": "FredThePug",
+        "count": 16
+      },
+      {
+        "name": "CrayonsEmoji",
+        "count": 16
+      },
+      {
+        "name": "FroggoInLove",
+        "count": 16
+      },
+      {
+        "name": "MashupEmoji",
+        "count": 16
+      },
+      {
+        "name": "UtyaDuck",
+        "count": 16
+      },
+      {
+        "name": "BirthdayCollection",
+        "count": 16
+      },
+      {
+        "name": "JayAndNana",
+        "count": 16
+      },
+      {
+        "name": "AnimatedAsianEmoji",
+        "count": 16
+      },
+      {
+        "name": "ParentingVibes",
+        "count": 16
+      },
+      {
+        "name": "CutieMadeline",
+        "count": 16
+      }
+    ],
+    "sourceFrames": 720,
+    "sourceSha256": "948e96f6c8084cab395b56c8cc1ffe072e61d170594c6372a6961782de4b2204",
+    "sourceSeam": 0.3838,
+    "sourcePeaks": [
+      [
+        301,
+        21.697
+      ],
+      [
+        652,
+        21.336
+      ],
+      [
+        385,
+        20.655
+      ],
+      [
+        67,
+        19.951
+      ],
+      [
+        665,
+        17.427
+      ],
+      [
+        52,
+        14.916
+      ]
+    ],
+    "taps": [
+      {
+        "t": 1.833,
+        "x": 195.7,
+        "y": 292.5,
+        "kind": "tap"
+      },
+      {
+        "t": 3,
+        "x": 260,
+        "y": 154.3,
+        "kind": "drag",
+        "duration": 0.85,
+        "to": [
+          180,
+          154.3
+        ],
+        "easing": "easeInOutQuad"
+      },
+      {
+        "t": 7.167,
+        "x": 151.8,
+        "y": 154.8,
+        "kind": "press",
+        "hold": 1.11
+      }
+    ],
+    "render": {
+      "frames": 720,
+      "fps": 60.0,
+      "width": 780,
+      "height": 1170,
+      "checked": 720,
+      "seam": 0.0,
+      "lastMotion": [
+        1.29963,
+        1.22376,
+        1.50296,
+        2.37064
+      ],
+      "firstMotion": [
+        2.11424,
+        1.65748,
+        1.39672,
+        1.73132
+      ],
+      "dups": [],
+      "peaks": [
+        [
+          652,
+          21.405
+        ],
+        [
+          301,
+          21.211
+        ],
+        [
+          385,
+          20.19
+        ],
+        [
+          67,
+          20.0
+        ],
+        [
+          665,
+          17.47
+        ],
+        [
+          52,
+          15.129
+        ]
+      ],
+      "flips": [
+        [
+          392,
+          10.875
+        ],
+        [
+          653,
+          5.483
+        ],
+        [
+          73,
+          5.464
+        ],
+        [
+          670,
+          4.317
+        ],
+        [
+          60,
+          4.074
+        ],
+        [
+          305,
+          2.711
+        ]
+      ],
+      "rests": [],
+      "verify": 0,
+      "batch": "a10",
+      "sha256": "92a0d3bdeb0ad1e37e12f38366389ffc0228ce930ec597b750cd01d82dfa68e7"
+    }
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/jellyfish.tgs",
+    "coral": "assets/coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "phone": "",
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/placeholder-daniel-james.jpg",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "online",
+      "outgoingRead": true,
+      "phone": "",
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "你好，我想给女朋友爱丽儿订一束花。\n\n我想她应该喜欢睡莲、海带和珊瑚 [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "给您！还有其他她可能会喜欢的元素吗？",
+      "photos": [
+        "assets/album1-a.jpg",
+        "assets/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "她以前倒是提过喜欢烟花……"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "这几束花绝对会让她惊艳不已！[🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/album2-explosion.jpg",
+        "assets/album2-pompom.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "哇哦。我、我可能得找人帮帮忙……"
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

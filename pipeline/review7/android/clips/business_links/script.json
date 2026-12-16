@@ -1,0 +1,198 @@
+{
+  "feature": "business_links",
+  "region": "top",
+  "duration": 8.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "org.telegram.ui.Business.BusinessLinksActivity"
+    }
+  },
+  "usefulHeight": 603,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "slideTransitionMs": 452,
+  "_slideTransitionMs": "stage 2 (DECISIONS 10): the editor's push and the return to the list slide over the full width. 550 ms = the engine's EASE_OUT_QUINT fitted to the old clip (push f63-f91: best 583 ms, rmse 0.014; pop f512-f533: best 500 ms, rmse 0.017; the engine default 400 gives rmse 0.052 / 0.041). Fallback: delete the key (400).",
+  "autoConfirm": 0.3,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.25,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 0.7,
+      "action": "tap",
+      "target": "settings.row:@BusinessLinksAdd"
+    },
+    {
+      "t": 1.45,
+      "action": "type",
+      "text": "Any seats to Mars?",
+      "rollIn": true,
+      "stagger": 0.021,
+      "params": {
+        "hintFadeLag": 0,
+        "glyph": 0.22
+      }
+    },
+    {
+      "t": 2.283333,
+      "action": "tap",
+      "target": "composer.done"
+    },
+    {
+      "t": 2.45,
+      "action": "command",
+      "name": "openWebsite",
+      "params": {
+        "url": "https://teleport.to.mars/"
+      }
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "webEval",
+      "params": {
+        "js": "promoStart()"
+      }
+    },
+    {
+      "t": 5.45,
+      "action": "tap",
+      "target": "web.button"
+    },
+    {
+      "t": 6.45,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 7.05,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "from": "Teleport Travel 🚀",
+        "text": "Two seats left 🚀"
+      }
+    },
+    {
+      "t": 7.55,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 7.566667,
+      "action": "command",
+      "name": "forgetNewLink"
+    },
+    {
+      "t": 7.566667,
+      "action": "command",
+      "name": "closeWebTabs"
+    },
+    {
+      "t": 7.75,
+      "action": "command",
+      "name": "backToLinks"
+    },
+    {
+      "t": 8.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 8.5,
+      "action": "end"
+    }
+  ],
+  "greetingStickerDp": 144,
+  "slideOpen402": [
+    0,
+    1,
+    5,
+    16,
+    38,
+    74,
+    127,
+    178,
+    218,
+    250,
+    274,
+    296,
+    312,
+    326,
+    338,
+    348,
+    358,
+    366,
+    372,
+    378,
+    382,
+    386,
+    390,
+    394,
+    396,
+    398,
+    400,
+    402
+  ],
+  "slideClose402": [
+    0,
+    1,
+    5,
+    16,
+    38,
+    74,
+    127,
+    178,
+    218,
+    250,
+    274,
+    296,
+    312,
+    326,
+    338,
+    348,
+    358,
+    366,
+    372,
+    378,
+    382,
+    386,
+    390,
+    394,
+    396,
+    398,
+    400,
+    402
+  ]
+}

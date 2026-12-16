@@ -1,0 +1,31 @@
+{
+  "firstName": "Alice",
+  "lastName": "",
+  "phone": "14155550123",
+  "username": "alice",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/avatars/alice.jpg",
+  "paidMessagesAvailable": true,
+  "paidMessagesDefaultStars": 750,
+  "removeFeeExceptions": [
+    "Emma Watson"
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Watson",
+      "username": "emma",
+      "avatarPath": "assets/avatars/emma.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:30 PM",
+          "text": "嗨，爱丽丝！"
+        }
+      ]
+    }
+  ]
+}

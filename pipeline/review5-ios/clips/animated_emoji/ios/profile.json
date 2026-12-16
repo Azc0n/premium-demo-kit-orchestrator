@@ -1,0 +1,54 @@
+{
+  "_comment": "Emma Torreaux. The two chat bubbles use distinct animated party emoji. The fox and frog packs are installed via ios/qr-studio.json.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "accentColor": "purple",
+  "avatarPath": "@PROJECT@/pipeline/clips/animated_emoji/assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "sunglasses": "@PROJECT@/pipeline/clips/animated_emoji/assets/promo4/024.tgs",
+    "skull": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/money-skull.tgs",
+    "party": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/35_🥳.tgs",
+    "ninny": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/confused-frog.tgs",
+    "hearteyes": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/18_😍.tgs",
+    "love": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/crying-apple.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/animated_emoji/assets/bg4/Unicorn.png",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_emoji/assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:03 PM",
+          "text": "[😎](tg://emoji?name=sunglasses)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "You coming to the party\ntomorrow? [💀](tg://emoji?name=skull) [🥳](tg://emoji?name=party)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "I still need to buy her a\npresent [🐸](tg://emoji?name=ninny) [😍](tg://emoji?name=hearteyes) [🍒](tg://emoji?name=love)"
+        }
+      ]
+    }
+  ],
+  "wallpaperPath": "@PROJECT@/pipeline/clips/animated_emoji/assets/bg4/Unicorn.png"
+}

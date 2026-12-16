@@ -1,0 +1,81 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 11.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Alice"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": false,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.683333,
+      "action": "type",
+      "text": "I love your travel videos!",
+      "rollIn": true,
+      "stagger": 0.021,
+      "params": {
+        "hintFadeLag": 0,
+        "glyph": 0.19
+      }
+    },
+    {
+      "t": 6.65,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 8.266667,
+      "action": "tap",
+      "target": "alert.button:Pay for 1 Message",
+      "params": {
+        "click": true
+      }
+    },
+    {
+      "t": 8.516667,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true
+    },
+    {
+      "t": 9.5,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.0,
+      "action": "end"
+    }
+  ],
+  "lockIconDp": 118,
+  "stableMaxPixels": 6500
+}

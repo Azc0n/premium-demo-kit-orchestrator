@@ -1,0 +1,67 @@
+{
+  "firstName": "Ron",
+  "lastName": "Walters",
+  "phone": "888992911",
+  "username": "ron",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "avatarPath": "@PROJECT@/pipeline/clips/gifts/assets/review/ron.jpg",
+  "mapSnapshotPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/photos/map.png",
+  "storyOrder": [],
+  "contacts": [
+    {
+      "firstName": "Jennifer",
+      "lastName": "Brown",
+      "username": "jennifer",
+      "avatarPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/emma.jpg",
+      "premium": false,
+      "lastSeen": "recently",
+      "stories": [
+        {
+          "path": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/photos/roxanne-2.jpg"
+        }
+      ],
+      "profileGifts": 60,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Loved the new collectibles on your profile!",
+          "time": "9:40 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Thanks! Check out my Indigo set 🎁",
+          "time": "9:41:30 PM"
+        }
+      ],
+      "profileGiftsOffset": 47,
+      "pinnedGifts": 1
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/roberto.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Sent you a Papakha 🎩",
+          "time": "9:12 PM"
+        }
+      ],
+      "contact": true,
+      "music": {
+        "path": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/media/dance-of-the-knights.mp3",
+        "title": "Swan Lake, Op. 20, Act II No. 13",
+        "performer": "Orchestra",
+        "duration": 168,
+        "type": "audio"
+      },
+      "businessLocation": {
+        "address": "Vienna, Austria 🇦🇹",
+        "latitude": 48.2082,
+        "longitude": 16.3738
+      }
+    }
+  ],
+  "starsBalance": 91531
+}

@@ -1,0 +1,116 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": false,
+  "beats": [
+    {
+      "t": -1.1,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 145
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "effect",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.085,
+        "up": 0.325,
+        "hold": 0.19,
+        "down": 0.36
+      }
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "settle": 0.0,
+        "fade": 0.683,
+        "style": "lines"
+      }
+    },
+    {
+      "t": 2.25,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 1
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.767,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "We Fix It",
+        "settle": 0.0,
+        "fade": 0.85,
+        "style": "lines"
+      }
+    },
+    {
+      "t": 5.2,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 177
+      }
+    },
+    {
+      "t": 7.783,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "settle": 0.0,
+        "fade": 0.7,
+        "style": "lines"
+      }
+    },
+    {
+      "t": 8.09,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 156
+      }
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 300000,
+  "greetingStickerDp": 176
+}

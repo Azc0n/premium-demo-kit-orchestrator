@@ -1,0 +1,73 @@
+{
+  "_comment": "Tap overlay input for pipeline/tools/finish_clip.py. Coordinates are ESTIMATES in pt of the 402x874 screen, scaled from the old 720x1070 frames (x 0.5583 px->pt) and moved to the current layout: the editor toolbar sits on the 603 pt crop line (centre y ~575 pt), the composer's expand icon at the top-right of the grown field (~368,424). The autopilot replaces every x/y with the control's live position and t with the actual touch. t = finger-down = the frame before the app reacts (storyboard). iOS values; Android differs at the expand icon (~366,413) and the Heading row (~156,323 — the Android popup unrolls above the toolbar), noted per tap. Skeptic correction: the toolbar x values are the OLD frames' positions scaled, not moved: the current iOS pill has no link button (+, list, table, attach, emoji), so attach sits one slot further left; the current Android pill is emoji, Aa, list, table, formula, attach, so Aa, table and attach each sit one slot further right than in the old Android clip. Resolve from the live controls.",
+  "screen_width_pt": 402,
+  "estimated": true,
+  "taps": [
+    {
+      "t": 1.983,
+      "x": 368,
+      "y": 424,
+      "kind": "tap",
+      "note": "composer expand icon (iOS corner brackets, top right of the grown field; old 660,760). Android: diagonal arrows ~366,413"
+    },
+    {
+      "t": 3.033,
+      "x": 95,
+      "y": 575,
+      "kind": "tap",
+      "note": "iOS '+' (1st in the pill) / Android 'Aa' (2nd, after emoji) (old 170,1020)"
+    },
+    {
+      "t": 3.983,
+      "x": 202,
+      "y": 351,
+      "kind": "tap",
+      "note": "'Heading' row of the block menu (old 362,628). Android: ~156,323"
+    },
+    {
+      "t": 4.35,
+      "x": 202,
+      "y": 300,
+      "kind": "tap",
+      "note": "EXTRA (decision 1): 'Heading 1' in the sub-menu; position unknown until the first take (sub-menu rows are serif-styled, first row below Back)"
+    },
+    {
+      "t": 4.983,
+      "x": 264,
+      "y": 575,
+      "kind": "tap",
+      "note": "paperclip / attach (old 472,1020). iOS: one slot left of this (no link button now). Android: 6th (last) button of the pill"
+    },
+    {
+      "t": 6.117,
+      "x": 179,
+      "y": 575,
+      "kind": "tap",
+      "note": "table (grid) button (old 320,1020): iOS 3rd, Android 4th in the pill"
+    },
+    {
+      "t": 11.983,
+      "x": 363,
+      "y": 575,
+      "kind": "tap",
+      "note": "blue Send at the right end of the toolbar (old 650,1020); Android: tap at right - height/2 of the send view"
+    }
+  ],
+  "hiddenActions": [
+    {
+      "t": 0.567,
+      "kind": "type",
+      "note": "draft set programmatically (no finger in the old clip)"
+    },
+    {
+      "t": 2.533,
+      "kind": "select",
+      "note": "old clip: 'Exploring' selected then the end handle dragged (150-180) without a ring. Plan A replaces it with a first-responder caret in the title (no indicator); plan B (demo tweak) shows a 'drag' disc (2.75-3.0)"
+    },
+    {
+      "t": 6.667,
+      "kind": "scroll",
+      "note": "programmatic auto-scroll (400-719); no indicator"
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "Android/faster_download": {
+    "client": "v8a",
+    "clientSHA256": "47c7729f799219354108dd33fb17fb41bd6e53c772dfbae8f02a8337b1a8ba52",
+    "frames": 540,
+    "region": "top",
+    "sha256": "bf7a37eb28f1c3213441c859e77e0a95e5d0c71e4eddac80a270488816c124e0",
+    "sources": {
+      "cut.mov": "896a2513bd7934cb385cf5638cbf439de415f5b4fe608729420c57a0cf822af8",
+      "raw.webm": "55acd9ecf7605a2810fc15e56d1727eb74afa4cff67e10cf86a0ec0288051f1a",
+      "picks.json": "5ccb4f288e331eb617d51f4fafb70522b5498c5236d83f9a39f10e18e5f2a1bb",
+      "touches.json": "45107a17369d2268335c37a2d0e6515463d2b725b82ae4b6fa2340e318a78eae",
+      "script.json": "29b26834a126b85f346afd398be73a34ed64581ca689d8c6a9decea25a8873e5",
+      "profile.android.json": "eb69c46ef439f90983df66b168e0f0b1d38e780a2f0e664406717e4c08fa29b8",
+      "../profile_badge/cut.mov": "6d6e7c8d09c050a9138106aa4b5bbeaf6297a91dbc6fafefe662025631cff736"
+    },
+    "contacts": [
+      {
+        "t": 0.534,
+        "x": 45,
+        "y": 146,
+        "kind": "tap"
+      },
+      {
+        "t": 2.533,
+        "x": 56,
+        "y": 542.7,
+        "kind": "tap"
+      },
+      {
+        "t": 5.1,
+        "x": 33,
+        "y": 396,
+        "kind": "tap"
+      }
+    ]
+  },
+  "Android/profile_badge": {
+    "client": "v8a",
+    "clientSHA256": "47c7729f799219354108dd33fb17fb41bd6e53c772dfbae8f02a8337b1a8ba52",
+    "frames": 300,
+    "region": "top",
+    "sha256": "ca7a7a1426441b7a8272fb2e8aa79b3b169ec19359d283dae2439d0d44220f07",
+    "sources": {
+      "cut.mov": "6d6e7c8d09c050a9138106aa4b5bbeaf6297a91dbc6fafefe662025631cff736",
+      "raw.webm": "7a596bafe3447b555422526758f1de21fea5596fd342c6e7613c55dfa2ef17cd",
+      "picks.json": "dd53f9b25915bdcda51d0ac8356543317c71dba04857512e5182aa15fbea62df",
+      "touches.json": "8feedc72bfeb5b4d84f2f69acf54826863644035cc48d4a9ae732a3001158f74",
+      "script.json": "6aee41647fb802fc30a821743c0901a1a0eedfa6cc51e5932c3ab02d8f7cb63e",
+      "profile.android.json": "5cb405c9a9493adcf2f83b45a9423f4bf6ce1c627cb9d1a7cb8553d72f9af9f0",
+      "../badge-alternate/cut.mov": "455c068965a0c2a96e48af0852d11c36422960854e2cf7250db0b6ffe924705e",
+      "../badge-alternate/raw.webm": "c33af29f9c14f0df8d517b7f018e07e0a071a714618436087a769a89089096d0",
+      "../badge-alternate/picks.json": "6713417f1bcce6fcef2e9454494a7427f0b12b6e3c79d8db82a89530ae53450d"
+    },
+    "contacts": [
+      {
+        "t": 1.448,
+        "x": 29,
+        "y": 80,
+        "kind": "tap"
+      },
+      {
+        "t": 3.11,
+        "x": 157,
+        "y": 367,
+        "kind": "tap"
+      }
+    ]
+  },
+  "iOS/ai_compose": {
+    "client": "b35",
+    "clientSHA256": "66a9ccabb36d7c343a47fa19acbe834bac6641cf8340e605d3356218c0cbc86a",
+    "frames": 1080,
+    "region": "top",
+    "sha256": "54f0510dca8975165f35b2a80dc124491a47dbf23f47ead59d3f2657fc6cd2fa",
+    "sources": {
+      "source/take.raw.mp4": "819a4f3c764c1936da859e7e9ab8f5045d7172b3b631b4231a978f5dbc02bd96",
+      "source/take.json": "ee9714bdf1911707cdbcfe9b1dbc8d14b00401386137ca17d2d7968ca35d4cb7",
+      "slots.json": "ef205431683fdf084c625193f735fd0bce3f346c97bd589072d84d8204f93f8f",
+      "current-taps.json": "81dec925eaa3e1b7a6a212b88e3f4d1e033eefcf0b2e0f0e920686d8462e154b",
+      "script.json": "d8ecc379b23072c140cc58af6f29d2db716ea5ed11904a10b751f0573529e1ea"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 2.95,
+        "x": 28,
+        "y": 535
+      },
+      {
+        "kind": "tap",
+        "t": 4.05,
+        "x": 116.3,
+        "y": 360.5
+      },
+      {
+        "kind": "tap",
+        "t": 6.166666666666667,
+        "x": 335,
+        "y": 432
+      },
+      {
+        "kind": "tap",
+        "t": 7.383333333333334,
+        "x": 360,
+        "y": 561
+      },
+      {
+        "kind": "tap",
+        "t": 10.616666666666667,
+        "x": 28,
+        "y": 535
+      },
+      {
+        "kind": "tap",
+        "t": 11.85,
+        "x": 321.7,
+        "y": 252
+      },
+      {
+        "kind": "tap",
+        "t": 14.933333333333334,
+        "x": 360,
+        "y": 561
+      }
+    ]
+  },
+  "iOS/animated_emoji": {
+    "client": "b19",
+    "clientSHA256": "cef6be201e52458c0ec407bcd5ac7239ed4ceace6be4dbf0a60ada96283ce20a",
+    "frames": 450,
+    "region": "bottom",
+    "sha256": "ec21bbeddc682a5071708cc519f94c7099221c2b6b60b7ff4daaf1b38c104cdc",
+    "sources": {
+      "source/take.raw.mp4": "bdfab4a789e9464e86bf742a87b3d8d9bca193af15d2d7d5199502a0f44266cb",
+      "source/take.json": "91698e0876f466d91702ae01b0ccf4cbecb427eda121def6177512a107d92302",
+      "slots.json": "486769fe8dca07af8e7b9a57f67a1f510b41a79ac11c9a11935ab1840b147a04",
+      "current-taps.json": "46bb546f9d7d81d492106ce7d4abfff3959052637e3d6e1fdbbb0ac99225d4d5",
+      "script.json": "b965bbfd2751af6e4f90d0adb08dc0ff5112fc2f3397742c991b72997dae14ad"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 2.316666666666667,
+        "x": 328,
+        "y": 545
+      },
+      {
+        "kind": "tap",
+        "t": 2.966666666666667,
+        "x": 27,
+        "y": 632
+      },
+      {
+        "kind": "tap",
+        "t": 3.85,
+        "x": 134,
+        "y": 564
+      },
+      {
+        "kind": "tap",
+        "t": 4.9,
+        "x": 374.7,
+        "y": 689
+      },
+      {
+        "kind": "tap",
+        "t": 5.683333333333334,
+        "x": 371,
+        "y": 511
+      }
+    ]
+  },
+  "iOS/animated_userpics": {
+    "client": "b25",
+    "clientSHA256": "0366bd03892f7340ae344705d2b1fe20738ad54ab5ac759fccbb715c4985b085",
+    "frames": 480,
+    "region": "top",
+    "sha256": "2e5a74132c96f8994235d1d6285f9a4ba86b4c03e3d72490091632553e7b52a4",
+    "passes": {
+      "ap2": {
+        "first": 234,
+        "last": 479,
+        "sha256": "0b02504b43f14ac3feb7e332f1e423080b37f543587493308244e38fbbf7ac93"
+      },
+      "ap3": {
+        "first": 0,
+        "last": 184,
+        "sha256": "d9dd3987ac40243e28538f81ee7ca6c69bceda55cf5effe7269bc15e282f759e"
+      },
+      "ap7": {
+        "first": 185,
+        "last": 233,
+        "sha256": "d5e57c9087bea69b5b5395770b58af6d6047a749e1b65961542095143c489a09"
+      },
+      "ap9": {
+        "first": 447,
+        "last": 465,
+        "sha256": "0420fad147db37adfab9a82e69ace02f56b48ecd901c208fd84ca2f8714cac23",
+        "client": "b28",
+        "clientSHA256": "66cb0d5a9b7162117caddbb008b74164842a5a872616d9ea3305ba51f6516792",
+        "region": "navigation"
+      }
+    },
+    "sources": {
+      "source/take.raw.mp4": "d9dd3987ac40243e28538f81ee7ca6c69bceda55cf5effe7269bc15e282f759e",
+      "source/take.json": "c21c9392d3bb86098080e5ea97f26be9fb0e44b7a04f479e6e3b261e8f0e2ed9",
+      "slots.json": "4ba9cd753a4531a518213a80a958698f15128deaacc44f9f899cfa9a3367e046",
+      "current-taps.json": "327b26313b46293e05d0b2697051e31e595e79e02e82db03f04d2eb013c4d143",
+      "script.json": "a30487462ee9bda4b19cc4f0a132282d6bc6e92eff096ca9acaff04759e6cdc1",
+      "portrait.json": "3e4b00e52c371fcca0ccc64c392de37e1418ff0302a223f4d217a31e708dee02",
+      "passes/ap2/source/take.raw.mp4": "0b02504b43f14ac3feb7e332f1e423080b37f543587493308244e38fbbf7ac93",
+      "passes/ap2/slots.json": "b152371b645e2acbb2e155d35e1b41bc5d01153658391c3d3610881271f1a111",
+      "passes/ap3/source/take.raw.mp4": "d9dd3987ac40243e28538f81ee7ca6c69bceda55cf5effe7269bc15e282f759e",
+      "passes/ap3/slots.json": "15db782706f7cc7677e06de4e2083f2c95df761966251a1c14a8ae2f8c5ced91",
+      "passes/ap7/source/take.raw.mp4": "d5e57c9087bea69b5b5395770b58af6d6047a749e1b65961542095143c489a09",
+      "passes/ap7/slots.json": "a7b71e22938fdbbb2a0c757fd9cd22c30ba202efecaffca5670f1082e1b2a6d0",
+      "passes/ap9/source/take.raw.mp4": "0420fad147db37adfab9a82e69ace02f56b48ecd901c208fd84ca2f8714cac23",
+      "passes/ap9/slots.json": "d3575990b29943e613dd8f693c958aa974cde8253005bc207ea537e207d8c855"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 1.9333333333333333,
+        "x": 126.0,
+        "y": 342.0
+      },
+      {
+        "kind": "tap",
+        "t": 3.8666666666666667,
+        "x": 357.0,
+        "y": 87.5
+      }
+    ]
+  },
+  "iOS/away_message": {
+    "client": "b20",
+    "clientSHA256": "cef6be201e52458c0ec407bcd5ac7239ed4ceace6be4dbf0a60ada96283ce20a",
+    "frames": 270,
+    "region": "top",
+    "sha256": "616af7fc130a8bf10f189717c5d4d3e81fd84f44e41767045ba804e12623ce81",
+    "sources": {
+      "source/take.raw.mp4": "90e05602eb7a1ec6e2e8a2b963e7603f1723f014557b9843fdd1233f8a022fd3",
+      "source/take.json": "d7facc909d71057b8d3aabfa9cf5d2280f39a50892fd920fe1ccad022d097ba6",
+      "slots.json": "57cab90e3a27cc729453b8e147efee64f9b43635e17c0f622639b3157ac36c16",
+      "current-taps.json": "c951e1df48203596f60187d3079a159cc0e977b738ed0a85352f650cac69f75b",
+      "script.json": "b1259b21cf542e7efeb6273cc3b9caf2e55741b57dfe5a1e32866e7e7bc68d21"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.45,
+        "x": 201,
+        "y": 575
+      },
+      {
+        "kind": "tap",
+        "t": 1.4666666666666666,
+        "x": 371,
+        "y": 575
+      }
+    ]
+  },
+  "iOS/business_hours": {
+    "client": "b20",
+    "clientSHA256": "cef6be201e52458c0ec407bcd5ac7239ed4ceace6be4dbf0a60ada96283ce20a",
+    "frames": 210,
+    "region": "top",
+    "sha256": "c6f12663ca550cdcedb76019ed22ce73daa1e5793c41199782e338eac0504398",
+    "sources": {
+      "source/take.raw.mp4": "9350f9a43b95e486ab5ad3002aa978ae0848cb4a0bad2bb08a33ba65637ec3d2",
+      "source/take.json": "73eb2e4417058f297bfbee0ae90c62249b20a563ced287402cb4bb6f1ab64362",
+      "slots.json": "b114e99c9adf133fe93024045c1d7ef43207c98311fa0a883ca4d2d172e9a4de",
+      "current-taps.json": "0afdc3a050d0cdb4c58c410a99882ab8b3797eac55082f26484b27357fa48a18",
+      "script.json": "5d652ac86fc6c5d69d43765490be1f2d8581bf06212295aba0c20a6d4aded920"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.48333333333333334,
+        "x": 364,
+        "y": 277
+      },
+      {
+        "kind": "tap",
+        "t": 2.466666666666667,
+        "x": 364,
+        "y": 277
+      }
+    ]
+  },
+  "iOS/business_location": {
+    "client": "b20",
+    "clientSHA256": "cef6be201e52458c0ec407bcd5ac7239ed4ceace6be4dbf0a60ada96283ce20a",
+    "frames": 210,
+    "region": "top",
+    "sha256": "35848d1774f1fa348426ed264f182684cdaadab6fdb62e2cff0c514066cd1750",
+    "sources": {
+      "source/take.raw.mp4": "1e6311ebdb94042817c551914cba841da8ec82e8552e205f4f54cc00d871d1ec",
+      "source/take.json": "00405e26e78a283142d1d3f88e460d6567a0fc97aed66db42237476c0c48190c",
+      "slots.json": "d41c6c207de70c6f6b33bd4341a0cc011d16062908c6dafc5ca3fda2314fbc4c",
+      "current-taps.json": "32fab390537bcb40055979157ee9025e00af23f14dbaad576df13d1c2cd23dec",
+      "script.json": "baae9e5b25e0c1fa845776c328e4ec8e272ef159a94a798037c15ea5de199bad"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.4166666666666667,
+        "x": 342,
+        "y": 342
+      },
+      {
+        "kind": "tap",
+        "t": 2.4833333333333334,
+        "x": 38,
+        "y": 82
+      }
+    ]
+  },
+  "iOS/emoji_status": {
+    "client": "b21",
+    "clientSHA256": "338e904a85437f883a7ce1b7a4975540866a69f9ed3f8b1d3fbf71d1bedb8499",
+    "frames": 1170,
+    "region": "top",
+    "sha256": "e1c53d26b2cce7bab1bff5ffd388f39308af4044fd0b0f0a68c9c3b378f94fb6",
+    "sources": {
+      "source/take.raw.mp4": "1bb757de7fe84779bdc9bb6a5fbc269b8d68c76da425098e64d31d20ba4bfb09",
+      "source/take.json": "fb6156b9fc696408030a6d5638a69a65ecc6156432472ffdca3760ed8b9492f4",
+      "slots.json": "43d5c03334b378ee347f561ff4ec58a30ae36246db2d0777bd1b156165da1972",
+      "current-taps.json": "04b642c472d5fc60c8f1609ee5c101d6eaf1b18338aa23b1b95b5bd86910f062",
+      "script.json": "6be49df4c0daba01aa79bfff1f6b145ed9b7184cc17a424303c6207202e74f72"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.983,
+        "x": 201,
+        "y": 311
+      },
+      {
+        "kind": "tap",
+        "t": 2.016,
+        "x": 86.7,
+        "y": 409
+      },
+      {
+        "kind": "tap",
+        "t": 3.849,
+        "x": 260.3,
+        "y": 201
+      },
+      {
+        "hold": 0.585,
+        "kind": "press",
+        "t": 6.966,
+        "x": 269.3,
+        "y": 386
+      },
+      {
+        "kind": "tap",
+        "t": 8.383,
+        "x": 201,
+        "y": 473
+      },
+      {
+        "kind": "tap",
+        "t": 14.649,
+        "x": 354,
+        "y": 143
+      }
+    ]
+  },
+  "iOS/faster_download": {
+    "client": "b36",
+    "clientSHA256": "03797355240e8654cb6a1de8a9f71ebaa63b8a0715c305423ea03fdddf86e5e2",
+    "frames": 540,
+    "region": "top",
+    "sha256": "d1291e6a41bd8aef32300e07c4c186ff21b7db3c18059ca4b0d638fec1884883",
+    "sources": {
+      "source/take.raw.mp4": "a572653976716c369e75923de7ae4fb8ab5a6165ef3d997e9163c1cc2eea1770",
+      "source/take.json": "c30c87a27182cf9ae1fecbf68c836d4bf5267cea47dadda299374183f14bd100",
+      "slots.json": "2692afff3051922c51bbb4a0559b4650142f42e4ac72ee45cdc65cafaf9405d3",
+      "current-taps.json": "e9565f6ac480d8d014e219b9d9697cbf9ffb3daaca8c304706d8ab6f2e2f575b",
+      "script.json": "e2a1c849559e45cbdbd31bf4135c85f9f0c7c08eb83101236ae6a12889a801bd"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.6833333333333333,
+        "x": 43,
+        "y": 158
+      },
+      {
+        "kind": "tap",
+        "t": 2.7333333333333334,
+        "x": 54,
+        "y": 505.3
+      },
+      {
+        "kind": "tap",
+        "t": 5.116666666666666,
+        "x": 42,
+        "y": 392.3
+      }
+    ]
+  },
+  "iOS/gifts": {
+    "client": "b34",
+    "clientSHA256": "6b41b3f1211e0a13ac4843418e308a13e5728cad39b8e7f13ee6903009caacfe",
+    "frames": 1140,
+    "region": "top",
+    "sha256": "2c8cdf4195e3d8b07a9b94422b98b810f39343044eb042680ae51dc6ab4bd2dc",
+    "sources": {
+      "source/take.raw.mp4": "ecf11cf4f3fe9f6ea3b1165c585b9c3549b900b4e5fa2e568be073cab1d54c52",
+      "source/take.json": "88ce2335be6afefb5c2b5b5e5cc91fbb32ff8d7d552a7616b1bbc6c0cc43e4f8",
+      "slots.json": "bf9743b217c450c5d855791abc7e65dd7fb5dfc68f5178312e79089284907ada",
+      "current-taps.json": "59c3326f4d2e977f4d538857b54a0ebb507a25c7ffb0b3c70490a2c6299621dd",
+      "script.json": "60d9a01ea1e79a766c227aac9597386aaff8a8d68db7178369593dce1fdf69ed"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 2.05,
+        "x": 201,
+        "y": 498.5
+      },
+      {
+        "kind": "tap",
+        "t": 2.966666666666667,
+        "x": 201,
+        "y": 561
+      },
+      {
+        "kind": "tap",
+        "t": 4.016666666666667,
+        "x": 201,
+        "y": 561
+      },
+      {
+        "kind": "tap",
+        "t": 7.833333333333333,
+        "x": 201,
+        "y": 561
+      },
+      {
+        "kind": "tap",
+        "t": 9.433333333333334,
+        "x": 317,
+        "y": 478
+      },
+      {
+        "kind": "tap",
+        "t": 10.433333333333334,
+        "x": 201,
+        "y": 478
+      },
+      {
+        "kind": "tap",
+        "t": 12.283333333333333,
+        "x": 263.5,
+        "y": 197
+      },
+      {
+        "kind": "tap",
+        "t": 13.766666666666667,
+        "x": 346.5,
+        "y": 197
+      }
+    ]
+  },
+  "iOS/greeting_message": {
+    "client": "b20",
+    "clientSHA256": "cef6be201e52458c0ec407bcd5ac7239ed4ceace6be4dbf0a60ada96283ce20a",
+    "frames": 270,
+    "region": "top",
+    "sha256": "46311a0f43b06a0482824a65852bab7f0ae031880b8501c31139a9e72f7e555d",
+    "sources": {
+      "source/take.raw.mp4": "5a91a914ab260b59e9c0b4b4cab8657a3729c5a448e857e8c99952799979039f",
+      "source/take.json": "3d49fc12d96092c7c6ce7d220e1044887303b6a454082675e0d583c8412c32c2",
+      "slots.json": "7b10d52ce376e1714c8364c1c3784723c94156c3a814a26213c83c9bce63ed7a",
+      "current-taps.json": "ecf8f3dd434010663669e6e6062ea318a3f4af92d36acb90b6d110fa5d1311f2",
+      "script.json": "4c7b51b924ed7c3320da2bb9c603cc04f5f650a833648048c84284c6599fa7d6"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.4666666666666667,
+        "x": 201,
+        "y": 575
+      },
+      {
+        "kind": "tap",
+        "t": 1.4666666666666666,
+        "x": 371,
+        "y": 575
+      }
+    ]
+  },
+  "iOS/infinite_reactions": {
+    "client": "b35",
+    "clientSHA256": "66a9ccabb36d7c343a47fa19acbe834bac6641cf8340e605d3356218c0cbc86a",
+    "frames": 1020,
+    "region": "top",
+    "sha256": "b71326a995fb77362dc26341a207cbda082fa83ad2562aca239fc72789408fad",
+    "sources": {
+      "source/take.raw.mp4": "5aa16d746e05a63056c5206a6a9bd6576dbad156d37aec878100adfed364e89a",
+      "source/take.json": "9c4f2754d12df2345afa4c368c3d58905d25fa4ec842a508e246ad4b0933f013",
+      "slots.json": "1d04ea3c3c6ebf83ea6c53532aff62fd287b2438bb438c9dd1fe943f3b205cbc",
+      "current-taps.json": "a3702f0a9e4f76f3d9cb9abacb1c538ca0009620757e6b465faac69dfa72174f",
+      "script.json": "9a883ba3093b12123c9041b40ab211b8aca68ca857849767142512b42f1dc0d2"
+    },
+    "contacts": [
+      {
+        "hold": 0.53,
+        "kind": "press",
+        "t": 0.584,
+        "x": 168.2,
+        "y": 266.7
+      },
+      {
+        "kind": "tap",
+        "t": 2,
+        "x": 349,
+        "y": 209.7
+      },
+      {
+        "kind": "tap",
+        "t": 5.6,
+        "x": 173,
+        "y": 229
+      },
+      {
+        "hold": 0.47,
+        "kind": "press",
+        "t": 8.25,
+        "x": 189.5,
+        "y": 260.2
+      },
+      {
+        "kind": "drag",
+        "t": 9.65,
+        "duration": 0.445,
+        "x": 349.0,
+        "y": 107.0,
+        "to": [
+          332.0,
+          224.0
+        ],
+        "easing": "easeInOut"
+      },
+      {
+        "hold": 0.97,
+        "kind": "press",
+        "t": 12,
+        "x": 349,
+        "y": 278
+      }
+    ]
+  },
+  "iOS/peer_colors": {
+    "client": "b35",
+    "clientSHA256": "66a9ccabb36d7c343a47fa19acbe834bac6641cf8340e605d3356218c0cbc86a",
+    "frames": 420,
+    "region": "top",
+    "sha256": "04b5da9450d901a4b0d468f7dc9144fc140d495230b4561567ef2b53abd8601a",
+    "sources": {
+      "source/take.raw.mp4": "c0984a88c2b84c4da46016c5f5313fb96c5ac9550852b54801fc1e48425b0eca",
+      "source/take.json": "951ef135f1c2a22e2cec7f60ce2c1aa293c6abb6984f8b08f6154ba116575630",
+      "slots.json": "0b947e5f3ebf278948801e004fa302df55df5576189dc3cbae9bb17d8ff9cf32",
+      "current-taps.json": "8c9de9549f7fe1ff953b6b0e79338af47c67d0d1a66bb870c07e36b829268ca9",
+      "script.json": "ad828d8ec22b53300aa3e6a81c215e2dea13f097823958e4fa6ae62ee5ffbf7d"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 1.134,
+        "x": 201,
+        "y": 499.5
+      },
+      {
+        "kind": "tap",
+        "t": 1.934,
+        "x": 63.5,
+        "y": 545.5
+      },
+      {
+        "kind": "tap",
+        "t": 2.734,
+        "x": 246.8,
+        "y": 545.5
+      },
+      {
+        "kind": "tap",
+        "t": 4.034,
+        "x": 181,
+        "y": 520
+      },
+      {
+        "kind": "tap",
+        "t": 4.933,
+        "x": 221,
+        "y": 562
+      },
+      {
+        "kind": "tap",
+        "t": 5.85,
+        "x": 261,
+        "y": 562
+      }
+    ]
+  },
+  "iOS/profile_badge": {
+    "client": "b23",
+    "clientSHA256": "0a26487ba099fe3e29993459bcd8eb30285ac539ee910cff50cd58cdd52044f9",
+    "frames": 300,
+    "region": "top",
+    "sha256": "dd6719e50e64a376eed835e8b711fc694f3d7e02ef3c0f5f2683126259d8ef6a",
+    "sources": {
+      "source/take.raw.mp4": "5f6403c35bd6517790e6d914e93d6bb7de8cf0b971c1228f2eccce96f0eb920d",
+      "source/take.json": "73ac261069b9912f94e5f2eab67fbac2356d131f5728528393a6a4bca4ecb6a8",
+      "slots.json": "3c1a738614e0527a7fb4e273849643614fd27c0f9c307e2ae3e8d7685ff4c72d",
+      "current-taps.json": "0d9c90c9f097931c00ee68c204f757a41f31e9793df270acf27932c967fc5770",
+      "script.json": "bbd686395428c2c9dcf0a183d9e0ffd346f37f94bbe9d7b405aefd551c6bd31b"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.43333333333333335,
+        "x": 34.0,
+        "y": 86.0
+      },
+      {
+        "kind": "tap",
+        "t": 2.5,
+        "x": 157.0,
+        "y": 339.0
+      }
+    ]
+  },
+  "iOS/saved_tags": {
+    "client": "b35",
+    "clientSHA256": "66a9ccabb36d7c343a47fa19acbe834bac6641cf8340e605d3356218c0cbc86a",
+    "frames": 601,
+    "region": "top",
+    "sha256": "358c663dcb9809f0c438707f68cf4c3cafe91e74f81d24ebacd6ba687ec1cc1c",
+    "sources": {
+      "source/take.raw.mp4": "b7daefbb25e7f96ed42e5b81833b90d4f0d6ce05a55d6cb0b2f54e246ccd4da7",
+      "source/take.json": "ff68f0fe715a9a2c20e47bd29c28389e416829fa806e5a87761f04eccff71395",
+      "slots.json": "4eeed718a50702da2d84cb8c28fff7ee12f48f9a06bcfdb0acd1da5c52ca93d8",
+      "current-taps.json": "00574c24e9e9f887866f9873c5d60719fa1923105f1aaff671e1c9b033a3840c",
+      "script.json": "c5989a6801e87fa770290fc2cdac3839a3518446b732193c9c065ce3e9b49f2e"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 0.9666666666666667,
+        "x": 201,
+        "y": 213
+      },
+      {
+        "hold": 0.4,
+        "kind": "press",
+        "t": 1.65,
+        "x": 233,
+        "y": 560.7
+      },
+      {
+        "kind": "tap",
+        "t": 3.433333333333333,
+        "x": 229,
+        "y": 196
+      },
+      {
+        "kind": "tap",
+        "t": 4.316666666666666,
+        "x": 364,
+        "y": 86
+      },
+      {
+        "kind": "tap",
+        "t": 6.45,
+        "x": 213,
+        "y": 138
+      },
+      {
+        "kind": "tap",
+        "t": 7.95,
+        "x": 213,
+        "y": 138
+      }
+    ]
+  },
+  "iOS/voice_to_text": {
+    "client": "b36",
+    "clientSHA256": "03797355240e8654cb6a1de8a9f71ebaa63b8a0715c305423ea03fdddf86e5e2",
+    "frames": 660,
+    "region": "top",
+    "sha256": "ec6775979617872e424b8ee2c8fef6cf47de7564aef4e1dd0f2c17495f85ece4",
+    "sources": {
+      "source/take.raw.mp4": "c0638093fafe4dd3352051df9d65386d367344bef4193182e1e07f282cb08369",
+      "source/take.json": "b9fe490d218f253c01e7df08172fbead2cccb2400fca81f52f9e841ec94fd6c0",
+      "slots.json": "bb06da5d029bdc22666980c0da673c2513d6429bfa3098b5e46d0e7ef0119c22",
+      "current-taps.json": "25c9269f1fa7aeaafc72057d15c206e4199b6af58342504523af9e8cfef74063",
+      "script.json": "dee752b88d916939cd9b6cf49f10cde40b8fefd2f71a33d22f97ce1feae2d725",
+      "timer/slots.json": "b68dd53174affeff579e258ef25fa01a89bd57fed43543b99d124eeb49af3e69",
+      "timer/script.json": "866a148ac9c8e70a5e25734e2cb740324a50e436417c8220aa05d6d9f7178450",
+      "timer/source/take.raw.mp4": "c452dc4ccaeae73119304a8acead35c10dce0ca87b47bec8b835024fdf3d8094",
+      "timer/source/take.json": "1d6297f3f723e19d930e998699a2c2a804158ad9f506cda61129af279c26bad7",
+      "timer/source/autopilot.log": "adadfd8de4eb349cd48bcc9469b1ec859d8e0768fff45e1b248d590aba110a86"
+    },
+    "contacts": [
+      {
+        "kind": "tap",
+        "t": 2.3666666666666667,
+        "x": 274,
+        "y": 493.7
+      },
+      {
+        "kind": "tap",
+        "t": 4.566666666666666,
+        "x": 235,
+        "y": 525.7
+      },
+      {
+        "hold": 1.5,
+        "kind": "press",
+        "t": 5.0,
+        "x": 374,
+        "y": 575
+      },
+      {
+        "kind": "tap",
+        "t": 7.25,
+        "x": 369,
+        "y": 493.7
+      }
+    ]
+  }
+}

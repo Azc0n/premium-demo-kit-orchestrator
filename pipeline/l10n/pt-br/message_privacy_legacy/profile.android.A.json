@@ -1,0 +1,46 @@
+{
+  "appLanguage": "pt_BR",
+  "script": "script.android.A.json",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "settings",
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "888 0600 6659",
+    "avatarPath": "assets/stealth-duck.jpg",
+    "premium": true,
+    "emojiStatus": "duck-graduate"
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "privacy": {
+    "lastSeen": "nobody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false
+  },
+  "contacts": [],
+  "starsPaidMessagesAvailable": false,
+  "languageFile": "lang.xml"
+}

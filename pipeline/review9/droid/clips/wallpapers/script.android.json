@@ -1,0 +1,259 @@
+{
+  "feature": "wallpapers",
+  "region": "top",
+  "duration": 14.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Alicia"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "stableMaxPixels": 450000,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "listClipBottom": 550,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 146,
+        "skipStickers": true
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 112,
+        "rate": 1.0356731875719218
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "wallpaperMark",
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "preloadGallery",
+      "hidden": true
+    },
+    {
+      "t": 0.7,
+      "action": "tap",
+      "target": "nav.button:@AccDescrMoreOptions"
+    },
+    {
+      "t": 1.57,
+      "action": "tap",
+      "target": "contextMenu.item:@SetWallpapers"
+    },
+    {
+      "t": 2.33,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💜"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.5,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💎"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.62,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🎄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.8,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "⛄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.1,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🐥"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.55,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🏠"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.02,
+      "action": "tap",
+      "target": "sheet.button:@ChooseBackgroundFromGallery"
+    },
+    {
+      "t": 4.68,
+      "action": "tap",
+      "target": "sheet.asset:5"
+    },
+    {
+      "t": 5.68,
+      "action": "tap",
+      "target": "preview.dayNight"
+    },
+    {
+      "t": 6.3,
+      "action": "drag",
+      "from": "preview.dimming:0.2",
+      "to": "preview.dimming:0.6",
+      "duration": 0.83
+    },
+    {
+      "t": 7.28,
+      "action": "drag",
+      "from": "preview.dimming:0.6",
+      "to": "preview.dimming:0.2",
+      "duration": 0.6
+    },
+    {
+      "t": 8.1,
+      "action": "command",
+      "name": "unlockApply",
+      "params": {
+        "shackleMs": 100,
+        "dustAtMs": 433,
+        "dustMs": 467,
+        "slideAtMs": 533,
+        "slideMs": 367
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.02,
+      "action": "tap",
+      "target": "preview.applyForBoth",
+      "warmup": false
+    },
+    {
+      "t": 11.52,
+      "action": "command",
+      "name": "deliverIncomingMessage",
+      "params": {
+        "peer": "Alicia",
+        "text": "❤️‍🔥",
+        "banner": false
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.85,
+      "action": "command",
+      "name": "playMessageEffect",
+      "params": {
+        "message": "lastIncomingEmoji"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 13.65,
+      "action": "command",
+      "name": "fadeEmojiEffects",
+      "params": {
+        "ms": 300
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.017,
+      "action": "command",
+      "name": "wallpaperScrollBack",
+      "params": {
+        "duration": 0.367
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.067,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 151,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.183,
+      "action": "command",
+      "name": "resetWallpaperChat",
+      "params": {
+        "peer": "Alicia",
+        "fadeMs": 250
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.417,
+      "action": "command",
+      "name": "deleteSent",
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 14.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.5,
+      "action": "end"
+    }
+  ],
+  "sheetTopDp": 114
+}

@@ -1,0 +1,122 @@
+{
+ "appLanguage": "en",
+ "script": "script.C.json",
+ "theme": {
+  "base": "Blue"
+ },
+ "liquidGlass": true,
+ "performanceClass": "high",
+ "capture": {
+  "timeScale": 5
+ },
+ "clock": {
+  "date": "2026-11-03",
+  "time": "10:30 PM"
+ },
+ "network": {
+  "mode": "fast"
+ },
+ "me": {
+  "kind": "user",
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "username": "marcorossi",
+  "phone": "393331234567",
+  "premium": false,
+  "emoji": "🎬",
+  "starsBalance": 9500
+ },
+ "contacts": [
+  {
+   "kind": "user",
+   "firstName": "Alice",
+   "username": "alice",
+   "contact": false,
+   "premium": true,
+   "isOnline": true,
+   "avatarPath": "assets/avatars/alice.jpg",
+   "requiresPremium": true,
+   "chargesStars": 0,
+   "messages": []
+  },
+  {
+   "kind": "user",
+   "firstName": "Little",
+   "lastName": "Sister",
+   "avatarPath": "assets/avatars/little-sister.jpg",
+   "lastSeen": "recently",
+   "unread": 3,
+   "messages": [
+    {
+     "incoming": true,
+     "time": "9:38 PM",
+     "text": "Are you coming for dinner?"
+    },
+    {
+     "incoming": true,
+     "time": "9:38 PM",
+     "text": "Mom is asking"
+    },
+    {
+     "incoming": true,
+     "time": "9:38 PM",
+     "text": "Hello??"
+    }
+   ]
+  },
+  {
+   "kind": "user",
+   "firstName": "Penelope",
+   "avatarPath": "assets/avatars/penelope.jpg",
+   "lastSeen": "recently",
+   "unread": 4,
+   "messages": [
+    {
+     "incoming": true,
+     "time": "9:36 PM",
+     "text": "Look at these oranges"
+    },
+    {
+     "incoming": true,
+     "time": "9:36 PM",
+     "text": "Fresh from the market"
+    },
+    {
+     "incoming": true,
+     "time": "9:36 PM",
+     "text": "I'll bring some tomorrow"
+    },
+    {
+     "incoming": true,
+     "time": "9:36 PM",
+     "text": "Deal?"
+    }
+   ]
+  }
+ ],
+ "dialogOrder": [
+  "Alice",
+  "Little Sister",
+  "Penelope"
+ ],
+ "_comment": "message_privacy, take C (the SENDER: Marco, not Premium, 9500 Stars) in Alice's chat: Alice requires Premium at start (the lock card), the script's setRequirement switches her to 100 Stars a message (hidden behind the settings face); the paid sends go out at once (paidMessagesNoUndo) and the script confirms them; Alice's replies are the arrivals. STAND-INS: avatars (App Store cast), the kiss sticker (Crocosaurus 😘 for the husky), default background.",
+ "paidMessagesNoUndo": true,
+ "arrivals": [
+  {
+   "peer": "Alice",
+   "text": "Thanks so much"
+  },
+  {
+   "peer": "Alice",
+   "media": {
+    "type": "sticker",
+    "path": "assets/kiss-sticker.tgs",
+    "emoji": "😘"
+   }
+  },
+  {
+   "peer": "Alice",
+   "text": "This summer, I promise!"
+  }
+ ]
+}

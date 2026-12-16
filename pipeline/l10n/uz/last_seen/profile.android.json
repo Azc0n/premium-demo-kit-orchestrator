@@ -1,0 +1,136 @@
+{
+  "appLanguage": "uz",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "settings",
+  "chat": {
+    "usefulHeight": 1900
+  },
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "888 0600 6659",
+    "avatarPath": "assets/stealth-duck.jpg",
+    "premium": true,
+    "emojiStatus": "duck-graduate"
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs",
+    "owl-book": "assets/owl-book.tgs"
+  },
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false
+  },
+  "reactions": [
+    {
+      "emoji": "👍",
+      "pack": "reactions/👍 Thumbs Up (@krosspodnos)"
+    },
+    {
+      "emoji": "👎",
+      "pack": "reactions/👎 Thumbs Down (@krosspodnos)"
+    },
+    {
+      "emoji": "❤",
+      "pack": "reactions/❤️ Red Heart (@DolkaSan)"
+    },
+    {
+      "emoji": "🌭",
+      "pack": "reactions/🌭 Hot Dog (@Aleks_Shy)"
+    },
+    {
+      "emoji": "🐳",
+      "pack": "reactions/🐳 Whale (@DolkaSan)"
+    },
+    {
+      "emoji": "💩",
+      "pack": "reactions/💩 Pile of Poo (@BoggartOwl)"
+    },
+    {
+      "emoji": "🤯",
+      "pack": "reactions/🤯 Exploding Head (@DolkaSan)"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "Rimdan 25 yoshli fotograf",
+      "lastSeen": "recentlyHidden",
+      "revealLastSeen": "9:41",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28",
+          "read": true,
+          "text": "[needs media] 👋 sticker",
+          "media": {
+            "type": "sticker",
+            "path": "assets/wave-hand.tgs",
+            "emoji": "👋"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30",
+          "read": true,
+          "text": "Maʼruza konspektlarimiz kerakmi?",
+          "readTime": "9:30:20"
+        },
+        {
+          "incoming": true,
+          "time": "9:31",
+          "read": true,
+          "text": "[needs media] YEP sticker",
+          "media": {
+            "type": "sticker",
+            "path": "assets/yep-puppy.tgs",
+            "emoji": "👍"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32",
+          "read": true,
+          "text": "Mana: harvard.edu/cs50/lecture-notes-2024",
+          "readTime": "9:32:30",
+          "media": {
+            "type": "webpage",
+            "url": "https://harvard.edu/cs50/lecture-notes-2024",
+            "displayUrl": "harvard.edu/cs50/lecture-notes-2024",
+            "siteName": "Harvard CS50",
+            "title": "LectureNotes.pdf",
+            "description": "7.6 MB",
+            "imagePath": "assets/lecture-notes-thumb.jpg"
+          }
+        }
+      ]
+    }
+  ],
+  "script": "script.json",
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,31 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/viewer-me.jpg",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Stealth Duck",
+      "lastName": "",
+      "phone": "",
+      "username": "stealthduck",
+      "contact": false,
+      "premium": true,
+      "emojiStatus": "duck-graduate",
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/stealth-duck.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": []
+    }
+  ]
+}

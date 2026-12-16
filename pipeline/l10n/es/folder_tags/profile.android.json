@@ -1,0 +1,293 @@
+{
+  "script": "script.json",
+  "appLanguage": "es",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true,
+    "emojiStatus": "cake",
+    "emojiStatusAlt": "🍰"
+  },
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "folderTags": true,
+  "hideFolderTabCounters": true,
+  "dialogTagsMaxVisible": 3,
+  "folders": [
+    {
+      "title": "Pedidos",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Envíos",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Opiniones",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Eventos",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Reclamo",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Mayoreo",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Peter Parker",
+    "Sister",
+    "Rob",
+    "Alicia",
+    "Patrick",
+    "Jessica",
+    "Emma",
+    "James",
+    "Penelope",
+    "Roberto",
+    "Halbert",
+    "Dwayne"
+  ],
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "¡Hola! ¿Mi pedido ya va en camino?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "La entrega llega en 5 minutos."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "¡Hola!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "¿Puedo pedir un pastel personalizado?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "¡Me encantó el diseño del pastel!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "¿Tienen opciones sin gluten?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "¡Sí, tenemos pan sin gluten disponible!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Faltan más opciones veganas, por favor."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Tu pastel está listo para recoger."
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Genial, recibido."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "lastSeen": "recently",
+      "avatarPath": "avatars/white.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 AM",
+          "text": "¡Nos vemos el viernes en la degustación!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35 AM",
+          "text": "¿Hacen pastel de bodas para 80?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34 AM",
+          "text": "Gracias, las galletas estaban deliciosas."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33 AM",
+          "text": "¿Ya tienen pan de masa madre?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32 AM",
+          "text": "Excelente servicio, como siempre."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31 AM",
+          "text": "¿Hacen envíos los domingos?"
+        }
+      ]
+    }
+  ],
+  "loopEmojiStatus": true,
+  "languageFile": "lang.xml"
+}

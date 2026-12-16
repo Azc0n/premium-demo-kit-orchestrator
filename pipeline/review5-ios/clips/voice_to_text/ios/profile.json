@@ -1,0 +1,109 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "accentColor": "purple",
+  "avatarPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "contacts": [
+    {
+      "firstName": "Lane",
+      "lastName": "Mccarthy",
+      "username": "lane",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "text": "Oh my god, look at this selection of hot sauces!",
+          "time": "9:40:30 PM",
+          "media": {
+            "type": "photo",
+            "path": "@PROJECT@/pipeline/clips/voice_to_text/assets/sauce-shop.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:40 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/voice_to_text/assets/transcribe.tgs",
+            "emoji": "🥳"
+          }
+        }
+      ],
+      "avatarPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/lane.jpg",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/bg4/Valentine.png"
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/roberto.jpg",
+      "lastSeen": "recently",
+      "contact": true,
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Are we still on for Friday?",
+          "time": "8:12 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Let me know!",
+          "time": "8:13 PM"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Lane Mccarthy",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "voice",
+        "path": "@PROJECT@/pipeline/clips/voice_to_text/assets/voice-6s.ogg",
+        "duration": 6,
+        "transcription": "Get some hot ones and something less spicy for my parents.",
+        "transcriptionDelay": 0.9
+      }
+    },
+    {
+      "peer": "Lane Mccarthy",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "round",
+        "path": "@PROJECT@/pipeline/clips/voice_to_text/assets/lane-video.mp4",
+        "thumbnailPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/lane-preview.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480,
+        "transcription": "Maybe a fiery cherry or a barbecue burner. I don't know actually, you're the expert on sauces.",
+        "transcriptionDelay": 0.385
+      }
+    }
+  ],
+  "voiceToText": {
+    "outgoingTranscription": "Is sweet sriracha ok?",
+    "outgoingDelay": 1.1,
+    "recordedDuration": 3
+  },
+  "reportDemo": {
+    "reactionPack": "assets/thumb-burst",
+    "reactions": [
+      "👍"
+    ]
+  },
+  "wallpaperPath": "@PROJECT@/pipeline/clips/voice_to_text/assets/bg4/Valentine.png"
+}

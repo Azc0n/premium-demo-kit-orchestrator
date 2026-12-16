@@ -1,0 +1,280 @@
+{
+  "appLanguage": "fr",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": false,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Penelope",
+    "Skye Simmons",
+    "Digital Nomads",
+    "Roberto",
+    "James",
+    "8Bit Times"
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:12 PM",
+          "text": "Table pour quatre à 14 h. Sois là."
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 21
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Skye",
+      "lastName": "Simmons",
+      "username": "skye",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/skye-avatar.jpg",
+      "avatarVideoPath": "assets/skye-avatar.mp4",
+      "profilePhotos": [
+        "assets/photo-1.jpg",
+        "assets/photo-2.jpg",
+        "assets/photo-3.jpg",
+        "assets/photo-4.jpg"
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "Oh trop mignonne ta vidéo de profil !"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Maintenant on me repère sûrement beaucoup plus vite parmi les autres chats"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Tu devrais animer ton profil aussi 😁"
+        }
+      ],
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#f8c8df",
+          "#e8a6d4",
+          "#fbe0ee",
+          "#f2b5dc"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      }
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:02 PM",
+          "text": "On se voit au spectacle samedi ?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:03 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/avocado.webp",
+            "emoji": "😅"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "11:20 AM",
+          "text": "Derniers tests de l’observatoire d’ondes gravitationnelles"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "assets/halbert.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "messages": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 2503,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "James",
+        "Roxanne",
+        "Jennie",
+        "Halbert",
+        "Roberto"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "James",
+          "time": "8:57 PM",
+          "text": "La rencontre de jeudi est toujours maintenue ?"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "time": "8:58 PM",
+          "text": "Qui apporte le projecteur ?"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "time": "8:59 PM",
+          "text": "Bonne question — j’essaie encore de caler le programme 🤔"
+        }
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "avatarPath": "assets/8bit-times.jpg",
+      "subscriberCount": 128400,
+      "muted": true,
+      "messages": [
+        {
+          "weekday": "Sun",
+          "time": "9:41 AM",
+          "text": "La soirée rétro commence dans 30 min 🕹️",
+          "views": 48200
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Travail",
+      "chats": [
+        "Penelope",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groupes",
+      "groups": true
+    },
+    {
+      "title": "Canaux",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "languageFile": "lang.xml"
+}

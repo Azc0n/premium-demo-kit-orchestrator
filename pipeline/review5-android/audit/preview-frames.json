@@ -1,0 +1,155 @@
+{
+  "effects": {
+    "sha256": "92aa605d5f7ff570c915b0bf4949f178887e8fa6804fc05fc5885ea88d66a38c",
+    "n": 1080,
+    "identical_seam": true,
+    "duplicates": [],
+    "seam_luma": 0.0,
+    "entry": [
+      0.0,
+      0.0,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "exit": [
+      0.06,
+      0.22,
+      0.02,
+      0.03,
+      6.6
+    ],
+    "peak": [
+      898,
+      24.07
+    ],
+    "isolated": [
+      [
+        61,
+        12.06
+      ]
+    ]
+  },
+  "faster_download": {
+    "sha256": "6a099518d90fd61ee2813359b69fe9094babd018c1100daf883aacadf28762c5",
+    "n": 540,
+    "identical_seam": true,
+    "duplicates": [],
+    "seam_luma": 0.0,
+    "entry": [
+      0.29,
+      0.3,
+      0.28,
+      0.24,
+      0.18
+    ],
+    "exit": [
+      0.39,
+      0.36,
+      0.34,
+      0.34,
+      0.47
+    ],
+    "peak": [
+      510,
+      57.67
+    ],
+    "isolated": []
+  },
+  "pm_noforwards": {
+    "sha256": "15114936189836e326df65208fe928d763f995718d64aa9cc460dfdc16386e98",
+    "n": 780,
+    "identical_seam": true,
+    "duplicates": [],
+    "seam_luma": 0.0,
+    "entry": [
+      2.0,
+      1.64,
+      1.69,
+      1.69,
+      1.19
+    ],
+    "exit": [
+      0.77,
+      0.69,
+      0.54,
+      0.49,
+      0.6
+    ],
+    "peak": [
+      630,
+      84.29
+    ],
+    "isolated": [
+      [
+        413,
+        12.94
+      ],
+      [
+        630,
+        84.29
+      ],
+      [
+        648,
+        9.2
+      ]
+    ]
+  },
+  "rich_formatting": {
+    "sha256": "7ba7202d0a8b35e629be546361184f2ff90d50a691378491c1226925b19e5f35",
+    "n": 840,
+    "identical_seam": true,
+    "duplicates": [],
+    "seam_luma": 0.0,
+    "entry": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "exit": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1
+    ],
+    "peak": [
+      339,
+      28.08
+    ],
+    "isolated": []
+  },
+  "todo": {
+    "sha256": "6b71d5a8d2aded2b278d402aff019c0211e08ff6f03215ad50dcbc9339a44460",
+    "n": 600,
+    "identical_seam": true,
+    "duplicates": [],
+    "seam_luma": 0.0,
+    "entry": [
+      0.22,
+      0.22,
+      0.22,
+      0.23,
+      0.24
+    ],
+    "exit": [
+      0.53,
+      0.39,
+      0.37,
+      0.31,
+      0.67
+    ],
+    "peak": [
+      84,
+      32.18
+    ],
+    "isolated": [
+      [
+        53,
+        8.08
+      ]
+    ]
+  }
+}

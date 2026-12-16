@@ -1,0 +1,313 @@
+{
+  "appLanguage": "tr",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "premium": true
+  },
+  "customEmoji": {
+    "fox-grin": "assets/ce/RestrictedEmoji-234.tgs",
+    "frog": "assets/ce/RestrictedEmoji-245.tgs",
+    "hand-yellow": "assets/ce/RestrictedEmoji-131.tgs",
+    "big-pink-stareyes": "assets/ce/RestrictedEmoji-033.tgs",
+    "big-frog-block": "assets/ce/RestrictedEmoji-245.tgs",
+    "big-duck-grin": "assets/ce/RestrictedEmoji-257.tgs",
+    "big-fox-thinking": "assets/ce/RestrictedEmoji-067.tgs",
+    "react-purple-cat": "assets/ce/RestrictedEmoji-231.tgs",
+    "react-pink-bunny": "assets/ce/RestrictedEmoji-235.tgs",
+    "react-fox-wow": "assets/ce/RestrictedEmoji-234.tgs",
+    "react-duck-tongue": "assets/ce/RestrictedEmoji-257.tgs",
+    "react-pink-cherry": "assets/ce/RestrictedEmoji-411.tgs",
+    "react-skull": "assets/ce/RestrictedEmoji-112.tgs",
+    "react-fox-mindblown": "assets/ce/RestrictedEmoji-056.tgs",
+    "react-quack-duck": "assets/ce/RestrictedEmoji-054.tgs",
+    "react-purple-owl": "assets/ce/RestrictedEmoji-259.tgs",
+    "react-pink-oio": "assets/ce/RestrictedEmoji-057.tgs",
+    "react-rainbow-skull": "assets/ce/RestrictedEmoji-111.tgs",
+    "react-pink-face": "assets/ce/RestrictedEmoji-018.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "James",
+      "lastName": "",
+      "username": "james",
+      "avatarPath": "assets/av/james.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Charlotte",
+      "lastName": "",
+      "username": "charlotte",
+      "avatarPath": "assets/av/jennie.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Roxanne",
+      "lastName": "",
+      "username": "roxanne",
+      "avatarPath": "assets/av/roxanne.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Oliver",
+      "lastName": "",
+      "username": "oliver",
+      "avatarPath": "assets/av/roberto.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/av/emma.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Henry",
+      "lastName": "",
+      "username": "henry",
+      "avatarPath": "assets/av/dwayne.jpg",
+      "premium": true
+    },
+    {
+      "firstName": "Penelope",
+      "lastName": "",
+      "username": "penelope",
+      "avatarPath": "assets/av/penelope.jpg",
+      "premium": false
+    },
+    {
+      "firstName": "Halbert",
+      "lastName": "",
+      "username": "halbert",
+      "avatarPath": "assets/av/halbert.jpg",
+      "premium": false
+    }
+  ],
+  "groups": [
+    {
+      "title": "Weekend Plans",
+      "avatarPath": "assets/av/digital-nomads.jpg",
+      "memberCount": 256,
+      "onlineCount": 128,
+      "members": [
+        "James",
+        "Charlotte",
+        "Roxanne",
+        "Oliver",
+        "Emma",
+        "Henry",
+        "Penelope",
+        "Halbert"
+      ],
+      "pinned": false,
+      "muted": false,
+      "messages": [
+        {
+          "from": "James",
+          "time": "9:23:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-522.tgs",
+            "emoji": "🚀"
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:05 PM",
+          "text": "Hafta sonu geliyor [🦊](tg://emoji?name=fox-grin)"
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:10 PM",
+          "text": "[🤩](tg://emoji?name=big-pink-stareyes)[🐸](tg://emoji?name=big-frog-block)[🦆](tg://emoji?name=big-duck-grin)[🤔](tg://emoji?name=big-fox-thinking)"
+        },
+        {
+          "from": "Oliver",
+          "time": "9:23:15 PM",
+          "text": "Bu hafta sonu bir etkinlik var mı? [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-purple-cat",
+              "count": 22
+            },
+            {
+              "customEmoji": "react-pink-bunny",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "from": "Emma",
+          "time": "9:23:20 PM",
+          "replyTo": 3,
+          "text": "[🤚](tg://emoji?name=hand-yellow) Telemoji Fest [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-wow",
+              "count": 27
+            },
+            {
+              "customEmoji": "react-duck-tongue",
+              "count": 18
+            }
+          ],
+          "readStats": {
+            "reactionCount": 45,
+            "peers": [
+              "Penelope",
+              "Halbert",
+              "Charlotte"
+            ]
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:25 PM",
+          "text": "Vay, şimdiye kadarki en iyi hareket efekti festivali bu mu?",
+          "reactions": [
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 20
+            },
+            {
+              "customEmoji": "react-skull",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:30 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-412.tgs",
+            "emoji": "🍑"
+          }
+        },
+        {
+          "from": "Henry",
+          "time": "9:23:35 PM",
+          "text": "Millet, inanamazsınız\nÇiftçilerin festivali veto ettiğini duydunuz mu? Etrafta çok fazla elma ağacı var demişler!",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-mindblown",
+              "count": 65
+            },
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 47
+            },
+            {
+              "customEmoji": "react-quack-duck",
+              "count": 25
+            },
+            {
+              "customEmoji": "react-purple-owl",
+              "count": 12
+            }
+          ]
+        }
+      ],
+      "creator": true,
+      "reactionsAll": true
+    }
+  ],
+  "emojiPacks": [
+    {
+      "title": "Fox Emoji",
+      "shortName": "FoxEmoji",
+      "dir": "assets/apacks/FoxEmoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/apacks/LoveIcons"
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "dir": "assets/apacks/HandEmoji"
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/apacks/RoboEmoji"
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "dir": "assets/apacks/FrogEmoji"
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "dir": "assets/apacks/MadEmoji"
+    },
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "dir": "assets/apacks/DuckEmoji"
+    }
+  ],
+  "dialogOrder": [
+    "Weekend Plans"
+  ],
+  "script": "script.android.probe.json",
+  "availableReactions": [
+    {
+      "emoji": "👍",
+      "title": "👍",
+      "path": "assets/rx/RestrictedEmoji-133.tgs"
+    },
+    {
+      "emoji": "👎",
+      "title": "👎",
+      "path": "assets/rx/RestrictedEmoji-134.tgs"
+    },
+    {
+      "emoji": "❤",
+      "title": "❤️",
+      "path": "assets/rx/RestrictedEmoji-648.tgs"
+    },
+    {
+      "emoji": "🔥",
+      "title": "🔥",
+      "path": "assets/rx/RestrictedEmoji-392.tgs"
+    },
+    {
+      "emoji": "🥰",
+      "title": "🥰",
+      "path": "assets/rx/RestrictedEmoji-018.tgs"
+    },
+    {
+      "emoji": "👏",
+      "title": "👏",
+      "path": "assets/rx/RestrictedEmoji-131.tgs"
+    },
+    {
+      "emoji": "😁",
+      "title": "😁",
+      "path": "assets/rx/RestrictedEmoji-003.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

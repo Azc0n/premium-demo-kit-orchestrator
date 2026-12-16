@@ -1,0 +1,292 @@
+{
+  "_comment": "folder_tags remake, iOS offline demo profile (schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift). Launch: --wallet-demo --demo-profile <this file> (--demo-folder-tags-script once the clip hook exists). The screen is the Chats list, 'All' selected, no taps: everything below is the start state = end state. Paths are relative to this file; sister/rob/alicia/patrick are copies of the App Store seed avatars (emma/halbert/me/dwayne), peter-parker and jessica must come from the user (see plan.md §4).",
+  "_needs": [
+    "all supported since 2026-11-03 (OfflineDemoProfile.swift / OfflineDemoAccount.swift): folders[].color (0 red, 1 orange, 2 violet, 3 green, 4 cyan, 5 blue, 6 pink) -> ChatListFilterData.color; folderTags: true -> ChatListFiltersState.displayTags (Show Folder Tags); emojiStatus (top level) -> the self user's emoji status = the customEmoji of that name (stage 2: emoji/cake-210.tgs, the supplied Shortcake retimed to 210 frames at 60 fps by pipeline/tools/retime_tgs.py; the script replays it at t = 0); folderTabCounters: false -> TelegramOfflineDemo.hideFolderTabUnreadCounters (demo tweak: no per-folder counters in the tab strip, so 'Feedback' stays inside the capsule as in the old clip)",
+    "folderTabInset: 12 -> TelegramOfflineDemo.folderTabItemSideInset (demo tweak: 12 pt item side insets instead of the design's 16, i.e. 24 pt between labels like the old clip's 26: Feedback ends at x~351 with room to grow 1.17x inside the 383 pt capsule edge, and Events peeks as 'E…' at the right edge as in the storyboard; with 16 pt Feedback touches the edge and nothing peeks)",
+    "the clip hook is the generic script autopilot: ios/script.json (command folderTagsGeometry logs the spotlight's rectangles), see NOTES.ios.md"
+  ],
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "_selfAvatar": "not visible in the top 603 pt (no stories, so no avatar stack next to the title); an emoji gradient avoids duplicating Alicia's photo",
+  "emojiStatus": "cake",
+  "folderTags": true,
+  "folderTabCounters": false,
+  "folderTabInset": 12,
+  "customEmoji": {
+    "cake": "@PROJECT@/pipeline/clips/folder_tags/emoji/cake-static.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "assets/review/peter.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "Hi! Is my order on the way?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:55 PM",
+          "text": "Delivery will be in 5 minutes."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "assets/review/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Hey!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:54 PM",
+          "text": "Can I order a custom cake?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "assets/review/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:53 PM",
+          "text": "Loved the birthday cake design!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/review/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:20 PM",
+          "text": "Do you have anything gluten-free?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:52 PM",
+          "text": "Yes, we have gluten-free bread available!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "assets/review/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:51 PM",
+          "text": "Need more vegan options, please."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "@PROJECT@/pipeline/clips/folder_tags/avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:10 PM",
+          "text": "Your cake is ready for pickup."
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Nice, got it."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "emoji": "🧁",
+      "colors": [
+        "#f6a1b8",
+        "#c86dd7"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36:10 PM",
+          "text": "See you at the tasting on Friday!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "emoji": "🥐",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35:20 PM",
+          "text": "Can you do a wedding cake for 80?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "emoji": "🍪",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34:30 PM",
+          "text": "Thanks, the cookies were perfect."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "emoji": "🥯",
+      "colors": [
+        "#ffecd2",
+        "#fcb69f"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33:40 PM",
+          "text": "Is the sourdough back in stock?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "emoji": "🍩",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32:50 PM",
+          "text": "Great service, as always."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "emoji": "🥧",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31:00 PM",
+          "text": "Do you deliver on Sundays?"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Orders",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Delivery",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Feedback",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Events",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Claim",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Wholesale",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ],
+  "_fillerNotes": "Emma … Dwayne (rows 7-12, older than Jessica, no folders) are never visible: the top window ends inside Jessica's row. They make the list scrollable, which is what lets the 13.2 chat list rest with its search field collapsed under the title (with six chats the list cannot scroll and the search field stays open, pushing the rows 53 pt down and Jessica off the window).",
+  "_folderNotes": "Tab order = folder order (Orders, Delivery, VIP, Feedback, Events peeks as 'E…' at the right edge, Claim and Wholesale are off-screen tabs). Pills follow the folder order and iOS shows at most 3 then '+N': Peter Parker DELIVERY CLAIM; Sister ORDERS VIP; Rob FEEDBACK; Alicia ORDERS DELIVERY VIP +3; Patrick VIP FEEDBACK (the old clip showed FEEDBACK VIP; the app orders by folder, see plan.md §6); Jessica none. Row order = latest message time, newest first: Peter Parker 9:41:55, Sister :54, Rob :53, Alicia :52, Patrick :51, Jessica :50 (seconds are not shown; every row reads 9:41). Record after 21:42 and before midnight local: the times are \"today\" (offlineDemoTimestamp, OfflineDemoProfile.swift:409-429), so a take before 21:41:55 would date the messages in the future. In English 12 h the rows read \"9:41 PM\", not the old clip's bare \"9:41\" (DateFormat.swift:92-124; plan.md decision 10)."
+}

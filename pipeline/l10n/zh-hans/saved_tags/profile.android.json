@@ -1,0 +1,701 @@
+{
+  "appLanguage": "zh_CN",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true
+  },
+  "customEmoji": {
+    "⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "✅": "assets/emoji/RestrictedEmoji-695.tgs",
+    "✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "🏆": "目标",
+    "🔑": "密码",
+    "📚": "学习",
+    "✈️": "旅行"
+  },
+  "savedTags": {
+    "searchCaret": false,
+    "searchArrows": false,
+    "landTopInset": 3,
+    "landMaxShift": 75,
+    "applyBurst": false,
+    "applyFlyMs": 300,
+    "authorOnMedia": true
+  },
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 400,
+        "text": "Q1 OKRs：上线改版设计、招聘两名工程师、流失率降低 10%。",
+        "tags": [
+          "⭐",
+          "🎓",
+          "💼",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 396,
+        "text": "Wi-Fi 路由器管理员登录信息：见包装盒贴纸。",
+        "tags": [
+          "🔑",
+          "⭐",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 392,
+        "text": "书单：Deep Work、Atomic Habits、The Pragmatic Programmer。",
+        "tags": [
+          "📚",
+          "⭐",
+          "💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 388,
+        "text": "航班 BA2491 LHR → KGL，12月22日 21:35。座位 14A。",
+        "tags": [
+          "✈️",
+          "⏰",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 384,
+        "text": "备用恢复码在保险箱第二层。",
+        "tags": [
+          "🔑",
+          "⭐",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 380,
+        "text": "看牙医，1月12日 10:00。记得带医保卡。",
+        "tags": [
+          "⏰",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 376,
+        "text": "月度预算：房租 1,450 · 买菜 400 · 储蓄 600。",
+        "tags": [
+          "💸",
+          "💼",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 372,
+        "text": "论文答辩 PPT，最终版 v7。",
+        "tags": [
+          "🎓",
+          "📚",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 368,
+        "text": "车险续保截止：2月5日。",
+        "tags": [
+          "💸",
+          "⏰",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 364,
+        "text": "里斯本行李清单：充电器、转换插头、防晒霜、帽子。",
+        "tags": [
+          "✈️",
+          "🛍️",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 360,
+        "text": "酒店预订号 8841-PRG，15:00 起办理入住。",
+        "tags": [
+          "✈️",
+          "🔑",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 356,
+        "text": "课堂笔记：热力学，第 3 周。",
+        "tags": [
+          "🎓",
+          "📚",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 352,
+        "text": "草稿：亲爱的团队，感谢大家这一年的精彩付出……",
+        "tags": [
+          "✍️",
+          "💼",
+          "💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 348,
+        "text": "博客选题：远程办公仪式感、异步站会、深度工作周五。",
+        "tags": [
+          "✍️",
+          "💡",
+          "🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 344,
+        "text": "管理员密码提示：第一只宠物 + 门牌号。",
+        "tags": [
+          "🔑",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 340,
+        "text": "妈妈礼物灵感：真丝围巾、园艺书、水疗体验日。",
+        "tags": [
+          "🛍️",
+          "❤️",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 336,
+        "text": "论文提纲：引言、三个论点、结论。",
+        "tags": [
+          "🎓",
+          "✍️",
+          "📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 332,
+        "text": "1月12日站会纪要：阻塞问题已解决，周四演示。",
+        "tags": [
+          "💼",
+          "✍️",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 328,
+        "text": "GitHub 恢复密钥：在密码管理器的“工作”文件夹中。",
+        "tags": [
+          "🔑",
+          "💼",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 324,
+        "text": "每周五 16:00 进行周度复盘。",
+        "tags": [
+          "⏰",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 320,
+        "text": "流媒体共享账号——改密前先问丹。",
+        "tags": [
+          "🔑",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 318,
+        "text": "银行 App 密码提示：我们相识的年份 + 7。",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 317,
+        "text": "研讨课阅读：周一前读完第 4–6 章。",
+        "tags": [
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 316,
+        "text": "办公室门禁密码每月 1 号更换——记得查邮件。",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 315,
+        "text": "打印机管理页：用户名 admin，密钥见 IT 维基。",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "time": "8:55 AM",
+        "daysAgo": 315,
+        "text": "这片拥有壮丽山丘与威武大猩猩的土地，将在非洲腹地为您带来难忘的探险之旅。",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-tall.jpg"
+        },
+        "tags": [
+          "✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "7:45 AM",
+        "daysAgo": 283,
+        "text": "帐篷、睡袋、登山鞋、背包、水壶、能量什锦果仁、急救包、地图与指南针、手电筒、雨具",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "time": "11:30 AM",
+        "daysAgo": 279,
+        "text": "就两样东西：地图和指南针。现在你终于不用问路也能找到垃圾桶和脏衣篮了。\n\n爱你的妻子 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "去商场买什么？"
+        },
+        "tags": [
+          "🛍️",
+          "🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "6:10 PM",
+        "daysAgo": 277,
+        "text": "购物清单：牛奶、面包，还有一进超市就会忘买的那样东西。",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "tags": [
+          "🏆",
+          "❗"
+        ],
+        "markdownPath": "markdown/workout.md"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "8:25 PM",
+        "text": "在水下学习以提升专注力、远离干扰。",
+        "tags": [
+          "💡",
+          "📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "成为百万富翁。计划：中彩票。备用计划：成为亿万富翁。",
+        "tags": [
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "9:41:30 PM",
+        "text": "明天纪念日。记得买礼物，别只买盆栽！",
+        "tags": []
+      }
+    ],
+    "wallpaper": {
+      "imagePath": "wallpapers/gradient.jpg"
+    }
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "NY24 Party",
+    "Sarah",
+    "Jessica",
+    "Foodie Friends",
+    "David",
+    "Mark"
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "正在看呢！"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:35 PM",
+          "text": "有人看最新的发布会了吗？"
+        }
+      ],
+      "stories": [
+        {
+          "type": "photo",
+          "path": "stories/sarah.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:10 PM",
+          "text": "早安！晚点喝咖啡吗？"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:30 PM",
+          "text": "希望你今天也和我一样开心。"
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "介意我叫上朋友一起吗？"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "hidden": true,
+      "profileColor": 1
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "incoming": true,
+          "read": true,
+          "time": "9:38 PM",
+          "text": "谁来带音箱？"
+        },
+        {
+          "from": "Jennie",
+          "incoming": true,
+          "read": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:12 PM",
+          "text": "明天一起吃午饭？"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:14 PM",
+          "text": "算我一个！"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:16 PM",
+          "text": "我也是"
+        },
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:20 PM",
+          "text": "麻烦选公司附近的"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:23 PM",
+          "text": "吃泰餐？"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:26 PM",
+          "text": "昨天刚吃过泰餐 😅"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:29 PM",
+          "text": "有人知道公司附近哪家纯素餐厅好吃吗？"
+        }
+      ]
+    }
+  ],
+  "script": "script.android.json",
+  "availableReactions": [
+    {
+      "emoji": "👻",
+      "title": "Ghost",
+      "path": "assets/emoji/RestrictedEmoji-111.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

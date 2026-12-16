@@ -1,0 +1,701 @@
+{
+  "appLanguage": "ru",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true
+  },
+  "customEmoji": {
+    "⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "✅": "assets/emoji/RestrictedEmoji-695.tgs",
+    "✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "🏆": "Цели",
+    "🔑": "Пароли",
+    "📚": "Учёба",
+    "✈️": "Поездки"
+  },
+  "savedTags": {
+    "searchCaret": false,
+    "searchArrows": false,
+    "landTopInset": 3,
+    "landMaxShift": 75,
+    "applyBurst": false,
+    "applyFlyMs": 300,
+    "authorOnMedia": true
+  },
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 400,
+        "text": "OKRs на Q1: выкатить редизайн, нанять двух разработчиков, снизить отток на 10%.",
+        "tags": [
+          "⭐",
+          "🎓",
+          "💼",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 396,
+        "text": "Вход в настройки роутера Wi-Fi: данные на наклейке снизу.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 392,
+        "text": "Список книг: Deep Work, Atomic Habits, The Pragmatic Programmer.",
+        "tags": [
+          "📚",
+          "⭐",
+          "💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 388,
+        "text": "Рейс BA2491 LHR → KGL, 22 дек, 21:35. Место 14A.",
+        "tags": [
+          "✈️",
+          "⏰",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 384,
+        "text": "Резервные коды в сейфе, на второй полке.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 380,
+        "text": "Стоматолог, 12 янв в 10:00. Взять полис.",
+        "tags": [
+          "⏰",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 376,
+        "text": "Бюджет на месяц: аренда 1 450 · продукты 400 · накопления 600.",
+        "tags": [
+          "💸",
+          "💼",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 372,
+        "text": "Презентация на защиту диплома, финал v7.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 368,
+        "text": "Продлить автостраховку до 5 февраля.",
+        "tags": [
+          "💸",
+          "⏰",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 364,
+        "text": "Вещи в Лиссабон: зарядка, переходник, крем от солнца, панама.",
+        "tags": [
+          "✈️",
+          "🛍️",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 360,
+        "text": "Бронь отеля 8841-PRG, заселение с 15:00.",
+        "tags": [
+          "✈️",
+          "🔑",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 356,
+        "text": "Конспект лекции: термодинамика, 3-я неделя.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 352,
+        "text": "Черновик: Дорогая команда, спасибо всем за потрясающий год…",
+        "tags": [
+          "✍️",
+          "💼",
+          "💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 348,
+        "text": "Идеи для блога: ритуалы удалёнки, асинхронные созвоны, пятницы глубокой работы.",
+        "tags": [
+          "✍️",
+          "💡",
+          "🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 344,
+        "text": "Подсказка к паролю админа: первый питомец + номер дома.",
+        "tags": [
+          "🔑",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 340,
+        "text": "Идеи подарков маме: шёлковый шарф, книга о садоводстве, день в спа.",
+        "tags": [
+          "🛍️",
+          "❤️",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 336,
+        "text": "План эссе: введение, три аргумента, заключение.",
+        "tags": [
+          "🎓",
+          "✍️",
+          "📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 332,
+        "text": "Заметки со стендапа, 12 янв: блокеры сняты, демо в четверг.",
+        "tags": [
+          "💼",
+          "✍️",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 328,
+        "text": "Ключ восстановления GitHub: в менеджере паролей, папка Работа.",
+        "tags": [
+          "🔑",
+          "💼",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 324,
+        "text": "Еженедельный созвон каждую пятницу в 16:00.",
+        "tags": [
+          "⏰",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 320,
+        "text": "Общий аккаунт стриминга — спроси Дэна, прежде чем менять пароль.",
+        "tags": [
+          "🔑",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 318,
+        "text": "Подсказка к ПИН-коду банка: год нашего знакомства + 7.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 317,
+        "text": "Чтение к семинару: главы 4–6 к понедельнику.",
+        "tags": [
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 316,
+        "text": "Код от двери офиса меняется 1-го числа — проверь почту.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 315,
+        "text": "Админка принтера: логин admin, ключ в IT-вики.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "time": "8:55 AM",
+        "daysAgo": 315,
+        "text": "Край живописных холмов и величественных горилл — незабываемое приключение в самом сердце Африки.",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-tall.jpg"
+        },
+        "tags": [
+          "✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "7:45 AM",
+        "daysAgo": 283,
+        "text": "Палатка, спальник, треккинговые ботинки, рюкзак, бутылка для воды, орехи и сухофрукты, аптечка, карта и компас, фонарик, дождевик",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "time": "11:30 AM",
+        "daysAgo": 279,
+        "text": "Всего две вещи: карта и компас. Теперь ты наконец сможешь находить мусорку и корзину для белья, не спрашивая дорогу.\n\nС любовью, твоя жена 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "Что купить в ТЦ?"
+        },
+        "tags": [
+          "🛍️",
+          "🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "6:10 PM",
+        "daysAgo": 277,
+        "text": "Список покупок: молоко, хлеб и то, что я забуду, как только зайду в магазин.",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "tags": [
+          "🏆",
+          "❗"
+        ],
+        "markdownPath": "markdown/workout.md"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "8:25 PM",
+        "text": "Учись под водой — так проще сосредоточиться и ничто не отвлекает.",
+        "tags": [
+          "💡",
+          "📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "Стать миллионером. План: выиграть в лотерею. Запасной план: стать миллиардером.",
+        "tags": [
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "9:41:30 PM",
+        "text": "Завтра годовщина. Купить подарок, а не просто цветок!",
+        "tags": []
+      }
+    ],
+    "wallpaper": {
+      "imagePath": "wallpapers/gradient.jpg"
+    }
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "NY24 Party",
+    "Sarah",
+    "Jessica",
+    "Foodie Friends",
+    "David",
+    "Mark"
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Как раз смотрю!"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:35 PM",
+          "text": "Кто-нибудь смотрел последнюю презентацию?"
+        }
+      ],
+      "stories": [
+        {
+          "type": "photo",
+          "path": "stories/sarah.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:10 PM",
+          "text": "Доброе утро! По кофе позже?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:30 PM",
+          "text": "Надеюсь, твой день проходит так же здорово, как мой."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Не против, если позову друга?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "hidden": true,
+      "profileColor": 1
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "incoming": true,
+          "read": true,
+          "time": "9:38 PM",
+          "text": "Кто принесёт колонки?"
+        },
+        {
+          "from": "Jennie",
+          "incoming": true,
+          "read": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:12 PM",
+          "text": "Обедаем завтра?"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:14 PM",
+          "text": "Я в деле!"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:16 PM",
+          "text": "То же самое"
+        },
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:20 PM",
+          "text": "Желательно где-нибудь рядом с офисом"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:23 PM",
+          "text": "Тайскую?"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:26 PM",
+          "text": "Ел тайскую вчера 😅"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:29 PM",
+          "text": "Кто знает хороший веганский ресторан рядом с офисом?"
+        }
+      ]
+    }
+  ],
+  "script": "script.android.json",
+  "availableReactions": [
+    {
+      "emoji": "👻",
+      "title": "Ghost",
+      "path": "assets/emoji/RestrictedEmoji-111.tgs"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

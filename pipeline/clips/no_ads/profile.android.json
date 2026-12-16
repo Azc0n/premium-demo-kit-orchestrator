@@ -1,0 +1,559 @@
+{
+  "_comment": "Android offline demo profile draft for the no_ads paywall clip (schema: tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/PromoDemoProfile.java + PromoDemoSeeder.java; modelled on Tools/promo-demo/quote/profile.json). Only keys the current parser reads are used; everything the seeder cannot express yet is in _needs. The clip keeps the bottom 603 dp of the 402×874 dp screen, so the status bar is out of frame.",
+  "script": "script.android.json",
+  "_script": "PromoDemoScript (pipeline/docs/script-schema.md §Android, Tools/promo-demo/paywall/record_android.py) runs script.json: start, open, scroll, tap, logGeometry, warm-up, taps.json already exist; the autopilot.scenarios block below is superseded and kept only for the per-step values",
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "Device clock set by device-setup.sh before the take. Posts are at 9:41 (24-hour device format, see plan §6 decision 6); the status bar is not in frame.",
+    "date": "2026-10-27",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "_comment": "Light built-in theme (the app's default 'Blue'; verify the exact ThemeInfo name in Theme.java). The chat's own gradient + pattern wallpaper is in _needs.",
+    "base": "Blue"
+  },
+  "capture": {
+    "_comment": "Slow-motion capture as in the quote clip: the autopilot, Lottie, videos, the Thanos effect and the scripted scroll curves run timeScale times slower; record.py speeds the take up with real frames only.",
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "_performanceClass": "HIGH is required for the Thanos (dust) effect of the ad removal (LiteMode.FLAG_CHAT_THANOS) and for blur.",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "bolt": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-390.tgs"
+  },
+  "dialogOrder": [
+    "8Bit Times"
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "subscriberCount": 128400,
+      "avatarPath": "assets/8bit-times.jpg",
+      "muted": false,
+      "unread": 0,
+      "messages": [
+        {
+          "time": "9:40:50 AM",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:40:51 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:00 AM",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "Best Game of 2022?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:01 AM",
+          "text": "Playing “Cyberduck”, the new open-world RPG. Graphics 10/10, but a bit buggy 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/cyberduck.mp4",
+            "thumbnailPath": "assets/cyberduck.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:02 AM",
+          "text": "Downloaded more RAM, the next live stream will be extra-smooth.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ],
+          "read": true
+        },
+        {
+          "time": "9:41:03 AM",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:04 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:05 AM",
+          "views": 9000,
+          "reactions": [
+            {
+              "emoji": "🐳",
+              "count": 5000
+            },
+            {
+              "emoji": "🤡",
+              "count": 1000
+            },
+            {
+              "emoji": "🕊",
+              "count": 7
+            }
+          ],
+          "media": {
+            "type": "poll",
+            "question": "Best Game of 2022?",
+            "options": [
+              "Duckloop",
+              "Duck’s Door",
+              "Residuck Evil"
+            ],
+            "votes": [
+              1410,
+              852,
+              676
+            ],
+            "chosen": 0,
+            "anonymous": true
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:06 AM",
+          "text": "Playing “Cyberduck”, the new open-world RPG. Graphics 10/10, but a bit buggy 😼",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "🤡",
+              "count": 2000
+            },
+            {
+              "emoji": "🥴",
+              "count": 77
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/cyberduck.mp4",
+            "thumbnailPath": "assets/cyberduck.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:07 AM",
+          "text": "Downloaded more RAM, the next live stream will be extra-smooth.",
+          "views": 7000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 3000
+            },
+            {
+              "emoji": "🥱",
+              "count": 90
+            }
+          ],
+          "read": true
+        },
+        {
+          "time": "9:41:08 AM",
+          "text": "Utya was the first player to beat Duck Souls without thumbs. [⚡](tg://emoji?name=bolt)",
+          "views": 6000,
+          "reactions": [
+            {
+              "emoji": "😍",
+              "count": 4000
+            },
+            {
+              "emoji": "🐳",
+              "count": 324
+            },
+            {
+              "emoji": "🤡",
+              "count": 144
+            }
+          ],
+          "media": {
+            "type": "video",
+            "path": "assets/duck-souls.mp4",
+            "thumbnailPath": "assets/duck-souls.jpg",
+            "duration": 6,
+            "width": 1280,
+            "height": 720
+          },
+          "read": true
+        },
+        {
+          "time": "9:41:09 AM",
+          "views": 6000,
+          "media": {
+            "type": "sticker",
+            "path": "assets/utya-sunglasses.tgs",
+            "emoji": "😎"
+          },
+          "read": true
+        }
+      ],
+      "sponsored": {
+        "title": "TeleGamers",
+        "text": "TeleGamers is the home for digital champions.",
+        "buttonText": "View Channel",
+        "url": "https://t.me/telegamers",
+        "canReport": true,
+        "afterMessage": 6
+      },
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming.jpg"
+      }
+    }
+  ],
+  "autopilot": {
+    "_comment": "SUPERSEDED by script.json + PromoDemoScript (see 'script'). Times in ms of the clip (the autopilot multiplies by capture.timeScale). The two scrolls are per-frame curves (new 'scrollCurve' command, see _needs): fling 1 lands at the end of the chat (the ad above the MUTE panel), fling 2 = period − 61 − fling1 + adHeight so the clip ends on the opening layout one period later. Pre-roll: the 1 dp/frame drift starts 500 ms before the clip's first frame so the seam is mid-motion.",
+    "launchHoldMs": 600,
+    "clipMs": 4667,
+    "settleMs": 300,
+    "scenarios": {
+      "noAds": [
+        {
+          "at": -3000,
+          "type": "command",
+          "cmd": "openChat",
+          "args": {
+            "chat": "8Bit Times"
+          }
+        },
+        {
+          "at": -2000,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "to": "start",
+            "note": "start = end − 61 − D1 (D1 = EN 753 dp scaled by the live layout)"
+          }
+        },
+        {
+          "at": -500,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "linear",
+            "dpPerFrame": 1,
+            "until": 1017
+          }
+        },
+        {
+          "at": -270,
+          "type": "command",
+          "cmd": "videoSeek",
+          "args": {
+            "message": 1,
+            "positionMs": 0
+          }
+        },
+        {
+          "at": 0,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 0
+          }
+        },
+        {
+          "at": 1017,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "fling1",
+            "accelDp": [
+              1,
+              2.5,
+              4.5,
+              6.5,
+              9,
+              12,
+              16.5,
+              22,
+              29.5,
+              37.5,
+              46,
+              50
+            ],
+            "decelFactor": 0.9,
+            "total": "toEnd",
+            "endMs": 1983
+          }
+        },
+        {
+          "at": 2050,
+          "type": "tap",
+          "target": "chat.adClose",
+          "durationMs": 60
+        },
+        {
+          "at": 4017,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "fling2",
+            "accelDp": [
+              1,
+              2.5,
+              3.5,
+              4.5,
+              5.5,
+              6,
+              7,
+              8,
+              9.5,
+              12,
+              21,
+              37.5,
+              53
+            ],
+            "decelDp": [
+              50,
+              38.5,
+              30,
+              24,
+              20,
+              17,
+              14.5,
+              12.5,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6.5,
+              6,
+              5,
+              4.5,
+              4,
+              3.5,
+              3,
+              3,
+              2.5,
+              2,
+              2,
+              1.5,
+              1.5
+            ],
+            "then": {
+              "curve": "linear",
+              "dpPerFrame": 1
+            },
+            "total": "period"
+          }
+        },
+        {
+          "at": 4667,
+          "type": "command",
+          "cmd": "geometry",
+          "args": {
+            "variant": 1
+          }
+        },
+        {
+          "at": 5000,
+          "type": "end"
+        }
+      ],
+      "warmup": [
+        {
+          "at": 0,
+          "type": "command",
+          "cmd": "openChat",
+          "args": {
+            "chat": "8Bit Times"
+          }
+        },
+        {
+          "at": 800,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "curve": "linear",
+            "dpPerFrame": 20,
+            "total": "period"
+          }
+        },
+        {
+          "at": 2500,
+          "type": "command",
+          "cmd": "scrollCurve",
+          "args": {
+            "to": "start"
+          }
+        },
+        {
+          "at": 3500,
+          "type": "end"
+        }
+      ]
+    }
+  },
+  "_needs": [
+    "channels[].messages[].media for video / sticker / poll (TL_messageMediaDocument with TL_documentAttributeVideo + staged MP4 + stripped thumb; sticker TGS un-gzipped with TL_photoPathSize thumb; TL_messageMediaPoll with TL_poll + TL_pollResults, chosen answer, total_voters 2938) — the seeder builds TL_messageMediaEmpty only (PromoDemoSeeder.java:428-446)",
+    "channels[].messages[].reactions: [{emoji, count}] → TL_messageReactions / TL_reactionCount on the TL_message, plus an answer to TL_messages_getAvailableReactions with the six TL_availableReaction (static/center icons staged from the designers' pack: REACTIONS + INTERACTIVE/<emoji …>/1) Эмодзи …/*.tgs and the 'Реакция MINI' webp) so the pills draw icons",
+    "[⚡](tg://emoji?name=bolt) in plain text → TL_messageEntityCustomEmoji (today only markdownPath articles convert tg://emoji links), plus TGS staging for the animated ⚡ (the existing customEmoji lookup stages a static WebP only)",
+    "channels[].sponsored: {title: 'TeleGamers', text: 'TeleGamers is the home for digital champions.', buttonText: 'View Channel', url: 'https://t.me/telegamers', canReport: true, afterMessage: 4} → PromoDemoNoAds.respond answers TL_messages_getSponsoredMessages with one TL_sponsoredMessage (+ the sponsor TL_channel in chats); afterMessage = demo-only placement after period 1's sticker (ChatActivity puts ads at the newest end today)",
+    "channels[].extraUnreadAfter: 5 — demo-only second 'Unread Messages' divider after period 2's poll (ChatActivity creates one at first_unread_id only); alternative: no divider at all",
+    "channels[].wallpaper: {patternPath: 'assets/gaming-pattern.tgv', colors: ['#E94EA2','#F6D365','#7B4DFF','#2FD6E8'], intensity: 50} → TL_wallPaper + TL_wallPaperSettings via ChatThemeController.saveChatWallpaper(-channelId, …); fallback a flat JPEG wallpaper document",
+    "autopilot steps: command scrollCurve (per-Choreographer-frame chatListView.scrollBy with the given dp table, time-scaled; 'toEnd' = until the list's end, 'period' = the measured content period, 'start' = end − 61 − D1), command openChat (open the channel at launch, as PromoDemoQuote opens its chat), command videoSeek (restart/seek an autoplaying video post), target chat.adClose (centre of the sponsored side button SIDE_BUTTON_SPONSORED_CLOSE = sideStartX/Y + 16 dp through a promoDemo accessor on ChatMessageCell; closeSponsoredBounds is dead code)",
+    "demo tweaks behind PromoDemo.isEnabled(): no AdHidden bulletin in hideAds(); the sticker keeps animating during the Thanos removal; keep the chat list's wallpaper still (as quote.stillBackground)",
+    "ASSETS from the user (placeholders above): assets/cyberduck.mp4 (+ prepare.py stripped thumb), assets/duck-souls.mp4, assets/utya-sunglasses.tgs, the gaming pattern TGV/SVG + 4 colours (or a flat 1206×2622 wallpaper); on disk already: emoji/RestrictedEmoji-390.tgs (copy from telegram-ios-master/tools/promo-demo/qr-studio/assets/), avatars/8bit-times.jpg and me.jpg (copy from telegram-ios-master/tools/promo-demo/appstore/avatars/), the reaction pack",
+    "me: do not seed a TL_userFull with sponsored_enabled = false (a Premium account then hides ads before the clip starts); no userFull at all is fine",
+    "warm-up/reset must restore the ad: the ✕ tap calls removeFromSponsored (ChatActivity.java:26136-26146), which empties MessagesController.sponsoredMessages for 5 min, so a warm-up that replays the tap leaves no ad for the take → clear that dialog's entry in PromoDemoScript's reset (the stub answers getSponsoredMessages again) or warm up the scrolls only",
+    "the scroll beats are per-frame curves (new 'curve' fields on PromoDemoScript's scroll action; today it is one smoothScrollBy(by, duration)) and start.scroll must accept the ad-relative start (today dp or 'top')"
+  ],
+  "markdownText": true,
+  "availableReactions": [
+    {
+      "emoji": "🐳",
+      "title": "Whale",
+      "path": "assets/emoji/whale.tgs"
+    },
+    {
+      "emoji": "🤡",
+      "title": "Clown Face",
+      "path": "assets/emoji/clown.tgs"
+    },
+    {
+      "emoji": "🕊",
+      "title": "Dove",
+      "path": "assets/emoji/dove.tgs"
+    },
+    {
+      "emoji": "🥴",
+      "title": "Woozy Face",
+      "path": "assets/emoji/woozy.tgs"
+    },
+    {
+      "emoji": "😍",
+      "title": "Smiling Face with Heart-Eyes",
+      "path": "assets/emoji/heart-eyes.tgs"
+    },
+    {
+      "emoji": "🥱",
+      "title": "Yawning Face",
+      "path": "assets/emoji/yawning.tgs"
+    }
+  ],
+  "_stage2": "DECISIONS 53 (Android): availableReactions = the six reactions of the posts with the designers' emoji TGS (pipeline/assets/emoji/REACTIONS + INTERACTIVE 4, '1) Эмодзи' of each) for every slot, so the pills draw icons (the pack's 'Реакция MINI' TGS as centre icons left the pills EMPTY: the pill draws the centre icon's last frame — take s2r_no_ads_2; the emoji TGS's whale is cut a little by its pill) (PromoDemoVoice.profileReactions answers messages.getAvailableReactions); the channel wallpaper is applied by the seeder now (PromoDemoSeeder.seedFullChats: channels too) and is a JPEG copy of the gaming picture; the videos count as downloaded (PromoDemoMedia: the file-path entry under the video type), so no '0 KB / 497.6 KB' chip"
+}

@@ -1,0 +1,118 @@
+"""Reposition the photographed payment sheet and settle both outgoing bubbles."""
+import numpy as np
+import cv2 as cv
+from functools import lru_cache
+
+def ease(t):
+ t=min(1.,max(0.,t));return t*t*(3.-2.*t)
+
+def draw(base,overlay,opacity):
+ if isinstance(opacity,np.ndarray):opacity=opacity[...,None]
+ base[:]=np.uint8(.5+base+(overlay.astype('f')-base)*opacity)
+
+@lru_cache(1)
+def back(self):
+ p=np.vstack((self.still(686)[:852],self.still(584)[852:981],self.still(530)[981:]))
+ p[820:852,330:452]=self.still(825)[820:852,330:452]
+ return p
+
+def send(self,i,f,first):
+ # The price button is part of the old draft. The native message, its
+ # timestamp and charge notice lift above it as a unit, not three views.
+ ref=self.still(686 if first else 838)
+ if first:
+  t=i-675
+  dy=(85,82,76,66,55,42,32,23,14,8,3,0)[t]
+  dest=back(self).copy()
+
+  a,b=802,1059
+ else:
+  t=i-825
+  dy=(80,78,72,62,51,40,30,22,15,10,6,3,1,0)[t]
+  dest=f
+  a,b=882,1059
+  plate=back(self)
+  cut=(985,977,961,945,928,914,900,888)[min(t,7)]
+  dest[cut:]=plate[cut:]
+
+ if 0<t<6:
+  # As soon as the sent message emerges, clear the previous draft.
+  # Keep the contracting native field and charge button behind its path.
+  old=self.still(584 if first else 825)[1009:].copy()
+  old[1043-1009:1128-1009,96:612]=old[1130-1009:1131-1009,96:612]
+  draw(dest[1009:],old,1.-ease(t/6.))
+ # Move only the native bubble and notice. Leave the wallpaper and
+ # keyboard in screen space, even as the text changes its line breaks.
+ seq=ref[a:b]
+ clean=back(self)[a:b]
+ d=np.max(cv.absdiff(seq,clean),axis=2).astype('f')
+ on=np.clip((d-7.)/20.,0.,1.)
+ on=cv.morphologyEx(on,cv.MORPH_CLOSE,np.ones((9,9),'u1'))
+ for h in cv.findContours((on>.55).astype('u1'),cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)[0]:
+  if cv.contourArea(h)>110.:cv.drawContours(on,[h],0,1.,-1)
+ fade=ease(t/.95)
+ split=945 if first else 947
+ on[:,772:]=0.
+ on[:split-a]*=ease((t-.55)/6.2)
+ dx=round((94. if first else 10.)*(1.-ease(t/8.)))
+ draw(dest[a+dy:split+dy],seq[:split-a],on[:split-a]*fade)
+ draw(dest[split+dy:b+dy,:780-dx],seq[split-a:,dx:],on[split-a:,dx:]*fade)
+ if t<4:
+  area=dest[1016:]
+  blurred=cv.GaussianBlur(area,(0,0),.01+2.05*(1.-ease((t-1.)/3.)))
+  area[:]=blurred
+ return dest
+
+def panel(dst,src,cx,cy,scale,radius,alpha):
+ h,w=src.shape[:2]
+ rw,rh=round(w*scale),round(h*scale)
+ l=round(cx-rw*.5);y=round(cy-rh*.5)
+ a=dst[y:y+rh,l:l+rw]
+ yy,xx=np.ogrid[:rh,:rw]
+ r=scale*radius
+ corner=np.hypot(np.maximum(0.,r-np.minimum(yy+.5,rh-yy-.5)),np.maximum(0.,r-np.minimum(xx+.5,rw-xx-.5)))
+ mask=np.clip(r+.28-corner,0.,1.).astype('f')
+ content=cv.resize(src,(rw,rh),interpolation=cv.INTER_CUBIC)
+ draw(a,content,mask*alpha)
+
+def confirm(self,i,f):
+ if i<586 or i>685:return f
+ enter=ease((i-585.)/9.)
+ leave=ease((i-675.)/10.)
+ u=enter*(1.-leave)
+ base=self.still(584).copy() if i<=675 else send(self,i,f,True)
+ # Restore a reading distance between the balance pill, the contact's
+ # title and the payment card. Use the app's own text, coin and arrow.
+ # Defocus the underlying lock and Buy Stars label before the payment
+ # surface becomes visible. Suppress simultaneous lettering during exit.
+ t=ease((i-585.)/2.5)*(1-ease((i-679.)/4.))
+ if t>0:
+  roi=base[351:892,102:680]
+  soft=cv.resize(cv.resize(roi,(13,12),interpolation=cv.INTER_AREA),(roi.shape[1],roi.shape[0]),interpolation=cv.INTER_CUBIC)
+  yy,xx=np.ogrid[:541,:578]
+  feather=np.clip(np.minimum(np.minimum(yy,540-yy),np.minimum(xx,577-xx))/46.,0.,1.).astype('f')
+  draw(roi,cv.GaussianBlur(soft,(9,9),3.),t*feather)
+ rear=cv.convertScaleAbs(base,alpha=1.-.595*u)
+ backdrop=rear[220:323,216:564]
+ old=self.still(600)[132:235,216:564].astype('f')
+ cover=np.clip((old.max(2)-66.)/24.,0.,1.)[...,None]
+ surface=cv.GaussianBlur(backdrop,(0,0),15.)
+ tone=surface*.12+np.float32([31.,37.,47.])
+ chip=np.uint8(.5+tone+(old-tone)*cover)
+ panel(rear,chip,390.,271.+9.*(1.-u),.945+.055*u,48.,u)
+ # Preserve the full sequence of native checkbox and button exposures.
+ source=self.still(600) if i<597 else self.still(674) if i>674 else f
+ plate=source[500:962,46:734]
+ z=1.-(1.-enter)*.085-leave*.045
+ panel(rear,plate,390.,585.+23.*(1.-enter)+12.*leave,z,38.,ease((i-586.)/7.)*(1.-leave))
+ return rear
+
+def fix(self,i,f):
+ if i==585:return self.still(584).copy()
+ if 586<=i<=685:return confirm(self,i,f)
+ if 826<=i<=837:f=send(self,i,f,False)
+ if 826<=i<=891:
+  # Android re-shows its three-dp scrollbar on every short list move.
+  # The photographed wallpaper reaches all the way to the screen edge.
+  f[250:,772:]=self.still(891)[250:,772:]
+ return f

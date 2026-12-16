@@ -1,0 +1,249 @@
+{
+  "_comment": "ai_compose clip, Android 13.2.0 promo-demo profile (English). Contact Emily Parker (the storyboard's name; STAND-IN photo: the App Store Emma until the user's arrives). The frog is the user's S3. Wallpaper: the old clip's gradient colours (sampled) over the app's default doodle pattern (STAND-IN for the games pattern). aiEditor: the six styles (custom emoji icons from the Animated Emoji set) and the scripted results (PromoDemoAiCompose). Planner draft: drafts/profile.android.json. Stage 2 (DECISIONS 43, 11): aiResponses[].stream (PromoDemoAiStream) and Emily Parker without a photo (initials).",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "9:41 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Gaming.png"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 PM",
+          "text": "Let's do dinner this week"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 PM",
+          "text": "What day?"
+        }
+      ],
+      "_stage2": "DECISIONS 11: no photo — the helmet stand-in (emily.jpg = App Store Emma) is gone; the app draws its initials avatar until the supplied file",
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formal",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Short",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribal",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblical",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "Thursday I am bound by toil, but Friday at sundown I go free. Or let us break bread at Saturday’s high sun. For verily it is written: \"A merry heart doeth good like a medicine.\"",
+        "stream": {
+          "by": "word",
+          "ms": 1640,
+          "minLines": 3
+        },
+        "_stage2": "row 43: 35 words f300 → f402 (old stream f301-410); the card keeps the shimmer's 3 lines, grows to 4 at 'merry' ≈ f384 with the sheet's eased slide"
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 984,
+        "text": "Friday evening or Saturday at noon?",
+        "stream": {
+          "by": "word",
+          "ms": 590,
+          "minLines": 2
+        },
+        "_stage2": "row 43: 10 words f482 → f525 (old f482-532); the card goes 4 → 2 lines at the first word (as the old, which shrank at f480-498)"
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Thursday I can't, so either Friday evening 🌛 or Saturday afternoon 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 43,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 68,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "I should have said that I'm also available Sunday and Monday – they're my days off. Where do you want to go?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 9,
+            "length": 4,
+            "old": "of"
+          },
+          {
+            "type": "replace",
+            "offset": 24,
+            "length": 3,
+            "old": "im"
+          },
+          {
+            "type": "replace",
+            "offset": 43,
+            "length": 6,
+            "old": "sunday"
+          },
+          {
+            "type": "replace",
+            "offset": 54,
+            "length": 6,
+            "old": "monday"
+          },
+          {
+            "type": "replace",
+            "offset": 63,
+            "length": 7,
+            "old": "there"
+          },
+          {
+            "type": "replace",
+            "offset": 84,
+            "length": 5,
+            "old": "Wear"
+          }
+        ],
+        "_diff": "diff_text = result text with TL_messageEntityDiffReplace over have, I'm, Sunday, Monday, they're, Where (UTF-16 offsets)",
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        },
+        "_stage2": "row 43: f852 the typed text uncorrected, then have / I'm / Sunday / Monday / they're / Where at f867 882 892 904 921 941 (old: each word final at 867 885 891 903 922 940); still result f942-991 (old 945-996)"
+      }
+    ]
+  },
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "visualClock": {
+    "editorSweepMs": 350,
+    "singleText": 1
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Gaming.png",
+  "demoLook": {
+    "glassBlurDp": 18,
+    "hideStickerTime": true,
+    "control": "#4E77E5",
+    "link": "#416BC9",
+    "quote": "#416BC9",
+    "bubble": "#FCFFDC",
+    "outgoingTime": "#909127",
+    "incomingTime": "#7C7C7C",
+    "messageTime": "9:41 PM"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/jellyfish.tgs",
+    "coral": "assets/coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "phone": "",
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/placeholder-daniel-james.jpg",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "online",
+      "outgoingRead": true,
+      "phone": "",
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "हाय, मुझे अपनी गर्लफ़्रेंड एरियल के लिए फूलों का गुलदस्ता चाहिए।\n\nशायद उसे वॉटर लिली, केल्प और कोरल पसंद हैं [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "ये लीजिए! क्या कुछ और है जो उन्हें पसंद आ सकता है?",
+      "photos": [
+        "assets/album1-a.jpg",
+        "assets/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "उसने एक बार कहा था कि उसे आतिशबाज़ी पसंद है…"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "ये गुलदस्ते तो सच में उसके होश उड़ा देंगे! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/album2-explosion.jpg",
+        "assets/album2-pompom.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "अरे वाह। मु-मुझे लगता है मुझे थोड़ी मदद चाहिए…"
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

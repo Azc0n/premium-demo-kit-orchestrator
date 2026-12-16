@@ -1,0 +1,29 @@
+{
+  "_comment": "away_message remake, iOS 13.2 offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift (header) and docs/promo-demos.md ('Profile JSON', 'Generic script autopilot'). Paths are relative to this file. Record: telegram-ios-master/tools/promo-demo/paywall/record_ios.sh <this dir>/ios --profile <this file> --loop --normalize '--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15' (the app is launched with --wallet-demo --demo-profile <this file> --demo-script ios/script.json). The customer is Alex Carter (never visible). Sweet Bakery is the business: a non-contact with a hidden phone and an empty chat, the static cake emoji status after its name, 'last seen 8 hours ago' (lastSeen '8h' = a presence 8 h before launch; the string needs the same calendar day, so record between 08:00 and 24:00 local, otherwise it reads 'yesterday at ...'). greetingStickerPath seeds the one greeting sticker of the empty-chat card (assets/greeting.tgs, the waving hand the Android take uses; the storyboard's heart-balloon TGS is still needed from the user: drop it in as assets/greeting.tgs and re-record, no build). sendTime pins the typed message's bubble time from its first frame; the injected away reply gets sendTime + 1 s, so both read 9:41 PM under a 'Today' pill.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/away_message/assets/me.jpg",
+  "customEmoji": {
+    "_comment": "cake: the static 512x512 WEBP rendered from the official Animated Emoji cake (plan decision 3: no motion across the loop seam); assets/cake.tgs is the animated original if the user wants it (its 3 s loop does not divide 4.5 s, so it would jump at the seam).",
+    "cake": "@PROJECT@/pipeline/clips/away_message/assets/cake.webp"
+  },
+  "greetingStickerPath": "@PROJECT@/pipeline/clips/away_message/assets/greeting-heart-balloon.tgs",
+  "sendTime": "9:41:30 PM",
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "phone": "",
+      "contact": false,
+      "premium": true,
+      "avatarPath": "@PROJECT@/pipeline/clips/away_message/assets/sweet-bakery.jpg",
+      "emojiStatus": "cake",
+      "lastSeen": "8h",
+      "messages": []
+    }
+  ]
+}

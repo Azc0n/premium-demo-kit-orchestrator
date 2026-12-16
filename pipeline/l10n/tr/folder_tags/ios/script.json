@@ -1,0 +1,54 @@
+{
+  "feature": "folder_tags",
+  "region": "top",
+  "duration": 3.5,
+  "frames": 210,
+  "fps": 60,
+  "theme": "light",
+  "language": "tr",
+  "start": {
+    "screen": "chatList",
+    "folder": "All",
+    "scroll": 54
+  },
+  "lead": 8.0,
+  "_lead": "Stage 2: the product plays a fresh status twice (2 × 3.5 s) before it rests on its frame 0; the 8 s lead lets it come to rest, so playTitleEmojiStatus at t = 0 starts the cycle from frame 0 and normalize_take.py finds the first motion after stillness in the status' rectangle.",
+  "tail": 1.5,
+  "warmup": false,
+  "loop": {
+    "type": "cycle",
+    "seam": "force",
+    "note": "Stage 2 (2026-11-13): the list is still, the 🍰 status beside the title plays one whole 3.5 s cycle (emoji/cake-210.tgs: 210 frames at 60 fps; iOS renders custom emoji every second frame = 105 frames of 1/30 s), started by playTitleEmojiStatus at t = 0, so frame 210 shows what frame 0 shows. The dim and the Orders → Delivery → VIP → Feedback spotlight are post-production (pipeline/tools/spotlight.py on this take's geometry line + ../spotlight.timeline.json); finish_clip.py --seam force makes the delivered last frame bit-identical to the first."
+  },
+  "notes": [
+    "iOS take script (the clip folder's script.json carries the Android in-app effect beats; the iOS runner has no 'dim'/'spotlight' effects, the spotlight is rendered in post).",
+    "start.scroll 54 = ChatListNavigationBar.searchScrollHeight: the list rests with its search field collapsed under the title, the chat list's own initial offset (initialScrollingOffset), which needs a scrollable list (hence the profile's invisible filler chats); the rows then start at 162 pt as in the sample screenshot and Jessica's row is cut inside the 603 pt window as the storyboard has it.",
+    "No user touches. Stage 2: the only app motion is the title's emoji status. Record: telegram-ios-master/tools/promo-demo/paywall/record_ios.sh <this dir> --profile ../profile.ios.json --release --loop --normalize \"--anchor-beat 0 --anchor-region <the status rect logged by playTitleEmojiStatus> --still 0.3\".",
+    "Beats at t = 0.1: logGeometry (the rows) and folderTagsGeometry (status bar, header band, tab strip, every tab label rect with its folder colour, every pill rect per row, the rows) — one JSON line 'folderTagsGeometry {...}' in autopilot.log, the input of spotlight.py."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "playTitleEmojiStatus",
+      "note": "frame 0 = the status' first moved frame (normalize: --anchor-beat 0 --anchor-region around the status)"
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "folderTagsGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    }
+  ],
+  "maxFrameRate": 60
+}

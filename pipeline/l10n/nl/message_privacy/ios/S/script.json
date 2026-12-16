@@ -1,0 +1,59 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "nl",
+  "start": {
+    "screen": "messagePrivacy"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take S (Android: ../../script.S.json): the owner's Privacy ▸ Messages; clip time; frames 0-59, 211-389 and frame 0 again at the end go into finish_clip.py compose (cube rotations to and from take C).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.467,
+      "action": "tap",
+      "target": "settings.row:Mijn contacten en premium-gebruikers",
+      "note": "f28: row 2 selected"
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "settings.row:Kosten in rekening brengen",
+      "note": "f239: Charge for Messages, the price slider (750 Stars) and Remove Fee appear"
+    },
+    {
+      "t": 5.0,
+      "action": "drag",
+      "from": "settings.slider",
+      "to": "settings.sliderValue:100",
+      "duration": 0.517,
+      "easing": "easeInOut",
+      "note": "f300-331: the slider to 100 Stars"
+    },
+    {
+      "t": 6.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ]
+}

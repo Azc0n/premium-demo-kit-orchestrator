@@ -1,0 +1,122 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 19.0,
+  "theme": "light",
+  "language": "ko",
+  "start": {
+    "screen": "profile",
+    "peer": "me"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "_comment": "Android take of gifts (the iOS timeline, ios/script.json): own profile → Papakha → Upgrade for Free → Confirm → reveal → appearance (Durov's Cap, Plush Pepe) → Emma's gifts → resale → back. No warm-up (an upgrade cannot be undone; each launch re-seeds).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.517,
+      "action": "scroll",
+      "target": "profile",
+      "by": 320,
+      "duration": 0.6,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 2.667,
+      "action": "tap",
+      "target": "gift.item:Papakha"
+    },
+    {
+      "t": 3.25,
+      "action": "tap",
+      "target": "sheet.button:@Gift2UpgradeButtonFree"
+    },
+    {
+      "t": 3.85,
+      "action": "tap",
+      "target": "sheet.button:@Confirm"
+    },
+    {
+      "t": 7.983,
+      "action": "command",
+      "name": "openAppearance",
+      "hidden": true
+    },
+    {
+      "t": 8.4,
+      "action": "scroll",
+      "target": "top",
+      "by": 220,
+      "duration": 0.5,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 9.05,
+      "action": "tap",
+      "target": "gift.item:Durov"
+    },
+    {
+      "t": 10.05,
+      "action": "tap",
+      "target": "gift.item:Plush Pepe"
+    },
+    {
+      "t": 11.667,
+      "action": "command",
+      "name": "openPeerGifts",
+      "params": {
+        "peer": "Emma Torreaux"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.7,
+      "action": "command",
+      "name": "openResale",
+      "hidden": true
+    },
+    {
+      "t": 17.217,
+      "action": "scroll",
+      "target": "top",
+      "by": 400,
+      "duration": 1.2,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 18.3,
+      "action": "command",
+      "name": "popToStart",
+      "params": {
+        "animated": true,
+        "unscroll": 320
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 19.0,
+      "action": "end"
+    }
+  ]
+}

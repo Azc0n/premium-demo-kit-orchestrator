@@ -1,0 +1,366 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "duration": 16.5,
+  "theme": "light",
+  "language": "ms",
+  "fps": 60,
+  "storyboard": "@PROJECT@/pipeline/storyboards/last_seen.md",
+  "start": {
+    "screen": "settings",
+    "scroll": 0,
+    "note": "iOS: own Settings (PeerInfoScreen settings mode) at offset 0, large header. Android: the Settings tab (startTab=settings). Status bar iOS 9:41 / Android 10:30 + Wi-Fi + battery, 24-hour clock on both."
+  },
+  "segments": [
+    {
+      "id": "A",
+      "t0": 0.0,
+      "t1": 7.483,
+      "start": "settings",
+      "end": "lastSeen screen, Nobody + Hide Read Time ON",
+      "lead": 0.5,
+      "tail": 0.5
+    },
+    {
+      "id": "B",
+      "t0": 8.033,
+      "t1": 15.983,
+      "start": "profile:Alicia (avatar expanded)",
+      "end": "chat:Alicia, menu dismissed",
+      "lead": 1.5,
+      "tail": 0.5
+    }
+  ],
+  "transitions": [
+    {
+      "t": 7.483,
+      "until": 8.033,
+      "kind": "cardswap",
+      "from": "A.last",
+      "to": "B.first",
+      "params": {
+        "scale": 0.93,
+        "radius_pt": 20,
+        "dim": 0.4,
+        "background": "#000"
+      },
+      "note": "old iOS rows 15 / Android 13: outgoing screen shrinks into a dimmed rounded card, incoming rises from the bottom; each card keeps its own status bar. Finishing-pipeline effect (plan §3.3)."
+    },
+    {
+      "t": 15.983,
+      "until": 16.25,
+      "kind": "cardswap",
+      "from": "B.last",
+      "to": "A.first",
+      "params": {
+        "scale": 0.93,
+        "radius_pt": 20,
+        "dim": 0.4,
+        "background": "#000"
+      },
+      "note": "old rows 30 / 27, shortened so a 15-frame hold identical to frame 0 closes the loop"
+    }
+  ],
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returns_to_start": true,
+    "how": "the finishing pipeline card-swaps segment B's last frame onto segment A's first frame (16.25 s) and holds a copy of frame 0 until 16.5 s; the takes themselves do not return (each launch wipes the demo state: Last Seen back to Everybody, Hide Read Time off, Alicia back to 'recently + when?')",
+    "phase_locked_elements": [],
+    "free_phase_elements": [
+      "chat stickers (segment B only, not on screen at the seam)"
+    ],
+    "check": "last frame == frame 0 bit-exact (composite); segment A's lead must be fully settled (no header/scroll motion) at its t0"
+  },
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "target": "app",
+      "params": {
+        "name": "resetToStart",
+        "segment": "A"
+      },
+      "hidden": true,
+      "note": "lead: Settings pinned at offset 0; geometry logged"
+    },
+    {
+      "t": 0.0,
+      "action": "wait",
+      "target": "settings",
+      "params": {},
+      "note": "old iOS 0-13 / Android 0-76 static hold"
+    },
+    {
+      "t": 0.233,
+      "action": "scroll",
+      "target": "settings.list",
+      "params": {
+        "ios": {
+          "by": 330,
+          "duration": 1.25,
+          "landRowAtY": {
+            "row": "Privacy and Security",
+            "y": 286
+          }
+        },
+        "android": {
+          "ifNeeded": true,
+          "landRowAtY": {
+            "row": "SettingsPrivacySecurity",
+            "y": 535
+          },
+          "target": "settings",
+          "_skeptic": "PromoDemoScript scroll takes only target+by (dp); ifNeeded/landRowAtY are not implemented — add or replace by a measured by"
+        }
+      },
+      "note": "iOS rows 14-89 (slow-fast-decelerate); Android did not scroll in the old clip — only if the row is below the kept 603 dp"
+    },
+    {
+      "t": 1.3,
+      "action": "tap",
+      "target": "settings.row:Privasi & Sekuriti",
+      "params": {
+        "android": "settings.row:@SettingsPrivacySecurity"
+      },
+      "note": "row 3 / Android 2; native push follows (iOS 0.5 s, Android fragment open)"
+    },
+    {
+      "t": 2.967,
+      "action": "tap",
+      "target": "settings.row:Dilihat & Di Talian",
+      "params": {
+        "android": "settings.row:@PrivacyLastSeen"
+      },
+      "note": "iOS row now reads 'Last Seen', Android 'Last Seen & Online'; old row 7 / 6"
+    },
+    {
+      "t": 4.367,
+      "action": "tap",
+      "target": "settings.row:Tiada Siapa",
+      "params": {
+        "android": "settings.row:@LastSeenNobody"
+      },
+      "note": "✓/radio moves, Never→Always Share With, Hide Read Time section appears (native insert animation); Android Save button activates"
+    },
+    {
+      "t": 5.617,
+      "action": "scroll",
+      "target": "settings.list",
+      "params": {
+        "ios": {
+          "by": 140,
+          "duration": 0.5,
+          "spring": true,
+          "landRowAtY": {
+            "row": "Hide Read Time",
+            "y": 418
+          }
+        },
+        "android": {
+          "ifNeeded": true,
+          "landRowAtY": {
+            "row": "HideReadTime",
+            "y": 500
+          },
+          "target": "settings",
+          "_skeptic": "PromoDemoScript scroll takes only target+by (dp); ifNeeded/landRowAtY are not implemented — add or replace by a measured by"
+        }
+      },
+      "note": "iOS rows 337-387 (overshoot + spring back); distance computed live from the row's position (footers change length per language)"
+    },
+    {
+      "t": 6.1,
+      "action": "tap",
+      "target": "settings.row:Sorok Waktu Dibaca.switch",
+      "params": {
+        "android": "settings.row:@HideReadTime"
+      },
+      "note": "iOS: the switch; Android: the row centre (TextCheckCell). Switch slides on by 6.667"
+    },
+    {
+      "t": 6.85,
+      "action": "wait",
+      "target": "settings",
+      "params": {},
+      "note": "hold ON until the card swap"
+    },
+    {
+      "t": 7.483,
+      "action": "command",
+      "target": "app",
+      "params": {
+        "name": "segmentEnd",
+        "segment": "A"
+      },
+      "hidden": true,
+      "note": "recording of A stops after the tail; pipeline card swap 7.483-8.033"
+    },
+    {
+      "t": 6.533,
+      "action": "open",
+      "target": "profile:Alicia",
+      "params": {
+        "avatarExpanded": true,
+        "segment": "B",
+        "lead": 1.5,
+        "android": {
+          "screen": "profile",
+          "peer": "Alicia",
+          "params": {
+            "expandPhoto": true
+          },
+          "_skeptic": "open profile exists (PromoDemoScript.java:667); expandPhoto param must be added (~3 lines)"
+        }
+      },
+      "hidden": true,
+      "note": "segment B lead (1.5 s before its t0 = 8.033): iOS makePeerInfoController(avatarInitiallyExpanded: true); Android ProfileActivity(expandPhoto=true). Header cover animation must be settled before t0"
+    },
+    {
+      "t": 8.033,
+      "action": "wait",
+      "target": "profile",
+      "params": {},
+      "note": "'last seen recently' + 'when?' pill; old rows 16/14 (the brighten sweep 16a/14a is dropped)"
+    },
+    {
+      "t": 9.133,
+      "action": "tap",
+      "target": "profile.subtitleBadge",
+      "params": {
+        "android": "profile.statusBadge (new target: onlineTextView right-drawable bounds)"
+      },
+      "note": "demo action replaces the Premium privacy screen / sheet: presence → today 9:41"
+    },
+    {
+      "t": 9.6,
+      "action": "effect",
+      "target": "profile.subtitle",
+      "params": {
+        "name": "statusDust",
+        "until": 10.0,
+        "ios": "DustEffectLayer snapshot of subtitle + badge",
+        "android": "ThanosEffect over onlineTextView"
+      },
+      "note": "old rows 18/16: white dust drifting right"
+    },
+    {
+      "t": 10.0,
+      "action": "effect",
+      "target": "profile.subtitle",
+      "params": {
+        "name": "statusRollIn",
+        "text": "last seen today at 9:41",
+        "until": 10.683,
+        "stagger": 0.028,
+        "ios": "OfflineDemoRollInTextView",
+        "android": "per-glyph AnimatedTextView",
+        "androidText": "last seen at 9:41"
+      },
+      "note": "old rows 19/17: type-on glyph by glyph; stagger scaled per language so it always ends at 10.683; skeptic: Android's own string is 'last seen at 9:41' (TodayAtFormatted = 'at %1$s')"
+    },
+    {
+      "t": 10.683,
+      "action": "wait",
+      "target": "profile",
+      "params": {},
+      "note": "hold"
+    },
+    {
+      "t": 11.3,
+      "action": "tap",
+      "target": "profile.action:Mesej",
+      "params": {
+        "android": "profile.action:message"
+      },
+      "note": "native push of the chat replaces the old post 'shrink into the avatar' (rows 22/20); chat visible by ≈ 12.0"
+    },
+    {
+      "t": 12.017,
+      "action": "wait",
+      "target": "chat",
+      "params": {
+        "usefulHeight": 603
+      },
+      "note": "chat laid out against the crop line (composer at 603 pt / Android 1900 px), stickers looping"
+    },
+    {
+      "t": 12.1,
+      "action": "effect",
+      "target": "chat.message:Perlukan nota kuliah kita?",
+      "params": {
+        "name": "ringOnly",
+        "kind": "press",
+        "hold": 0.9,
+        "android": "none (Android opens the menu with a tap at 12.80; no press ring)"
+      },
+      "hidden": true,
+      "note": "the overlay ring starts here (taps.json), the real gesture later so the menu opens at 13.0 like the old clip"
+    },
+    {
+      "t": 12.65,
+      "action": "longPress",
+      "target": "chat.message:Perlukan nota kuliah kita?",
+      "params": {
+        "hold": 0.35,
+        "ios": "real ContextGesture (0.12 s delay + 0.2 s press)",
+        "android": {
+          "action": "tap",
+          "t": 12.8,
+          "target": "chat.message:Need our lecture notes?",
+          "_skeptic": "13.2: a tap opens the message menu, a long press selects the message (script-schema.md, 13.2 message gestures)"
+        }
+      },
+      "note": "menu opens ≈ 13.0: reaction bar 👍 👎 ❤️ 🌭 🐳 💩 🤯, 'read today at 9:30' (Android 'read at 9:30') on top, then the app's items; Android: a tap at 12.80 instead (menu ≈ 13.0)"
+    },
+    {
+      "t": 13.433,
+      "action": "effect",
+      "target": "contextMenu.item:dibaca jam",
+      "params": {
+        "name": "readTimeEmphasis",
+        "until": 14.533,
+        "enabled": false
+      },
+      "note": "old rows 26/23 (bold + shine): DROPPED by default (plan §3.3); pipeline 'shine' if the user wants it"
+    },
+    {
+      "t": 14.633,
+      "action": "tap",
+      "target": "screen.outsideMenu",
+      "params": {
+        "x": 92,
+        "y": 478,
+        "android": "popup.outside (new target: a point outside the popup content dispatched to the popup root; ChatActivity.java:33423-33429 closes on an unconsumed ACTION_DOWN)"
+      },
+      "note": "old rows 27/24: tap on the blurred/dimmed area lower-left; menu dismisses 15.0-15.5"
+    },
+    {
+      "t": 15.517,
+      "action": "wait",
+      "target": "chat",
+      "params": {},
+      "note": "chat hold"
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "target": "app",
+      "params": {
+        "name": "segmentEnd",
+        "segment": "B"
+      },
+      "hidden": true,
+      "note": "pipeline card swap back onto A's frame 0 (15.983-16.25), hold to 16.5"
+    },
+    {
+      "t": 16.5,
+      "action": "end",
+      "target": "app",
+      "params": {},
+      "note": "duration"
+    }
+  ],
+  "_skeptic": "Neither runner reads 'segments': Android PromoDemoScript plays one script per take (record_android.py --profile …), iOS needs its own autopilot; split into script.A.json / script.B.json (+ one profile per segment) before recording. Android start.screen 'settings' currently times out (PromoDemoScript.open waits for a ProfileActivity; the Settings tab is SettingsActivity) — fix first."
+}

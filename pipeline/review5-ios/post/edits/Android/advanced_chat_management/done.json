@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/advanced_chat_management/out/advanced_chat_management.android.en.cut.mov",
+  "taps": "android5/raw/clips/advanced_chat_management/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

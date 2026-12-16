@@ -1,0 +1,167 @@
+{
+  "feature": "business_bots",
+  "region": "top",
+  "duration": 7.517,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatbots"
+  },
+  "usefulHeight": 603,
+  "lead": 4.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). Start: the Chatbots screen pushed over Settings without animation (start.screen chatbots). The chat is the app's own push; arrivals are stored by deliver; the loop returns to a fresh Chatbots screen under the chat's live view fading out.",
+  "beats": [
+    {
+      "t": -4.3,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0,
+        "prerender": true
+      },
+      "note": "the robot's frames rendered ahead off the main thread (its costly frame ~28 dropped a display frame when rendered during playback)"
+    },
+    {
+      "t": -0.6,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "on frame 0 for t0"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "chatbots.field",
+      "text": "t.me/flowersbot24",
+      "rollIn": true,
+      "stagger": 0.01,
+      "params": {
+        "glyph": 0.22
+      },
+      "note": "the field's own query (0.4 s debounce) resolves from the cache"
+    },
+    {
+      "t": 0.6,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "the robot plays once (3.0 s), from just after the typing: the field's own update right at the type beat blocks the main thread ~40 ms, which froze a moving robot for one frame (f32 hold)"
+    },
+    {
+      "t": 1.533,
+      "action": "tap",
+      "target": "chatbots.add",
+      "note": "ADD → ✕; the toast and the permissions are outside the window"
+    },
+    {
+      "t": 1.583,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Daniel Copper",
+      "note": "the app's push"
+    },
+    {
+      "t": 2.117,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      }
+    },
+    {
+      "t": 2.983,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      }
+    },
+    {
+      "t": 3.667,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 2
+      }
+    },
+    {
+      "t": 4.35,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 3
+      }
+    },
+    {
+      "t": 5.183,
+      "action": "tap",
+      "target": "chat.botPause",
+      "note": "STOP → START, 'bot paused'"
+    },
+    {
+      "t": 5.7,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Hold on, I’ll fix your flowers!",
+      "rollIn": true,
+      "stagger": 0.008
+    },
+    {
+      "t": 6.167,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 6.467,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      }
+    },
+    {
+      "t": 7.1,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "holdOnly": true
+      },
+      "note": "only the fresh screen's robot is held (re-rendering the hidden robot stalled the main thread 65 ms)"
+    },
+    {
+      "t": 7.167,
+      "action": "command",
+      "name": "returnToStart",
+      "params": {
+        "fade": 0.233,
+        "drift": 4
+      }
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 7.517,
+      "action": "end"
+    }
+  ]
+}

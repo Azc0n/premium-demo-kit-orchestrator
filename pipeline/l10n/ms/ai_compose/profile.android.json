@@ -1,0 +1,226 @@
+{
+  "appLanguage": "ms",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Jom makan malam minggu ini"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Hari apa?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Rasmi",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Ringkas",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Puak",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Kitabiah",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Korporat",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "Pada hari Khamis aku terikat dengan jerih payah, namun pada Jumaat kala senja aku bebas. Atau marilah kita menjamu roti saat mentari tinggi hari Sabtu. Kerana sesungguhnya termaktub: \"Hati yang gembira bagaikan ubat yang mujarab.\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "Khamis saya tak boleh, jadi Jumaat malam atau Sabtu petang",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Khamis saya tak boleh, jadi Jumaat malam 🌛 atau Sabtu petang 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 41,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 62,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "Sepatutnya saya beritahu yang saya juga lapang hari Ahad dan Isnin – itu hari cuti saya. Awak nak pergi ke mana?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 0,
+            "length": 10,
+            "old": "Sepatutnye"
+          },
+          {
+            "type": "replace",
+            "offset": 16,
+            "length": 8,
+            "old": "bagitau"
+          },
+          {
+            "type": "replace",
+            "offset": 52,
+            "length": 4,
+            "old": "ahad"
+          },
+          {
+            "type": "replace",
+            "offset": 61,
+            "length": 5,
+            "old": "isnin"
+          },
+          {
+            "type": "replace",
+            "offset": 67,
+            "length": 5,
+            "old": "–itu"
+          },
+          {
+            "type": "replace",
+            "offset": 104,
+            "length": 7,
+            "old": "kemana"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,432 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "avatarPath": "assets/me.jpg",
+  "qrStudio": false,
+  "contacts": [
+    {
+      "firstName": "Garth",
+      "lastName": "Yates",
+      "username": "garth",
+      "phone": "",
+      "avatarPath": "assets/garth.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "unread": 0,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:55 PM",
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3440000000
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/SimulationFiles.zip",
+            "name": "SimulationFiles.zip",
+            "size": 4190000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.284,
+                  0.0138
+                ],
+                [
+                  0.35,
+                  0.0274
+                ],
+                [
+                  0.539,
+                  0.0687
+                ],
+                [
+                  0.729,
+                  0.112
+                ],
+                [
+                  0.918,
+                  0.152
+                ],
+                [
+                  1.107,
+                  0.195
+                ],
+                [
+                  1.296,
+                  0.238
+                ],
+                [
+                  1.485,
+                  0.282
+                ],
+                [
+                  1.675,
+                  0.333
+                ],
+                [
+                  1.864,
+                  0.41
+                ],
+                [
+                  2.242,
+                  0.513
+                ],
+                [
+                  2.432,
+                  0.59
+                ],
+                [
+                  2.621,
+                  0.641
+                ],
+                [
+                  2.81,
+                  0.718
+                ],
+                [
+                  2.999,
+                  0.769
+                ],
+                [
+                  3.189,
+                  0.846
+                ],
+                [
+                  3.378,
+                  0.923
+                ],
+                [
+                  3.472,
+                  0.949
+                ],
+                [
+                  3.567,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "引力波天文台最新测试数据"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:10 PM",
+          "text": "哇！3.9 GB！"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:15 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/racing.tgs",
+            "emoji": "🚗"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:20 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/SimulatedDwarfBH.pdf",
+            "name": "SimulatedDwarfBH.pdf",
+            "thumbnailPath": "assets/blackhole-thumb.jpg",
+            "size": 364000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.17,
+                  0.026
+                ],
+                [
+                  0.23,
+                  0.072
+                ],
+                [
+                  0.3,
+                  0.121
+                ],
+                [
+                  0.4,
+                  0.196
+                ],
+                [
+                  0.5,
+                  0.268
+                ],
+                [
+                  0.53,
+                  0.291
+                ],
+                [
+                  0.7,
+                  0.415
+                ],
+                [
+                  0.9,
+                  0.559
+                ],
+                [
+                  1.1,
+                  0.706
+                ],
+                [
+                  1.3,
+                  0.853
+                ],
+                [
+                  1.5,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:25 PM",
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3440000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.06,
+                  0.031
+                ],
+                [
+                  0.28,
+                  0.094
+                ],
+                [
+                  0.37,
+                  0.125
+                ],
+                [
+                  0.55,
+                  0.178
+                ],
+                [
+                  0.73,
+                  0.234
+                ],
+                [
+                  0.92,
+                  0.289
+                ],
+                [
+                  1.1,
+                  0.344
+                ],
+                [
+                  1.28,
+                  0.406
+                ],
+                [
+                  1.47,
+                  0.469
+                ],
+                [
+                  1.65,
+                  0.531
+                ],
+                [
+                  1.83,
+                  0.594
+                ],
+                [
+                  2.02,
+                  0.656
+                ],
+                [
+                  2.2,
+                  0.719
+                ],
+                [
+                  2.38,
+                  0.781
+                ],
+                [
+                  2.57,
+                  0.844
+                ],
+                [
+                  2.66,
+                  0.875
+                ],
+                [
+                  2.72,
+                  0.906
+                ],
+                [
+                  2.78,
+                  0.938
+                ],
+                [
+                  2.82,
+                  0.969
+                ],
+                [
+                  2.87,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:30 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/SimulationFiles.zip",
+            "name": "SimulationFiles.zip",
+            "size": 4190000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  3.77,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:35 PM",
+          "text": "引力波天文台最新测试数据"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:40 PM",
+          "text": "哇！3.9 GB！"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:45 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/racing.tgs",
+            "emoji": "🚗"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/SimulatedDwarfBH.pdf",
+            "name": "SimulatedDwarfBH.pdf",
+            "thumbnailPath": "assets/blackhole-thumb.jpg",
+            "size": 364000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.5,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:55 PM",
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3440000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  2.87,
+                  1.0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "contact": true,
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:00 PM",
+          "text": "今晚来吗？"
+        },
+        {
+          "incoming": true,
+          "time": "9:40:10 PM",
+          "text": "把数据带来！"
+        }
+      ]
+    }
+  ]
+}

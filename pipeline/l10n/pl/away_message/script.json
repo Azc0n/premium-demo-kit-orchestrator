@@ -1,0 +1,160 @@
+{
+  "feature": "away_message",
+  "region": "top",
+  "duration": 4.5,
+  "theme": "dark",
+  "language": "pl",
+  "start": {
+    "screen": "chat",
+    "peer": "Słodka Piekarnia"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "autoConfirm": 0,
+  "stableMaxPixels": 60000,
+  "_stableMaxPixels": "stage 2: the S2 heart balloon never rests (the stage-1 waving hand had still stretches), so the wrapper's start-state stillness test allows that many changed pixels between two screenshots (as greeting_message's dino)",
+  "_options": "usefulHeight (pt): the chat laid out as if a keyboard filled the screen below 603 pt, so the composer sits on the top window's bottom edge (the old clip's short-window layout); stillBackground: the wallpaper keeps its gradient position across the send; autoConfirm 0: the sent message is confirmed by the demo's server answer at once (check-check from its first frame, as the old clip). Android-only keys per the schema's spirit; iOS ignores them.",
+  "loop": {
+    "kind": "in-app reset",
+    "note": "The chat returns to its empty state by splitClearChat at f239 (the bubbles leave sideways, the date pill shrinks away, the app's own empty-state fade-and-scale brings the card back). The greeting sticker is driven per content tick (playGreetingSticker): from frame 0 at -19 frames, and from frame 167 at f237 while the card is hidden, so frame 269 shows the phase of frame 0 (sticker frame 19) and nothing jumps on the visible card. logGeometry at t0 and at the end logs the card and the sticker frame for the check."
+  },
+  "beats": [
+    {
+      "t": -0.3167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      },
+      "note": "pre-roll (inside the lead), 19 frames before t0: the sticker driven from frame 0 on the first content tick at or after this time, so frame 0 of the clip shows sticker frame 19 (hearts, eyes closed); the restart at 3.95 keeps the same phase on f269"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "start state: card 'No messages here yet...' + greeting sticker, composer idle with 'Message'; the card's rect and the sticker frame"
+    },
+    {
+      "t": 0.45,
+      "action": "tap",
+      "target": "composer.input",
+      "note": "f27: the ring lands as the user touches the field (ring frames 0..43: a touch before f27 would start its ring before frame 0, clipped, and the seam copy of frame 0 would carry a piece of it); no keyboard, no caret; the text appears one frame later"
+    },
+    {
+      "t": 0.4667,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Dobry wieczór!",
+      "rollIn": true,
+      "stagger": 0.022,
+      "note": "f28: the text is in the field at once (mic -> send, paperclip hides); the placeholder fades over the next 6 frames (hintFadeLag 0) while the first glyphs roll in; 12 glyphs 0.022 s apart, each rolling in over 0.30 s (default 0.42): the last is sharp by ~f57 as in the old clip, so the full text holds ~34 frames before the send (DECISIONS 30; stage 1: ~22)",
+      "params": {
+        "glyph": 0.3,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 0.95,
+      "action": "wait",
+      "note": "hold with the full text until the send"
+    },
+    {
+      "t": 1.517,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "f91 Send: finger down 80 ms real (= 1 clip frame), the click on the up, the bubble from ~f93; the demo's server answer confirms it at once (autoConfirm 0: check-check)"
+    },
+    {
+      "t": 1.967,
+      "action": "command",
+      "name": "injectMessage",
+      "target": "chat",
+      "params": {
+        "from": "Słodka Piekarnia",
+        "text": "Dziękujemy za wiadomość do **Słodkiej Piekarni**! 🌙 Obecnie jesteśmy niedostępni. Wkrótce wrócimy, by dodać odrobinę słodyczy do Twojego dnia! Twoje zainteresowanie naszymi wypiekami znaczy dla nas bardzo wiele i chętnie Cię obsłużymy, jak tylko wrócimy. Dziękujemy za cierpliwość i wyrozumiałość!"
+      },
+      "note": "f118 (the storyboard's onset f120 minus the two frames the update takes from the stage queue to the first drawn frame): the away message arrives as the server's updateShortMessage (bold on the name); the list inserts it with the app's own slide and pushes the sent bubble up"
+    },
+    {
+      "t": 2.517,
+      "action": "wait",
+      "note": "static hold f151..f240; no rings"
+    },
+    {
+      "t": 2.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "result"
+      },
+      "note": "the settled result (both bubbles)"
+    },
+    {
+      "t": 3.95,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 167
+      },
+      "note": "f237, two frames before the split, the card still hidden: the driver puts the sticker on frame 167, so the card comes back with the sticker's own run-up to its loop point (the hearts grow in) and passes frame 19 on f269 = the phase of frame 0 (167 + 32 = 199 = 19 mod 180). Stage 2 first take: a restart at f250 on frame 0 made the hearts pop in on the visible card"
+    },
+    {
+      "t": 4.0167,
+      "action": "command",
+      "name": "splitClearChat",
+      "target": "chat",
+      "note": "STAGE 2 (DECISIONS 29), f241 as in the old clip (f241-f254): the bubbles leave sideways (own to the right, the reply to the left) on cubic-bezier(0.4,0,0.2,1) over 0.233 s, the date pill shrinks away in 4 frames, the chat is cleared under the pictures and the app's own empty-state fade-and-scale brings the card back. Stage 1 cleared at f239 (3.983) only because a static f241 after the IDR step of f240 read as a hold; the hold test now ignores such faint steps.",
+      "params": {
+        "duration": 0.233
+      }
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "f269: the card's rect and the sticker frame must equal the t0 line's"
+    },
+    {
+      "t": 4.5,
+      "action": "end",
+      "note": "duration; tail 0.5 s still recorded"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "splitPushReset",
+      "frames": "241-253",
+      "handling": "dropped: the app's own delete animation (decision D7)"
+    }
+  ],
+  "translation": {
+    "textTargets": [
+      "beats[3].text",
+      "beats[6].params.text",
+      "start.peer"
+    ],
+    "rule": "typing window fixed f30-f57 (stagger = 0.384 s / (glyph slots - 1) for the translation); the away text <= ~11-12 lines at 402 pt so the date pill and the sent bubble stay in the 603 pt window; the bold span (** **) must wrap the translated name"
+  },
+  "listClipBottom": 550,
+  "_stage2": "2026-11-13, DECISIONS 29-31 + 3 + 5: listClipBottom 550 (dp) = the list ends at the composer island's top edge (the island spans 550.0-593.7 dp at 3 px/dp: the reply rises from that edge, nothing in the gaps around the island, and the glass has nothing of the chat behind it; the first value, 583, lay inside the island and the reply's lines went through the glass, blurred); the ending is splitClearChat (the bubbles leave sideways, the card comes back); the composer hint fades over 100 ms before the first glyph (every type beat); typing starts 6 frames earlier with a tighter stagger so the full text holds ~20 frames longer; greeting sticker = the user's S2 heart balloon.",
+  "insertAnimation": {
+    "duration": 433,
+    "curve": [
+      0.35,
+      0.0,
+      0.05,
+      0.9
+    ]
+  },
+  "_insertAnimation": "Android, stage 2 (DECISIONS 30): the reply and the bubble it pushes move for 26 frames on the old clip's curve (measured f121-f149 of the old clip: a soft start, a long ease-out) instead of the app's 250 ms."
+}

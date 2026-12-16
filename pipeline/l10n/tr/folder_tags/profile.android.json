@@ -1,0 +1,293 @@
+{
+  "script": "script.json",
+  "appLanguage": "tr",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true,
+    "emojiStatus": "cake",
+    "emojiStatusAlt": "🍰"
+  },
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "folderTags": true,
+  "hideFolderTabCounters": true,
+  "dialogTagsMaxVisible": 3,
+  "folders": [
+    {
+      "title": "Siparişler",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Teslimat",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Yorumlar",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Etkinlik",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Şikayet",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Toptan",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Peter Parker",
+    "Sister",
+    "Rob",
+    "Alicia",
+    "Patrick",
+    "Jessica",
+    "Emma",
+    "James",
+    "Penelope",
+    "Roberto",
+    "Halbert",
+    "Dwayne"
+  ],
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Merhaba! Siparişim yola çıktı mı?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Teslimat 5 dakika içinde olacak."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Selam!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Özel pasta sipariş edebilir miyim?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Doğum günü pastası tasarımına bayıldım!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Glutensiz seçenekleriniz var mı?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Evet, glutensiz ekmeğimiz var!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Lütfen daha fazla vegan seçenek olsun."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Pastanız teslim alınmaya hazır."
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Süper, anlaşıldı."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "lastSeen": "recently",
+      "avatarPath": "avatars/white.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 AM",
+          "text": "Cuma tadımda görüşmek üzere!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35 AM",
+          "text": "80 kişilik düğün pastası yapabilir misiniz?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34 AM",
+          "text": "Teşekkürler, kurabiyeler mükemmeldi."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33 AM",
+          "text": "Ekşi mayalı ekmek tekrar geldi mi?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32 AM",
+          "text": "Her zamanki gibi harika hizmet."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31 AM",
+          "text": "Pazar günleri teslimat yapıyor musunuz?"
+        }
+      ]
+    }
+  ],
+  "loopEmojiStatus": true,
+  "languageFile": "lang.xml"
+}

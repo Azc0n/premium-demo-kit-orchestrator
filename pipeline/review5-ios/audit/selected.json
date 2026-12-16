@@ -1,0 +1,450 @@
+{
+ "Android/advanced_chat_management": {
+  "media": "six/render/Android/advanced_chat_management.mp4",
+  "source": "android5/raw/clips/advanced_chat_management/out/advanced_chat_management.android.en.cut.mov",
+  "sha": "ea9bc8121bc144c6414737f79b559733f0aa03f924e41a32a0a57419b51aa0a5",
+  "v4": "a4255c57a30456965dec6db6d999a86c8de2902a11c8a8dac5d3aa0af8ef3b4e",
+  "newTake": false
+ },
+ "Android/ai_compose": {
+  "media": "six/render/Android/ai_compose.mp4",
+  "source": "android5/raw/clips/ai_compose/out/ai_compose.android.en.cut.mov",
+  "sha": "c0bd81ca4844e0245a2b093564f66c39601d87dfabe5a04fed69bcf8ee07245f",
+  "v4": "4d5f36571d23d5367c211e543befadd9e83bfe46db8ab9c55dbf5740e554dda1",
+  "newTake": false
+ },
+ "Android/animated_emoji": {
+  "media": "six/render/Android/animated_emoji.mp4",
+  "source": "android5/raw/clips/animated_emoji/out/animated_emoji.android.en.cut.mov",
+  "sha": "7bb5ded1e8e6e517d0896b5da6e6b499ac61cb77a9ee2357972639e8bc1d163d",
+  "v4": "5ffe1969a74ce45a6e40009c6793fdcb5151d9de9eaf34da5e821fa97552a9a2",
+  "newTake": false
+ },
+ "Android/animated_userpics": {
+  "media": "six/render/Android/animated_userpics.mp4",
+  "source": "android5/raw/clips/animated_userpics/out/animated_userpics.android.en.cut.mov",
+  "sha": "bf56ae7864d9f615e241683176fc7c3de6926ec7409f7c8198f2c94e20aa2691",
+  "v4": "84e80d402245715854f20ffefc5887ef501800738566d8335386b2785060e903",
+  "newTake": false
+ },
+ "Android/away_message": {
+  "media": "six/render/Android/away_message.mp4",
+  "source": "android5/raw/clips/away_message/out/away_message.android.en.cut.mov",
+  "sha": "01c54c012867eadfe72fddfc6ec6e0d68c613f7735c2de40e065bae532944bb8",
+  "v4": "7f268d438a5b1826c35671ca492000ca12165b1e85085ce0ce4f92abd33f471b",
+  "newTake": false
+ },
+ "Android/business_bots": {
+  "media": "six/render/Android/business_bots.mp4",
+  "source": "android5/raw/clips/business_bots/out/business_bots.android.en.cut.mov",
+  "sha": "980d2c7ec1fb4998b15fc487f9d12f0e2539c4866f35a284e612d01655b0b394",
+  "v4": "df0cabf9266131acd105a79f383c0f5eff421d8613bf9aa499b0b88108e91f8c",
+  "newTake": false
+ },
+ "Android/business_hours": {
+  "media": "six/render/Android/business_hours.mp4",
+  "source": "android4/raw/clips/business_hours/out/business_hours.android.en.cut.mov",
+  "sha": "0cf7a38ef8c04aca1436c4952e31baf8975ff6424d9416ee388f8de7acd4d7ee",
+  "v4": "4248bb94808159fc1f7c4648b1107cee15f1634224ab48aca8187ef5331630e6",
+  "newTake": false
+ },
+ "Android/business_intro": {
+  "media": "six/render/Android/business_intro.mp4",
+  "source": "android5/raw/clips/business_intro/out/business_intro.android.en.cut.mov",
+  "sha": "13ebd7063c53fe4fe649a1ec4e1f205748f12e30ff755eb12f6df5167c1bd7b0",
+  "v4": "35257f337ad4ba1bac3062c2a18b777d8129d7abf5373e00786aea776ee6c423",
+  "newTake": false
+ },
+ "Android/business_links": {
+  "media": "six/render/Android/business_links.mp4",
+  "source": "android5/raw/clips/business_links/out/business_links.android.en.cut.mov",
+  "sha": "b1d94acecdeb3e3d0dafa8bc331145a8fbdc7866c2e1cbc6a4d0b668a8f84c5e",
+  "v4": "d916326bc073335a15e165e497c816ddca77f3e4ba1011cf8b59c8eedf6da152",
+  "newTake": false
+ },
+ "Android/business_location": {
+  "media": "six/render/Android/business_location.mp4",
+  "source": "android4/raw/clips/business_location/out/business_location.android.en.cut.mov",
+  "sha": "56769f8c5dc34ae511f8760236b77282ff372eb2f85620e8035f3428896732f8",
+  "v4": "9095f4497ca94493162a7bf88a9fbba51ee407bf6c93958c01cbf5c1d8185bb8",
+  "newTake": false
+ },
+ "Android/effects": {
+  "media": "six/render/Android/effects.mp4",
+  "source": "android6/raw/clips/effects/out/effects.android.en.cut.mov",
+  "sha": "e1221ad3278b54394de892677b45bbb8d7feb70fa6b864fcb48b0c5ddfe9f06f",
+  "v4": "bc082a4a3e904d47a961428d8b0eb75f9a57bc0c941beeb1aea856b0b1f5f5fc",
+  "newTake": true
+ },
+ "Android/emoji_status": {
+  "media": "six/render/Android/emoji_status.mp4",
+  "source": "android5/raw/clips/emoji_status/out/emoji_status.android.en.cut.mov",
+  "sha": "7d7156b4352e5f44f40a8c0f7292b84699bb9b434db33d46d9f5524287ff8dfa",
+  "v4": "315f5ddd6a8c2975787c85cd687b69ccf4444ee3c1f72471d61dc7a1fe4dc945",
+  "newTake": false
+ },
+ "Android/faster_download": {
+  "media": "six/render/Android/faster_download.mp4",
+  "source": "android6/raw/clips/faster_download/out/faster_download.android.en.cut.mov",
+  "sha": "9675eb66d85943bd8ec5f30c6376a4b046a8166383b50d47c9abd11102935a40",
+  "v4": "710709b56804b1dc8b94865e0d0b37082ac3292f63f1fa0ca9bdad062da6d3b0",
+  "newTake": true
+ },
+ "Android/folder_tags": {
+  "media": "six/render/Android/folder_tags.mp4",
+  "source": "six/folds/Android",
+  "sha": "32c634ca60568cf207a8edc06b32adfa9a3900b26d1e20b1e4b327016b94d1ac",
+  "v4": "e37ef3c23563af2280f76ec22bacbfece0beeab9e3047249ba09760758e6f311",
+  "newTake": false
+ },
+ "Android/gifts": {
+  "media": "six/render/Android/gifts.mp4",
+  "source": "android5/raw/clips/gifts/out/dismissed.mkv",
+  "sha": "301828d5837a11ae72b9e79bb1dd698c0d8ce8309039af5a0f3e184bb952b60f",
+  "v4": "0c6b8db6deb785618dae5b246a758a7e11543b7cd1922de207db9675aa090a19",
+  "newTake": false
+ },
+ "Android/greeting_message": {
+  "media": "six/render/Android/greeting_message.mp4",
+  "source": "android5/raw/clips/greeting_message/out/greeting_message.android.en.cut.mov",
+  "sha": "048b4fdf39b3ef9e261c1715a843dd62c936dbed5c4923a56da192893ef8ffe2",
+  "v4": "8a6191052fe5da41b357f6a1336ea6baa04220948cbf168ce1e7ae0fc0c3df8a",
+  "newTake": false
+ },
+ "Android/infinite_reactions": {
+  "media": "six/render/Android/infinite_reactions.mp4",
+  "source": "four/fine/clips/infinite_reactions/out/infinite_reactions.android.en.cut.mov",
+  "sha": "153ebfe00bab3ba8dd8c65fadcd644372ede839d3d44388c36eadf0fa0bc4ad9",
+  "v4": "02e51817e0c616bebd9b100c9d61db67d011c4234c333cea2019262c9dd0a90e",
+  "newTake": false
+ },
+ "Android/last_seen": {
+  "media": "six/render/Android/last_seen.mp4",
+  "source": "android5/raw/clips/last_seen/out/composed.mkv",
+  "sha": "034d361b67fbe4658d162d59295fe0a5ea32c82038c45bad77dbf11693de2bf8",
+  "v4": "6f8427955da7c1518ce6e5ebe8038cc0edff66ea0546821c2dd75e070bbf8b26",
+  "newTake": false
+ },
+ "Android/message_privacy": {
+  "media": "six/render/Android/message_privacy.mp4",
+  "source": "four/fine/clips/message_privacy/out/composed.mkv",
+  "sha": "9c0063e07ea67b3c54f916d4a0099e7276e63b5f2a21028a977dd794e79c2ee2",
+  "v4": "de221a271ee900bdc21745ca09cb1219b16b215a6f1be14bf77f4f136af33887",
+  "newTake": false
+ },
+ "Android/message_privacy_legacy": {
+  "media": "six/render/Android/message_privacy_legacy.mp4",
+  "source": "android4/raw/clips/message_privacy_legacy/out/composed.mkv",
+  "sha": "b201b47d8a46d38f8ecc0f27d7a17d9c3ce995a45bf06a97fc9c865de1d6bd0b",
+  "v4": "61260adff3d8faff935c44250c61f51efec0ae0b3f0d31a736480bdd93b16b0c",
+  "newTake": false
+ },
+ "Android/more_upload": {
+  "media": "six/render/Android/more_upload.mp4",
+  "source": "android5/raw/clips/more_upload/out/more_upload.android.en.cut.mov",
+  "sha": "17f67142849fc2d8de063fa9f48d2ee993c30ea67132ccc2779c78105bab3612",
+  "v4": "83e011f4d2499eb1409433ec4ca5d6be82fcb75d3f96025a280f95177b21496e",
+  "newTake": false
+ },
+ "Android/no_ads": {
+  "media": "six/render/Android/no_ads.mp4",
+  "source": "android4/raw/clips/no_ads/out/no_ads.android.en.cut.mov",
+  "sha": "6eb95f6a911461c8737f3bbb50cfb5b71e849c32e5369c0050c87be1002cdc94",
+  "v4": "cc2ebf03ae829eebdba4ecf72fb59c35cf7c20b9d57b4e9c96754218151dc16d",
+  "newTake": false
+ },
+ "Android/peer_colors": {
+  "media": "six/render/Android/peer_colors.mp4",
+  "source": "android4/raw/clips/peer_colors/out/peer_colors.android.en.cut.mov",
+  "sha": "baea4526f9f7c34fea491c6a239f51b1c5797d0d32696c20061e6e8b48cb86c3",
+  "v4": "b7c7f47f675c95c41b6acaabdccb0e205513b805da5fee8710c26c5ca73176a2",
+  "newTake": false
+ },
+ "Android/pm_noforwards": {
+  "media": "six/render/Android/pm_noforwards.mp4",
+  "source": "android6/raw/clips/pm_noforwards/out/scene.mkv",
+  "sha": "d505ceec728a389cb082e3d6b42ef38e4a6652f173ae19f7f98164841aade8b3",
+  "v4": "cc1bb09bb0ca7c307fa069674b84801c54317fc0993d785be26b6c37b8fc1b8c",
+  "newTake": true
+ },
+ "Android/profile_badge": {
+  "media": "six/render/Android/profile_badge.mp4",
+  "source": "android5/raw/clips/profile_badge/out/profile_badge.android.en.cut.mov",
+  "sha": "79f93247d3d7b5c7c3e257f15cc16b86b31db152f9fa8ada88ce7492ae39b98d",
+  "v4": "ed67dbf9aa593f3ca7d777fdb5f81909d7d3360541ac7f3acb8fdddb53701f16",
+  "newTake": false
+ },
+ "Android/quick_replies": {
+  "media": "six/render/Android/quick_replies.mp4",
+  "source": "android5/raw/clips/quick_replies/out/quick_replies.android.en.cut.mov",
+  "sha": "3190d5bfd39140ebb217f3f8b9dc6a69871ba425eda066235e150b68b9786275",
+  "v4": "cebb9fd299fa11dc1e5b11449e34c80331105f79eca9f226f6d351b24a1acc3b",
+  "newTake": false
+ },
+ "Android/rich_formatting": {
+  "media": "six/render/Android/rich_formatting.mp4",
+  "source": "android6/raw/clips/rich_formatting/out/rich_formatting.android.en.cut.mov",
+  "sha": "f8309f3828178ec77f66827e1fc80915e76b5c3590b7edd63ef751439929db11",
+  "v4": "e6f69c2c4ac38bcc41fef86e760140250245ab4091ca042cc955e3df4ac985cf",
+  "newTake": true
+ },
+ "Android/saved_tags": {
+  "media": "six/render/Android/saved_tags.mp4",
+  "source": "android4/raw/v12/clips/saved_tags/out/saved_tags.android.en.cut.mov",
+  "sha": "7c2c3fed3b4df7384ef68f3ceba38d02802b2939ea907da86c5f4698abb971b8",
+  "v4": "49eaebb22fba8bb47c0696c25bf8a19cfbab315761c6a164e1540f8c8ba00978",
+  "newTake": false
+ },
+ "Android/todo": {
+  "media": "six/render/Android/todo.mp4",
+  "source": "android6/raw/clips/todo/out/todo.android.en.cut.mov",
+  "sha": "c785a5950f4eab6e49176b291c4b4dbb3b98468415d378e716fe5e0a6ada77d1",
+  "v4": "005db7ab4756a36f721f24b401bd59d8c926f5f472d8ac54f1b91ed5ce5fce3c",
+  "newTake": true
+ },
+ "Android/translations": {
+  "media": "six/render/Android/translations.mp4",
+  "source": "android5/raw/clips/translations/out/translations.android.en.cut.mov",
+  "sha": "b7301f93ffd511dd4c69adbdbd0bace8a493c7f0098b94b7d68c56f9a2366a54",
+  "v4": "14798b02f972d25f3585db1582c82d11114ce5ae4d5ecd055c8407ca62103241",
+  "newTake": false
+ },
+ "Android/voice_to_text": {
+  "media": "six/render/Android/voice_to_text.mp4",
+  "source": "android5/raw/clips/voice_to_text/out/voice_to_text.android.en.cut.mov",
+  "sha": "5cbf1436ac36cf88d128b017099b2beefe9bf791379c575a197a5ebef84d8e87",
+  "v4": "cb3c1109904df707103197b9ef14d05e0fc16f24ff659689984f7ae03fcbb28c",
+  "newTake": false
+ },
+ "Android/wallpapers": {
+  "media": "six/render/Android/wallpapers.mp4",
+  "source": "android4/raw/v12/clips/wallpapers/out/wallpapers.android.en.cut.mov",
+  "sha": "2d513673bc48c48efea28cf1627a988b8ca0a30aaee6a4d912937edf807e83c4",
+  "v4": "2c2ad00977eb5df830dc1eb24c1a4a5958bf817b71bfba6709a7e61ace8988e7",
+  "newTake": false
+ },
+ "iOS/advanced_chat_management": {
+  "media": "six/render/iOS/advanced_chat_management.mp4",
+  "source": "six/ios/advanced_chat_management/take.mp4",
+  "sha": "a2dedd1526667937318a0da4ccfc5b6c2a731fa95833885ea4b9c490cf3c7bf8",
+  "v4": "3c60c87c449b0034484846ee979f1878743f465d7d2c206b9614d1521e7f692a",
+  "newTake": true
+ },
+ "iOS/ai_compose": {
+  "media": "six/render/iOS/ai_compose.mp4",
+  "source": "five/ios/ai_compose/trimmed.mp4",
+  "sha": "a12565a07f299876218989e77265bea7b9f01fef36a883049eee5549a38c6c65",
+  "v4": "bf9c90dfb0645c4576366663d0dcc31d157fb424a178ab998bf6ce8a108c93cb",
+  "newTake": false
+ },
+ "iOS/animated_emoji": {
+  "media": "six/render/iOS/animated_emoji.mp4",
+  "source": "five/ios/animated_emoji/trimmed.mp4",
+  "sha": "28a9e5b4d44be077d99db9081b3b41a8350c233c70c287ce8d49fa0aa6f168ec",
+  "v4": "648f98412f8b5440ec5124165ffea87a96d6e16f5c2f759565f41107c4472800",
+  "newTake": false
+ },
+ "iOS/animated_userpics": {
+  "media": "six/render/iOS/animated_userpics.mp4",
+  "source": "six/ios/animated_userpics/trimmed.mp4",
+  "sha": "34eb51e6aa28485a3e6f3349296e2f833bf022f31e1c86d777d581afbee7b1dd",
+  "v4": "21c364fa52a4b7df112e1666cf5c623856901bdd10d68f011a908cd9a7dd6f33",
+  "newTake": true
+ },
+ "iOS/away_message": {
+  "media": "six/render/iOS/away_message.mp4",
+  "source": "six/ios/away_message/trimmed.mp4",
+  "sha": "295c64866547df8907e1c38e3e7447a35058198a10aeb21b89b8492356e56fe9",
+  "v4": "60016cf2edffe60059c8906aae76b77619829e55487bfb85a10619f6211d492a",
+  "newTake": true
+ },
+ "iOS/business_bots": {
+  "media": "six/render/iOS/business_bots.mp4",
+  "source": "six/ios/business_bots/trimmed.mp4",
+  "sha": "95ff77924fd86221dd5e03a3708774a2779702dffcd308341461b2eddb54fd8f",
+  "v4": "081f6ab6da07a7c48d26f5268f4ee82daaf9e6d0388775cf1250d5321628b98f",
+  "newTake": true
+ },
+ "iOS/business_hours": {
+  "media": "six/render/iOS/business_hours.mp4",
+  "source": "four/ios/business_hours/take.mp4",
+  "sha": "63541b6fd77fd35f2912b581de5f09db48d14bb50f6948e8f5d1c5768a56c32b",
+  "v4": "bec2ef1d1aef26fd520e16dfa574bcedb7d0b808d88b7ad00d1a36904dc3b7db",
+  "newTake": false
+ },
+ "iOS/business_intro": {
+  "media": "six/render/iOS/business_intro.mp4",
+  "source": "six/ios/business_intro/take.mp4",
+  "sha": "2ab8289f2b8406efabc2ee1ba0b7ca876790a3b2998cc819774ef451523dcd70",
+  "v4": "f7fc6c430878967e51ab3ebac24f35c2690c9c919c7f440b74a828c66c35cdb9",
+  "newTake": true
+ },
+ "iOS/business_links": {
+  "media": "six/render/iOS/business_links.mp4",
+  "source": "five/ios/business_links/take.mp4",
+  "sha": "0fdefcfa06a14f8e1ea5045402d1e14301cde064f1f178344f9ebea84da815c1",
+  "v4": "9e202c35b384687b42e91ff53a08e4712d52f96d3ca9dc05728e7fab7468475d",
+  "newTake": false
+ },
+ "iOS/business_location": {
+  "media": "six/render/iOS/business_location.mp4",
+  "source": "four/ios/business_location/trimmed.mp4",
+  "sha": "df822e871295e3888949dbebb04950339b17a84d1fcfa4681345faaae97073be",
+  "v4": "8e13c75bad5eb0c9ac1c7faea68329ec11f64a1e85d27838734c0122f4e7397c",
+  "newTake": false
+ },
+ "iOS/effects": {
+  "media": "six/render/iOS/effects.mp4",
+  "source": "six/ios/effects/trimmed.mp4",
+  "sha": "49f1826637f126e7adf3245c60851861fa5bf156e9ae26729c7ac175ee7f43df",
+  "v4": "d6422f8e0dfe53aebe033ec47d391ed57349e63cb5b6d4ece7147f22efc38401",
+  "newTake": true
+ },
+ "iOS/emoji_status": {
+  "media": "six/render/iOS/emoji_status.mp4",
+  "source": "six/ios/emoji_status/trimmed.mp4",
+  "sha": "8798395a940350f5b3aa614e04daab081a37e6d35cc147bfafe02818c1d9c119",
+  "v4": "e4c5d5c2f41c6e42cb98f31cab4cfbf28ddda721aef3b6a2ae33f72a628fab31",
+  "newTake": true
+ },
+ "iOS/faster_download": {
+  "media": "six/render/iOS/faster_download.mp4",
+  "source": "six/ios/faster_download/trimmed.mp4",
+  "sha": "b9225cf0c99f2e05848734f4a3764447775fbe66f81cd8c158b976da9785be67",
+  "v4": "2f9d1ceda4abb8c4bab70532b693147dd742298ed440bfe971d0871198a77742",
+  "newTake": true
+ },
+ "iOS/folder_tags": {
+  "media": "six/render/iOS/folder_tags.mp4",
+  "source": "six/folds/iOS",
+  "sha": "cb271ff2ee213233e8ec6cd5670d21590c14e483862c4726b7fd2489f1a5c19c",
+  "v4": "55de921f2a780a9f944a7b149b1d84f237a821e5af98b7edd3754170ad77d9c0",
+  "newTake": false
+ },
+ "iOS/gifts": {
+  "media": "six/render/iOS/gifts.mp4",
+  "source": "five/ios/gifts/trimmed.mp4",
+  "sha": "0e69bed2ca9f1e915ebca06b1780aa5abfadfb55b125cca4c1064f0035d5dffc",
+  "v4": "f725d18bf5c2509651bd98021a213e07bf046fa0954d6bc698ce8de2cdd7aafb",
+  "newTake": false
+ },
+ "iOS/greeting_message": {
+  "media": "six/render/iOS/greeting_message.mp4",
+  "source": "six/ios/greeting_message/trimmed.mp4",
+  "sha": "9da606786de25253f5b78a72d2aad1d758d3ea61ab12fc5e37d83a099b308930",
+  "v4": "af6d09335d3f039d299ac8d7d4a3eab50312ecd38e382a9d572bd6f2280cc97b",
+  "newTake": true
+ },
+ "iOS/infinite_reactions": {
+  "media": "six/render/iOS/infinite_reactions.mp4",
+  "source": "six/ios/infinite_reactions/trimmed.mp4",
+  "sha": "54d2e5eed5fdb10f268fc39e2092c9e531d3bc44b1d3d93c763f2b77f76443aa",
+  "v4": "353e25db7f0fad17ecf3d67d05d2b227aab312508efd9507c9e05996ac9379a0",
+  "newTake": true
+ },
+ "iOS/last_seen": {
+  "media": "six/render/iOS/last_seen.mp4",
+  "source": "four/ios/last_seen/assembly.mkv",
+  "sha": "61f1a847653b4e69aedbcabd0fcb3ddc9fcb29e47bd4faac391b658bce5e2937",
+  "v4": "728a5493509cea10e13f65c7c9c22a119e75d0f702234257588606f2580af972",
+  "newTake": false
+ },
+ "iOS/message_privacy": {
+  "media": "six/render/iOS/message_privacy.mp4",
+  "source": "four/ios/message_privacy/assembly.mkv",
+  "sha": "510992514b9a4ee17941873632bafa6bb76f7a97795d2e7063fbecd998fccdf9",
+  "v4": "d348cd6f88d525c7348df0a48fab55020b96fb53449ef08f2c9d2ce1d6434dad",
+  "newTake": false
+ },
+ "iOS/message_privacy_legacy": {
+  "media": "six/render/iOS/message_privacy_legacy.mp4",
+  "source": "four/ios/message_privacy_legacy/assembly.mkv",
+  "sha": "a56a0c357df4535324ab7d9c057741af9923f8b01b7df643aee52f84c898b7ad",
+  "v4": "ad11438e50135d83e11d81c04b0a05cea507daeac443804ba833fae021b477ca",
+  "newTake": false
+ },
+ "iOS/more_upload": {
+  "media": "six/render/iOS/more_upload.mp4",
+  "source": "five/ios/more_upload/trimmed.mp4",
+  "sha": "89de824c1fda10241a5d965a770db684a1eadf96ee8bbf17d0ac37916a761428",
+  "v4": "637cdf3236f91086a23e4cf324c2d0984dd784ddfacff0697c8526b5346d13e7",
+  "newTake": false
+ },
+ "iOS/no_ads": {
+  "media": "six/render/iOS/no_ads.mp4",
+  "source": "six/ios/no_ads/trimmed.mp4",
+  "sha": "e1b9d9c5c5b042cbf2f2f3faca55f4037531b07b8297ab320e9d904f6a059d48",
+  "v4": "db2cc1181a4647fc2775e399187628bc649a0d252413ec02c4fef64b66b8d7a9",
+  "newTake": true
+ },
+ "iOS/peer_colors": {
+  "media": "six/render/iOS/peer_colors.mp4",
+  "source": "six/ios/peer_colors/trimmed.mp4",
+  "sha": "517517f9a65f01a294289d18c36173b8344a3ce2b20d4b36d6e3e98dcc0e712b",
+  "v4": "55905288c1149e8905ad3d5cd476a3ddb1f59119f9d198b05cd4974f8a9fac0f",
+  "newTake": true
+ },
+ "iOS/pm_noforwards": {
+  "media": "six/render/iOS/pm_noforwards.mp4",
+  "source": "six/ios/pm_noforwards/scene.mkv",
+  "sha": "4eb924dd32fdedab62dff7bd2066991ff3474b2e3b3afc35ccc250ca9972ce4d",
+  "v4": "e2e9518888a82e8a857fdb8a3ea304a9e6d865a3b114b7a4be727e1488802e2a",
+  "newTake": true
+ },
+ "iOS/profile_badge": {
+  "media": "six/render/iOS/profile_badge.mp4",
+  "source": "five/ios/profile_badge/trimmed.mp4",
+  "sha": "06c3a14a7d3fc85e4ee6a489754ce9dff7e4454a60f505d0757068083503f003",
+  "v4": "62b9e1f776efcaba71e7aa8511037637e8f5ffd5658709a8a6ba0430b3b7d48a",
+  "newTake": false
+ },
+ "iOS/quick_replies": {
+  "media": "six/render/iOS/quick_replies.mp4",
+  "source": "five/ios/quick_replies/trimmed.mp4",
+  "sha": "fd200fcf5be4a1e1c9a1c245c2bfeb01498605ba90cd64f3d3f275eb8de501d8",
+  "v4": "40e851decb6c8084a8e79a4aca1eb507b3921ec0b966413a9989d5821505bfe6",
+  "newTake": false
+ },
+ "iOS/rich_formatting": {
+  "media": "six/render/iOS/rich_formatting.mp4",
+  "source": "six/ios/rich_formatting/trimmed.mp4",
+  "sha": "3c11a0f1ad53f78d7980deed577d470b3c56b9238dd816c701dc1e1bd2b33cb4",
+  "v4": "d5945e45b3db4efc8f74085ad5d0e595c01e4c3cd6b2dba944f030af6ce32b87",
+  "newTake": true
+ },
+ "iOS/saved_tags": {
+  "media": "six/render/iOS/saved_tags.mp4",
+  "source": "six/ios/saved_tags/take.mp4",
+  "sha": "6749da92fe338fc8c0bb1669e4dc88dffcf733c0ca5a6ddd4017952379ff46b5",
+  "v4": "cfa6947248e57629a5e593e07f426815c3297f78966a3b54030e066d52a79aaa",
+  "newTake": true
+ },
+ "iOS/todo": {
+  "media": "six/render/iOS/todo.mp4",
+  "source": "six/ios/todo/take.mp4",
+  "sha": "6dfc01ff303c4370752cd12823244a6f49a6215425a690beec96c354041e6f9b",
+  "v4": "ce73e9326c16372c11151172a2d834f7e67e29bc7e86013cf451a98865519d4e",
+  "newTake": true
+ },
+ "iOS/translations": {
+  "media": "six/render/iOS/translations.mp4",
+  "source": "six/ios/translations/take.mp4",
+  "sha": "5b01c8498531053d0ef40ee1dc5d78e6caf5219d998f6fb1e504868ef528426d",
+  "v4": "0de176fdc596b31cb7775a1fd4db786a78d96f8473768b52703d48ae2f5118fa",
+  "newTake": true
+ },
+ "iOS/voice_to_text": {
+  "media": "six/render/iOS/voice_to_text.mp4",
+  "source": "six/ios/voice_to_text/trimmed.mp4",
+  "sha": "0369fe02c4ca007d81f2415b6643d8b2f9d09e6cf9c2f8517c226e0ea9659644",
+  "v4": "90855dca436e26fe064afc5f3a623e45417f2040fa2fad2c0d7ff0100626127d",
+  "newTake": true
+ },
+ "iOS/wallpapers": {
+  "media": "six/render/iOS/wallpapers.mp4",
+  "source": "six/ios/wallpapers/trimmed.mp4",
+  "sha": "d73c71b0838cbb0ba085fa4948b3fd8766d94c8e461d3f79bd9398b84cdec48a",
+  "v4": "8722fd4723cf15642309632546dd33bf8d057e2c19efa6a96e914bf68395906a",
+  "newTake": true
+ }
+}

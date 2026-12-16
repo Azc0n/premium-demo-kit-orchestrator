@@ -1,0 +1,139 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "mapSnapshotPath": "assets/map-ios.png",
+  "demoNow": "2026-11-03 09:41",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "스위트 베이커리",
+      "phone": "",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "emojiStatus": "cake",
+      "lastSeen": "recently",
+      "bio": "스위트 베이커리는 전통 레시피와 최상급 재료로 정성껏 구운 수제 케이크, 페이스트리, 빵을 선보입니다.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "두바이 스위트 스트리트, 베이커리 아일랜드, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "stories": [
+        {
+          "path": "assets/post-3.jpg"
+        },
+        {
+          "path": "assets/post-2.jpg"
+        },
+        {
+          "path": "assets/post-1.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "스위트 베이커리에 오신 걸 환영해요! 매일 아침 갓 구운 페이스트리.",
+          "time": "8:30 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "photo",
+            "path": "assets/post-1.jpg"
+          },
+          "time": "8:31 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "file",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+            "name": "Menu.pdf"
+          },
+          "time": "8:32 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "voice",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/media/emma-voice.ogg",
+            "duration": 7
+          },
+          "time": "8:33 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "webpage",
+            "url": "https://t.me/sweetbakery",
+            "displayUrl": "t.me/sweetbakery",
+            "siteName": "Telegram",
+            "title": "스위트 베이커리",
+            "description": "수제 케이크, 페이스트리, 베이커리."
+          },
+          "time": "8:34 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": false,
+          "text": "맞춤 케이크 주문도 받으시나요?",
+          "time": "9:40 AM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "네! 아이디어를 보내주시면 정성껏 구워드릴게요.",
+          "time": "9:41 AM",
+          "daysAgo": 1
+        }
+      ]
+    }
+  ]
+}

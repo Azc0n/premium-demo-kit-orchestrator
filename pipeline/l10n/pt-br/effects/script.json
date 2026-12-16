@@ -1,0 +1,186 @@
+{
+  "feature": "effects",
+  "region": "top",
+  "duration": 18.0,
+  "theme": "light",
+  "language": "pt-br",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "usefulHeight": 603,
+  "stillBackground": false,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "autoConfirm": -1,
+  "dustSpeed": 1.6,
+  "loop": {
+    "mode": "natural",
+    "note": "V4: Thanos dust clearChat + re-type draft returns cleanly to frame 0 without cross-fade"
+  },
+  "_options": "Android take (iOS: ios/script.json). The old 18.000 s timeline (storyboard pipeline/storyboards/effects.md, plan §3). The draft is set in the lead; long press on Send -> MessageSendPreview with the effect bar (lifted above the 603 dp crop line in demo); ❤️, expand, 🍾, the picker scrolled to Message Effects, the strawberry sticker effect, Send; Emma's two arrivals with effects (PromoDemoMessageEffects; the overlap gate bypassed for a new effect). The loop is the finisher's 16-frame dissolve.",
+  "beats": [
+    {
+      "t": -0.9,
+      "action": "type",
+      "text": "Feliz aniversário! Desejo um dia repleto de felicidade e um ano cheio de alegrias.",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "the draft at t0 (set at once, no focus, no caret)"
+    },
+    {
+      "t": -0.8,
+      "action": "command",
+      "name": "pinEffectIcons",
+      "hidden": true,
+      "note": "the effect panel's icons decoded in the lead and held (PromoDemoMessageEffects.pinIcons)",
+      "_stage2": "DECISIONS 46: the expanded panel is not empty — unheld, its ~56 animated icons were decoded one after another after the tap and the grid filled ≈27 frames after the expand (take s2q1_effects f313-f322)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.92,
+      "action": "longPress",
+      "target": "composer.send",
+      "hold": 0.1,
+      "note": "#55: the recognizer fires 0.08 s after the touch -> the send preview opens at #60 (decision 9)"
+    },
+    {
+      "t": 1.9,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "menu"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.5,
+      "action": "tap",
+      "target": "reactions.item:❤️",
+      "note": "#150: hearts from the bubble, ❤️ indicator"
+    },
+    {
+      "t": 4.5,
+      "action": "tap",
+      "target": "reactions.expand",
+      "note": "#270: the bar grows into the picker"
+    },
+    {
+      "t": 5.0,
+      "action": "tap",
+      "target": "effectPicker.item:🍾",
+      "note": "#300: champagne"
+    },
+    {
+      "t": 6.4,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "picker"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.52,
+      "action": "scroll",
+      "target": "effectPicker",
+      "by": 330,
+      "duration": 0.68,
+      "hidden": true,
+      "note": "#391-431: the last emoji rows, 'Message Effects' and the sticker effects (no finger, as the old clip)"
+    },
+    {
+      "t": 7.3,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "stickers"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.5,
+      "action": "tap",
+      "target": "effectPicker.sticker[7]",
+      "note": "#450: the strawberry with gift (Message Effects row 2, col 3)"
+    },
+    {
+      "t": 10.0,
+      "action": "tap",
+      "target": "sendMenu.send",
+      "note": "#600: the bubble flies into the chat under 'Today'"
+    },
+    {
+      "t": 10.05,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "note": "#603: ✓✓; the sent message's effect plays once it has its server id"
+    },
+    {
+      "t": 10.15,
+      "action": "command",
+      "name": "playMessageEffect",
+      "params": {
+        "message": "lastOutgoing"
+      },
+      "hidden": true,
+      "note": "#609: the sent message's effect over the chat (the chat's own start ran before the confirm)"
+    },
+    {
+      "t": 12.5,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true,
+      "note": "#750: Emma's thank-you with 🦄"
+    },
+    {
+      "t": 14.333,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      },
+      "hidden": true,
+      "note": "#860: Emma's round video with ❤️ — 40 frames earlier than the old #900 so its ≈165-frame effect has faded by ≈f1025 and the chat rests ≈40 frames before the dissolve (DECISIONS 46: the final hold)",
+      "_stage2": "DECISIONS 46: final hold before the seam (the hearts were still flying into the dissolve at f1063)"
+    },
+    {
+      "t": 16.25,
+      "action": "command",
+      "name": "clearChat",
+      "params": {
+        "rotateBack": true,
+        "fast": false
+      },
+      "hidden": true,
+      "note": "V4: Thanos dust deletion of birthday message + Emma's replies"
+    },
+    {
+      "t": 16.5,
+      "action": "type",
+      "text": "Feliz aniversário! Desejo um dia repleto de felicidade e um ano cheio de alegrias.",
+      "rollIn": true,
+      "stagger": 0.014,
+      "hidden": true,
+      "note": "V4: restore initial draft before loop seam"
+    },
+    {
+      "t": 18.5,
+      "action": "end"
+    }
+  ]
+}

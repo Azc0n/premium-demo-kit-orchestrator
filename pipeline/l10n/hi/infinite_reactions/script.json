@@ -1,0 +1,435 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 16.5,
+  "duration_android": 21.0,
+  "_duration": "Old clips: iOS 16.5 s / 990 fr, Android 21.0 s / 1260 fr. 't' is the iOS timeline; 't_android' the old Android one. Decision 1 (plan.md §6) recommends recording Android on 't' too, in which case duration_android = 16.5 and t_android is ignored.",
+  "theme": "light",
+  "language": "hi",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "top",
+    "composer": "empty, unfocused, below the 603 pt window",
+    "usefulHeightPt": 603,
+    "message1Reactions": "none"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": false,
+  "loop": {
+    "kind": "returnToStart",
+    "how": "the final scroll lands on the exact top offset; resetReactions at 15.98 restores the seeded reactions of message 1 (none), Emma/Alexandra and Henry while they are off-screen; restartAnimations at 16.30 resets the rocket sticker and the big emoji so their phase at the last frame equals frame 0; stickers keep playing under the context menu (demo flag) so no phase jump happens mid-clip",
+    "verify": "geometry logged at t=0 and t=16.45 must be equal; seam ≤ 0.5/255; no pill, ring or particle in the last 0.4 s; message 1 has no reaction row on the first and last frame"
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "t_android": 0.0,
+      "action": "wait",
+      "target": "chat",
+      "note": "opening hold: iOS rocket sticker, Charlotte 'Weekend is coming 🦊', 4 big emoji, Oliver's bubble top; Android 2 big emoji, Maria, rocket, Charlie, Alexandra's top edge (frames 0–26 / 0–50)"
+    },
+    {
+      "t": 0.45,
+      "t_android": 0.83,
+      "action": "longPress",
+      "target": "chat.message:वीकेंड आ रहा",
+      "note": "frame 27: ring grows; the bubble scales at ~55–60 (press feedback); the context menu with the reaction bar opens at 1.00 (Android 1.27)",
+      "hold": 0.6
+    },
+    {
+      "t": 1.0,
+      "t_android": 1.27,
+      "action": "wait",
+      "target": "contextMenu",
+      "note": "bar 👍 👎 ❤️ 🔥 🥰 👏 😁 + chevron; menu Reply/Copy/(Copy Link)/Forward/Pin/Translate/Delete/Select per decision 5; bar emoji play their appear animation (80–122)",
+      "params": {
+        "until": 2.05
+      }
+    },
+    {
+      "t": 2.05,
+      "t_android": 2.3,
+      "action": "tap",
+      "target": "reactions.expand",
+      "note": "frame 123 (Android 138); old clip drew a purple disc + ring here (post, dropped: plan §3.4); the panel opens 180–203 (Android 209–235)"
+    },
+    {
+      "t": 3.4,
+      "t_android": 4.78,
+      "action": "scroll",
+      "target": "reactions.panel",
+      "note": "frames 204–279: fast scroll standard → POPULAR → FOX → HAND → FROG (Android: Recently Used → Cherry Emoji); no finger indicator in the old clip",
+      "duration": 1.25,
+      "params": {
+        "to": "section:Frog Emoji"
+      }
+    },
+    {
+      "t": 4.67,
+      "t_android": 6.07,
+      "action": "scroll",
+      "target": "reactions.panel",
+      "note": "frames 280–358: FROG → DUCK, decelerating to rest (Android: Cherry → Frog → Duck)",
+      "duration": 1.3,
+      "params": {
+        "to": "section:Duck Emoji"
+      }
+    },
+    {
+      "t": 6.0,
+      "t_android": 7.72,
+      "action": "tap",
+      "target": "reactions.item:duck-sweat",
+      "note": "old: ring from frame 342, select at 360 (Android ring 440, select 463); the panel collapses, the duck flies to the bubble, chat un-blurs; iOS bubble grows UPWARD (bottom-anchored list), Android downward",
+      "params": {
+        "ringFrom": 5.67
+      }
+    },
+    {
+      "t": 6.4,
+      "t_android": 8.0,
+      "action": "wait",
+      "target": "chat.message:वीकेंड आ रहा",
+      "note": "frames 384–440 (Android 480–545)",
+      "params": {
+        "expect": "selected pill [duck + own avatar] + small effect (duck particles, blue splash)"
+      }
+    },
+    {
+      "t": 6.6,
+      "t_android": 8.4,
+      "action": "command",
+      "target": "chat.message:वीकेंड आ रहा",
+      "note": "other users' reaction pops in (frames 396–402 / 504–510) — demo-only",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactor": "Oliver"
+          }
+        ]
+      }
+    },
+    {
+      "t": 6.8,
+      "t_android": 8.6,
+      "action": "command",
+      "target": "chat.message:वीकेंड आ रहा",
+      "note": "second pop-in (408–414 / 516)",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 1,
+            "reactor": "Emma"
+          }
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "t_android": 9.1,
+      "action": "scroll",
+      "target": "chat",
+      "note": "frames 450–478 (Android 546–593): Oliver, Emma (reply), Charlotte 2, apple sticker visible (Android: Charlie, Alexandra, Michael, cat sticker)",
+      "duration": 0.48,
+      "params": {
+        "to": "chat.message:Wow, is this"
+      }
+    },
+    {
+      "t": 7.98,
+      "t_android": 10.2,
+      "action": "longPress",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "frame 479 (Android 612); the menu opens at 8.33 (Android 10.62) with the '45 Reactions' row + 3 avatars on iOS (readStats stub); Android's bar shows its recent custom emoji in the old clip — in the remake both bars show the standard 7",
+      "hold": 0.4
+    },
+    {
+      "t": 9.0,
+      "t_android": 11.5,
+      "action": "drag",
+      "note": "iOS frames 540–598: the extracted preview follows with rubber-band (~60 px), the bar stretches taller and reveals 🤔, past the threshold the panel expands at 10.00 (ContextControllerExtractedPresentationNode → updateExtension). Android 690–739: a short pull on the bar (pullingLeftOffset) reveals the 8th emoji, panel at 12.33. Coordinates are pt ESTIMATES of the blurred area right of the menu",
+      "from": [
+        311,
+        235
+      ],
+      "to": [
+        312,
+        302
+      ],
+      "duration": 0.97,
+      "easing": "easeInOutQuad",
+      "params": {
+        "android": {
+          "from": "reactions.bar.end",
+          "byDp": [
+            -50,
+            10
+          ],
+          "duration": 0.83
+        }
+      }
+    },
+    {
+      "t": 10.27,
+      "t_android": 12.33,
+      "action": "scroll",
+      "target": "reactions.panel",
+      "note": "iOS frames 616–640 (Android picks the fox from Recently Used, no scroll)",
+      "duration": 0.4,
+      "params": {
+        "to": "section:Fox Emoji",
+        "androidSkip": true
+      }
+    },
+    {
+      "t": 10.95,
+      "t_android": 13.33,
+      "action": "longPress",
+      "target": "reactions.item:fox-star-eyes",
+      "note": "touch-down 10.95 (the overlay ring's 0.45 s approach starts ≈10.5 = old frame 630); the panel's long-press recognizer (0.2 s) + the 0.5 s 1.85× enlarge fire the LARGE pick by itself at ≈11.65 (EmojiPagerContentComponent.swift:1986,3152,3203-3211) = storyboard release 11.67",
+      "hold": 0.7
+    },
+    {
+      "t": 11.67,
+      "t_android": 14.77,
+      "action": "wait",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "frames 700–839 (Android 886–1004); the big effect is the app-bundled generic_reaction_effect.json filled with the fox (ReactionContextNode.swift:2859-2905); no server set needed",
+      "params": {
+        "expect": "panel fades, big fox flies down; 12.00–13.00 big effect (fox + stars), 13.00–14.00 confetti burst on the selected pill"
+      }
+    },
+    {
+      "t": 12.0,
+      "t_android": 15.67,
+      "action": "command",
+      "name": "addReactions",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "fox-star-eyes",
+            "count": 15,
+            "_android": "count 11 (pill reads 12)"
+          }
+        ]
+      },
+      "note": "[skeptic] missing beat: the picked fox pill reads 16 selected in storyboard row 21 (Android row 24: 12) — the pick alone gives 1"
+    },
+    {
+      "t": 12.1,
+      "t_android": 15.8,
+      "action": "command",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "pills pop in next to [fox 16 selected] — demo-only (iOS 16/13/9/6 + skull; Android 12/11/10 + frog 2 avatars + moon 2 avatars)",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "react-pink-oio",
+            "count": 13
+          }
+        ]
+      }
+    },
+    {
+      "t": 12.25,
+      "t_android": 15.95,
+      "action": "command",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "react-pink-cherry",
+            "count": 9
+          }
+        ]
+      }
+    },
+    {
+      "t": 12.4,
+      "t_android": 16.1,
+      "action": "command",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "Android: frog with 2 avatars (count 2, reactors Michael + Henry)",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "t": 12.55,
+      "t_android": 16.25,
+      "action": "command",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "note": "renders as a counted '1' pill: iOS draws reactor avatars only when every reaction of the message is in recentPeers (ChatMessageReactionsFooterContentNode.swift:219); Android only when the total ≤ 3",
+      "name": "addReactions",
+      "params": {
+        "reactions": [
+          {
+            "customEmoji": "react-rainbow-skull",
+            "count": 1,
+            "reactor": "Henry"
+          }
+        ]
+      }
+    },
+    {
+      "t": 14.0,
+      "t_android": 16.75,
+      "action": "scroll",
+      "target": "chat",
+      "note": "frames 840–869 (Android 1005–1040): Charlotte 'Wow…', apple sticker, Henry's message with 4 pills (Android: Michael, cat, Henry, Daniel)",
+      "duration": 0.5,
+      "params": {
+        "to": "chat.message:Guys"
+      }
+    },
+    {
+      "t": 14.53,
+      "t_android": 17.53,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-fox-mindblown",
+      "note": "frame 872 (Android 1052): 65→66 (24→25) selected, effect; old clip tinted the ring orange — standard blue ring in the remake"
+    },
+    {
+      "t": 14.93,
+      "t_android": 17.8,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-pink-cherry",
+      "note": "frame 896 (Android 1068): 47→48 (24→25)"
+    },
+    {
+      "t": 15.2,
+      "t_android": 18.07,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-quack-duck",
+      "note": "frame 912 (Android 1084): 25→26 (24→25); Android's pill state lags the ring by ~25 frames in the old clip (its own 50 ms + update) — accept"
+    },
+    {
+      "t": 15.5,
+      "t_android": 18.4,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-purple-owl",
+      "note": "frame 930: 12→13 selected; at ~934–936 reaction 1 reverts (66→65): the 3-per-user limit (iOS: forced premium limit 3; Android: reactionsUserMaxPremium 3). The old Android clip stopped at 3 taps — decision 9",
+      "params": {
+        "androidPerDecision9": true
+      }
+    },
+    {
+      "t": 15.98,
+      "t_android": 19.83,
+      "action": "command",
+      "target": "chat",
+      "note": "invisible: restores the seeded reactions (message 1: none) while message 1 is above the viewport — replaces the old clip's cut to a fresh state",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "Telemoji Fest",
+          "Guys"
+        ]
+      }
+    },
+    {
+      "t": 15.98,
+      "t_android": 19.83,
+      "action": "scroll",
+      "target": "chat",
+      "note": "frames 959–989 (Android 1190–1242): fast scroll to the top, decelerating; must be settled 2–3 frames before the end",
+      "duration": 0.5,
+      "params": {
+        "to": "top"
+      }
+    },
+    {
+      "t": 16.3,
+      "t_android": 20.72,
+      "action": "command",
+      "target": "chat",
+      "note": "sticker / big-emoji phase reset for the seam",
+      "name": "restartAnimations",
+      "params": {
+        "items": [
+          "chat.message[sticker:rocket]",
+          "chat.message[bigEmoji]"
+        ]
+      }
+    },
+    {
+      "t": 16.45,
+      "t_android": 20.95,
+      "action": "command",
+      "target": "chat",
+      "note": "must equal the t=0 geometry",
+      "name": "geometry",
+      "params": {
+        "variant": 1
+      }
+    },
+    {
+      "t": 17.0,
+      "t_android": 21.5,
+      "action": "end",
+      "target": "",
+      "note": "duration + tail 0.5"
+    }
+  ],
+  "targets": {
+    "chat.message:<prefix>": "the bubble whose text starts with <prefix> (centre of the text area)",
+    "chat.message:<prefix>.reactionButton:<name>": "the pill of the reaction named <name>; Android's existing key is the emoticon or the custom reaction's document id (PromoDemoTargets.java:628-646) — name lookup is new",
+    "reactions.expand": "the chevron at the right end of the reaction capsule (iOS ExpandItemView; Android the expand button of ReactionsContainerLayout, in the popup window)",
+    "reactions.panel": "the expanded emoji grid; scroll params 'section:<pack title>' land the section header under the tab row",
+    "reactions.item:<name>": "a grid cell of the pack item named <name> in assets/qr-studio.json (scrolled into view first)",
+    "reactions.outside": "iOS only: a pt in the blurred area right of the context menu; the demo hook feeds updateExtension and calls expand() (a programmatic pan cannot set scroller.isTracking, ContextControllerExtractedPresentationNode.swift:630)",
+    "reactions.bar.end": "Android only: the last visible item of the bar, for the horizontal pull that reveals the 8th emoji"
+  },
+  "postEffectsOfOldClip": [
+    {
+      "name": "tapRings",
+      "frames": "every touch",
+      "handling": "pipeline (finish_clip.py from taps.json: press/hold, drag/to)"
+    },
+    {
+      "name": "purpleDiscOnChevron",
+      "frames": "iOS 126–177, Android 144–198",
+      "handling": "drop; the app's own press highlight + the standard ring"
+    },
+    {
+      "name": "tintedPillRings",
+      "frames": "iOS 872–958",
+      "handling": "standard blue rings"
+    },
+    {
+      "name": "earlyFaintRing",
+      "frames": "iOS 850–870",
+      "handling": "covered by the ring's approach phase"
+    },
+    {
+      "name": "freshStateCut",
+      "frames": "iOS 959+, Android 1190+",
+      "handling": "demo command resetReactions (invisible)"
+    },
+    {
+      "name": "otherUsersPopIns",
+      "frames": "iOS 396–414, 726–760; Android 504–516, 940–1004",
+      "handling": "demo command addReactions (not reproducible in post)"
+    }
+  ],
+  "_skeptic": "Skeptic fixes: beat fields moved to the top level as pipeline/docs/script-schema.md and PromoDemoScript.java:135-158 read them (hold, duration, by, from/to, name; a 'params' bag is passed only to commands/effects), the reply's target prefix includes its leading emoji (targets match startsWith), the fox hold starts at 10.95 for 0.7 s (iOS panel recognizer 0.2 s + 0.5 s enlarge fires the pick by itself), the missing fox +15 pop-in added (storyboard row 21 'fox 16 selected'), warmup off (the Android runner's warm-up replays every beat and never restores reactions). Android runs script.android.json (tap on messages: a 13.2 long press selects).",
+  "_warmup": "custom, unrecorded: open/close message 1's menu and the panel once, then resetReactions + clear recents; never replay the picks"
+}

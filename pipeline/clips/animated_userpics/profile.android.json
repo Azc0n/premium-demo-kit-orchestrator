@@ -1,0 +1,280 @@
+{
+  "_comment": "animated_userpics clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile/PromoDemoSeeder/PromoDemoMedia (+ avatarVideoPath, profilePhotos), docs/promo-demos-android.md 'animated_userpics'. Paths relative to this folder (pushed). Planner drafts in drafts/. Cast: the App Store people (decision 1) + Skye Simmons, whose video avatar is a STAND-IN (Emma's round video from the App Store set, 6 s, 800x800) until the original Skye footage (NEEDED V1) is supplied as assets/skye-avatar.mp4 (+ assets/skye-avatar.jpg its first frame).",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": false,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Penelope",
+    "Skye Simmons",
+    "Digital Nomads",
+    "Roberto",
+    "James",
+    "8Bit Times"
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:12 PM",
+          "text": "Table for four, 2 PM. Be there."
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 21
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Skye",
+      "lastName": "Simmons",
+      "username": "skye",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/skye-avatar.jpg",
+      "avatarVideoPath": "assets/skye-avatar.mp4",
+      "profilePhotos": [
+        "assets/photo-1.jpg",
+        "assets/photo-2.jpg",
+        "assets/photo-3.jpg",
+        "assets/photo-4.jpg"
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "Omg your profile video is so cute!"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Now, I guess, it is way easier to find me among other chats"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:29 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "You should add some motion to your profile too 😁"
+        }
+      ],
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#f8c8df",
+          "#e8a6d4",
+          "#fbe0ee",
+          "#f2b5dc"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      }
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:02 PM",
+          "text": "See you at the show on Saturday?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:03 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/avocado.webp",
+            "emoji": "😅"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "11:20 AM",
+          "text": "Latest gravitational wave observatory tests"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "assets/halbert.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "messages": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 2503,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "James",
+        "Roxanne",
+        "Jennie",
+        "Halbert",
+        "Roberto"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "James",
+          "time": "8:57 PM",
+          "text": "Is the meetup still on for Thursday?"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "time": "8:58 PM",
+          "text": "Who is bringing the projector?"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "time": "8:59 PM",
+          "text": "Good question - I am still trying to figure out the schedule 🤔"
+        }
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "avatarPath": "assets/8bit-times.jpg",
+      "subscriberCount": 128400,
+      "muted": true,
+      "messages": [
+        {
+          "weekday": "Sun",
+          "time": "9:41 AM",
+          "text": "Retro night starts in 30 minutes 🕹️",
+          "views": 48200
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Work",
+      "chats": [
+        "Penelope",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ]
+}

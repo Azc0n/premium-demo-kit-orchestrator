@@ -1,0 +1,137 @@
+{
+  "appLanguage": "es",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "settings",
+  "chat": {
+    "usefulHeight": 1809
+  },
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "888 0600 6659",
+    "premium": true,
+    "emojiStatus": "duck-graduate"
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs",
+    "owl-book": "assets/owl-book.tgs"
+  },
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "Fotógrafo de 25 años de Roma",
+      "lastSeen": "recentlyHidden",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/wave-hand.tgs",
+            "emoji": "👋"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30",
+          "read": true,
+          "text": "¿Necesitas los apuntes?",
+          "readTime": "9:30"
+        },
+        {
+          "incoming": true,
+          "time": "9:31",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/yep-puppy.tgs",
+            "emoji": "👍"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32",
+          "read": true,
+          "text": "Aquí tienes harvard.edu/cs50/lecture-notes-2024",
+          "readTime": "9:32",
+          "media": {
+            "type": "file",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+            "name": "LectureNotes.pdf",
+            "size": 7969177
+          }
+        }
+      ]
+    }
+  ],
+  "script": "script.android.B.json",
+  "availableReactions": [
+    {
+      "emoji": "👍",
+      "title": "👍",
+      "path": "reactions/👍 Thumbs Up (@krosspodnos)/1) Эмодзи 👍/Эмодзи 👍.tgs"
+    },
+    {
+      "emoji": "👎",
+      "title": "👎",
+      "path": "reactions/👎 Thumbs Down (@krosspodnos)/1) Эмодзи 👎/Эмодзи 👎.tgs"
+    },
+    {
+      "emoji": "❤",
+      "title": "❤",
+      "path": "reactions/❤️ Red Heart (@DolkaSan)/1) Эмодзи ❤️/Эмодзи ❤️.tgs"
+    },
+    {
+      "emoji": "🌭",
+      "title": "🌭",
+      "path": "reactions/🌭 Hot Dog (@Aleks_Shy)/1) Эмодзи 🌭/🌭 Hot dog (@Aleks_Shy).tgs"
+    },
+    {
+      "emoji": "🐳",
+      "title": "🐳",
+      "path": "reactions/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs"
+    },
+    {
+      "emoji": "💩",
+      "title": "💩",
+      "path": "reactions/💩 Pile of Poo (@BoggartOwl)/1) Эмодзи 💩/Эмодзи 💩.tgs"
+    },
+    {
+      "emoji": "🤯",
+      "title": "🤯",
+      "path": "reactions/🤯 Exploding Head (@DolkaSan)/1) Эмодзи 🤯/🤯 Exploding Head (@DolkaSan).tgs"
+    }
+  ],
+  "lastSeenPill": true,
+  "languageFile": "lang.xml"
+}

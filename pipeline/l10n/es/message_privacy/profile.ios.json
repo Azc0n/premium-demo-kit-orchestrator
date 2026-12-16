@@ -1,0 +1,99 @@
+{
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "¿Vienes a cenar?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mamá pregunta"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "¿¿Hola??"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Mira estas naranjas"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Recién traídas del mercado"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Mañana te llevo unas"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "¿Trato?"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Muchas gracias"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "¡Este verano, lo prometo!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true
+}

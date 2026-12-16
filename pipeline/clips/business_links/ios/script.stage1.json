@@ -1,0 +1,145 @@
+{
+  "feature": "business_links",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "businessLinks"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). Start: the Links to Chat screen pushed over Settings (start.screen businessLinks; Settings › Telegram Business waits for Premium data offline). The editor is the app's modal card; the website opens in the in-app browser (offline page) as the editor's card slides down; the page's button is clicked by script (a synthetic touch does not reach WebKit's links) with a ring-only tap; the link → the chat with Teleport Travel (no keyboard in demo) → send → reply → pop back.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 1
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 1
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.92,
+      "action": "tap",
+      "target": "settings.row:Create a Link to Chat",
+      "note": "the stub answers at once; the editor's modal card slides up"
+    },
+    {
+      "t": 2.0,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Hello! Are there any seats available for the next flight to Mars, and could you provide the price details?",
+      "note": "the preset message rolls in (2.00: overlaps the end of the card's spring, no still frame between)"
+    },
+    {
+      "t": 3.45,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "the ✓ (apply) saves the preset; no toast in demo"
+    },
+    {
+      "t": 3.5,
+      "action": "command",
+      "name": "dismissEditor",
+      "note": "the editor's card slides down first (a browser pushed into its modal container would go with it)"
+    },
+    {
+      "t": 3.55,
+      "action": "command",
+      "name": "openWebsite",
+      "params": {
+        "url": "https://teleport.to.mars/"
+      }
+    },
+    {
+      "t": 4.0,
+      "action": "command",
+      "name": "webEval",
+      "params": {
+        "js": "promoStart()",
+        "measure": "#cta"
+      }
+    },
+    {
+      "t": 5.95,
+      "action": "tap",
+      "target": "web.button",
+      "touch": false,
+      "note": "ring only"
+    },
+    {
+      "t": 5.96,
+      "action": "command",
+      "name": "webClick",
+      "params": {
+        "selector": "#cta"
+      },
+      "note": "the t.me/m/HFyrJH87434 link → the browser closes, the chat opens with the message prefilled"
+    },
+    {
+      "t": 6.95,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 7.25,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      }
+    },
+    {
+      "t": 7.6,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "text": "Hello Space Explorer! 🚀\nMars seats for June 12, 2027 -\nEconomy: $1.2M, Business: $2.5M.\nJoin us for a cosmic journey!"
+      }
+    },
+    {
+      "t": 7.95,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 1
+      }
+    },
+    {
+      "t": 8.05,
+      "action": "command",
+      "name": "backToLinks"
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "_comment": "message_privacy, iOS take C (the SENDER: Marco, not Premium, 9500 Stars) in Alice's chat: Alice requires Premium at start (the lock card); the script's setRequirement switches her to 100 Stars a message (hidden behind the settings face); the first paid send asks (Confirm Payment, 'Don't ask again' ticked), the second shows the app's 'Message Sent' toast; confirmSentMessages gives ✓✓; Alice's replies are the arrivals (dated now). STAND-INS: avatars (App Store cast), the kiss sticker (Crocosaurus 😘 for the husky), default wallpaper. Planner draft: drafts/ios-planner/.",
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/review/alice-original.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Are you coming for dinner?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mom is asking"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Hello??"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Look at these oranges"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Fresh from the market"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "I'll bring some tomorrow"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Deal?"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Thanks so much"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/review/duck-silver-kiss.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "This summer, I promise!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true,
+  "wallpaperPath": "assets/bg4/Default.png"
+}

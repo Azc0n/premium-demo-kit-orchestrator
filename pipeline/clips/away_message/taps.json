@@ -1,0 +1,21 @@
+{
+  "_comment": "Tap overlay input for pipeline/tools/finish_clip.py: the touches the app logged on the delivered take (out/away_message.android.en.taps.json, written by PromoDemoScript from the controls' live positions; t = the actual finger-down time in clip seconds). Coordinates in pt (dp) of the full 402x874 screen with the chat laid out on the 603 pt crop line.",
+  "screen_width_pt": 402,
+  "screen_height_pt": 874,
+  "taps": [
+    {
+      "t": 0.483,
+      "x": 179,
+      "y": 572.3,
+      "kind": "tap",
+      "note": "composer.input: the field's centre (the user touches the message field; no keyboard, no caret — the text appears at f30)"
+    },
+    {
+      "t": 1.517,
+      "x": 373,
+      "y": 572,
+      "kind": "tap",
+      "note": "composer.send: the round send button at the right end of the composer (finger down f91, the click on the up one frame later, the bubble from f93)"
+    }
+  ]
+}

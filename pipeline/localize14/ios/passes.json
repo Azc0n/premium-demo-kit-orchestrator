@@ -1,0 +1,136 @@
+{
+  "profile_badge": {
+    "v": 0
+  },
+  "animated_emoji": {
+    "v": 0
+  },
+  "voice_to_text": {
+    "v": 1
+  },
+  "no_ads": {
+    "v": 3
+  },
+  "faster_download": {
+    "v": 2,
+    "resample": 1
+  },
+  "peer_colors": {
+    "v": 0
+  },
+  "effects": {
+    "v": 1,
+    "resample": 1
+  },
+  "pm_noforwards": {
+    "v": 2,
+    "resample": 2
+  },
+  "business_hours": {
+    "v": 2,
+    "notes": "Measured disclosure height, Review 4 spring and chevron, blue location pin."
+  },
+  "business_location": {
+    "v": 6,
+    "notes": "Native full-height MKMapView and status symbols, blue marker and localized distance, both measured zoom curves from Review 13. Preserve the full status bar silhouette on both slides."
+  },
+  "business_bots": {
+    "v": 6,
+    "notes": "Registered the translated bouquet with both native photos on the 26-frame Review 13 slide, with native controls over the passing cards, including the localized header and input. Preserve system indicators and the complete Dynamic Island through the slide."
+  },
+  "business_intro": {
+    "v": 1,
+    "notes": "Native intro sequence, three branded cards and stickers, Review 13 scene cuts."
+  },
+  "business_links": {
+    "v": 4,
+    "notes": "Native Links workflow, localized Teleport page and contact action. Restored status contrast through both web transitions. Keep the sheet edge continuous through the transition."
+  },
+  "quick_replies": {
+    "v": 3,
+    "notes": "Native wallpaper fade without simulator blur, localized shortcuts, anchored moving drawer and native photo dismissal without the transient duplicate opening history during the loop."
+  },
+  "away_message": {
+    "v": 3,
+    "notes": "Original duck sticker and night wallpaper, native reply behind the standard input glass, reset and loop."
+  },
+  "greeting_message": {
+    "v": 2,
+    "notes": "Greeting sticker, native typing, greeting reply behind the standard input glass and reset on empty chat."
+  },
+  "todo": {
+    "v": 3,
+    "notes": "Native checklist creation and localized events over the standard wallpaper fade. Corrected bottom rail position and status contrast with the original Review 13 passes."
+  },
+  "last_seen": {
+    "v": 4,
+    "notes": "Settings and profile, native read time menu with the original curved shimmer. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  },
+  "message_privacy": {
+    "v": 3,
+    "notes": "Native setting and paid chat takes, same cut points, cube and both original star flights. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  },
+  "message_privacy_legacy": {
+    "v": 4,
+    "notes": "Restored the 635 pt Settings scroll from registered list rows on the original 69-interval Review 13 cosine curve and the original hinge settling. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  },
+  "advanced_chat_management": {
+    "v": 3,
+    "notes": "Native All and Family tab labels isolated per language and refracted using the Review 13 optical lens. Both original page curves restored."
+  },
+  "ai_compose": {
+    "v": 4,
+    "notes": "Shorter editor and history copy. Native stagger set from grapheme count within a 1.59 / 1.58 s typing window, UTF-16 correction runs and emoji positions re-indexed. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  },
+  "animated_userpics": {
+    "v": 10,
+    "notes": "Profile push registered at frame 242 using full native transition phases. Single portrait follows the Review 13 flight into its own empty glass button, with separate continuous story controls, rail and 60 Hz conversation sticker. Keep the complete island clear of the moving story status indicators.",
+    "resample": 1
+  },
+  "emoji_status": {
+    "v": 9,
+    "notes": "Seamless native timer. The preview and pressed state were captured on the simulator. Registered the duck pickup on the measured native positions, defocused the departing panel, localized the speaker bio and restored the real navigation exposures for starting the group call. Preserve the complete island and battery in the profile return.",
+    "resample": 2
+  },
+  "folder_tags": {
+    "v": 2,
+    "notes": "Localized tab shape, spring pulse at 27-frame intervals, native pill registration and fixed title."
+  },
+  "gifts": {
+    "v": 11,
+    "notes": "The localized upgrade result retains its full native header and both round buttons. The profile visibility link is collapsed above the stationary action. Each moving attribute column settles on its selected label and percentage. Reserve the entire tab strip and extend the profile header into both status corners.",
+    "resample": 1
+  },
+  "infinite_reactions": {
+    "v": 5,
+    "notes": "Native edge material and localized reaction picker with stable placed reactions. The three gestures use measured scroll phases from the dedicated simulator capture, with the local search bar and titles.",
+    "resample": 1
+  },
+  "more_upload": {
+    "v": 12,
+    "notes": "Keep the native composer intact through the return. Use one continuous glass surface, preserve the 28 pt inset and the 12 pt video clearance. Move the gallery tabs separately from the unscaled rows. Keep native glyphs and emoji at the measured positions throughout typing."
+  },
+  "rich_formatting": {
+    "v": 6,
+    "notes": "Single-tap Heading, native controls, original table effect with localized text, measured scrolling velocity and uninterrupted table placement at frame 401.",
+    "resample": 1
+  },
+  "saved_tags": {
+    "v": 2,
+    "notes": "Native saved-message tag menu, attached checkmark and registered tag filtering. New Year 2027 in the original simulator list."
+  },
+  "translations": {
+    "v": 3,
+    "notes": "Native translation menu and both conversations. Third-language switch and local reply verified against the Review 13 motion. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  },
+  "wallpapers": {
+    "v": 10,
+    "notes": "Two native wallpaper previews. The Photos gallery opens after returning to the home theme. The glass preserves the entire localized caption. The foreground sticker animation, message, hearts, new wallpaper and matching status contrast are aligned to the Review 13 closing card. Motion cadence fitted to original simulator exposures.",
+    "resample": 1
+  }
+}

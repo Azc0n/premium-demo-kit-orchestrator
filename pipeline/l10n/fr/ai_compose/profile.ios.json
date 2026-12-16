@@ -1,0 +1,192 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "On dîne ensemble cette semaine ?"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Quel jour ?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formel",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Court",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribal",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblique",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corpo",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Jeudi je suis lié au labeur, mais vendredi au coucher du soleil je serai libre. Ou rompons le pain sous le haut soleil de samedi. Car en vérité il est écrit : \"Un cœur joyeux est un bon remède.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Jeudi je ne peux pas, donc vendredi soir ou samedi après-midi",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Jeudi je ne peux pas, donc vendredi soir 🌛 ou samedi après-midi 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 41,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 65,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "J'aurais dû dire que je suis aussi disponible dimanche et lundi – ce sont mes jours de congé. Où veux-tu aller ?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 0,
+            "length": 11,
+            "old": "J'aurai du"
+          },
+          {
+            "type": "replace",
+            "offset": 29,
+            "length": 5,
+            "old": "ausi"
+          },
+          {
+            "type": "replace",
+            "offset": 64,
+            "length": 9,
+            "old": "–c'est"
+          },
+          {
+            "type": "replace",
+            "offset": 94,
+            "length": 2,
+            "old": "Ou"
+          },
+          {
+            "type": "replace",
+            "offset": 105,
+            "length": 5,
+            "old": "allé"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            450,
+            716,
+            983,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

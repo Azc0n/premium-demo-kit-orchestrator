@@ -1,0 +1,194 @@
+{
+  "feature": "rich_formatting",
+  "region": "top",
+  "duration": 14.0,
+  "theme": "light",
+  "language": "vi",
+  "start": {
+    "screen": "chat",
+    "peer": "Traveling Devs"
+  },
+  "lead": 1.0,
+  "tail": 0.6,
+  "warmup": true,
+  "usefulHeight": 603,
+  "_options": "Android take of the 840-frame timeline (the iOS script; Android targets): the composer's text rolls in, the expand button opens the editor, Aa → Heading → Heading 1 on the title, the Dubai photo at the caret (no picker), three blocks appended, the prefilled table, the rest appended and an eased 5 s scroll to the end, Send swallowed (the editor closes, the composer is empty).",
+  "_stage2": "2026-11-15, DECISIONS row 55 (Android: the lists are not empty, the draft's title is visible); brief pipeline/stage2/rich_formatting/android/BRIEF.md. Script change: the type beat's params.maxLines 10 (the composer shows the whole 8-line draft: title, flag, paragraph; the product's 6 hid the title). Code (same build): richEditorInsert turns a list block into its bullet rows (RichEditorListView.promoDemoAppend) and lays out every appended row, so the toEnd scroll uses the exact remaining height (PromoDemoRichStage2.remainingToEnd; the estimate overshot and the scroll hit the end at full speed at f594). Every beat time is unchanged.",
+  "stillBackground": true,
+  "stableMaxPixels": 0,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "richEditorArmPhoto",
+      "params": {
+        "block": 2
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.15,
+      "action": "command",
+      "name": "richEditorArmTable",
+      "params": {
+        "block": 6
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Khám phá Các Tiểu vương quốc Ả Rập Thống nhất 🇦🇪\nTừ đường chân trời tương lai đến những ngôi làng sa mạc cổ kính, UAE mang đến sự hòa quyện tuyệt vời giữa xa hoa hiện đại, văn hóa giàu bản sắc và cảnh quan ngoạn mục.",
+      "rollIn": true,
+      "stagger": 0.002,
+      "params": {
+        "maxLines": 10
+      },
+      "note": "the draft rolls in, the composer unfocused",
+      "_stage2": "DECISIONS 55: maxLines 10 = the composer grows to the draft's own 8 lines (Exploring the United Arab Emirates / flag / the 6-line paragraph), so the title stays visible from the roll-in to the expand tap; set before the beat on the empty field (PromoDemoScript type case). 10, not 8: headroom for longer translations (the field only grows to the text's line count). The placeholder fade (row 3) is the engine's default (hintFadeLag 2, glyph 0.42)."
+    },
+    {
+      "t": 1.983,
+      "action": "tap",
+      "target": "composer.expand"
+    },
+    {
+      "t": 2.533,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "titleEnd"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.033,
+      "action": "tap",
+      "target": "editor.toolbar:text"
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "contextMenu.item:Tiêu đề"
+    },
+    {
+      "t": 4.35,
+      "action": "tap",
+      "target": "contextMenu.item:Tiêu đề 1"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.983,
+      "action": "tap",
+      "target": "editor.toolbar:attach",
+      "note": "the armed photo, no attachment menu"
+    },
+    {
+      "t": 5.933,
+      "action": "command",
+      "name": "richEditorInsert",
+      "params": {
+        "blocks": [
+          3,
+          4,
+          5
+        ],
+        "atEnd": true,
+        "stagger": 0.12
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.1,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.117,
+      "action": "tap",
+      "target": "editor.toolbar:table",
+      "note": "the armed prefilled table"
+    },
+    {
+      "t": 6.2,
+      "action": "scroll",
+      "target": "editor.document",
+      "by": 190,
+      "duration": 0.4,
+      "easing": "easeOut",
+      "note": "the new table into view (it lands under the toolbar; no caret reveal into a cell)"
+    },
+    {
+      "t": 6.667,
+      "action": "command",
+      "name": "richEditorInsert",
+      "params": {
+        "from": 7,
+        "atEnd": true,
+        "suppressReveal": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.7,
+      "action": "scroll",
+      "target": "editor.document",
+      "params": {
+        "toEnd": true
+      },
+      "duration": 5.0,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 11.983,
+      "action": "tap",
+      "target": "editor.send",
+      "note": "the ring; the send is the command (a synthetic touch does not reach the glass button); swallowed: the editor closes, the composer empties",
+      "params": {
+        "touch": false
+      }
+    },
+    {
+      "t": 11.983,
+      "action": "command",
+      "name": "richEditorSend",
+      "hidden": true
+    },
+    {
+      "t": 13.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.6,
+      "action": "end"
+    }
+  ],
+  "statusBarFrom": 0.84
+}

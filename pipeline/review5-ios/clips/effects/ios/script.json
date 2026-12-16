@@ -1,0 +1,182 @@
+{
+  "feature": "effects",
+  "region": "top",
+  "duration": 18.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma"
+  },
+  "usefulHeight": 488,
+  "stillBackground": false,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "beats": [
+    {
+      "t": -1.65,
+      "action": "command",
+      "name": "keyboardInCrop",
+      "params": {},
+      "hidden": true
+    },
+    {
+      "t": -1.2,
+      "action": "type",
+      "text": "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "the draft at t0 (set at once, no focus)"
+    },
+    {
+      "t": -0.9,
+      "action": "command",
+      "name": "prerenderEffects",
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 46, 'no dropped frames'): message effects play from prerendered frames on the render server; the warm-up pass's first play of each effect renders them (the simulator's renderer dropped a frame every ~10 frames during the strawberry effect)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "start"
+      }
+    },
+    {
+      "t": 0.65,
+      "action": "longPress",
+      "target": "composer.send",
+      "hold": 0.45
+    },
+    {
+      "t": 1.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "menu"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.45,
+      "action": "tap",
+      "target": "reactions.item:❤️"
+    },
+    {
+      "t": 4.433333,
+      "action": "tap",
+      "target": "reactions.expand"
+    },
+    {
+      "t": 4.966667,
+      "action": "tap",
+      "target": "effectPicker.item:🍾"
+    },
+    {
+      "t": 6.28,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "picker"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.366667,
+      "action": "scroll",
+      "target": "effectPicker",
+      "by": 396,
+      "duration": 0.75,
+      "hidden": true,
+      "params": {
+        "revealCurve": true
+      }
+    },
+    {
+      "t": 7.166667,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "stickers"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.433333,
+      "action": "tap",
+      "target": "effectPicker.sticker[7]"
+    },
+    {
+      "t": 9.816667,
+      "action": "tap",
+      "target": "sendMenu.send"
+    },
+    {
+      "t": 9.916667,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true
+    },
+    {
+      "t": 12.333333,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0,
+        "after": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.816667,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1,
+        "after": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.816667,
+      "action": "command",
+      "name": "clearChat",
+      "params": {
+        "dust": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.25,
+      "action": "type",
+      "text": "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.",
+      "rollIn": true,
+      "stagger": 0.0045,
+      "hidden": true,
+      "params": {
+        "glyph": 0.2,
+        "blur": true,
+        "hintFade": true,
+        "hintFadeLag": -1.8
+      }
+    },
+    {
+      "t": 17.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.5,
+      "action": "end"
+    }
+  ],
+  "dustSpeed": 2.0
+}

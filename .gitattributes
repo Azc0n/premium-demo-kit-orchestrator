@@ -1,0 +1,11 @@
+* -text
+*.mp4 binary
+*.mov binary
+*.tgs binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.webm binary
+*.ogg binary
+*.xz binary
+*.strings -text

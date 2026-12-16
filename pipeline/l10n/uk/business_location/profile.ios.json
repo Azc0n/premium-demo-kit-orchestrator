@@ -1,0 +1,153 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "mapSnapshotPath": "assets/map-ios.png",
+  "mapImagePath": "assets/map-full.jpg",
+  "demoNow": "2026-11-03 09:41",
+  "location": {
+    "sheetTop": 448,
+    "etaSeconds": {
+      "driving": 660,
+      "walking": 3480
+    },
+    "user": {
+      "latitude": 25.14204,
+      "longitude": 55.139
+    },
+    "distanceLocale": "en_001",
+    "panelShowsAddress": false
+  },
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Солодка пекарня",
+      "phone": "",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "emojiStatus": "cake",
+      "lastSeen": "recently",
+      "bio": "Солодка пекарня пропонує вишуканий вибір тортів, випічки та хліба ручної роботи за традиційними рецептами з найкращих інгредієнтів.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Пекарський острів, вул. Солодка, Дубай, ОАЕ",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "stories": [
+        {
+          "path": "assets/post-3.jpg"
+        },
+        {
+          "path": "assets/post-2.jpg"
+        },
+        {
+          "path": "assets/post-1.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Ласкаво просимо до Солодкої пекарні! Свіжа випічка щоранку.",
+          "time": "8:30 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "photo",
+            "path": "assets/post-1.jpg"
+          },
+          "time": "8:31 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "file",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+            "name": "Menu.pdf"
+          },
+          "time": "8:32 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "voice",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/media/emma-voice.ogg",
+            "duration": 7
+          },
+          "time": "8:33 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "webpage",
+            "url": "https://t.me/sweetbakery",
+            "displayUrl": "t.me/sweetbakery",
+            "siteName": "Telegram",
+            "title": "Солодка пекарня",
+            "description": "Торти, випічка та хліб ручної роботи."
+          },
+          "time": "8:34 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": false,
+          "text": "Ви приймаєте замовлення на торти?",
+          "time": "9:40 AM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "Так! Надішліть свою ідею, і ми його спечемо.",
+          "time": "9:41 AM",
+          "daysAgo": 1
+        }
+      ]
+    }
+  ]
+}

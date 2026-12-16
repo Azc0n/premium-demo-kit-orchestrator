@@ -1,0 +1,78 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 6.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "profile",
+    "peer": "me"
+  },
+  "lead": 3.0,
+  "tail": 0.5,
+  "warmup": false,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.22,
+      "action": "command",
+      "name": "openPeerGifts",
+      "params": {
+        "peer": "Jennifer Brown",
+        "collection": 1
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.02,
+      "action": "scroll",
+      "target": "profile",
+      "by": 153,
+      "duration": 0.53,
+      "easing": "easeInOut",
+      "hidden": true
+    },
+    {
+      "t": 2.0,
+      "action": "tap",
+      "target": "gift.collection:2"
+    },
+    {
+      "t": 3.48333,
+      "action": "tap",
+      "target": "gift.collection:3"
+    },
+    {
+      "t": 4.6,
+      "action": "command",
+      "name": "openResale",
+      "params": {},
+      "hidden": true
+    },
+    {
+      "t": 5.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.0,
+      "action": "end"
+    }
+  ],
+  "frames": 360
+}

@@ -1,0 +1,70 @@
+{
+  "_comment": "Android gifts (2026-11-08): the iOS take's data (assets/gifts.android.json = assets/qr-studio.json with clip-local TGS); PromoDemoGifts answers the gift requests. Pre-build draft: profile.android.draft.json.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Ron",
+    "lastName": "Walters",
+    "username": "ron",
+    "phone": "888992911",
+    "avatarPath": "assets/av/ron.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Jennifer",
+      "lastName": "Brown",
+      "username": "jennifer",
+      "avatarPath": "assets/av/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "profileGifts": 14,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Loved the new collectibles on your profile!",
+          "time": "9:40 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Thanks! Check out my Indigo set 🎁",
+          "time": "9:41:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "assets/av/roberto.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Sent you a gift 🎁",
+          "time": "9:12 PM"
+        }
+      ]
+    }
+  ],
+  "gifts": {
+    "manifest": "assets/gifts.android.json"
+  },
+  "starsBalance": 91531,
+  "script": "script.android.json",
+  "visualClock": {
+    "giftRollMs": 2520
+  },
+  "traceVisualClock": true
+}

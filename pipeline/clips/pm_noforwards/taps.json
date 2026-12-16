@@ -1,0 +1,44 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py previews: iOS 13.2 layout on the 402x874 pt screen (top 603 pt kept), scaled from the 720 px-wide old frames (x402/720) and the current nav/profile/sheet layouts; the autopilot log replaces this file with live control positions. kind: tap | press (hold s). t = clip seconds (storyboard frame / 60) of the finger-down.",
+  "_estimates": true,
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 0.05,
+      "x": 201,
+      "y": 84,
+      "kind": "tap",
+      "note": "chat title pill 'Penelope / last seen just now' under the Dynamic Island (nav bar centre); the old ring sat up-left of the pill, the remake centres it"
+    },
+    {
+      "t": 1.03,
+      "x": 342,
+      "y": 279,
+      "kind": "tap",
+      "note": "profile 'more' button: 13.2 shows FIVE header buttons opened from a chat (call, video, mute, search, more; PeerInfoData.swift:2733-2765) so 'more' is the 5th, further right than the old 4th; estimate"
+    },
+    {
+      "t": 2.5,
+      "x": 271,
+      "y": 424,
+      "kind": "tap",
+      "note": "'Disable Sharing' row of the glass menu anchored on the more button (6th item); moves with the menu height per language"
+    },
+    {
+      "t": 4.48,
+      "x": 201,
+      "y": 558,
+      "kind": "tap",
+      "note": "blue 'Disable Sharing' button at the bottom of the sheet (inside the 603 pt window only if the sheet is <= 603 pt tall; verify)"
+    },
+    {
+      "t": 6.05,
+      "x": 168,
+      "y": 184,
+      "kind": "press",
+      "hold": 0.85,
+      "note": "album photo (chat.message[1] in the script); estimate"
+    }
+  ],
+  "_android_note": "Android taps (402 dp screen), resolved live by PromoDemoScript (script.android.json): header avatar/name ~(151, 61) at 0.03; the ⋮ ~(363, 53) at 1.03; 'Disable Sharing' popup row ~(268, 304) at 2.50; sheet button ~(201, 558) at 4.48; album photo ~(360, 168) TAP at 6.53 (13.2.0 opens the message popup on a tap; a long press selects) — the old held ring may be kept as kind press hold 0.35 in post."
+}

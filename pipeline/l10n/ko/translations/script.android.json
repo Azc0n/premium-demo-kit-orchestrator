@@ -1,0 +1,182 @@
+{
+  "feature": "translations",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "ko",
+  "start": {
+    "screen": "chat",
+    "peer": "Чим займемось?",
+    "scroll": "message:2:140"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 250000,
+  "_options": "Android take of the old 9.000 s timeline (plan §3). The channel starts at its first post (message 2 from the newest) with the bubble's top under the translate bar; the translate taps are skipped by the warm-up (\"warmup\": false: a warm-up translation would leave cached texts and no shimmer in the take); the group is reached through the demo's in-app banner (deliverIncomingMessage); the loop: the channel untranslated while covered (resetTranslation) and the pop re-pins its first post on its first frame.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "scroll",
+      "target": "chat",
+      "by": 732,
+      "duration": 1.55,
+      "easing": "easeInOut",
+      "note": "frames 1-96: through post 1 (726 dp + the gap) until post 2's top is under the bar; post 1 stays laid out behind the header (translated with the others, the way back can measure it)"
+    },
+    {
+      "t": 1.5,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false,
+      "note": "f90: Translate to English → shimmer, the canned English after 0.35 s, 'Show Original (Ukrainian)'"
+    },
+    {
+      "t": 2.77,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 2,
+        "topOffset": 140,
+        "easing": "easeInOut"
+      },
+      "duration": 0.75,
+      "note": "f166-211: back to the first post (now English)"
+    },
+    {
+      "t": 3.33,
+      "action": "command",
+      "name": "deliverIncomingMessage",
+      "hidden": true,
+      "params": {
+        "peer": "旅行讨论：中国",
+        "from": "赵艺萌",
+        "text": "我会推荐北京：北京是一个高楼耸立的现代化大都市，但也有胡同和公园可以放松。",
+        "banner": true,
+        "translations": {
+          "en": "I'd recommend Beijing: it's a modern metropolis of high-rises, but it also has hutongs and parks to relax in.",
+          "ar": "أنصح ببكين: مدينة حديثة ناطحات سحابها عالية، لكن فيها أيضًا أزقة الهوتونغ وحدائق للاسترخاء."
+        }
+      },
+      "note": "the demo's in-app notification card drops in (decision 2)"
+    },
+    {
+      "t": 3.95,
+      "action": "tap",
+      "target": "notification.banner",
+      "note": "f237: the banner → the group"
+    },
+    {
+      "t": 4.42,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 148,
+        "easing": "easeInOut"
+      },
+      "duration": 0.35,
+      "hidden": true,
+      "note": "V5: scroll Chinese group up to Melissa Chen (msg 3) below translate bar so both Melissa & Wu stay visible"
+    },
+    {
+      "t": 4.95,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false,
+      "note": "f297: the group to English, the reply quote too"
+    },
+    {
+      "t": 5.45,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 148,
+        "easing": "easeOut"
+      },
+      "duration": 0.22,
+      "hidden": true,
+      "note": "V5: re-pin Melissa Chen after English expansion"
+    },
+    {
+      "t": 5.98,
+      "action": "tap",
+      "target": "chat.translateMenu",
+      "note": "f359: the sliders → the popup"
+    },
+    {
+      "t": 6.68,
+      "action": "tap",
+      "target": "contextMenu.item:@TranslateTo",
+      "note": "f401: Translate To → the language list"
+    },
+    {
+      "t": 7.45,
+      "action": "tap",
+      "target": "contextMenu.item:아랍어",
+      "note": "f447: Arabic → the messages and the quote right-to-left"
+    },
+    {
+      "t": 7.95,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 148,
+        "easing": "easeOut"
+      },
+      "duration": 0.2,
+      "hidden": true,
+      "note": "V5: keep Melissa Chen & Wu Wei Qi pinned below Show Original bar in Arabic"
+    },
+    {
+      "t": 8.45,
+      "action": "command",
+      "name": "resetTranslation",
+      "hidden": true,
+      "params": {
+        "peer": "Чим займемось?"
+      },
+      "note": "hidden under the group: the channel back to Ukrainian"
+    },
+    {
+      "t": 8.55,
+      "action": "command",
+      "name": "pop",
+      "hidden": true,
+      "params": {
+        "repin": {
+          "toMessage": 2,
+          "topOffset": 140
+        }
+      },
+      "note": "f506: back to the channel without a press; its first post re-pinned from the first frame"
+    },
+    {
+      "t": 8.98,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.5,
+      "action": "end"
+    }
+  ],
+  "hidePagedown": true
+}

@@ -1,0 +1,32 @@
+{
+ "_comment": "message_privacy, iOS take S (the OWNER: Alice, Premium): Privacy ▸ Messages pushed directly (start screen messagePrivacy, on Everybody). paidMessagesDefaultStars: the first amount 750 (the app's literal 400); removeFeeExceptions: Emma is exempt ('Remove Fee 1'). Charge for Messages is offered (paidMessagesAvailable, implied). STAND-INS: the avatars (App Store cast). Planner draft: drafts/ios-planner/.",
+ "firstName": "Alice",
+ "lastName": "",
+ "phone": "14155550123",
+ "username": "alice",
+ "premium": true,
+ "walletDemo": false,
+ "qrStudio": false,
+ "avatarPath": "assets/avatars/alice.jpg",
+ "paidMessagesAvailable": true,
+ "paidMessagesDefaultStars": 750,
+ "removeFeeExceptions": [
+  "Emma Watson"
+ ],
+ "contacts": [
+  {
+   "firstName": "Emma",
+   "lastName": "Watson",
+   "username": "emma",
+   "avatarPath": "assets/avatars/emma.jpg",
+   "lastSeen": "recently",
+   "messages": [
+    {
+     "incoming": true,
+     "time": "9:30 PM",
+     "text": "Hey Alice!"
+    }
+   ]
+  }
+ ]
+}

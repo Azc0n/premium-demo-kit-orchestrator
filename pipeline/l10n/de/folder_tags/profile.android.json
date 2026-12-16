@@ -1,0 +1,293 @@
+{
+  "script": "script.json",
+  "appLanguage": "de",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true,
+    "emojiStatus": "cake",
+    "emojiStatusAlt": "🍰"
+  },
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "folderTags": true,
+  "hideFolderTabCounters": true,
+  "dialogTagsMaxVisible": 3,
+  "folders": [
+    {
+      "title": "Aufträge",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Lieferung",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Feedback",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Events",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Reklamation",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Großhandel",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Peter Parker",
+    "Sister",
+    "Rob",
+    "Alicia",
+    "Patrick",
+    "Jessica",
+    "Emma",
+    "James",
+    "Penelope",
+    "Roberto",
+    "Halbert",
+    "Dwayne"
+  ],
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Hi! Ist meine Bestellung unterwegs?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Lieferung kommt in 5 Minuten."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Hey!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Kann ich eine Wunschtorte bestellen?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Das Design der Geburtstagstorte war toll!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Haben Sie etwas Glutenfreies?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Ja, wir haben glutenfreies Brot vorrätig!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Bitte mehr vegane Optionen."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Ihre Torte ist abholbereit."
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Super, angekommen."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "lastSeen": "recently",
+      "avatarPath": "avatars/white.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 AM",
+          "text": "Bis Freitag bei der Verkostung!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35 AM",
+          "text": "Machen Sie Hochzeitstorten für 80 Gäste?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34 AM",
+          "text": "Danke, die Kekse waren perfekt."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33 AM",
+          "text": "Gibt es wieder Sauerteigbrot?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32 AM",
+          "text": "Toller Service, wie immer."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31 AM",
+          "text": "Liefern Sie auch sonntags?"
+        }
+      ]
+    }
+  ],
+  "loopEmojiStatus": true,
+  "languageFile": "lang.xml"
+}

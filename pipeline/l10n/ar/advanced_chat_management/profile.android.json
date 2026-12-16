@@ -1,0 +1,339 @@
+{
+  "appLanguage": "ar",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": false,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Pizza",
+    "Mr.Sticky",
+    "Shopping Assistant",
+    "Mom",
+    "Charlie",
+    "Martin Fleming",
+    "James Pond",
+    "Canard McDuck",
+    "Donald",
+    "Little Sister",
+    "Cousin Mary",
+    "Dad",
+    "Uncle Scrooge",
+    "Duck Tales",
+    "Bird News",
+    "Blackwing",
+    "Rubber Duckman",
+    "Platypus"
+  ],
+  "contacts": [
+    {
+      "firstName": "Pizza",
+      "avatarPath": "assets/pizza.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:45 PM",
+          "text": "طلبك قريب منك! 🍕"
+        }
+      ]
+    },
+    {
+      "firstName": "Mr.Sticky",
+      "avatarPath": "assets/mr-sticky.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-1.tgs",
+            "emoji": "😄"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Shopping Assistant",
+      "avatarPath": "assets/shopping-assistant.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "3:30 PM",
+          "text": "حسناً، أراك في المول."
+        }
+      ]
+    },
+    {
+      "firstName": "Mom",
+      "avatarPath": "assets/mom.jpg",
+      "isOnline": true,
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "read": false,
+          "time": "3:29 PM",
+          "text": "لا تنسَ صندوق غدائك 😋"
+        }
+      ]
+    },
+    {
+      "firstName": "Charlie",
+      "avatarPath": "assets/charlie.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "12:30 PM",
+          "text": "لا، أعرف مكاناً أفضل."
+        }
+      ]
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Fleming",
+      "avatarPath": "assets/martin-fleming.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:00 AM",
+          "text": "كم حبة روبيان عليك أن تأكل؟"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "lastName": "Pond",
+      "avatarPath": "assets/james-pond.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:45 AM",
+          "text": "",
+          "media": {
+            "type": "photo",
+            "path": "assets/photo.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Canard",
+      "lastName": "McDuck",
+      "avatarPath": "assets/canard-mcduck.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 AM",
+          "text": "سريع كالبرق، تماماً مثل Telegram!"
+        }
+      ]
+    },
+    {
+      "firstName": "Donald",
+      "avatarPath": "assets/donald.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:19 AM",
+          "text": "كواك."
+        }
+      ]
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "assets/little-sister.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:15 AM",
+          "text": "ياي، أنت رائع!"
+        }
+      ]
+    },
+    {
+      "firstName": "Cousin Mary",
+      "avatarPath": "assets/cousin-mary.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:05 AM",
+          "text": "رأيتُ راكوناً بالأمس",
+          "media": {
+            "type": "photo",
+            "path": "assets/raccoon.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Dad",
+      "avatarPath": "assets/dad.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "8:40 AM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-2.tgs",
+            "emoji": "🤔"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Uncle Scrooge",
+      "avatarPath": "assets/uncle-scrooge.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "7:00 AM",
+          "text": "هل رأيت عملتي المحظوظة؟"
+        }
+      ]
+    },
+    {
+      "firstName": "Duck Tales",
+      "avatarPath": "assets/duck-tales.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "6:00 PM",
+          "text": "حلقة جديدة الليلة!",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Bird News",
+      "avatarPath": "assets/bird-news.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "5:00 PM",
+          "text": "عاجل: تخفيضات على البذور",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Blackwing",
+      "avatarPath": "assets/blackwing.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "4:00 PM",
+          "text": "أنا الليل.",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Rubber Duckman",
+      "avatarPath": "assets/rubber-duckman.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "3:00 PM",
+          "text": "صيء",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Platypus",
+      "avatarPath": "assets/platypus.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "2:00 PM",
+          "text": "معك بيري.",
+          "weekday": "Tue"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "العائلة",
+      "chats": [
+        "Mom",
+        "Little Sister",
+        "Cousin Mary",
+        "Dad",
+        "Uncle Scrooge"
+      ]
+    },
+    {
+      "title": "العمل",
+      "chats": [
+        "Shopping Assistant"
+      ]
+    },
+    {
+      "title": "الألعاب",
+      "chats": [
+        "Donald"
+      ]
+    },
+    {
+      "title": "الأخبار",
+      "chats": [
+        "Bird News"
+      ]
+    }
+  ],
+  "languageFile": "lang.xml"
+}

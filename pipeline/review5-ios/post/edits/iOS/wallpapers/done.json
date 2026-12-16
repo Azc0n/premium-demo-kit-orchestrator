@@ -1,0 +1,5 @@
+{
+  "src": "six/ios/wallpapers/trimmed.mp4",
+  "taps": "six/edits/iOS/wallpapers/custom.json",
+  "tool": "@STUDIO@/six/wall-finish.py"
+}

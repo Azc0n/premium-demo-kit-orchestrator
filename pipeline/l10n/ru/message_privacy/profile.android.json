@@ -1,0 +1,123 @@
+{
+  "appLanguage": "ru",
+  "script": "script.C.json",
+  "theme": {
+    "base": "Blue"
+  },
+  "liquidGlass": true,
+  "performanceClass": "high",
+  "capture": {
+    "timeScale": 5
+  },
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "me": {
+    "kind": "user",
+    "firstName": "Marco",
+    "lastName": "Rossi",
+    "username": "marcorossi",
+    "phone": "393331234567",
+    "premium": false,
+    "emoji": "🎬",
+    "starsBalance": 9500
+  },
+  "contacts": [
+    {
+      "kind": "user",
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "messages": []
+    },
+    {
+      "kind": "user",
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Ты придёшь на ужин?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Мама спрашивает"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Ау??"
+        }
+      ]
+    },
+    {
+      "kind": "user",
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Посмотри на эти апельсины"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Прямо с рынка"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Занесу немного завтра"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Договорились?"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Alice",
+    "Little Sister",
+    "Penelope"
+  ],
+  "paidMessagesNoUndo": true,
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Огромное спасибо"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "Этим летом, обещаю!"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

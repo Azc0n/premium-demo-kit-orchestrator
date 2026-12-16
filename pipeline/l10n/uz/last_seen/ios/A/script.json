@@ -1,0 +1,99 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "duration": 7.483,
+  "theme": "light",
+  "language": "uz",
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "windowHeight": 603,
+  "start": {
+    "screen": "settings",
+    "scroll": 0
+  },
+  "_stage3": "2026-11-25 (Claude), rebuilt after the 11-16 cleanup removed ios/A (stage-1 timings from NOTES.ios.md + script.json + script.android.A.json). Row 54: the large header at f0 (start scroll 0: the warm-up's scroll was kept by the settings tab), the scroll that brings 'Hide Read Time' up (windowHeight 603 makes the Last Seen list taller than its window, so it scrolls); global 16: app-driven scrolls; maxFrameRate 60.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.2,
+      "action": "scroll",
+      "target": "settings",
+      "by": 360,
+      "duration": 1.15,
+      "easing": "easeInOut",
+      "note": "V5.1: start 0.10s earlier to eliminate f0-30 hold"
+    },
+    {
+      "t": 1.65,
+      "action": "tap",
+      "target": "settings.row:Maxfiylik va xavfsizlik",
+      "note": "V5: aligned to REF"
+    },
+    {
+      "t": 3.35,
+      "action": "tap",
+      "target": "settings.row:Oxirgi faollik",
+      "note": "V5: aligned to REF"
+    },
+    {
+      "t": 4.62,
+      "action": "tap",
+      "target": "settings.row:Hech kim",
+      "warmup": false,
+      "note": "V5: aligned to REF"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 250,
+        "offset": -1
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 5.48,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 0,
+        "offset": 55
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "V5.1: 55pt offset keeps Everybody cleanly below nav bar"
+    },
+    {
+      "t": 6.52,
+      "action": "tap",
+      "target": "settings.row:Oʻqish vaqtini berkitish.switch",
+      "warmup": false,
+      "note": "V5: aligned to REF"
+    },
+    {
+      "t": 7.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.983,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

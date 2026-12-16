@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/last_seen/out/composed.mkv",
+  "taps": "six/edits/Android/last_seen/custom.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

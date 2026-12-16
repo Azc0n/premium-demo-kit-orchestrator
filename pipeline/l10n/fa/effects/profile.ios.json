@@ -1,0 +1,77 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "سلام!",
+          "time": "9:41:10 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "این شنبه ساعت ۷ شب تولدم رو جشن می‌گیرم و خیلی خوشحال می‌شم بیای! خبر بده اگر می‌تونی بیای. 💃",
+          "time": "9:41:20 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": false,
+          "text": "ممنون از دعوتت! خیلی ذوق دارم با هم جشن بگیریم. شنبه می‌بینمت! 🥰",
+          "time": "9:41:30 PM",
+          "daysAgo": 1
+        }
+      ],
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "خیلی ممنونم! از آرزوهای مهربانانه‌ات سپاسگزارم و منتظر سالی پر از شادی هستم.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "🎉",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

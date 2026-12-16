@@ -1,0 +1,99 @@
+{
+  "firstName": "Marco",
+  "lastName": "Rossi",
+  "phone": "393331234567",
+  "username": "marcorossi",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🎬",
+  "starsBalance": 9500,
+  "contacts": [
+    {
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "phone": ""
+    },
+    {
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Kom je mee-eten?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mam vraagt ernaar"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Hallo??"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Kijk deze sinaasappels eens"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Vers van de markt"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Ik neem morgen wat mee"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Afgesproken?"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Super bedankt"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "Deze zomer, beloofd!"
+    }
+  ],
+  "sendTime": "9:41 PM",
+  "sendTimeAdvances": true
+}

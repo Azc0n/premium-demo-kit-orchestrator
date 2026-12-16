@@ -1,0 +1,67 @@
+{
+  "appLanguage": "it",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "888992911",
+    "avatarPath": "assets/av/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/av/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "profileGifts": 11,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Fantastici i nuovi oggetti da collezione sul tuo profilo!",
+          "time": "9:40 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Grazie! Guarda il mio set Indigo 🎁",
+          "time": "9:41:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "assets/av/roberto.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Ti ho inviato un Papakha 🎩",
+          "time": "9:12 PM"
+        }
+      ]
+    }
+  ],
+  "gifts": {
+    "manifest": "assets/gifts.android.json"
+  },
+  "starsBalance": 91531,
+  "script": "script.android.json",
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,69 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "441234567890",
+  "username": "port",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Teleport Travel-ге қош келдіңіз",
+        "text": "Жұлдызаралық сапарлардың алғашқы ізашары",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-space-ios.jpg"
+    }
+  ],
+  "businessLinks": [
+    {
+      "title": "Қауіпсіздік",
+      "slug": "ZLsoBO93622",
+      "message": "Teleport Travel Марсқа ұшу кезінде жолаушылар қауіпсіздігін қалай қамтамасыз етеді?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "Ұшу алдында қандай дайындық қажет?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Сәлеметсіз бе! Марсқа келесі рейсте бос орындар бар ма және бағасы қандай?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html"
+    }
+  },
+  "sendTime": "9:41 PM",
+  "wallpaper": {
+    "colors": [
+      "#EFA3D8",
+      "#B39BF2",
+      "#8FDDEB",
+      "#F7C5DC"
+    ],
+    "intensity": 50,
+    "rotation": 0
+  }
+}

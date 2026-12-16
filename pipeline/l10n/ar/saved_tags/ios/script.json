@@ -1,0 +1,148 @@
+{
+  "feature": "saved_tags",
+  "_stage2": [
+    "2026-11-15, DECISIONS 51 (iOS half): every change below is a new key or beat; the stage-1 beats keep their times except the two chip taps.",
+    "hidePagedown: the 🛍 landing scrolls the filtered list ~120 pt off its newest edge, which would bring the scroll-to-bottom button into the window's bottom-right corner.",
+    "savedTagsDemo (t 0, before the chat opens): the ✅ only flies into its chip (no generic burst), a saved forward's photo keeps its author line ('Rwanda Awaits').",
+    "tagFilterCrossfade (0.2 s before each chip tap, still screen): the result cross-fades in over a still picture of the list (fade 0.1 s after 1 frame), grows 0.88 -> 1 on the old clip's spring about the tapped chip, and lands the named message 8 pt under the strip.",
+    "Chip taps 3 frames earlier (6.617 -> 6.567, 8.117 -> 8.067): the swap comes 6-7 frames after the touch and the fade 1 frame after the swap, so the fade starts on f391 / f481 as in the old clip."
+  ],
+  "region": "top",
+  "duration": 10.017,
+  "theme": "light",
+  "language": "ar",
+  "start": {
+    "screen": "chatList"
+  },
+  "usefulHeight": 660,
+  "menuBottom": 603,
+  "tagSearchUnfocused": true,
+  "hidePagedown": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "savedTagsDemo",
+      "params": {
+        "singleTagEffect": true,
+        "forwardAuthorOnMedia": true
+      },
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 51): one ✅ flying into the chip; 'Rwanda Awaits' over the Travel post's photo"
+    },
+    {
+      "t": 0.9,
+      "action": "tap",
+      "target": "chatList.row:الرسائل المحفوظة",
+      "note": "V5: pulled -0.12s earlier to match REF"
+    },
+    {
+      "t": 1.62,
+      "action": "longPress",
+      "target": "chat.message[0]",
+      "hold": 0.4,
+      "note": "the Anniversary message context menu"
+    },
+    {
+      "t": 3.32,
+      "action": "tap",
+      "target": "reactions.item:t05✅",
+      "warmup": false,
+      "note": "V5: kills f210-219 dead zone"
+    },
+    {
+      "t": 3.32,
+      "action": "command",
+      "name": "dismissOverlays",
+      "warmupOnly": true,
+      "hidden": true,
+      "note": "warm-up only: the menu closed without tagging"
+    },
+    {
+      "t": 4.48,
+      "action": "tap",
+      "target": "nav.button:بحث",
+      "note": "V5: tag-search button"
+    },
+    {
+      "t": 4.92,
+      "action": "scroll",
+      "target": "searchTags",
+      "params": {
+        "toItem": "searchTags.item:t07⏰",
+        "duration": 0.95,
+        "easing": "easeOut"
+      },
+      "note": "strip scrolls until ⏰ is at left edge"
+    },
+    {
+      "t": 6.24,
+      "action": "command",
+      "name": "tagFilterCrossfade",
+      "params": {
+        "chip": "t10✈️",
+        "land": "A land of stunning",
+        "inset": 8
+      },
+      "hidden": true,
+      "note": "arms Travel swap"
+    },
+    {
+      "t": 6.44,
+      "action": "tap",
+      "target": "searchTags.item:t10✈️",
+      "note": "V5: Travel -> Rwanda post"
+    },
+    {
+      "t": 7.74,
+      "action": "command",
+      "name": "tagFilterCrossfade",
+      "params": {
+        "chip": "t08🛍️",
+        "land": "Tent, Sleeping Bag",
+        "inset": 8
+      },
+      "hidden": true,
+      "note": "arms 🛍 swap"
+    },
+    {
+      "t": 7.94,
+      "action": "tap",
+      "target": "searchTags.item:t08🛍️",
+      "note": "V5: 🛍 -> packing list + Wife + Grocery List"
+    },
+    {
+      "t": 9.48,
+      "action": "command",
+      "name": "pop",
+      "hidden": true,
+      "note": "f566: back to the chat list (decision 9)"
+    },
+    {
+      "t": 10.017,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.517,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

@@ -1,0 +1,239 @@
+{
+  "appLanguage": "nl",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": true,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Alicia Torreaux",
+    "Premium Gebruiker",
+    "Digital Nomads",
+    "Alexis Cantrell",
+    "Max Callan"
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Staat koffie om 12:00 nog steeds?",
+          "time": "10:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Premium",
+      "lastName": "Gebruiker",
+      "username": "premiumuser",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Kijk naar mijn naam, ik heb vandaag een glanzende nieuwe ster gekregen!"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Het schittert naast mijn naam in elke chat!"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Wauw, hij schittert ook echt in mijn chatlijst..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Geweldig!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "Maar eerst tijd voor een lange lunchpauze"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Wie had gisteren de extra oplader mee?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Wie heeft dit weekend zin in een zonsondergangwandeling?",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Werk",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groepen",
+      "groups": true
+    },
+    {
+      "title": "Kanalen",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ],
+  "themePattern": "assets/pattern.svg",
+  "languageFile": "lang.xml"
+}

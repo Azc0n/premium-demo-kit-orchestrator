@@ -1,0 +1,351 @@
+{
+  "_comment": "Android emoji_status (2026-11-08): the iOS profile's data with clip-local assets; the picker's defaults (defaultStatusEmoji) and packs (emojiPacks: Duck, Hand, Love, Robo) answered offline; contacts' statuses by command setEmojiStatus. Pre-build draft: profile.android.draft.json.",
+  "_stage2": {
+    "brief": "pipeline/stage2/emoji_status/android/BRIEF.md (2026-11-15)",
+    "statusPreviewStatusBar": "DECISIONS 59: the long-press preview (SelectStatusDurationDialog) keeps the status bar instead of FLAG_FULLSCREEN (stage 1 lost clock, Wi-Fi and battery f420-f520); PromoDemoEmojiStatusStage2.keepStatusBar()",
+    "status-palm": "DECISIONS 59 / 6 (critic 2026-11-15): assets/ce/palm-static.tgs = the supplied static palm (APPLE EMOJI 3 '🌴 static.tgs', the same file as iOS assets/palm-static.tgs, md5 341c17c5): always the tree, never the coconut 'dot' (RestrictedEmoji-350 frames 27-80). Replaces the agent's palm-tree.tgs (RestrictedEmoji-350 cut at frame 113), whose frame 0 is mid-bounce (trunk ~28 units low, crown turned 4-7 degrees against frame 151 = the rest pose): it jumped at each loop wrap and rested on the bent pose",
+    "Emma Torreaux": "DECISIONS 11: no avatarPath (assets/av/emma.jpg is the helmet photo) -> the app's initials avatar",
+    "Roberto": "DECISIONS 8: his private chat's sticker path pointed outside the clip folder (../../../telegram-ios-master/...), which the emulator copy of the folder does not have -> no media, empty preview line (stage 1 f631-f839); now the clip's own assets/st/RestrictedEmoji-615.tgs (the group's)",
+    "emojiPacks": "critic 2026-11-15: unchanged from stage 1 (Duck, Hand, Love Icons, Robo). DECISIONS 13 removes Love Icons from infinite_reactions only; pipeline/assets/INDEX.md lists Love Icons as an emoji_status stand-in and iOS keeps it (only its tab icon shows) - its removal here is under Not requested",
+    "Digital Nomads.members": "DECISIONS 59 / 15 (critic 2026-11-15): Roberto first, so the member list reads Alex (owner), Roxanne (online), Roberto, Emma (cut): the three statusBurst rows (Roxanne 🌴, Roberto 🦆, Alex 🦆 = the old clip's Katie / Brian / Elizabeth, and the iOS take's Roxanne / Roberto / Alex) inside the 603-dp window; participants keep this order (PromoDemoSeeder.seedFullChats adds them in members order) and ProfileActivity.updateOnlineCount sorts equal 'recently' statuses stably (Collections.sort, expires 0 for TL_userStatusRecently)"
+  },
+  "statusPreviewStatusBar": true,
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Elizabeth",
+    "lastName": "",
+    "username": "elizabeth",
+    "phone": "44012345689",
+    "avatarPath": "assets/av/elizabeth.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "status-wave": "assets/ce/RestrictedEmoji-160.tgs",
+    "status-zzz": "assets/ce/RestrictedEmoji-696.tgs",
+    "status-minus": "assets/ce/RestrictedEmoji-713.tgs",
+    "status-palm": "assets/ce/palm-static.tgs",
+    "status-cutlery": "assets/ce/RestrictedEmoji-468.tgs",
+    "status-bag": "assets/ce/RestrictedEmoji-227.tgs",
+    "status-briefcase": "assets/ce/RestrictedEmoji-228.tgs",
+    "status-eyes": "assets/ce/RestrictedEmoji-184.tgs",
+    "status-game": "assets/ce/RestrictedEmoji-510.tgs",
+    "status-nails": "assets/ce/RestrictedEmoji-216.tgs",
+    "status-grin": "assets/ce/RestrictedEmoji-000.tgs",
+    "status-strawberry": "assets/ce/RestrictedEmoji-410.tgs",
+    "status-frog": "assets/ce/RestrictedEmoji-245.tgs",
+    "status-chick": "assets/ce/RestrictedEmoji-254.tgs",
+    "status-teacher": "assets/ce/RestrictedEmoji-196.tgs",
+    "status-hand": "assets/ce/RestrictedEmoji-156.tgs",
+    "status-fruit": "assets/ce/RestrictedEmoji-413.tgs",
+    "status-monkey": "assets/ce/RestrictedEmoji-247.tgs",
+    "status-island": "assets/ce/RestrictedEmoji-537.tgs",
+    "status-robot": "assets/ce/RestrictedEmoji-116.tgs",
+    "status-popcorn": "assets/ce/RestrictedEmoji-446.tgs",
+    "status-gift": "assets/ce/RestrictedEmoji-608.tgs",
+    "status-duck": "assets/duck/graduate.tgs",
+    "duck-lol": "assets/apacks/DuckEmoji/01-duck-rain.tgs",
+    "duck-rain": "assets/apacks/DuckEmoji/01-duck-rain.tgs",
+    "duck-sad": "assets/apacks/DuckEmoji/02-duck-sad.tgs",
+    "duck-dance": "assets/apacks/DuckEmoji/03-duck-dance.tgs",
+    "duck-party": "assets/apacks/DuckEmoji/04-duck-party.tgs",
+    "duck-hat": "assets/apacks/DuckEmoji/05-duck-hat.tgs",
+    "duck-wednesday": "assets/apacks/DuckEmoji/06-duck-wednesday.tgs",
+    "duck-emoji": "assets/apacks/DuckEmoji/07-duck-emoji.tgs",
+    "bird-0": "assets/apacks/DuckEmoji/08-bird-0.tgs",
+    "bird-1": "assets/apacks/DuckEmoji/09-bird-1.tgs",
+    "bird-2": "assets/apacks/DuckEmoji/10-bird-2.tgs",
+    "bird-3": "assets/apacks/DuckEmoji/11-bird-3.tgs",
+    "bird-4": "assets/apacks/DuckEmoji/12-bird-4.tgs",
+    "bird-5": "assets/apacks/DuckEmoji/13-bird-5.tgs",
+    "bird-6": "assets/apacks/DuckEmoji/14-bird-6.tgs",
+    "bird-7": "assets/apacks/DuckEmoji/15-bird-7.tgs",
+    "bird-8": "assets/apacks/DuckEmoji/16-bird-8.tgs",
+    "bird-9": "assets/apacks/DuckEmoji/17-bird-9.tgs",
+    "bird-10": "assets/apacks/DuckEmoji/18-bird-10.tgs",
+    "bird-11": "assets/apacks/DuckEmoji/19-bird-11.tgs"
+  },
+  "defaultStatusEmoji": [
+    "status-wave",
+    "status-zzz",
+    "status-minus",
+    "status-palm",
+    "status-cutlery",
+    "status-bag",
+    "status-briefcase",
+    "status-eyes",
+    "status-game",
+    "status-nails",
+    "status-grin",
+    "status-duck",
+    "status-strawberry",
+    "status-frog",
+    "status-chick",
+    "status-teacher",
+    "status-hand",
+    "status-fruit",
+    "status-monkey",
+    "status-island",
+    "status-robot",
+    "status-popcorn",
+    "status-gift"
+  ],
+  "emojiPacks": [
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "dir": "assets/apacks/DuckEmoji"
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "dir": "assets/apacks/HandEmoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/apacks/LoveIcons"
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/apacks/RoboEmoji"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Monica",
+      "lastName": "Woods",
+      "username": "monica",
+      "premium": true,
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:30",
+          "text": "What are we doing for Jen’s birthday on Friday?"
+        }
+      ],
+      "avatarPath": "assets/av/monica.jpg"
+    },
+    {
+      "firstName": "Sydney",
+      "username": "sydney",
+      "avatarPath": "assets/av/sydney.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:20",
+          "text": "🎉 in the office?"
+        }
+      ],
+      "lastName": "Parks"
+    },
+    {
+      "firstName": "Katie",
+      "username": "katie",
+      "avatarPath": "assets/av/katie.jpg",
+      "premium": true,
+      "isOnline": true,
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:05",
+          "text": "Are you coming to the meetup?"
+        },
+        {
+          "incoming": true,
+          "time": "21:41:10",
+          "text": "Let’s do that!"
+        }
+      ],
+      "lastName": ""
+    },
+    {
+      "firstName": "Brian",
+      "username": "brian",
+      "avatarPath": "assets/av/brian.jpg",
+      "premium": true,
+      "bio": "23 y.o. designer from San Francisco",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:00",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ],
+      "lastName": "Garner"
+    },
+    {
+      "firstName": "Garth",
+      "username": "garth",
+      "avatarPath": "assets/av/garth.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:10 PM",
+          "text": "Latest gravitational wave observatory tests"
+        }
+      ],
+      "lastName": "Yates"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/av/digital-nomads.jpg",
+      "memberCount": 24,
+      "onlineCount": 7,
+      "muted": true,
+      "members": [
+        "Brian Garner",
+        "Monica Woods",
+        "Sydney Parks",
+        "Katie",
+        "Garth Yates"
+      ],
+      "messages": [
+        {
+          "from": "Monica Woods",
+          "time": "21:39:50",
+          "text": "What are we doing for Jen’s birthday on Friday?"
+        },
+        {
+          "from": "Sydney Parks",
+          "time": "21:40:00",
+          "text": "🎉 in the office?"
+        },
+        {
+          "from": "Katie",
+          "time": "21:40:10",
+          "text": "Let’s do that!"
+        },
+        {
+          "from": "Brian Garner",
+          "time": "21:40:20",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "colors": [
+        "#f6d365",
+        "#fda085"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Garth Yates"
+      ],
+      "messages": [
+        {
+          "from": "Garth Yates",
+          "weekday": "Fri",
+          "time": "11:10 AM",
+          "text": "Uploaded the new icons to the shared folder"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Garth Yates"
+      ],
+      "messages": [
+        {
+          "from": "Garth Yates",
+          "weekday": "Fri",
+          "time": "10:05 AM",
+          "text": "Sunday trail is confirmed, meet at 7 AM"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Work",
+      "chats": [
+        "Monica Woods",
+        "Design Team"
+      ]
+    },
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "text": "Recital program"
+      }
+    ]
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Monica Woods",
+    "Sydney Parks",
+    "Katie",
+    "Brian Garner",
+    "Digital Nomads",
+    "Garth Yates",
+    "Design Team",
+    "Hiking Club"
+  ],
+  "script": "script.android.json",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Beach.png",
+  "visualClock": {
+    "pickerMotion": 1
+  }
+}

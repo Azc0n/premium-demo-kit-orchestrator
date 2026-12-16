@@ -1,0 +1,89 @@
+{
+  "appLanguage": "it",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "datePillToday": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "port",
+    "phone": "441234567890",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Benvenuto su Teleport Travel",
+        "text": "Pionieri dei viaggi interstellari",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-space-ios.jpg"
+      },
+      "messages": []
+    }
+  ],
+  "dialogOrder": [],
+  "businessLinks": [
+    {
+      "title": "Sicurezza",
+      "slug": "ZLsoBO93622",
+      "message": "Come garantisce Teleport Travel la sicurezza dei passeggeri verso Marte?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "Che addestramento serve prima del volo?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Ciao! Ci sono posti disponibili per il prossimo volo su Marte e potreste indicarmi i prezzi?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html",
+      "close": {
+        "duration": 500,
+        "curve": [
+          0.4,
+          0.0,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    "phoneLink": true
+  },
+  "languageFile": "lang.xml"
+}

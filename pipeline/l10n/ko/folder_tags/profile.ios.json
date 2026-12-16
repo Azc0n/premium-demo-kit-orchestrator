@@ -1,0 +1,283 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "emojiStatus": "cake",
+  "folderTags": true,
+  "folderTabCounters": false,
+  "folderTabInset": 12,
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "안녕하세요! 주문한 거 출발했나요?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:55 PM",
+          "text": "5분 뒤에 도착할 예정입니다."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "안녕!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:54 PM",
+          "text": "맞춤 케이크 주문할 수 있나요?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:53 PM",
+          "text": "생일 케이크 디자인 너무 마음에 들었어요!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:20 PM",
+          "text": "글루텐 프리 메뉴도 있나요?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:52 PM",
+          "text": "네, 글루텐 프리 빵 준비되어 있어요!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:51 PM",
+          "text": "비건 메뉴가 더 많았으면 좋겠어요."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:10 PM",
+          "text": "주문하신 케이크 픽업 준비가 완료되었습니다."
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "좋아요, 알겠습니다."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "emoji": "🧁",
+      "colors": [
+        "#f6a1b8",
+        "#c86dd7"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36:10 PM",
+          "text": "금요일 시식회에서 봬요!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "emoji": "🥐",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35:20 PM",
+          "text": "80인용 웨딩 케이크도 제작 가능할까요?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "emoji": "🍪",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34:30 PM",
+          "text": "감사해요, 쿠키 정말 맛있었어요."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "emoji": "🥯",
+      "colors": [
+        "#ffecd2",
+        "#fcb69f"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33:40 PM",
+          "text": "사워도우 다시 나왔나요?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "emoji": "🍩",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32:50 PM",
+          "text": "언제나처럼 서비스가 훌륭해요."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "emoji": "🥧",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31:00 PM",
+          "text": "일요일에도 배송하시나요?"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "주문",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "배송",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "피드백",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "이벤트",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "클레임",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "도매",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ]
+}

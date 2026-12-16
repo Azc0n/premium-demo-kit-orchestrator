@@ -1,0 +1,219 @@
+{
+  "appLanguage": "nl",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Hoi, wat zijn jullie openingstijden vandaag?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "We zijn elke dag open van 11:00 tot 20:00",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Mag ik het menu zien?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Hier is ons nieuwste menu",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Moet ik reserveren?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Hier is ons nieuwste menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "We zijn elke dag open van 11:00 tot 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "De special van deze week is gnocchi al pomodoro met verse mozzarella voor $ 16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "We nemen geen reserveringen aan – wie het eerst komt, wie het eerst maalt."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Dit zijn de favorieten waar iedereen voor terugkomt: eggs Benedict, avocadotoast en onze huisgemaakte flat white.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Heb je dieetwensen of allergieën? Laat het ons weten, dan raden we de juiste gerechten aan."
+        },
+        {
+          "text": "Glutenvrij: onze gnocchi, salades en dagsoep kunnen glutenvrij worden bereid."
+        },
+        {
+          "text": "Zuivelvrij: vraag om de pomodorosaus zonder mozzarella en havermelk bij elke koffie."
+        },
+        {
+          "text": "Notenallergie: de pesto en granola bevatten noten; al het andere wordt notenvrij bereid."
+        },
+        {
+          "text": "Vegan: avocadotoast, de linzenbowl en de tomatensoep zijn volledig vegan."
+        },
+        {
+          "text": "Eieren: de eggs Benedict, de carbonara en de tiramisu bevatten ei."
+        },
+        {
+          "text": "Schaaldieren: alleen de vrijdagse paella bevat schaaldieren."
+        },
+        {
+          "text": "Onze keuken is klein, dus sporen van allergenen zijn niet volledig uit te sluiten – meld het bij de bediening."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "We accepteren contant, pin, creditcards en mobiel betalen. Laat het weten als je een bon wilt."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Ja, we doen aan afhalen! Bekijk hier ons menu en stuur je bestelling – het staat binnen ca. 20 minuten klaar."
+        },
+        {
+          "text": "Hier is ons nieuwste menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Afhalen bij de balie – noem gewoon je naam."
+        },
+        {
+          "text": "We bezorgen ook binnen 2 km bij bestellingen vanaf $ 20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "We waarderen je feedback! Laat ons weten hoe je ervaring was en of we iets kunnen verbeteren."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,219 @@
+{
+  "appLanguage": "hi",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "हाय, आज आपकी टाइमिंग क्या है?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "हम प्रतिदिन सुबह 11 बजे से रात 8 बजे तक खुले रहते हैं",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "क्या मैं मेन्यू देख सकता हूँ?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "यह रहा हमारा नया मेन्यू",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "क्या मुझे टेबल बुक करानी होगी?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "यह रहा हमारा नया मेन्यू",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "हम प्रतिदिन सुबह 11 बजे से रात 8 बजे तक खुले रहते हैं"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "इस हफ़्ते का स्पेशल है ताज़ा मोज़रेला के साथ न्योकी अल पोमोडोरो, सिर्फ़ $16.50 में",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "हम रिज़र्वेशन नहीं लेते – सभी टेबल पहले आओ, पहले पाओ के आधार पर मिलती हैं।"
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "हमारे ग्राहकों की कुछ पसंदीदा डिशेज़ जिन्हें लोग बार-बार खाने आते हैं: एग्स बेनेडिक्ट, एवोकाडो टोस्ट और हमारी सिग्नेचर फ़्लैट व्हाइट।",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "यदि आपको कोई फ़ूड एलर्जी या डाइट संबंधी परहेज़ है, तो कृपया बताएँ ताकि हम आपके लिए सही डिश सुझा सकें।"
+        },
+        {
+          "text": "ग्लूटेन-फ़्री: हमारी न्योकी, सलाद और डेली सूप ग्लूटेन-फ़्री बनाए जा सकते हैं।"
+        },
+        {
+          "text": "डेयरी-फ़्री: बिना मोज़रेला के पोमोडोरो सॉस और किसी भी कॉफ़ी में ओट-मिल्क विकल्प माँगें।"
+        },
+        {
+          "text": "नट एलर्जी: पेस्टो और ग्रैनोला में मेवे हैं; बाकी सब बिना मेवों के बनाया जाता है।"
+        },
+        {
+          "text": "वीगन: एवोकाडो टोस्ट, लेंटिल बाउल और टमाटर सूप पूरी तरह वीगन हैं।"
+        },
+        {
+          "text": "अंडे: एग्स बेनेडिक्ट, कार्बोनारा और तिरामिसू में अंडा होता है।"
+        },
+        {
+          "text": "शेलफ़िश: केवल शुक्रवार के पाएला में शेलफ़िश होती है।"
+        },
+        {
+          "text": "हमारी रसोई छोटी है, इसलिए एलर्जी के अंश पूरी तरह टालना संभव नहीं – कृपया अपने सर्वर को बताएँ।"
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "हम नकद, क्रेडिट/डेबिट कार्ड और मोबाइल पेमेंट स्वीकार करते हैं। यदि आपको ऑर्डर की रसीद चाहिए तो बताएँ।"
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "हाँ, हमारे पास टेकअवे उपलब्ध है! आप यहाँ मेन्यू देखकर अपना ऑर्डर भेज सकते हैं – हम लगभग 20 मिनट में तैयार कर देंगे।"
+        },
+        {
+          "text": "यह रहा हमारा नया मेन्यू",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "पिकअप काउंटर से होगा – बस हमें अपना नाम बता दें।"
+        },
+        {
+          "text": "हम $20 से अधिक के ऑर्डर पर 2 किमी के भीतर डिलीवरी भी करते हैं।"
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "हम आपके फ़ीडबैक को महत्व देते हैं! कृपया अपने अनुभव के बारे में बताएँ या यदि हम कुछ बेहतर कर सकते हैं तो सुझाव दें।"
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

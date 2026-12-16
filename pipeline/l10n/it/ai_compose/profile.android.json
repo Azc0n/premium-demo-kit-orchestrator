@@ -1,0 +1,220 @@
+{
+  "appLanguage": "it",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Ceniamo insieme questa settimana"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Che giorno?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formale",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Breve",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribale",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblico",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "Giovedì sono legato alla fatica, ma venerdì al tramonto sarò libero. Oppure spezziamo il pane al meriggio di sabato. Poiché in verità sta scritto: \"Un cuore allegro è un buon rimedio.\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "Giovedì non posso, quindi venerdì sera o sabato pomeriggio",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Giovedì non posso, quindi venerdì sera 🌛 o sabato pomeriggio 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 39,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 62,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "Avrei dovuto dire che sono disponibile anche domenica e lunedì – sono i miei giorni liberi. Dove vuoi andare?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 39,
+            "length": 5,
+            "old": "anke"
+          },
+          {
+            "type": "replace",
+            "offset": 56,
+            "length": 6,
+            "old": "lunedi"
+          },
+          {
+            "type": "replace",
+            "offset": 63,
+            "length": 6,
+            "old": "–sono"
+          },
+          {
+            "type": "replace",
+            "offset": 72,
+            "length": 4,
+            "old": "mei"
+          },
+          {
+            "type": "replace",
+            "offset": 97,
+            "length": 4,
+            "old": "voi"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

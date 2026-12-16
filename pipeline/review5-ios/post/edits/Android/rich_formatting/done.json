@@ -1,0 +1,5 @@
+{
+  "src": "android6/raw/clips/rich_formatting/out/rich_formatting.android.en.cut.mov",
+  "taps": "android6/raw/clips/rich_formatting/out/touches.json",
+  "tool": "@STUDIO@/four/richpass/finish.py"
+}

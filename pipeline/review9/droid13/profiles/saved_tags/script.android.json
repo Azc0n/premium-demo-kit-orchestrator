@@ -1,0 +1,96 @@
+{
+  "feature": "saved_tags",
+  "region": "top",
+  "duration": 10.017,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatList"
+  },
+  "usefulHeight": 660,
+  "menuBottomDp": 603,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.017,
+      "action": "tap",
+      "target": "chatList.row:Saved Messages"
+    },
+    {
+      "t": 1.967,
+      "action": "tap",
+      "target": "chat.message[0]"
+    },
+    {
+      "t": 3.517,
+      "action": "tap",
+      "target": "reactions.item:✅",
+      "warmup": false
+    },
+    {
+      "t": 3.517,
+      "action": "command",
+      "name": "closeMenu",
+      "warmupOnly": true,
+      "hidden": true
+    },
+    {
+      "t": 4.517,
+      "action": "tap",
+      "target": "nav.button:@Search"
+    },
+    {
+      "t": 4.983,
+      "action": "scroll",
+      "target": "searchTags",
+      "params": {
+        "toItem": "searchTags.item:🔑",
+        "duration": 0.95,
+        "easing": "easeOut"
+      }
+    },
+    {
+      "t": 6.517,
+      "action": "tap",
+      "target": "searchTags.item:✅",
+      "warmup": false
+    },
+    {
+      "t": 8.017,
+      "action": "tap",
+      "target": "searchTags.item:✅",
+      "warmup": false
+    },
+    {
+      "t": 9.433,
+      "action": "command",
+      "name": "pop",
+      "hidden": true
+    },
+    {
+      "t": 10.017,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.517,
+      "action": "end"
+    }
+  ],
+  "frames": 601
+}

@@ -1,0 +1,165 @@
+{
+  "_comment": "business_location clip, Android 13.2.0 promo-demo profile (English). The Sweet Bakery seed of business_hours (pipeline/clips/business_hours/profile.android.json) verbatim, plus mapImagePath for the Location screen. Keys: PromoDemoProfile.java + PromoDemoSeeder.java + PromoDemoBusinessHours.java (tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/), docs/promo-demos-android.md 'business_hours' and 'business_location'. Paths are relative to this file; the wrapper pushes the folder (except out/). Run: Tools/promo-demo/paywall/record_android.py <this clip dir> --profile profile.android.json --lang en (PromoDemoScript executes script.json: start = the bakery's profile pinned at the info block, warm-up + reset, the tap on the map thumbnail, the tap on the Location screen's back pill; taps.json written by the app from the controls' live positions). The bakery has no username (it would add a Username row between the bio and the hours) and no phone (no phone row).",
+  "_stage2": "Stage 2 (2026-11-13): contacts[0].posts has six photos like business_hours' stage-2 profile (DECISIONS 8; business_hours row 25) — the Posts grid gets a second row whose top sliver ends the 603 dp window instead of a 24 dp grey band (579-603 dp on the 11-05 delivery); post-4.jpg is copied from pipeline/clips/business_hours/assets. Everything else is unchanged; the zoom transition is a script key (script.json 'zoomTransition'). The stand-ins stay until the cake photos and the marina map arrive (DECISIONS 17): keep assets/map.png = the centre 660 px of assets/map-full.jpg scaled to 264 px (script zoomTransition.fromScale 0.2 = 132 px drawn / 660 px of map) when the map is replaced.",
+  "_keys": [
+    "mapImagePath: the Location screen's map (LocationActivity demo overlay: the image 1 px per screen px with its centre at the camera's point, the app's map_pin2 with its tip there; the map provider is not initialised, so nothing waits for tiles or GL). The thumbnail (mapSnapshotPath) is the centre of the same image, as in the old clip",
+    "clock: 2026-11-03 is a Tuesday; 10:30 AM is inside Tuesday's 9-18 hours, so the hours row reads 'Open' + today's hours (no 'closes in 2 hours' in 13.2). clock.timezone = the emulator's zone (device-setup.sh sets persist.sys.timezone before the clock); clock.hourFormat 12 = 'settings put system time_12_24 12'",
+    "contacts[].bio / businessHours / businessLocation / posts -> a TL_userFull handed to MessagesController at seeding (users.getFullUser stays unanswered); businessHours.timezone 'device' = the emulator's zone, so no 'my time / local time' pill",
+    "contacts[].emojiStatus: a customEmoji name (static WEBP) shown next to the name in the header; emojiStatusAlt its emoji. The Location panel's title is the peer NAME (getPeerName), so it reads 'Sweet Bakery' without the status glyph; put the cake in firstName instead if the panel must read 'Sweet Bakery 🍰' (then the header shows it as part of the name)",
+    "contacts[].businessLocation.latitude/longitude: Dubai Marina; the geo point is only the pin's data (the map is the image)",
+    "contacts[].posts: pinned profile posts = the 'Posts' tab (stories.getPinnedStories answered; photos staged as TL_photo sizes m/x); not the chat list's active stories, so the header avatar has no story ring",
+    "contacts[].sharedMediaTabs: messages.getSearchCounters answered with 1 per named tab (Media, Files, Links, Music, Voice in the 13.2 strip order) without any media message",
+    "mapSnapshotPath: the location row's 44 dp thumbnail (ProfileLocationCell demo branch; upload.getWebFile is never answered offline)",
+    "liquidGlass true: user decision G5 (Liquid Glass on for Android; the Location screen's header and sheet are glass)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "timezone": "Asia/Dubai",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "_comment": "'Blue' is the app's default light theme (Theme.java built-in names).",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "mapSnapshotPath": "assets/map.png",
+  "mapImagePath": "assets/map-full.jpg",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "recently",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "bio": "Sweet Bakery offers an exquisite selection of handmade cakes, pastries, and breads, crafted using traditional recipes and the finest ingredients.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Bakery Island, Sweet Street, Dubai, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:30 AM",
+          "_placeholder": "App Store seed photo roxanne-6.jpg (donuts) until the flower-crown cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:31 AM",
+          "_placeholder": "App Store seed photo roxanne-9.jpg (coffee) until the geometric cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:32 AM",
+          "_placeholder": "App Store seed photo roxanne-7.jpg (dried flowers) until the rainbow drip cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-4.jpg",
+          "time": "8:33 AM",
+          "_placeholder": "stage 2 (DECISIONS 8 / 25): grid row 2, App Store seed photo roxanne-4.jpg (toast) until three more bakery photos exist"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:34 AM",
+          "_placeholder": "grid row 2: post-1 again (only the row's top sliver is inside the window)"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:35 AM",
+          "_placeholder": "grid row 2: post-2 again"
+        }
+      ],
+      "sharedMediaTabs": [
+        "media",
+        "files",
+        "links",
+        "music",
+        "voice"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Welcome to Sweet Bakery! Fresh pastries every morning.",
+          "time": "8:30 AM",
+          "weekday": "Sat"
+        },
+        {
+          "incoming": false,
+          "text": "Do you take custom cake orders?",
+          "time": "9:40 AM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Yes! Send us your idea and we will bake it.",
+          "time": "9:41 AM",
+          "weekday": "Mon"
+        }
+      ]
+    }
+  ]
+}

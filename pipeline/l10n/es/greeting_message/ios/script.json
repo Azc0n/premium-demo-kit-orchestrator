@@ -1,0 +1,142 @@
+{
+  "feature": "greeting_message",
+  "region": "top",
+  "duration": 4.5,
+  "frames": 270,
+  "fps": 60,
+  "theme": "light",
+  "language": "es",
+  "start": {
+    "screen": "chat",
+    "peer": "Dulce Panadería 🍰"
+  },
+  "lead": 3.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "_stage2": "2026-11-13, DECISIONS 32 (+ 6, 14): the dino's phase is the old clip's. The TGS (assets/hi-dino.tgs, 172 frames at 60 fps, a seamless cycle: two instances of one 172-frame precomp, so frame 171 -> 0 are consecutive precomp frames) has the open-mouth 'Hi' on its frame 0, and the old clip shows TGS frame n on clip frame n (measured: balloon bump f22, gone f27, the peek's top f89, sunk f97) and TGS (n - 270) mod 172 in the tail (f243 = 145 ... f269 = 171). Both playGreetingSticker beats therefore restart at frame 147 instead of 0 (stage 1 showed frame 25 on f0: the balloon's last speck, and an empty pool f75-f96): 147 + 25 = 172 = frame 0 on f0 and on f269, 'Hi' open f0-f22, the dino up at its tallest on f89 (the Send touch-down) and sinking under the fading card (f94-f104). drive true (the stage-2 per-tick driver) = one sticker frame per display frame, no doubled frames, the same phase at both ends. Nothing else changes: the composer placeholder's 100 ms fade (DECISIONS 3) is the runner's own on every type beat; the ending stays the app's deletion (DECISIONS 4).",
+  "loop": {
+    "returnsToStart": true,
+    "seam": "force",
+    "note": "empty chat (greeting card + the Hi dino, 'Hi' open on frame 0) -> 'Good morning!' rolled into the composer -> Send (the dino peeks up as the finger lands, the bubble flies up, Today pill, check-check, the card fades with the dino sinking) -> the greeting slides in -> hold -> clearChat (both messages removed locally, the card fades back in with the dino up again) -> the dino opens its mouth, 'Hi' pops (f257-f267) -> f269 = f0. The dino animates across the seam: playGreetingSticker restarts it at TGS frame 147 twenty-five frames before t0 and twenty-six before f269 (the restarted node of the rebuilt card shows its frames one tick later), so f0 and f269 both show TGS frame 0 (finish_clip --seam force then copies f0 into f269). stillBackground: iOS keeps the gradient phase private (decision D5 fallback: still)."
+  },
+  "notes": [
+    "iOS take script (../script.json is the Android one). Model: away_message/ios/script.json.",
+    "Anchoring: the sticker animates through the whole take; record_ios.sh --normalize '--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15' anchors frame 0 on the type beat's first visible change in the composer band (f34: the mic -> send morph's first frame steps 37 grey levels there on the light theme, measured on the stage-1 raw take; the placeholder now stays two more frames and fades f36-f42) and retimes the rings there.",
+    "Run record_ios.sh WITHOUT --loop: with the driven sticker the picture at f270 is one sticker step after f269 by design; the seam that matters is f269 vs f0 (stage2/ios/check_take.py on take.mp4, then finish_clip --seam force).",
+    "Send: a 1-frame tap; touch-down f89 = the dino's tallest frame (TGS 89).",
+    "Phase arithmetic for a change: a restart at `frame` F twenty-five ticks before t0 shows TGS (F + 25) mod 172 on f0 (stage-1 take: F 0 -> the picture of old f25 on f0; the log's stickerFrame at t0 is one less, it is read before that tick's step). Shift the whole phase by k frames later in the clip = F - k in BOTH beats; fix a seam mismatch with the tail beat's F alone."
+  ],
+  "beats": [
+    {
+      "t": -0.4167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 147,
+        "drive": true
+      },
+      "note": "STAGE 2 (DECISIONS 32). pre-roll, 25 frames before t0 (pairs with 4.05): restart at TGS frame 147 so that f0 shows TGS frame 0 = the old clip's f0 (mouth wide open, the 'Hi' balloon at full size); was frame 0 (f0 = TGS 25, the balloon's last speck). drive true: the runner steps the sticker one frame per display-link tick (was false: the sticker's own 60 Hz timer doubled a frame at f33, f37 and f261). Expected log: 'command playGreetingSticker: frame 147 (was N of 172) at -0.416 driven' and 'geometry t0: ... stickerFrame=171/172'"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "start: card rect, sticker rect and frame (171 expected: read before this tick's step to frame 0), composer top"
+    },
+    {
+      "t": 0.55,
+      "action": "tap",
+      "target": "composer.input",
+      "touch": false,
+      "hidden": false,
+      "note": "V5: ring aligned tightly with typing start"
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "text": "¡Buenos días!",
+      "rollIn": true,
+      "stagger": 0.022,
+      "params": {
+        "glyph": 0.28,
+        "hintFadeLag": 1
+      },
+      "note": "V5: tighter stagger so full text holds crisply before Send"
+    },
+    {
+      "t": 1.52,
+      "action": "tap",
+      "target": "composer.send",
+      "hold": 0.01,
+      "hidden": false,
+      "note": "touch-down f91, up f92 = the send"
+    },
+    {
+      "t": 1.55,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      },
+      "note": "polls until the pending message exists, then sent + read (check-check)"
+    },
+    {
+      "t": 1.983,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "timestampOffset": 1,
+        "text": "¡Bienvenido a **Dulce Panadería**! 🍰\n\nNos alegra tenerte aquí. Si tienes dudas sobre el menú, opciones dietéticas o deseas hacer un pedido, escríbenos. Nuestro equipo está listo para ayudarte a elegir el postre ideal. ¿Cómo podemos endulzar tu día?"
+      },
+      "note": "f119: the greeting from Sweet Bakery (bold on the name); first visible ~f121 (storyboard f122; f122 would follow the IDR at f120 with a static frame = a hold to verify)"
+    },
+    {
+      "t": 2.65,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "result"
+      },
+      "note": "both bubbles' frames"
+    },
+    {
+      "t": 3.983,
+      "action": "command",
+      "name": "splitClearChat",
+      "note": "stage 3 (Q5, D7): the old clip's ending — the bubbles slide apart (as 04)",
+      "params": {
+        "duration": 0.233
+      }
+    },
+    {
+      "t": 4.05,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 147,
+        "drive": true
+      }
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "tEnd"
+      },
+      "note": "f269: the card's rect must equal t0's; stickerFrame 0 expected (t0's 171 + 1, as stage 1 logged 24 and 25)"
+    },
+    {
+      "t": 4.5,
+      "action": "end",
+      "note": "duration; tail 0.5 s"
+    }
+  ],
+  "_stage3": "2026-11-26 (Claude): Q3 listClipBottom 555, Q5 splitClearChat ending. Previous: script.json.pre-stage3."
+}

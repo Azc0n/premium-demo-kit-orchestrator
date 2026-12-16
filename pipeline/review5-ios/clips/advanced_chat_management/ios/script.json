@@ -1,0 +1,122 @@
+{
+  "feature": "advanced_chat_management",
+  "region": "top",
+  "duration": 4.75,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chatList",
+    "folder": "all",
+    "scroll": "top"
+  },
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "_options": "Native 60 fps archive, a single reorder to Family, then the restored All list slides into the original slot. No tap target in this sequence.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "All tab, the archive row 'Duck Tales, Bird News, Blackwing, Rubber Duckman, Platypus', Pizza …"
+    },
+    {
+      "t": -0.35,
+      "action": "command",
+      "name": "archivePrepare",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ]
+      },
+      "note": "Precompute the row layers, preview mask and blur during the unrecorded lead."
+    },
+    {
+      "t": 0.5166666666666667,
+      "action": "command",
+      "name": "archiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "delays": [
+          0,
+          0.13333333333333333,
+          0.21666666666666667
+        ],
+        "scales": [
+          0.92,
+          0.96,
+          0.84
+        ],
+        "frames": 23
+      },
+      "_stage2": "DECISIONS 35: the old clip's archive — the three rows fly as cards into the Archived Chats row (old f32 / f40 / f45, ~22 frames each), the chats archived underneath"
+    },
+    {
+      "t": 1.6833333333333333,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "All",
+        "onto": "Family",
+        "duration": 0.7333333333333333,
+        "select": "onto",
+        "ring": false,
+        "log": false
+      },
+      "note": "Lift the glass tab over Family and settle as the page slides in.",
+      "_stage2": "DECISIONS 35: old f110-f150"
+    },
+    {
+      "t": 3.1,
+      "action": "command",
+      "name": "unarchiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "offscreen": true
+      },
+      "note": "Restore all three chats together, while the Family list is stationary.",
+      "_stage2": "MY-REMARKS 07 (3): the return by reverse animations — the unarchive"
+    },
+    {
+      "t": 3.683333333333333,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "All",
+        "onto": "Family",
+        "duration": 0.6666666666666666,
+        "select": "dragged",
+        "ring": false,
+        "log": false
+      },
+      "note": "All returns from the right, fully populated.",
+      "_stage2": "MY-REMARKS 07 (3): the return by reverse animations — the tab back"
+    },
+    {
+      "t": 4.7,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 4.75,
+      "action": "end"
+    }
+  ]
+}

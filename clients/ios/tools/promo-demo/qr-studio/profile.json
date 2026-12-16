@@ -1,0 +1,39 @@
+{
+  "firstName": "Alicia",
+  "phone": "888911922",
+  "username": "telegram",
+  "avatarPath": "alicia.jpg",
+  "paidMessages": 400,
+  "contacts": [
+    {
+      "firstName": "Alex", "lastName": "Mercer", "emoji": "🦉", "colors": ["#d4fc79", "#96e6a1"], "isOnline": true,
+      "messages": [
+        {"incoming": true,  "text": "Hey Alicia! Got two tickets for the Saturday show 🎟️", "age": 1560},
+        {"incoming": false, "text": "Amazing, you're the best 🙌", "age": 1440},
+        {"incoming": true,  "text": "Send me your QR code so I can add you 😊", "age": 180}
+      ]
+    },
+    {
+      "firstName": "Ben", "lastName": "Carter", "emoji": "🐻", "colors": ["#a1c4fd", "#c2e9fb"],
+      "messages": [
+        {"incoming": true,  "text": "Lunch tomorrow?", "age": 7800},
+        {"incoming": false, "text": "Sure, 1 pm at the usual place?", "age": 7200},
+        {"incoming": true,  "text": "Perfect 👍", "age": 7020}
+      ]
+    },
+    {
+      "firstName": "Nina", "lastName": "Park", "emoji": "🐼", "colors": ["#fbc2eb", "#a6c1ee"],
+      "messages": [
+        {"incoming": false, "text": "Thanks for the ride yesterday! 🚕", "age": 93600},
+        {"incoming": true,  "text": "Anytime! Send me the photos when you can 📸", "age": 90000}
+      ]
+    },
+    {
+      "firstName": "Leo", "lastName": "Martins", "emoji": "🦁", "colors": ["#fddb92", "#d1fdff"],
+      "messages": [
+        {"incoming": true,  "text": "Did you see the new update?", "age": 172800},
+        {"incoming": false, "text": "Yes! It looks great 💎", "age": 172500}
+      ]
+    }
+  ]
+}

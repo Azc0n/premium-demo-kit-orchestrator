@@ -1,0 +1,96 @@
+{
+  "appLanguage": "zh_CN",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "嗨！",
+          "read": true,
+          "time": "10:30:10 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "这周六晚上 7 点我过生日，特别希望你能来！能来的话告诉我一声。💃",
+          "read": true,
+          "time": "10:30:20 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": false,
+          "text": "谢谢邀请！超期待和你一起庆祝。周六见！🥰",
+          "read": true,
+          "time": "10:30:30 PM",
+          "weekday": "Mon"
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-math-ios.jpg"
+      }
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "非常感谢！很珍惜你的美好祝福，期待充满欢笑的新一年。",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "languageFile": "lang.xml"
+}

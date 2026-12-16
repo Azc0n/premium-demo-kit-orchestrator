@@ -1,0 +1,281 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "loopStickers": false,
+  "folders": [
+    {
+      "title": "परिवार",
+      "chats": [
+        "Mom",
+        "Little Sister",
+        "Cousin Mary",
+        "Dad",
+        "Uncle Scrooge"
+      ]
+    },
+    {
+      "title": "काम",
+      "chats": [
+        "Shopping Assistant"
+      ]
+    },
+    {
+      "title": "गेम्स",
+      "chats": [
+        "Donald"
+      ]
+    },
+    {
+      "title": "समाचार",
+      "chats": [
+        "Bird News"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Pizza",
+      "avatarPath": "assets/pizza.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:45 PM",
+          "text": "आपका ऑर्डर पास ही है! 🍕"
+        }
+      ]
+    },
+    {
+      "firstName": "Mr.Sticky",
+      "avatarPath": "assets/mr-sticky.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-1.tgs",
+            "emoji": "😄"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Shopping Assistant",
+      "avatarPath": "assets/shopping-assistant.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:30 PM",
+          "text": "ठीक है, मॉल में मिलते हैं।"
+        }
+      ]
+    },
+    {
+      "firstName": "Mom",
+      "avatarPath": "assets/mom.jpg",
+      "isOnline": true,
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:29 PM",
+          "text": "अपना टिफ़िन मत भूलना 😋"
+        }
+      ]
+    },
+    {
+      "firstName": "Charlie",
+      "avatarPath": "assets/charlie.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "12:30 PM",
+          "text": "नहीं, मुझे इससे अच्छी जगह पता है।"
+        }
+      ]
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Fleming",
+      "avatarPath": "assets/martin-fleming.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:00 AM",
+          "text": "तुम्हें कितने झींगे खाने पड़ेंगे?"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "lastName": "Pond",
+      "avatarPath": "assets/james-pond.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:45 AM",
+          "text": "",
+          "media": {
+            "type": "photo",
+            "path": "assets/photo.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Canard",
+      "lastName": "McDuck",
+      "avatarPath": "assets/canard-mcduck.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:20 AM",
+          "text": "बिजली की तरह तेज़, बिल्कुल Telegram जैसा!"
+        }
+      ]
+    },
+    {
+      "firstName": "Donald",
+      "avatarPath": "assets/donald.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:19 AM",
+          "text": "क्वैक।"
+        }
+      ]
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "assets/little-sister.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:15 AM",
+          "text": "वाह, तुम कमाल हो!"
+        }
+      ]
+    },
+    {
+      "firstName": "Cousin Mary",
+      "avatarPath": "assets/cousin-mary.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:05 AM",
+          "text": "मैंने कल एक रैकून देखा",
+          "media": {
+            "type": "photo",
+            "path": "assets/raccoon.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Dad",
+      "avatarPath": "assets/dad.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "8:40 AM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-2.tgs",
+            "emoji": "🤔"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Uncle Scrooge",
+      "avatarPath": "assets/uncle-scrooge.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:00 AM",
+          "text": "क्या तुमने मेरा लकी सिक्का देखा है?"
+        }
+      ]
+    },
+    {
+      "firstName": "Duck Tales",
+      "avatarPath": "assets/duck-tales.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "6:00 PM",
+          "text": "आज रात नया एपिसोड!",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Bird News",
+      "avatarPath": "assets/bird-news.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "5:00 PM",
+          "text": "ब्रेकिंग: दानों पर सेल लगी है",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Blackwing",
+      "avatarPath": "assets/blackwing.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "4:00 PM",
+          "text": "मैं ही रात हूँ।",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Rubber Duckman",
+      "avatarPath": "assets/rubber-duckman.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:00 PM",
+          "text": "चीं-चीं",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Platypus",
+      "avatarPath": "assets/platypus.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "2:00 PM",
+          "text": "मैं पेरी बोल रहा हूँ।",
+          "weekday": "Tue"
+        }
+      ]
+    }
+  ]
+}

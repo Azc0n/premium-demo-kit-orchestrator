@@ -1,0 +1,83 @@
+{
+  "_comment": "business_bots clip, iOS 13.2 offline demo profile (English). New keys (OfflineDemoProfile.swift): contacts[].bot / businessBot / managedByBot / botPaused, arrivals [...] (the script's deliver). Same content and STAND-INS as profile.android.json; times at the status-bar 9:41 PM (sendTime 9:41:30 PM: the arrivals are stamped a second apart just before it, so the reply sorts after them).",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/business_bots/assets/me.jpg",
+  "customEmoji": {
+    "firecracker": "@PROJECT@/pipeline/clips/business_bots/assets/firecracker.tgs",
+    "jellyfish": "@PROJECT@/pipeline/clips/business_bots/assets/reference/bot-jellyfish.tgs",
+    "coral": "@PROJECT@/pipeline/clips/business_bots/assets/reference/bot-coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_bots/assets/reference/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "phone": "",
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_bots/assets/reference/daniel.jpg",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "online",
+      "outgoingRead": true,
+      "phone": "",
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "Hi, I need a flower bouquet for my girlfriend Ariel. [🪼](tg://emoji?name=jellyfish)\n\nI guess she likes water lilies, kelp and corals [🪸](tg://emoji?name=coral)"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "Here you go! Is there something else she might like?",
+      "photos": [
+        "@PROJECT@/pipeline/clips/business_bots/assets/reference/album1-a.jpg",
+        "@PROJECT@/pipeline/clips/business_bots/assets/reference/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "She did mention that she likes fireworks once…"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "These bouquets will surely blow her mind! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "@PROJECT@/pipeline/clips/business_bots/assets/reference/album2-explosion.jpg",
+        "@PROJECT@/pipeline/clips/business_bots/assets/reference/album2-pompom.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Oh wow. I-I think I need some help here…"
+    }
+  ],
+  "sendTime": "9:41:30 PM",
+  "_reference": "The user supplied 1178px business_bots reference provided the four botanical photos and the two account avatars. Only the source media is imported into the native demo.",
+  "wallpaperPath": "@PROJECT@/pipeline/clips/business_bots/assets/bg4/Beach.png"
+}

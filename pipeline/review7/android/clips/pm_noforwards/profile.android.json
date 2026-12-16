@@ -1,0 +1,191 @@
+{
+  "_comment": "pm_noforwards — Android promo-demo profile (English). Schema: tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/PromoDemoProfile.java + PromoDemoSeeder.java; example Tools/promo-demo/quote/profile.json. Only text messages, avatars, video stories and static custom emoji are seeded today; every media message and profile datum below that the seeder ignores is listed in _needs with the TL shape to build. Times in the status bar are the project's 10:30; message rows are timed 9:41 PM explicitly.",
+  "_needs": [
+    "TL_userFull for contacts (about, birthday {day:4, month:1}, saved_music document, stargifts_count: 3 + flags2 |= 256, stories_pinned_available, wallpaper, noforwards_my/peer_enabled false) answered to TL_users_getFullUser in PromoDemo.handleRequest; without it userInfo == null and ProfileActivity shows no 'Disable Sharing' item (ProfileActivity.java:12390)",
+    "responder for TL_messages_toggleNoForwards: TL_updates with TL_updateNewMessage{TL_messageService out, from self, peer Penelope, date now, action TL_messageActionNoForwardsToggle{prev false, new true}} -> processUpdates inserts 'You disabled sharing in this chat' and sets noforwards_my_enabled (MessagesController.java:20867-20884); today the request is swallowed",
+    "media messages in PromoDemoSeeder (today TL_messageMediaEmpty only): album = 5 TL_messageMediaPhoto with one grouped_id (JPEGs staged in the image cache under ImageLoader's names, TL_photoStrippedSize thumbs); sticker = TL_messageMediaDocument (TGS un-gzipped + non-empty TL_photoPathSize thumb, TL_documentAttributeSticker; the webp here is a static stand-in); call = TL_messageService + TL_messageActionPhoneCall{duration 60} incoming; file/voice for the tabs (optional)",
+    "contacts[].emojiStatus: TL_user.emoji_status = TL_emojiStatus{document_id}, flags |= 1<<30; static webp custom emoji staged as document + TL_photoSize thumb (skill section 4)",
+    "contacts[].profileColor + profileBackgroundEmoji: TL_user.profile_color = TL_peerColor{color: 2 (violet), background_emoji_id}; a profile_colors palette seeded in appConfig/mainconfig so the header renders purple offline (verify; risk)",
+    "contacts[].stories as photos pinned to the profile (TL_storyItem + TL_messageMediaPhoto) answered to TL_stories_getPinnedStories for the Posts tab; today stories are video-only and not pinned",
+    "contacts[].wallpaper: TL_userFull.wallpaper = TL_wallPaper photo document (static JPEG, staged) — or pattern + TL_wallPaperSettings colours for the animated gradient (asset from the user)",
+    "FlagSecureReason must be a no-op under PromoDemo.isEnabled() (FlagSecureReason.java:68): once sharing is disabled the chat window is FLAG_SECURE and the emulator recording turns black",
+    "chat laid out to the crop line: requestInAppKeyboardHeight(screenH - 603 dp) as the quote clip (ChatActivity.promoDemoKeyboardSpace), list and glass sampling clipped below the line",
+    "toggle responder detail: TL_updates with TL_updateNewMessage pts = MessagesStorage.getLastPtsValue() + 1, pts_count 1 (as PromoDemoQuote.respond does), otherwise processUpdates sees a pts gap and waits for a getDifference that never answers -> no service row, no flag, no callback",
+    "message popup 13.2.0 for a caption-less photo (ChatActivity options builder :47073-47379): Reply, Save to gallery, Forward, Pin, Delete — no Copy (only with a caption) and no Share (photos get Save to gallery only, :47206-47212); 'Save to gallery' also needs the photo file on disk (getMessageType canSave). popupShowsRestrictedItemsOnce must override noforwards/noforwardsOrPaidMedia (:47073 and createMenu :32182) while keeping showNoForwards (:33544) for the footer",
+    "commands/effects for script.android.json (PromoDemoScript registry, unknown names fail): popupShowsRestrictedItemsOnce, playSticker, redHighlight (effect), removeRestrictedItems (ThanosEffect, PromoDemo time-scaled), hideMessages, showMessages, resetNoForwards; closePopups already exists",
+    "custom emoji on Android are static WEBP only (PromoDemoSeeder.customEmoji :629-677): pig.tgs for profileBackgroundEmoji needs TGS staging (un-gzipped + TL_photoPathSize) or a static pig WEBP"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "device-setup.sh sets the emulator clock and the frozen status bar (10:30, Wi-Fi + battery). Rows are timed 9:41 PM explicitly.",
+    "date": "2026-11-03",
+    "time": "22:30"
+  },
+  "theme": {
+    "_comment": "'Blue' = the default light theme (white header in 13.2.0's bluebubbles.attheme).",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "appConfig": {
+    "stargifts_collections_limit": 0
+  },
+  "mainconfig": {
+    "scheduledHintShows": 3,
+    "scheduledOrNoSoundHintShows": 3,
+    "replyingOptionsHintShown": true,
+    "forwardingOptionsHintShown": true
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "leopard-ring": "assets/leopard-ring.webp",
+    "pig": "assets/pig.tgs"
+  },
+  "dialogOrder": [
+    "Penelope"
+  ],
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "phone": "",
+      "avatarPath": "assets/penelope.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "justNow",
+      "emojiStatus": "leopard-ring",
+      "bio": "Always chasing sunsets and new places.",
+      "birthday": "01-04",
+      "music": {
+        "path": "assets/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168
+      },
+      "profileColor": 2,
+      "profileBackgroundEmoji": "pig",
+      "profileGifts": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/recital-program.pdf",
+            "name": "Recital program.pdf"
+          },
+          "_weekdayNote": "resolveDate only knows Sun..Sat ('yesterday' was ignored -> today); Mon = yesterday for a take on Tue 2026-11-03, adjust to the take day"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "6:13 PM",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 7
+          },
+          "_weekdayNote": "resolveDate only knows Sun..Sat ('yesterday' was ignored -> today); Mon = yesterday for a take on Tue 2026-11-03, adjust to the take day"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "assets/cat-1.jpg",
+              "assets/cat-2.jpg",
+              "assets/cat-3.jpg",
+              "assets/cat-4.jpg",
+              "assets/cat-5.jpg"
+            ]
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41:10 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/dino-pink.tgs",
+            "emoji": "🦖"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41:30 PM",
+          "media": {
+            "type": "call",
+            "incoming": true,
+            "duration": 60
+          }
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Valentine.png"
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:00 PM",
+          "pinned": true
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:05 PM",
+          "pinned": true
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:10 PM",
+          "pinned": true
+        }
+      ]
+    }
+  ],
+  "noforwards": {
+    "_comment": "clip section read by PromoDemoNoForwards (to write): the peer, the crop line and the demo-only behaviours.",
+    "chat": "Penelope",
+    "cropLineDp": 603,
+    "stillBackground": true
+  },
+  "_timesNote": "strictly increasing seconds (the seeder defaults seconds to 59, so three '9:41 PM' rows shared one timestamp); bubbles still read 9:41 PM",
+  "script": "script.android.json",
+  "_scriptNote": "PromoDemoScript (generic paywall autopilot, PromoDemoScript.prepare reads profile 'script'); the old PromoDemoAutopilot 'autopilot.scenarios' block was dropped: it used 'press' on chat.message[2] (13.2.0: a long press SELECTS, a tap opens the popup) and wrong indices (the call is a skipped service row: 0 = sticker, 1..5 = album photos)",
+  "hideSelectionReactions": true,
+  "_hideSelectionReactionsNote": "top-level key read by PromoDemo.hideSelectionReactions() (PromoDemo.java:182); only affects the long-press selection bubble, which this clip no longer uses (tap opens the popup with its own reactions bar)",
+  "hideSendMoney": true,
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Valentine.png",
+  "demoLook": {
+    "glassBlurDp": 18,
+    "control": "#9553D3",
+    "bubble": "#F9E7F3",
+    "link": "#8752BF",
+    "quote": "#8752BF",
+    "messageTime": "9:41",
+    "hideStickerTime": true
+  }
+}

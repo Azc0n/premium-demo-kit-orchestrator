@@ -1,0 +1,5 @@
+{
+  "src": "six/ios/voice_to_text/trimmed.mp4",
+  "taps": "six/ios/voice_to_text/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

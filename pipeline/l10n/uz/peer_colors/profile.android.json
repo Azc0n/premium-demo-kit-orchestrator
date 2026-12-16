@@ -1,0 +1,212 @@
+{
+  "appLanguage": "uz",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Monika",
+    "lastName": "Lockwood",
+    "username": "monika",
+    "phone": "14155550199",
+    "avatarPath": "assets/av/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "nerd": "assets/ce/RestrictedEmoji-030.tgs",
+    "fox": "assets/ce/RestrictedEmoji-234.tgs",
+    "owl": "assets/ce/RestrictedEmoji-259.tgs",
+    "wave": "assets/ce/RestrictedEmoji-160.tgs",
+    "pattern-boar": "assets/ce/RestrictedEmoji-243.tgs",
+    "pattern-pumpkin": "assets/ce/RestrictedEmoji-117.tgs",
+    "pattern-croc": "assets/ce/RestrictedEmoji-245.tgs",
+    "pattern-heart": "assets/ce/RestrictedEmoji-648.tgs",
+    "pattern-coffee": "assets/ce/RestrictedEmoji-454.tgs",
+    "pattern-ghost": "assets/ce/RestrictedEmoji-111.tgs",
+    "pattern-cat": "assets/ce/RestrictedEmoji-324.tgs",
+    "profile-whale": "assets/ce/RestrictedEmoji-292.tgs",
+    "profile-palette": "assets/ce/RestrictedEmoji-495.tgs",
+    "profile-cap": "assets/ce/RestrictedEmoji-222.tgs",
+    "profile-star": "assets/ce/RestrictedEmoji-387.tgs",
+    "profile-bat": "assets/ce/RestrictedEmoji-260.tgs",
+    "profile-koala": "assets/ce/RestrictedEmoji-239.tgs",
+    "profile-balloon": "assets/ce/RestrictedEmoji-609.tgs"
+  },
+  "fullPeerColors": true,
+  "availableReactions": [
+    {
+      "emoji": "🔥",
+      "title": "🔥",
+      "path": "assets/rx/RestrictedEmoji-392.tgs"
+    },
+    {
+      "emoji": "🤩",
+      "title": "🤩",
+      "path": "assets/rx/RestrictedEmoji-033.tgs"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "lastName": "Fox",
+      "username": "sarahfox1995",
+      "avatarPath": "assets/av/sarah-fox.jpg",
+      "premium": true,
+      "isOnline": true,
+      "bio": "Londonlik rassom.",
+      "emojiStatus": "wave",
+      "profileColor": 5,
+      "profileBackgroundEmoji": "profile-whale",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "11:02 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:03 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:04 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-3.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:05 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-4.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:06 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-5.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:07 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-6.jpg"
+          }
+        }
+      ],
+      "nameColor": 1,
+      "backgroundEmoji": "pattern-boar"
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Copper",
+      "username": "martin",
+      "avatarPath": "assets/av/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 5
+    },
+    {
+      "firstName": "Diana",
+      "username": "diana",
+      "avatarPath": "assets/av/roxanne.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 3
+    }
+  ],
+  "groups": [
+    {
+      "title": "Dragon Tales",
+      "avatarPath": "assets/av/dragon-tales.jpg",
+      "memberCount": 127,
+      "onlineCount": 42,
+      "members": [
+        "Martin",
+        "Sarah",
+        "Diana"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Martin",
+          "time": "12:39 PM",
+          "text": "Kelasi hafta DND oʻynaymiz [🤓](tg://emoji?name=nerd)"
+        },
+        {
+          "incoming": false,
+          "time": "12:39 PM",
+          "text": "Tifling boʻlib oʻynashga qaror qildim"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "text": "Qahramon rasmi uchun gʻoyalar bormi?"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "replyTo": 2,
+          "text": "Qahramon yaratish uchun mana bu saytni koʻr. Namuna teglar pastda [🦊](tg://emoji?name=fox)",
+          "reactions": [
+            {
+              "emoji": "🔥",
+              "count": 8
+            },
+            {
+              "emoji": "🤩",
+              "count": 5
+            }
+          ],
+          "media": {
+            "type": "webpage",
+            "url": "https://herocreator.example/wizard-tiefling",
+            "displayUrl": "herocreator.example",
+            "siteName": "Hero Creator",
+            "title": "Wizard Tiefling",
+            "description": "Aniq kontur, yorqin ranglar, murakkab kadrlar, tifling, yashil plash, charm zirh, fentezi portret, qahramon varagʻi, konsept-art",
+            "imagePath": "assets/photos/tiefling.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "from": "Diana",
+          "time": "12:42 PM",
+          "text": "Voy, menga juda yoqdi! [🦉](tg://emoji?name=owl)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Dragon Tales"
+  ],
+  "script": "script.android.json",
+  "languageFile": "lang.xml"
+}

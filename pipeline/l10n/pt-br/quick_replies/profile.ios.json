@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Oi, qual o horário hoje?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Abrimos todos os dias das 11h às 20h",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Posso ver o cardápio?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Aqui está nosso novo cardápio",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Preciso fazer reserva?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Aqui está nosso novo cardápio",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Abrimos todos os dias das 11h às 20h"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "O especial da semana é nhoque ao pomodoro com muçarela fresca por $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Não fazemos reservas – o atendimento é por ordem de chegada."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Aqui estão os favoritos dos clientes: ovos beneditinos, torrada de abacate e nosso flat white especial.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Se tiver alguma restrição alimentar ou alergia, avise para recomendarmos os pratos certos."
+        },
+        {
+          "text": "Sem glúten: nosso nhoque, as saladas e a sopa do dia podem ser feitos sem glúten."
+        },
+        {
+          "text": "Sem lactose: peça o molho pomodoro sem muçarela e leite de aveia em qualquer café."
+        },
+        {
+          "text": "Oleaginosas: o pesto e a granola contêm castanhas; o restante é preparado sem oleaginosas."
+        },
+        {
+          "text": "Vegano: a torrada de abacate, o bowl de lentilha e a sopa de tomate são 100% veganos."
+        },
+        {
+          "text": "Ovos: os ovos beneditinos, a carbonara e o tiramisù contêm ovos."
+        },
+        {
+          "text": "Frutos do mar: só a paella de sexta leva frutos do mar."
+        },
+        {
+          "text": "Nossa cozinha é pequena e pode haver traços de alérgenos – avise o atendente."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Aceitamos dinheiro, cartão de crédito/débito e pagamento móvel. Avise se precisar de nota fiscal."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Sim, fazemos para viagem! Veja o cardápio aqui e mande seu pedido – fica pronto em uns 20 minutos."
+        },
+        {
+          "text": "Aqui está nosso novo cardápio",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "A retirada é no balcão – basta informar seu nome."
+        },
+        {
+          "text": "Também entregamos em até 2 km para pedidos acima de $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Valorizamos sua opinião! Conte como foi sua experiência ou o que podemos melhorar."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

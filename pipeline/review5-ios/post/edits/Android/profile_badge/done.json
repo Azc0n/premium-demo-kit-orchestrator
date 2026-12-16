@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/profile_badge/out/profile_badge.android.en.cut.mov",
+  "taps": "android5/raw/clips/profile_badge/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

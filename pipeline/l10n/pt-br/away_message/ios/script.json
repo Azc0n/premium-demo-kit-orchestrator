@@ -1,0 +1,148 @@
+{
+  "feature": "away_message",
+  "region": "top",
+  "duration": 4.5,
+  "frames": 270,
+  "fps": 60,
+  "theme": "dark",
+  "language": "pt-br",
+  "start": {
+    "screen": "chat",
+    "peer": "Doce Padaria"
+  },
+  "lead": 3.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "plainGreetingCard": true,
+  "greetingCardColor": "#281C2AF5",
+  "_stage2": "2026-11-13, DECISIONS 27-31 + 3: plainGreetingCard = the card with a plain fill (no portal / blur: it fades without the tint blink); listClipBottom 555 = the list ends at the input capsule's top (the reply rises from that edge, nothing shows through the glass); the ending is splitClearChat (the bubbles leave sideways, the card comes back); the composer placeholder fades over 100 ms before the first glyph (the runner, every type beat); typing starts 6 frames earlier with a tighter stagger so the full text holds ~20 frames before the send; greeting sticker = the user's S2 heart balloon.",
+  "loop": {
+    "returnsToStart": true,
+    "seam": "force",
+    "note": "empty chat (greeting card + sticker) -> 'Good evening!' rolled into the composer -> tap Send (bubble flies up, Today pill, check-check) -> the away reply slides in -> hold -> clearChat (both messages removed locally, the greeting card fades back in) -> empty hold. The greeting sticker animates across the seam: playGreetingSticker restarts it at frame 0 nineteen frames before t0 and nineteen frames before f269, so the captured f269 shows the phase of f0 (finish_clip.py --seam force then writes f269 as a copy of f0). The geometry lines t0 and tEnd (the card's rect) must be equal."
+  },
+  "notes": [
+    "iOS take script (the clip folder's script.json is the platform-neutral one the Android autopilot plays; this one carries the iOS timing and the iOS-only keys usefulHeight and touch:false).",
+    "Anchoring: the sticker animates through the whole take, so normalize_take.py cannot find 'the first motion after stillness' on the full frame; record_ios.sh ... --normalize '--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15' anchors frame 0 on the type beat's first visible change inside the composer band (y 520..603 pt: the placeholder disappears, the send button pops in) = frame 30, and retimes the two rings there (the composer ring to the same frame, the Send ring to the send button's press highlight).",
+    "The Send tap is a 1-frame tap (hold 0.01): finger down at f91, the touch-up (the real send) on the next tick, so the bubble starts at ~f93 as in the storyboard (f92); a 0.08 s tap would send 5 frames late. confirmSentMessages polls the Postbox every frame until the pending message exists, then confirms it with read:true (check-check); the pending clock shows for ~2-3 frames.",
+    "usefulHeight 603: the chat lays out as if a keyboard filled the screen below 603 pt, so the composer sits on the window's bottom edge (the old clip's short-window layout). stillBackground: the wallpaper's gradient does not rotate on the send or the clear (take 1: the rotated gradient made f269 differ from f0 by 1.4/255 everywhere, and its 0.7 s animation after the clear interleaved a second 60 Hz animator with the sticker's frames).",
+    "Warm-up on: the first chat open, the first send animation and the first greeting-sticker decode pay their costs unrecorded; the reset deletes the warm-up's messages (confirmed sends and the injected reply) and reopens the chat empty.",
+    "This is the RECOMMENDED script for the next take (the release re-record): lead 2.5 instead of 1.5 (all four debug takes lost two captured frames 3.55-3.58 s after the recorder started, i.e. at clip 0.46-0.50 s with lead 1.5 whatever the sticker phase: the longer lead moves that spot into the unrecorded lead) and the sticker restarts at -25 frames / f244 (frame 25 at both ends: the TGS's own hold frames 46-48 and 97-98 land under the field ring and inside the roll-in). The delivered take 3 used ios/script.take3.json (lead 1.5, restarts -19 / f250); take 4 used this one with lead 1.5 (NOTES.ios.md)."
+  ],
+  "beats": [
+    {
+      "t": -0.4167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0,
+        "drive": true
+      },
+      "note": "pre-roll, inside the lead: the sticker restarted at frame 0 twenty-five frames before t0 (the pair with the restart at 4.0667, twenty-five frames before f269, matches the phase at both ends: sticker frame 25 at f0 and f269). Why 25 and not 19: the waving hand holds still at its frames 46-48 and 97-98 (a repeated frame in the TGS); with frame 25 at f0 those land at f21-f23 (under the field ring's approach) and f72-f73 (inside the roll-in) instead of f27-f29 and f78-f79, where only the sticker moved and verify flagged a hold"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "start state: the greeting card's rect, the sticker's rect and frame, the composer's top"
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "composer.input",
+      "touch": false,
+      "hidden": false,
+      "note": "V5: +0.067s alignment to REF"
+    },
+    {
+      "t": 0.517,
+      "action": "type",
+      "text": "Boa noite!",
+      "rollIn": true,
+      "stagger": 0.022,
+      "params": {
+        "glyph": 0.28,
+        "hintFadeLag": 1
+      },
+      "_stage2b": "2026-11-14 (DECISIONS 30): 12 glyphs 0.022 s apart, each rolling in over 0.30 s (default 0.42; build ios_build_s2_11 gave the composer type beat params.glyph) -> the text is complete ~f56 and holds ~35 frames until the field clears at f91-92, the old clip's 34 (the 11-13 delivery: complete ~f64); the placeholder fade starts 1 frame after the beat",
+      "note": "f30: the text is in the field at once (placeholder gone, mic -> send morph), the glyphs roll in 0.032 s apart (the last starts ~f53, lands ~f78; the old clip typed f34-f57)"
+    },
+    {
+      "t": 1.517,
+      "action": "tap",
+      "target": "composer.send",
+      "hold": 0.01,
+      "hidden": false,
+      "note": "touch-down at f87, up on the next tick (f88) = the send; the debug build shows its first change (the field clears) 4 frames later (f92), the bubble from f93 (storyboard f91/f92); the send button draws no press highlight for the synthetic touch, so the normalizer retimes the ring to that first change. Re-measure on the release build (likely 2 frames quicker: then t 1.483)"
+    },
+    {
+      "t": 1.55,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      },
+      "note": "f89, one tick after the touch-up: the pending message becomes a sent, read one (check-check) as soon as the Postbox holds it (polled per frame), before its bubble's first frame"
+    },
+    {
+      "t": 2.033,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "timestampOffset": 1,
+        "text": "Obrigado por entrar em contato com a **Doce Padaria**! 🌙 No momento não estamos disponíveis, mas voltaremos em breve para deixar seu dia mais doce! Seu interesse pelas nossas delícias significa muito para nós e mal podemos esperar para atender você assim que voltarmos. Obrigado pela paciência e compreensão!"
+      },
+      "note": "f118 (the storyboard's onset f120 minus the Postbox-to-screen latency): the away reply from Sweet Bakery, bold on the name, time 9:41:31 PM; the list inserts it with its own slide and pushes the sent bubble up"
+    },
+    {
+      "t": 2.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "result"
+      },
+      "note": "the settled result: both bubbles' frames"
+    },
+    {
+      "t": 3.967,
+      "action": "command",
+      "name": "splitClearChat",
+      "params": {
+        "duration": 0.233
+      },
+      "note": "STAGE 2: the bubbles leave sideways (own to the right, the reply to the left) while the card fades back in, as the old clip ended (it moved f241-f254). Was clearChat: f239 (first visible change ~f241, the storyboard's reset): both messages deleted locally; the list's own removal and the greeting card's 0.2 s fade replace the old clip's post-made split-push (plan decision 7)"
+    },
+    {
+      "t": 4.167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 3,
+        "drive": true
+      },
+      "_stage2": "tick 246 with frame 3 = the phase of a frame-0 restart at tick 243 (f269 then shows what f0 shows), but 6 frames clear of the split's ~100 ms snapshot stall, which had delayed the 4.05 beat by a tick in one take of four",
+      "note": "f244, the rebuilt card at low alpha (its sticker started with it at ~f241 and is at frame 3-4): restarted at frame 0, twenty-five frames before f269 (see the pre-roll beat)"
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "tEnd"
+      },
+      "note": "f269: the card's rect and the sticker frame must equal the t0 line's"
+    },
+    {
+      "t": 4.5,
+      "action": "end",
+      "note": "duration; tail 0.5 s still recorded"
+    }
+  ],
+  "_stage2c": "2026-11-14: sendAboveComposer removed - the send is the product's own flight; its broken first frames came from a product bug with a date header above the first message of the day (ChatMessageBubbleItemNode.animateContentFromTextInputField, fixed under the demo flag; docs/promo-demos.md)."
+}

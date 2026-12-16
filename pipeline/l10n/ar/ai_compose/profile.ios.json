@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "لنتناول العشاء معاً هذا الأسبوع"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "أي يوم؟"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "رسمي",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "قصير",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "قبلي",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "زِن",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "كتابي",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "مؤسسي",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "يوم الخميس أكون مقيّداً بالكدّ والعمل، أمّا الجمعة عند الغروب فأتحرّر. أو فلنكسر الخبز معاً عند كبد شمس السبت. فقد كُتب حقاً: \"القلب الفرح يُطيب الجسم كالدواء.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "الخميس لا أستطيع، فإما مساء الجمعة أو بعد ظهر السبت",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "الخميس لا أستطيع، فإما مساء الجمعة 🌛 أو بعد ظهر السبت 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 35,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 55,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "كان يجب أن أقول إنني متاح أيضاً يومي الأحد والإثنين – فهما يوما إجازتي. إلى أين تريد أن نذهب؟",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 4,
+            "length": 3,
+            "old": "يجيب"
+          },
+          {
+            "type": "replace",
+            "offset": 26,
+            "length": 5,
+            "old": "ايضا"
+          },
+          {
+            "type": "replace",
+            "offset": 37,
+            "length": 5,
+            "old": "الاحد"
+          },
+          {
+            "type": "replace",
+            "offset": 43,
+            "length": 8,
+            "old": "والاثنان"
+          },
+          {
+            "type": "replace",
+            "offset": 54,
+            "length": 4,
+            "old": "هم"
+          },
+          {
+            "type": "replace",
+            "offset": 76,
+            "length": 3,
+            "old": "اين"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

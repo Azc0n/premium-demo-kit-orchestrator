@@ -1,0 +1,21 @@
+// Gradle init script: Android Lint with only the API level checks (minSdk), for Tools/check_api.sh.
+// Usage: ./gradlew -I Tools/lint-newapi.gradle :TMessagesProj:lintDebug
+// The report lands in TMessagesProj/build/reports/lint-newapi.xml.
+def configureApiLint = { project ->
+    project.android.lint {
+        checkOnly 'NewApi', 'InlinedApi'
+        abortOnError false
+        checkDependencies false
+        checkGeneratedSources false
+        xmlReport true
+        xmlOutput project.file("${project.buildDir}/reports/lint-newapi.xml")
+        htmlReport false
+        textReport false
+        sarifReport false
+    }
+}
+
+allprojects { project ->
+    project.plugins.withId('com.android.library') { configureApiLint(project) }
+    project.plugins.withId('com.android.application') { configureApiLint(project) }
+}

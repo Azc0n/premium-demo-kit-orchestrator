@@ -1,0 +1,167 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "emojiPacks": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "dir": "assets/telemoji"
+    },
+    {
+      "title": "Rabbit Emoji",
+      "shortName": "RabbitEmoji",
+      "dir": "assets/packs6/RabbitEmoji"
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "dir": "assets/mademoji"
+    },
+    {
+      "title": "Froggo in Love",
+      "shortName": "FredThePug",
+      "dir": "assets/packs6/FredThePug"
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "FoxEmoji",
+      "dir": "assets/fox-characters"
+    },
+    {
+      "title": "Hands 4 Friends",
+      "shortName": "Hands4Friends",
+      "dir": "assets/packs6/Hands4Friends"
+    },
+    {
+      "title": "Crayons Emoji",
+      "shortName": "CrayonsEmoji",
+      "dir": "assets/packs6/CrayonsEmoji"
+    },
+    {
+      "title": "Utya Duck",
+      "shortName": "UtyaDuck",
+      "dir": "assets/packs6/UtyaDuck"
+    },
+    {
+      "title": "Mashup Emoji",
+      "shortName": "MashupEmoji",
+      "dir": "assets/packs6/MashupEmoji"
+    },
+    {
+      "title": "Birthday Collection",
+      "shortName": "BirthdayCollection",
+      "dir": "assets/packs6/BirthdayCollection"
+    },
+    {
+      "title": "Jay and Nana",
+      "shortName": "JayAndNana",
+      "dir": "assets/packs6/JayAndNana"
+    },
+    {
+      "title": "Animated Asian Emoji",
+      "shortName": "AnimatedAsianEmoji",
+      "dir": "assets/packs6/AnimatedAsianEmoji"
+    },
+    {
+      "title": "Parenting Vibes",
+      "shortName": "ParentingVibes",
+      "dir": "assets/packs6/ParentingVibes"
+    },
+    {
+      "title": "Cutie Madeline",
+      "shortName": "CutieMadeline",
+      "dir": "assets/packs6/CutieMadeline"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Unicorn.png"
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "[😎](tg://emoji?name=pack:Telemoji/32)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "You coming to the party tomorrow? [✨](tg://emoji?name=sparkles)[🥳](tg://emoji?name=party)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "I still need to buy her a present [🐸](tg://emoji?name=ninny)[😍](tg://emoji?name=hearteyes)[🎁](tg://emoji?name=gift)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Unicorn.png",
+  "visualClock": {
+    "typingCaret": 1,
+    "turnSmile": 1
+  },
+  "panelTake": true,
+  "customEmoji": {
+    "party": "assets/promo6/party.tgs",
+    "ninny": "assets/promo6/ninny.tgs",
+    "hearteyes": "assets/promo6/hearteyes.tgs",
+    "sparkles": "assets/review8/sparkles.tgs",
+    "gift": "assets/review8/gift.tgs"
+  },
+  "demoLook": {
+    "glassBlurDp": 24,
+    "control": "#9553D3",
+    "link": "#8752BF",
+    "quote": "#8752BF",
+    "bubble": "#F9E7F3",
+    "incomingTime": "#96959C",
+    "messageTime": "10:30",
+    "hideStickerTime": true
+  }
+}

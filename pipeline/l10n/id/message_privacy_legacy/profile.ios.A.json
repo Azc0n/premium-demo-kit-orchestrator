@@ -1,0 +1,33 @@
+{
+  "firstName": "Stealth",
+  "lastName": "Duck",
+  "phone": "888 0600 6659",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/stealth-duck.jpg",
+  "emojiStatus": "duck-graduate",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "privacyStub": true,
+  "privacy": {
+    "phoneNumber": "nobody",
+    "lastSeen": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "groups": "contacts",
+    "calls": "nobody",
+    "forwards": "nobody",
+    "voiceMessages": "everybody",
+    "birthday": "contacts",
+    "giftsAutoSave": "everybody",
+    "savedMusic": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 3,
+    "twoStep": false
+  },
+  "contacts": []
+}

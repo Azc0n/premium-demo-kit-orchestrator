@@ -1,0 +1,89 @@
+{
+  "feature": "business_location",
+  "region": "top",
+  "duration": 3.5,
+  "frames": 210,
+  "fps": 60,
+  "theme": "light",
+  "language": "pt-br",
+  "start": {
+    "screen": "profile",
+    "peer": "Doce Padaria",
+    "scroll": "infoBlockUnderNavBar"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "zoomTransition": {
+    "duration": 0.35,
+    "curve": [
+      0.32,
+      0.04,
+      0.12,
+      1.0
+    ],
+    "dim": 0.295,
+    "fromScale": 0.2,
+    "thumbFade": 0.08,
+    "thumbRadius": 8,
+    "peakRadius": 48,
+    "cornerRadius": 0
+  },
+  "_zoomTransition": "STAGE 2 (DECISIONS 26; OfflineDemoLocationZoom.swift): the Location screen grows out of the row's map thumbnail and shrinks back into it when its close button is touched; the profile stays live under it, dimmed by 'dim' * p, the status bar never changes. The product's modal card is not used. One progress p, 'duration' s on cubic-bezier 'curve' (the old clip: 20 frames, f31-f50 and f151-f170), the way back on the same curve; the card's rectangle goes from the thumbnail's to the whole screen with a radius that grows towards 'peakRadius' and falls to 'cornerRadius' at the end; inside it the screen is scaled by lerp('fromScale', 1, p) about the map's centre.",
+  "loop": {
+    "returnsToStart": true,
+    "seam": "force",
+    "note": "profile -> tap on the map thumbnail -> the Location card slides up (0.5 s spring) -> hold -> tap on the card's glass close (X) -> the card slides down (0.25 s) -> profile hold; the geometry lines t0 and tEnd (rows, thumb centre, scroll offset) must be equal; finish_clip.py --seam force makes frame 209 bit-identical to frame 0"
+  },
+  "notes": [
+    "iOS take script (the clip folder's script.json is the platform-neutral one the Android autopilot plays; this one carries the iOS timing).",
+    "Timing as business_hours: normalize_take.py puts the first finger beat's first visible reaction at the beat's `t` (frame 0 of the intermediate = that reaction's time minus `actual`), and the address row's TapLongTapOrDoubleTapGestureRecognizer fires on the touch-up (0.08 s after the touch-down) with no press highlight, so `t` is where the storyboard's FIRST CHANGED frame goes: 31/60 = 0.517 for the open (storyboard touch-down f30, OPEN f31-50), 150/60 = 2.5 for the close (CLOSE f151-169). taps.json carries the same t, so the finisher's ring lands one frame before each reaction, as in the old clip.",
+    "The old clip's zoom from the thumbnail was After Effects; here the open is the app's own modal-card presentation (plan.md decision 1) and the close a visible tap on the card's glass close button (decision 2; the old clip closed without a touch).",
+    "Warm-up on: the first Location screen pays for MapKit's first map view and the glass panels; the reset pops the profile and reopens it at the same scroll.",
+    "Take 1 (debug): the close at t 2.5 started the dismissal at f144 (6 frames early): the open's reaction (the anchor) came 0.2 s after its touch-down (0.08 s to the touch-up + ~0.12 s building the Location screen), the close's 0.1 s after its own. Hence t 2.6 for the close and the per-tap ring retiming in normalize_take.py."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "start state: scroll offset, the rows (bio, BusinessHours, Location with the thumbnail centre)"
+    },
+    {
+      "t": 0.35,
+      "action": "tap",
+      "target": "profile.row:Location.thumbnail",
+      "hidden": false,
+      "note": "V5.1: shifted 8f earlier for zero-lag open"
+    },
+    {
+      "t": 1.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "map"
+      },
+      "note": "the Location card: close button, sheet top, map centre (the pin), panel frame"
+    },
+    {
+      "t": 2.32,
+      "action": "tap",
+      "target": "nav.back",
+      "hidden": false,
+      "note": "V5.1: shifted 8f earlier for zero-lag close"
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "tEnd"
+      },
+      "note": "inside the profile hold; must equal the t0 line"
+    }
+  ]
+}

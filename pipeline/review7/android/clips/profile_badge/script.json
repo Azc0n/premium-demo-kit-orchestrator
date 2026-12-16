@@ -1,0 +1,189 @@
+{
+  "feature": "profile_badge",
+  "region": "top",
+  "duration": 5.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Premium User"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "usefulHeight": 660,
+  "stableMaxPixels": 300000,
+  "loop": {
+    "kind": "navigation",
+    "note": "chat -> back -> chat list -> tap the row -> the same chat pushed again, at its bottom; the sticker plays once per chat appearance (loopStickers false) and rests on its last frame from ~f236 on, as it rests at t0 (it played in the start state's own open). logGeometry at t0 and the end must agree."
+  },
+  "beats": [
+    {
+      "t": -0.35,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 99,
+        "rate": 1.0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 1.448,
+      "action": "command",
+      "name": "starFlight",
+      "params": {
+        "kind": "pop",
+        "row": "Premium User"
+      }
+    },
+    {
+      "t": 1.448,
+      "action": "tap",
+      "target": "nav.back"
+    },
+    {
+      "t": 2.4,
+      "action": "wait"
+    },
+    {
+      "t": 3.11,
+      "action": "command",
+      "name": "starFlight",
+      "params": {
+        "kind": "push",
+        "row": "Premium User"
+      }
+    },
+    {
+      "t": 3.11,
+      "action": "tap",
+      "target": "chatList.row:Premium User"
+    },
+    {
+      "t": 3.77,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 48,
+        "rate": 1.0
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.4,
+      "action": "wait"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 5.0,
+      "action": "end"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "flying3DStar",
+      "frames": "iOS 30-104, 150-234; Android 89-171, 204-286",
+      "handling": "dropped (G8, decision 6); the optional badge pulse is not built yet"
+    }
+  ],
+  "translation": {
+    "textTargets": [
+      "start.peer",
+      "beats[3].target"
+    ],
+    "rule": "the peer name in start.peer and the row target must be the translated firstName + lastName; nothing is typed"
+  },
+  "slideTransitionMs": 545,
+  "_slideTransitionMs": "stage 2 (DECISIONS 10): the push and the pop slide over the full width (the engine's EASE_OUT_QUINT; the old clip's push f205-f236 ~520 ms, as business_links' fitted 550).",
+  "slideClose402": [
+    0,
+    2,
+    6,
+    16,
+    28,
+    46,
+    66,
+    90,
+    116,
+    142,
+    166,
+    190,
+    214,
+    234,
+    254,
+    271,
+    287,
+    302,
+    315,
+    326,
+    337,
+    347,
+    356,
+    363,
+    370,
+    376,
+    382,
+    386,
+    391,
+    394,
+    398,
+    400,
+    402
+  ],
+  "slideOpen402": [
+    0,
+    1,
+    8,
+    18,
+    32,
+    49,
+    70,
+    94,
+    118,
+    144,
+    169,
+    192,
+    214,
+    236,
+    254,
+    270,
+    286,
+    300,
+    314,
+    324,
+    334,
+    344,
+    352,
+    360,
+    366,
+    372,
+    378,
+    382,
+    386,
+    390,
+    394,
+    396,
+    398,
+    400,
+    402
+  ]
+}

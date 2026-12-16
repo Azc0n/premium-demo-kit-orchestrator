@@ -1,0 +1,304 @@
+{
+  "business_hours": {
+    "region": "top",
+    "frames": 210,
+    "and_frames": 210,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 1 --no-retime"
+  },
+  "business_location": {
+    "region": "top",
+    "frames": 210,
+    "and_frames": 210,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 1 --no-retime"
+  },
+  "away_message": {
+    "region": "top",
+    "frames": 270,
+    "and_frames": 270,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15 --no-retime"
+  },
+  "greeting_message": {
+    "region": "top",
+    "frames": 270,
+    "and_frames": 270,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15 --no-retime"
+  },
+  "folder_tags": {
+    "region": "top",
+    "frames": 210,
+    "and_frames": 210,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--static --allow-bad"
+  },
+  "profile_badge": {
+    "region": "top",
+    "frames": 300,
+    "and_frames": 300,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 2 --anchor-region 0,40,402,80 --no-retime"
+  },
+  "advanced_chat_management": {
+    "region": "top",
+    "frames": 285,
+    "and_frames": 285,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 2 --no-retime --allow-bad"
+  },
+  "business_intro": {
+    "region": "top",
+    "frames": 540,
+    "and_frames": 540,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 2 --no-retime --allow-bad"
+  },
+  "business_links": {
+    "region": "top",
+    "frames": 540,
+    "and_frames": 540,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 3 --anchor-region 0,330,402,60 --no-retime"
+  },
+  "business_bots": {
+    "region": "top",
+    "frames": 451,
+    "and_frames": 451,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 3 --anchor-region 100,60,200,80 --no-retime --allow-bad"
+  },
+  "quick_replies": {
+    "region": "top",
+    "frames": 600,
+    "and_frames": 600,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 1 --anchor-region 0,400,402,203 --no-retime --allow-bad"
+  },
+  "todo": {
+    "region": "top",
+    "frames": 600,
+    "and_frames": 600,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 2 --anchor-region 0,500,402,103 --no-retime"
+  },
+  "voice_to_text": {
+    "region": "top",
+    "frames": 660,
+    "and_frames": 660,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 2 --anchor-region 150,90,105,14 --still 1.0 --threshold 40 --no-retime"
+  },
+  "ai_compose": {
+    "region": "top",
+    "frames": 1170,
+    "and_frames": 1170,
+    "dissolve": 0,
+    "loop": true,
+    "norm": "--anchor-beat 3 --anchor-region 60,535,280,35 --still 1.0 --no-retime --allow-bad"
+  },
+  "effects": {
+    "region": "top",
+    "frames": 1080,
+    "and_frames": 1080,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 3 --still 0.5 --no-retime --allow-bad"
+  },
+  "animated_emoji": {
+    "region": "bottom",
+    "frames": 600,
+    "and_frames": 600,
+    "dissolve": 6,
+    "loop": false,
+    "norm": "--anchor-beat 4 --anchor-region 40,485,280,30 --still 2.0 --threshold 40 --no-retime --allow-bad"
+  },
+  "faster_download": {
+    "region": "top",
+    "frames": 540,
+    "and_frames": 540,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 2 --anchor-region 10,90,250,60 --still 0.5 --threshold 40 --no-retime --allow-bad"
+  },
+  "more_upload": {
+    "region": "bottom",
+    "frames": 390,
+    "and_frames": 390,
+    "dissolve": 4,
+    "loop": true,
+    "norm": "--anchor-beat 5 --anchor-region 10,795,55,55 --still 0.5 --threshold 40 --no-retime --allow-bad"
+  },
+  "translations": {
+    "region": "top",
+    "frames": 540,
+    "and_frames": 540,
+    "dissolve": 4,
+    "loop": true,
+    "norm": "--anchor-beat 1 --anchor-region 30,320,300,200 --still 0.5 --threshold 40 --no-retime --allow-bad"
+  },
+  "saved_tags": {
+    "region": "top",
+    "frames": 601,
+    "and_frames": 601,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--threshold 40 --still 0.3 --no-retime"
+  },
+  "no_ads": {
+    "region": "bottom",
+    "frames": 280,
+    "and_frames": 280,
+    "dissolve": 6,
+    "loop": false,
+    "norm": "--anchor-beat 1 --anchor-region 0,290,402,260 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "rich_formatting": {
+    "region": "top",
+    "frames": 840,
+    "and_frames": 840,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 4 --anchor-region 0,420,402,183 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "wallpapers": {
+    "region": "top",
+    "frames": 930,
+    "and_frames": 870,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 6 --anchor-region 0,54,402,64 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "infinite_reactions": {
+    "region": "top",
+    "frames": 990,
+    "and_frames": 1260,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 5 --anchor-region 15,65,120,40 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "peer_colors": {
+    "region": "top",
+    "frames": 420,
+    "and_frames": 420,
+    "dissolve": 4,
+    "loop": false,
+    "norm": "--anchor-beat 1 --anchor-region 20,520,360,60 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "emoji_status": {
+    "region": "top",
+    "frames": 1201,
+    "and_frames": 1170,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 1 --anchor-offset 0.03 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "gifts": {
+    "region": "top",
+    "frames": 1140,
+    "and_frames": 1140,
+    "dissolve": 8,
+    "loop": false,
+    "norm": "--anchor-beat 1 --anchor-region 100,54,200,50 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "animated_userpics": {
+    "region": "top",
+    "frames": 480,
+    "and_frames": 480,
+    "dissolve": 0,
+    "loop": false,
+    "norm": "--anchor-beat 4 --anchor-region 100,60,200,80 --still 0.3 --threshold 40 --no-retime --allow-bad"
+  },
+  "pm_noforwards": {
+    "region": "top",
+    "frames": 780,
+    "and_frames": 780,
+    "dissolve": 6,
+    "loop": false,
+    "norm": "--threshold 40 --still 0.3 --no-retime --allow-bad",
+    "scene": true
+  },
+  "message_privacy": {
+    "region": "top",
+    "frames": 990,
+    "and_frames": 990,
+    "dissolve": 0,
+    "loop": false,
+    "composite": "cube",
+    "takes": [
+      [
+        "S",
+        "profile.owner.{plat}.json",
+        "ios/S",
+        "script.S.json"
+      ],
+      [
+        "C",
+        "profile.{plat}.json",
+        "ios/C",
+        "script.C.json"
+      ]
+    ],
+    "timeline": "S:0-59,cube:S>B:60-90:left,B:91-179,cube:B>S:180-210:right,S:211-389,cube:S>C:390-419:left,C:420-959,cube:C>S@0:960-989:right"
+  },
+  "last_seen": {
+    "region": "top",
+    "frames": 990,
+    "and_frames": 990,
+    "dissolve": 0,
+    "loop": false,
+    "composite": "swap",
+    "takes": [
+      [
+        "A",
+        "profile.{plat}.A.json",
+        "ios/A",
+        "script.android.A.json"
+      ],
+      [
+        "B",
+        "profile.{plat}.B.json",
+        "ios/B",
+        "script.android.B.json"
+      ]
+    ],
+    "timeline": "A:0-448,swap:A@448>B:449-481:up,B:482-958,swap:B@958>A@0:959-975:up,A@0:976-989"
+  },
+  "message_privacy_legacy": {
+    "region": "top",
+    "frames": 630,
+    "and_frames": 630,
+    "dissolve": 0,
+    "loop": false,
+    "composite": "flip+lockclick",
+    "takes": [
+      [
+        "A",
+        "profile.{plat}.A.json",
+        "ios/A",
+        "script.android.A.json"
+      ],
+      [
+        "B",
+        "profile.{plat}.B.json",
+        "ios/B",
+        "script.android.B.json"
+      ]
+    ],
+    "timeline": "A:0-379,flip:A@379>B@60:380-435:left,lockclick:B@60:436-564:32,flip:B@60>A@0:565-612:right,A@0:613-629"
+  }
+}

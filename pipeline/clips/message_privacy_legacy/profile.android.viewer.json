@@ -1,0 +1,53 @@
+{
+  "_comment": "message_privacy_legacy, Android take B: the non-Premium viewer (Alex Carter, the seed account) opens the empty chat with Stealth Duck (not a contact, contact_require_premium) → ChatGreetingsView premium lock ('Subscribe to Premium to message Stealth Duck.' + large_message_lock + Get Premium with star particles). Schema: PromoDemoProfile/PromoDemoSeeder.",
+  "script": "script.android.viewer.json",
+  "_script": "skeptic: the generic runner (PromoDemoScript, docs/promo-demos-android.md 'Generic script autopilot') replaces the invented autopilot.scenarios targets (settings.row:3, privacy.row:messages, privacyControl.row:myContacts, commands openChat/back/logGeometry-variant)",
+  "_needs": [
+    "contact \"requirePremium\": true → TL_users_getFullUser answered with full_user.contact_require_premium = true (flags |= 1<<29) by PromoDemoPrivacy.respond with 0 latency, or MessagesStorage.updateUserInfo(info, false) seeded before the chat opens (MessagesController.java:7768, ChatActivity.java:33896); ~6 lines on top of the responder",
+    "me/contacts emojiStatus TGS seeding as in profile.android.json",
+    "runner fixes listed in script.android.viewer.json _needs (empty-chat open; playLock)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/viewer-me.jpg",
+    "premium": false
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Stealth",
+      "lastName": "Duck",
+      "phone": "88806006659",
+      "avatarPath": "assets/stealth-duck.jpg",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "_emojiStatus": "duck-graduate",
+      "_requirePremium": true,
+      "messages": []
+    }
+  ],
+  "_avatarNote": "skeptic: copied into the clip folder; device-setup.sh pushes only the clip folder (:36-43)"
+}

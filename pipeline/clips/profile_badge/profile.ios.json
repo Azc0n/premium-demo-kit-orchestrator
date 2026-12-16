@@ -1,0 +1,207 @@
+{
+  "_comment": "profile_badge remake, iOS 13.2 offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift (header) + docs/promo-demos.md. Paths are relative to this file. Record: telegram-ios-master/tools/promo-demo/paywall/record_ios.sh <this dir>/ios --profile <this file> --release --loop. Same cast and texts as profile.android.json (every lyric slot of the old clip carries the storyboard's original replacement text, §9). Bubble times 9:40 PM, Alicia 9:41 PM: record before 21:40 local. Today must be after Tuesday (Sun/Mon/Tue rows print weekdays): the Mac's date.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "loopStickers": true,
+  "folders": [
+    {
+      "title": "Work",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/reference/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Oh shining star, please look down for me!",
+          "time": "9:41 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Premium",
+      "lastName": "User",
+      "username": "premiumuser",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/reference/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:15 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "You're my shining star, to take my love and live"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:40:25 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/ducks/duck-kiss-arc.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:35 PM",
+          "text": "Oh shining star, please look down for me!"
+        },
+        {
+          "incoming": false,
+          "time": "9:40:45 PM",
+          "text": "Oh, what you are? When you look down at me..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/reference/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Amazing!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "But first, it’s time for a long lunch break"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/reference/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Who brought the extra charger yesterday?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Beautiful star, do keep your eyes on me!",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ],
+  "_stage2": "2026-11-14, DECISIONS 34: Premium User's chat on the purple theme of the theme set (chatTheme 💜; the authored 💜 entry of the wallpapers clip, the app's pattern over its gradient)."
+}

@@ -1,0 +1,37 @@
+{
+  "_comment": "message_privacy_legacy, iOS take B: the non-Premium viewer (the appstore seed account Alex Carter) opens the empty chat with Stealth Duck, who is NOT in his contacts and requires Premium → ChatEmptyNodePremiumRequiredChatContent ('Subscribe to Premium to message Stealth Duck.' + lock Lottie + Get Premium). Only the chat is on screen; the chat list is never shown. Schema: OfflineDemoProfile.swift.",
+  "_needs": [
+    "contact \"requirePremium\": true → UserInfoFlags.requirePremium on the TelegramUser (SyncCore_TelegramUser.swift:22) AND CachedUserData.flags.insert(.premiumRequired) in the seeder (OfflineDemoAccount.swift:549); without both, TelegramEnginePeers.swift:1716-1735 returns false and the chat is a plain empty chat (~8 lines)",
+    "the chat must be opened by the autopilot (script.viewer.json start.screen chat), not by a tap: a contact with no messages has no chat-list row",
+    "lock Lottie: demo gate in ChatEmptyNode.swift:1238 (loop: false, play once on command at 8.033 s) — user decision 10",
+    "the chat title shows the emoji status (ChatTitleView.swift:315) — user decision 9; the status TGS is the same file as in profile.ios.json",
+    "wallpaper: the current default (DefaultDayPresentationTheme.swift:1007) is expected to draw offline; if only its gradient appears, add a contact-level \"wallpaperPath\" JPEG on Stealth Duck (supported; no top-level key exists) — user decision 5"
+  ],
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/viewer-me.jpg",
+  "_avatarPathNote": "skeptic: copied from telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg into the clip folder",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Stealth Duck",
+      "lastName": "",
+      "phone": "88806006659",
+      "contact": false,
+      "premium": true,
+      "emojiStatus": "duck-graduate",
+      "isOnline": true,
+      "avatarPath": "assets/stealth-duck.jpg",
+      "_requirePremium": true,
+      "messages": [],
+      "_wallpaperPath": "optional (user decision 5): the old 'math' look goes HERE (contact-level wallpaperPath, OfflineDemoProfile.swift:206); there is no top-level wallpaperPath key"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "emojiStatus": "cake",
+  "folderTags": true,
+  "folderTabCounters": false,
+  "folderTabInset": 12,
+  "customEmoji": {
+    "cake": "emoji/cake-static.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "Salom! Buyurtmam yoʻldami?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:55 PM",
+          "text": "Yetkazib berish 5 daqiqada boʻladi."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Salom!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:54 PM",
+          "text": "Buyurtma tort olsam boʻladimi?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:53 PM",
+          "text": "Tugʻilgan kun tortining dizayni zoʻr chiqibdi!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:20 PM",
+          "text": "Glyutensiz narsalaringiz bormi?"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:52 PM",
+          "text": "Ha, bizda glyutensiz non mavjud!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:51 PM",
+          "text": "Koʻproq vegan taomlar qoʻshing, iltimos."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:10 PM",
+          "text": "Tortingiz olib ketishga tayyor."
+        },
+        {
+          "incoming": true,
+          "time": "9:41:50 PM",
+          "text": "Zoʻr, tushundim."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "emoji": "🧁",
+      "colors": [
+        "#f6a1b8",
+        "#c86dd7"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36:10 PM",
+          "text": "Juma kungi degustatsiyada koʻrishguncha!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "emoji": "🥐",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35:20 PM",
+          "text": "80 kishilik toʻy tortini tayyorlab bera olasizmi?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "emoji": "🍪",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34:30 PM",
+          "text": "Rahmat, pechenyelar juda mazali chiqibdi."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "emoji": "🥯",
+      "colors": [
+        "#ffecd2",
+        "#fcb69f"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33:40 PM",
+          "text": "Xamirturushli non yana sotuvga chiqdimi?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "emoji": "🍩",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32:50 PM",
+          "text": "Har doimgidek aʼlo xizmat."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "emoji": "🥧",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31:00 PM",
+          "text": "Yakshanba kunlari yetkazib berasizmi?"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Buyurtmalar",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Yetkazish",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Fikrlar",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Tadbirlar",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Shikoyat",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Ulgurji",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ]
+}

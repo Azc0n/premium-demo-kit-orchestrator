@@ -1,0 +1,1140 @@
+{
+  "packs": [
+    {
+      "title": "Fox Emoji",
+      "shortName": "FoxEmoji",
+      "emoji": [
+        {
+          "name": "fox-01",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-01.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-02",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-02.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-03",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-03.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-04",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-04.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-grin",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-05.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-06",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-06.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-07",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-07.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-08",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-08.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-09",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-09.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-10.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-11.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-12.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-13.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-14.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-15.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-16.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-17.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-18.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-19.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-star-eyes",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-20.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-21.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-22.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-23.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-24.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-25.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-26.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-27.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-mindblown",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-28.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-29.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-30.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-31.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-32",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-32.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-33",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-33.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-34",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-34.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-35",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-35.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-36",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-36.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-37",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-37.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-38",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-38.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-39",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-39.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-40",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-40.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-41",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-41.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-42",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-42.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-43",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-43.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-44",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-44.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-45",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-45.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-46",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-46.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-47",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-47.tgs",
+          "emoji": "🦊"
+        },
+        {
+          "name": "fox-48",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/fox-48.tgs",
+          "emoji": "🦊"
+        }
+      ]
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "emoji": [
+        {
+          "emoji": "👋",
+          "name": "hand-clap",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/HandEmoji/00-hand-clap.tgs"
+        },
+        {
+          "emoji": "👋",
+          "name": "hand-up",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/HandEmoji/01-hand-up.tgs"
+        },
+        {
+          "emoji": "👋",
+          "name": "hand-down",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/HandEmoji/02-hand-down.tgs"
+        },
+        {
+          "emoji": "👋",
+          "name": "hand-shake",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/HandEmoji/03-hand-shake.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "emoji": [
+        {
+          "name": "frog",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-01.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-02",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-02.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-03",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-03.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-04",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-04.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-05",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-05.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-06",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-06.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-07",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-07.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-08",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-08.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-09",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-09.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-10.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-11.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-12.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-13.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-14.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-15.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-16.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-17.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-18.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-19.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-20.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-21.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-22.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-23.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-24.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-25.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-26.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-27.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-28.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-29.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-30.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-31.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-32",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-32.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-33",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-33.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-34",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-34.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-35",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-35.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-36",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-36.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-37",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-37.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-38",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-38.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-39",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-39.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-40",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-40.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-41",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-41.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-42",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-42.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-43",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-43.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-44",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-44.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-45",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-45.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-46",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-46.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-47",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-47.tgs",
+          "emoji": "🐸"
+        },
+        {
+          "name": "frog-48",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/frog-48.tgs",
+          "emoji": "🐸"
+        }
+      ]
+    },
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "emoji": [
+        {
+          "name": "duck-01",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-01.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-grin",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-02.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-03",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-03.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-sweat",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-04.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-05",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-05.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-06",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-06.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-07",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-07.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-08",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-08.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-09",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-09.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-10.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-11.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-12.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-13.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-14.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-15.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-party",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-16.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-17.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-18.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-19.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-20.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-21.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-22.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-23.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-24.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-25.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-26.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-27.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-28.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-29.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-30.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-31.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-32",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-32.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-33",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-33.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-34",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-34.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-35",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-35.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-36",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-36.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-37",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-37.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-38",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-38.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-39",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-39.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-40",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-40.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-41",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-41.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-42",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-42.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-43",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-43.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-44",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-44.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-45",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-45.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-46",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-46.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-47",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-47.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-48",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-48.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-49",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-49.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-50",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-50.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-51",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-51.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-52",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-52.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-53",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-53.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-54",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-54.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-55",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-55.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-56",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/emoji/duck-56.tgs",
+          "emoji": "🐥"
+        }
+      ]
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "emoji": [
+        {
+          "emoji": "😡",
+          "name": "mad-0",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/00-mad-0.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-1",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/01-mad-1.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-2",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/02-mad-2.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-3",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/03-mad-3.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-4",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/04-mad-4.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-5",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/05-mad-5.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-6",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/06-mad-6.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-7",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/07-mad-7.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-8",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/08-mad-8.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-9",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/09-mad-9.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/10-mad-10.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/11-mad-11.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/12-mad-12.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/13-mad-13.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/14-mad-14.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/15-mad-15.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/16-mad-16.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/17-mad-17.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/18-mad-18.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/19-mad-19.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/20-mad-20.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/21-mad-21.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/22-mad-22.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/23-mad-23.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/24-mad-24.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/25-mad-25.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/26-mad-26.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/27-mad-27.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/28-mad-28.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/29-mad-29.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/30-mad-30.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/MadEmoji/31-mad-31.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "emoji": [
+        {
+          "emoji": "🤖",
+          "name": "robo-0",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/00-robo-0.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-1",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/01-robo-1.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-2",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/02-robo-2.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-3",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/03-robo-3.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-4",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/04-robo-4.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-5",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/05-robo-5.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-6",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/06-robo-6.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-7",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/07-robo-7.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-8",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/08-robo-8.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-9",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/09-robo-9.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/10-robo-10.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/11-robo-11.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/12-robo-12.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/13-robo-13.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/14-robo-14.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/15-robo-15.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/16-robo-16.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/17-robo-17.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/18-robo-18.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/19-robo-19.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/20-robo-20.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/21-robo-21.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/22-robo-22.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/23-robo-23.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/24-robo-24.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/25-robo-25.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/26-robo-26.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/27-robo-27.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/28-robo-28.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/29-robo-29.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/30-robo-30.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/apacks3/RoboEmoji/31-robo-31.tgs"
+        }
+      ]
+    }
+  ]
+}

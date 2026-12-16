@@ -1,0 +1,27 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "greetingStickerPath": "assets/greeting-heart-balloon.tgs",
+  "sendTime": "9:41:30 PM",
+  "contacts": [
+    {
+      "firstName": "Słodka Piekarnia",
+      "phone": "",
+      "contact": false,
+      "premium": true,
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "emojiStatus": "cake",
+      "lastSeen": "8h",
+      "messages": []
+    }
+  ]
+}

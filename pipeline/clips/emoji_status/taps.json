@@ -1,0 +1,14 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py taps previews, iOS 13.2 layout on a 402x874 pt screen (top 603 pt kept). Coordinates were estimated from the current Settings/picker layouts, not measured on a take; the autopilot log replaces this file with live control positions. kind: tap | longPress (hold s). t = clip seconds (frame/60) of the app's first reaction, from the storyboard.",
+  "_estimates": true,
+  "screen_width_pt": 402,
+  "taps": [
+    { "t": 0.88, "x": 201, "y": 342, "kind": "tap", "note": "'Set Emoji Status' row under the Settings profile header (header ~ 100-310 pt); estimate" },
+    { "t": 1.65, "x": 82, "y": 389, "kind": "tap", "note": "🎮: default group row 2, col 2 (8 columns of ~44 pt starting x=16; grid row 1 at ~345 under the tab row); estimate" },
+    { "t": 3.65, "x": 268, "y": 252, "kind": "tap", "note": "status icon right of 'Alex Carter' in the header (name centred at x=201); moves with the name width / language" },
+    { "t": 6.88, "x": 258, "y": 560, "kind": "longPress", "hold": 0.88, "note": "graduation duck, last full row col 6 after the fling (~y 560 inside the popover, within the 603 pt window); estimate" },
+    { "t": 8.17, "x": 201, "y": 484, "kind": "tap", "note": "'Set for 2 days', 4th item of the preview's context menu under the 128 pt preview; estimate" },
+    { "t": 15.10, "x": 358, "y": 121, "kind": "tap", "note": "JOIN pill at the right end of the video-chat bar under the nav bar (bar ~ 100-140 pt); estimate" }
+  ],
+  "_android_note": "Android taps (402 dp screen): profile.status at ~(246, 300) in the Profile header, 🎮 ~(86, 420) in the popup, duck ~(262, 580), 'Set for 2 days' ~(201, 520), Join ~(352, 128); all resolved live by PromoDemoAutopilot, times 0.92 / 1.67 / 3.67 / 6.97 (hold 0.72) / 8.17 / 14.62 s."
+}

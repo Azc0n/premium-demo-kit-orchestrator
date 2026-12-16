@@ -1,0 +1,306 @@
+{
+  "script": "script.json",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM"
+  },
+  "theme": {
+    "_comment": "'Blue' = the default light theme (actionBarDefault is white in 13.2's bluebubbles.attheme). No accent override: default blue.",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "_selfAvatar": "only the Profile tab (outside the top 603 dp window) would show it",
+    "premium": true,
+    "emojiStatus": "cake",
+    "emojiStatusAlt": "🍰"
+  },
+  "customEmoji": {
+    "cake": "assets/cake-original.tgs"
+  },
+  "folderTags": true,
+  "hideFolderTabCounters": true,
+  "dialogTagsMaxVisible": 3,
+  "folders": [
+    {
+      "title": "Orders",
+      "color": 0,
+      "chats": [
+        "Sister",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Delivery",
+      "color": 3,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "VIP",
+      "color": 5,
+      "chats": [
+        "Sister",
+        "Alicia",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Feedback",
+      "color": 2,
+      "chats": [
+        "Rob",
+        "Patrick"
+      ]
+    },
+    {
+      "title": "Events",
+      "color": 4,
+      "chats": [
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Claim",
+      "color": 1,
+      "chats": [
+        "Peter Parker",
+        "Alicia"
+      ]
+    },
+    {
+      "title": "Wholesale",
+      "color": 6,
+      "chats": [
+        "Alicia"
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Peter Parker",
+    "Sister",
+    "Rob",
+    "Alicia",
+    "Patrick",
+    "Jessica",
+    "Emma",
+    "James",
+    "Penelope",
+    "Roberto",
+    "Halbert",
+    "Dwayne"
+  ],
+  "contacts": [
+    {
+      "firstName": "Peter",
+      "lastName": "Parker",
+      "username": "peterparker",
+      "avatarPath": "avatars/peter-parker.jpg",
+      "_avatar": "substitute (plan.md decision 6): appstore/avatars/roberto.jpg, centre-cropped; replace with the original when the user supplies it",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Hi! Is my order on the way?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Delivery will be in 5 minutes."
+        }
+      ]
+    },
+    {
+      "firstName": "Sister",
+      "username": "sister",
+      "avatarPath": "avatars/sister.jpg",
+      "lastSeen": "recently",
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Hey!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Can I order a custom cake?"
+        }
+      ]
+    },
+    {
+      "firstName": "Rob",
+      "username": "rob",
+      "avatarPath": "avatars/rob.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41 AM",
+          "text": "Loved the birthday cake design!"
+        }
+      ]
+    },
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "avatars/alicia.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Do you have anything gluten-free?"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Yes, we have gluten-free bread available!"
+        }
+      ]
+    },
+    {
+      "firstName": "Patrick",
+      "username": "patrick",
+      "avatarPath": "avatars/patrick.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Need more vegan options, please."
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "_avatar": "substitute (plan.md decision 6): appstore/avatars/jennie.jpg, centre-cropped; replace with the original when the user supplies it",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:40 AM",
+          "text": "Your cake is ready for pickup."
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:41 AM",
+          "text": "Nice, got it."
+        }
+      ]
+    },
+    {
+      "firstName": "Emma",
+      "username": "emma",
+      "lastSeen": "recently",
+      "avatarPath": "avatars/white.jpg",
+      "_avatar": "a white disc: the top of this row's avatar reaches into the window's bottom edge under Jessica (a pink arc in the first stage-2 take; the old clip is clean there)",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 AM",
+          "text": "See you at the tasting on Friday!"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "lastSeen": "recently",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35 AM",
+          "text": "Can you do a wedding cake for 80?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "lastSeen": "recently",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:34 AM",
+          "text": "Thanks, the cookies were perfect."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "lastSeen": "recently",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:33 AM",
+          "text": "Is the sourdough back in stock?"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "lastSeen": "recently",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:32 AM",
+          "text": "Great service, as always."
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "lastSeen": "recently",
+      "_filler": "below the 603 dp window: lets the list scroll so the Search Chats field collapses (stage 2, item 21)",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:31 AM",
+          "text": "Do you deliver on Sundays?"
+        }
+      ]
+    }
+  ],
+  "loopEmojiStatus": true,
+  "traceVisualClock": true,
+  "demoLook": {
+    "glassBlurDp": 27
+  }
+}

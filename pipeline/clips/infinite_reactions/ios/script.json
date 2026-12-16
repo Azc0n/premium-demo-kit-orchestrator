@@ -1,0 +1,364 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 16.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "message:7:35"
+  },
+  "lead": 1.4,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Use assets/s3qr for the live sticker packs. Drive taps from recorded view coordinates and the pull from pullReactionBar.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "contentBelowExpandedReactions",
+      "params": {
+        "on": true,
+        "height": 352
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 148,
+        "rate": 1.0920121334681496
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "snapshotReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji Fest",
+          "Guys, OMG"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.55,
+      "action": "press",
+      "target": "chat.message:Weekend is coming",
+      "hold": 0.53
+    },
+    {
+      "t": 2.62,
+      "action": "tap",
+      "target": "reactions.expand"
+    },
+    {
+      "t": 3.17,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Frog Emoji",
+        "duration": 1.19,
+        "easing": "easeInOut",
+        "offset": -24
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.54,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 1.05,
+        "easing": "easeInOut",
+        "offset": 14
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.87,
+      "action": "tap",
+      "target": "reactions.tile:duckemoji:duck-sweat"
+    },
+    {
+      "t": 6.47,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactor": "Oliver"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.75,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 1,
+            "reactor": "Emma"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.99,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.145,
+        "suppressReplay": true
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 7.21,
+      "action": "scroll",
+      "target": "chat",
+      "by": 426,
+      "duration": 0.52,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 8.06,
+      "action": "press",
+      "target": "chat.message:🤚 Telemoji Fest",
+      "hold": 0.47
+    },
+    {
+      "t": 9.05,
+      "action": "command",
+      "name": "pullReactionBar",
+      "params": {
+        "distance": 44,
+        "duration": 0.89
+      }
+    },
+    {
+      "t": 10.26,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Fox Emoji",
+        "duration": 0.46,
+        "easing": "easeInOut",
+        "offset": -71
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.98,
+      "action": "press",
+      "target": "reactions.tile:foxemoji:fox-star-eyes",
+      "hold": 0.7
+    },
+    {
+      "t": 12.05,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "fox-star-eyes",
+            "count": 15
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.29,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-oio",
+            "count": 13
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.48,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-cherry",
+            "count": 9
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.67,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "react-skull",
+            "count": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.89,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji Fest",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 6
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 13.61,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.18,
+        "suppressReplay": true
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 13.88,
+      "action": "scroll",
+      "target": "chat",
+      "by": 410,
+      "duration": 0.5,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 14.5,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-fox-mindblown"
+    },
+    {
+      "t": 14.8,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-pink-cherry"
+    },
+    {
+      "t": 15.1,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-quack-duck"
+    },
+    {
+      "t": 15.4,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-purple-owl"
+    },
+    {
+      "t": 15.78,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.14
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 15.88,
+      "action": "command",
+      "name": "resetReactions",
+      "hidden": true
+    },
+    {
+      "t": 15.88,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.48,
+      "easing": "easeInOut",
+      "params": {
+        "toMessage": 7,
+        "topOffset": 35,
+        "track": true
+      }
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 16.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.0,
+      "action": "end"
+    }
+  ],
+  "usefulHeight": 599,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "maxFrameRate": 60,
+  "menuBottom": 738
+}

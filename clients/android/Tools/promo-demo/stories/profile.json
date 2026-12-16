@@ -1,0 +1,566 @@
+{
+  "_comment": "Offline demo profile for the 'Superfast Videos and Stories' promo clips (Android). Modelled on telegram-ios-master/tools/promo-demo/appstore/profile.json: same people, avatars and chat order as the iOS App Store screenshots. Every string the clips show lives here (or in the app's own localization); nothing is hard-coded in the demo code. Paths are relative to this file. 'time' is today's local time in 'H:MM AM/PM' form; 'age' is seconds before launch.",
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "The demo's 'now': device-setup.sh sets the emulator clock AND the frozen status-bar time to this before every take (10:30 is the Android convention). Message/story times below are relative to it: same-day times render as 'H:MM AM/PM', a story older than an hour as 'today at H:MM'.",
+    "date": "2026-10-27",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "_comment": "Built-in base theme name as in Theme.java plus an accent colour applied on top. 'Dark Blue' is the app's dark theme with a dark-blue (not black) background.",
+    "base": "Dark Blue",
+    "accent": "#3E88F7"
+  },
+  "capture": {
+    "_comment": "The emulator renders and records 1280x2856 at ~45 fps at best, so takes are recorded in slow motion: every animation, gesture, video and the app's own clock-based effects run timeScale times slower, and record.py speeds the capture up timeScale times (nearest real frame per 60 fps slot, no interpolation). 1 = real time. loadingMotion: acceptance check for the 'before' clip - from fromMs to the end, the story area (y 400..2200) must keep changing between consecutive frames: per-frame mean abs difference (0..255) >= minMeanDiff at the 10th percentile and >= minFrameDiff on every frame (the shimmer is a white band at alpha 32/255, so over bright image regions the change is small but never zero).",
+    "timeScale": 5,
+    "loadingMotion": {
+      "clip": "before",
+      "fromMs": 1400,
+      "minMeanDiff": 0.1,
+      "minFrameDiff": 0.02
+    }
+  },
+  "transition": {
+    "_comment": "Story-to-story transition in demo mode: duration (real time) and easing (emphasized = Material 3 emphasized path, also emphasizedDecelerate | emphasizedAccelerate | standard | linear). Applied to the viewer pager's settle scroller; runs timeScale times slower during capture like everything else.",
+    "durationMs": 500,
+    "easing": "emphasized"
+  },
+  "network": {
+    "_comment": "'fast': every story file is already on disk and plays instantly. 'slow': story videos never finish loading, the real loading UI stays on screen. The launch extra --es demoNetwork fast|slow overrides this.",
+    "mode": "fast",
+    "shimmer": {
+      "_comment": "slow mode only: the viewer's loading shimmer appears after fadeInMs (app default 500), sweeps at 'speed' (app default 1.3) and restarts every 'repeat' parent widths (app default 1.2; the band is on screen only while progress < 0.5, so 0.48 = continuous sweeping, one pass per repeat*1200/speed ms = 480 ms); it restarts from the left edge on every story",
+      "fadeInMs": 80,
+      "speed": 1.2,
+      "repeat": 0.48
+    }
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "phone": "15555550100",
+    "username": "alex",
+    "premium": true,
+    "avatarPath": "avatars/me.jpg"
+  },
+  "storyOrder": [
+    "Emma Torreaux",
+    "Roberto",
+    "Penelope",
+    "Halbert",
+    "Roxanne",
+    "James",
+    "Jennie",
+    "Little Sister"
+  ],
+  "_storyOrderNote": "The real app sorts the header itself: live first, then unread, then Premium users, then by story date (newest first). Story 'time' values are assigned so this order holds; Emma is Premium and therefore first. Only the first three stories are opened in the clips; the other five authors fill the header (media/extra-*.mp4 are stills made from the iOS demo photos).",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "avatars/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "pinned": true,
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/f1-car.mp4",
+          "time": "8:30 PM",
+          "duration": 3.18,
+          "width": 1080,
+          "height": 1920,
+          "caption": "Race day 🏎️ Front row seats!"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:25 PM",
+          "text": "Passed! 🎉"
+        },
+        {
+          "incoming": false,
+          "time": "9:25 PM",
+          "text": "Wait for me there."
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "Bob says hi.",
+          "read": true
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/cheetahs.mp4",
+          "time": "8:15 PM",
+          "duration": 4,
+          "width": 1080,
+          "height": 1920,
+          "caption": "Fastest cats on the planet 🐆"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:35 PM",
+          "text": "Deal. I'll bring the camera 📸"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "text": "Say hello to Emma."
+        }
+      ]
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "avatars/little-sister.jpg",
+      "lastSeen": "justNow",
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/extra-little-sister.mp4",
+          "time": "6:45 PM",
+          "duration": 6,
+          "caption": ""
+        }
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "I saw this!",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "text": "I needed proof this was your idea! 😰🫢"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "avatars/penelope.jpg",
+      "isOnline": true,
+      "unread": 1,
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/rocket-launch.mp4",
+          "time": "8:00 PM",
+          "duration": 3.03,
+          "width": 1080,
+          "height": 1920,
+          "caption": "Liftoff! 🚀 Watching the launch from the beach"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "No limits on the size of your cats.",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "text": "Table for four, 2 PM. Be there."
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "avatars/james.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/extra-james.mp4",
+          "time": "7:15 PM",
+          "duration": 6,
+          "caption": ""
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "time": "8:28 PM",
+          "text": "Check these out!"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "avatars/halbert.jpg",
+      "messages": [],
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/extra-halbert.mp4",
+          "time": "7:45 PM",
+          "duration": 6,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "avatars/jennie.jpg",
+      "messages": [],
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/extra-jennie.mp4",
+          "time": "7:00 PM",
+          "duration": 6,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "avatarPath": "avatars/dwayne.jpg",
+      "contact": false,
+      "messages": []
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "avatars/roxanne.jpg",
+      "isOnline": true,
+      "messages": [],
+      "stories": [
+        {
+          "type": "video",
+          "path": "media/extra-roxanne.mp4",
+          "time": "7:30 PM",
+          "duration": 6,
+          "caption": "Rehearsal 🎹"
+        }
+      ]
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Fri",
+        "time": "3:12 PM",
+        "text": "IMG_420.png"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "avatars/digital-nomads.jpg",
+      "memberCount": 2503,
+      "muted": true,
+      "members": [
+        "James",
+        "Roxanne",
+        "Emma Torreaux",
+        "Jennie",
+        "Dwayne",
+        "Roberto",
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "Jennie",
+          "time": "9:22 PM",
+          "text": "We just reached 2,500 members! WOO!"
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "time": "7:08 PM",
+          "text": "Uploaded the new icons to the shared folder"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "Halbert",
+          "time": "6:41 PM",
+          "text": "Sunday trail is confirmed, meet at 7 AM"
+        }
+      ]
+    },
+    {
+      "title": "Book Club",
+      "emoji": "📚",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Roxanne"
+      ],
+      "messages": [
+        {
+          "from": "Roxanne",
+          "time": "6:12 PM",
+          "text": "Next pick: The Overstory"
+        }
+      ]
+    },
+    {
+      "title": "Weekend Football",
+      "emoji": "⚽️",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Roberto"
+      ],
+      "messages": [
+        {
+          "from": "Roberto",
+          "time": "5:30 PM",
+          "text": "Pitch booked for Saturday 10 AM"
+        }
+      ]
+    },
+    {
+      "title": "Apartment 4B",
+      "emoji": "🏠",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Jennie"
+      ],
+      "messages": [
+        {
+          "from": "Jennie",
+          "time": "4:55 PM",
+          "text": "Plumber comes tomorrow morning"
+        }
+      ]
+    },
+    {
+      "title": "Coffee Lovers",
+      "emoji": "☕️",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "Halbert",
+          "time": "3:20 PM",
+          "text": "New roastery opened on 5th street"
+        }
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "avatarPath": "avatars/8bit-times.jpg",
+      "subscriberCount": 128400,
+      "muted": true,
+      "unread": 1,
+      "messages": [
+        {
+          "time": "9:41 PM",
+          "text": "Retro night starts in 30 minutes 🕹️",
+          "views": 48200
+        }
+      ]
+    },
+    {
+      "title": "Bloomberg",
+      "username": "bloomberg",
+      "verified": true,
+      "avatarPath": "avatars/bloomberg.jpg",
+      "subscriberCount": 2140000,
+      "unread": 8,
+      "messages": [
+        {
+          "time": "9:41 AM",
+          "text": "US Commerce Secretary Howard Lutnick says a trade deal with India did not get done because Prime Minister Narendra Modi would not pick up the phone.",
+          "views": 180300
+        }
+      ]
+    },
+    {
+      "title": "Tucker Carlson",
+      "username": "tuckercarlson",
+      "avatarPath": "avatars/tucker-carlson.jpg",
+      "subscriberCount": 980000,
+      "messages": [
+        {
+          "time": "9:41 AM",
+          "text": "There's nothing like a crisp October morning of grouse hunting in Maine with your dogs.",
+          "views": 95000
+        }
+      ]
+    },
+    {
+      "title": "Snoop Dogg",
+      "username": "snoopdogg",
+      "avatarPath": "avatars/snoop-dogg.jpg",
+      "subscriberCount": 1500000,
+      "messages": [
+        {
+          "time": "9:40 AM",
+          "text": "Bounce wit it",
+          "views": 120500
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Saved Messages",
+    "Emma Torreaux",
+    "Roberto",
+    "Little Sister",
+    "Penelope",
+    "8Bit Times",
+    "Digital Nomads",
+    "James",
+    "Design Team",
+    "Hiking Club",
+    "Book Club",
+    "Weekend Football",
+    "Apartment 4B",
+    "Coffee Lovers",
+    "Bloomberg",
+    "Tucker Carlson",
+    "Snoop Dogg"
+  ],
+  "autopilot": {
+    "_comment": "Scripted gestures the app plays itself (PromoDemoAutopilot: synthesized touch events at 120 Hz with Material 3 easing) when record.py sends the 'scenario' command after the chat list is stable. Coordinates are fractions of the 1280x2856 screen, 'at' is ms from scenario start. One long pull expands the stories header and overscrolls into the first story; horizontal swipes switch stories; a swipe down closes the viewer; the 'reset' command scrolls the list back to its launch state so the last frame matches clip 1's first frame. launchHoldMs = idle chat list kept before the first motion, tailHoldMs = idle frames kept after the last motion.",
+    "settleMs": 2500,
+    "launchHoldMs": 150,
+    "tailHoldMs": 250,
+    "scenarios": {
+      "_easing": "swipe easing: emphasized (Material 3, default), emphasizedDecelerate, emphasizedAccelerate, standard, linear; 'tap' = touch down/up at 'from' (durationMs = finger-down time in REAL ms); 'command advance' = the viewer's own tap handler (switchByTap) called at exactly the scheduled time - what the clips use, since a tap shows no touch feedback in the stories viewer",
+      "before": [
+        {
+          "at": 0,
+          "type": "swipe",
+          "from": [
+            0.5,
+            0.3
+          ],
+          "to": [
+            0.5,
+            0.97
+          ],
+          "durationMs": 550,
+          "easing": "emphasized"
+        },
+        {
+          "at": 2200,
+          "type": "command",
+          "cmd": "advance"
+        },
+        {
+          "at": 3600,
+          "type": "command",
+          "cmd": "advance"
+        },
+        {
+          "at": 4600,
+          "type": "end"
+        }
+      ],
+      "after": [
+        {
+          "at": 0,
+          "type": "swipe",
+          "from": [
+            0.5,
+            0.3
+          ],
+          "to": [
+            0.5,
+            0.97
+          ],
+          "durationMs": 550,
+          "easing": "emphasized"
+        },
+        {
+          "at": 3000,
+          "type": "command",
+          "cmd": "advance"
+        },
+        {
+          "at": 5500,
+          "type": "command",
+          "cmd": "advance"
+        },
+        {
+          "at": 8000,
+          "type": "swipe",
+          "from": [
+            0.5,
+            0.42
+          ],
+          "to": [
+            0.5,
+            0.91
+          ],
+          "durationMs": 340,
+          "easing": "emphasized"
+        },
+        {
+          "at": 8800,
+          "type": "command",
+          "cmd": "reset",
+          "args": {
+            "variant": 3
+          }
+        },
+        {
+          "at": 9550,
+          "type": "end"
+        }
+      ]
+    }
+  },
+  "missingAssets": [
+    "Story videos are the real ones (Stories Media/F1.mp4, fast dog.mp4 (first 4 s), rocket liftoff.mp4), transcoded copies in media/; Roberto's slot still carries the 'cheetahs' caption",
+    "Stories 4–8 (Halbert, Roxanne, James, Jennie, Little Sister) are 6 s stills from the iOS demo photos; they only fill the header and are never opened",
+    "20 translated copies of this file (profile.<lang>.json) and the matching app language packs"
+  ]
+}

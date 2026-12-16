@@ -1,0 +1,340 @@
+{
+  "advanced_chat_management": {
+    "assets/sticker-1.tgs": {
+      "user": "tgs/Crocosaurus/006.tgs",
+      "sha256": "478dabdcd262c043f76dd24e677ee27b3031564ff7c86d649babea32ff86a521"
+    },
+    "assets/sticker-2.tgs": {
+      "user": "PREMIUM STICKERS/5 Crocosaurus (@Polutis)/👍👌😁😃🐊🦖 Crocosaurus (@Polutis)/Sticker.tgs",
+      "sha256": "f3f27e6e6ae22431e92449c27aa04f4d313fef9cb36e43066171db56126bce44"
+    }
+  },
+  "business_bots": {
+    "assets/firecracker.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/77 🧨 Firecracker (@owlhug, @mojlodets)/🧨.tgs",
+      "sha256": "06be98e31788a29fd1bcafdab2cf0d54c11a1e942434f95365ca576debdd7c07"
+    },
+    "assets/blossom-original.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/30 🌸 Cherry Blossom (@BoggartOwl)/🌸.tgs",
+      "sha256": "1e996862996382913c3b018ff0de0d9f335dc7ffebc231ad30ece2dfb38e87fb"
+    },
+    "assets/tulip-original.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/25 🌷 Tulip (@BoggartOwl)/🌷.tgs",
+      "sha256": "6c6f7279eb1412d9bf51d1bd2041883af1986e52f96ae33d7628d7c353c45982"
+    },
+    "assets/robot.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/114 🤖 Robot Face (@pototsky_a)/🤖.tgs",
+      "sha256": "a9aaab6c911ba51cf1f73781dcb060c2f7d2e8e36256fde650dcc43273f418bf"
+    }
+  },
+  "business_intro": {
+    "assets/emoji-pinched.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/2) РУКИ/19 🤌 Pinched Fingers (@krosspodnos)/🤌.tgs",
+      "sha256": "973dadb3b810013a5ce0e1acbad4ca0570c18e93c4ad06d3adefaa32286d1677"
+    },
+    "assets/emoji-wrench.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/63 ✅🔧 Wrench (@lissmis)/🔧static.tgs",
+      "sha256": "5e8ea380298bd322434e5c50ba47825433d03697089733bcfcaf921a61e8a3ee"
+    },
+    "assets/ducks/duck-shopping.tgs": {
+      "user": "tgs/AniDucks/019.tgs",
+      "sha256": "ee57307b712e39d00fb714a24169c01c85e1c46eafd36280f98e92f83c4164ad"
+    },
+    "assets/ducks/duck-pizza.tgs": {
+      "user": "tgs/AniDucks/009.tgs",
+      "sha256": "a4d357aeb2cb8892af456b4e31b6ddb8e41e628fe03a69dbce696d55d54ef83c"
+    },
+    "assets/ducks/duck-devices.tgs": {
+      "user": "tgs/DMJDuckX2/001.tgs",
+      "sha256": "72aea787ffed08b52197f87600a397a925d8c3d2e1ac02d4a023628ee2bc4704"
+    }
+  },
+  "business_links": {
+    "assets/rocket-original.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/9) ПУТЕШЕСТВИЯ И МЕСТА/51 🚀 Rocket (@owlhug, @mojlodets)/🚀.tgs",
+      "sha256": "8e29fb5e76c1e4b5932697911bafa38984cba84ec82a97209b230e404f631353"
+    }
+  },
+  "effects": {
+    "assets/cake.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/88 🎂 Birthday Cake (@ValerieFortuna)/🎂.tgs",
+      "sha256": "11e5a99c2471f47a13fc5b0c13c0d67d5fc3ac366beb8d35124c881af6a513d5"
+    },
+    "assets/emoji/03/effect.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/❤️ Red Heart (@DolkaSan)/2) SUPER эмодзи❤️/SUPER эмодзи❤️.tgs",
+      "sha256": "a11c9fc11c165c80e7b1c0eb7a1decf68c8cec9345396ad7ec391a6ac12a28a5"
+    }
+  },
+  "folder_tags": {
+    "assets/cake-original.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/87 🍰 Shortcake (@lebedevanastas)/🍰.tgs",
+      "sha256": "6dddd404afe2cbe1cef7fd2bd13f99bf2afd8e7bcc4bef246118608a0e03c28f"
+    }
+  },
+  "last_seen": {
+    "assets/duck-graduate.tgs": {
+      "user": "tgs/DuckEmoji/091.tgs",
+      "sha256": "e9cd9ce0546a34197796eadcc2ca41cf3f1e5f1f08f86d88ed292e95181df0db"
+    },
+    "assets/owl-book.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/30 🦉 Owl (@BoggartOwl)/🦉.tgs",
+      "sha256": "827fc4aded4a80068d1a71b6812b9a56a4841370649a5ab476b84cd20b92e143"
+    },
+    "assets/RestrictedEmoji-257.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/28 🦆 Duck (@Antonsub87)/🦆.tgs",
+      "sha256": "779c0e3f2baaa8716001c34466e42e37ea9393691e6783586b01ffa9b44ebffd"
+    },
+    "assets/RestrictedEmoji-259.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/30 🦉 Owl (@BoggartOwl)/🦉.tgs",
+      "sha256": "827fc4aded4a80068d1a71b6812b9a56a4841370649a5ab476b84cd20b92e143"
+    },
+    "assets/wave-smiling.tgs": {
+      "user": "tgs/Hands4Friends/005.tgs",
+      "sha256": "af72ceac2828f210e506d763f7be32c2f8e2e7ae574125b25a45ad5ca9dcde88"
+    },
+    "assets/puppy-original.tgs": {
+      "user": "PREMIUM STICKERS/3 RedShibaInu (@snowyjellyfish)/😂🐕 RedShibaInu (@snowyjellyfish)/Sticker.tgs",
+      "sha256": "1121de3b36f0cefff927aab05f0aff697d7a6c73ba13aedc83b2d559726040b5"
+    },
+    "assets/reaction-0.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👍 Thumbs Up (@krosspodnos)/1) Эмодзи 👍/Эмодзи 👍.tgs",
+      "sha256": "44a7c3cccf917065d6e91f08b252e9c4c1bc6f5cdb44f5d65b37bdc2f7a6b20f"
+    },
+    "assets/reaction-1.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👎 Thumbs Down (@krosspodnos)/1) Эмодзи 👎/Эмодзи 👎.tgs",
+      "sha256": "2adf1ed778a785553db8573407529762fa681854ca42a5f3f19e12b527acf83b"
+    },
+    "assets/reaction-2.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/❤️ Red Heart (@DolkaSan)/1) Эмодзи ❤️/Эмодзи ❤️.tgs",
+      "sha256": "ce42df3659c420c53afffae78f2eacd95433b0d89023c3412100fc6a3fc1330e"
+    },
+    "assets/reaction-3.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🌭 Hot Dog (@Aleks_Shy)/1) Эмодзи 🌭/🌭 Hot dog (@Aleks_Shy).tgs",
+      "sha256": "4fddd3b6367c69a1e296048c37dd1fbc4b9452b11e0729997e68c410c503613d"
+    },
+    "assets/reaction-4.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs",
+      "sha256": "6794691aaa410196c21f85b99ab95e4b3ceee4e248ab3031e0c6904cc4ef662d"
+    },
+    "assets/reaction-5.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/💩 Pile of Poo (@BoggartOwl)/1) Эмодзи 💩/Эмодзи 💩.tgs",
+      "sha256": "27df99b85a9c554c565ebe29fa5d2453771fc2278183a16eec822f6af8b6955f"
+    },
+    "assets/reaction-6.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🤯 Exploding Head (@DolkaSan)/1) Эмодзи 🤯/🤯 Exploding Head (@DolkaSan).tgs",
+      "sha256": "8448db12efbe9826d0563901889540d7e91a2a88e4212925a58d3f9ebfb73ed0"
+    },
+    "assets/wave-hand.tgs": {
+      "user": "tgs/Hands4Friends/005.tgs",
+      "sha256": "af72ceac2828f210e506d763f7be32c2f8e2e7ae574125b25a45ad5ca9dcde88"
+    },
+    "assets/yep-puppy.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/1 🐶 Dog Face dog (@Aleks_Shy)/🐶.tgs",
+      "sha256": "9eb64cb33f7abb84a5f9926cac3e563fea7d1c740915072cad18d132f2df4942"
+    },
+    "reactions/👍 Thumbs Up (@krosspodnos)/1) Эмодзи 👍/Эмодзи 👍.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👍 Thumbs Up (@krosspodnos)/1) Эмодзи 👍/Эмодзи 👍.tgs",
+      "sha256": "44a7c3cccf917065d6e91f08b252e9c4c1bc6f5cdb44f5d65b37bdc2f7a6b20f"
+    },
+    "reactions/👎 Thumbs Down (@krosspodnos)/1) Эмодзи 👎/Эмодзи 👎.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👎 Thumbs Down (@krosspodnos)/1) Эмодзи 👎/Эмодзи 👎.tgs",
+      "sha256": "2adf1ed778a785553db8573407529762fa681854ca42a5f3f19e12b527acf83b"
+    },
+    "reactions/❤️ Red Heart (@DolkaSan)/1) Эмодзи ❤️/Эмодзи ❤️.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/❤️ Red Heart (@DolkaSan)/1) Эмодзи ❤️/Эмодзи ❤️.tgs",
+      "sha256": "ce42df3659c420c53afffae78f2eacd95433b0d89023c3412100fc6a3fc1330e"
+    },
+    "reactions/🌭 Hot Dog (@Aleks_Shy)/1) Эмодзи 🌭/🌭 Hot dog (@Aleks_Shy).tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🌭 Hot Dog (@Aleks_Shy)/1) Эмодзи 🌭/🌭 Hot dog (@Aleks_Shy).tgs",
+      "sha256": "4fddd3b6367c69a1e296048c37dd1fbc4b9452b11e0729997e68c410c503613d"
+    },
+    "reactions/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs",
+      "sha256": "6794691aaa410196c21f85b99ab95e4b3ceee4e248ab3031e0c6904cc4ef662d"
+    },
+    "reactions/💩 Pile of Poo (@BoggartOwl)/1) Эмодзи 💩/Эмодзи 💩.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/💩 Pile of Poo (@BoggartOwl)/1) Эмодзи 💩/Эмодзи 💩.tgs",
+      "sha256": "27df99b85a9c554c565ebe29fa5d2453771fc2278183a16eec822f6af8b6955f"
+    },
+    "reactions/🤯 Exploding Head (@DolkaSan)/1) Эмодзи 🤯/🤯 Exploding Head (@DolkaSan).tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🤯 Exploding Head (@DolkaSan)/1) Эмодзи 🤯/🤯 Exploding Head (@DolkaSan).tgs",
+      "sha256": "8448db12efbe9826d0563901889540d7e91a2a88e4212925a58d3f9ebfb73ed0"
+    }
+  },
+  "message_privacy": {
+    "assets/wolf-original.tgs": {
+      "user": "PREMIUM STICKERS/3 WolfAlpha (@DolkaSan)/😍🥰😘🐺 WolfAlpha (@DolkaSan)/Sticker.tgs",
+      "sha256": "8913e49c8e7933709ef6ef6f500edf286a26df30416f45f6e03440ad2abbae2e"
+    }
+  },
+  "message_privacy_legacy": {
+    "assets/duck-graduate.tgs": {
+      "user": "tgs/DuckEmoji/091.tgs",
+      "sha256": "e9cd9ce0546a34197796eadcc2ca41cf3f1e5f1f08f86d88ed292e95181df0db"
+    }
+  },
+  "more_upload": {
+    "assets/party.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🎉 Party Popper (@DolkaSan)/1) Эмодзи 🎉/Эмодзи 🎉.tgs",
+      "sha256": "691e12af2b91e6d8848367111b28c124c6a3d86b4acb365cbeff2ea5546823b2"
+    },
+    "assets/starstruck.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🤩 Star-Struck (@pototsky_a)/1) Эмодзи 🤩/Эмодзи 🤩.tgs",
+      "sha256": "b8217a9c8077bc9299e185496f9e2d01d6703c3527ede9eb79a56edc295ae415"
+    },
+    "assets/files-original.tgs": {
+      "user": "tgs/AniDucks/039.tgs",
+      "sha256": "8df053b84e4ef2e7932517e07e037c3fdb9ea3e51d0ec0c8725140a5ba9df492"
+    },
+    "assets/whale.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs",
+      "sha256": "6794691aaa410196c21f85b99ab95e4b3ceee4e248ab3031e0c6904cc4ef662d"
+    }
+  },
+  "no_ads": {
+    "assets/RestrictedEmoji-390.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/55 ⚡ High Voltage (@pavlek)/⚡.tgs",
+      "sha256": "20cac24b9684b273f76abd136c336c0836e130a8251975055bc85fd721095b39"
+    },
+    "assets/duck-original.tgs": {
+      "user": "tgs/DMJDuckX2/042.tgs",
+      "sha256": "05a57009f01932e4b2d7fdb441760e9c1792a46f9c291ee5f4062db50a137050"
+    },
+    "assets/emoji/whale.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🐳 Whale (@DolkaSan)/1) Эмодзи 🐳/🐳 Whale (@DolkaSan).tgs",
+      "sha256": "6794691aaa410196c21f85b99ab95e4b3ceee4e248ab3031e0c6904cc4ef662d"
+    },
+    "assets/emoji/clown.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🤡 Clown Face (@pototsky_a)/1) Эмодзи 🤡/Эмодзи 🤡.tgs",
+      "sha256": "7af744087597647c207d7680d542541cb4a254360c8542c6d990a30142f7730d"
+    },
+    "assets/emoji/dove.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🕊️ Dove of piece  (@DolkaSan)/1) Эмодзи 🕊️ /🕊️ Dove_of_piece (@DolkaSan).tgs",
+      "sha256": "388d8a8a208a539725acfd19e56a5618fa744980cad902f9105b35685916299b"
+    },
+    "assets/emoji/woozy.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🥴 Woozy Face (@DolkaSan) /1) Эмодзи 🥴/Эмодзи 🥴.tgs",
+      "sha256": "7ec6d561c6f0429c69216b38f55591dc1fd5184d05c99d37c0c7fd217142bb87"
+    },
+    "assets/emoji/heart-eyes.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/😍 Smiling Face with Heart-Eyes (@BoggartOwl) /1) Эмодзи 😍/Эмодзи 😍.tgs",
+      "sha256": "9c6c5637f5299393926cd754d4fbc943c83ef471a4c29f7ea40c011e26230056"
+    },
+    "assets/emoji/yawning.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/🥱 Yawning Face  (@pavlek + @DolkaSan)/1) Эмодзи 🥱/Эмодзи 🥱.tgs",
+      "sha256": "7f8bbfaa35b7b3cb9a4400497250e6a275908f3ef9c4c88b6344dbd2440cfa93"
+    }
+  },
+  "pm_noforwards": {
+    "assets/leopard-original.tgs": {
+      "user": "tgs/NailBracelet/019.tgs",
+      "sha256": "f0fa48585301ee1ce71e91fdf754cad0cb2280ab21ed92b1a40ae193252c924b"
+    },
+    "assets/pig.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/14 🐷 Pig Face (@OrigaSh)/🐷.tgs",
+      "sha256": "21f2f4a31f721556e562453962bf9018d54398cadbc0bc83a047740d9084dd31"
+    },
+    "assets/dino-pink.tgs": {
+      "user": "tgs/Crocosaurus/006.tgs",
+      "sha256": "478dabdcd262c043f76dd24e677ee27b3031564ff7c86d649babea32ff86a521"
+    }
+  },
+  "quick_replies": {
+    "assets/wave.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/2) РУКИ/32 👋 Waving Hand (@zhgun)/👋.tgs",
+      "sha256": "4f6b8b281cacc15d412a47b7291f670073602cf769b71308b13ef109470e455c"
+    }
+  },
+  "rich_formatting": {
+    "assets/ai-burst.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/✍️ Writing Hand (@pototsky_a)/3) Реакция ✍️/2) MINI ✍️/✍️ Реакция MINI.tgs",
+      "sha256": "a78bf61f2aa6442e03ccc1b23ad3bdd5ed8805ba198cb453e526119fb981178b"
+    },
+    "assets/reactions/thumbs-up.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👍 Thumbs Up (@krosspodnos)/1) Эмодзи 👍/Эмодзи 👍.tgs",
+      "sha256": "44a7c3cccf917065d6e91f08b252e9c4c1bc6f5cdb44f5d65b37bdc2f7a6b20f"
+    },
+    "assets/reactions/thumbs-down.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/👎 Thumbs Down (@krosspodnos)/1) Эмодзи 👎/Эмодзи 👎.tgs",
+      "sha256": "2adf1ed778a785553db8573407529762fa681854ca42a5f3f19e12b527acf83b"
+    }
+  },
+  "todo": {
+    "assets/cake.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/88 🎂 Birthday Cake (@ValerieFortuna)/🎂.tgs",
+      "sha256": "11e5a99c2471f47a13fc5b0c13c0d67d5fc3ac366beb8d35124c881af6a513d5"
+    },
+    "assets/confetti.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/144 🎊 Confetti ball (@visvoid)/🎊.tgs",
+      "sha256": "79f4677f2a3d71079d503209b86148e9702f233bd9531e3cd78b0c60768e0544"
+    },
+    "assets/popcorn.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/93🍿 Popcorn (@supremuslevenus)/🍿.tgs",
+      "sha256": "ba3f5e5440a055f6f3f84844e0e1cab3f3cc9f9feb8171e3eab5aef69eea429c"
+    },
+    "assets/drink.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/116🍹 Tropical Drink (@Aleks_Shy)/🍹 Tropical Drink @Aleks_Shy.tgs",
+      "sha256": "240e0b593d9b6376eeca471c7bc1170a4728413bd01b90664fb9d5570bbcf16c"
+    },
+    "assets/disco.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/149 🪩 Mirror Ball (@lebedevanastas)/🪩 Mirror Ball (@lebedevanastas).tgs",
+      "sha256": "409f79e1f524f26051a7fcc59093ee37716789beabd912c720779fc00afffc47"
+    },
+    "assets/fiesta-pug.tgs": {
+      "user": "tgs/FredThePug/023.tgs",
+      "sha256": "55f1f943471083ec31e3904b76b9435d5d94d8594f63bbcb97b67cfb66cbcde5"
+    }
+  },
+  "translations": {
+    "assets/emoji/calendar-630.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/177 📆 (@lebedevanastas)/📆.tgs",
+      "sha256": "da64530807fc9de7c2363cfd2a6fd9f6755027aebc14a8671e121606cac70080"
+    },
+    "assets/emoji/thinking-067.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/66 🤔 Thinking Face (@pototsky_a)/🤔.tgs",
+      "sha256": "3b3fb4637da0726016f2b397da3409094b514df6d8121388fbe472911b889750"
+    },
+    "assets/emoji/flushed-057.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/56 😳 Flushed Face (@visvoid)/😳.tgs",
+      "sha256": "6390445efb5567725def9c49fbfecaaff684831d5134b96ff0ebf7f422ab3a73"
+    },
+    "assets/emoji/dog-230.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/1 🐶 Dog Face dog (@Aleks_Shy)/🐶.tgs",
+      "sha256": "9eb64cb33f7abb84a5f9926cac3e563fea7d1c740915072cad18d132f2df4942"
+    },
+    "assets/dragon-original.tgs": {
+      "user": "PREMIUM STICKERS/1 ChineseDragon  (@owlhug)/🎆🎇✨🌟🐉🐲 ChineseDragon  (@owlhug + @visvoid)/Sticker.tgs",
+      "sha256": "eb79e1f9515d5ba4251f23c32168cf404e5525b8753d7b311c0a7bffeece9bb8"
+    },
+    "assets/emoji/yellow-heart-650.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/3 💛Yellow Heart (@ValerieFortuna)/💛.tgs",
+      "sha256": "c2c73d0d0466a050591bf03d460b86f62b93b4866bd610dd8091c014fc95ef6d"
+    },
+    "assets/emoji/blue-heart-653.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/5 💙Blue Heart (@ValerieFortuna)/💙.tgs",
+      "sha256": "eb0f6b89195c66f6123d1597b2012624aa9e2afea7c0fc7425d16eae361baa77"
+    }
+  },
+  "wallpapers": {
+    "assets/laugh-original.tgs": {
+      "user": "PREMIUM STICKERS/2 Colorful Messages (@gr33n_h34d)/😂🤣😆🤪ColorfulMessages (@gr33n_h34d)/Sticker.tgs",
+      "sha256": "ac122d6ebdedce3ab62621db5364cc46943d5c6cc70f457ccb8ab8f41e53ebb7"
+    },
+    "assets/flag-fr.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/12) ФЛАГИ/236 🇫🇷 Flag France (@gricica)/🇫🇷.tgs",
+      "sha256": "7ad70b12c1eda6f5a2b441916497aeb17976b3c5ea3324d64ee6da6e5f49de4e"
+    },
+    "assets/yum.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/24 😋 Face Savoring Food (@DolkaSan)/😋.tgs",
+      "sha256": "bc141a513dcf15c0d64b29cbd1c8cefd151783c612f50713bfa653c67f461ab4"
+    },
+    "assets/heart-on-fire.tgs": {
+      "user": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/14 ❤️‍🔥 Heart on Fire (@pavlek)/ ❤️‍🔥.tgs",
+      "sha256": "def00f63c74cfaa1ad5cefe3c38f8e16a9762678d35533ecf047e7eed854eedc"
+    },
+    "assets/heart-on-fire-effect.tgs": {
+      "user": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/❤️‍🔥 Heart on Fire (@Nikita_Konyukhov)/2) SUPER эмодзи ❤️‍🔥/SUPER эмодзи❤️‍🔥.tgs",
+      "sha256": "939acc091afb5c2c7bcc0d9bdba663fdbbb9ea76d89dc06266c10d09e0d4cd04"
+    }
+  }
+}

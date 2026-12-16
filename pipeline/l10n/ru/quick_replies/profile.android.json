@@ -1,0 +1,219 @@
+{
+  "appLanguage": "ru",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Привет, как вы сегодня работаете?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Мы открыты ежедневно с 11:00 до 20:00",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Можно посмотреть меню?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Вот наше актуальное меню",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Нужно бронировать столик?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Вот наше актуальное меню",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Мы открыты ежедневно с 11:00 до 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Блюдо этой недели — ньокки аль помодоро со свежей моцареллой за $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Столики мы не бронируем — посадка в порядке живой очереди."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Вот любимые блюда наших гостей: яйца Бенедикт, тост с авокадо и наш фирменный флэт-уайт.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Если у вас есть аллергия или особые предпочтения в еде, сообщите нам — мы подберём подходящие блюда."
+        },
+        {
+          "text": "Без глютена: наши ньокки, салаты и суп дня можно приготовить без глютена."
+        },
+        {
+          "text": "Без молочного: попросите соус помодоро без моцареллы, а любой кофе сделаем на овсяном молоке."
+        },
+        {
+          "text": "Аллергия на орехи: орехи есть только в песто и граноле, остальные блюда без орехов."
+        },
+        {
+          "text": "Веганские блюда: тост с авокадо, боул с чечевицей и томатный суп полностью веганские."
+        },
+        {
+          "text": "Яйца: в яйцах Бенедикт, карбонаре и тирамису содержатся яйца."
+        },
+        {
+          "text": "Морепродукты: моллюски есть только в пятничной паэлье."
+        },
+        {
+          "text": "Наша кухня небольшая, поэтому следы аллергенов полностью исключить нельзя — предупредите официанта."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Мы принимаем наличные, банковские карты и мобильные платежи. Сообщите, если вам нужен чек."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Да, мы готовим навынос! Посмотрите меню здесь и отправьте заказ — всё будет готово примерно через 20 минут."
+        },
+        {
+          "text": "Вот наше актуальное меню",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Самовывоз у стойки — просто назовите своё имя."
+        },
+        {
+          "text": "Мы также доставляем в радиусе 2 км при заказе от $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Мы ценим ваши отзывы! Расскажите о впечатлениях и подскажите, что можно улучшить."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

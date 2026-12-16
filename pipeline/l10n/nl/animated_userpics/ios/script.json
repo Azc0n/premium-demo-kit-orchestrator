@@ -1,0 +1,116 @@
+{
+  "feature": "animated_userpics",
+  "region": "top",
+  "duration": 8.0,
+  "frames": 480,
+  "fps": 60,
+  "theme": "light",
+  "language": "nl",
+  "start": {
+    "screen": "chatList"
+  },
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "usefulHeight": 603,
+  "beats": [
+    {
+      "t": -1.2,
+      "action": "command",
+      "name": "avatarVideo",
+      "params": {
+        "path": "../assets/skye-avatar-60fps.mp4",
+        "peer": "Skye Simmons",
+        "segments": 5
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartAvatarVideos",
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "avatarPop",
+      "params": {
+        "scale": 2.05,
+        "up": 0.26,
+        "hold": 1.08,
+        "down": 0.08
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.87,
+      "action": "tap",
+      "target": "chatList.row:Skye Simmons"
+    },
+    {
+      "t": 2.45,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.0,
+      "action": "command",
+      "name": "avatarHeaderPop",
+      "params": {
+        "scale": 1.75,
+        "up": 0.24,
+        "hold": 0.72,
+        "down": 0.24
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.37,
+      "action": "tap",
+      "target": "nav.avatar"
+    },
+    {
+      "t": 7.42,
+      "action": "command",
+      "name": "popToRoot",
+      "params": {
+        "animated": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.5,
+      "action": "command",
+      "name": "restartAvatarVideos",
+      "hidden": true
+    },
+    {
+      "t": 7.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 8.0,
+      "action": "end"
+    }
+  ]
+}

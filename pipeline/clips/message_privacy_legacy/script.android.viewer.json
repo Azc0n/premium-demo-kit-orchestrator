@@ -1,0 +1,48 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "duration": 4.05,
+  "theme": "light",
+  "language": "en",
+  "_take": "Android take B (profile.android.viewer.json). Script t = clip t − 5.70 s (window clip 6.70-9.75 s; lock at clip 8.033 = t 2.333).",
+  "_needs": [
+    "PromoDemoScript.open('chat') waits for getChatListView().getChildCount() > 0 (:657-660): never true for this empty chat → accept the greetings/empty view",
+    "users.getFullUser answered with contact_require_premium before the chat is created (plan §2.2)",
+    "command playLock (ChatGreetingsView premiumIconView setProgress(0)+playAnimation) with the creation-time play (:155) suppressed in demo; until it exists the command name fails the take"
+  ],
+  "start": {
+    "screen": "chat",
+    "peer": "Stealth Duck"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": false,
+  "notes": [
+    "Skeptic-corrected: one script per take and platform (no runner switches accounts inside a script; the Android parser ignores per-beat 'android' overrides). Post effects (rings, lift, flips) are NOT beats: an unknown effect name fails an Android take (PromoDemoEffects registry: dimHighlight only).",
+    "warmup false: a warm-up would only reopen the same chat; the lock must not have played before t 2.333"
+  ],
+  "beats": [
+    {
+      "t": 1.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "window"
+      }
+    },
+    {
+      "t": 2.333,
+      "action": "command",
+      "name": "playLock"
+    },
+    {
+      "t": 2.85,
+      "action": "wait",
+      "until": 4.05
+    },
+    {
+      "t": 4.55,
+      "action": "end"
+    }
+  ]
+}

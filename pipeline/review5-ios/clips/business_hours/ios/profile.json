@@ -1,0 +1,148 @@
+{
+  "_comment": "business_hours clip, iOS 13.2 offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift (docs/promo-demos.md 'Profile JSON'). Record: telegram-ios-master/tools/promo-demo/paywall/record_ios.sh <clip>/ios --profile <clip>/profile.ios.json --loop (the generic script autopilot plays ios/script.json). Paths are relative to this file; assets/ is shared with the Android twin (same pictures on both platforms). The bakery has no username (a public username adds a 'username @...' row above the bio, PeerInfoProfileItems.swift:196) and an empty phone (no phone row).",
+  "_keys": [
+    "demoNow: 2026-11-03 09:41 = a Tuesday inside Tuesday's 9-18 hours (device time zone). PeerInfoScreenBusinessHoursItem lists the six days AFTER today, so the expanded rows read Wednesday .. Monday as in the old clip, and the status line reads 'Open' + today's hours (the old 'closes in 2 hours' no longer exists in the app). TelegramOfflineDemo.referenceDate.",
+    "contacts[].businessHours -> CachedUserData.businessHours (week minutes from Monday); timezone 'device' = the simulator's zone, so no 'my time / business time' switch; Sat/Sun absent = closed; Thu 00:00-24:00 = 'open 24 hours'; Fri two ranges = a two-line value. Times render in the simulator's 12-hour format (AppleICUForce12HourTime): 9:00 AM - 6:00 PM.",
+    "contacts[].businessLocation -> CachedUserData.businessLocation; the 90x90 pt map thumbnail is mapSnapshotPath = assets/map-ios.png (TelegramOfflineDemo.mapSnapshotData, MapResources.swift): the same region of the App Store map as the Android assets/map.png but WITHOUT a pin, because the iOS app draws its own red pin over every map snapshot (the Android crop carries a red pin in the picture since the Android placeholder draws none).",
+    "contacts[].stories -> the 'Stories' pane (13.2's name for the old 'Posts' tab; PeerInfo.PaneStories) with the three post photos. PLACEHOLDERS: assets/post-1..3.jpg are App Store seed photos (roxanne-6 donuts, roxanne-9 coffee, roxanne-7 dried flowers) until the three cake photos exist.",
+    "contacts[].messages: one photo, file, voice and link message so the shared-media strip shows Stories, Media, Files, Voice, Links (tabs appear only for media that exists; an audio message would add Audio before Voice and push Links out of the capsule); the chat itself is never on screen.",
+    "emoji status: customEmoji 'cake' = a static 512x512 WEBP (frame 0 of the official animated cake emoji), so nothing animates across the loop seam; lastSeen 'recently' = a presence text that cannot change mid-take."
+  ],
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "mapSnapshotPath": "assets/map-ios.png",
+  "demoNow": "2026-11-03 09:41",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "phone": "",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "emojiStatus": "cake",
+      "lastSeen": "recently",
+      "bio": "Sweet Bakery offers an exquisite selection of handmade cakes, pastries, and breads, crafted using traditional recipes and the finest ingredients.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Bakery Island, Sweet Street, Dubai, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "stories": [
+        {
+          "path": "assets/review/cake-3.jpg"
+        },
+        {
+          "path": "assets/review/cake-2.jpg"
+        },
+        {
+          "path": "assets/review/cake-1.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Welcome to Sweet Bakery! Fresh pastries every morning.",
+          "time": "8:30 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "photo",
+            "path": "assets/review/cake-1.jpg"
+          },
+          "time": "8:31 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "file",
+            "path": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+            "name": "Menu.pdf"
+          },
+          "time": "8:32 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "voice",
+            "path": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/media/emma-voice.ogg",
+            "duration": 7
+          },
+          "time": "8:33 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "webpage",
+            "url": "https://t.me/sweetbakery",
+            "displayUrl": "t.me/sweetbakery",
+            "siteName": "Telegram",
+            "title": "Sweet Bakery",
+            "description": "Handmade cakes, pastries and breads."
+          },
+          "time": "8:34 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": false,
+          "text": "Do you take custom cake orders?",
+          "time": "9:40 AM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "Yes! Send us your idea and we will bake it.",
+          "time": "9:41 AM",
+          "daysAgo": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "statusBar": [
+    0,
+    0,
+    402,
+    52
+  ],
+  "tabs": [
+    {
+      "name": "chatList.folderTab:All Chats",
+      "title": "All Chats",
+      "tab": 0,
+      "filter": 0,
+      "selected": true,
+      "rect": [
+        27.7,
+        125.2,
+        16.7,
+        16.3
+      ],
+      "px": [
+        83,
+        376,
+        50,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:Orders",
+      "title": "Orders",
+      "tab": 1,
+      "filter": 2,
+      "color": 0,
+      "colour": "#CC5049",
+      "rect": [
+        68.3,
+        125.2,
+        42.7,
+        16.3
+      ],
+      "px": [
+        205,
+        376,
+        128,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:Delivery",
+      "title": "Delivery",
+      "tab": 2,
+      "filter": 3,
+      "color": 3,
+      "colour": "#40A920",
+      "rect": [
+        135,
+        125.2,
+        50.7,
+        16.3
+      ],
+      "px": [
+        405,
+        376,
+        152,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:VIP",
+      "title": "VIP",
+      "tab": 3,
+      "filter": 4,
+      "color": 5,
+      "colour": "#368AD1",
+      "rect": [
+        209.7,
+        125.2,
+        22,
+        16.3
+      ],
+      "px": [
+        629,
+        376,
+        66,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:Feedback",
+      "title": "Feedback",
+      "tab": 4,
+      "filter": 5,
+      "color": 2,
+      "colour": "#955CDB",
+      "rect": [
+        255.7,
+        125.2,
+        61.3,
+        16.3
+      ],
+      "px": [
+        767,
+        376,
+        184,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:Events",
+      "title": "Events",
+      "tab": 5,
+      "filter": 6,
+      "color": 4,
+      "colour": "#309EBA",
+      "rect": [
+        341,
+        125.2,
+        42.3,
+        16.3
+      ],
+      "px": [
+        1023,
+        376,
+        127,
+        49
+      ]
+    },
+    {
+      "name": "chatList.folderTab:Claim",
+      "title": "Claim",
+      "tab": 6,
+      "filter": 7,
+      "color": 1,
+      "colour": "#D67722",
+      "rect": [
+        407.3,
+        125.2,
+        36.3,
+        16.3
+      ],
+      "px": [
+        1222,
+        376,
+        109,
+        49
+      ]
+    }
+  ],
+  "pills": [
+    {
+      "name": "chatList.row:Peter Parker.tag:DELIVERY",
+      "title": "Delivery",
+      "filter": 3,
+      "color": 3,
+      "colour": "#40A920",
+      "rect": [
+        76,
+        204.3,
+        53.7,
+        14.7
+      ],
+      "px": [
+        228,
+        613,
+        161,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Peter Parker.tag:CLAIM",
+      "title": "Claim",
+      "filter": 7,
+      "color": 1,
+      "colour": "#D67722",
+      "rect": [
+        133.7,
+        204.3,
+        39.3,
+        14.7
+      ],
+      "px": [
+        401,
+        613,
+        118,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Sister.tag:ORDERS",
+      "title": "Orders",
+      "filter": 2,
+      "color": 0,
+      "colour": "#CC5049",
+      "rect": [
+        76,
+        277.7,
+        47.3,
+        14.7
+      ],
+      "px": [
+        228,
+        833,
+        142,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Sister.tag:VIP",
+      "title": "VIP",
+      "filter": 4,
+      "color": 5,
+      "colour": "#368AD1",
+      "rect": [
+        127.3,
+        277.7,
+        24.7,
+        14.7
+      ],
+      "px": [
+        382,
+        833,
+        74,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Rob.tag:FEEDBACK",
+      "title": "Feedback",
+      "filter": 5,
+      "color": 2,
+      "colour": "#955CDB",
+      "rect": [
+        76,
+        351,
+        58.7,
+        14.7
+      ],
+      "px": [
+        228,
+        1053,
+        176,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Alicia.tag:ORDERS",
+      "title": "Orders",
+      "filter": 2,
+      "color": 0,
+      "colour": "#CC5049",
+      "rect": [
+        76,
+        424.3,
+        47.3,
+        14.7
+      ],
+      "px": [
+        228,
+        1273,
+        142,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Alicia.tag:DELIVERY",
+      "title": "Delivery",
+      "filter": 3,
+      "color": 3,
+      "colour": "#40A920",
+      "rect": [
+        127.3,
+        424.3,
+        53.7,
+        14.7
+      ],
+      "px": [
+        382,
+        1273,
+        161,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Alicia.tag:VIP",
+      "title": "VIP",
+      "filter": 4,
+      "color": 5,
+      "colour": "#368AD1",
+      "rect": [
+        185,
+        424.3,
+        24.7,
+        14.7
+      ],
+      "px": [
+        555,
+        1273,
+        74,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Alicia.tag:+",
+      "title": "+",
+      "filter": -1,
+      "rect": [
+        213.7,
+        424.3,
+        20.7,
+        14.7
+      ],
+      "px": [
+        641,
+        1273,
+        62,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Patrick.tag:VIP",
+      "title": "VIP",
+      "filter": 4,
+      "color": 5,
+      "colour": "#368AD1",
+      "rect": [
+        76,
+        497.7,
+        24.7,
+        14.7
+      ],
+      "px": [
+        228,
+        1493,
+        74,
+        44
+      ]
+    },
+    {
+      "name": "chatList.row:Patrick.tag:FEEDBACK",
+      "title": "Feedback",
+      "filter": 5,
+      "color": 2,
+      "colour": "#955CDB",
+      "rect": [
+        104.7,
+        497.7,
+        58.7,
+        14.7
+      ],
+      "px": [
+        314,
+        1493,
+        176,
+        44
+      ]
+    }
+  ]
+}

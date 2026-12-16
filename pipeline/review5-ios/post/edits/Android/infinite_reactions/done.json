@@ -1,0 +1,5 @@
+{
+  "src": "four/fine/clips/infinite_reactions/out/infinite_reactions.android.en.cut.mov",
+  "taps": "four/fine/clips/infinite_reactions/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

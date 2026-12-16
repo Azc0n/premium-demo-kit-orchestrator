@@ -1,0 +1,15 @@
+{
+  "_comment": "Android, ESTIMATES in dp (402 dp wide at 480 dpi; old-clip px × 402/720), adjusted for the 13.2 Settings tab, the longer Privacy screen, the Hide Read Time footer, the expanded-photo profile with ProfileActionsView and the chat against the 1900-px crop line. The autopilot rewrites this file from the live targets. Skeptic: the bubble beat is a tap at 12.80 on Android.",
+  "_estimates": true,
+  "screen_width_pt": 402,
+  "taps": [
+    {"t": 1.3, "x": 201, "y": 535, "kind": "tap", "_what": "Settings tab → 'Privacy and Security' row (old 360,958 px); verify it is inside the top 603 dp, else after a scroll"},
+    {"t": 2.967, "x": 201, "y": 564, "kind": "tap", "_what": "Privacy and Security → 'Last Seen & Online' (old 356,1010 px)"},
+    {"t": 4.367, "x": 201, "y": 257, "kind": "tap", "_what": "'Nobody' radio row (old 352,460 px)"},
+    {"t": 6.1, "x": 201, "y": 500, "kind": "tap", "_what": "'Hide Read Time' row centre (old 352,976 px; the current footer moves it)"},
+    {"t": 9.133, "x": 183, "y": 344, "kind": "tap", "_what": "'when?' pill after the status (old 328,617 px)"},
+    {"t": 11.3, "x": 55, "y": 470, "kind": "tap", "_what": "'Message' in the ProfileActionsView row (old: FAB at 632,657 px — the control moved)"},
+    {"t": 12.8, "x": 263, "y": 308, "kind": "tap", "_what": "tap on 'Need our lecture notes?' (13.2 opens the message menu on a tap; a long press selects) — skeptic"},
+    {"t": 14.633, "x": 88, "y": 478, "kind": "tap", "_what": "tap outside the popup, lower-left (old 157,850 px)"}
+  ]
+}

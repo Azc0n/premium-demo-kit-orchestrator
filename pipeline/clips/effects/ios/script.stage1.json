@@ -1,0 +1,147 @@
+{
+ "feature": "effects",
+ "region": "top",
+ "duration": 18.0,
+ "theme": "light",
+ "language": "en",
+ "start": {
+  "screen": "chat",
+  "peer": "Emma Torreaux"
+ },
+ "usefulHeight": 603,
+ "stillBackground": false,
+ "lead": 2.5,
+ "tail": 0.5,
+ "warmup": true,
+ "loop": {
+  "mode": "dissolveToStart",
+  "frames": 16,
+  "note": "post only: finish_clip.py --dissolve-to-start 16"
+ },
+ "_options": "iOS take (Android: ../script.json). The old 18.000 s timeline (plan §3); a finger beat's t = its touch. The send-options screen lifted above the 603 pt crop line in demo; the effects seeded from the shared manifest; the loop is the finisher's 16-frame dissolve.",
+ "beats": [
+  {
+   "t": -1.0,
+   "action": "type",
+   "text": "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.",
+   "rollIn": false,
+   "stagger": 0,
+   "hidden": true,
+   "note": "the draft at t0 (set at once, no focus)"
+  },
+  {
+   "t": 0.02,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "start"
+   }
+  },
+  {
+   "t": 0.65,
+   "action": "longPress",
+   "target": "composer.send",
+   "hold": 0.45,
+   "note": "#39: the send button's context gesture opens the send-options screen ≈0.35 s after the touch (#60)"
+  },
+  {
+   "t": 1.9,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "menu"
+   },
+   "hidden": true
+  },
+  {
+   "t": 2.5,
+   "action": "tap",
+   "target": "reactions.item:❤️",
+   "note": "#150: hearts from the bubble, ❤️ indicator"
+  },
+  {
+   "t": 4.5,
+   "action": "tap",
+   "target": "reactions.expand",
+   "note": "#270: the bar grows into the picker"
+  },
+  {
+   "t": 5.0,
+   "action": "tap",
+   "target": "effectPicker.item:🍾",
+   "note": "#300: champagne"
+  },
+  {
+   "t": 6.4,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "picker"
+   },
+   "hidden": true
+  },
+  {
+   "t": 6.52,
+   "action": "scroll",
+   "target": "effectPicker",
+   "by": 330,
+   "duration": 0.68,
+   "hidden": true,
+   "note": "#391-431: to 'Message Effects' (no finger, as the old clip)"
+  },
+  {
+   "t": 7.3,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "stickers"
+   },
+   "hidden": true
+  },
+  {
+   "t": 7.5,
+   "action": "tap",
+   "target": "effectPicker.sticker[7]",
+   "note": "#450: the strawberry with gift (Message Effects row 2, col 3)"
+  },
+  {
+   "t": 10.0,
+   "action": "tap",
+   "target": "sendMenu.send",
+   "note": "#600: the bubble flies into the chat under 'Today'"
+  },
+  {
+   "t": 10.05,
+   "action": "command",
+   "name": "confirmSentMessages",
+   "hidden": true,
+   "note": "#603: pending -> sent replays the effect"
+  },
+  {
+   "t": 12.5,
+   "action": "command",
+   "name": "deliver",
+   "params": {
+    "message": 0,
+    "after": true
+   },
+   "hidden": true,
+   "note": "#750: Emma's thank-you with 🦄"
+  },
+  {
+   "t": 15.0,
+   "action": "command",
+   "name": "deliver",
+   "params": {
+    "message": 1,
+    "after": true
+   },
+   "hidden": true,
+   "note": "#900: Emma's round video with ❤️"
+  },
+  {
+   "t": 18.5,
+   "action": "end"
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+  "appLanguage": "ms",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Hai, pukul berapa buka hari ini?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Kami dibuka dari 11 pagi hingga 8 malam setiap hari",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Boleh saya lihat menu?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Ini menu terkini kami",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Perlu buat tempahan dulu?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Ini menu terkini kami",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Kami dibuka dari 11 pagi hingga 8 malam setiap hari"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Istimewa minggu ini ialah gnocchi al pomodoro dengan mozzarella segar, berharga $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Kami tidak mengambil tempahan – semua meja berdasarkan siapa cepat dia dapat."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Ini antara kegemaran pelanggan yang membuat ramai kembali lagi: eggs Benedict, roti bakar avokado dan flat white istimewa kami.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Jika anda mempunyai sekatan diet atau alahan, beritahu kami supaya kami dapat cadangkan hidangan yang sesuai."
+        },
+        {
+          "text": "Bebas gluten: gnocchi, salad dan sup harian kami boleh disediakan bebas gluten."
+        },
+        {
+          "text": "Tanpa tenusu: minta sos pomodoro tanpa mozzarella dan pilihan susu oat untuk sebarang kopi."
+        },
+        {
+          "text": "Alahan kacang: pesto dan granola mengandungi kacang; semua hidangan lain disediakan bebas kacang."
+        },
+        {
+          "text": "Vegan: roti bakar avokado, mangkuk lentil dan sup tomato adalah vegan sepenuhnya."
+        },
+        {
+          "text": "Telur: eggs Benedict, carbonara dan tiramisu mengandungi telur."
+        },
+        {
+          "text": "Kerang-kerangan: hanya paella hari Jumaat mengandungi kerang-kerangan."
+        },
+        {
+          "text": "Dapur kami kecil, jadi kesan alergen tidak dapat dielakkan sepenuhnya – sila maklumkan kepada pelayan."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Kami menerima tunai, kad kredit/debit dan bayaran mudah alih. Beritahu kami jika anda perlukan resit."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Ya, kami ada khidmat bawa pulang! Lihat menu kami di sini dan hantar pesanan anda – ia sedia dalam sekitar 20 minit."
+        },
+        {
+          "text": "Ini menu terkini kami",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Pengambilan di kaunter – cuma beritahu nama anda."
+        },
+        {
+          "text": "Kami juga menghantar dalam lingkungan 2 km bagi pesanan melebihi $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Kami menghargai maklum balas anda! Kongsikan pengalaman anda atau perkara yang boleh kami perbaiki."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

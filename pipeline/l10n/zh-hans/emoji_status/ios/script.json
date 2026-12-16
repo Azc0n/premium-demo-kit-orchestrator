@@ -1,0 +1,243 @@
+{
+  "feature": "emoji_status",
+  "region": "top",
+  "duration": 20.017,
+  "theme": "light",
+  "language": "zh-hans",
+  "start": {
+    "screen": "settings"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "_options": "iOS take of the 1201-frame timeline (plan §3). Settings with the status row (demo flag showSetStatusRow), the picker's defaults and packs seeded; the own status is written locally (TelegramEngineAccountData demo branch). The contacts' statuses change by command with the app's status-set burst at their rows (decision 6). The video chat segment is the old clip's (DECISIONS 60, stage 3).",
+  "_stage2": "DECISIONS 59 (iOS) + global 4/11/15/16: usefulHeight 603 = the group chat lays out above a keyboard's worth of space, so Roberto's sticker (the newest message) sits right above the composer inside the 603-pt window (row 15; before: below the crop, top half empty). 15.55 selectRootTab: Settings becomes the root tab under the pushed chat + profile, during the title expansion (f922-f958), which hides the switch's synchronous display; it also arms PeerInfoScreenImpl.demoImmediateOffWindowUpdates. 16.15 profileScroll 176 pt over 0.45 s (starts on the first frame the profile keeps its offset, once the expansion has returned its views, ~16.13): the header collapses and the rows Alex / Roxanne / Emma / Penelope / Roberto / James all end inside the window, so the three bursts (Roxanne 16.70, Roberto 17.15, Alex 17.60; were 16.10 / 17.13 below the crop / 18.17) all play in frame (row 59). The stage-1 finger drag at 15.77 is gone (row 16). 18.85 the own status back to the star (Settings off the window, laid out at once; the member list keeps its loaded rows); 19.05 open settings = the app's pop from the profile straight onto Settings, at rest by ~19.57 (f1174), then a static hold equal to frame 0 - no --dissolve-to-start (row 4). The contacts' reset stays after the last frame.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "rowPulse",
+      "params": {
+        "target": "settings.row:Set Emoji Status",
+        "scale": 1.07,
+        "up": 0.45,
+        "down": 0.5
+      },
+      "hidden": true,
+      "note": "V5: clean 1.07x row pulse without horizontal edge clipping"
+    },
+    {
+      "t": 1.05,
+      "action": "tap",
+      "target": "settings.row:设置表情符号状态"
+    },
+    {
+      "t": 1.85,
+      "action": "tap",
+      "target": "status.item:status-game"
+    },
+    {
+      "t": 3.85,
+      "action": "tap",
+      "target": "settings.status"
+    },
+    {
+      "t": 4.65,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 2.35,
+        "easing": "easeOut",
+        "offset": 0
+      },
+      "hidden": true,
+      "note": "programmatic scroll, no ring (as the old clip)"
+    },
+    {
+      "t": 7.12,
+      "action": "press",
+      "target": "status.item:duck-hat",
+      "hold": 0.82
+    },
+    {
+      "t": 8.38,
+      "action": "tap",
+      "target": "contextMenu.item:设置为 2 天"
+    },
+    {
+      "t": 10.52,
+      "action": "open",
+      "screen": "chatList",
+      "hidden": true,
+      "note": "the Chats tab (the tab bar is below the crop): a cut"
+    },
+    {
+      "t": 11.73,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Penelope",
+        "emoji": "status-gift",
+        "burst": "chatList.row:Penelope"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.22,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Roxanne",
+        "emoji": "status-palm",
+        "burst": "chatList.row:Roxanne"
+      },
+      "hidden": true,
+      "note": "stage 2: status-palm is the supplied static palm (profile), always the tree"
+    },
+    {
+      "t": 12.63,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Roberto",
+        "emoji": "duck-lol",
+        "burst": "chatList.row:Roberto"
+      },
+      "hidden": true
+    },
+    {
+      "t": 13.6,
+      "action": "command",
+      "name": "videoChatSetup",
+      "params": {
+        "group": "Digital Nomads",
+        "participants": [
+          {
+            "peer": "Roxanne",
+            "speaking": true
+          },
+          {
+            "peer": "Roberto",
+            "about": "23 y.o. designer from San Francisco"
+          },
+          {
+            "peer": "Emma"
+          }
+        ]
+      },
+      "hidden": true,
+      "note": "DECISIONS 60: the staged offline video chat (the old clip's Katie speaking / Brian with his bio / Monica); before the chat opens, so its bar is laid out with the chat"
+    },
+    {
+      "t": 13.75,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Digital Nomads",
+      "hidden": true,
+      "note": "V5: open chat earlier to match REF transition"
+    },
+    {
+      "t": 15.3,
+      "action": "tap",
+      "target": "chat.callPanel",
+      "note": "V5.3: aligned JOIN timing with REF (kills early entry & static tail)"
+    },
+    {
+      "t": 16.15,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "target": "videoChat.participant:Roxanne"
+      },
+      "hidden": true,
+      "note": "storyboard row 27 (Katie's palm)"
+    },
+    {
+      "t": 16.95,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "target": "videoChat.participant:Roberto"
+      },
+      "hidden": true,
+      "note": "storyboard row 28 (Brian's duck)"
+    },
+    {
+      "t": 17.75,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "target": "videoChat.participant:Alex Carter"
+      },
+      "hidden": true,
+      "note": "storyboard row 29 (the own duck); its particles are gone by ~19.05, before the sheet moves"
+    },
+    {
+      "t": 18.75,
+      "action": "command",
+      "name": "videoChatEnd",
+      "params": {
+        "step": "under",
+        "tab": "settings"
+      },
+      "hidden": true,
+      "note": "under the opaque sheet: Settings becomes the root tab (selectRootTab, arms demoImmediateOffWindowUpdates), the chat leaves the stack"
+    },
+    {
+      "t": 18.8,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "me"
+      },
+      "hidden": true,
+      "note": "the own status back to the star while Settings is under the sheet (0.45 s before the slide reveals the header)"
+    },
+    {
+      "t": 19.22,
+      "action": "command",
+      "name": "videoChatEnd",
+      "params": {
+        "step": "dismiss"
+      },
+      "hidden": true,
+      "note": "storyboard row 30: the account leaves, the sheet slides down onto Settings; measured rest ~19.6 -> f1176-f1200 static = f0 (row 31)"
+    },
+    {
+      "t": 20.03,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peers": [
+          {
+            "peer": "me"
+          },
+          {
+            "peer": "Penelope"
+          },
+          {
+            "peer": "Roxanne"
+          },
+          {
+            "peer": "Roberto"
+          }
+        ]
+      },
+      "hidden": true,
+      "note": "the contacts' start state back and the finished burst views handed back to the pool (after the clip's last frame)"
+    }
+  ],
+  "_stage3_row60": "DECISIONS 60 (pipeline/stage3/row60/DESIGN.md): the group's member list is replaced by the old clip's video chat. 13.60 videoChatSetup stages the offline call (OfflineDemoGroupCall.swift) before the chat opens, so its bar 'Video Chat · 3 participants · JOIN' is there from the chat's first layout; 15.10 a real tap on JOIN (storyboard row 25) opens the regular VideoChatScreenV2 sheet (4 participants, Roxanne speaking, statuses in the rows; 13.2 lists the account first as 'You'); member bursts on the sheet's rows 15.90 / 16.80 / 17.70 (storyboard 15.95 / 16.98 / 18.02, pulled in so the last burst is over ~1.4 s before the sheet moves: the burst views live in the window above the sheet); 18.60 under the sheet Settings becomes the root tab and the chat goes, 18.65 the own status back to the star (Settings laid out at once, off screen; the sheet's rows keep the snapshot taken at JOIN); 19.10 the account leaves: the sheet slides down onto Settings (0.5 s spring, at rest ~19.6 = f1176), static to f1200 = f0. No --dissolve-to-start.",
+  "maxFrameRate": 60
+}

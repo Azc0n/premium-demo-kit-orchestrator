@@ -1,0 +1,1538 @@
+[
+  {
+    "platform": "iOS",
+    "feature": "advanced_chat_management",
+    "version": "ref",
+    "frames": 285,
+    "sha256": "d739e95c57dae433e20b302b279d87993ac49d2e7470578c6d1849390d3459d9",
+    "metrics": "@STUDIO@/six/track/iOS/ref/advanced_chat_management.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "advanced_chat_management",
+    "version": "base",
+    "frames": 285,
+    "sha256": "3c60c87c449b0034484846ee979f1878743f465d7d2c206b9614d1521e7f692a",
+    "metrics": "@STUDIO@/six/track/iOS/base/advanced_chat_management.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "advanced_chat_management",
+    "version": "new",
+    "frames": 285,
+    "sha256": "a2dedd1526667937318a0da4ccfc5b6c2a731fa95833885ea4b9c490cf3c7bf8",
+    "metrics": "@STUDIO@/six/track/iOS/new/advanced_chat_management.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "ai_compose",
+    "version": "ref",
+    "frames": 1170,
+    "sha256": "45c266e4990fac09cbedaa84658858459e332b7d8e13f302a4dd9f26aac6073b",
+    "metrics": "@STUDIO@/six/track/iOS/ref/ai_compose.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "ai_compose",
+    "version": "base",
+    "frames": 1170,
+    "sha256": "bf9c90dfb0645c4576366663d0dcc31d157fb424a178ab998bf6ce8a108c93cb",
+    "metrics": "@STUDIO@/six/track/iOS/base/ai_compose.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "ai_compose",
+    "version": "new",
+    "frames": 1170,
+    "sha256": "a12565a07f299876218989e77265bea7b9f01fef36a883049eee5549a38c6c65",
+    "metrics": "@STUDIO@/six/track/iOS/new/ai_compose.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_emoji",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "fae43ddd2a3398f2cb96b8565455a08b1c61328e0ca943b7fffaecf69e7478dd",
+    "metrics": "@STUDIO@/six/track/iOS/ref/animated_emoji.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_emoji",
+    "version": "base",
+    "frames": 600,
+    "sha256": "648f98412f8b5440ec5124165ffea87a96d6e16f5c2f759565f41107c4472800",
+    "metrics": "@STUDIO@/six/track/iOS/base/animated_emoji.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_emoji",
+    "version": "new",
+    "frames": 600,
+    "sha256": "28a9e5b4d44be077d99db9081b3b41a8350c233c70c287ce8d49fa0aa6f168ec",
+    "metrics": "@STUDIO@/six/track/iOS/new/animated_emoji.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_userpics",
+    "version": "ref",
+    "frames": 480,
+    "sha256": "2a3e4b19b36426c319aae03e8c71491641e8e446f5d9fdd2c3fd2c4148643e8f",
+    "metrics": "@STUDIO@/six/track/iOS/ref/animated_userpics.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_userpics",
+    "version": "base",
+    "frames": 480,
+    "sha256": "21c364fa52a4b7df112e1666cf5c623856901bdd10d68f011a908cd9a7dd6f33",
+    "metrics": "@STUDIO@/six/track/iOS/base/animated_userpics.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "animated_userpics",
+    "version": "new",
+    "frames": 480,
+    "sha256": "34eb51e6aa28485a3e6f3349296e2f833bf022f31e1c86d777d581afbee7b1dd",
+    "metrics": "@STUDIO@/six/track/iOS/new/animated_userpics.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "away_message",
+    "version": "ref",
+    "frames": 270,
+    "sha256": "d696669e2e10a839f1faafa0f23c5c8513ce833b74bcd0dfa0c470871a6fe5f7",
+    "metrics": "@STUDIO@/six/track/iOS/ref/away_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "away_message",
+    "version": "base",
+    "frames": 270,
+    "sha256": "60016cf2edffe60059c8906aae76b77619829e55487bfb85a10619f6211d492a",
+    "metrics": "@STUDIO@/six/track/iOS/base/away_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "away_message",
+    "version": "new",
+    "frames": 270,
+    "sha256": "295c64866547df8907e1c38e3e7447a35058198a10aeb21b89b8492356e56fe9",
+    "metrics": "@STUDIO@/six/track/iOS/new/away_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_bots",
+    "version": "ref",
+    "frames": 451,
+    "sha256": "0c6b38eb869561725ddb719a17614b61b80b5415b8108e0462b1e17711e3cb74",
+    "metrics": "@STUDIO@/six/track/iOS/ref/business_bots.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_bots",
+    "version": "base",
+    "frames": 451,
+    "sha256": "081f6ab6da07a7c48d26f5268f4ee82daaf9e6d0388775cf1250d5321628b98f",
+    "metrics": "@STUDIO@/six/track/iOS/base/business_bots.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_bots",
+    "version": "new",
+    "frames": 451,
+    "sha256": "95ff77924fd86221dd5e03a3708774a2779702dffcd308341461b2eddb54fd8f",
+    "metrics": "@STUDIO@/six/track/iOS/new/business_bots.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_hours",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "1fcd60c593e8eac76cae62769b39f5224ed09c13b00a949e4612f53607fcd273",
+    "metrics": "@STUDIO@/six/track/iOS/ref/business_hours.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_hours",
+    "version": "base",
+    "frames": 210,
+    "sha256": "bec2ef1d1aef26fd520e16dfa574bcedb7d0b808d88b7ad00d1a36904dc3b7db",
+    "metrics": "@STUDIO@/six/track/iOS/base/business_hours.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_hours",
+    "version": "new",
+    "frames": 210,
+    "sha256": "63541b6fd77fd35f2912b581de5f09db48d14bb50f6948e8f5d1c5768a56c32b",
+    "metrics": "@STUDIO@/six/track/iOS/new/business_hours.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_intro",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "c57cd964805dbf32b2e1f97e272717434b1a0a87453191f3b9f40c022239bfad",
+    "metrics": "@STUDIO@/six/track/iOS/ref/business_intro.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_intro",
+    "version": "base",
+    "frames": 540,
+    "sha256": "f7fc6c430878967e51ab3ebac24f35c2690c9c919c7f440b74a828c66c35cdb9",
+    "metrics": "@STUDIO@/six/track/iOS/base/business_intro.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_intro",
+    "version": "new",
+    "frames": 540,
+    "sha256": "2ab8289f2b8406efabc2ee1ba0b7ca876790a3b2998cc819774ef451523dcd70",
+    "metrics": "@STUDIO@/six/track/iOS/new/business_intro.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_links",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "949a2ea5e8b8893246faa4298d8e10af054bc44b48e6d74b4a73791fa1020f9c",
+    "metrics": "@STUDIO@/six/track/iOS/ref/business_links.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_links",
+    "version": "base",
+    "frames": 540,
+    "sha256": "9e202c35b384687b42e91ff53a08e4712d52f96d3ca9dc05728e7fab7468475d",
+    "metrics": "@STUDIO@/six/track/iOS/base/business_links.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_links",
+    "version": "new",
+    "frames": 540,
+    "sha256": "0fdefcfa06a14f8e1ea5045402d1e14301cde064f1f178344f9ebea84da815c1",
+    "metrics": "@STUDIO@/six/track/iOS/new/business_links.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_location",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "d481a3f8844b7ca3b6afe1dccae15c94322ce72558455ca9ad32ec77a85c1236",
+    "metrics": "@STUDIO@/six/track/iOS/ref/business_location.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_location",
+    "version": "base",
+    "frames": 210,
+    "sha256": "8e13c75bad5eb0c9ac1c7faea68329ec11f64a1e85d27838734c0122f4e7397c",
+    "metrics": "@STUDIO@/six/track/iOS/base/business_location.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "business_location",
+    "version": "new",
+    "frames": 210,
+    "sha256": "df822e871295e3888949dbebb04950339b17a84d1fcfa4681345faaae97073be",
+    "metrics": "@STUDIO@/six/track/iOS/new/business_location.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "effects",
+    "version": "ref",
+    "frames": 1080,
+    "sha256": "4e6fdc686655fcbef16f7d5283f6bf4698031c2e108494ef5333fb3b5a6dc329",
+    "metrics": "@STUDIO@/six/track/iOS/ref/effects.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "effects",
+    "version": "base",
+    "frames": 1080,
+    "sha256": "d6422f8e0dfe53aebe033ec47d391ed57349e63cb5b6d4ece7147f22efc38401",
+    "metrics": "@STUDIO@/six/track/iOS/base/effects.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "effects",
+    "version": "new",
+    "frames": 1080,
+    "sha256": "49f1826637f126e7adf3245c60851861fa5bf156e9ae26729c7ac175ee7f43df",
+    "metrics": "@STUDIO@/six/track/iOS/new/effects.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "emoji_status",
+    "version": "ref",
+    "frames": 1201,
+    "sha256": "2024b3f918f0478ed3ac8b57ee6209990914ca09c3517ef2e67cbd26905ffca1",
+    "metrics": "@STUDIO@/six/track/iOS/ref/emoji_status.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "emoji_status",
+    "version": "base",
+    "frames": 1201,
+    "sha256": "e4c5d5c2f41c6e42cb98f31cab4cfbf28ddda721aef3b6a2ae33f72a628fab31",
+    "metrics": "@STUDIO@/six/track/iOS/base/emoji_status.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "emoji_status",
+    "version": "new",
+    "frames": 1201,
+    "sha256": "8798395a940350f5b3aa614e04daab081a37e6d35cc147bfafe02818c1d9c119",
+    "metrics": "@STUDIO@/six/track/iOS/new/emoji_status.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "faster_download",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "7cbae6f6d54b11490bed476a0238ce6be9942455feb547167831f2142218f86b",
+    "metrics": "@STUDIO@/six/track/iOS/ref/faster_download.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "faster_download",
+    "version": "base",
+    "frames": 540,
+    "sha256": "2f9d1ceda4abb8c4bab70532b693147dd742298ed440bfe971d0871198a77742",
+    "metrics": "@STUDIO@/six/track/iOS/base/faster_download.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "faster_download",
+    "version": "new",
+    "frames": 540,
+    "sha256": "b9225cf0c99f2e05848734f4a3764447775fbe66f81cd8c158b976da9785be67",
+    "metrics": "@STUDIO@/six/track/iOS/new/faster_download.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "folder_tags",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "08086002e3e033ec0dbe83ba8858f6f9d2e1494164070792f47b7165f1ae59bb",
+    "metrics": "@STUDIO@/six/track/iOS/ref/folder_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "folder_tags",
+    "version": "base",
+    "frames": 210,
+    "sha256": "55de921f2a780a9f944a7b149b1d84f237a821e5af98b7edd3754170ad77d9c0",
+    "metrics": "@STUDIO@/six/track/iOS/base/folder_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "folder_tags",
+    "version": "new",
+    "frames": 210,
+    "sha256": "cb271ff2ee213233e8ec6cd5670d21590c14e483862c4726b7fd2489f1a5c19c",
+    "metrics": "@STUDIO@/six/track/iOS/new/folder_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "gifts",
+    "version": "ref",
+    "frames": 1140,
+    "sha256": "a83850f4ba28eb2dd24e826227cea2692119bb876e93cb6f2008be4ca41fcf80",
+    "metrics": "@STUDIO@/six/track/iOS/ref/gifts.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "gifts",
+    "version": "base",
+    "frames": 1140,
+    "sha256": "f725d18bf5c2509651bd98021a213e07bf046fa0954d6bc698ce8de2cdd7aafb",
+    "metrics": "@STUDIO@/six/track/iOS/base/gifts.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "gifts",
+    "version": "new",
+    "frames": 1140,
+    "sha256": "0e69bed2ca9f1e915ebca06b1780aa5abfadfb55b125cca4c1064f0035d5dffc",
+    "metrics": "@STUDIO@/six/track/iOS/new/gifts.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "greeting_message",
+    "version": "ref",
+    "frames": 270,
+    "sha256": "08f9ae65f9bc9e8ba68a0348ddab56ef0d3bcb9070c872e49e1a9bf7f65fc473",
+    "metrics": "@STUDIO@/six/track/iOS/ref/greeting_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "greeting_message",
+    "version": "base",
+    "frames": 270,
+    "sha256": "af6d09335d3f039d299ac8d7d4a3eab50312ecd38e382a9d572bd6f2280cc97b",
+    "metrics": "@STUDIO@/six/track/iOS/base/greeting_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "greeting_message",
+    "version": "new",
+    "frames": 270,
+    "sha256": "9da606786de25253f5b78a72d2aad1d758d3ea61ab12fc5e37d83a099b308930",
+    "metrics": "@STUDIO@/six/track/iOS/new/greeting_message.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "infinite_reactions",
+    "version": "ref",
+    "frames": 990,
+    "sha256": "cac7374fa0ac8a5891a4f161f69cf8755bd2988ad0a1e95933a3e244e095e672",
+    "metrics": "@STUDIO@/six/track/iOS/ref/infinite_reactions.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "infinite_reactions",
+    "version": "base",
+    "frames": 990,
+    "sha256": "353e25db7f0fad17ecf3d67d05d2b227aab312508efd9507c9e05996ac9379a0",
+    "metrics": "@STUDIO@/six/track/iOS/base/infinite_reactions.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "infinite_reactions",
+    "version": "new",
+    "frames": 990,
+    "sha256": "54d2e5eed5fdb10f268fc39e2092c9e531d3bc44b1d3d93c763f2b77f76443aa",
+    "metrics": "@STUDIO@/six/track/iOS/new/infinite_reactions.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "last_seen",
+    "version": "ref",
+    "frames": 990,
+    "sha256": "8bf5e20714ce8ba763c77981ef6911002b8fdbf7ea394fe5b7dd14c73f3eab38",
+    "metrics": "@STUDIO@/six/track/iOS/ref/last_seen.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "last_seen",
+    "version": "base",
+    "frames": 990,
+    "sha256": "728a5493509cea10e13f65c7c9c22a119e75d0f702234257588606f2580af972",
+    "metrics": "@STUDIO@/six/track/iOS/base/last_seen.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "last_seen",
+    "version": "new",
+    "frames": 990,
+    "sha256": "61f1a847653b4e69aedbcabd0fcb3ddc9fcb29e47bd4faac391b658bce5e2937",
+    "metrics": "@STUDIO@/six/track/iOS/new/last_seen.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy",
+    "version": "ref",
+    "frames": 990,
+    "sha256": "b437f916c6b5f485d9da09340a4a3c242c85b9ab6fa9f5f761389e0e128adbba",
+    "metrics": "@STUDIO@/six/track/iOS/ref/message_privacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy",
+    "version": "base",
+    "frames": 990,
+    "sha256": "d348cd6f88d525c7348df0a48fab55020b96fb53449ef08f2c9d2ce1d6434dad",
+    "metrics": "@STUDIO@/six/track/iOS/base/message_privacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy",
+    "version": "new",
+    "frames": 990,
+    "sha256": "510992514b9a4ee17941873632bafa6bb76f7a97795d2e7063fbecd998fccdf9",
+    "metrics": "@STUDIO@/six/track/iOS/new/message_privacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy_legacy",
+    "version": "ref",
+    "frames": 630,
+    "sha256": "47f80e8c31eed9dc45ff80197d4bf17ed4333c6775bc3c09c77acdbed51d9ae4",
+    "metrics": "@STUDIO@/six/track/iOS/ref/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy_legacy",
+    "version": "base",
+    "frames": 630,
+    "sha256": "ad11438e50135d83e11d81c04b0a05cea507daeac443804ba833fae021b477ca",
+    "metrics": "@STUDIO@/six/track/iOS/base/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "message_privacy_legacy",
+    "version": "new",
+    "frames": 630,
+    "sha256": "a56a0c357df4535324ab7d9c057741af9923f8b01b7df643aee52f84c898b7ad",
+    "metrics": "@STUDIO@/six/track/iOS/new/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "more_upload",
+    "version": "ref",
+    "frames": 390,
+    "sha256": "b321b9ff841fa102d969370824a7f3df32114f6250c33e91b21dc305d2ee5b17",
+    "metrics": "@STUDIO@/six/track/iOS/ref/more_upload.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "more_upload",
+    "version": "base",
+    "frames": 390,
+    "sha256": "637cdf3236f91086a23e4cf324c2d0984dd784ddfacff0697c8526b5346d13e7",
+    "metrics": "@STUDIO@/six/track/iOS/base/more_upload.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "more_upload",
+    "version": "new",
+    "frames": 390,
+    "sha256": "89de824c1fda10241a5d965a770db684a1eadf96ee8bbf17d0ac37916a761428",
+    "metrics": "@STUDIO@/six/track/iOS/new/more_upload.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "no_ads",
+    "version": "ref",
+    "frames": 280,
+    "sha256": "1c1a7aed6cac1d46d8eb5ed97a1fdc2d8101d9dad55a9f6ee9152c23a0b7a9a3",
+    "metrics": "@STUDIO@/six/track/iOS/ref/no_ads.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "no_ads",
+    "version": "base",
+    "frames": 280,
+    "sha256": "db2cc1181a4647fc2775e399187628bc649a0d252413ec02c4fef64b66b8d7a9",
+    "metrics": "@STUDIO@/six/track/iOS/base/no_ads.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "no_ads",
+    "version": "new",
+    "frames": 280,
+    "sha256": "e1b9d9c5c5b042cbf2f2f3faca55f4037531b07b8297ab320e9d904f6a059d48",
+    "metrics": "@STUDIO@/six/track/iOS/new/no_ads.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "peer_colors",
+    "version": "ref",
+    "frames": 420,
+    "sha256": "0f9f7b0cd07de62492a64878e028243c3b90fcd20488384f35379179087f6691",
+    "metrics": "@STUDIO@/six/track/iOS/ref/peer_colors.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "peer_colors",
+    "version": "base",
+    "frames": 420,
+    "sha256": "55905288c1149e8905ad3d5cd476a3ddb1f59119f9d198b05cd4974f8a9fac0f",
+    "metrics": "@STUDIO@/six/track/iOS/base/peer_colors.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "peer_colors",
+    "version": "new",
+    "frames": 420,
+    "sha256": "517517f9a65f01a294289d18c36173b8344a3ce2b20d4b36d6e3e98dcc0e712b",
+    "metrics": "@STUDIO@/six/track/iOS/new/peer_colors.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "pm_noforwards",
+    "version": "ref",
+    "frames": 780,
+    "sha256": "cba7bc4cabd1cf3d47fb8ad3bac718a6a734236a7e3cbc1f295b5b4b90f58d7d",
+    "metrics": "@STUDIO@/six/track/iOS/ref/pm_noforwards.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "pm_noforwards",
+    "version": "base",
+    "frames": 780,
+    "sha256": "e2e9518888a82e8a857fdb8a3ea304a9e6d865a3b114b7a4be727e1488802e2a",
+    "metrics": "@STUDIO@/six/track/iOS/base/pm_noforwards.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "pm_noforwards",
+    "version": "new",
+    "frames": 780,
+    "sha256": "4eb924dd32fdedab62dff7bd2066991ff3474b2e3b3afc35ccc250ca9972ce4d",
+    "metrics": "@STUDIO@/six/track/iOS/new/pm_noforwards.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "profile_badge",
+    "version": "ref",
+    "frames": 300,
+    "sha256": "7f2809eaee7a992d18fc2fe159150cf79e12f5344d23257f050c51c4ab3d5676",
+    "metrics": "@STUDIO@/six/track/iOS/ref/profile_badge.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "profile_badge",
+    "version": "base",
+    "frames": 300,
+    "sha256": "62b9e1f776efcaba71e7aa8511037637e8f5ffd5658709a8a6ba0430b3b7d48a",
+    "metrics": "@STUDIO@/six/track/iOS/base/profile_badge.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "profile_badge",
+    "version": "new",
+    "frames": 300,
+    "sha256": "06c3a14a7d3fc85e4ee6a489754ce9dff7e4454a60f505d0757068083503f003",
+    "metrics": "@STUDIO@/six/track/iOS/new/profile_badge.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "quick_replies",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "ddf14b7dc20fc36311e656d1d67b2f31ce4cc92727cb67177edddc0e7ff73325",
+    "metrics": "@STUDIO@/six/track/iOS/ref/quick_replies.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "quick_replies",
+    "version": "base",
+    "frames": 600,
+    "sha256": "40e851decb6c8084a8e79a4aca1eb507b3921ec0b966413a9989d5821505bfe6",
+    "metrics": "@STUDIO@/six/track/iOS/base/quick_replies.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "quick_replies",
+    "version": "new",
+    "frames": 600,
+    "sha256": "fd200fcf5be4a1e1c9a1c245c2bfeb01498605ba90cd64f3d3f275eb8de501d8",
+    "metrics": "@STUDIO@/six/track/iOS/new/quick_replies.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "rich_formatting",
+    "version": "ref",
+    "frames": 840,
+    "sha256": "86f9384d2904d2ed196ae1df4f9c075b20a5cf142a998d8b42f0e85a39cc2ca1",
+    "metrics": "@STUDIO@/six/track/iOS/ref/rich_formatting.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "rich_formatting",
+    "version": "base",
+    "frames": 840,
+    "sha256": "d5945e45b3db4efc8f74085ad5d0e595c01e4c3cd6b2dba944f030af6ce32b87",
+    "metrics": "@STUDIO@/six/track/iOS/base/rich_formatting.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "rich_formatting",
+    "version": "new",
+    "frames": 840,
+    "sha256": "3c11a0f1ad53f78d7980deed577d470b3c56b9238dd816c701dc1e1bd2b33cb4",
+    "metrics": "@STUDIO@/six/track/iOS/new/rich_formatting.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "saved_tags",
+    "version": "ref",
+    "frames": 601,
+    "sha256": "581b1051fa36d7f89108333fe26dca17156a82dbb739b381c647bc2ebb0c2477",
+    "metrics": "@STUDIO@/six/track/iOS/ref/saved_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "saved_tags",
+    "version": "base",
+    "frames": 601,
+    "sha256": "cfa6947248e57629a5e593e07f426815c3297f78966a3b54030e066d52a79aaa",
+    "metrics": "@STUDIO@/six/track/iOS/base/saved_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "saved_tags",
+    "version": "new",
+    "frames": 601,
+    "sha256": "6749da92fe338fc8c0bb1669e4dc88dffcf733c0ca5a6ddd4017952379ff46b5",
+    "metrics": "@STUDIO@/six/track/iOS/new/saved_tags.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "todo",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "5889c37ca99b6c9f89fc866d0e3e926bc49709671936bceae1b09a24c30dafa0",
+    "metrics": "@STUDIO@/six/track/iOS/ref/todo.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "todo",
+    "version": "base",
+    "frames": 600,
+    "sha256": "ce73e9326c16372c11151172a2d834f7e67e29bc7e86013cf451a98865519d4e",
+    "metrics": "@STUDIO@/six/track/iOS/base/todo.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "todo",
+    "version": "new",
+    "frames": 600,
+    "sha256": "6dfc01ff303c4370752cd12823244a6f49a6215425a690beec96c354041e6f9b",
+    "metrics": "@STUDIO@/six/track/iOS/new/todo.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "translations",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "26b000d068f24a2ecff117950a13d08eae013233fb9d06d4827511e9b2bc768a",
+    "metrics": "@STUDIO@/six/track/iOS/ref/translations.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "translations",
+    "version": "base",
+    "frames": 540,
+    "sha256": "0de176fdc596b31cb7775a1fd4db786a78d96f8473768b52703d48ae2f5118fa",
+    "metrics": "@STUDIO@/six/track/iOS/base/translations.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "translations",
+    "version": "new",
+    "frames": 540,
+    "sha256": "5b01c8498531053d0ef40ee1dc5d78e6caf5219d998f6fb1e504868ef528426d",
+    "metrics": "@STUDIO@/six/track/iOS/new/translations.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "voice_to_text",
+    "version": "ref",
+    "frames": 660,
+    "sha256": "0b496e4dd824667830abb7d015cbb6ab174d0979d15369f7ed6b3c4067904755",
+    "metrics": "@STUDIO@/six/track/iOS/ref/voice_to_text.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "voice_to_text",
+    "version": "base",
+    "frames": 660,
+    "sha256": "90855dca436e26fe064afc5f3a623e45417f2040fa2fad2c0d7ff0100626127d",
+    "metrics": "@STUDIO@/six/track/iOS/base/voice_to_text.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "voice_to_text",
+    "version": "new",
+    "frames": 660,
+    "sha256": "0369fe02c4ca007d81f2415b6643d8b2f9d09e6cf9c2f8517c226e0ea9659644",
+    "metrics": "@STUDIO@/six/track/iOS/new/voice_to_text.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "wallpapers",
+    "version": "ref",
+    "frames": 930,
+    "sha256": "a2096f6a2772a68147a1611664ca0b4cd7de77a1708131d069737b9789641bb2",
+    "metrics": "@STUDIO@/six/track/iOS/ref/wallpapers.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "wallpapers",
+    "version": "base",
+    "frames": 930,
+    "sha256": "8722fd4723cf15642309632546dd33bf8d057e2c19efa6a96e914bf68395906a",
+    "metrics": "@STUDIO@/six/track/iOS/base/wallpapers.npz"
+  },
+  {
+    "platform": "iOS",
+    "feature": "wallpapers",
+    "version": "new",
+    "frames": 930,
+    "sha256": "d73c71b0838cbb0ba085fa4948b3fd8766d94c8e461d3f79bd9398b84cdec48a",
+    "metrics": "@STUDIO@/six/track/iOS/new/wallpapers.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "advanced_chat_management",
+    "version": "ref",
+    "frames": 285,
+    "sha256": "2fe483a17c9a37b3520422228a74a24a2e63e7002bf854d9a1a4cdc2b89ffcb2",
+    "metrics": "@STUDIO@/six/track/Android/ref/advanced_chat_management.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "advanced_chat_management",
+    "version": "base",
+    "frames": 285,
+    "sha256": "a4255c57a30456965dec6db6d999a86c8de2902a11c8a8dac5d3aa0af8ef3b4e",
+    "metrics": "@STUDIO@/six/track/Android/base/advanced_chat_management.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "advanced_chat_management",
+    "version": "new",
+    "frames": 285,
+    "sha256": "ea9bc8121bc144c6414737f79b559733f0aa03f924e41a32a0a57419b51aa0a5",
+    "metrics": "@STUDIO@/six/track/Android/new/advanced_chat_management.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "ai_compose",
+    "version": "ref",
+    "frames": 1170,
+    "sha256": "7575659b1b316b24ec007ede0e3aadb85119a96fc81bf3133d88c66d4cc1dd88",
+    "metrics": "@STUDIO@/six/track/Android/ref/ai_compose.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "ai_compose",
+    "version": "base",
+    "frames": 1170,
+    "sha256": "4d5f36571d23d5367c211e543befadd9e83bfe46db8ab9c55dbf5740e554dda1",
+    "metrics": "@STUDIO@/six/track/Android/base/ai_compose.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "ai_compose",
+    "version": "new",
+    "frames": 1170,
+    "sha256": "c0bd81ca4844e0245a2b093564f66c39601d87dfabe5a04fed69bcf8ee07245f",
+    "metrics": "@STUDIO@/six/track/Android/new/ai_compose.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_emoji",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "976d53fd6ba5866a96b05787bd909eb378eb5747243f64a0835276109d1779c7",
+    "metrics": "@STUDIO@/six/track/Android/ref/animated_emoji.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_emoji",
+    "version": "base",
+    "frames": 600,
+    "sha256": "5ffe1969a74ce45a6e40009c6793fdcb5151d9de9eaf34da5e821fa97552a9a2",
+    "metrics": "@STUDIO@/six/track/Android/base/animated_emoji.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_emoji",
+    "version": "new",
+    "frames": 600,
+    "sha256": "7bb5ded1e8e6e517d0896b5da6e6b499ac61cb77a9ee2357972639e8bc1d163d",
+    "metrics": "@STUDIO@/six/track/Android/new/animated_emoji.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_userpics",
+    "version": "ref",
+    "frames": 480,
+    "sha256": "131306d382100f9411a22f1fa81c1d0aedab689dab13330839237856dc0b22a4",
+    "metrics": "@STUDIO@/six/track/Android/ref/animated_userpics.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_userpics",
+    "version": "base",
+    "frames": 480,
+    "sha256": "84e80d402245715854f20ffefc5887ef501800738566d8335386b2785060e903",
+    "metrics": "@STUDIO@/six/track/Android/base/animated_userpics.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "animated_userpics",
+    "version": "new",
+    "frames": 480,
+    "sha256": "bf56ae7864d9f615e241683176fc7c3de6926ec7409f7c8198f2c94e20aa2691",
+    "metrics": "@STUDIO@/six/track/Android/new/animated_userpics.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "away_message",
+    "version": "ref",
+    "frames": 270,
+    "sha256": "dad6e0de6c3a2b306f89377f8dbac35f947526dbd3e96ca85ad442c8eb68d4b2",
+    "metrics": "@STUDIO@/six/track/Android/ref/away_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "away_message",
+    "version": "base",
+    "frames": 270,
+    "sha256": "7f268d438a5b1826c35671ca492000ca12165b1e85085ce0ce4f92abd33f471b",
+    "metrics": "@STUDIO@/six/track/Android/base/away_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "away_message",
+    "version": "new",
+    "frames": 270,
+    "sha256": "01c54c012867eadfe72fddfc6ec6e0d68c613f7735c2de40e065bae532944bb8",
+    "metrics": "@STUDIO@/six/track/Android/new/away_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_bots",
+    "version": "ref",
+    "frames": 451,
+    "sha256": "eba4020941240435038abbd9b9bdafd77b6b41064b0f5472566c1e8efdf7d606",
+    "metrics": "@STUDIO@/six/track/Android/ref/business_bots.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_bots",
+    "version": "base",
+    "frames": 451,
+    "sha256": "df0cabf9266131acd105a79f383c0f5eff421d8613bf9aa499b0b88108e91f8c",
+    "metrics": "@STUDIO@/six/track/Android/base/business_bots.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_bots",
+    "version": "new",
+    "frames": 451,
+    "sha256": "980d2c7ec1fb4998b15fc487f9d12f0e2539c4866f35a284e612d01655b0b394",
+    "metrics": "@STUDIO@/six/track/Android/new/business_bots.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_hours",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "b22966966becb41f79d51d512e5ef3ca1417d1802ace840c64b0c6349e709830",
+    "metrics": "@STUDIO@/six/track/Android/ref/business_hours.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_hours",
+    "version": "base",
+    "frames": 210,
+    "sha256": "4248bb94808159fc1f7c4648b1107cee15f1634224ab48aca8187ef5331630e6",
+    "metrics": "@STUDIO@/six/track/Android/base/business_hours.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_hours",
+    "version": "new",
+    "frames": 210,
+    "sha256": "0cf7a38ef8c04aca1436c4952e31baf8975ff6424d9416ee388f8de7acd4d7ee",
+    "metrics": "@STUDIO@/six/track/Android/new/business_hours.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_intro",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "bca8364bbc10d9ff2d1f8f48947d2438b0a2a05babf3eaeb907371a3e697d6ec",
+    "metrics": "@STUDIO@/six/track/Android/ref/business_intro.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_intro",
+    "version": "base",
+    "frames": 540,
+    "sha256": "35257f337ad4ba1bac3062c2a18b777d8129d7abf5373e00786aea776ee6c423",
+    "metrics": "@STUDIO@/six/track/Android/base/business_intro.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_intro",
+    "version": "new",
+    "frames": 540,
+    "sha256": "13ebd7063c53fe4fe649a1ec4e1f205748f12e30ff755eb12f6df5167c1bd7b0",
+    "metrics": "@STUDIO@/six/track/Android/new/business_intro.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_links",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "2e8bee6124dbfda30219f7dc4a4f7865167e46a7a9b5004bb847d135cf9c6871",
+    "metrics": "@STUDIO@/six/track/Android/ref/business_links.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_links",
+    "version": "base",
+    "frames": 540,
+    "sha256": "d916326bc073335a15e165e497c816ddca77f3e4ba1011cf8b59c8eedf6da152",
+    "metrics": "@STUDIO@/six/track/Android/base/business_links.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_links",
+    "version": "new",
+    "frames": 540,
+    "sha256": "b1d94acecdeb3e3d0dafa8bc331145a8fbdc7866c2e1cbc6a4d0b668a8f84c5e",
+    "metrics": "@STUDIO@/six/track/Android/new/business_links.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_location",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "b61067431a369e4d490dbeae2855f195cc6ac282d32ac59abbc9c778907e3112",
+    "metrics": "@STUDIO@/six/track/Android/ref/business_location.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_location",
+    "version": "base",
+    "frames": 210,
+    "sha256": "9095f4497ca94493162a7bf88a9fbba51ee407bf6c93958c01cbf5c1d8185bb8",
+    "metrics": "@STUDIO@/six/track/Android/base/business_location.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "business_location",
+    "version": "new",
+    "frames": 210,
+    "sha256": "56769f8c5dc34ae511f8760236b77282ff372eb2f85620e8035f3428896732f8",
+    "metrics": "@STUDIO@/six/track/Android/new/business_location.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "effects",
+    "version": "ref",
+    "frames": 1080,
+    "sha256": "e71ae70361d2be07b1b73e12ee962a70b4cea0843007e34c690eae7c0a0b3230",
+    "metrics": "@STUDIO@/six/track/Android/ref/effects.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "effects",
+    "version": "base",
+    "frames": 1080,
+    "sha256": "bc082a4a3e904d47a961428d8b0eb75f9a57bc0c941beeb1aea856b0b1f5f5fc",
+    "metrics": "@STUDIO@/six/track/Android/base/effects.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "effects",
+    "version": "new",
+    "frames": 1080,
+    "sha256": "e1221ad3278b54394de892677b45bbb8d7feb70fa6b864fcb48b0c5ddfe9f06f",
+    "metrics": "@STUDIO@/six/track/Android/new/effects.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "emoji_status",
+    "version": "ref",
+    "frames": 1170,
+    "sha256": "7d914b0d466117caab1747837dc9a01ed6d3d321f63fef2e4dbe569a98a0325e",
+    "metrics": "@STUDIO@/six/track/Android/ref/emoji_status.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "emoji_status",
+    "version": "base",
+    "frames": 1170,
+    "sha256": "315f5ddd6a8c2975787c85cd687b69ccf4444ee3c1f72471d61dc7a1fe4dc945",
+    "metrics": "@STUDIO@/six/track/Android/base/emoji_status.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "emoji_status",
+    "version": "new",
+    "frames": 1170,
+    "sha256": "7d7156b4352e5f44f40a8c0f7292b84699bb9b434db33d46d9f5524287ff8dfa",
+    "metrics": "@STUDIO@/six/track/Android/new/emoji_status.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "faster_download",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "041185c11cd4ef0b1afc436f413fd6b8577d3071acce39e906bcd36ba573ea1d",
+    "metrics": "@STUDIO@/six/track/Android/ref/faster_download.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "faster_download",
+    "version": "base",
+    "frames": 540,
+    "sha256": "710709b56804b1dc8b94865e0d0b37082ac3292f63f1fa0ca9bdad062da6d3b0",
+    "metrics": "@STUDIO@/six/track/Android/base/faster_download.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "faster_download",
+    "version": "new",
+    "frames": 540,
+    "sha256": "9675eb66d85943bd8ec5f30c6376a4b046a8166383b50d47c9abd11102935a40",
+    "metrics": "@STUDIO@/six/track/Android/new/faster_download.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "folder_tags",
+    "version": "ref",
+    "frames": 210,
+    "sha256": "7d0cbf6ac057c2c075b38a157491a7bbaddec39d203753c4a73f754a3307d0a1",
+    "metrics": "@STUDIO@/six/track/Android/ref/folder_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "folder_tags",
+    "version": "base",
+    "frames": 210,
+    "sha256": "e37ef3c23563af2280f76ec22bacbfece0beeab9e3047249ba09760758e6f311",
+    "metrics": "@STUDIO@/six/track/Android/base/folder_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "folder_tags",
+    "version": "new",
+    "frames": 210,
+    "sha256": "32c634ca60568cf207a8edc06b32adfa9a3900b26d1e20b1e4b327016b94d1ac",
+    "metrics": "@STUDIO@/six/track/Android/new/folder_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "gifts",
+    "version": "ref",
+    "frames": 1140,
+    "sha256": "f444e5574bb56fd61c2c7ef53b4a880003d3b6fbe975cd635b72d9573ec66ce4",
+    "metrics": "@STUDIO@/six/track/Android/ref/gifts.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "gifts",
+    "version": "base",
+    "frames": 1140,
+    "sha256": "0c6b8db6deb785618dae5b246a758a7e11543b7cd1922de207db9675aa090a19",
+    "metrics": "@STUDIO@/six/track/Android/base/gifts.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "gifts",
+    "version": "new",
+    "frames": 1140,
+    "sha256": "301828d5837a11ae72b9e79bb1dd698c0d8ce8309039af5a0f3e184bb952b60f",
+    "metrics": "@STUDIO@/six/track/Android/new/gifts.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "greeting_message",
+    "version": "ref",
+    "frames": 270,
+    "sha256": "80efd26578ba3567266b375c69c1a7809e88d27562d1a59f7f3d6eba99de283c",
+    "metrics": "@STUDIO@/six/track/Android/ref/greeting_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "greeting_message",
+    "version": "base",
+    "frames": 270,
+    "sha256": "8a6191052fe5da41b357f6a1336ea6baa04220948cbf168ce1e7ae0fc0c3df8a",
+    "metrics": "@STUDIO@/six/track/Android/base/greeting_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "greeting_message",
+    "version": "new",
+    "frames": 270,
+    "sha256": "048b4fdf39b3ef9e261c1715a843dd62c936dbed5c4923a56da192893ef8ffe2",
+    "metrics": "@STUDIO@/six/track/Android/new/greeting_message.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "infinite_reactions",
+    "version": "ref",
+    "frames": 1260,
+    "sha256": "23627dfd55548bf66056e062b1203f6f758e4c4c11bf2dc3b71d2143f8e8c802",
+    "metrics": "@STUDIO@/six/track/Android/ref/infinite_reactions.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "infinite_reactions",
+    "version": "base",
+    "frames": 1260,
+    "sha256": "02e51817e0c616bebd9b100c9d61db67d011c4234c333cea2019262c9dd0a90e",
+    "metrics": "@STUDIO@/six/track/Android/base/infinite_reactions.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "infinite_reactions",
+    "version": "new",
+    "frames": 1260,
+    "sha256": "153ebfe00bab3ba8dd8c65fadcd644372ede839d3d44388c36eadf0fa0bc4ad9",
+    "metrics": "@STUDIO@/six/track/Android/new/infinite_reactions.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "last_seen",
+    "version": "ref",
+    "frames": 990,
+    "sha256": "6000f8d970e5aa59fa6c13d29c57d76d65c51e57a68aad4850890a7155dc8ac9",
+    "metrics": "@STUDIO@/six/track/Android/ref/last_seen.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "last_seen",
+    "version": "base",
+    "frames": 990,
+    "sha256": "6f8427955da7c1518ce6e5ebe8038cc0edff66ea0546821c2dd75e070bbf8b26",
+    "metrics": "@STUDIO@/six/track/Android/base/last_seen.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "last_seen",
+    "version": "new",
+    "frames": 990,
+    "sha256": "034d361b67fbe4658d162d59295fe0a5ea32c82038c45bad77dbf11693de2bf8",
+    "metrics": "@STUDIO@/six/track/Android/new/last_seen.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy",
+    "version": "ref",
+    "frames": 990,
+    "sha256": "a5ff706655b5225671356cc463f45ce8740893feae6f36408a6e642ee19b092b",
+    "metrics": "@STUDIO@/six/track/Android/ref/message_privacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy",
+    "version": "base",
+    "frames": 990,
+    "sha256": "de221a271ee900bdc21745ca09cb1219b16b215a6f1be14bf77f4f136af33887",
+    "metrics": "@STUDIO@/six/track/Android/base/message_privacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy",
+    "version": "new",
+    "frames": 990,
+    "sha256": "9c0063e07ea67b3c54f916d4a0099e7276e63b5f2a21028a977dd794e79c2ee2",
+    "metrics": "@STUDIO@/six/track/Android/new/message_privacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy_legacy",
+    "version": "ref",
+    "frames": 630,
+    "sha256": "1094f0a3cc8354cdc8edd99b671f1cc95cbcc589b94b2ed9b04d51e03b57a6c2",
+    "metrics": "@STUDIO@/six/track/Android/ref/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy_legacy",
+    "version": "base",
+    "frames": 630,
+    "sha256": "61260adff3d8faff935c44250c61f51efec0ae0b3f0d31a736480bdd93b16b0c",
+    "metrics": "@STUDIO@/six/track/Android/base/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "message_privacy_legacy",
+    "version": "new",
+    "frames": 630,
+    "sha256": "b201b47d8a46d38f8ecc0f27d7a17d9c3ce995a45bf06a97fc9c865de1d6bd0b",
+    "metrics": "@STUDIO@/six/track/Android/new/message_privacy_legacy.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "more_upload",
+    "version": "ref",
+    "frames": 390,
+    "sha256": "85b749ccf388822198ce523349d1a8030a52bdd855f8e52c955ee87ea9095bbd",
+    "metrics": "@STUDIO@/six/track/Android/ref/more_upload.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "more_upload",
+    "version": "base",
+    "frames": 390,
+    "sha256": "83e011f4d2499eb1409433ec4ca5d6be82fcb75d3f96025a280f95177b21496e",
+    "metrics": "@STUDIO@/six/track/Android/base/more_upload.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "more_upload",
+    "version": "new",
+    "frames": 390,
+    "sha256": "17f67142849fc2d8de063fa9f48d2ee993c30ea67132ccc2779c78105bab3612",
+    "metrics": "@STUDIO@/six/track/Android/new/more_upload.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "no_ads",
+    "version": "ref",
+    "frames": 280,
+    "sha256": "24ef295ccad0f231683b432df475b6d32b926783ba9fee1b36d15d5d307324d7",
+    "metrics": "@STUDIO@/six/track/Android/ref/no_ads.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "no_ads",
+    "version": "base",
+    "frames": 280,
+    "sha256": "cc2ebf03ae829eebdba4ecf72fb59c35cf7c20b9d57b4e9c96754218151dc16d",
+    "metrics": "@STUDIO@/six/track/Android/base/no_ads.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "no_ads",
+    "version": "new",
+    "frames": 280,
+    "sha256": "6eb95f6a911461c8737f3bbb50cfb5b71e849c32e5369c0050c87be1002cdc94",
+    "metrics": "@STUDIO@/six/track/Android/new/no_ads.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "peer_colors",
+    "version": "ref",
+    "frames": 420,
+    "sha256": "18527bec539310575ac1e41b5d92ef65e07a9f1a9a69b5a5d1b6a43911467ab2",
+    "metrics": "@STUDIO@/six/track/Android/ref/peer_colors.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "peer_colors",
+    "version": "base",
+    "frames": 420,
+    "sha256": "b7c7f47f675c95c41b6acaabdccb0e205513b805da5fee8710c26c5ca73176a2",
+    "metrics": "@STUDIO@/six/track/Android/base/peer_colors.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "peer_colors",
+    "version": "new",
+    "frames": 420,
+    "sha256": "baea4526f9f7c34fea491c6a239f51b1c5797d0d32696c20061e6e8b48cb86c3",
+    "metrics": "@STUDIO@/six/track/Android/new/peer_colors.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "pm_noforwards",
+    "version": "ref",
+    "frames": 780,
+    "sha256": "a766b804ff073bc13fbd11c80c2e1a7fda28386472d5fbabcbb7e95c347044ac",
+    "metrics": "@STUDIO@/six/track/Android/ref/pm_noforwards.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "pm_noforwards",
+    "version": "base",
+    "frames": 780,
+    "sha256": "cc1bb09bb0ca7c307fa069674b84801c54317fc0993d785be26b6c37b8fc1b8c",
+    "metrics": "@STUDIO@/six/track/Android/base/pm_noforwards.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "pm_noforwards",
+    "version": "new",
+    "frames": 780,
+    "sha256": "d505ceec728a389cb082e3d6b42ef38e4a6652f173ae19f7f98164841aade8b3",
+    "metrics": "@STUDIO@/six/track/Android/new/pm_noforwards.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "profile_badge",
+    "version": "ref",
+    "frames": 299,
+    "sha256": "335a5b452388be6cab9bdb3397e826b18410b1a32430a8454a1ea601c4e50ee0",
+    "metrics": "@STUDIO@/six/track/Android/ref/profile_badge.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "profile_badge",
+    "version": "base",
+    "frames": 299,
+    "sha256": "ed67dbf9aa593f3ca7d777fdb5f81909d7d3360541ac7f3acb8fdddb53701f16",
+    "metrics": "@STUDIO@/six/track/Android/base/profile_badge.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "profile_badge",
+    "version": "new",
+    "frames": 299,
+    "sha256": "79f93247d3d7b5c7c3e257f15cc16b86b31db152f9fa8ada88ce7492ae39b98d",
+    "metrics": "@STUDIO@/six/track/Android/new/profile_badge.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "quick_replies",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "29dcdcbb6216b8d09d94574312e4fce149eb2072e3b6b1933ec093c60aa8b4b9",
+    "metrics": "@STUDIO@/six/track/Android/ref/quick_replies.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "quick_replies",
+    "version": "base",
+    "frames": 600,
+    "sha256": "cebb9fd299fa11dc1e5b11449e34c80331105f79eca9f226f6d351b24a1acc3b",
+    "metrics": "@STUDIO@/six/track/Android/base/quick_replies.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "quick_replies",
+    "version": "new",
+    "frames": 600,
+    "sha256": "3190d5bfd39140ebb217f3f8b9dc6a69871ba425eda066235e150b68b9786275",
+    "metrics": "@STUDIO@/six/track/Android/new/quick_replies.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "rich_formatting",
+    "version": "ref",
+    "frames": 840,
+    "sha256": "0d17fc84fda7a080eef6f7445aa7ffe60a11fc1808a1942d5527658607aa6c4d",
+    "metrics": "@STUDIO@/six/track/Android/ref/rich_formatting.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "rich_formatting",
+    "version": "base",
+    "frames": 840,
+    "sha256": "e6f69c2c4ac38bcc41fef86e760140250245ab4091ca042cc955e3df4ac985cf",
+    "metrics": "@STUDIO@/six/track/Android/base/rich_formatting.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "rich_formatting",
+    "version": "new",
+    "frames": 840,
+    "sha256": "f8309f3828178ec77f66827e1fc80915e76b5c3590b7edd63ef751439929db11",
+    "metrics": "@STUDIO@/six/track/Android/new/rich_formatting.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "saved_tags",
+    "version": "ref",
+    "frames": 601,
+    "sha256": "0e82a2aa608146190814dfb51cc65d2a8643aa75c24e494797a239c34d599b9c",
+    "metrics": "@STUDIO@/six/track/Android/ref/saved_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "saved_tags",
+    "version": "base",
+    "frames": 601,
+    "sha256": "49eaebb22fba8bb47c0696c25bf8a19cfbab315761c6a164e1540f8c8ba00978",
+    "metrics": "@STUDIO@/six/track/Android/base/saved_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "saved_tags",
+    "version": "new",
+    "frames": 601,
+    "sha256": "7c2c3fed3b4df7384ef68f3ceba38d02802b2939ea907da86c5f4698abb971b8",
+    "metrics": "@STUDIO@/six/track/Android/new/saved_tags.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "todo",
+    "version": "ref",
+    "frames": 600,
+    "sha256": "46fa3e78e3c4b7f7ce13aa539cb5bd01429d8c207bf1df9d3e5b8508a694de0b",
+    "metrics": "@STUDIO@/six/track/Android/ref/todo.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "todo",
+    "version": "base",
+    "frames": 600,
+    "sha256": "005db7ab4756a36f721f24b401bd59d8c926f5f472d8ac54f1b91ed5ce5fce3c",
+    "metrics": "@STUDIO@/six/track/Android/base/todo.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "todo",
+    "version": "new",
+    "frames": 600,
+    "sha256": "c785a5950f4eab6e49176b291c4b4dbb3b98468415d378e716fe5e0a6ada77d1",
+    "metrics": "@STUDIO@/six/track/Android/new/todo.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "translations",
+    "version": "ref",
+    "frames": 540,
+    "sha256": "c6245e1adec6c4d35d783fc823360232200de5350803ebbda9f12c265353fb35",
+    "metrics": "@STUDIO@/six/track/Android/ref/translations.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "translations",
+    "version": "base",
+    "frames": 540,
+    "sha256": "14798b02f972d25f3585db1582c82d11114ce5ae4d5ecd055c8407ca62103241",
+    "metrics": "@STUDIO@/six/track/Android/base/translations.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "translations",
+    "version": "new",
+    "frames": 540,
+    "sha256": "b7301f93ffd511dd4c69adbdbd0bace8a493c7f0098b94b7d68c56f9a2366a54",
+    "metrics": "@STUDIO@/six/track/Android/new/translations.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "voice_to_text",
+    "version": "ref",
+    "frames": 660,
+    "sha256": "be0db5d684061097729a8c288ddda6bf466d7696491a483f5464d99879a06ece",
+    "metrics": "@STUDIO@/six/track/Android/ref/voice_to_text.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "voice_to_text",
+    "version": "base",
+    "frames": 660,
+    "sha256": "cb3c1109904df707103197b9ef14d05e0fc16f24ff659689984f7ae03fcbb28c",
+    "metrics": "@STUDIO@/six/track/Android/base/voice_to_text.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "voice_to_text",
+    "version": "new",
+    "frames": 660,
+    "sha256": "5cbf1436ac36cf88d128b017099b2beefe9bf791379c575a197a5ebef84d8e87",
+    "metrics": "@STUDIO@/six/track/Android/new/voice_to_text.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "wallpapers",
+    "version": "ref",
+    "frames": 870,
+    "sha256": "c546ad88a6c90474e22e8374a97c76221a75a789ed91daa93d2cd23579eea6d6",
+    "metrics": "@STUDIO@/six/track/Android/ref/wallpapers.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "wallpapers",
+    "version": "base",
+    "frames": 870,
+    "sha256": "2c2ad00977eb5df830dc1eb24c1a4a5958bf817b71bfba6709a7e61ace8988e7",
+    "metrics": "@STUDIO@/six/track/Android/base/wallpapers.npz"
+  },
+  {
+    "platform": "Android",
+    "feature": "wallpapers",
+    "version": "new",
+    "frames": 870,
+    "sha256": "2d513673bc48c48efea28cf1627a988b8ca0a30aaee6a4d912937edf807e83c4",
+    "metrics": "@STUDIO@/six/track/Android/new/wallpapers.npz"
+  }
+]

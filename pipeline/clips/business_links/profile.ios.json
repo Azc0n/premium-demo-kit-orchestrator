@@ -1,0 +1,71 @@
+{
+  "_comment": "business_links remake, iOS 13.2 offline demo profile (English). New keys: businessLinks [{title?, slug, message, clicks}] (PreferencesKeys.businessLinks), businessLinksDemo {newLinkSlug (createBusinessChatLink answers with it, never committed), resolve {slug: {peer, message}} (resolveMessageLink), website {url, htmlPath} (the in-app browser loads the file)}; reused: contacts[].businessIntro / wallpaper, businessIntroFooter. Same content and stand-ins as profile.android.json; the owner's editor uses the default wallpaper.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "441234567890",
+  "username": "port",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/reference/teleport-avatar.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Welcome to Teleport Travel",
+        "text": "Pioneering interstellar journeys",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-space-ios.jpg"
+    }
+  ],
+  "businessLinks": [
+    {
+      "title": "Safety",
+      "slug": "ZLsoBO93622",
+      "message": "How does Teleport Travel ensure the safety of passengers on the way to Mars?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "What training do I need before the flight?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Hello! Are there any seats available for the next flight to Mars, and could you provide the price details?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport-ios.html"
+    }
+  },
+  "sendTime": "9:41:30 PM",
+  "wallpaper": {
+    "colors": [
+      "#EFA3D8",
+      "#B39BF2",
+      "#8FDDEB",
+      "#F7C5DC"
+    ],
+    "intensity": 50,
+    "rotation": 0
+  },
+  "_reference": "The travel poster and rocket avatar come from the supplied iOS reference. The browser uses an offline, self-contained website with live flight details, animated text and an active chat deep link."
+}

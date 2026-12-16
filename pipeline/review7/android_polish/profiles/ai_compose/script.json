@@ -1,0 +1,119 @@
+{
+  "feature": "ai_compose",
+  "region": "top",
+  "duration": 12.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Emily Parker"
+  },
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stillBackground": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.05,
+  "stableMaxPixels": 200000,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 0,
+        "rate": 1.0013908205841446
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 0,
+        "rate": 1.0013908205841446
+      },
+      "hidden": true
+    },
+    {
+      "t": -0.4,
+      "action": "command",
+      "name": "aiBurst",
+      "hidden": true,
+      "params": {
+        "path": "assets/ai-burst.tgs",
+        "from": 0,
+        "to": 88,
+        "rate": 1,
+        "sizeDp": 56,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "mirror": false,
+        "dxDp": -1.0,
+        "dyDp": 0,
+        "fadeFrames": 12
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.55,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Thursday I'm busy, but Friday I'm free all evening – or we can do lunch on Saturday around noon instead.",
+      "rollIn": true,
+      "stagger": 0.01175,
+      "params": {
+        "glyph": 0.205,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 2.94,
+      "action": "tap",
+      "target": "composer.ai"
+    },
+    {
+      "t": 4.28,
+      "action": "tap",
+      "target": "sheet.button:Short"
+    },
+    {
+      "t": 8.16,
+      "action": "tap",
+      "target": "sheet.send"
+    },
+    {
+      "t": 10.75,
+      "action": "command",
+      "name": "clearChat",
+      "hidden": true
+    },
+    {
+      "t": 11.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 12.5,
+      "action": "end"
+    }
+  ],
+  "dustSweep": 0.05,
+  "frames": 720
+}

@@ -1,0 +1,129 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 19.0,
+  "theme": "light",
+  "language": "ko",
+  "start": {
+    "screen": "myProfile"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "windowHeight": 603,
+  "_options": "iOS take of the 1140-frame timeline (plan §3): no warm-up (an upgrade cannot be undone; each launch re-seeds). The gift sheet opens on its info page first (Upgrade for Free → the upgrade page: one extra tap). Emma's collection chips are not built (decision deviation); the resale store is pushed.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.517,
+      "action": "scroll",
+      "target": "profile",
+      "by": 255,
+      "duration": 1.45,
+      "easing": "easeInOut",
+      "note": "the header collapses, the Gifts grid and Send Gifts to Friends"
+    },
+    {
+      "t": 2.667,
+      "action": "tap",
+      "target": "profile.gift:Papakha",
+      "note": "the plain Papakha (1 of 15K)"
+    },
+    {
+      "t": 3.25,
+      "action": "tap",
+      "target": "sheet.button:무료로 업그레이드",
+      "note": "the Upgrade Gift page"
+    },
+    {
+      "t": 3.85,
+      "action": "tap",
+      "target": "sheet.button:확인",
+      "note": "the reveal: backdrop, symbol, model"
+    },
+    {
+      "t": 8.55,
+      "action": "command",
+      "name": "openAppearance",
+      "note": "V5: delayed until upgrade reveal & confetti settle (kills f487 snap)"
+    },
+    {
+      "t": 8.95,
+      "action": "scroll",
+      "by": 330,
+      "duration": 0.5,
+      "easing": "easeInOut",
+      "note": "USE A GIFT into view (the window is the 2:3 crop)"
+    },
+    {
+      "t": 9.6,
+      "action": "tap",
+      "target": "any.item:Durov",
+      "note": "the cap: status and backdrop preview"
+    },
+    {
+      "t": 10.55,
+      "action": "tap",
+      "target": "any.item:Plush Pepe",
+      "note": "Pepe worn"
+    },
+    {
+      "t": 11.9,
+      "action": "command",
+      "name": "openPeerGifts",
+      "params": {
+        "peer": "Emma Torreaux"
+      }
+    },
+    {
+      "t": 14.8,
+      "action": "command",
+      "name": "openResale"
+    },
+    {
+      "t": 15.85,
+      "action": "scroll",
+      "by": 320,
+      "duration": 2.15,
+      "easing": "easeInOut",
+      "note": "V5.3: continuous smooth resale scroll through 7 rows (21 items) all the way to f1110"
+    },
+    {
+      "t": 18.05,
+      "action": "command",
+      "name": "resetStartScroll",
+      "hidden": true
+    },
+    {
+      "t": 18.15,
+      "action": "command",
+      "name": "popToStart",
+      "params": {
+        "animated": true
+      }
+    },
+    {
+      "t": 18.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 19.5,
+      "action": "end"
+    }
+  ],
+  "stillBackground": true,
+  "maxFrameRate": 60
+}

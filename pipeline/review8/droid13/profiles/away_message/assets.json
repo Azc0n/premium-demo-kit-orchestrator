@@ -1,0 +1,22 @@
+{
+  "packs": {},
+  "individual": [
+    "assets/review8/cake.tgs",
+    "assets/review8/duck-wave.tgs",
+    "assets/review8/moon.tgs"
+  ],
+  "tgs": {
+    "assets/review8/cake.tgs": {
+      "sha256": "14cff249a81f7b4335575221ffd8cd9b84d20cddd06fadcb8f252303b5de1402",
+      "source": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/87 🍰 Shortcake (@lebedevanastas)/🍰 static.tgs"
+    },
+    "assets/review8/duck-wave.tgs": {
+      "sha256": "71119c9939e83479b6678c99494900a1f15a7af6c36a625edab43c1e06e059e0",
+      "source": "tgs/UtyaDuck/005.tgs"
+    },
+    "assets/review8/moon.tgs": {
+      "sha256": "108e9ac41c50059ce01f932902883c24e8a35023d67789a7e34fb78ceb26d08c",
+      "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/46 ✅🌙 Crescent Moon (@BoggartOwl)/🌙 static.tgs"
+    }
+  }
+}

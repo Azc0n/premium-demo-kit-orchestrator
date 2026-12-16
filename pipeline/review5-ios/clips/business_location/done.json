@@ -1,0 +1,5 @@
+{
+  "src": "four/ios/business_location/trimmed.mp4",
+  "taps": "six/edits/iOS/business_location/custom.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

@@ -1,0 +1,31 @@
+{
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 1.717,
+      "x": 201,
+      "y": 360,
+      "kind": "tap",
+      "_target": "settings.row:@SettingsPrivacySecurity",
+      "_note": "T = frame 103 (ripple). ESTIMATED: 13.2 Settings tab = status bar ≈48 + action bar 56 + 188 dp header + Account (≈64) + Chat (≈64) + half of Privacy and Security (≈32) → ≈360 dp; the old Android ring sat at 958/1074 × 603 = 538 pt in the teal layout, which no longer exists",
+      "_skeptic": "a 'Money' row sits above Account when walletAvailable (debug build default) and the clock is within 4 weeks of 2026-10-09 (SettingsActivity.java:788-793): with the profile clock 2026-11-03 this row moves down ≈70 dp (y≈430); the runner's taps.json replaces the estimate"
+    },
+    {
+      "t": 4.283,
+      "x": 201,
+      "y": 404,
+      "kind": "tap",
+      "_target": "settings.row:@PrivacyMessages",
+      "_note": "T ≈ frame 257 (ripple), push at 261. ESTIMATED: the Privacy scroll stops with the Messages ★ row centre at 0.67 × 603 = 404 dp (old 724/1074)"
+    },
+    {
+      "t": 6.017,
+      "x": 201,
+      "y": 225,
+      "kind": "tap",
+      "_target": "settings.row:@PrivacyMessagesContactsAndPremium",
+      "_note": "T = frame 361 (ripple; radio animates 362-371). ESTIMATED: status bar ≈48 + action bar 56 + header cell ≈46 + Everybody radio row ≈50 + half row 25 → ≈225 dp (old 368/1074 × 603 = 207)"
+    }
+  ],
+  "_note": "Android positions in dp of the 402×874 dp emulator (1206×2622 @ 480 dpi); the clip keeps y 0-603. All coordinates are ESTIMATES; the autopilot log (clip time after the 5× speed-up) replaces them with live centres. Ring colour: the pipeline's single blue style unless the user keeps the old green (plan.md §6 decision 12). Use with: finish_clip.py finish --taps taps.android.json."
+}

@@ -1,0 +1,226 @@
+{
+  "appLanguage": "zh_CN",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "这周一起吃顿晚饭吧"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "哪天？"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "正式",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "简短",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "部落",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "禅意",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "圣经",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "职场",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "周四我为劳苦所困，然周五日落之时必得自由。或于周六烈日当空之际，与君共擘饼同食。经上诚然记着说：\"喜乐的心，乃是良药。\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "周四不行，周五晚上或周六下午都可以",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "周四不行，周五晚上 🌛 或周六下午 🌞 都可以",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 10,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 19,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "我应该早说的，我周日和周一也有空——那两天我休息。你想去哪里？",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 1,
+            "length": 2,
+            "old": "因该"
+          },
+          {
+            "type": "replace",
+            "offset": 4,
+            "length": 2,
+            "old": "说得"
+          },
+          {
+            "type": "replace",
+            "offset": 14,
+            "length": 2,
+            "old": "又空"
+          },
+          {
+            "type": "replace",
+            "offset": 18,
+            "length": 3,
+            "old": "哪两天"
+          },
+          {
+            "type": "replace",
+            "offset": 22,
+            "length": 2,
+            "old": "修息"
+          },
+          {
+            "type": "replace",
+            "offset": 28,
+            "length": 2,
+            "old": "那里"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

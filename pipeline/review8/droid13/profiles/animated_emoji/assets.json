@@ -1,0 +1,1503 @@
+{
+  "packs": {
+    "Telemoji": {
+      "items": 80,
+      "tgs": [
+        "assets/telemoji/01_😀.tgs",
+        "assets/telemoji/02_😃.tgs",
+        "assets/telemoji/03_😄.tgs",
+        "assets/telemoji/04_😁.tgs",
+        "assets/telemoji/05_😆.tgs",
+        "assets/telemoji/06_🥹.tgs",
+        "assets/telemoji/07_😅.tgs",
+        "assets/telemoji/08_😂.tgs",
+        "assets/telemoji/09_🤣.tgs",
+        "assets/telemoji/10_🥲.tgs",
+        "assets/telemoji/11_☺️.tgs",
+        "assets/telemoji/12_😊.tgs",
+        "assets/telemoji/13_😇.tgs",
+        "assets/telemoji/14_🙂.tgs",
+        "assets/telemoji/15_🙃.tgs",
+        "assets/telemoji/16_😉.tgs",
+        "assets/telemoji/17_😌.tgs",
+        "assets/telemoji/18_😍.tgs",
+        "assets/telemoji/19_🥰.tgs",
+        "assets/telemoji/20_😘.tgs",
+        "assets/telemoji/21_😗.tgs",
+        "assets/telemoji/22_😙.tgs",
+        "assets/telemoji/23_😚.tgs",
+        "assets/telemoji/24_😋.tgs",
+        "assets/telemoji/25_😛.tgs",
+        "assets/telemoji/26_😝.tgs",
+        "assets/telemoji/27_😜.tgs",
+        "assets/telemoji/28_🤪.tgs",
+        "assets/telemoji/29_🤨.tgs",
+        "assets/telemoji/30_🧐.tgs",
+        "assets/telemoji/31_🤓.tgs",
+        "assets/telemoji/32_😎.tgs",
+        "assets/telemoji/33_🥸.tgs",
+        "assets/telemoji/34_🤩.tgs",
+        "assets/telemoji/35_🥳.tgs",
+        "assets/telemoji/36_😏.tgs",
+        "assets/telemoji/37_😒.tgs",
+        "assets/telemoji/38_😞.tgs",
+        "assets/telemoji/39_😔.tgs",
+        "assets/telemoji/40_😟.tgs",
+        "assets/telemoji/41_😕.tgs",
+        "assets/telemoji/42_🙁.tgs",
+        "assets/telemoji/43_☹️.tgs",
+        "assets/telemoji/44_😣.tgs",
+        "assets/telemoji/45_😖.tgs",
+        "assets/telemoji/46_😫.tgs",
+        "assets/telemoji/47_😩.tgs",
+        "assets/telemoji/48_🥺.tgs",
+        "assets/telemoji/49_😢.tgs",
+        "assets/telemoji/50_😭.tgs",
+        "assets/telemoji/51_😤.tgs",
+        "assets/telemoji/52_😠.tgs",
+        "assets/telemoji/53_😡.tgs",
+        "assets/telemoji/54_🤬.tgs",
+        "assets/telemoji/55_🤯.tgs",
+        "assets/telemoji/56_😳.tgs",
+        "assets/telemoji/57_🥵.tgs",
+        "assets/telemoji/58_🥶.tgs",
+        "assets/telemoji/59_😶‍🌫️.tgs",
+        "assets/telemoji/60_😱.tgs",
+        "assets/telemoji/61_😨.tgs",
+        "assets/telemoji/62_😰.tgs",
+        "assets/telemoji/63_😥.tgs",
+        "assets/telemoji/64_😓.tgs",
+        "assets/telemoji/65_🤗.tgs",
+        "assets/telemoji/66_🤔.tgs",
+        "assets/telemoji/67_🫣.tgs",
+        "assets/telemoji/68_🤭.tgs",
+        "assets/telemoji/69_🫢.tgs",
+        "assets/telemoji/70_🫡.tgs",
+        "assets/telemoji/71_🤫.tgs",
+        "assets/telemoji/72_🫠.tgs",
+        "assets/telemoji/73_🤥.tgs",
+        "assets/telemoji/74_😶.tgs",
+        "assets/telemoji/75_🫥.tgs",
+        "assets/telemoji/76_😐.tgs",
+        "assets/telemoji/77_🫤.tgs",
+        "assets/telemoji/78_😑.tgs",
+        "assets/telemoji/79_🫨.tgs",
+        "assets/telemoji/80_😬.tgs"
+      ]
+    },
+    "RabbitEmoji": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/RabbitEmoji/01_🤣.tgs",
+        "assets/packs6/RabbitEmoji/02_😌.tgs",
+        "assets/packs6/RabbitEmoji/03_😂.tgs",
+        "assets/packs6/RabbitEmoji/04_😳.tgs",
+        "assets/packs6/RabbitEmoji/05_🥹.tgs",
+        "assets/packs6/RabbitEmoji/06_😔.tgs",
+        "assets/packs6/RabbitEmoji/07_😘.tgs",
+        "assets/packs6/RabbitEmoji/08_😎.tgs",
+        "assets/packs6/RabbitEmoji/09_🥳.tgs",
+        "assets/packs6/RabbitEmoji/10_😊.tgs",
+        "assets/packs6/RabbitEmoji/11_😭.tgs",
+        "assets/packs6/RabbitEmoji/12_😵.tgs",
+        "assets/packs6/RabbitEmoji/13_🤪.tgs",
+        "assets/packs6/RabbitEmoji/14_😰.tgs",
+        "assets/packs6/RabbitEmoji/15_🫣.tgs",
+        "assets/packs6/RabbitEmoji/16_😋.tgs"
+      ]
+    },
+    "MadEmoji": {
+      "items": 8,
+      "tgs": [
+        "assets/mademoji/01_😌🫳✨.tgs",
+        "assets/mademoji/02_🥶🙄💙.tgs",
+        "assets/mademoji/03_🫠🤲❤️.tgs",
+        "assets/mademoji/04_😷😳🤓.tgs",
+        "assets/mademoji/05_👁🖖.tgs",
+        "assets/mademoji/06_😑🤏.tgs",
+        "assets/mademoji/07_😄😄.tgs",
+        "assets/mademoji/08_🤕😮‍💨.tgs"
+      ]
+    },
+    "FredThePug": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/FredThePug/01_🐶.tgs",
+        "assets/packs6/FredThePug/02_😤.tgs",
+        "assets/packs6/FredThePug/03_🚑.tgs",
+        "assets/packs6/FredThePug/04_🥺.tgs",
+        "assets/packs6/FredThePug/05_😅.tgs",
+        "assets/packs6/FredThePug/06_🤭.tgs",
+        "assets/packs6/FredThePug/07_🌹.tgs",
+        "assets/packs6/FredThePug/08_🤩.tgs",
+        "assets/packs6/FredThePug/09_🤷.tgs",
+        "assets/packs6/FredThePug/10_🐾.tgs",
+        "assets/packs6/FredThePug/11_😎.tgs",
+        "assets/packs6/FredThePug/12_📖.tgs",
+        "assets/packs6/FredThePug/13_✋.tgs",
+        "assets/packs6/FredThePug/14_🙈.tgs",
+        "assets/packs6/FredThePug/15_😲.tgs",
+        "assets/packs6/FredThePug/16_🎉.tgs"
+      ]
+    },
+    "FroggoInLove": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/FroggoInLove/01_❤️.tgs",
+        "assets/packs6/FroggoInLove/02_😁.tgs",
+        "assets/packs6/FroggoInLove/03_😍.tgs",
+        "assets/packs6/FroggoInLove/04_💚.tgs",
+        "assets/packs6/FroggoInLove/05_🥺.tgs",
+        "assets/packs6/FroggoInLove/06_🙄.tgs",
+        "assets/packs6/FroggoInLove/07_😴.tgs",
+        "assets/packs6/FroggoInLove/08_😃.tgs",
+        "assets/packs6/FroggoInLove/09_😭.tgs",
+        "assets/packs6/FroggoInLove/10_💞.tgs",
+        "assets/packs6/FroggoInLove/11_🎂.tgs",
+        "assets/packs6/FroggoInLove/12_🤔.tgs",
+        "assets/packs6/FroggoInLove/13_😘.tgs",
+        "assets/packs6/FroggoInLove/14_😡.tgs",
+        "assets/packs6/FroggoInLove/15_🤗.tgs",
+        "assets/packs6/FroggoInLove/16_🐸.tgs"
+      ]
+    },
+    "Hands4Friends": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/Hands4Friends/01_👋.tgs",
+        "assets/packs6/Hands4Friends/02_👍.tgs",
+        "assets/packs6/Hands4Friends/03_✋.tgs",
+        "assets/packs6/Hands4Friends/04_🎤.tgs",
+        "assets/packs6/Hands4Friends/05_🤙.tgs",
+        "assets/packs6/Hands4Friends/06_👊.tgs",
+        "assets/packs6/Hands4Friends/07_🙏.tgs",
+        "assets/packs6/Hands4Friends/08_✊.tgs",
+        "assets/packs6/Hands4Friends/09_👎.tgs",
+        "assets/packs6/Hands4Friends/10_💻.tgs",
+        "assets/packs6/Hands4Friends/11_✌️.tgs",
+        "assets/packs6/Hands4Friends/12_🤟.tgs",
+        "assets/packs6/Hands4Friends/13_🌎.tgs",
+        "assets/packs6/Hands4Friends/14_🤝.tgs",
+        "assets/packs6/Hands4Friends/15_🫶.tgs",
+        "assets/packs6/Hands4Friends/16_☝️.tgs"
+      ]
+    },
+    "CrayonsEmoji": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/CrayonsEmoji/01_😜.tgs",
+        "assets/packs6/CrayonsEmoji/02_😇.tgs",
+        "assets/packs6/CrayonsEmoji/03_😄.tgs",
+        "assets/packs6/CrayonsEmoji/04_🤭.tgs",
+        "assets/packs6/CrayonsEmoji/05_🥺.tgs",
+        "assets/packs6/CrayonsEmoji/06_🥹.tgs",
+        "assets/packs6/CrayonsEmoji/07_😂.tgs",
+        "assets/packs6/CrayonsEmoji/08_🤣.tgs",
+        "assets/packs6/CrayonsEmoji/09_🥰.tgs",
+        "assets/packs6/CrayonsEmoji/10_😘.tgs",
+        "assets/packs6/CrayonsEmoji/11_😇.tgs",
+        "assets/packs6/CrayonsEmoji/12_😊.tgs",
+        "assets/packs6/CrayonsEmoji/13_😍.tgs",
+        "assets/packs6/CrayonsEmoji/14_🤗.tgs",
+        "assets/packs6/CrayonsEmoji/15_😍.tgs",
+        "assets/packs6/CrayonsEmoji/16_💕.tgs"
+      ]
+    },
+    "UtyaDuck": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/UtyaDuck/01_😈.tgs",
+        "assets/packs6/UtyaDuck/02_🤣.tgs",
+        "assets/packs6/UtyaDuck/03_😃.tgs",
+        "assets/packs6/UtyaDuck/04_🤭.tgs",
+        "assets/packs6/UtyaDuck/05_😱.tgs",
+        "assets/packs6/UtyaDuck/06_😊.tgs",
+        "assets/packs6/UtyaDuck/07_😢.tgs",
+        "assets/packs6/UtyaDuck/08_😡.tgs",
+        "assets/packs6/UtyaDuck/09_😎.tgs",
+        "assets/packs6/UtyaDuck/10_🙄.tgs",
+        "assets/packs6/UtyaDuck/11_🌈.tgs",
+        "assets/packs6/UtyaDuck/12_🔥.tgs",
+        "assets/packs6/UtyaDuck/13_😭.tgs",
+        "assets/packs6/UtyaDuck/14_🎁.tgs",
+        "assets/packs6/UtyaDuck/15_💀.tgs",
+        "assets/packs6/UtyaDuck/16_😘.tgs"
+      ]
+    },
+    "MashupEmoji": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/MashupEmoji/01_🫠.tgs",
+        "assets/packs6/MashupEmoji/02_😯.tgs",
+        "assets/packs6/MashupEmoji/03_😅.tgs",
+        "assets/packs6/MashupEmoji/04_😂.tgs",
+        "assets/packs6/MashupEmoji/05_🤣.tgs",
+        "assets/packs6/MashupEmoji/06_😓.tgs",
+        "assets/packs6/MashupEmoji/07_😍.tgs",
+        "assets/packs6/MashupEmoji/08_😎.tgs",
+        "assets/packs6/MashupEmoji/09_💨.tgs",
+        "assets/packs6/MashupEmoji/10_🥳.tgs",
+        "assets/packs6/MashupEmoji/11_👆.tgs",
+        "assets/packs6/MashupEmoji/12_🤔.tgs",
+        "assets/packs6/MashupEmoji/13_🍸.tgs",
+        "assets/packs6/MashupEmoji/14_😇.tgs",
+        "assets/packs6/MashupEmoji/15_🤩.tgs",
+        "assets/packs6/MashupEmoji/16_🥶.tgs"
+      ]
+    },
+    "BirthdayCollection": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/BirthdayCollection/01_🎂.tgs",
+        "assets/packs6/BirthdayCollection/02_0️⃣.tgs",
+        "assets/packs6/BirthdayCollection/03_1️⃣.tgs",
+        "assets/packs6/BirthdayCollection/04_2️⃣.tgs",
+        "assets/packs6/BirthdayCollection/05_3️⃣.tgs",
+        "assets/packs6/BirthdayCollection/06_4️⃣.tgs",
+        "assets/packs6/BirthdayCollection/07_5️⃣.tgs",
+        "assets/packs6/BirthdayCollection/08_6️⃣.tgs",
+        "assets/packs6/BirthdayCollection/09_7️⃣.tgs",
+        "assets/packs6/BirthdayCollection/10_8️⃣.tgs",
+        "assets/packs6/BirthdayCollection/11_9️⃣.tgs",
+        "assets/packs6/BirthdayCollection/12_🎉.tgs",
+        "assets/packs6/BirthdayCollection/13_🥳.tgs",
+        "assets/packs6/BirthdayCollection/14_🍀.tgs",
+        "assets/packs6/BirthdayCollection/15_🍷.tgs",
+        "assets/packs6/BirthdayCollection/16_🌹.tgs"
+      ]
+    },
+    "JayAndNana": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/JayAndNana/01_💑.tgs",
+        "assets/packs6/JayAndNana/02_👧.tgs",
+        "assets/packs6/JayAndNana/03_👦.tgs",
+        "assets/packs6/JayAndNana/04_😒.tgs",
+        "assets/packs6/JayAndNana/05_🥰.tgs",
+        "assets/packs6/JayAndNana/06_😊.tgs",
+        "assets/packs6/JayAndNana/07_😁.tgs",
+        "assets/packs6/JayAndNana/08_😆.tgs",
+        "assets/packs6/JayAndNana/09_😘.tgs",
+        "assets/packs6/JayAndNana/10_❤️.tgs",
+        "assets/packs6/JayAndNana/11_😔.tgs",
+        "assets/packs6/JayAndNana/12_🛌.tgs",
+        "assets/packs6/JayAndNana/13_💻.tgs",
+        "assets/packs6/JayAndNana/14_🌹.tgs",
+        "assets/packs6/JayAndNana/15_🤳.tgs",
+        "assets/packs6/JayAndNana/16_💘.tgs"
+      ]
+    },
+    "AnimatedAsianEmoji": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/AnimatedAsianEmoji/01_😍.tgs",
+        "assets/packs6/AnimatedAsianEmoji/02_🤭.tgs",
+        "assets/packs6/AnimatedAsianEmoji/03_😱.tgs",
+        "assets/packs6/AnimatedAsianEmoji/04_🙂.tgs",
+        "assets/packs6/AnimatedAsianEmoji/05_😂.tgs",
+        "assets/packs6/AnimatedAsianEmoji/06_🤣.tgs",
+        "assets/packs6/AnimatedAsianEmoji/07_😊.tgs",
+        "assets/packs6/AnimatedAsianEmoji/08_🥰.tgs",
+        "assets/packs6/AnimatedAsianEmoji/09_😘.tgs",
+        "assets/packs6/AnimatedAsianEmoji/10_😌.tgs",
+        "assets/packs6/AnimatedAsianEmoji/11_😏.tgs",
+        "assets/packs6/AnimatedAsianEmoji/12_😇.tgs",
+        "assets/packs6/AnimatedAsianEmoji/13_🤓.tgs",
+        "assets/packs6/AnimatedAsianEmoji/14_😙.tgs",
+        "assets/packs6/AnimatedAsianEmoji/15_😡.tgs",
+        "assets/packs6/AnimatedAsianEmoji/16_😤.tgs"
+      ]
+    },
+    "ParentingVibes": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/ParentingVibes/01_🌀.tgs",
+        "assets/packs6/ParentingVibes/02_👶.tgs",
+        "assets/packs6/ParentingVibes/03_😆.tgs",
+        "assets/packs6/ParentingVibes/04_😭.tgs",
+        "assets/packs6/ParentingVibes/05_😢.tgs",
+        "assets/packs6/ParentingVibes/06_🤱.tgs",
+        "assets/packs6/ParentingVibes/07_😯.tgs",
+        "assets/packs6/ParentingVibes/08_☀️.tgs",
+        "assets/packs6/ParentingVibes/09_🕶️.tgs",
+        "assets/packs6/ParentingVibes/10_🚼.tgs",
+        "assets/packs6/ParentingVibes/11_🛏️.tgs",
+        "assets/packs6/ParentingVibes/12_😊.tgs",
+        "assets/packs6/ParentingVibes/13_🪀.tgs",
+        "assets/packs6/ParentingVibes/14_🐴.tgs",
+        "assets/packs6/ParentingVibes/15_📚.tgs",
+        "assets/packs6/ParentingVibes/16_🍼.tgs"
+      ]
+    },
+    "CutieMadeline": {
+      "items": 16,
+      "tgs": [
+        "assets/packs6/CutieMadeline/01_🤓.tgs",
+        "assets/packs6/CutieMadeline/02_❤️.tgs",
+        "assets/packs6/CutieMadeline/03_😴.tgs",
+        "assets/packs6/CutieMadeline/04_😊.tgs",
+        "assets/packs6/CutieMadeline/05_👋.tgs",
+        "assets/packs6/CutieMadeline/06_🎄.tgs",
+        "assets/packs6/CutieMadeline/07_😭.tgs",
+        "assets/packs6/CutieMadeline/08_😘.tgs",
+        "assets/packs6/CutieMadeline/09_🙏.tgs",
+        "assets/packs6/CutieMadeline/10_🫢.tgs",
+        "assets/packs6/CutieMadeline/11_🤗.tgs",
+        "assets/packs6/CutieMadeline/12_🌹.tgs",
+        "assets/packs6/CutieMadeline/13_🥰.tgs",
+        "assets/packs6/CutieMadeline/14_🤷.tgs",
+        "assets/packs6/CutieMadeline/15_🎂.tgs",
+        "assets/packs6/CutieMadeline/16_🎉.tgs"
+      ]
+    }
+  },
+  "individual": [
+    "assets/promo6/hearteyes.tgs",
+    "assets/promo6/ninny.tgs",
+    "assets/promo6/party.tgs",
+    "assets/review8/gift.tgs",
+    "assets/review8/sparkles.tgs"
+  ],
+  "tgs": {
+    "assets/mademoji/01_😌🫳✨.tgs": {
+      "sha256": "74c9ef07462ae8fda4c7bc0de7441c88fd27e92f59482441cd7340be8912d4ac",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/01_😌🫳✨Delicate/01_Delicate.tgs"
+    },
+    "assets/mademoji/02_🥶🙄💙.tgs": {
+      "sha256": "97f0e78f9583137f400af32aa3f1eacefb91241f2c48f6a9884ad85a0684ea77",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/02_🥶🙄💙 Frozen heart/02_Frozen heart.tgs"
+    },
+    "assets/mademoji/03_🫠🤲❤️.tgs": {
+      "sha256": "17b202c6eb421ca34b9c1cec44d504294a7447f37955c0d9116cbbc797cbe4bf",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/03_🫠🤲❤️ Heart in hand/03_Heart in hand.tgs"
+    },
+    "assets/mademoji/04_😷😳🤓.tgs": {
+      "sha256": "391a5ae9a38fa444970fafc0fa047fa5111d14f2e8e3791e669f5737b6ca306d",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/04_😷😳🤓 Crazy mask with teeth/04_crazy mask with teeth.tgs"
+    },
+    "assets/mademoji/05_👁🖖.tgs": {
+      "sha256": "3dff60180122bb47f315b8ab17ba73d2271e0ee2c1eeadabc6b61892fa5e9f11",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/05_👁🖖 Spock hand/05_Spock hand.tgs"
+    },
+    "assets/mademoji/06_😑🤏.tgs": {
+      "sha256": "c8080c4bcac9be0618e0aa903fb5c8cd3ba77846b06abce1321486712675a767",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/06_😑🤏 Open your eyes/06_Open your eyes.tgs"
+    },
+    "assets/mademoji/07_😄😄.tgs": {
+      "sha256": "fc8286215fe87828bbce40851801816aa734423e95b177db29dfaa1311cc5e2a",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/07_😄😄 Many mouth/07_Many mouth.tgs"
+    },
+    "assets/mademoji/08_🤕😮‍💨.tgs": {
+      "sha256": "be3a3dd077f80a67bf750289bfb5d13a4018167d26b671052ca56760960b3805",
+      "source": "Gifts and Emoji/Custom EMOJI/⭐️ MadEmoji (@alexkan86)/08_🤕😮‍💨 Exhale with a sore head/08_Exhale with a sore head.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/01_😍.tgs": {
+      "sha256": "724627232b3bdeda16a51f1577057d705749bccaaf2eef59968c98856fefb65c",
+      "source": "tgs/AnimatedAsianEmoji/014.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/02_🤭.tgs": {
+      "sha256": "867e809fcea9b09f34f694db7b173c60c04b6e977799f204611111e81ea576e3",
+      "source": "tgs/AnimatedAsianEmoji/001.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/03_😱.tgs": {
+      "sha256": "e4b8db9c480dda33ccf67cec8f07c3a67924c3b1e4661aacebc011e2c2628ca1",
+      "source": "tgs/AnimatedAsianEmoji/003.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/04_🙂.tgs": {
+      "sha256": "9d72fbaf385685a4cfe751407a6e1210ad13383b2dd444727ba119cb03979b41",
+      "source": "tgs/AnimatedAsianEmoji/004.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/05_😂.tgs": {
+      "sha256": "1a31b9116da43624e07bc6963fd28bba81ee0ef443d5566223ec2c214203cd1b",
+      "source": "tgs/AnimatedAsianEmoji/005.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/06_🤣.tgs": {
+      "sha256": "436e69f3da8a4bac285d2480f26dbdb90f829a3c461e480cc7a2cc347d319ccd",
+      "source": "tgs/AnimatedAsianEmoji/006.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/07_😊.tgs": {
+      "sha256": "08cbafacb0f0f7089e7013c1538930fa2e67cc701132d84f51166717b26ce80b",
+      "source": "tgs/AnimatedAsianEmoji/007.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/08_🥰.tgs": {
+      "sha256": "19ff1731cd9b256443cff45b502fdc2571396fa8f0efc87c6c24b1beeace85f8",
+      "source": "tgs/AnimatedAsianEmoji/008.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/09_😘.tgs": {
+      "sha256": "5ea36a379897a5e408ec08f599957345f752daf688aff16978604f89884957a9",
+      "source": "tgs/AnimatedAsianEmoji/009.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/10_😌.tgs": {
+      "sha256": "c3a0c186b71b468e0ad304b89e054610a9d819d87519ab5980dec8f82d969509",
+      "source": "tgs/AnimatedAsianEmoji/010.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/11_😏.tgs": {
+      "sha256": "b2e8945f3acf069e423ba9ccc3b5c34fe47f9614f1d6ec0bcc6a1cd93245b9af",
+      "source": "tgs/AnimatedAsianEmoji/011.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/12_😇.tgs": {
+      "sha256": "5f0aa3d8faaf2ad8aa7a172c4ec69060bca031429d2a8f7bb0c2acdd75e481bc",
+      "source": "tgs/AnimatedAsianEmoji/012.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/13_🤓.tgs": {
+      "sha256": "bce16401565c2586721a6fa538d2941c4672041eb7ea9b97af46e6ca4c4990a7",
+      "source": "tgs/AnimatedAsianEmoji/013.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/14_😙.tgs": {
+      "sha256": "10bd51535be58086fa035395390286ffabefd49c7199dca614367c52f26a824c",
+      "source": "tgs/AnimatedAsianEmoji/015.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/15_😡.tgs": {
+      "sha256": "5b7498b6edc7b1f4740c194196e70381c8615e4825926a39b4807033e5c87dac",
+      "source": "tgs/AnimatedAsianEmoji/016.tgs"
+    },
+    "assets/packs6/AnimatedAsianEmoji/16_😤.tgs": {
+      "sha256": "f44bcc207aa6338ecd92b22f7be61c85891327a5dde5eadb07d071c4acb404be",
+      "source": "tgs/AnimatedAsianEmoji/021.tgs"
+    },
+    "assets/packs6/BirthdayCollection/01_🎂.tgs": {
+      "sha256": "d802d9e6ed7b946a15d997b24ddb890133a2c5f0788396e5b87cf122a3c05023",
+      "source": "tgs/BirthdayCollection/013.tgs"
+    },
+    "assets/packs6/BirthdayCollection/02_0️⃣.tgs": {
+      "sha256": "1e2a439921f5cb6e9b0ebd10a24234f65d4d52f6ac7656a2e218ffddae9eae18",
+      "source": "tgs/BirthdayCollection/001.tgs"
+    },
+    "assets/packs6/BirthdayCollection/03_1️⃣.tgs": {
+      "sha256": "757c04b6b5f82999a8875ff26b01d6455f645e4baa45f2403adea881052e6f04",
+      "source": "tgs/BirthdayCollection/002.tgs"
+    },
+    "assets/packs6/BirthdayCollection/04_2️⃣.tgs": {
+      "sha256": "90ca8bf5a03ba0e3c7ecee4ee2b2aaae73a1b587004e6eba45fb6ced170e6cfe",
+      "source": "tgs/BirthdayCollection/003.tgs"
+    },
+    "assets/packs6/BirthdayCollection/05_3️⃣.tgs": {
+      "sha256": "03d69788309192c35d12751a43d824adf5992ff76eccbf7cfa532dd8b196cce7",
+      "source": "tgs/BirthdayCollection/004.tgs"
+    },
+    "assets/packs6/BirthdayCollection/06_4️⃣.tgs": {
+      "sha256": "2d74359be4520dd7ad5ff43c80a60bd762241c9aa7a05cf7c4a6dab89a0bbd23",
+      "source": "tgs/BirthdayCollection/005.tgs"
+    },
+    "assets/packs6/BirthdayCollection/07_5️⃣.tgs": {
+      "sha256": "5f9687d10152bc0e83c5942ad49c6834790d5556e2b63f8f915fb35ef8f4c199",
+      "source": "tgs/BirthdayCollection/006.tgs"
+    },
+    "assets/packs6/BirthdayCollection/08_6️⃣.tgs": {
+      "sha256": "bacde45cd4e6987370c5eaca35a26fa8c9069d6a3229105a54d61ec8c3babe1c",
+      "source": "tgs/BirthdayCollection/007.tgs"
+    },
+    "assets/packs6/BirthdayCollection/09_7️⃣.tgs": {
+      "sha256": "7e65bf5fb10c50d0b822fdb145df79dbebba4dee8fde21ff11de03372cb4eae8",
+      "source": "tgs/BirthdayCollection/008.tgs"
+    },
+    "assets/packs6/BirthdayCollection/10_8️⃣.tgs": {
+      "sha256": "e7415752243c1fec9ce350f1be090d3a9cb4d7c060adb6fdda5330b3e187d21b",
+      "source": "tgs/BirthdayCollection/009.tgs"
+    },
+    "assets/packs6/BirthdayCollection/11_9️⃣.tgs": {
+      "sha256": "52bfc370fa375f2dc8b1f49cf89c9be65bb0d1a46da3131b4a0c8de17c02e46a",
+      "source": "tgs/BirthdayCollection/010.tgs"
+    },
+    "assets/packs6/BirthdayCollection/12_🎉.tgs": {
+      "sha256": "a407a9876b138127be37859dcd95b816717e52f9520211ed4214cbf7615c0632",
+      "source": "tgs/BirthdayCollection/011.tgs"
+    },
+    "assets/packs6/BirthdayCollection/13_🥳.tgs": {
+      "sha256": "4755c453dc810974e1fe582e5424bd16979fa7e9c637bca10dffbea4dcc7334c",
+      "source": "tgs/BirthdayCollection/012.tgs"
+    },
+    "assets/packs6/BirthdayCollection/14_🍀.tgs": {
+      "sha256": "a07367ab411c5e66455dc0c2e14d95554075ea99113af9259d6b273dc64c2c0c",
+      "source": "tgs/BirthdayCollection/018.tgs"
+    },
+    "assets/packs6/BirthdayCollection/15_🍷.tgs": {
+      "sha256": "68503b2b57142d712bb45dd8a9db667c3185a3a81353c4a1dc2b150d01c28833",
+      "source": "tgs/BirthdayCollection/021.tgs"
+    },
+    "assets/packs6/BirthdayCollection/16_🌹.tgs": {
+      "sha256": "e16e6bff14ec0fffbefa04103ebbac493d7da6b5558e42280c2e9a4b62fed87f",
+      "source": "tgs/BirthdayCollection/024.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/01_😜.tgs": {
+      "sha256": "4277d6494a92abefffc2e8448b49d2af2655dfb0a60aafde1ee52bc6b67d07ef",
+      "source": "tgs/CrayonsEmoji/001.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/02_😇.tgs": {
+      "sha256": "6ed2013ffdbea36baad92863b2b5c70094408c7f0d2c05d18eba8904101a8b0d",
+      "source": "tgs/CrayonsEmoji/003.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/03_😄.tgs": {
+      "sha256": "359c25cd4f2cefb5d6b360c7677478cde5c90d4ecbb7fedc1f0b94776f428a16",
+      "source": "tgs/CrayonsEmoji/004.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/04_🤭.tgs": {
+      "sha256": "42839abb868b6ca13306d6cab1f71cfb2d0d6166552e7448a66313cb5a28c2a8",
+      "source": "tgs/CrayonsEmoji/005.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/05_🥺.tgs": {
+      "sha256": "0ab6ed35b432bccc6019bc5b01555ca31b850ed6921b98da0ab5e6314d31a80a",
+      "source": "tgs/CrayonsEmoji/006.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/06_🥹.tgs": {
+      "sha256": "56060015f7b000d01da67b978550b5960aae72ee7cffd0a2982cacc8348515f6",
+      "source": "tgs/CrayonsEmoji/007.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/07_😂.tgs": {
+      "sha256": "57ee396a844d78f4549b5ab205ed5fcec14d2e5157792654fb82a509a16cab02",
+      "source": "tgs/CrayonsEmoji/008.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/08_🤣.tgs": {
+      "sha256": "8cb0f3c297bb69b7df958b13d541e8d3d7755c27db674dfd4da48fb1b541b45e",
+      "source": "tgs/CrayonsEmoji/009.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/09_🥰.tgs": {
+      "sha256": "195fa0591d4ef3028c1bdc33a1ee058653dfca076cf6d0fef424c6a9324fc426",
+      "source": "tgs/CrayonsEmoji/010.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/10_😘.tgs": {
+      "sha256": "0eb7267b0e5cb448aa8e4c2277ac7b1498f80a66c524c21d432e52858f5fa4af",
+      "source": "tgs/CrayonsEmoji/011.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/11_😇.tgs": {
+      "sha256": "26e00d06855a4e9800bf42dc821990c236277d5e0f7477a0622d8bab38fffabd",
+      "source": "tgs/CrayonsEmoji/012.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/12_😊.tgs": {
+      "sha256": "8f85a4a837b0313b9393aecef7d296777ebe531eeb022529d52ae68b39dbc998",
+      "source": "tgs/CrayonsEmoji/013.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/13_😍.tgs": {
+      "sha256": "562bb870f809e2ee46b0f0376344f81bf5c59c407ac41aa007d60e091a2bbc64",
+      "source": "tgs/CrayonsEmoji/014.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/14_🤗.tgs": {
+      "sha256": "bba692bc78c97c3a2d8947bc56d32813fd68a478adcc045f181ccdb3f2c580cd",
+      "source": "tgs/CrayonsEmoji/016.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/15_😍.tgs": {
+      "sha256": "60fd68b8ec66c9b987adee3bfea93cf625ad9a9f85ce9746fdc5406501a14e64",
+      "source": "tgs/CrayonsEmoji/017.tgs"
+    },
+    "assets/packs6/CrayonsEmoji/16_💕.tgs": {
+      "sha256": "bfea4840f8a31beb7b9a3ef6c8b9f9e44b9c635a684bf357b97a35f123b6dc3d",
+      "source": "tgs/CrayonsEmoji/019.tgs"
+    },
+    "assets/packs6/CutieMadeline/01_🤓.tgs": {
+      "sha256": "4146f1d000887275c0ab9cf289fea5e4ad1ccc8bc55c8928eadbbcd8c9648c18",
+      "source": "tgs/CutieMadeline/004.tgs"
+    },
+    "assets/packs6/CutieMadeline/02_❤️.tgs": {
+      "sha256": "8600c44a394a08683c2b724f4720929648a8027dd2b7a166d0e01efd2ae25403",
+      "source": "tgs/CutieMadeline/001.tgs"
+    },
+    "assets/packs6/CutieMadeline/03_😴.tgs": {
+      "sha256": "39ba0eb213deee16249bf9820b2d32a06d2149771d0acdac1145097443380705",
+      "source": "tgs/CutieMadeline/002.tgs"
+    },
+    "assets/packs6/CutieMadeline/04_😊.tgs": {
+      "sha256": "5781a372a363e7b83a493ec1536c71ea0f9284d62626c601583828fe5201c60d",
+      "source": "tgs/CutieMadeline/003.tgs"
+    },
+    "assets/packs6/CutieMadeline/05_👋.tgs": {
+      "sha256": "0bae670a55e122f22d75bc4072d82c8639940db0783e840062ed6d002d2941fb",
+      "source": "tgs/CutieMadeline/005.tgs"
+    },
+    "assets/packs6/CutieMadeline/06_🎄.tgs": {
+      "sha256": "fa967d61ff6eef45483d7288c5779d3088c07ecafd4e07f3fb8c82e85e32f8c4",
+      "source": "tgs/CutieMadeline/006.tgs"
+    },
+    "assets/packs6/CutieMadeline/07_😭.tgs": {
+      "sha256": "b058a4d66f779b8207309b8fa05ee2744060a8b45daa372a78d79b7acd38fd18",
+      "source": "tgs/CutieMadeline/007.tgs"
+    },
+    "assets/packs6/CutieMadeline/08_😘.tgs": {
+      "sha256": "c7dfa041d5cc3d656955b6f736741f467bb45e31dbb14118143bc2a02748f8eb",
+      "source": "tgs/CutieMadeline/008.tgs"
+    },
+    "assets/packs6/CutieMadeline/09_🙏.tgs": {
+      "sha256": "814552576979d391fd4aedd15299fc6012849a08551880cd508171cca786037b",
+      "source": "tgs/CutieMadeline/009.tgs"
+    },
+    "assets/packs6/CutieMadeline/10_🫢.tgs": {
+      "sha256": "0daa59f9fec581ddaa7eafc172653727caf2577c56df14781b624bc65038318a",
+      "source": "tgs/CutieMadeline/010.tgs"
+    },
+    "assets/packs6/CutieMadeline/11_🤗.tgs": {
+      "sha256": "a5b459f649bd8a8815e78073579a8209516b02ee704e335526bccb640b1b322e",
+      "source": "tgs/CutieMadeline/011.tgs"
+    },
+    "assets/packs6/CutieMadeline/12_🌹.tgs": {
+      "sha256": "9ec991d44a0cb6efd665cd68e8b11963f05919c575e6077796624d2d5a9d127e",
+      "source": "tgs/CutieMadeline/013.tgs"
+    },
+    "assets/packs6/CutieMadeline/13_🥰.tgs": {
+      "sha256": "ab0711505da64943a62bb3cddcbd3d5db63bb79bb4f64bc9834c31fa18a5c30f",
+      "source": "tgs/CutieMadeline/015.tgs"
+    },
+    "assets/packs6/CutieMadeline/14_🤷.tgs": {
+      "sha256": "4658cbcb513a5f5a0a4c998f503965f96bd339a3025c94ba0cf88a7df800b1c2",
+      "source": "tgs/CutieMadeline/016.tgs"
+    },
+    "assets/packs6/CutieMadeline/15_🎂.tgs": {
+      "sha256": "74db34ba8c5cb0c3a6fa4622d3a0287bf9f9bdc8a9101ef471506cc0cd5e68a3",
+      "source": "tgs/CutieMadeline/018.tgs"
+    },
+    "assets/packs6/CutieMadeline/16_🎉.tgs": {
+      "sha256": "a713cf2a9a8b200d54defcd35650f170021dd4b8fee6d1d453b9203ae3c8113c",
+      "source": "tgs/CutieMadeline/021.tgs"
+    },
+    "assets/packs6/FredThePug/01_🐶.tgs": {
+      "sha256": "023c5f7da410df607beaf7e38abbeef61c46b5790bab941365e50a7c21c13c2d",
+      "source": "tgs/FredThePug/003.tgs"
+    },
+    "assets/packs6/FredThePug/02_😤.tgs": {
+      "sha256": "cbe59f3fd29fb0b5c29dbe423afd1d7b7c8549a2076c334ea5c73a42550cb44b",
+      "source": "tgs/FredThePug/001.tgs"
+    },
+    "assets/packs6/FredThePug/03_🚑.tgs": {
+      "sha256": "ba03705adeb98b9399c7857d709c003a2ff5074c7550f220d6abfd97eed8ab7d",
+      "source": "tgs/FredThePug/002.tgs"
+    },
+    "assets/packs6/FredThePug/04_🥺.tgs": {
+      "sha256": "1174a8abf0f9ed5a7ba338b9b7ef47766e7db5704c3f4b9ce624163a69f8a0f1",
+      "source": "tgs/FredThePug/004.tgs"
+    },
+    "assets/packs6/FredThePug/05_😅.tgs": {
+      "sha256": "89844e42fc7ed5db7f4615e8f280bd571d64a958a221edbcf7a9c74f12763dde",
+      "source": "tgs/FredThePug/005.tgs"
+    },
+    "assets/packs6/FredThePug/06_🤭.tgs": {
+      "sha256": "6962daf3ac84b3307f4b22d1503a082d8cbbb2f9eed3db97b46bea492e7f2f06",
+      "source": "tgs/FredThePug/006.tgs"
+    },
+    "assets/packs6/FredThePug/07_🌹.tgs": {
+      "sha256": "e76f520ba98729cb2f75aaff7925285030fb35faa57857efbe899926ad33accb",
+      "source": "tgs/FredThePug/007.tgs"
+    },
+    "assets/packs6/FredThePug/08_🤩.tgs": {
+      "sha256": "cba3a9b1928bee1cb55f21a2becadc8014a1caf77e6ae563a9a20d612fbd78aa",
+      "source": "tgs/FredThePug/008.tgs"
+    },
+    "assets/packs6/FredThePug/09_🤷.tgs": {
+      "sha256": "531067934303b7ad14e250d5e62c9f11556017406b8ac267ba78ceee1fa10b2e",
+      "source": "tgs/FredThePug/009.tgs"
+    },
+    "assets/packs6/FredThePug/10_🐾.tgs": {
+      "sha256": "678ecb87332e7b7a8678b9bcc57dfad76efea386a7aa076fc831e34c097b5a50",
+      "source": "tgs/FredThePug/011.tgs"
+    },
+    "assets/packs6/FredThePug/11_😎.tgs": {
+      "sha256": "31b2d6bd62b4f6a77ee0544c6fc486afba3c0c3cd5be105dad195b67b2cc93ba",
+      "source": "tgs/FredThePug/012.tgs"
+    },
+    "assets/packs6/FredThePug/12_📖.tgs": {
+      "sha256": "1b5789536f8d8c667a2eebc5ad3629550deefef18ac10325310eaedca26c5d31",
+      "source": "tgs/FredThePug/013.tgs"
+    },
+    "assets/packs6/FredThePug/13_✋.tgs": {
+      "sha256": "76cf8b7215442e31afb830614e8574fda82b1f34538a95b62fc4d6dfecdf1241",
+      "source": "tgs/FredThePug/014.tgs"
+    },
+    "assets/packs6/FredThePug/14_🙈.tgs": {
+      "sha256": "440612a2b0020691aef4a7e0d7a9f3f70c7f7912e829a43fc79e154aa70399fb",
+      "source": "tgs/FredThePug/016.tgs"
+    },
+    "assets/packs6/FredThePug/15_😲.tgs": {
+      "sha256": "326c80926694c7b1636effd28a80200e96aae846a2c1be8217678f00cca65f04",
+      "source": "tgs/FredThePug/019.tgs"
+    },
+    "assets/packs6/FredThePug/16_🎉.tgs": {
+      "sha256": "3a177aa18d1bce6a649a126466217ecf454b4dbad1f21a1bb930d9096c720a3d",
+      "source": "tgs/FredThePug/021.tgs"
+    },
+    "assets/packs6/FroggoInLove/01_❤️.tgs": {
+      "sha256": "7fca2c321a2f544ae621a22969c1537d0de0ed6eb66ac9a692faf6cdeb59d0be",
+      "source": "tgs/FroggoInLove/005.tgs"
+    },
+    "assets/packs6/FroggoInLove/02_😁.tgs": {
+      "sha256": "bd2fef5533aeac5a43b0e11644b025fe16d4f002aa8d46e18678268acdaca1b4",
+      "source": "tgs/FroggoInLove/001.tgs"
+    },
+    "assets/packs6/FroggoInLove/03_😍.tgs": {
+      "sha256": "1ec301d27e2bd9fddeb3a668dc6faa25eed029cd3ebb282756d959feff2874b5",
+      "source": "tgs/FroggoInLove/002.tgs"
+    },
+    "assets/packs6/FroggoInLove/04_💚.tgs": {
+      "sha256": "0e19f3d96ab3ed6ed699605843a41af6e94052d9500c300809f81d4d55a857e3",
+      "source": "tgs/FroggoInLove/003.tgs"
+    },
+    "assets/packs6/FroggoInLove/05_🥺.tgs": {
+      "sha256": "d647607b076ccd2f844e07b78c5b37cfcc1550c9b5e8b705304eb83ef28c5ffe",
+      "source": "tgs/FroggoInLove/004.tgs"
+    },
+    "assets/packs6/FroggoInLove/06_🙄.tgs": {
+      "sha256": "6f2652c4010515f4c7bb8964ae6fc1f5485194b5d8fd108576eb7e0f08ce62b4",
+      "source": "tgs/FroggoInLove/006.tgs"
+    },
+    "assets/packs6/FroggoInLove/07_😴.tgs": {
+      "sha256": "1e7ab66e852948ed32f39faf0125549d8a7a3e857618a014ea336f99718d4721",
+      "source": "tgs/FroggoInLove/007.tgs"
+    },
+    "assets/packs6/FroggoInLove/08_😃.tgs": {
+      "sha256": "3558d41bd11ac1455d989bbcae1e04ff9fb8ad95717e59790daab91eac075afc",
+      "source": "tgs/FroggoInLove/008.tgs"
+    },
+    "assets/packs6/FroggoInLove/09_😭.tgs": {
+      "sha256": "ff32db6d701b30cf3a98c68d49fb4192836d794cb8f35ad53a6c885081b54d2b",
+      "source": "tgs/FroggoInLove/009.tgs"
+    },
+    "assets/packs6/FroggoInLove/10_💞.tgs": {
+      "sha256": "62c264d3464fed86f1817d65748893baf523752019d6104cf857a1d308c23ff2",
+      "source": "tgs/FroggoInLove/010.tgs"
+    },
+    "assets/packs6/FroggoInLove/11_🎂.tgs": {
+      "sha256": "5697a71c56ae0433f18d43b1cd98cd22a82efc3d3d522e0bb1e9d9183a842603",
+      "source": "tgs/FroggoInLove/011.tgs"
+    },
+    "assets/packs6/FroggoInLove/12_🤔.tgs": {
+      "sha256": "34f2eac848efdd9ac7a5c4e819af846aded93881873a827dc9ae1ab62b40a758",
+      "source": "tgs/FroggoInLove/013.tgs"
+    },
+    "assets/packs6/FroggoInLove/13_😘.tgs": {
+      "sha256": "5de251d5d497f6812c89d0ed74555a88f3776623aaf53911d1dbd9dd0b3bd141",
+      "source": "tgs/FroggoInLove/014.tgs"
+    },
+    "assets/packs6/FroggoInLove/14_😡.tgs": {
+      "sha256": "30ccba665560af7ed120497cdf551be2595a403fc926af1a6442cb891c7fae86",
+      "source": "tgs/FroggoInLove/015.tgs"
+    },
+    "assets/packs6/FroggoInLove/15_🤗.tgs": {
+      "sha256": "a873c21ac99be33a24625ea61ba196cff7c8e947dff65fba491da34ee1857478",
+      "source": "tgs/FroggoInLove/018.tgs"
+    },
+    "assets/packs6/FroggoInLove/16_🐸.tgs": {
+      "sha256": "b2affcb9aa97f22174316520d0dcad99106022a20ab2576aeab32e405466d9c7",
+      "source": "tgs/FroggoInLove/020.tgs"
+    },
+    "assets/packs6/Hands4Friends/01_👋.tgs": {
+      "sha256": "8b8bbd9ec04fd12b30f86198dcb153e9af2f8f66e9477db038ffb83746d9925c",
+      "source": "tgs/Hands4Friends/001.tgs"
+    },
+    "assets/packs6/Hands4Friends/02_👍.tgs": {
+      "sha256": "4880d355befcdf15da527335cbf380473a8fd81beca75d7e4b18965845956a42",
+      "source": "tgs/Hands4Friends/003.tgs"
+    },
+    "assets/packs6/Hands4Friends/03_✋.tgs": {
+      "sha256": "af72ceac2828f210e506d763f7be32c2f8e2e7ae574125b25a45ad5ca9dcde88",
+      "source": "tgs/Hands4Friends/005.tgs"
+    },
+    "assets/packs6/Hands4Friends/04_🎤.tgs": {
+      "sha256": "7ece6b71ecd82b24e7afb98eb0c37c0295246105551d3bd419e6d0ab9f177a3c",
+      "source": "tgs/Hands4Friends/006.tgs"
+    },
+    "assets/packs6/Hands4Friends/05_🤙.tgs": {
+      "sha256": "e756a2eb8b0b7fff981b6bdf643f6877999eff5f3b1a38ced83391fa520cc51a",
+      "source": "tgs/Hands4Friends/007.tgs"
+    },
+    "assets/packs6/Hands4Friends/06_👊.tgs": {
+      "sha256": "931e7f626bafd218274baa9f85e4dad57085dad2377c5825750ced7a6da45c05",
+      "source": "tgs/Hands4Friends/009.tgs"
+    },
+    "assets/packs6/Hands4Friends/07_🙏.tgs": {
+      "sha256": "86cfc5e732e5d21b27e8c47c3902a6f1b69f931922dd757ee171b4bd7e92c568",
+      "source": "tgs/Hands4Friends/011.tgs"
+    },
+    "assets/packs6/Hands4Friends/08_✊.tgs": {
+      "sha256": "2dc726796f2f4418080d48f211d6575415cc170d3ba69d4ca8798f9cc4167c3a",
+      "source": "tgs/Hands4Friends/012.tgs"
+    },
+    "assets/packs6/Hands4Friends/09_👎.tgs": {
+      "sha256": "61e9fc0ab63035dba8b007ba853263e8af0c426e1c75b31a4a2ed3d61971f53a",
+      "source": "tgs/Hands4Friends/013.tgs"
+    },
+    "assets/packs6/Hands4Friends/10_💻.tgs": {
+      "sha256": "44f3d96b5b2f074ee41895be95458b8e7ad4c13e315ce11cbea146ce1edd51b7",
+      "source": "tgs/Hands4Friends/014.tgs"
+    },
+    "assets/packs6/Hands4Friends/11_✌️.tgs": {
+      "sha256": "0c11f153a706e5db5b87c47d8983d428095caa720ca85bf517b7fdae13fbb991",
+      "source": "tgs/Hands4Friends/015.tgs"
+    },
+    "assets/packs6/Hands4Friends/12_🤟.tgs": {
+      "sha256": "7d1c8128c3051b34f3333e1b7488d4d66fc9b9007a5a0fe3845db402a37f79dd",
+      "source": "tgs/Hands4Friends/016.tgs"
+    },
+    "assets/packs6/Hands4Friends/13_🌎.tgs": {
+      "sha256": "b5d35470c1526659239063ebb0ad8de2a65f76f95dc76d435e756ccd260a0116",
+      "source": "tgs/Hands4Friends/017.tgs"
+    },
+    "assets/packs6/Hands4Friends/14_🤝.tgs": {
+      "sha256": "47722179fd68743776d51312fc9a29020b1985f3aa48dec3bfe32e794c77b4f7",
+      "source": "tgs/Hands4Friends/019.tgs"
+    },
+    "assets/packs6/Hands4Friends/15_🫶.tgs": {
+      "sha256": "d29f50818d9f0c65d3cd42b73ea9ecf62e33bf7044f281c73be3cd884c880c17",
+      "source": "tgs/Hands4Friends/020.tgs"
+    },
+    "assets/packs6/Hands4Friends/16_☝️.tgs": {
+      "sha256": "f1adc4d61d6c8c3ecf53f90a5761b94b32640cfa4d45e67cce99f971184daf93",
+      "source": "tgs/Hands4Friends/021.tgs"
+    },
+    "assets/packs6/JayAndNana/01_💑.tgs": {
+      "sha256": "d6d0a38ec81467e534c57c0cfefeb773f3abcdd10398bae711b80ea6d6e66773",
+      "source": "tgs/JayAndNana/001.tgs"
+    },
+    "assets/packs6/JayAndNana/02_👧.tgs": {
+      "sha256": "49cd14cf43336632228f1ca1d5bc07f0d07c733edde89d5931ab6193705db2c9",
+      "source": "tgs/JayAndNana/002.tgs"
+    },
+    "assets/packs6/JayAndNana/03_👦.tgs": {
+      "sha256": "1fba81d17d3bda6937e3b588b0406e325cc7f4a691321cc8fda75a3fdec28de9",
+      "source": "tgs/JayAndNana/003.tgs"
+    },
+    "assets/packs6/JayAndNana/04_😒.tgs": {
+      "sha256": "8da62cc03de3f5844357b65ed32b7228b88307a3ecaf2b79033bbd6e83dc23d4",
+      "source": "tgs/JayAndNana/004.tgs"
+    },
+    "assets/packs6/JayAndNana/05_🥰.tgs": {
+      "sha256": "44d4b882843a2432c65f48492c3163a5212c1c4ddfc6e4b920fef4bdb7ec8434",
+      "source": "tgs/JayAndNana/005.tgs"
+    },
+    "assets/packs6/JayAndNana/06_😊.tgs": {
+      "sha256": "fee1235e22d2b9285736d3bb45ed2377bb8d90f55874eb1a999c3a56fe006a73",
+      "source": "tgs/JayAndNana/006.tgs"
+    },
+    "assets/packs6/JayAndNana/07_😁.tgs": {
+      "sha256": "44677a728c2b96a2b4963fc54b1e9908f65d284e0d2344982c621f277141e3fe",
+      "source": "tgs/JayAndNana/007.tgs"
+    },
+    "assets/packs6/JayAndNana/08_😆.tgs": {
+      "sha256": "a381685e5189e6134ca5bdc8a605d30129cf953dd5723ecd4a24e125c559f80a",
+      "source": "tgs/JayAndNana/008.tgs"
+    },
+    "assets/packs6/JayAndNana/09_😘.tgs": {
+      "sha256": "f6f08acf5432b222e81a16b2b0d1693ac2c4df1ce9dd13e7e3d670aef7b9d1a3",
+      "source": "tgs/JayAndNana/009.tgs"
+    },
+    "assets/packs6/JayAndNana/10_❤️.tgs": {
+      "sha256": "035e2485bac1cac1891f81fb95fdae9dedf8fd581d0be4fed0415044db31c99e",
+      "source": "tgs/JayAndNana/010.tgs"
+    },
+    "assets/packs6/JayAndNana/11_😔.tgs": {
+      "sha256": "8305eff73a9b30d320c8c467e004ecc4904fd0f29fd5e2549195ed60ef593097",
+      "source": "tgs/JayAndNana/011.tgs"
+    },
+    "assets/packs6/JayAndNana/12_🛌.tgs": {
+      "sha256": "b5ee8a95aa58cbfcab464924d39bcbbb4ebfd9229c0256b8ad24c855477dc360",
+      "source": "tgs/JayAndNana/013.tgs"
+    },
+    "assets/packs6/JayAndNana/13_💻.tgs": {
+      "sha256": "bfad8b049d6dee76588c07087c9c68da5d0f591d363503c93c39fb9f7f5e53e7",
+      "source": "tgs/JayAndNana/016.tgs"
+    },
+    "assets/packs6/JayAndNana/14_🌹.tgs": {
+      "sha256": "0b43e8af9f3e935bcc93a71eb37011ef43245c9f92485f3c2c59034e921c291e",
+      "source": "tgs/JayAndNana/017.tgs"
+    },
+    "assets/packs6/JayAndNana/15_🤳.tgs": {
+      "sha256": "7dd6ae9f650909d7cc60336f8fdac477b5a53faccbe5595b949696c53155edb1",
+      "source": "tgs/JayAndNana/019.tgs"
+    },
+    "assets/packs6/JayAndNana/16_💘.tgs": {
+      "sha256": "e0f7bd739b784db5ffe7d5ceeffdd4510da23e01c817ef4a1a6957cd21e461cb",
+      "source": "tgs/JayAndNana/021.tgs"
+    },
+    "assets/packs6/MashupEmoji/01_🫠.tgs": {
+      "sha256": "de0cf545658f0a923d89aa16f34188397bd6b89c7a55918113922958292a5211",
+      "source": "tgs/MashupEmoji/016.tgs"
+    },
+    "assets/packs6/MashupEmoji/02_😯.tgs": {
+      "sha256": "3396a24aa7c9f038e78e99d6870ebdaaff7314771c7af95c024c39ebcda56c34",
+      "source": "tgs/MashupEmoji/001.tgs"
+    },
+    "assets/packs6/MashupEmoji/03_😅.tgs": {
+      "sha256": "aba05e7213083981b7e542d1e2034d4c5ec00b7980291cc2ce0b8820978539da",
+      "source": "tgs/MashupEmoji/002.tgs"
+    },
+    "assets/packs6/MashupEmoji/04_😂.tgs": {
+      "sha256": "93ac488dde26a00713eeb267676be96ea077a635900f4bb8d96ea51358997e26",
+      "source": "tgs/MashupEmoji/003.tgs"
+    },
+    "assets/packs6/MashupEmoji/05_🤣.tgs": {
+      "sha256": "be6c4f57e224631ac566a98b1dcc76e14d6953afba38e45e6c6b19b476d90996",
+      "source": "tgs/MashupEmoji/004.tgs"
+    },
+    "assets/packs6/MashupEmoji/06_😓.tgs": {
+      "sha256": "bbcbc5f6e52ad6c26a65203586b7b6779100f54506b36725586b810dfb7afe99",
+      "source": "tgs/MashupEmoji/005.tgs"
+    },
+    "assets/packs6/MashupEmoji/07_😍.tgs": {
+      "sha256": "9811eeda0f14a472fd3c2a3b49e0439f26dece3eff5e749f858e131b3940da65",
+      "source": "tgs/MashupEmoji/007.tgs"
+    },
+    "assets/packs6/MashupEmoji/08_😎.tgs": {
+      "sha256": "0208f07a5417cc438f36a10253483b36ee43d11c3745dd631ce7f1281f68a495",
+      "source": "tgs/MashupEmoji/008.tgs"
+    },
+    "assets/packs6/MashupEmoji/09_💨.tgs": {
+      "sha256": "69c32876afd87643234e91bb2276eca97e77c03a85dfdfe73a7081f50b3a2b06",
+      "source": "tgs/MashupEmoji/010.tgs"
+    },
+    "assets/packs6/MashupEmoji/10_🥳.tgs": {
+      "sha256": "dd894215743f0612fd3c25ef9b185e420ff2001afd061493fbe477c4cca2cff1",
+      "source": "tgs/MashupEmoji/011.tgs"
+    },
+    "assets/packs6/MashupEmoji/11_👆.tgs": {
+      "sha256": "73e111c78473033e91053eab8b6dfd9fcd0d4652db9340c40d39895fd6229357",
+      "source": "tgs/MashupEmoji/012.tgs"
+    },
+    "assets/packs6/MashupEmoji/12_🤔.tgs": {
+      "sha256": "1bbab46b1e6b7b58fd945ac37cce8c2a7991133b5a2a0b4ec3bbd73264ee3fa1",
+      "source": "tgs/MashupEmoji/014.tgs"
+    },
+    "assets/packs6/MashupEmoji/13_🍸.tgs": {
+      "sha256": "da97b769499efbaa0b41d2f305d552455a6b1e55a46c4a46e9150d97998e89a0",
+      "source": "tgs/MashupEmoji/015.tgs"
+    },
+    "assets/packs6/MashupEmoji/14_😇.tgs": {
+      "sha256": "e317c907105d9ea1832532cb9e1cfef5aa6bec3dfa60e4159ecc3c76be80d542",
+      "source": "tgs/MashupEmoji/017.tgs"
+    },
+    "assets/packs6/MashupEmoji/15_🤩.tgs": {
+      "sha256": "940c6c628561363db83dc271edf7dc36db673dea46bc10a9d43c22e3b942a3e6",
+      "source": "tgs/MashupEmoji/020.tgs"
+    },
+    "assets/packs6/MashupEmoji/16_🥶.tgs": {
+      "sha256": "ab92631b996bb7ad491549e9c0dfdce08d31c5386cd5edf0d2243978a23e5de9",
+      "source": "tgs/MashupEmoji/024.tgs"
+    },
+    "assets/packs6/ParentingVibes/01_🌀.tgs": {
+      "sha256": "ee6fcd6ad972b5cf04fc8b69194e43440b12fe3e22e48c2959626a0ec01833d3",
+      "source": "tgs/ParentingVibes/019.tgs"
+    },
+    "assets/packs6/ParentingVibes/02_👶.tgs": {
+      "sha256": "ae655f70ab56a9b957997fe6481e70c96d4dce59ffb989ef20274985e23949b7",
+      "source": "tgs/ParentingVibes/001.tgs"
+    },
+    "assets/packs6/ParentingVibes/03_😆.tgs": {
+      "sha256": "a6c9bc51e64ede1f448920b3494a72434dc1ec562634cd41e684176abb89cc22",
+      "source": "tgs/ParentingVibes/002.tgs"
+    },
+    "assets/packs6/ParentingVibes/04_😭.tgs": {
+      "sha256": "c3c21062f610ac9537568240b42bfa6e66626a43bbd575cfd5e32b6f2288610e",
+      "source": "tgs/ParentingVibes/003.tgs"
+    },
+    "assets/packs6/ParentingVibes/05_😢.tgs": {
+      "sha256": "361fe1ec594443aaffa6287bae34216af2da5e111eb67cdc70c71d9190a14144",
+      "source": "tgs/ParentingVibes/004.tgs"
+    },
+    "assets/packs6/ParentingVibes/06_🤱.tgs": {
+      "sha256": "45c971ebcdcc6434651a2251d15fa070e983062eb4760f8c39292313a2965975",
+      "source": "tgs/ParentingVibes/005.tgs"
+    },
+    "assets/packs6/ParentingVibes/07_😯.tgs": {
+      "sha256": "82a5556b1b9e2ba274b0ba06cf5c7b619dcebaae6db27decaf85a12f77c758cf",
+      "source": "tgs/ParentingVibes/007.tgs"
+    },
+    "assets/packs6/ParentingVibes/08_☀️.tgs": {
+      "sha256": "d8a07dde6b127270b715c2005bbebc5db9aad963edda2fa2d1a904c2bccb7793",
+      "source": "tgs/ParentingVibes/008.tgs"
+    },
+    "assets/packs6/ParentingVibes/09_🕶️.tgs": {
+      "sha256": "8b68d990d93ef7ef8999ddd63f6eeed8698f62a03a5b12b896e87e5e665b13fd",
+      "source": "tgs/ParentingVibes/010.tgs"
+    },
+    "assets/packs6/ParentingVibes/10_🚼.tgs": {
+      "sha256": "e79d4245e5f758ee8927646a46c75990b36d725d3c55a96f8c51bb78bcdc1996",
+      "source": "tgs/ParentingVibes/012.tgs"
+    },
+    "assets/packs6/ParentingVibes/11_🛏️.tgs": {
+      "sha256": "1e37da950e4b0d0d94c578c87169ebbdf6f52292b68cc8d558ae4250a1a4776d",
+      "source": "tgs/ParentingVibes/013.tgs"
+    },
+    "assets/packs6/ParentingVibes/12_😊.tgs": {
+      "sha256": "e623858443f6831e9bd6be7c00a4f4b5dbddcd925f41e8c3b92e414d55eab100",
+      "source": "tgs/ParentingVibes/015.tgs"
+    },
+    "assets/packs6/ParentingVibes/13_🪀.tgs": {
+      "sha256": "539ca4e16902b615d6e1b19f015f138f813e4918daf1abf5a5f57395d4d052fb",
+      "source": "tgs/ParentingVibes/016.tgs"
+    },
+    "assets/packs6/ParentingVibes/14_🐴.tgs": {
+      "sha256": "e4e5037cf3e2fed19531920ecd82815969b883d616e46e5553c6dce6469f1c8e",
+      "source": "tgs/ParentingVibes/017.tgs"
+    },
+    "assets/packs6/ParentingVibes/15_📚.tgs": {
+      "sha256": "7cc884ea3ae7e419adc6ac65830094ee3c606411810dbd897abcdc07c3023bf5",
+      "source": "tgs/ParentingVibes/018.tgs"
+    },
+    "assets/packs6/ParentingVibes/16_🍼.tgs": {
+      "sha256": "4e90759d2bd1f4794a404777042dad0928bcc4c8db7740c3b51db93e5f5d35fd",
+      "source": "tgs/ParentingVibes/021.tgs"
+    },
+    "assets/packs6/RabbitEmoji/01_🤣.tgs": {
+      "sha256": "b0f85742d78f86f01bd0a440bc4c8ad3be2548294afa3ee13f7decd768af969d",
+      "source": "tgs/RabbitEmoji/007.tgs"
+    },
+    "assets/packs6/RabbitEmoji/02_😌.tgs": {
+      "sha256": "5015d0f57bfbb7c5daac4f207b33e6bd7fbe61c32cb85a8ceb16b6be9c4bed30",
+      "source": "tgs/RabbitEmoji/001.tgs"
+    },
+    "assets/packs6/RabbitEmoji/03_😂.tgs": {
+      "sha256": "2ce7f0d71d8f1f6a543532e1b49ef1705b7a2c993d7cb0f64d64b97b7c728e03",
+      "source": "tgs/RabbitEmoji/002.tgs"
+    },
+    "assets/packs6/RabbitEmoji/04_😳.tgs": {
+      "sha256": "790afb26aed552bb6185972c0fffff985108a73128f0aa4e2f3211c47e644259",
+      "source": "tgs/RabbitEmoji/003.tgs"
+    },
+    "assets/packs6/RabbitEmoji/05_🥹.tgs": {
+      "sha256": "46ef4e7762eb14761293549404f3aad57e139ccb8599d1249a93679245f73b74",
+      "source": "tgs/RabbitEmoji/004.tgs"
+    },
+    "assets/packs6/RabbitEmoji/06_😔.tgs": {
+      "sha256": "34e605021493f91a52d68f6f1816c421b8dc1f31aef0a21ea8a7312f1405575f",
+      "source": "tgs/RabbitEmoji/005.tgs"
+    },
+    "assets/packs6/RabbitEmoji/07_😘.tgs": {
+      "sha256": "a0af148ca24f3845a03cc16f63a027d45b1f2aac72ae2005176e386f2d8e85ef",
+      "source": "tgs/RabbitEmoji/006.tgs"
+    },
+    "assets/packs6/RabbitEmoji/08_😎.tgs": {
+      "sha256": "39eb99bb581dcbe76643294007a8bcacebec58d907c594c02a8aef63319ccfce",
+      "source": "tgs/RabbitEmoji/008.tgs"
+    },
+    "assets/packs6/RabbitEmoji/09_🥳.tgs": {
+      "sha256": "94778aa66b8263cac07adcb46eab73044634a069687b50e5b63b65a35428c8ae",
+      "source": "tgs/RabbitEmoji/009.tgs"
+    },
+    "assets/packs6/RabbitEmoji/10_😊.tgs": {
+      "sha256": "fa67c3bc14780dca3793afc16dfe35b061307b24fe6fc8ac0b5a939bd7fe1c79",
+      "source": "tgs/RabbitEmoji/010.tgs"
+    },
+    "assets/packs6/RabbitEmoji/11_😭.tgs": {
+      "sha256": "053f1d6b58637520821a27db990dc0b43e5cae4d1de567db8381a4ec57ccdb07",
+      "source": "tgs/RabbitEmoji/011.tgs"
+    },
+    "assets/packs6/RabbitEmoji/12_😵.tgs": {
+      "sha256": "5fec9e079fd130998c9738a12fef1249f881ceeb7e22b9bab0ec1a2257d324a2",
+      "source": "tgs/RabbitEmoji/012.tgs"
+    },
+    "assets/packs6/RabbitEmoji/13_🤪.tgs": {
+      "sha256": "8d1bd5fdb14ad3a88f21aad12ff3863293fbbda9a4ce053d40d367ef8a297683",
+      "source": "tgs/RabbitEmoji/013.tgs"
+    },
+    "assets/packs6/RabbitEmoji/14_😰.tgs": {
+      "sha256": "f5fa167ebf3934155c84e8dc4c86ec46f0f56fe1128c7b2db5fa1d64db501816",
+      "source": "tgs/RabbitEmoji/015.tgs"
+    },
+    "assets/packs6/RabbitEmoji/15_🫣.tgs": {
+      "sha256": "974be7275de89abfb6c4ab55dc9711153f4d7cdf7ca320a88f218b7521d8b91a",
+      "source": "tgs/RabbitEmoji/017.tgs"
+    },
+    "assets/packs6/RabbitEmoji/16_😋.tgs": {
+      "sha256": "50bc42933766c1e7fadc8ed7987bc6ae455ab7fbe44dcf4131ff60553702c1db",
+      "source": "tgs/RabbitEmoji/019.tgs"
+    },
+    "assets/packs6/UtyaDuck/01_😈.tgs": {
+      "sha256": "2e6249aa44ca0f40c4cc0be96cf96f2aa7222b6997c3deaa95394765436e3052",
+      "source": "tgs/UtyaDuck/009.tgs"
+    },
+    "assets/packs6/UtyaDuck/02_🤣.tgs": {
+      "sha256": "a34d668493927d74a2b2032a496f7e31f77d47c2e6f3a4e568933950d293e206",
+      "source": "tgs/UtyaDuck/001.tgs"
+    },
+    "assets/packs6/UtyaDuck/03_😃.tgs": {
+      "sha256": "5a5bb3f097f0864f7b3323068a2193a9cdb7826cc1878985d9934809d48bbd80",
+      "source": "tgs/UtyaDuck/002.tgs"
+    },
+    "assets/packs6/UtyaDuck/04_🤭.tgs": {
+      "sha256": "018f57fc1e5576f13b829d23ed7288a3a5c74efda4e3d45ad62c0472bcf5f89b",
+      "source": "tgs/UtyaDuck/003.tgs"
+    },
+    "assets/packs6/UtyaDuck/05_😱.tgs": {
+      "sha256": "393e0355a00041bb423ad18abad1abd90951fad85e49e9f079ca9714822fc567",
+      "source": "tgs/UtyaDuck/004.tgs"
+    },
+    "assets/packs6/UtyaDuck/06_😊.tgs": {
+      "sha256": "71119c9939e83479b6678c99494900a1f15a7af6c36a625edab43c1e06e059e0",
+      "source": "tgs/UtyaDuck/005.tgs"
+    },
+    "assets/packs6/UtyaDuck/07_😢.tgs": {
+      "sha256": "68a296ba26965440ca75d5c66bfc07385079250b8e7d4c104d365f11e8497e2a",
+      "source": "tgs/UtyaDuck/006.tgs"
+    },
+    "assets/packs6/UtyaDuck/08_😡.tgs": {
+      "sha256": "c2db0c5dcb72206d45dd143693fe91d548b681ab24160d05c109e32ba5ba4a1a",
+      "source": "tgs/UtyaDuck/008.tgs"
+    },
+    "assets/packs6/UtyaDuck/09_😎.tgs": {
+      "sha256": "b6a699de9a2aee0dbce927692a8cc62a78a1a5a96840b0bca7dbc15b67a67678",
+      "source": "tgs/UtyaDuck/010.tgs"
+    },
+    "assets/packs6/UtyaDuck/10_🙄.tgs": {
+      "sha256": "4bb8832792a64f08cd4345f504c380c6eaa1336dd2174fce7c7cee69262f94ff",
+      "source": "tgs/UtyaDuck/011.tgs"
+    },
+    "assets/packs6/UtyaDuck/11_🌈.tgs": {
+      "sha256": "4043e5b87dcd980ff19937d968191e20999dcb1b3416e14a9702c0e174baacd3",
+      "source": "tgs/UtyaDuck/012.tgs"
+    },
+    "assets/packs6/UtyaDuck/12_🔥.tgs": {
+      "sha256": "15726f52e07e1842169384623aca245c5f9c37ca2cf732e5c2bb732dc8b464b4",
+      "source": "tgs/UtyaDuck/014.tgs"
+    },
+    "assets/packs6/UtyaDuck/13_😭.tgs": {
+      "sha256": "d7cbd6340227a8f50b145cb380d9ecb8e7840184a6d3b17ff55ceb67b7c82bd2",
+      "source": "tgs/UtyaDuck/016.tgs"
+    },
+    "assets/packs6/UtyaDuck/14_🎁.tgs": {
+      "sha256": "6065ee3ce7cc90020a7e2e6d59987817389875ea6cae5fa6730856ad91910011",
+      "source": "tgs/UtyaDuck/018.tgs"
+    },
+    "assets/packs6/UtyaDuck/15_💀.tgs": {
+      "sha256": "57909fe2c47f0c5b6cdf4e2c7f1403c3661f53b05efe0c05892ad3d3abe53c0f",
+      "source": "tgs/UtyaDuck/020.tgs"
+    },
+    "assets/packs6/UtyaDuck/16_😘.tgs": {
+      "sha256": "9d4be86853ff0f212efb9d5e8ca61e3b999a6a281f0394765aa9155aba0f94ff",
+      "source": "tgs/UtyaDuck/024.tgs"
+    },
+    "assets/promo6/hearteyes.tgs": {
+      "sha256": "b0f85742d78f86f01bd0a440bc4c8ad3be2548294afa3ee13f7decd768af969d",
+      "source": "tgs/RabbitEmoji/007.tgs"
+    },
+    "assets/promo6/ninny.tgs": {
+      "sha256": "d647607b076ccd2f844e07b78c5b37cfcc1550c9b5e8b705304eb83ef28c5ffe",
+      "source": "tgs/FroggoInLove/004.tgs"
+    },
+    "assets/promo6/party.tgs": {
+      "sha256": "61e3eb407f3b2e9c479186d4f6f43d3f4cacbd5bf45e4da9395d349a3a561ad8",
+      "source": "tgs/DuckEmoji/026.tgs"
+    },
+    "assets/review8/gift.tgs": {
+      "sha256": "2e0c2e4063148c391e4a9f4f38457668956dd929ad6cba95cbbde9701d5ac389",
+      "source": "Gifts and Emoji/APPLE EMOJI/10) ОБЪЕКТЫ/138 ✅🎁 Wrapped Gift (@qqrlck)/🎁static.tgs"
+    },
+    "assets/review8/sparkles.tgs": {
+      "sha256": "0a433a3c4cfb59d7a5b78f49065c957cb9b045d7aa7e0cf401d54e9846c78a08",
+      "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/54 ✨ Sparkles (@pavlek)/✨.tgs"
+    },
+    "assets/telemoji/01_😀.tgs": {
+      "sha256": "761921586998ac383e334ed9efd4d797685b3b8206ee5b5be77531caac386a26",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/1 😀 Grinning Face (@pototsky_a)/😀.tgs"
+    },
+    "assets/telemoji/02_😃.tgs": {
+      "sha256": "e7fd8de1c7a3521dc659a67571551f84cfb932f2d08878091e56230a9f498fda",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/2 😃 Grinning Face with Big Eyes (@pototsky_a)/😃.tgs"
+    },
+    "assets/telemoji/03_😄.tgs": {
+      "sha256": "c5c83f6c201b4c6ce4a234fc11da89eced92d7a863267634f9315b81bb2f8868",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/3 😄 Grinning Face with Smiling Eyes (@pototsky_a)/😄.tgs"
+    },
+    "assets/telemoji/04_😁.tgs": {
+      "sha256": "e519cb8438b98583e832db2027a14dc533329d1df250ec9b71eb6b88761de4f5",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/4 😁 Beaming Face with Smiling Eyes (@visvoid)/😁.tgs"
+    },
+    "assets/telemoji/05_😆.tgs": {
+      "sha256": "44049dca1463314b5a7f7aab2c6e08cd86dc5b057aac32e6a03b0680d1645133",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/5 😆 Grinning Squinting Face (@pototsky_a)/😆.tgs"
+    },
+    "assets/telemoji/06_🥹.tgs": {
+      "sha256": "a7cb38e2ad3a189aa4b3d125bd7ac23096569d76d3fc0c47103c41a623661423",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/6 🥹 Face Holding Back Tears (@pototsky_a)/🥹.tgs"
+    },
+    "assets/telemoji/07_😅.tgs": {
+      "sha256": "0daf3614f5aadce90808e4c693b4094be9816122d7144f84986dd87de9bd9aa1",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/7 😅 Grinning Face with Sweat (@pototsky_a) /😅.tgs"
+    },
+    "assets/telemoji/08_😂.tgs": {
+      "sha256": "098e50dfc55eaccd259355f57d8c285d158298e219ac156fc1d41bc8cfae21ab",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/8 😂 Face with Tears of Joy (@DolkaSan)/😂.tgs"
+    },
+    "assets/telemoji/09_🤣.tgs": {
+      "sha256": "f67dc31cf4254f87932de618bdb655b93292dc6a0605c8b1c8c94263ebfcb124",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/9 🤣 Rolling on the Floor Laughing (@pototsky_a)/🤣.tgs"
+    },
+    "assets/telemoji/10_🥲.tgs": {
+      "sha256": "1b0d3b4ac6816272b793a0c7f17aa0bd372415d0cd5ef0e2709e93075a6aabc7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/10 🥲 Smiling Face with Tear (@DolkaSan)/🥲.tgs"
+    },
+    "assets/telemoji/11_☺️.tgs": {
+      "sha256": "f83c6f9b3a0592d714b00f3e268c414dc264a4a4bb0115de577b45ebc1fc045f",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/11 ☺️ Smiling Face (@pototsky_a)/☺️.tgs"
+    },
+    "assets/telemoji/12_😊.tgs": {
+      "sha256": "2cca11f6d4e59998dd2ee43c5ec43ae3fe7ed8373159f5392446efad2e544af7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/12 😊 Smiling Face with Smiling Eyes (@DolkaSan)/😊.tgs"
+    },
+    "assets/telemoji/13_😇.tgs": {
+      "sha256": "65c7e0f016bce4a4c469c353ed1bffc27914a702801d17ad81bf37cc900e3809",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/13 😇 Smiling Face with Halo (@DolkaSan)/😇.tgs"
+    },
+    "assets/telemoji/14_🙂.tgs": {
+      "sha256": "3d7fb3e4bdda6cc10668040536cf6b32e6b2b74e5c069cfbf33efe574a43245e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/14 🙂 Slightly Smiling Face (@pototsky_a)/🙂.tgs"
+    },
+    "assets/telemoji/15_🙃.tgs": {
+      "sha256": "fb842994a9c3b4676d504158e7d5669cf94a5bf4148506d24ff0711627b48b6a",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/15 🙃 Upside-Down Face (@pototsky_a)/🙃.tgs"
+    },
+    "assets/telemoji/16_😉.tgs": {
+      "sha256": "795415035c79e3de4390dd65a10ad55e321977f5d2045bf7936e4737e2d54bef",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/16 😉 Winking Face (@DolkaSan)/😉.tgs"
+    },
+    "assets/telemoji/17_😌.tgs": {
+      "sha256": "192b3e2dc865104d5134937a75bde124208af4b84ddf5328996d52f1f98e6a8a",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/17 😌 Relieved Face (@pototsky_a)/😌.tgs"
+    },
+    "assets/telemoji/18_😍.tgs": {
+      "sha256": "85431aa4f0024353591773d8dd05bb6c8f76d88c99245e91d778515cc473809b",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/18 😍 Smiling Face with Heart-Eyes (@visvoid)/😍.tgs"
+    },
+    "assets/telemoji/19_🥰.tgs": {
+      "sha256": "9ef916330dff5b2ac6a72d32c58e32489f6c3e3b7b97ed75d5a0a2dfc172c04b",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/19 🥰 Smiling Face with Hearts (@visvoid)/🥰.tgs"
+    },
+    "assets/telemoji/20_😘.tgs": {
+      "sha256": "dbfc924f111c3ec88739c5cf139933c500afff26b9e89adf2f61c12f608c7d7e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/20 😘 Face Blowing a Kiss (@visvoid)/😘.tgs"
+    },
+    "assets/telemoji/21_😗.tgs": {
+      "sha256": "0eb36ca89557dfdd7e90c616d62c648f3d19e841a2809c53d28890bb5acd35a5",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/21 😗 Kissing Face (@DolkaSan)/😗.tgs"
+    },
+    "assets/telemoji/22_😙.tgs": {
+      "sha256": "f6129fd373b6ae8af5fb0fc5aa7830aea9d56819e1a263bf3298edd41e1200ee",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/22 😙 Kissing Face with Smiling Eyes (@DolkaSan)/😙.tgs"
+    },
+    "assets/telemoji/23_😚.tgs": {
+      "sha256": "8edf4422c8cf9fccfbd698a0798d74e54615bea5330e903d0d6c92d70d52aac2",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/23 😚 Kissing Face with Closed Eyes (@pototsky_a)/😚.tgs"
+    },
+    "assets/telemoji/24_😋.tgs": {
+      "sha256": "bc141a513dcf15c0d64b29cbd1c8cefd151783c612f50713bfa653c67f461ab4",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/24 😋 Face Savoring Food (@DolkaSan)/😋.tgs"
+    },
+    "assets/telemoji/25_😛.tgs": {
+      "sha256": "e7605c9ae466ede04150c074d33e9bea5381360be0a87a87ac127325fc6ff567",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/25 😛 Face with Tongue (@DolkaSan)/😛.tgs"
+    },
+    "assets/telemoji/26_😝.tgs": {
+      "sha256": "9ed0178b0c8f1e1cbad0c0eaad9c26c9e8d9988bf7a4d2d7781c16e773d6cc63",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/26 😝 Squinting Face with Tongue (@DolkaSan)/😝.tgs"
+    },
+    "assets/telemoji/27_😜.tgs": {
+      "sha256": "7d4c98c1dfe0b8fab47c94b708780d168c8a0e1605d74e645ba58c5957620c07",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/27 😜 Winking Face with Tongue (@DolkaSan)/😜.tgs"
+    },
+    "assets/telemoji/28_🤪.tgs": {
+      "sha256": "1e66a11ede95ebc6fb1b11d0f9930a3d0b367a3ac12b1383601e71feea42f8c6",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/28 🤪 Zany Face (@DolkaSan)/🤪.tgs"
+    },
+    "assets/telemoji/29_🤨.tgs": {
+      "sha256": "f2a02dd89f1f55ec06c2510921bba3bcdbc324325376ad6b9ae3bdc34b727853",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/29 🤨 Face with Raised Eyebrow (@volgaglo)/🤨.tgs"
+    },
+    "assets/telemoji/30_🧐.tgs": {
+      "sha256": "f8a5ec37dd7c6b229bd270d7e9d0f69b5c1fafe1efe52346754c2f54bbe475c1",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/30 🧐 Face with Monocle (@visvoid)/🧐.tgs"
+    },
+    "assets/telemoji/31_🤓.tgs": {
+      "sha256": "b73dc97501dd84176886213887bbfbf2e49611427557db4c3acc0ad80b29bc72",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/31 🤓 Nerd Face (@DolkaSan)/🤓.tgs"
+    },
+    "assets/telemoji/32_😎.tgs": {
+      "sha256": "05e8acdb82ddf3cb157c53aa3f81f04a75f6c5f0f7d19ad9abe47685791c0d73",
+      "source": "tgs/DuckEmoji/024.tgs"
+    },
+    "assets/telemoji/33_🥸.tgs": {
+      "sha256": "1d11f526cca29487420cba64f25e43c1623505374411ffb16a8c90f70d2809a7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/33 🥸 Disguised Face (@DolkaSan)/🥸.tgs"
+    },
+    "assets/telemoji/34_🤩.tgs": {
+      "sha256": "8e913e7806e88d261cfc70e3dddbd48cd7e0add9b35636ed026252b224d2289e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/34 🤩 Star-Struck (@pototsky_a)/🤩.tgs"
+    },
+    "assets/telemoji/35_🥳.tgs": {
+      "sha256": "d869498e66ede2107118918f8c01e26bf5c7f4e8b3b47bc066df6e58139ae7bd",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/35 🥳 Partying Face (@visvoid)/🥳.tgs"
+    },
+    "assets/telemoji/36_😏.tgs": {
+      "sha256": "306b1ec24b8ab61263e91870343f63a4818295e9819673c27fb841b28e2ee7b5",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/36 😏 Smirking Face (@DolkaSan)/😏.tgs"
+    },
+    "assets/telemoji/37_😒.tgs": {
+      "sha256": "94f566f6bf59af5e96d203f7a82c05faba2879e8b847fc29bad8bfd62748577d",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/37 😒 Unamused Face (@visvoid)/😒.tgs"
+    },
+    "assets/telemoji/38_😞.tgs": {
+      "sha256": "fa3d15672f2c86791ac48c4ac8b86db5319e0a8eaad8385b382bc1d518e7f925",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/38 😞 Disappointed Face (@pototsky_a)/😞.tgs"
+    },
+    "assets/telemoji/39_😔.tgs": {
+      "sha256": "a3ddbd2eff5809c863ec51dc681e9a44d1dc410ff8cda5cdf2b911b959b9f671",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/39 😔 Pensive Face (@visvoid)/😔.tgs"
+    },
+    "assets/telemoji/40_😟.tgs": {
+      "sha256": "eb62d47a8f4bf08ed64635f4779b0082dc85889bca5224ef2f9bbe0bd54290d8",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/40 😟 Worried Face (@pototsky_a)/😟.tgs"
+    },
+    "assets/telemoji/41_😕.tgs": {
+      "sha256": "131d4ce06279b4545e590211117245aaef0d3bf3e19971c2137befb8a7df111e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/41 😕 Confused Face (@pototsky_a)/😕.tgs"
+    },
+    "assets/telemoji/42_🙁.tgs": {
+      "sha256": "37932dacfc82056cfd73db32106e25b22faf5783df3c7fb98587e2d30d6d15fc",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/42 🙁 Slightly Frowning Face (@DolkaSan)/🙁.tgs"
+    },
+    "assets/telemoji/43_☹️.tgs": {
+      "sha256": "b56ad6135891e36bb347f10ecf56e8f862af552c55624c03ea83f09d28843e72",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/43 ☹️ Frowning Face (@pototsky_a)/☹️.tgs"
+    },
+    "assets/telemoji/44_😣.tgs": {
+      "sha256": "2604f86796e56f55aa4f9338591c35e151bb04a15183c95d037cd81fb47aa34e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/44 😣 Persevering Face (@azpekt)/😣.tgs"
+    },
+    "assets/telemoji/45_😖.tgs": {
+      "sha256": "923a2c44bc7304a8ac77341eba61d1abcd5123246e2c8552a7add7f1df8e738a",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/45 😖 Confounded Face (@pototsky_a)/😖.tgs"
+    },
+    "assets/telemoji/46_😫.tgs": {
+      "sha256": "50fe3b1676656b4d7164b7b1c9784490cd9dd12096c3c808ecab40c8d667ef52",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/46 😫 Tired Face (@pototsky_a)/😫.tgs"
+    },
+    "assets/telemoji/47_😩.tgs": {
+      "sha256": "1b10fb86859fd97417887fafd70e4fb1424270403203ec107751f87acf5835a5",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/47 😩 Weary Face (@pototsky_a)/😩.tgs"
+    },
+    "assets/telemoji/48_🥺.tgs": {
+      "sha256": "3a4150a77f9027e36e0f021fa49eea4e9dee4899b4063737a31730d794a0938f",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/48 🥺 Pleading Face (@DolkaSan)/🥺.tgs"
+    },
+    "assets/telemoji/49_😢.tgs": {
+      "sha256": "165628a6f5d9380601d4459c4f7f2ba83d990b5b708303ed2f525c75e5684b38",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/49 😢 Crying Face (@visvoid)/😢.tgs"
+    },
+    "assets/telemoji/50_😭.tgs": {
+      "sha256": "0797f252bb5446d1946748aefe8331ae357ccf8e742a45aa38f856b2a8a9b4be",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/50 😭 Loudly Crying Face (@visvoid)/😭.tgs"
+    },
+    "assets/telemoji/51_😤.tgs": {
+      "sha256": "516975a8665c668abcae0e06d5a81eb3d3f7ce94c37bbea44482eece9eb262c7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/51 😤 Face with Steam From Nose (@DolkaSan)/😤.tgs"
+    },
+    "assets/telemoji/52_😠.tgs": {
+      "sha256": "61cb374e90448cfd20fca93f6c68209f638a9dbd5970f452db8491c0a33dfc40",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/52 😠 Angry Face (@nzh_cg)/😠.tgs"
+    },
+    "assets/telemoji/53_😡.tgs": {
+      "sha256": "b15e21a48ac70f0d64af251ba3a1be31254de35cc985ed6addc501d0e6b284e1",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/53 😡 Enraged Face (@visvoid)/😡.tgs"
+    },
+    "assets/telemoji/54_🤬.tgs": {
+      "sha256": "dab9ef85eb94bd2c0154c3e66ed1abe4d7f7c52db9077772748099c9ce3b0053",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/54 🤬 Face with Symbols on Mouth (@DolkaSan)/🤬.tgs"
+    },
+    "assets/telemoji/55_🤯.tgs": {
+      "sha256": "4ea44fdcea337f089099b24c9af8e09a03105e48b65b4e2c570d17ccc94a53cd",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/55 🤯 Exploding Head (@DolkaSan)/🤯.tgs"
+    },
+    "assets/telemoji/56_😳.tgs": {
+      "sha256": "6390445efb5567725def9c49fbfecaaff684831d5134b96ff0ebf7f422ab3a73",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/56 😳 Flushed Face (@visvoid)/😳.tgs"
+    },
+    "assets/telemoji/57_🥵.tgs": {
+      "sha256": "746d9512d7b5fc53841a17aa0d8b5742e078b8fa5699c61f7cddd22305849ca7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/57 🥵 Hot Face (@DolkaSan)/🥵.tgs"
+    },
+    "assets/telemoji/58_🥶.tgs": {
+      "sha256": "0bd588f57e9675bef8a3687b9b51725de14f1b79e09cee10a9dd9ac06413abe1",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/58 🥶 Cold Face (@DolkaSan)/🥶.tgs"
+    },
+    "assets/telemoji/59_😶‍🌫️.tgs": {
+      "sha256": "b17e739026fce2fb214f0b320f2bf7f7533f1f610252b96bd2241c8b6ccfcbe3",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/59 😶‍🌫️ Face in Clouds (@Aleks_Shy)/😶‍🌫️.tgs"
+    },
+    "assets/telemoji/60_😱.tgs": {
+      "sha256": "c5a5d7fa931843653ab2b097907b82648275a9bf1d30d08550beeb89dc46c2ce",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/60 😱 Scream(@DolkaSan)/😱.tgs"
+    },
+    "assets/telemoji/61_😨.tgs": {
+      "sha256": "01fd9a011f651f5875e0e7ab955d2962cb0981646d58b6c1dded946ca11ebd10",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/61 😨 Fearful Face (@visvoid)/😨.tgs"
+    },
+    "assets/telemoji/62_😰.tgs": {
+      "sha256": "00e2193e99acdb8f92bb3c6607463dcbf3faea51a4bbb124c325043527f86666",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/62 😰 Anxious Face with Sweat (@DolkaSan)/😰.tgs"
+    },
+    "assets/telemoji/63_😥.tgs": {
+      "sha256": "a9abb60a203f3bccc037e6dbca3750e67a5239830fb46aeeee8085deba57ff30",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/63 😥 Sad but Relieved Face (@nzh_cg)/😥.tgs"
+    },
+    "assets/telemoji/64_😓.tgs": {
+      "sha256": "d58ae87c2c6135e9043d9f85fda9f9e672760a0d63f3aaaf2881e208dc9d3bf3",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/64 😓 Downcast Face with Sweat (@DolkaSan)/😓.tgs"
+    },
+    "assets/telemoji/65_🤗.tgs": {
+      "sha256": "9f1cf09f8bbd88f4c7ee8680192dc2f75d34f0a8a9548950cf7f79970283ebfd",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/65 🤗 Smiling Face with Open Hands (@DolkaSan)/🤗.tgs"
+    },
+    "assets/telemoji/66_🤔.tgs": {
+      "sha256": "3b3fb4637da0726016f2b397da3409094b514df6d8121388fbe472911b889750",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/66 🤔 Thinking Face (@pototsky_a)/🤔.tgs"
+    },
+    "assets/telemoji/67_🫣.tgs": {
+      "sha256": "5631dcc84d092893ea176695747f68c3b6d287f11c7cf306e0b0533511faf80c",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/67 🫣 Face with Peeking Eyeballs (@DolkaSan)/🫣.tgs"
+    },
+    "assets/telemoji/68_🤭.tgs": {
+      "sha256": "b8d435cc2e8d50bf77836a46391f2397fa0db8b8022a54d229bf1436d5fc8f63",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/68 🤭 Face with Hand Over Mouth (@Qiony)/🤭.tgs"
+    },
+    "assets/telemoji/69_🫢.tgs": {
+      "sha256": "ef5b7181530a6338c7c8ba2199a5285cbc0bf0a9122ee716ca8e85da8dc7241d",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/69 🫢 Face with Hand Over Mouth (@pototsky_a)/🫢.tgs"
+    },
+    "assets/telemoji/70_🫡.tgs": {
+      "sha256": "d98e1123205523b822485644275ee9085ca78d25de11e45c75ec205b82cfabbe",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/70 🫡 Saluting Face (@Aleks_Shy)/🫡.tgs"
+    },
+    "assets/telemoji/71_🤫.tgs": {
+      "sha256": "9e41603c81377451022888008c273ef25fc9119c1c43d1e7e0340cdd0430b42e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/71 🤫 Shushing Face  (@pototsky_a)/🤫.tgs"
+    },
+    "assets/telemoji/72_🫠.tgs": {
+      "sha256": "5656c3cfc1d4954d6c68f72ed6956977c4b1a0c0f1b662505f759d4e6e43646c",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/72 🫠 Melting Face (@Qiony)/🫠.tgs"
+    },
+    "assets/telemoji/73_🤥.tgs": {
+      "sha256": "a976ebf9129c5d6a337ba8cc3011c28a2ce3f15520c020f05d58dd8b23eee977",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/73 🤥 Lying Face (@DolkaSan)/🤥.tgs"
+    },
+    "assets/telemoji/74_😶.tgs": {
+      "sha256": "e78fc4ab8b28f29029aad94c294d46d0832cd62014e30b92d70e281a48bfde1a",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/74 😶 Face Without Mouth (@DolkaSan)/😶.tgs"
+    },
+    "assets/telemoji/75_🫥.tgs": {
+      "sha256": "5d7d39a99e93aa8b31a401bd8d01bd894d1dfd0efeded53486b01634ddfab9d7",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/75 🫥 Dotted Line Face (@Qiony)/🫥.tgs"
+    },
+    "assets/telemoji/76_😐.tgs": {
+      "sha256": "5184199b2ae577967032a9203a78b6ea9c66caac2f64252702734ce394e5e87c",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/76 😐 Neutral Face (@visvoid)/😐.tgs"
+    },
+    "assets/telemoji/77_🫤.tgs": {
+      "sha256": "f45d9f877fe46e4944f33ba272e066b002ba1d592a30405daab071c14bb30d6c",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/77 🫤 Face with Diagonal Mouth (@pototsky_a)/🫤.tgs"
+    },
+    "assets/telemoji/78_😑.tgs": {
+      "sha256": "79375e336022016203193ac92e7bba791baf92cd7a1d319dbc0caa43e6e85fdf",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/78 😑 Expressionless Face (@DolkaSan)/😑.tgs"
+    },
+    "assets/telemoji/79_🫨.tgs": {
+      "sha256": "15d5f1d450932b099c8ab1db57d23ea58b4f5bc7374f93e9e1af7fad6361831e",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/78.1 🫨 Shaking Face (@DolkaSan)/🫨.tgs"
+    },
+    "assets/telemoji/80_😬.tgs": {
+      "sha256": "b680913c2f0c2e88577ae99768a82ff7ce8e224d475d99bb89bb17208bd30191",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/79 😬 Grimacing Face (@DolkaSan)/😬.tgs"
+    }
+  }
+}

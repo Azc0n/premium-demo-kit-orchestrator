@@ -1,0 +1,5 @@
+-r ../../studio/requirements.txt
+av==13.1.0
+protobuf==5.29.6
+grpcio==1.68.1
+grpcio-tools==1.68.1

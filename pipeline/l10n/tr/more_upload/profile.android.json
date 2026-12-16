@@ -1,0 +1,187 @@
+{
+  "appLanguage": "tr",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "customEmoji": {
+    "party": "assets/party.tgs",
+    "starstruck": "assets/starstruck.tgs"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "premium": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Arthur",
+      "username": "arthur",
+      "avatarPath": "assets/arthur.jpg",
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Mario",
+      "username": "mario",
+      "avatarPath": "assets/mario.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NYC Trip",
+      "emoji": "🗽",
+      "memberCount": 4,
+      "members": [
+        "Alicia",
+        "Arthur",
+        "Mario"
+      ],
+      "messages": [
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Seyahatten döndüm! 🗽"
+        },
+        {
+          "from": "Arthur",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Köprüyü gece videoya çeken oldu mu?"
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Ben çektim, şimdi gönderiyorum"
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "New York’a gittim ve bolca stok görüntü çektim",
+          "media": {
+            "type": "video",
+            "path": "assets/nyc-drone.mp4",
+            "thumbnailPath": "assets/nyc-drone-thumb.jpg",
+            "duration": 14,
+            "width": 640,
+            "height": 400,
+            "size": 4194304000,
+            "download": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0.369
+                ],
+                [
+                  9.8,
+                  0.97
+                ],
+                [
+                  120,
+                  0.97
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "from": "Arthur",
+          "time": "10:30 PM",
+          "read": true,
+          "replyTo": 4,
+          "text": "4 GB mı?"
+        },
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/whale.tgs",
+            "emoji": "🐳"
+          }
+        },
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "replyTo": 5,
+          "text": "Büyük şehir, daha büyük dosyalar [🤩](tg://emoji?name=starstruck)"
+        }
+      ]
+    }
+  ],
+  "moreUpload": {
+    "draft": "İşte 4 GB kurgu ön ayarı,\nbir sonraki videon için\nişini çok kolaylaştırır [🎉](tg://emoji?name=party)",
+    "singleTapSends": true,
+    "recentFiles": [
+      {
+        "name": "Presets.zip",
+        "size": 4193255424,
+        "ageMinutes": 3
+      },
+      {
+        "name": "Budget2022.doc",
+        "size": 15360,
+        "ageMinutes": 90
+      },
+      {
+        "name": "Contest.zip",
+        "size": 66060288,
+        "ageMinutes": 300
+      },
+      {
+        "name": "Telegram.apk",
+        "size": 67528294,
+        "ageMinutes": 900
+      },
+      {
+        "name": "DataClustering.zip",
+        "size": 540016640,
+        "ageMinutes": 2000
+      }
+    ]
+  },
+  "script": "script.json",
+  "chatThanos": false,
+  "languageFile": "lang.xml"
+}

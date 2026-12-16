@@ -1,0 +1,85 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "duration": 6.75,
+  "theme": "light",
+  "language": "fa",
+  "_take": "Android take A (profile.android.json). Clip time = script time; times from the storyboard's Android table.",
+  "_needs": [
+    "PromoDemoScript.open('settings') waits for ProfileActivity (PromoDemoScript.java:703); the 13.2 Settings tab is SettingsActivity → accept it or start.screen settings times out",
+    "PromoDemoTargets.same() exact match (:682-688): the Messages row title is 'Messages  ★' (PrivacySettingsActivity addPremiumStar) → ignore a trailing ★ so settings.row:@PrivacyMessages resolves",
+    "the privacy responder (plan §2.2) so the other Privacy rows do not shimmer",
+    "drag distance 420 dp is an estimate: replace from the first logGeometry (row 'Messages' centre to y≈404 dp)"
+  ],
+  "start": {
+    "screen": "settings",
+    "scroll": "top"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "notes": [
+    "Skeptic-corrected: one script per take and platform (no runner switches accounts inside a script; the Android parser ignores per-beat 'android' overrides). Post effects (rings, lift, flips) are NOT beats: an unknown effect name fails an Android take (PromoDemoEffects registry: dimHighlight only)."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 1.717,
+      "action": "tap",
+      "target": "settings.row:@SettingsPrivacySecurity",
+      "note": "ripple frame 103, push 112 (1.867 s); row text 'Privacy & Security'"
+    },
+    {
+      "t": 2.583,
+      "action": "drag",
+      "from": "201,700",
+      "to": "201,280",
+      "duration": 1.35,
+      "easing": "emphasizedDecelerate",
+      "hidden": true,
+      "note": "frames 155-236"
+    },
+    {
+      "t": 3.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "lift"
+      },
+      "note": "post lift 3.600-4.267 (frames 216-256); needs a row-rect log"
+    },
+    {
+      "t": 4.283,
+      "action": "tap",
+      "target": "settings.row:@PrivacyMessages",
+      "note": "push 261 (4.350 s)"
+    },
+    {
+      "t": 4.5,
+      "action": "wait",
+      "until": 5.683
+    },
+    {
+      "t": 6.017,
+      "action": "tap",
+      "target": "settings.row:@PrivacyMessagesContactsAndPremium",
+      "note": "radio 6.07-6.17 s, 'Save' activates ≈6.1 s"
+    },
+    {
+      "t": 6.1,
+      "action": "wait",
+      "until": 6.75
+    },
+    {
+      "t": 7.25,
+      "action": "end"
+    }
+  ]
+}

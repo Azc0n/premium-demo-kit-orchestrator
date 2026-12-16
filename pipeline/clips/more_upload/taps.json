@@ -1,0 +1,9 @@
+{
+  "_comment": "Tap rings for pipeline/tools/finish_clip.py. 't' = clip seconds of the frame in which the app first reacts; x,y in pt of the full 402x874 iPhone 18 Pro screen (region BOTTOM: the kept window is y 271..874). ALL COORDINATES ARE ESTIMATES from the current iOS 13.2 layout (glass composer: 44 pt paperclip capsule 16 pt from the left edge, bottom-aligned with the field's last line above the 34 pt home indicator; attachment sheet capped at y = 271 (M12) with a 56 pt header, 44 pt rows 'Select from Gallery' / 'Select from Files', a 40 pt section header, 52 pt file rows; glass tab bar 62 pt tall sitting 8 pt above the home indicator, 7 tabs for a group so 'File' is the 2nd). Replace with the autopilot log's live positions after the first take. The old clips had no indicator; the remake requirement adds one ring per touch.",
+  "screen_width_pt": 402,
+  "taps": [
+    { "t": 2.0,   "x": 36,  "y": 810, "kind": "tap", "_note": "paperclip (attachment button) at the composer's bottom-left; the 3-line draft makes the field ~80 pt tall" },
+    { "t": 2.95,  "x": 99,  "y": 801, "kind": "tap", "_note": "'File' = 2nd glass tab (tab bar y ~770..832; with 7 tabs of ~51 pt the 2nd centre is ~99 pt; with a scrolling 72 pt bar it is ~130 pt — take the logged value)" },
+    { "t": 4.467, "x": 201, "y": 481, "kind": "tap", "_note": "Presets.zip row centre: sheet top 271 + header 56 + 2x44 rows + 40 section header + 26 = 481 (if 'Scan Document' shows on the simulator add 44 -> 525)" }
+  ]
+}

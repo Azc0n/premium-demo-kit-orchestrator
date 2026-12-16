@@ -1,0 +1,197 @@
+{
+  "firstName": "Monika",
+  "lastName": "Lockwood",
+  "phone": "14155550199",
+  "username": "monika",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "customEmoji": {
+    "_comment": "Animated Emoji set on disk (TGS 512x512). Patterns are drawn as tinted silhouettes, so any simple shape works; boar/crocodile stand-ins (pig/frog) until the user supplies the originals (plan.md §4).",
+    "nerd": "../infinite_reactions/assets/emoji/apple-nerd.tgs",
+    "fox": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-234.tgs",
+    "owl": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs",
+    "wave": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs",
+    "pattern-boar": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-243.tgs",
+    "pattern-pumpkin": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-117.tgs",
+    "pattern-croc": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs",
+    "pattern-heart": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-648.tgs",
+    "pattern-coffee": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-454.tgs",
+    "pattern-ghost": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-111.tgs",
+    "pattern-cat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-324.tgs",
+    "profile-whale": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-292.tgs",
+    "profile-palette": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-495.tgs",
+    "profile-cap": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-222.tgs",
+    "profile-star": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-387.tgs",
+    "profile-bat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-260.tgs",
+    "profile-koala": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-239.tgs",
+    "profile-balloon": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-609.tgs"
+  },
+  "reportDemo": {
+    "_comment": "Reaction icons for the pills on Sarah's message (OfflineDemoReportProfile: 'channel' is optional; seeded unconditionally). reactionPack = the folder of per-emoji packs; bare emoji are resolved from it by role (appear/select/MINI). The earlier per-file paths (fire.tgs, star-struck.tgs) did not exist.",
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "🔥",
+      "🤩"
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "lastName": "Fox",
+      "username": "sarahfox1995",
+      "avatarPath": "assets/av/sarah-portrait.jpg",
+      "premium": true,
+      "isOnline": true,
+      "bio": "Artist from London.",
+      "emojiStatus": "wave",
+      "profileColor": 5,
+      "profileBackgroundEmoji": "profile-whale",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "11:02 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:03 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:04 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-3.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:05 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-4.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:06 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-5.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:07 AM",
+          "media": {
+            "type": "photo",
+            "path": "assets/photos/art-6.jpg"
+          }
+        }
+      ],
+      "nameColor": 1,
+      "backgroundEmoji": "pattern-boar",
+      "phone": ""
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Copper",
+      "username": "martin",
+      "avatarPath": "assets/av/martin-portrait.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 3
+    },
+    {
+      "firstName": "Diana",
+      "username": "diana",
+      "avatarPath": "assets/av/diana-portrait.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 3
+    }
+  ],
+  "groups": [
+    {
+      "title": "Dragon Tales",
+      "avatarPath": "assets/av/dragon-neon.jpg",
+      "memberCount": 127,
+      "onlineCount": 42,
+      "members": [
+        "Martin",
+        "Sarah",
+        "Diana"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Martin",
+          "time": "12:39:05 PM",
+          "text": "Playing DND next week [🤓](tg://emoji?name=nerd)"
+        },
+        {
+          "incoming": false,
+          "time": "12:39:13 PM",
+          "text": "I decided to be a Tiefling"
+        },
+        {
+          "incoming": false,
+          "time": "12:39:21 PM",
+          "text": "Any character art ideas?"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39:29 PM",
+          "replyTo": 2,
+          "text": "Check this site for character creation. Sample tags below [🦊](tg://emoji?name=fox)",
+          "reactions": [
+            {
+              "emoji": "🔥",
+              "count": 8
+            },
+            {
+              "emoji": "🤩",
+              "count": 5
+            }
+          ],
+          "media": {
+            "type": "webpage",
+            "url": "https://herocreator.example/wizard-tiefling",
+            "displayUrl": "herocreator.example",
+            "siteName": "Hero Creator",
+            "title": "Wizard Tiefling",
+            "description": "Bold Line Art, Vibrant Colors, Intricate Panel Layouts, Tiefling, Green Cape, Leather Armour…",
+            "imagePath": "assets/photos/tiefling-avatar.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "from": "Diana",
+          "time": "12:42:17 PM",
+          "text": "Wow, I love it! [🦉](tg://emoji?name=owl)"
+        }
+      ],
+      "wallpaper": {
+        "colors": [
+          "#CDDDA8",
+          "#94C48A",
+          "#BDD58C",
+          "#7FBD9B"
+        ],
+        "intensity": 39,
+        "rotation": 0
+      }
+    }
+  ],
+  "fullPeerColors": true
+}

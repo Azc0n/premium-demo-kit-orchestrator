@@ -1,0 +1,89 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "duration": 16.0,
+  "theme": "light",
+  "language": "en",
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 730,
+  "start": {
+    "screen": "profile",
+    "peer": "Alicia"
+  },
+  "beats": [
+    {
+      "t": 0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "hidden": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.14,
+      "action": "tap",
+      "target": "profile.subtitleBadge",
+      "touch": false,
+      "note": "when? (old ring f548); the product would push the Premium screen"
+    },
+    {
+      "t": 9.41,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "time": "9:41",
+        "dustSpeed": 2.05
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.34,
+      "action": "tap",
+      "target": "profile.action:Message",
+      "note": "old f678"
+    },
+    {
+      "t": 12.56,
+      "action": "press",
+      "target": "chat.message:Need our lecture notes?",
+      "hold": 0.46
+    },
+    {
+      "t": 14.96,
+      "action": "tap",
+      "x": 78,
+      "y": 440
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.4,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60,
+  "menuBottom": 612,
+  "stillBackground": true
+}

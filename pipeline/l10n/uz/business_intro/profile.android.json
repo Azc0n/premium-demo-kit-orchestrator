@@ -1,0 +1,147 @@
+{
+  "appLanguage": "uz",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "dialogOrder": [
+    "Emma Torreaux",
+    "Roberto"
+  ],
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Hamyonbop vintaj uslublar",
+        "text": "Onlayn va Bruklindagi doʻkonimizda vintaj dizaynerlik kiyimlarini sotib olamiz va sotamiz.",
+        "stickerPath": "assets/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#89FBDB",
+          "#98A3EC",
+          "#99EAFF",
+          "#B4B3FD"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": []
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Yetkazib beramiz!",
+        "text": "2023-yilda “Londonning eng yaxshisi” deb topilgan maxsus pitsalarimiz yetkazib berish va olib ketish uchun mavjud.",
+        "stickerPath": "assets/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#EDE271",
+          "#EAA967",
+          "#EFBDA9",
+          "#F7F09A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "pinched"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Kompyuter va telefon taʼmirlash",
+        "text": "Singan, qora yoki koʻk ekran — hammasini hamyonbop narxda tuzatamiz!",
+        "stickerPath": "assets/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#A6D2AC",
+          "#D6E198",
+          "#84C8BC",
+          "#C0DF8A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "messages": [],
+      "emojiStatus": "wrench"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Juma kungi rejamiz oʻz kuchidami?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Suratlarni yubordim 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "statusBarIcons": "dark",
+  "languageFile": "lang.xml"
+}

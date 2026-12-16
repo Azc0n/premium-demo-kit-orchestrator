@@ -1,0 +1,678 @@
+{
+  "_comment": "saved_tags remake, iOS offline demo profile (schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift). Launch: --wallet-demo --demo-profile <this file> --demo-saved-tags-script script.json (hook to be built). Start = chat list (Saved Messages, NY24 Party, Sarah, Jessica, Foodie Friends, David, Mark); Saved Messages holds 8 visible messages + 25 hidden older ones that give the chip counts (⭐9 🎓9 🔑9 💼8 ✅7→8 ✍️7 ⏰6 🛍️5 📚5 ✈️4 💡3 💸2 …). Paths are relative to this file; avatars/ and photos/ listed in plan.md §4 must be supplied or copied (placeholders named in _placeholders). Record before 21:41 local (newest message 9:41:30 PM).",
+  "_stage2": [
+    "2026-11-15, DECISIONS 51 (iOS half): two changes, both for the Travel result.",
+    "Rwanda Awaits: nameColor 1 (orange) — the author line the app now draws over the photo (script command savedTagsDemo) in the old clip's orange; without it the app derives cyan from the peer id.",
+    "Rwanda photo: assets/review/rwanda.jpg = the same stand-in cropped to 1000x960 (x 120..1120). The post is the newest Travel message, pinned to the list's bottom; with the 4:3 picture plus the author line it is ~372 pt tall, so the hotel booking above it shows its tag row and time under the strip (row 51). At 300x288 pt the post is ~434 pt: its top lands 8 pt under the strip, the date pill and the hotel booking go behind the glass, as the old clip (whose photo was ~1.03:1; the requested final photo is ~1:1, JPEG >= 1280x1240). Retune: each 10 px of crop width is ~2.9 pt of post height (see BRIEF.md)."
+  ],
+  "_needs": [
+    "message.tags: [emoji…] -> ReactionsMessageAttribute(isTags: true, reactions: [.custom(customEmojiIds[emoji])], count 1, chosenOrder i). The seeder writes isTags: false today (OfflineDemoAccount.swift:875-877), so no customTags, no counts, no tag-search icon. ~30 lines",
+    "tagTitles: {emoji: title} -> _internal_setSavedMessageTags(transaction, SavedMessageTags(hash: 0, tags: [Tag(reaction: .custom(id), title, count)])) in commit(). Titles Goals/Passwords/Study/Travel (12-char limit in the app). ~20 lines",
+    "message.forwardedFrom: name -> StoreMessageForwardInfo(authorId: peer, sourceId: nil, sourceMessageId: nil, date: timestamp, authorSignature: nil, psaType: nil, flags: []) on an OUTGOING-flagged message (authorId self, as production): in Saved Messages the bubble takes the avatar/name from forwardInfo.author and is effectively incoming (MessageUtils.swift:493-511, ChatMessageBubbleItemNode.swift:1893-1905); the 'go to original' button also needs SourceReferenceMessageAttribute(messageId:) (ChatMessageBubbleItemNode.swift:2087-2090). Keep threadId nil: a saved sub-chat turns on hasSavedChats and the side-list nav button replaces the tag-search button. The draft's incoming/from keys on these messages are then only read by the new code. ~18 lines",
+    "message.replyQuote: {author, text} -> QuotedReplyMessageAttribute(peerId: Alexander, authorName: nil, quote: EngineMessageReplyQuote(text:…), isQuote: true); Alexander is a hidden contact with profileColor 2 (purple) + profileBackgroundEmoji '👻' for the pattern. ~20 lines",
+    "savedMessages.wallpaperPath -> CachedUserData(self).withUpdatedWallpaper (same as contacts :553-554). ~6 lines. wallpapers/gradient.jpg must be generated (plan.md §4, decision 6)",
+    "contacts[].hidden: not needed — a contact with no messages already has no chat-list row (OfflineDemoAccount.swift:579-581); the key is ignored. profileColor/profileBackgroundEmoji are existing keys (OfflineDemoAccount.swift:525-526)",
+    "demo hook --demo-saved-tags-script (OfflineDemoSavedTagsAutopilot.swift, model OfflineDemoQuoteAutopilot.swift): warm-up without tagging, positioned marker, beats on OfflineDemoBeatClock per script.json, composer laid out below the 603 pt crop, tap/press log -> taps.json. ~200 lines",
+    "all tag reactions are custom emoji (decision 3); no AvailableReactions seeding needed. If builtin reactions are wanted instead, add reportDemo.reactionPack = 'REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE' and reactions: ['❤️','🏆','🤡','✍️'] (OfflineDemoReportProfile.swift:78-84)",
+    "custom emoji ids follow the SORTED customEmoji names, not the JSON order (offlineDemoCustomEmojiFileIds, OfflineDemoAccount.swift:1091-1097), and equal counts sort by file id ascending (Reaction '<', SyncCore_ReactionsMessageAttribute.swift:63-93): plain emoji names gave ✅ before 💼 and 📚 before 🛍️, so the tag emoji are named t01⭐ … t18🤡 in chip order (tags/tagTitles use these names; the prefix is only a key). Every tag must have a customEmoji entry: the chip strip resolves files with the network-backed resolveInlineStickers and waits forever on a missing one"
+  ],
+  "_placeholders": {
+    "avatars/sarah.jpg": "needed from user (rainbow-hair woman)",
+    "avatars/ny24-party.jpg": "needed from user (deer in tuxedo)",
+    "avatars/jessica.jpg": "needed from user (glasses + earmuffs)",
+    "avatars/foodie-friends.jpg": "needed from user (cartoon girl + food)",
+    "avatars/david.jpg": "needed from user (beard, cycling helmet)",
+    "avatars/mark.jpg": "copy of telegram-ios-master/tools/promo-demo/appstore/avatars/james.jpg",
+    "avatars/gym-coach.jpg": "needed from user (B/W bodybuilder)",
+    "avatars/life-goals.jpg": "needed from user (dartboard)",
+    "avatars/rwanda-awaits.jpg": "generate: three horizontal bands #00A1DE / #FAD201 / #20603D, 640x640",
+    "avatars/wife.jpg": "needed from user; placeholder appstore/avatars/penelope.jpg",
+    "avatars/roberto.jpg, avatars/halbert.jpg": "copies from appstore/avatars (story-stack fillers, iOS only)",
+    "photos/rwanda.jpg": "needed from user (misty hills, huts, gorilla)",
+    "photos/ny24-1..10.jpg": "3 needed from user (crowd, stage, fireworks); placeholders appstore/photos/roxanne-1..9.jpg + cat-1.jpg",
+    "photos/david.jpg": "needed from user (sunset); placeholder appstore/photos/cat-2.jpg",
+    "stories/*.jpg": "any 3 photos (story rings only, iOS; placeholders appstore/photos/cat-3..5.jpg)",
+    "wallpapers/gradient.jpg": "generate 1206x2622: deep green top-left → light yellow-green centre-right → brown/orange bottom-right"
+  },
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "customEmoji": {
+    "t01⭐": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-387.tgs",
+    "t02🎓": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-222.tgs",
+    "t03🔑": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-601.tgs",
+    "t04💼": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-228.tgs",
+    "t05✅": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/check-static.webp",
+    "t06✍️": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-167.tgs",
+    "t07⏰": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-564.tgs",
+    "t08🛍️": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-606.tgs",
+    "t09📚": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-636.tgs",
+    "t10✈️": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-517.tgs",
+    "t11💡": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-567.tgs",
+    "t12💸": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-569.tgs",
+    "t13❤️": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-648.tgs",
+    "t16🏆": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-484.tgs",
+    "t17❗": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-689.tgs",
+    "t18🤡": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-109.tgs",
+    "t14💬": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-726.tgs",
+    "t15🗂️": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "@PROJECT@/pipeline/clips/saved_tags/assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "t16🏆": "Goals",
+    "t03🔑": "Passwords",
+    "t09📚": "Study",
+    "t10✈️": "Travel"
+  },
+  "storyOrder": [
+    "Sarah",
+    "Roberto",
+    "Halbert"
+  ],
+  "savedMessages": {
+    "pinned": false,
+    "wallpaperPath": "@PROJECT@/pipeline/clips/saved_tags/assets/bg4/Animals.png",
+    "messages": [
+      {
+        "incoming": false,
+        "daysAgo": 400,
+        "time": "11:00 AM",
+        "text": "Q1 OKRs: ship the redesign, hire two engineers, cut churn by 10%.",
+        "tags": [
+          "t01⭐",
+          "t02🎓",
+          "t04💼",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 396,
+        "time": "11:00 AM",
+        "text": "Wi-Fi router admin login: see the sticker on the box.",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 392,
+        "time": "11:00 AM",
+        "text": "Reading list: Deep Work, Atomic Habits, The Pragmatic Programmer.",
+        "tags": [
+          "t09📚",
+          "t01⭐",
+          "t11💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 388,
+        "time": "11:00 AM",
+        "text": "Flight BA2491 LHR → KGL, 22 Dec, 21:35. Seat 14A.",
+        "tags": [
+          "t10✈️",
+          "t07⏰",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 384,
+        "time": "11:00 AM",
+        "text": "Backup codes are in the safe, second shelf.",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 380,
+        "time": "11:00 AM",
+        "text": "Dentist, 12 Jan 10:00. Bring the insurance card.",
+        "tags": [
+          "t07⏰",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 376,
+        "time": "11:00 AM",
+        "text": "Monthly budget: rent 1,450 · groceries 400 · savings 600.",
+        "tags": [
+          "t12💸",
+          "t04💼",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 372,
+        "time": "11:00 AM",
+        "text": "Thesis defence slides, final version v7.",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 368,
+        "time": "11:00 AM",
+        "text": "Car insurance renewal due 5 Feb.",
+        "tags": [
+          "t12💸",
+          "t07⏰",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 364,
+        "time": "11:00 AM",
+        "text": "Packing list Lisbon: charger, adapter, sunscreen, hat.",
+        "tags": [
+          "t10✈️",
+          "t08🛍️",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 360,
+        "time": "11:00 AM",
+        "text": "Hotel booking ref 8841-PRG, check-in from 15:00.",
+        "tags": [
+          "t10✈️",
+          "t03🔑",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 356,
+        "time": "11:00 AM",
+        "text": "Lecture notes: Thermodynamics, week 3.",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 352,
+        "time": "11:00 AM",
+        "text": "Draft: Dear team, thank you all for an incredible year…",
+        "tags": [
+          "t06✍️",
+          "t04💼",
+          "t14💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 348,
+        "time": "11:00 AM",
+        "text": "Blog ideas: remote-work rituals, async stand-ups, deep-work Fridays.",
+        "tags": [
+          "t06✍️",
+          "t11💡",
+          "t15🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 344,
+        "time": "11:00 AM",
+        "text": "Admin password hint: first pet + street number.",
+        "tags": [
+          "t03🔑",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 340,
+        "time": "11:00 AM",
+        "text": "Gift ideas for Mom: silk scarf, the gardening book, a spa day.",
+        "tags": [
+          "t08🛍️",
+          "t13❤️",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 336,
+        "time": "11:00 AM",
+        "text": "Essay outline: intro, three arguments, conclusion.",
+        "tags": [
+          "t02🎓",
+          "t06✍️",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 332,
+        "time": "11:00 AM",
+        "text": "Stand-up notes, 12 Jan: blockers cleared, demo on Thursday.",
+        "tags": [
+          "t04💼",
+          "t06✍️",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 328,
+        "time": "11:00 AM",
+        "text": "GitHub recovery key: in the password manager, folder Work.",
+        "tags": [
+          "t03🔑",
+          "t04💼",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 324,
+        "time": "11:00 AM",
+        "text": "Weekly review every Friday at 16:00.",
+        "tags": [
+          "t07⏰",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 320,
+        "time": "11:00 AM",
+        "text": "Streaming shared login — ask Dan before changing it.",
+        "tags": [
+          "t03🔑",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 318,
+        "time": "11:00 AM",
+        "text": "Bank app PIN reminder: the year we met + 7.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 317,
+        "time": "11:00 AM",
+        "text": "Seminar reading: chapters 4–6 by Monday.",
+        "tags": [
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 316,
+        "time": "11:00 AM",
+        "text": "Office door code changes on the 1st — check the mail.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 315,
+        "time": "11:00 AM",
+        "text": "Printer admin page: user admin, see the IT wiki for the key.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "daysAgo": 315,
+        "time": "8:55 AM",
+        "text": "A land of stunning hills and majestic gorillas, promising an unforgettable adventure in the heart of Africa.",
+        "media": {
+          "type": "photo",
+          "path": "@PROJECT@/pipeline/clips/saved_tags/assets/review/rwanda.jpg"
+        },
+        "tags": [
+          "t10✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "7:45 AM",
+        "text": "Tent, Sleeping Bag, Hiking Boots, Backpack, Water Bottle, Trail Mix, First Aid Kit, Map and Compass, Flashlight, Rain Gear",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "daysAgo": 280,
+        "time": "11:30 AM",
+        "text": "Just two things: a map and a compass. Now you can finally find the trash can and the laundry basket without asking for directions.\n\nLove, Your Wife 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "What to buy at the mall?"
+        },
+        "tags": [
+          "t08🛍️",
+          "t18🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "6:10 PM",
+        "text": "Grocery List: Milk, bread, the thing that I'll forget as soon as I enter the store.",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "markdown": "Workout plan for this week:\n\n1. **Squat** (Legs, Glutes): 3 sets of 10 reps.\n2. **Bench Press** (Chest, Triceps): 3 sets of 10 reps.\n3. **Bent Over Barbell Row** (Back, Biceps): 3 sets of 10 reps.\n4. **Shoulder Press** (Shoulders): 3 sets of 10 reps.\n5. **Plank** (Core): 3 sets, hold for 30 seconds each.",
+        "tags": [
+          "t16🏆",
+          "t17❗"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "8:25 PM",
+        "text": "Study underwater to enhance focus and escape distractions.",
+        "tags": [
+          "t11💡",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "Become a millionaire. Plan: Win lottery. Backup Plan: Become a billionaire.",
+        "tags": [
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "9:41:30 PM",
+        "text": "Anniversary tomorrow. Buy gift, not just plant!",
+        "tags": []
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "stories": [
+        {
+          "path": "@PROJECT@/pipeline/clips/saved_tags/stories/sarah.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:20 PM",
+          "text": "Watching it now!"
+        },
+        {
+          "incoming": true,
+          "time": "9:35 PM",
+          "text": "Did anyone watch the latest keynote?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:10 PM",
+          "text": "Morning! Coffee later?"
+        },
+        {
+          "incoming": true,
+          "time": "9:30 PM",
+          "text": "I hope you're enjoying your day as much as I am."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "@PROJECT@/pipeline/clips/saved_tags/photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:20 PM",
+          "text": "Mind if I invite my friend?"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "@PROJECT@/pipeline/clips/saved_tags/stories/roberto.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/halbert.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "@PROJECT@/pipeline/clips/saved_tags/stories/halbert.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/rwanda-awaits.jpg",
+      "nameColor": 1,
+      "hidden": true
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "colors": [
+        "#c3a6ff",
+        "#7b5cff"
+      ],
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻",
+      "nameColor": 2
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "time": "9:38 PM",
+          "text": "Who's bringing the speakers?"
+        },
+        {
+          "from": "Jennie",
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-1.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-2.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-3.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-4.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-5.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-6.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-7.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-8.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-9.jpg",
+              "@PROJECT@/pipeline/clips/saved_tags/photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "@PROJECT@/pipeline/clips/saved_tags/avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "time": "9:12 PM",
+          "text": "Lunch tomorrow?"
+        },
+        {
+          "from": "Mark",
+          "time": "9:14 PM",
+          "text": "I'm in!"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:16 PM",
+          "text": "Same"
+        },
+        {
+          "from": "Jessica",
+          "time": "9:20 PM",
+          "text": "Somewhere near the office please"
+        },
+        {
+          "from": "Mark",
+          "time": "9:23 PM",
+          "text": "Thai?"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:26 PM",
+          "text": "Had Thai yesterday 😅"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:29 PM",
+          "text": "Anyone know a good vegan restaurant near the office?"
+        }
+      ]
+    }
+  ],
+  "_chatListOrderNote": "Rows sort by the latest message time: Saved 9:41:30 · NY24 9:40 · Sarah 9:35 · Jessica 9:30 · Foodie 9:29 (the old clip printed 9:40 for Foodie Friends although it sat below Jessica 9:30 — one value had to give; decision 11 in plan.md) · David 9:21 · Mark 9:20.",
+  "wallpaperPath": "@PROJECT@/pipeline/clips/saved_tags/assets/bg4/Animals.png"
+}

@@ -1,0 +1,58 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "9:41 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Night"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "greetingSticker": "assets/review8/duck-wave.tgs",
+  "datePillToday": true,
+  "greetingStickerEmoji": "👋",
+  "script": "script.json",
+  "customEmoji": {
+    "cake": "assets/review8/cake.tgs",
+    "moon": "assets/review8/moon.tgs"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": false
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "premium": true,
+      "contact": false,
+      "lastSeen": "8h",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "outgoingRead": true,
+      "messages": []
+    }
+  ],
+  "traceVisualClock": true,
+  "demoLook": {
+    "glassBlurDp": 24,
+    "control": "#8085F4",
+    "bubble": "#666DF1",
+    "outgoingTime": "#B8BCFF",
+    "incomingTime": "#809394",
+    "messageTime": "9:41"
+  }
+}

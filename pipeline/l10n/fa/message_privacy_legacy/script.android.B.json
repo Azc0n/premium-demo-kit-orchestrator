@@ -1,0 +1,40 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "theme": "light",
+  "language": "fa",
+  "lead": 1.2,
+  "tail": 0.5,
+  "warmup": false,
+  "duration": 4.0,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "start": {
+    "screen": "chat",
+    "peer": "Stealth Duck"
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.9,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.5,
+      "action": "end"
+    }
+  ]
+}

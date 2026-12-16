@@ -1,0 +1,123 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Gaya Vintaj Mampu Milik",
+        "text": "Kami membeli dan menjual pakaian pereka vintaj, secara dalam talian dan di kedai kami di Brooklyn.",
+        "stickerPath": "assets/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "wallpaper": {
+        "colors": [
+          "#89FBDB",
+          "#98A3EC",
+          "#99EAFF",
+          "#B4B3FD"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "lastSeen": "online"
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Kami hantar!",
+        "text": "Dinobatkan “Best of London” 2023, piza istimewa kami tersedia untuk penghantaran dan bawa pulang.",
+        "stickerPath": "assets/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "emojiStatus": "pinched",
+      "wallpaper": {
+        "colors": [
+          "#EDE271",
+          "#EAA967",
+          "#EFBDA9",
+          "#F7F09A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "lastSeen": "online"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Baiki Komputer & Telefon",
+        "text": "Skrin retak, skrin gelap atau skrin biru – kami baiki semuanya pada harga berpatutan!",
+        "stickerPath": "assets/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "emojiStatus": "wrench",
+      "wallpaper": {
+        "colors": [
+          "#A6D2AC",
+          "#D6E198",
+          "#84C8BC",
+          "#C0DF8A"
+        ],
+        "intensity": 50,
+        "rotation": 0
+      },
+      "lastSeen": "online"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Jumaat ni masih jadi?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Dah hantar gambar-gambarnya 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "firstName": "James",
+  "phone": "888911922",
+  "username": "james",
+  "walletBalance": 420.69,
+  "contacts": [
+    {
+      "firstName": "Alex",
+      "lastName": "Mercer",
+      "emoji": "🦉",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Did you get the new gifts?",
+          "age": 600
+        },
+        {
+          "incoming": false,
+          "text": "Yes! Putting them on my card 💳",
+          "age": 420
+        }
+      ]
+    },
+    {
+      "firstName": "Nina",
+      "lastName": "Park",
+      "emoji": "🐼",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Lunch tomorrow?",
+          "age": 7800
+        },
+        {
+          "incoming": false,
+          "text": "Sure, 1 pm 👍",
+          "age": 7200
+        }
+      ]
+    }
+  ],
+  "avatarPath": "../appstore/avatars/james.jpg"
+}

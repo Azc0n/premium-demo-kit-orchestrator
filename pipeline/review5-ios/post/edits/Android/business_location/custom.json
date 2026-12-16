@@ -1,0 +1,21 @@
+{
+ "screen_width_pt": 402,
+ "screen_height_pt": 874,
+ "density": 3,
+ "timeScale": 4,
+ "feature": "business_location",
+ "taps": [
+  {
+   "t": 0.467,
+   "x": 352,
+   "y": 339,
+   "kind": "tap"
+  },
+  {
+   "t": 2.468,
+   "x": 29,
+   "y": 80,
+   "kind": "tap"
+  }
+ ]
+}

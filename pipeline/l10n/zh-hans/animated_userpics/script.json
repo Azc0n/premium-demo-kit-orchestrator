@@ -1,0 +1,95 @@
+{
+  "feature": "animated_userpics",
+  "region": "top",
+  "duration": 8.0,
+  "theme": "light",
+  "language": "zh-hans",
+  "start": {
+    "screen": "chatList"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 660,
+  "_options": "Android take (iOS: ios/script.json). usefulHeight 660 keeps the chat's composer below the 603 dp window; press ripples on since stage 2 (DECISIONS 5; the key pressHighlight:false is gone). A pushed chat waits for its history before its open animation (demo-scaled), so the row is tapped ~0.3 s before the push should start.",
+  "loop": {
+    "kind": "navigation",
+    "note": "chat list -> Skye's chat -> her profile (avatar expanded, the video plays) -> popToRoot back to the list. Only the list's video avatar crosses the seam: restartAvatarVideos at -0.5 (lead) and at 7.5 (during the pop) puts it at the same phase (0.5 s) at both ends; the list's scroll and layout are the start's (logGeometry t0 / end)."
+  },
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartAvatarVideos",
+      "note": "the list avatar video from frame 0, 0.5 s before t0"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "start: the chat list, All Chats, Skye's avatar moving"
+    },
+    {
+      "t": 1.65,
+      "action": "tap",
+      "target": "chatList.row:Skye Simmons.avatar",
+      "note": "f99 on her avatar: the chat waits ~0.3 s for its history, then pushes from ~f120 (storyboard push 2.00)"
+    },
+    {
+      "t": 2.5,
+      "action": "wait",
+      "note": "chat: header avatar moving (demo), voice + transcription, the duck sticker plays once"
+    },
+    {
+      "t": 4.37,
+      "action": "tap",
+      "target": "nav.avatar",
+      "note": "f262 the header avatar: the profile opens with the avatar expanded (storyboard 4.48)"
+    },
+    {
+      "t": 5.0,
+      "action": "wait",
+      "note": "profile: the video plays full width, segment 1 of 5"
+    },
+    {
+      "t": 7.48,
+      "action": "command",
+      "name": "popToRoot",
+      "note": "the profile closes straight to the list (the chat removed underneath)"
+    },
+    {
+      "t": 7.5,
+      "action": "command",
+      "name": "restartAvatarVideos",
+      "note": "the list avatar video from frame 0, 0.5 s before the end"
+    },
+    {
+      "t": 7.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "must equal t0"
+    },
+    {
+      "t": 8.0,
+      "action": "end",
+      "note": "duration; tail 0.5 s"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "avatarPop+flyToHeader",
+      "handling": "dropped (decision 2)"
+    },
+    {
+      "name": "headerAvatarPop",
+      "handling": "dropped; the ring marks the tap"
+    }
+  ]
+}

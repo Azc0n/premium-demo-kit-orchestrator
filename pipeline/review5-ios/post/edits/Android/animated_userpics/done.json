@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/animated_userpics/out/animated_userpics.android.en.cut.mov",
+  "taps": "android5/raw/clips/animated_userpics/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

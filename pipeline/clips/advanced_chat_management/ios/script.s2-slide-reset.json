@@ -1,0 +1,94 @@
+{
+ "feature": "advanced_chat_management",
+ "region": "top",
+ "duration": 4.75,
+ "theme": "light",
+ "language": "en",
+ "start": {
+  "screen": "chatList",
+  "folder": "all",
+  "scroll": "top"
+ },
+ "lead": 1.5,
+ "tail": 0.5,
+ "warmup": true,
+ "_options": "iOS take (Android: ../script.json). 6.00 s, layout A of plan.md. Edit selects chats only in demo mode (the tabs do not enter editing); the Archive action is the selection toolbar's, below the 603 pt window (command archiveSelected, no ring, D2); the folder drag is the demo shortcut (command dragTab: the strip's own reorder steps driven by a clock — a synthetic touch on the glass strip is cancelled mid-drag; no menu, no editing look, the drop saves the order, D4); the loop reset is the demo cross-fade resetToStart.",
+ "beats": [
+  {
+   "t": 0.0,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "t0"
+   },
+   "note": "All tab, the archive row 'Duck Tales, Bird News, Blackwing, Rubber Duckman, Platypus', Pizza …"
+  },
+  {
+   "t": 0.533,
+   "action": "command",
+   "name": "archiveFly",
+   "params": {
+    "rows": [
+     "Pizza",
+     "Mr.Sticky",
+     "Shopping Assistant"
+    ],
+    "delays": [
+     0.0,
+     0.133,
+     0.217
+    ],
+    "scales": [
+     0.69,
+     0.745,
+     0.555
+    ],
+    "frames": 22
+   },
+   "_stage2": "DECISIONS 35: the old clip's archive — the three rows fly as cards into the Archived Chats row (old f32 / f40 / f45, ~22 frames each), the chats archived underneath; no Edit / select taps"
+  },
+  {
+   "t": 1.833,
+   "action": "command",
+   "name": "dragTab",
+   "params": {
+    "from": "All",
+    "onto": "Family",
+    "duration": 0.667,
+    "log": true
+   },
+   "note": "All lifts and moves over Family (the strip's own reorder steps on a clock, smoothstep), Family slides into slot 1, the drop saves the order; the drag ring is logged from the tab's path",
+   "_stage2": "DECISIONS 35: old f110-f150 — All lifted as an opaque 1.5x pill moves past Family while the page slides to Family (selectTabOnDrag); no Family tap"
+  },
+  {
+   "t": 3.667,
+   "action": "command",
+   "name": "resetToStart",
+   "params": {
+    "unarchive": [
+     "Pizza",
+     "Mr.Sticky",
+     "Shopping Assistant"
+    ],
+    "settle": 0.2,
+    "fade": 0.5,
+    "slide": true
+   },
+   "note": "cross-fade back to the start state (done by ~5.75)",
+   "_stage2": "DECISIONS 35/4: old f232-f262 — the state restored under pictures at 3.667, from 3.867 the Family picture slides out right while the restored All page slides in from the left (0.5 s), the header picture cross-fades to the first tab order"
+  },
+  {
+   "t": 4.7,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "end"
+   }
+  },
+  {
+   "t": 4.75,
+   "action": "end"
+  }
+ ],
+ "selectTabOnDrag": true
+}

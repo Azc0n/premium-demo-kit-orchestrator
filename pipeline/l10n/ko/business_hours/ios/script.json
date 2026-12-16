@@ -1,0 +1,63 @@
+{
+  "feature": "business_hours",
+  "region": "top",
+  "duration": 3.5,
+  "frames": 210,
+  "fps": 60,
+  "theme": "light",
+  "language": "ko",
+  "start": {
+    "screen": "profile",
+    "peer": "스위트 베이커리",
+    "scroll": "infoBlockUnderNavBar"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returnsToStart": true,
+    "seam": "force",
+    "note": "collapsed -> expand (tap) -> hold -> collapse (tap) -> collapsed hold; the geometry lines t0 and tEnd (rows, chevron centre, scroll offset) must be equal; finish_clip.py --seam force makes frame 209 bit-identical to frame 0"
+  },
+  "notes": [
+    "iOS take script (the clip folder's script.json is the platform-neutral one the Android autopilot plays; this one carries the iOS timing).",
+    "Timing: normalize_take.py puts the first finger beat's first visible reaction at the beat's `t` (frame 0 of the intermediate = that reaction's time minus `actual`), and a tap's reaction follows the touch-up (the row's TapLongTapOrDoubleTapGestureRecognizer fires on release, 0.08 s after the touch-down). So `t` is where the storyboard's FIRST CHANGED frame goes: 31/60 = 0.517 for the expand (storyboard touch-down f30, first change f31) and 150/60 = 2.5 for the collapse (f149 / f150); taps.json carries the same t, so the finisher's ring lands one frame before each reaction, as in the old clip.",
+    "Both taps are visible (hidden false): the old clip had no ring on the collapse tap, the requirements want every touch visible (plan.md decision 1).",
+    "Warm-up on: the first expand pays for the day rows' text layout; the reset pops the profile and reopens it, so the hours are collapsed again at the start."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "start state: scroll offset, the rows (bio, BusinessHours) with the chevron centre"
+    },
+    {
+      "t": 0.45,
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "hidden": false,
+      "note": "V5: expand at f31 with 0.033s hold"
+    },
+    {
+      "t": 2.433,
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "hidden": false,
+      "note": "V5: collapse at f150 with 0.033s hold"
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "tEnd"
+      },
+      "note": "inside the collapsed hold; must equal the t0 line"
+    }
+  ],
+  "maxFrameRate": 60
+}

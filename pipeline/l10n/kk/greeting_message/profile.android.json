@@ -1,0 +1,45 @@
+{
+  "appLanguage": "kk",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "datePillToday": true,
+  "keepLastSeen": true,
+  "greetingSticker": "assets/hi-dino.tgs",
+  "greetingStickerEmoji": "👋",
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": false
+  },
+  "contacts": [
+    {
+      "firstName": "Тәтті наубайхана 🍰",
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "premium": false,
+      "contact": false,
+      "outgoingRead": true,
+      "lastSeen": "recently",
+      "messages": []
+    }
+  ],
+  "languageFile": "lang.xml"
+}

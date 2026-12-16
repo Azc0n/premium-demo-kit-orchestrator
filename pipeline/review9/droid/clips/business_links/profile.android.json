@@ -1,0 +1,100 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "datePillToday": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "port",
+    "phone": "441234567890",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Welcome to Teleport Travel",
+        "text": "Pioneering interstellar journeys",
+        "stickerPath": "assets/rocket-original.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Gaming.png"
+      },
+      "messages": []
+    }
+  ],
+  "dialogOrder": [],
+  "businessLinks": [
+    {
+      "title": "Safety",
+      "slug": "ZLsoBO93622",
+      "message": "How does Teleport Travel ensure the safety of passengers on the way to Mars?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "What training do I need before the flight?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Hello! Are there any seats available\nfor the next flight to Mars, and could\nyou provide the price details?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport-night.html",
+      "close": {
+        "duration": 500,
+        "curve": [
+          0.4,
+          0.0,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    "phoneLink": true
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Gaming.png",
+  "visualClock": {
+    "singleText": 2,
+    "stableCard": 1,
+    "introGlass": 1
+  },
+  "demoLook": {
+    "glassBlurDp": 27,
+    "messageTime": "9:41"
+  },
+  "statusBarIcons": "dark"
+}

@@ -1,0 +1,102 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "duration": 7.483,
+  "theme": "light",
+  "language": "en",
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "windowHeight": 603,
+  "start": {
+    "screen": "settings",
+    "scroll": 0
+  },
+  "beats": [
+    {
+      "t": 0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.22,
+      "action": "scroll",
+      "target": "settings",
+      "by": 457,
+      "duration": 1.0,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 1.56,
+      "action": "tap",
+      "target": "settings.row:Privacy and Security"
+    },
+    {
+      "t": 2.18,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 0,
+        "offset": 53
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.11,
+      "action": "tap",
+      "target": "settings.row:Last Seen"
+    },
+    {
+      "t": 4.47,
+      "action": "tap",
+      "target": "settings.row:Nobody",
+      "warmup": false
+    },
+    {
+      "t": 4.99,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 250,
+        "offset": -1
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 5.49,
+      "action": "command",
+      "name": "itemListScroll",
+      "params": {
+        "bottomInset": 0,
+        "offset": 113
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 6.29,
+      "action": "tap",
+      "target": "settings.row:Hide Read Time.switch",
+      "warmup": false
+    },
+    {
+      "t": 7.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.983,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

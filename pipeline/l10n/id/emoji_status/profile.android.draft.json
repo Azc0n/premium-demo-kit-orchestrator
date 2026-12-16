@@ -1,0 +1,230 @@
+{
+  "appLanguage": "id",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "profile",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "status-wave": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs",
+    "status-zzz": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-696.tgs",
+    "status-minus": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-713.tgs",
+    "status-palm": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-350.tgs",
+    "status-cutlery": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-468.tgs",
+    "status-bag": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-227.tgs",
+    "status-briefcase": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-228.tgs",
+    "status-eyes": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-184.tgs",
+    "status-game": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-510.tgs",
+    "status-nails": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-216.tgs",
+    "status-grin": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-000.tgs",
+    "duck-graduation": "assets/duck-emoji/duck-graduation.tgs",
+    "status-strawberry": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-410.tgs",
+    "status-frog": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs",
+    "status-chick": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-254.tgs",
+    "status-teacher": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-196.tgs",
+    "status-hand": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-156.tgs",
+    "status-fruit": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-413.tgs",
+    "status-monkey": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-247.tgs",
+    "status-island": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-537.tgs",
+    "status-robot": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-116.tgs",
+    "status-popcorn": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-446.tgs",
+    "status-gift": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-608.tgs",
+    "duck-laptop": "assets/duck-emoji/duck-laptop.tgs"
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Emma Torreaux",
+    "Penelope",
+    "Roxanne",
+    "Roberto",
+    "James",
+    "Digital Nomads",
+    "Design Team",
+    "Hiking Club"
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/emma.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30:30 PM",
+          "text": "Ultah Jen mau ngapain nih?"
+        }
+      ]
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/penelope.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30:20 PM",
+          "text": "🎉 di kantor?"
+        }
+      ]
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/roxanne.jpg",
+      "premium": true,
+      "isOnline": true,
+      "unread": 2,
+      "muted": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30:05 PM",
+          "text": "Kamu datang ke meetup?"
+        },
+        {
+          "incoming": true,
+          "time": "10:30:10 PM",
+          "text": "Ayo!"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/roberto.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30:00 PM",
+          "text": "🎉"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:10 PM",
+          "text": "Uji terbaru observatorium gelombang gravitasi"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "members": [
+        "Emma Torreaux",
+        "Penelope",
+        "Roxanne",
+        "Roberto",
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "Emma Torreaux",
+          "time": "10:29:50 PM",
+          "text": "Ultah Jen mau ngapain nih?"
+        },
+        {
+          "from": "Penelope",
+          "time": "10:30:00 PM",
+          "text": "🎉 di kantor?"
+        },
+        {
+          "from": "Roxanne",
+          "time": "10:30:10 PM",
+          "text": "Ayo!"
+        },
+        {
+          "from": "Roberto",
+          "time": "10:30:20 PM",
+          "text": "🎉"
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "11:10 AM",
+          "text": "Ikon baru sudah kuunggah ke folder bersama"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "10:05 AM",
+          "text": "Tracking hari Minggu jadi, kumpul jam 07.00"
+        }
+      ]
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "text": "docs.pdf"
+      }
+    ]
+  },
+  "script": "script.json",
+  "languageFile": "lang.xml"
+}

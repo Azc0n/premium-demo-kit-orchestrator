@@ -1,0 +1,179 @@
+{
+  "feature": "translations",
+  "region": "top",
+  "window_pt": [
+    402,
+    603
+  ],
+  "duration": 9.0,
+  "androidDuration": 9.0,
+  "theme": "light",
+  "language": "ms",
+  "start": {
+    "screen": "chat",
+    "peer": "Чим займемось?",
+    "scroll": "first",
+    "layout": "full-screen chat (composer at the real bottom; the kept window is the top 603 pt); the list rests with the first post's top just under the translate bar; translation OFF ('Translate to English')",
+    "subject": "channel in Ukrainian with 3 posts (bold/italic/links/custom emoji, reactions 💛💙, views), group 旅行讨论：中国 in Chinese with a reply and a sticker",
+    "_scrollNote": "'first' (first post's top just under the translate bar) is a NEW start preset on both platforms (Android start.scroll accepts only a dp number or 'top' and fails loudly; the iOS presets are 'infoBlockUnderNavBar', 'top', 'bottom'): plan I-7 / A-11"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returnTo": "start",
+    "how": "at 8.30 s, while the group covers the channel, hidden commands switch the channel's translation off without animation and put its list back on the first post; the pop (8.50-8.97) then reveals the untouched start state; 8.97-9.00 is static and equals frame 0",
+    "animatedAcrossSeam": "the calendar custom emoji in post 1 if it is animated (decision 4): seed it static, or restart its animation at t0 and right after the pop; the group's sticker and the 😳 of post 3 are not in the window at the seam"
+  },
+  "_timing": "t = clip seconds (storyboard frame / 60); the Android storyboard matches frame for frame, so androidT is omitted. Finger beats carry 'press' 0.08 s: the app reacts (ring T in taps.json) 0.03 s after finger-down. Targets are resolved live by both autopilots; 'android' overrides the target label where the string key differs. Commands carry 'name' (schema, Android PromoDemoScript.command, iOS OfflineDemoScript.Beat.name), never 'target'. This file is the iOS script; Android runs script.android.json (the runner has no per-platform override, as in faster_download/profile_badge).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "log the channel's list geometry; must equal the value logged at 8.98"
+    },
+    {
+      "t": 0.02,
+      "action": "scroll",
+      "target": "chat",
+      "by": 1450,
+      "duration": 1.55,
+      "easing": "easeInOut",
+      "note": "old frames 1-96: the list travels through post 1, its reactions, post 2 and the start of post 3; no finger, no ring. 1450 pt is an estimate (about 2.5 window heights): tune so post 2's top sits just under the bar at 1.50 s — 'easing' is not read by the scroll action today (Android passes a null interpolator; A-12)"
+    },
+    {
+      "t": 1.5,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 1.53 (frame 92): label morphs to Show Original, every visible post shimmers, the canned translation lands after translationLatency 0.35 s (old noise 96-114, resolve 114-128)"
+    },
+    {
+      "t": 2.77,
+      "action": "command",
+      "name": "scrollTo",
+      "params": {
+        "list": "chat",
+        "position": "first",
+        "duration": 0.75,
+        "easing": "easeInOut",
+        "animated": true
+      },
+      "note": "old frames 166-211: back to the first post (now in English), no finger — a scroll action has only 'by' (Android would scroll by 0): new scrollTo command (I-7 / A-12)"
+    },
+    {
+      "t": 3.33,
+      "action": "command",
+      "name": "deliverIncomingMessage",
+      "hidden": true,
+      "params": {
+        "peer": "旅行讨论：中国",
+        "from": "赵艺萌",
+        "text": "我会推荐北京：北京是一个高楼耸立的现代化大都市，但也有胡同和公园可以放松。",
+        "read": true
+      },
+      "note": "iOS: real in-app notification via the notification pipe (I-5); Android: demo card (A-10). Banner absent at 198, fully in at 204; stored READ (maxIncomingReadId advanced) or the group opens at an 'Unread Messages' separator anchored on this message"
+    },
+    {
+      "t": 3.95,
+      "action": "tap",
+      "target": "notification.banner",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 4.02 (frame 241) at the banner's centre; push into the group 241-270; the group opens anchored at Melissa's message under the bar, the sticker partly visible, 赵艺萌's message below the window"
+    },
+    {
+      "t": 4.95,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 5.02 (frame 301): label morph 301-306, shimmer, English at about 5.45 (old 326-330); the reply quote translates with Melissa's message"
+    },
+    {
+      "t": 5.98,
+      "action": "tap",
+      "target": "chat.translateBar.menu",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 6.05 (frame 363): iOS context menu from the ⋯ / Android popup under the sliders icon, 363-372. Android: tap only after the label morph settled (popup freezes drawing 130-180 ms)"
+    },
+    {
+      "t": 6.68,
+      "action": "tap",
+      "target": "contextMenu.item:@Conversation.Translation.ChooseLanguage",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 6.75 (frame 405): in-menu push to the language list 405-419 (Back, English ✓, separator, Afrikaans, Albanian, Amharic, Arabic, ...)"
+    },
+    {
+      "t": 7.45,
+      "action": "tap",
+      "target": "contextMenu.language:ar",
+      "params": {
+        "press": 0.08
+      },
+      "note": "ring T = 7.52 (frame 451): the iOS sub-list rows are titled with Locale display names, not Translation.Language.* keys, so the row is resolved by code (TranslationLanguagesContextMenuContent demoSelect(code:), I-7) with its press highlight (old 444-452); menu dismisses 451-464, shimmer, Arabic RTL text and quote at about 7.9 (old 474-479); bar stays Show Original"
+    },
+    {
+      "t": 8.3,
+      "action": "command",
+      "name": "resetTranslation",
+      "hidden": true,
+      "params": {
+        "peer": "Чим займемось?",
+        "enabled": false,
+        "animated": false
+      },
+      "note": "hidden under the group: the channel goes back to Ukrainian / Translate to English"
+    },
+    {
+      "t": 8.35,
+      "action": "command",
+      "name": "scrollTo",
+      "hidden": true,
+      "params": {
+        "peer": "Чим займемось?",
+        "position": "first",
+        "animated": false
+      },
+      "note": "hidden: the start offset after the relayout"
+    },
+    {
+      "t": 8.43,
+      "action": "command",
+      "name": "pop",
+      "hidden": true,
+      "params": {
+        "animated": true
+      },
+      "note": "no ring and no button press in the old clip: a 'back' beat taps nav.back for real on Android (ripple on the arrow in the kept window) — new hidden 'pop' command (iOS popViewController(animated: true), Android finishFragment/onBackPressed without the press) (I-7 / A-11); pop 510-539"
+    },
+    {
+      "t": 8.98,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "must equal variant 0"
+    },
+    {
+      "t": 9.0,
+      "action": "end",
+      "target": null,
+      "params": {},
+      "note": "recording stops after the tail"
+    }
+  ]
+}

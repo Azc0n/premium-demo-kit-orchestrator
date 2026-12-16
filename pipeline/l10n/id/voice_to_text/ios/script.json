@@ -1,0 +1,155 @@
+{
+  "feature": "voice_to_text",
+  "region": "top",
+  "duration": 11.0,
+  "theme": "light",
+  "language": "id",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). The old 11.000 s timeline (plan §3); a finger beat's t = its touch. Arrivals by `deliver` (profile arrivals: the voice and the round video with their transcripts; transcribeAudio answered locally after 0.9 / 0.45 / 1.1 s), the mic held 1.5 s (a real simulator recording, sent as 0:03 with a scripted waveform, decision 4), Emma's 👍 stored unseen (the chat plays its effect), the loop as the in-app slideReset (decision 3). The duck sticker is played by the render server in one pass from -0.5 s: frame 95, rate 672/658 (7 loops of 96 frames over 658 clip frames), phase 30 at f0 and again at f659 (row 6: the loop fitted to the clip).",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 95,
+        "rate": 1.0212765957446808,
+        "period": 658,
+        "renderServer": true
+      },
+      "hidden": true,
+      "_stage2": "DECISIONS 42 (the duck does not stutter): played by the render server from prerendered frames (a contents keyframe animation): the main-thread step committed 3-5 ms after the vsync update in the simulator, so normalize picked the older picture for some slots (11-12 holds per take)",
+      "note": "row 6: one play for the whole clip, 7 loops of 96 frames over 658 clip frames (rate 672/658, 14 single double-steps): phase 30 at f0; the normaliser's mapping runs one frame behind after its first double capture (f0 sits in the fresh lane), so f658 shows phase 29 and f659 phase 30 = f0. Replaces the 8.0 s re-phase, which was a visible 13-frame pose jump (the duck is on screen under the glass header there)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "start"
+      }
+    },
+    {
+      "t": 0.067,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Emma Torreaux",
+        "action": "recordAudio"
+      },
+      "hidden": true,
+      "note": "#4: 'recording a voice message...'"
+    },
+    {
+      "t": 1.0,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true,
+      "note": "#61: the 0:06 voice slides in"
+    },
+    {
+      "t": 2.333,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#141: the arc, the transcript at 3.25"
+    },
+    {
+      "t": 2.767,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Emma Torreaux",
+        "action": "none"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.75,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      },
+      "hidden": true,
+      "note": "#226: the 0:08 round video (muted autoplay)"
+    },
+    {
+      "t": 4.533,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#273: the circle collapses into the transcribed bubble at 5.0"
+    },
+    {
+      "t": 5.0,
+      "action": "longPress",
+      "target": "composer.mic",
+      "hold": 1.5,
+      "note": "#300-390: recording with the hold ring (DECISIONS 7/42, press ring f273-405); the release sends the 0:03 voice"
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "note": "✓✓ right after the release (no sending circle on the new bubble)",
+      "params": {
+        "read": true,
+        "newest": true
+      },
+      "_stage2": "DECISIONS 42: the send numbered above the arrivals' cloud ids (it was 1_000_000 + local below their 1_900_000+, and Postbox re-sorted the space by id at the voice's transcript: the bubble flew above both incoming ones)"
+    },
+    {
+      "t": 7.217,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#434: 'Is sweet sriracha ok?' at 8.33"
+    },
+    {
+      "t": 8.75,
+      "action": "command",
+      "name": "addReaction",
+      "params": {
+        "emoji": "👍",
+        "from": "Emma Torreaux",
+        "big": false
+      },
+      "hidden": true,
+      "note": "V5: big:false shows real 👍 reaction pill and kills floating detached thumb over header"
+    },
+    {
+      "t": 10.0,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.467,
+        "distance": 510
+      },
+      "hidden": true,
+      "note": "#600-628: the conversation leaves upward, the start rises from below"
+    },
+    {
+      "t": 10.97,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 11.5,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

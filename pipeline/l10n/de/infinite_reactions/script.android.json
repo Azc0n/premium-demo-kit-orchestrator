@@ -1,0 +1,389 @@
+{
+  "feature": "infinite_reactions",
+  "region": "top",
+  "duration": 21.0,
+  "theme": "light",
+  "language": "de",
+  "start": {
+    "screen": "chat",
+    "peer": "Weekend Plans",
+    "scroll": "message:7:40"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 450000,
+  "usefulHeight": 603,
+  "_comment": "Android take of infinite_reactions (iOS-aligned 16.5 s). The warm-up opens the panel and scrolls it once (its emoji load), then closes the menu; resetReactions at 0 remembers the three messages' reactions and restores them at 15.98. The draft with notes: script.android.draft.json.",
+  "beats": [
+    {
+      "t": -0.9,
+      "action": "command",
+      "name": "pinPackEmoji",
+      "params": {
+        "packs": [
+          "FoxEmoji",
+          "HandEmoji",
+          "FrogEmoji",
+          "DuckEmoji"
+        ]
+      },
+      "hidden": true,
+      "note": "stage 3: the panel's Fox / Hand / Frog / Duck emoji decoded before the panels open (both opened with an empty Fox section ~0.5 s)"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 0,
+        "rate": 1.000794281175536,
+        "stickerEmoji": "🚀"
+      },
+      "hidden": true,
+      "note": "v2: exact 21.00 s Android duration — 7 rocket loops (1260 frames) over f0-f1259"
+    },
+    {
+      "t": -0.383,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "note": "stage 3: inline + big custom emoji from frame 0 23 frames before f0 (the same offset as the end's restart before f989)"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji",
+          "Guys"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 1.15,
+      "action": "tap",
+      "target": "chat.message:Das Wochenende naht",
+      "note": "v2: Android REF 21.0s timeline (menu ~1.27 s)"
+    },
+    {
+      "t": 2.95,
+      "action": "tap",
+      "target": "reactions.expand",
+      "note": "v2: panel expands ~3.1 s"
+    },
+    {
+      "t": 4.78,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Frog Emoji",
+        "duration": 1.25
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.07,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 1.3
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.6,
+      "action": "command",
+      "name": "closeMenu",
+      "params": {},
+      "hidden": true,
+      "warmupOnly": true
+    },
+    {
+      "t": 7.72,
+      "action": "tap",
+      "target": "reactions.tile:Duck Emoji/3",
+      "warmup": false,
+      "note": "v2: laughing Utya duck at Android REF 7.72 s"
+    },
+    {
+      "t": 8.4,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 1,
+            "reactor": "Oliver"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 8.6,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "Weekend is coming",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-face",
+            "count": 1,
+            "reactor": "Emma"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 9.1,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.65,
+      "params": {
+        "toMessage": 4,
+        "topOffset": 96,
+        "easing": "easeInOut"
+      },
+      "warmup": false
+    },
+    {
+      "t": 10.2,
+      "action": "tap",
+      "target": "chat.message:🤚 Telemoji",
+      "warmup": false
+    },
+    {
+      "t": 11.5,
+      "action": "drag",
+      "target": "reactions.barEnd",
+      "duration": 0.85,
+      "params": {
+        "by": [
+          -80,
+          0
+        ]
+      },
+      "warmup": false
+    },
+    {
+      "t": 13.15,
+      "action": "longPress",
+      "target": "reactions.tile:Fox Emoji/12",
+      "hold": 1.6,
+      "warmup": false,
+      "note": "v2: heart-eyed HighFox hold 1.6 s -> releases 14.75 s (REF 14.77 s)"
+    },
+    {
+      "t": 15.1,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "mine": true,
+            "count": 11
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: pop-ins after big reaction effect"
+    },
+    {
+      "t": 15.25,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-skull",
+            "count": 1,
+            "reactor": "Henry"
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: pop-ins after big reaction effect"
+    },
+    {
+      "t": 15.4,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-oio",
+            "count": 13
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: pop-ins after big reaction effect"
+    },
+    {
+      "t": 15.55,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "react-pink-cherry",
+            "count": 9
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: pop-ins after big reaction effect"
+    },
+    {
+      "t": 15.7,
+      "action": "command",
+      "name": "addReactions",
+      "params": {
+        "message": "🤚 Telemoji",
+        "reactions": [
+          {
+            "customEmoji": "frog",
+            "count": 6
+          }
+        ]
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: pop-ins after big reaction effect"
+    },
+    {
+      "t": 16.75,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.55,
+      "params": {
+        "toMessage": 0,
+        "topOffset": 100,
+        "easing": "easeInOut"
+      },
+      "warmup": false
+    },
+    {
+      "t": 17.53,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-fox-mindblown",
+      "warmup": false
+    },
+    {
+      "t": 17.6,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Weekend is coming",
+          "🤚 Telemoji"
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 17.8,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-pink-cherry",
+      "warmup": false
+    },
+    {
+      "t": 18.07,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-quack-duck",
+      "warmup": false
+    },
+    {
+      "t": 18.4,
+      "action": "tap",
+      "target": "chat.message:Guys.reactionButton:react-purple-owl",
+      "warmup": false
+    },
+    {
+      "t": 19.83,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 0.5,
+      "params": {
+        "toMessage": 7,
+        "topOffset": 40,
+        "easing": "easeOut"
+      },
+      "warmup": false,
+      "note": "v2: back to top 19.83-20.33, settled cleanly before 21.0 s seam"
+    },
+    {
+      "t": 20.6,
+      "action": "command",
+      "name": "resetReactions",
+      "params": {
+        "messages": [
+          "Guys"
+        ]
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 20.6,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "v2: f1236 -> f1258 = frame 22, f1259 = f0 (frame 23)"
+    },
+    {
+      "t": 20.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 21.0,
+      "action": "end"
+    }
+  ],
+  "hidePagedown": true,
+  "_stage3": "2026-11-25 (Claude), DECISIONS 57 + 13: packs from assets/apacks3 (profile), menu tap 0.95 / chevron 2.80, picks Duck Emoji/3 and Fox Emoji/12 (hold 1.6), hidePagedown, the rocket driven and the custom emoji re-phased so the seam needs no dissolve; last scroll 15.70-16.05. Previous: script.android.json.pre-stage3."
+}

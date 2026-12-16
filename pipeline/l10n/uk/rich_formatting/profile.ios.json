@@ -1,0 +1,45 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "contacts": [],
+  "channels": [
+    {
+      "title": "Traveling Devs",
+      "username": "travelingdevs",
+      "avatarPath": "assets/traveling-devs.jpg",
+      "subscriberCount": 420670,
+      "messages": [
+        {
+          "incoming": true,
+          "markdownPath": "article.md",
+          "time": "9:41 PM",
+          "views": 42300,
+          "reactions": [
+            {
+              "emoji": "👍",
+              "count": 19500
+            },
+            {
+              "emoji": "👎",
+              "count": 5800
+            }
+          ]
+        }
+      ],
+      "admin": true
+    }
+  ],
+  "reportDemo": {
+    "reactions": [
+      "👍",
+      "👎"
+    ],
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE"
+  }
+}

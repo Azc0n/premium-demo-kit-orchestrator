@@ -1,0 +1,219 @@
+{
+  "appLanguage": "uk",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Cozy Cup",
+    "lastName": "Café",
+    "username": "cozycup",
+    "phone": "14155550100",
+    "avatarPath": "assets/cafe-logo.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "username": "evelyn",
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Вітаю, як ви сьогодні працюєте?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Ми працюємо щодня з 11:00 до 20:00",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "text": "Можна переглянути меню?",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Ось наше актуальне меню",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Потрібно бронювати столик?",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true,
+      "contact": true,
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Evelyn"
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Ось наше актуальне меню",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Ми працюємо щодня з 11:00 до 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Страва цього тижня — ньокі аль помодоро зі свіжою моцарелою за $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Столики ми не бронюємо — посадка в порядку живої черги."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Ось улюблені страви наших гостей, заради яких до нас повертаються: яйця Бенедикт, тост із авокадо та фірмовий флет-вайт.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Якщо у вас є алергія чи особливі харчові обмеження, повідомте нас — підберемо найкращі страви."
+        },
+        {
+          "text": "Без глютену: наші ньокі, салати та суп дня можемо приготувати без глютену."
+        },
+        {
+          "text": "Без молочного: попросіть соус помодоро без моцарели, а будь-яку каву зробимо на вівсяному молоці."
+        },
+        {
+          "text": "Алергія на горіхи: горіхи є лише в песто та гранолі, усе інше готується без горіхів."
+        },
+        {
+          "text": "Веганське: тост із авокадо, боул із сочевицею та томатний суп повністю веганські."
+        },
+        {
+          "text": "Яйця: яйця Бенедикт, карбонара та тирамісу містять яйця."
+        },
+        {
+          "text": "Морепродукти: молюски є лише у п’ятничній паельї."
+        },
+        {
+          "text": "Наша кухня невелика, тож сліди алергенів не можна повністю виключити — попередьте офіціанта."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Ми приймаємо готівку, банківські картки та мобільні платежі. Повідомте, якщо вам потрібен чек."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Так, ми готуємо із собою! Перегляньте меню тут і надішліть замовлення — усе буде готово приблизно за 20 хвилин."
+        },
+        {
+          "text": "Ось наше актуальне меню",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Самовивіз біля стійки — просто назвіть своє ім’я."
+        },
+        {
+          "text": "Також доставляємо в радіусі 2 км для замовлень від $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Ми цінуємо ваші відгуки! Поділіться враженнями та підкажіть, що ми можемо покращити."
+        }
+      ]
+    }
+  ],
+  "quickRepliesDemo": {
+    "panelHeightDp": 175,
+    "animatedEmoji": {
+      "👋": "assets/wave.tgs"
+    }
+  },
+  "chatThanos": false,
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,138 @@
+{
+  "appLanguage": "en",
+  "script": "script.C.json",
+  "theme": {
+    "base": "Blue"
+  },
+  "liquidGlass": true,
+  "performanceClass": "high",
+  "capture": {
+    "timeScale": 7
+  },
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "me": {
+    "kind": "user",
+    "firstName": "Marco",
+    "lastName": "Rossi",
+    "username": "marcorossi",
+    "phone": "393331234567",
+    "premium": false,
+    "emoji": "🎬",
+    "starsBalance": 9500
+  },
+  "contacts": [
+    {
+      "kind": "user",
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/avatars/alice-original.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "messages": [],
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Default.png"
+      }
+    },
+    {
+      "kind": "user",
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Are you coming for dinner?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mom is asking"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Hello??"
+        }
+      ]
+    },
+    {
+      "kind": "user",
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Look at these oranges"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Fresh from the market"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "I'll bring some tomorrow"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Deal?"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Alice",
+    "Little Sister",
+    "Penelope"
+  ],
+  "paidMessagesNoUndo": true,
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Thanks so much"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/wolf-original.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "This summer, I promise!"
+    }
+  ],
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Default.png",
+  "visualClock": {
+    "singleText": 1,
+    "stableCard": 1,
+    "introGlass": 1
+  },
+  "demoLook": {
+    "glassBlurDp": 27,
+    "messageTime": "10:30",
+    "outgoingTime": "#409445",
+    "bubble": "#E0FFC7",
+    "hideStickerTime": true
+  }
+}

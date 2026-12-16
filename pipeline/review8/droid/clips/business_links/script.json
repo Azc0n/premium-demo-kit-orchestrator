@@ -1,0 +1,196 @@
+{
+  "feature": "business_links",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "org.telegram.ui.Business.BusinessLinksActivity"
+    }
+  },
+  "usefulHeight": 603,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "slideTransitionMs": 452,
+  "autoConfirm": 0.3,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.25,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 1.0,
+      "action": "tap",
+      "target": "settings.row:@BusinessLinksAdd"
+    },
+    {
+      "t": 2.05,
+      "action": "type",
+      "text": "Hello! Are there any seats available\nfor the next flight to Mars, and could\nyou provide the price details?",
+      "rollIn": true,
+      "stagger": 0.006,
+      "params": {
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 3.45,
+      "action": "tap",
+      "target": "composer.done"
+    },
+    {
+      "t": 3.53,
+      "action": "command",
+      "name": "openWebsite",
+      "params": {
+        "url": "https://teleport.to.mars/"
+      }
+    },
+    {
+      "t": 4.42,
+      "action": "command",
+      "name": "webEval",
+      "params": {
+        "js": "promoStart()"
+      }
+    },
+    {
+      "t": 5.95,
+      "action": "tap",
+      "target": "web.button"
+    },
+    {
+      "t": 6.95,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 7.6,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "from": "Teleport Travel 🚀",
+        "text": "Hello Space Explorer! 🚀\nMars seats for June 12, 2027 -\nEconomy: $1.2M, Business: $2.5M.\nJoin us for a cosmic journey!"
+      }
+    },
+    {
+      "t": 8.17,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      }
+    },
+    {
+      "t": 8.18,
+      "action": "command",
+      "name": "forgetNewLink"
+    },
+    {
+      "t": 8.19,
+      "action": "command",
+      "name": "closeWebTabs"
+    },
+    {
+      "t": 8.27,
+      "action": "command",
+      "name": "backToLinks"
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ],
+  "greetingStickerDp": 144,
+  "slideOpen402": [
+    0,
+    1,
+    5,
+    16,
+    38,
+    74,
+    127,
+    178,
+    218,
+    250,
+    274,
+    296,
+    312,
+    326,
+    338,
+    348,
+    358,
+    366,
+    372,
+    378,
+    382,
+    386,
+    390,
+    394,
+    396,
+    398,
+    400,
+    402
+  ],
+  "slideClose402": [
+    0,
+    1,
+    5,
+    16,
+    38,
+    74,
+    127,
+    178,
+    218,
+    250,
+    274,
+    296,
+    312,
+    326,
+    338,
+    348,
+    358,
+    366,
+    372,
+    378,
+    382,
+    386,
+    390,
+    394,
+    396,
+    398,
+    400,
+    402
+  ]
+}

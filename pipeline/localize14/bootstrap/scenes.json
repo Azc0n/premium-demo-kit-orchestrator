@@ -1,0 +1,1064 @@
+{
+ "versions": {
+  "iOS": "13.5.1",
+  "Android": "13.4.7"
+ },
+ "shows": [
+  {
+   "id": "infinite_reactions",
+   "title": "Неограниченные реакции",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 1020,
+      "fps": "60/1",
+      "seconds": 17.0,
+      "sha256": "b71326a995fb77362dc26341a207cbda082fa83ad2562aca239fc72789408fad"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 1020,
+      "fps": "60/1",
+      "seconds": 17.0,
+      "sha256": "17316ba13bce251456edff8a638b2f0b287b7e92b8ae7b1cda7e33f668bab67f"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 7.9,
+   "android_scale_by_language": {
+    "de": 8.5,
+    "ar": 5.8,
+    "id": 8.5,
+    "he": 9.9
+   },
+   "revision": 1
+  },
+  {
+   "id": "animated_userpics",
+   "title": "Видеоаватары",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 480,
+      "fps": "60/1",
+      "seconds": 8.0,
+      "sha256": "95ceaab7a2565add9bb63c5560611353bdddb9c5e0533731e70b1426bcada90a"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 480,
+      "fps": "60/1",
+      "seconds": 8.0,
+      "sha256": "8061e1aa91df97ca77a7ae60c1e503fe1c099a5d993c1d3df2acb70baa8dc9fe"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.3,
+   "android_scale_by_language": {
+    "fa": 8.7,
+    "de": 5.5,
+    "ar": 5.5,
+    "it": 6.25,
+    "ru": 5.5,
+    "fr": 8.7,
+    "he": 5.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "profile_badge",
+   "title": "Значок Premium",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 300,
+      "fps": "60/1",
+      "seconds": 5.0,
+      "sha256": "986464d5bf44ef7c85042838c2f394aea07985a8a8242cc3f7e5bc596edda125"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 300,
+      "fps": "60/1",
+      "seconds": 5.0,
+      "sha256": "dee7bf4cc0f4f7f68f47ae6161e49cc219a90e4f76bb86e539c187c608b2fa04"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "art",
+   "android_scale": 5.25,
+   "android_scale_by_language": {},
+   "revision": 1
+  },
+  {
+   "id": "ai_compose",
+   "title": "Редактор с ИИ",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 1080,
+      "fps": "60/1",
+      "seconds": 18.0,
+      "sha256": "54f0510dca8975165f35b2a80dc124491a47dbf23f47ead59d3f2657fc6cd2fa"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 1080,
+      "fps": "60/1",
+      "seconds": 18.0,
+      "sha256": "1cd4c4f3ea78ef3b4efe981db3eae3fe92108d1e4cd0a3f05cda4fff80ee0b54"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 8.0,
+   "android_scale_by_language": {
+    "nl": 9.6,
+    "ms": 10.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "more_upload",
+   "title": "Файлы до 4 ГБ",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 390,
+      "fps": "60/1",
+      "seconds": 6.5,
+      "sha256": "2df972bd6cc23fe5415507829b9e30e0c140dd09294e8cde63ea2e7baf774111"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 390,
+      "fps": "60/1",
+      "seconds": 6.5,
+      "sha256": "5c5270b0103abd0be4f8ec5fdff08e0f9df31cb264cf3b7fe06a9e14d3e2c71e"
+     }
+    }
+   },
+   "crop": "Bottom",
+   "finisher": "native",
+   "android_scale": 5.25,
+   "android_scale_by_language": {
+    "fa": 8.5,
+    "de": 5.5,
+    "nl": 8.5,
+    "ar": 5.5,
+    "ru": 5.5,
+    "he": 5.5,
+    "kk": 8.7
+   },
+   "revision": 1
+  },
+  {
+   "id": "quick_replies",
+   "title": "Быстрые ответы",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 600,
+      "fps": "60/1",
+      "seconds": 10.0,
+      "sha256": "50a6d5e064f1b4b3f26081c85e2a64c1ebcdbae18c70a4939835bf8c95fe742f"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 600,
+      "fps": "60/1",
+      "seconds": 10.0,
+      "sha256": "5cfe0ac65fddbcd754e06bc815e59d37af19230d05f169bbb4dcf2d59126bfe6"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 6.0,
+   "android_scale_by_language": {
+    "de": 4.0,
+    "ar": 4.0,
+    "pt-br": 7.25,
+    "ru": 4.0,
+    "id": 8.5,
+    "he": 4.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "last_seen",
+   "title": "Время посещения и прочтения",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 990,
+      "fps": "60/1",
+      "seconds": 16.5,
+      "sha256": "24c7522fcaf72fefc9bccaf1102954b1f5bfeb85f73f5611ab9c7fb2e412c6ff"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 990,
+      "fps": "60/1",
+      "seconds": 16.5,
+      "sha256": "cc1f4f915a95b17867f9d072dba86919b4f92d41a5d5841f7fb42f5f4b71c0d9"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.25,
+   "android_scale_by_language": {
+    "de": 5.5,
+    "ar": 5.5,
+    "ko": 7.25,
+    "ru": 5.5,
+    "he": 5.5
+   },
+   "revision": 1,
+   "android_scale_by_part": {
+    "B": {
+     "*": 9.0,
+     "pt-br": 10.0
+    }
+   }
+  },
+  {
+   "id": "effects",
+   "title": "Эффекты сообщений",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 1080,
+      "fps": "60/1",
+      "seconds": 18.0,
+      "sha256": "de3e05393eabd3146a7259248ca079cd4eb865597f06a9d97a0d4467e83a16e9"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 1080,
+      "fps": "60/1",
+      "seconds": 18.0,
+      "sha256": "27472d3ce72eac81f0e97563d96ed48a7156b85f5d713499f1d1ff06fdab397d"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "polish",
+   "android_scale": 9.65,
+   "android_scale_by_language": {
+    "fa": 10.5,
+    "ar": 8.7,
+    "be": 10.5,
+    "kk": 11.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "wallpapers",
+   "title": "Обои для двоих",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 870,
+      "fps": "60/1",
+      "seconds": 14.5,
+      "sha256": "32f5b653b149493c06b2a3c5ccb4d8a18f7115ae3a09eedb87c3da176104a6f0"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 870,
+      "fps": "60/1",
+      "seconds": 14.5,
+      "sha256": "61e5ffeca0c098854f3ae6a386f2c0f0c1d8d20bd978cc2192d8f44b1a2bcc63"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 7.0,
+   "android_scale_by_language": {
+    "fr": 8.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "saved_tags",
+   "title": "Метки в Избранном",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 601,
+      "fps": "60/1",
+      "seconds": 10.016666666666667,
+      "sha256": "358c663dcb9809f0c438707f68cf4c3cafe91e74f81d24ebacd6ba687ec1cc1c"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 601,
+      "fps": "60/1",
+      "seconds": 10.016666666666667,
+      "sha256": "4cbc4fdf6e1cbbd741c10b964c96b50bf86a9a9b86ddd96a37681399e5151b44"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.8,
+   "android_scale_by_language": {
+    "en": 6.0,
+    "fa": 8.7,
+    "nl": 8.7,
+    "pt-br": 8.7,
+    "ko": 8.7,
+    "ms": 8.7
+   },
+   "revision": 1
+  },
+  {
+   "id": "rich_formatting",
+   "title": "Форматирование статьи",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 840,
+      "fps": "60/1",
+      "seconds": 14.0,
+      "sha256": "5e251afc7b2da61555db589d1357d59a3d0420d300d08751282a9969ab120869"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 840,
+      "fps": "60/1",
+      "seconds": 14.0,
+      "sha256": "22e564f1aad683e4f5411aba845e0d30ff963782faef1f47e34f83adbc025f54"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 7.0,
+   "android_scale_by_language": {},
+   "revision": 1
+  },
+  {
+   "id": "voice_to_text",
+   "title": "Расшифровка голосовых сообщений",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 660,
+      "fps": "60/1",
+      "seconds": 11.0,
+      "sha256": "2d435c5f111fcf21aa27aa7e57db7b64534b688abb49d438c0dfd26ba82fe251"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 660,
+      "fps": "60/1",
+      "seconds": 11.0,
+      "sha256": "0cb814292e9264f64cd692b1e0f7ced9aabb0a3ea173eb51a05a928f7f6af68a"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "art",
+   "android_scale": 7.25,
+   "android_scale_by_language": {
+    "fa": 6.8,
+    "de": 4.0,
+    "nl": 9.0,
+    "ar": 9.0,
+    "it": 8.7,
+    "ru": 9.0,
+    "he": 6.8
+   },
+   "revision": 1
+  },
+  {
+   "id": "business_hours",
+   "title": "Часы работы",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "c6f12663ca550cdcedb76019ed22ce73daa1e5793c41199782e338eac0504398"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "b0b2eb6a5563dc40d21950b80b8c856ea7362eb7d6a5bbf44ef1b05c734f4143"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 2.8,
+   "android_scale_by_language": {},
+   "revision": 1
+  },
+  {
+   "id": "peer_colors",
+   "title": "Цвет имени и профиля",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 420,
+      "fps": "60/1",
+      "seconds": 7.0,
+      "sha256": "9df13b677ef3b12df6710fbe6a8ca35bdd286b2ae85e6dc308bed3405b7846c6"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 420,
+      "fps": "60/1",
+      "seconds": 7.0,
+      "sha256": "ecc7483a193e484e99927906f3a878b19b9f678922899fe9a3b39dc3ea26ac84"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "polish",
+   "android_scale": 4.0,
+   "android_scale_by_language": {
+    "he": 8.7,
+    "ms": 7.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "gifts",
+   "title": "Улучшение подарка",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 1140,
+      "fps": "60/1",
+      "seconds": 19.0,
+      "sha256": "59c4a15ccb06c3a90f8c2308729d1022f95eb4f36a30e3f250b24d60073bb150"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 1140,
+      "fps": "60/1",
+      "seconds": 19.0,
+      "sha256": "2c625b2f5eb05320146eb0d4fece703d983e624afb0b0501ffc62367cd41d05a"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.8,
+   "android_scale_by_language": {
+    "ms": 9.2
+   },
+   "revision": 1
+  },
+  {
+   "id": "emoji_status",
+   "title": "Статус с таймером",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 1170,
+      "fps": "60/1",
+      "seconds": 19.5,
+      "sha256": "e91f29982147cfbfeb4a0d6bf90cf70e6d0177726ed4429e6db00ac4cb85928c"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 1170,
+      "fps": "60/1",
+      "seconds": 19.5,
+      "sha256": "b172143820ba3c0c736903244fb2f9963c3400649490064f87a3869d8c47e398"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 4.5,
+   "android_scale_by_language": {
+    "de": 5.5,
+    "ar": 5.5,
+    "ru": 5.5,
+    "he": 5.5,
+    "ms": 7.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "animated_emoji",
+   "title": "Анимированные эмодзи",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 450,
+      "fps": "60/1",
+      "seconds": 7.5,
+      "sha256": "a11a54d8b19fabc7cd13fec925b798bceae819d7fc8779c4ec670a41c9c90b1e"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 450,
+      "fps": "60/1",
+      "seconds": 7.5,
+      "sha256": "3c8a602893d9575ef64599043494bc647e12ca0771e231c66bf4f679d859bdeb"
+     }
+    }
+   },
+   "crop": "Bottom",
+   "finisher": "art",
+   "android_scale": 4.0,
+   "android_scale_by_language": {
+    "de": 5.5,
+    "ar": 5.5,
+    "ru": 5.5,
+    "he": 5.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "business_location",
+   "title": "Адрес на карте",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "35848d1774f1fa348426ed264f182684cdaadab6fdb62e2cff0c514066cd1750"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "2bae61c2082b5f4927d1674469cf041a3a593396454f25c0ecd534535bf919be"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 2.8,
+   "android_scale_by_language": {},
+   "revision": 1
+  },
+  {
+   "id": "business_bots",
+   "title": "Подключение бизнес-бота",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 451,
+      "fps": "60/1",
+      "seconds": 7.516666666666667,
+      "sha256": "66f91642a4c66675749649f3c9efd9c701e62da6d1b56fb11cdde26769507e89"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 451,
+      "fps": "60/1",
+      "seconds": 7.516666666666667,
+      "sha256": "78c90c7c197d352941995516b9c581fc42c7efb79f2517eada731a6d9a35c69d"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.25,
+   "android_scale_by_language": {
+    "de": 5.5,
+    "ar": 5.5,
+    "ru": 7.0,
+    "ms": 8.7,
+    "id": 8.7,
+    "he": 5.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "business_intro",
+   "title": "Стартовая карточка бизнеса",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "01af56817372fce21c206ae018a9d490ca41e222b00c04b6b5bca7a76e8df091"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "0a85d967ebc05835af54697eac679f00ad65693fa859b15691b3be056d020136"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 3.5,
+   "android_scale_by_language": {
+    "de": 4.0,
+    "ar": 4.0,
+    "pt-br": 6.5,
+    "ms": 8.7,
+    "ru": 4.0,
+    "he": 4.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "business_links",
+   "title": "Ссылки на чат",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "0bf4caf8d36b7302fb9b554955816929441e485d06962a0245b85e10ac08b707"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "e5f658442458013249f0c12a8975366a4d7c4284449f8adb9624438884e4dc15"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 4.0,
+   "android_scale_by_language": {
+    "en": 9.0,
+    "de": 5.775,
+    "ar": 8.7
+   },
+   "revision": 1
+  },
+  {
+   "id": "message_privacy",
+   "title": "Сообщения за звёзды",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 990,
+      "fps": "60/1",
+      "seconds": 16.5,
+      "sha256": "5e61c6fcd1ea95bcf047af2ae77b1de3aad2e95030830b77a56693e16eb45163"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 990,
+      "fps": "60/1",
+      "seconds": 16.5,
+      "sha256": "2201c241314e66a9265dc8f4112ee0ed40b8bf1ce884d4c3769fac8ab6face86"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.4,
+   "android_scale_by_language": {
+    "de": 4.0,
+    "ms": 7.4
+   },
+   "revision": 1,
+   "android_scale_by_part": {
+    "C": {
+     "fa": 7.0,
+     "nl": 8.7
+    }
+   }
+  },
+  {
+   "id": "message_privacy_legacy",
+   "title": "Кто может написать",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 630,
+      "fps": "60/1",
+      "seconds": 10.5,
+      "sha256": "536eeb85236ff4ab63a91542ed85e1ba5b38b6358b9b3b77022f003f5eef559b"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 630,
+      "fps": "60/1",
+      "seconds": 10.5,
+      "sha256": "effe7a35bef25f0cf788f7c9d408fe839b3c1c00bf0fc86c603b585a3c919a0b"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.4,
+   "android_scale_by_language": {
+    "ms": 7.1
+   },
+   "revision": 1,
+   "android_scale_by_part": {
+    "A": {
+     "es": 8.5
+    }
+   }
+  },
+  {
+   "id": "pm_noforwards",
+   "title": "Запрет пересылки",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 780,
+      "fps": "60/1",
+      "seconds": 13.0,
+      "sha256": "49486c2a4c7ad7b80b229b1593e4d41e84a161593de3176184295d91664b2f17"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 780,
+      "fps": "60/1",
+      "seconds": 13.0,
+      "sha256": "a7719feeec920083592a3e4483c7c37c9a5f2fc8603f0716dcb3c01d7250f59a"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "polish",
+   "android_scale": 4.0,
+   "android_scale_by_language": {
+    "de": 8.7,
+    "nl": 8.7,
+    "ar": 8.7,
+    "it": 8.7,
+    "pt-br": 8.7,
+    "ru": 8.7,
+    "id": 8.7,
+    "uz": 8.7,
+    "pl": 8.7,
+    "tr": 8.7,
+    "he": 8.7,
+    "kk": 8.7,
+    "ms": 6.3
+   },
+   "revision": 1
+  },
+  {
+   "id": "todo",
+   "title": "Совместный список дел",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 600,
+      "fps": "60/1",
+      "seconds": 10.0,
+      "sha256": "a207521a604a456daa25eb38a3cff69d9e2d976e810e9e2d4beb89232304a932"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 600,
+      "fps": "60/1",
+      "seconds": 10.0,
+      "sha256": "3c0816faa3931523fde19904a6aa4f82f403a7f036bab127de4a9cfdb9a3a6b8"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 6.25,
+   "android_scale_by_language": {
+    "de": 7.0,
+    "ms": 8.7,
+    "pl": 8.7
+   },
+   "revision": 1
+  },
+  {
+   "id": "no_ads",
+   "title": "Без рекламы",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 280,
+      "fps": "60/1",
+      "seconds": 4.666666666666667,
+      "sha256": "d8c191b4cfb639552181b125c13a1fbcf3ea7d25182c4307764f86ace6fb6096"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 280,
+      "fps": "60/1",
+      "seconds": 4.666666666666667,
+      "sha256": "b1af632ca94144fe3b29b4b0734056de6821d89b303c063b47825ba148678869"
+     }
+    }
+   },
+   "crop": "Bottom",
+   "finisher": "art",
+   "android_scale": 7.0,
+   "android_scale_by_language": {
+    "nl": 3.5
+   },
+   "revision": 2
+  },
+  {
+   "id": "folder_tags",
+   "title": "Метки папок",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "68e7c37a334e3aae402d875efb11db192a21ec59839caf14a52f08886530e007"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 210,
+      "fps": "60/1",
+      "seconds": 3.5,
+      "sha256": "892b3a2cd454d925c2ac76e8cd3fbd94e1a73ff1761a3aaf5c899a0a6e936b97"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 3.5,
+   "android_scale_by_language": {
+    "de": 4.0,
+    "ar": 4.0,
+    "ru": 4.0,
+    "he": 4.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "advanced_chat_management",
+   "title": "Архив и порядок папок",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 285,
+      "fps": "60/1",
+      "seconds": 4.75,
+      "sha256": "582755db87c360658f6dcbee412b7ee602e7b0a5889b6476a5ec55c372865701"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 285,
+      "fps": "60/1",
+      "seconds": 4.75,
+      "sha256": "2e35e36d88446822759810b82a192bf2d34d3f4da16c7777fb6a9ed8c67a0622"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.25,
+   "android_scale_by_language": {
+    "fa": 7.0,
+    "de": 4.0,
+    "ar": 4.0,
+    "pt-br": 3.5,
+    "ru": 4.0,
+    "he": 4.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "greeting_message",
+   "title": "Автоприветствие",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 270,
+      "fps": "60/1",
+      "seconds": 4.5,
+      "sha256": "46311a0f43b06a0482824a65852bab7f0ae031880b8501c31139a9e72f7e555d"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 270,
+      "fps": "60/1",
+      "seconds": 4.5,
+      "sha256": "94593ee676d4d1e99b40f4559a29e8decc588e0a4810aac89f692138a91d9ec6"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.4,
+   "android_scale_by_language": {
+    "ar": 5.5,
+    "ms": 8.7
+   },
+   "revision": 1
+  },
+  {
+   "id": "away_message",
+   "title": "Сообщение об отсутствии",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 270,
+      "fps": "60/1",
+      "seconds": 4.5,
+      "sha256": "616af7fc130a8bf10f189717c5d4d3e81fd84f44e41767045ba804e12623ce81"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 270,
+      "fps": "60/1",
+      "seconds": 4.5,
+      "sha256": "4ec3c4656eaa67f488d17143602f4ba46812cbc6e2c3cd13d2b226e884df376e"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 5.4,
+   "android_scale_by_language": {
+    "it": 8.5
+   },
+   "revision": 1
+  },
+  {
+   "id": "faster_download",
+   "title": "Быстрая загрузка",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "073dd3af3cd1e2c8522116349e1815e5f5bb387f819072dc78b251c6431124e5"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "29a5287c740cdb834fd0d912db7390d835b28c74a0c21c70fc61335484b93ca6"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "polish",
+   "android_scale": 9.5,
+   "android_scale_by_language": {
+    "de": 7.0,
+    "ru": 7.0
+   },
+   "revision": 1
+  },
+  {
+   "id": "translations",
+   "title": "Перевод чатов",
+   "tracks": {
+    "iOS": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "0f9cf6d06b577ea3a406c89b3c442141e573cbfc03e1bbe07116929b9dc82c48"
+     }
+    },
+    "Android": {
+     "new": {
+      "frames": 540,
+      "fps": "60/1",
+      "seconds": 9.0,
+      "sha256": "a9c9f82e909ed807f9c16d59eea64875c77576fbac5f7337fc8c15729b78ed2d"
+     }
+    }
+   },
+   "crop": "Top",
+   "finisher": "native",
+   "android_scale": 7.0,
+   "android_scale_by_language": {
+    "de": 5.8,
+    "ar": 5.8,
+    "pt-br": 8.85,
+    "ru": 5.8,
+    "he": 8.85,
+    "ms": 9.5
+   },
+   "revision": 1
+  }
+ ],
+ "geometry": {
+  "width": 780,
+  "height": 1170,
+  "fps": 60,
+  "ios_width_pt": 402,
+  "ios_bottom_inset_pt": 28,
+  "ios_button_diameter_pt": 40
+ },
+ "languages": {
+  "en": "english",
+  "fa": "persian",
+  "de": "german",
+  "nl": "dutch",
+  "es": "spanish",
+  "ar": "arabic",
+  "it": "italian",
+  "pt-br": "portuguese-brazil",
+  "ko": "korean",
+  "ms": "malay",
+  "ru": "russian",
+  "fr": "french",
+  "id": "indonesian",
+  "uk": "ukrainian",
+  "uz": "uzbek",
+  "pl": "polish",
+  "tr": "turkish",
+  "be": "belarusian",
+  "he": "hebrew",
+  "kk": "kazakh"
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "theme": "light",
+  "language": "en",
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": false,
+  "duration": 12.5,
+  "start": {
+    "screen": "profile",
+    "peer": "Alicia"
+  },
+  "usefulHeight": 728,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "hidden": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.633,
+      "action": "tap",
+      "target": "profile.statusPill",
+      "params": {
+        "touch": false
+      }
+    },
+    {
+      "t": 5.84,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "time": "9:41"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 7.8,
+      "action": "tap",
+      "target": "profile.action:Message"
+    },
+    {
+      "t": 9.15,
+      "action": "tap",
+      "target": "chat.message:Need our lecture notes?"
+    },
+    {
+      "t": 11.133,
+      "action": "command",
+      "name": "closeMenu",
+      "hidden": true
+    },
+    {
+      "t": 12.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.9,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 300000
+}

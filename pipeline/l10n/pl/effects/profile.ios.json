@@ -1,0 +1,77 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Hej!",
+          "time": "9:41:10 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "Świętuję urodziny w tę sobotę o 19:00 i bardzo chcę, żebyś wpadł! Daj znać, czy dasz radę. 💃",
+          "time": "9:41:20 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": false,
+          "text": "Dzięki za zaproszenie! Nie mogę się doczekać świętowania. Do zobaczenia w sobotę! 🥰",
+          "time": "9:41:30 PM",
+          "daysAgo": 1
+        }
+      ],
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "Bardzo dziękuję! Doceniam Twoje ciepłe życzenia i liczę na wspaniały rok.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "🎉",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

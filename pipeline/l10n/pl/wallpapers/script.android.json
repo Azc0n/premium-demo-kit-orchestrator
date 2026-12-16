@@ -1,0 +1,273 @@
+{
+  "feature": "wallpapers",
+  "region": "top",
+  "duration": 14.5,
+  "theme": "light",
+  "language": "pl",
+  "start": {
+    "screen": "chat",
+    "peer": "Alicia"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 450000,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "listClipBottom": 550,
+  "_options": "Android take of the 870-frame timeline (plan §3.2): ⋮ → Set Wallpaper → the theme carousel steps 💜 💎 🎄 ⛄ 🐥 🏠 (no rings) → Choose Wallpaper from Gallery → the Eiffel photo → day/night, dimming 20→60→20 % → the lock on Apply for Me and Alicia opens → Apply for Me and Alicia (upload answered offline) → Alicia's ❤️‍🔥 → the reset after the clip's motion (the list scrolls back, the chat's wallpaper dissolves back to 🏠, the service message and the ❤️‍🔥 deleted unseen).",
+  "_stage2": "DECISIONS 56 (Android) + global 4, 6, 14 — pipeline/stage2/wallpapers/android/BRIEF.md. New: restartCustomEmoji in the lead (frame 146 at -0.5 s: the 😂 shows its tears pose at f0) and in the rewind (frame 151 at 14.067 s = F_lead + 30 - 60·(14.4833 - t): f869 shows f0's sticker frame, so the forced seam copy is invisible, through the sheets' heavy-operation pauses); wallpaperMark (t 0); unlockApply at 8.10 (old f486: shackle f486-492, dust f512-540, label slide f518-540); listClipBottom 550 (the composer island's top: the rows leaving in the rewind and the arriving ❤️‍🔥 do not show through the glass); the reset = wallpaperScrollBack 14.017 (0.367 s quintic, old f842-f864) + resetWallpaperChat fadeMs 250 at 14.183 (old dissolve f855-f869) + deleteSent 14.417 (after the scroll, unseen) instead of stage 1's one-frame swap at 14.02. Unchanged: every tap, the carousel, the drags, Apply at 10.02, ❤️‍🔥 at 11.52.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 146,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "note": "stage 2 (row 6): the 😂 sticker and the 🇫🇷 / 😋 custom emoji from frame 146 → TGS frame ~174-176 at t 0 (lol.tgs: tears full size and opaque on frames ~172-5)"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 146,
+        "rate": 1.0356731875719218
+      },
+      "hidden": true,
+      "note": "stage 3: the 😂 driven from the clip clock every tick (it stopped f852-f868 after resetWallpaperChat's theme change); rate 900/869 = 5 loops of 180 frames between f0 and f869 → f869 = f0's frame 177"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "wallpaperMark",
+      "hidden": true,
+      "note": "stage 2: the cells' t-0 positions for wallpaperScrollBack"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "preloadGallery",
+      "hidden": true
+    },
+    {
+      "t": 0.7,
+      "action": "tap",
+      "target": "nav.button:@AccDescrMoreOptions"
+    },
+    {
+      "t": 1.57,
+      "action": "tap",
+      "target": "contextMenu.item:@SetWallpapers"
+    },
+    {
+      "t": 2.33,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💜"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.5,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💎"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.62,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🎄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.8,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "⛄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.1,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🐥"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.55,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🏠"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.02,
+      "action": "tap",
+      "target": "sheet.button:@ChooseBackgroundFromGallery"
+    },
+    {
+      "t": 4.68,
+      "action": "tap",
+      "target": "sheet.asset:5",
+      "note": "the Eiffel photo"
+    },
+    {
+      "t": 5.68,
+      "action": "tap",
+      "target": "preview.dayNight"
+    },
+    {
+      "t": 6.3,
+      "action": "drag",
+      "from": "preview.dimming:0.2",
+      "to": "preview.dimming:0.6",
+      "duration": 0.83
+    },
+    {
+      "t": 7.28,
+      "action": "drag",
+      "from": "preview.dimming:0.6",
+      "to": "preview.dimming:0.2",
+      "duration": 0.6
+    },
+    {
+      "t": 8.1,
+      "action": "command",
+      "name": "unlockApply",
+      "params": {
+        "shackleMs": 100,
+        "dustAtMs": 433,
+        "dustMs": 467,
+        "slideAtMs": 533,
+        "slideMs": 367
+      },
+      "hidden": true,
+      "note": "stage 2 (rows 56, 14): the lock drawn since the preview opened (profile wallpaperUnlock) opens f486-f492, turns to dust f512-f540, the label slides to the centre f518-f540 (old clip f486-f556); programmatic, no ring (none in the old clip)"
+    },
+    {
+      "t": 10.02,
+      "action": "tap",
+      "target": "preview.applyForBoth",
+      "warmup": false,
+      "note": "stage 2: the preview fades out over the day-coloured chat (f602-f614, the sheet's own 200 ms), 'Setting new wallpaper… 0→100 %' f602-f644 (profile wallpaperUpload.progressMs 700), 'You set a new wallpaper for Alicia and you' ~f645"
+    },
+    {
+      "t": 11.52,
+      "action": "command",
+      "name": "deliverIncomingMessage",
+      "params": {
+        "peer": "Alicia",
+        "text": "❤️‍🔥",
+        "banner": false
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.85,
+      "action": "command",
+      "name": "playMessageEffect",
+      "params": {
+        "message": "lastIncomingEmoji"
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "stage 3 (Q24, decided by Claude 2026-11-25): the ❤️‍🔥 full-screen effect as in the old Android clip (f705-f839)"
+    },
+    {
+      "t": 13.65,
+      "action": "command",
+      "name": "fadeEmojiEffects",
+      "params": {
+        "ms": 300
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "stage 3: the 3-s effect fades out f819-f837, before the reset scroll (old clip: gone at f839)"
+    },
+    {
+      "t": 14.017,
+      "action": "command",
+      "name": "wallpaperScrollBack",
+      "params": {
+        "duration": 0.367
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "stage 2 (rows 56, 4): the list scrolls back to the t-0 positions, RecyclerView's quintic ease-out f841-f863 (old f842-f864); the service message and the ❤️‍🔥 leave under listClipBottom"
+    },
+    {
+      "t": 14.067,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 151,
+        "skipStickers": true
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "stage 2 (row 6): re-phase while the list moves ~50 dp/frame (every start-state cell laid out by then); 151 = 146 + 30 - 60·(14.4833 - 14.067): f869 shows f0's sticker frame (176), as away_message / greeting_message / animated_emoji (f(N-1) = f0's phase), so the finisher's forced copy of f0 changes nothing (critic 11-15: was 150 = one frame before f0, which the forced copy turned into a 2-frame skip at the seam)"
+    },
+    {
+      "t": 14.183,
+      "action": "command",
+      "name": "resetWallpaperChat",
+      "params": {
+        "peer": "Alicia",
+        "fadeMs": 250
+      },
+      "hidden": true,
+      "warmup": false,
+      "note": "stage 2: the photo dissolves into the 🏠 theme f851-f866 (the app's cross-fade on the demo clock; the pattern's own 250 ms fade-in with it)"
+    },
+    {
+      "t": 14.417,
+      "action": "command",
+      "name": "deleteSent",
+      "hidden": true,
+      "warmup": false,
+      "note": "the session's service message and ❤️‍🔥, now below the clip line, deleted without item animation"
+    },
+    {
+      "t": 14.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.5,
+      "action": "end"
+    }
+  ],
+  "_stage3": "2026-11-25 (Claude, unattended run): 😂 driven by playSticker {message: sticker} (was frozen f852-f868 → seam jump); restartCustomEmoji skips stickers; ❤️‍🔥 SUPER effect played at 11.85 and faded 13.65-13.95 (Q24). Previous: script.android.json.pre-stage3."
+}

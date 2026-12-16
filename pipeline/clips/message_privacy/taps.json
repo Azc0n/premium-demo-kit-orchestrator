@@ -1,0 +1,22 @@
+{
+  "screen_width_pt": 402,
+  "_note": "ESTIMATES from the 13.2 layouts (plan.md section 7), in pt of the full 402x874 screen, to be replaced by the autopilot's logged live positions. Times are clip seconds (touch-down). iOS values; Android dp differ for the slider (its step table differs: 750 -> x~228, 100 -> x~106 at y~440) and the dialog button (~300, 385): see _android_overrides. The hidden 'Don't ask again' tap has no ring and is not listed.",
+  "taps": [
+    { "t": 0.467, "x": 201, "y": 208, "kind": "tap", "_what": "row 'My Contacts and Premium Users' (old frame: 360,375 px -> 201,209 pt)" },
+    { "t": 3.983, "x": 201, "y": 252, "kind": "tap", "_what": "row 'Charge for Messages' (old: 360,455 px -> 201,254 pt)" },
+    { "t": 5.000, "x": 201, "y": 425, "kind": "drag", "to": [146, 425], "duration": 0.517, "_what": "price slider knob 750 -> 100 Stars (old: 355->245 px at y 760 -> 198->137 pt at 425); the ring contracts on the knob at 5.000 and follows it" },
+    { "t": 9.733, "x": 363, "y": 575, "kind": "tap", "_what": "send pill '*100' on the composer at the crop line (old: 650,1030 px -> 363,575 pt)" },
+    { "t": 11.233, "x": 201, "y": 372, "kind": "tap", "_what": "alert button 'Pay for 1 Message' (alert centred in the 603-pt window; old: 360,627 px -> 201,350 pt)" },
+    { "t": 13.750, "x": 363, "y": 575, "kind": "tap", "_what": "send pill '*100' (2nd message)" }
+  ],
+  "_android_overrides": {
+    "taps": [
+      { "t": 0.467, "x": 201, "y": 195, "kind": "tap" },
+      { "t": 3.983, "x": 201, "y": 245, "kind": "tap" },
+      { "t": 5.000, "x": 228, "y": 440, "kind": "drag", "to": [106, 440], "duration": 0.517 },
+      { "t": 9.733, "x": 363, "y": 575, "kind": "tap" },
+      { "t": 11.233, "x": 300, "y": 385, "kind": "tap", "_what": "dialog text button 'Pay for 1 Message' (right-aligned; old: 485,693 px -> 271,387 dp)" },
+      { "t": 13.750, "x": 363, "y": 575, "kind": "tap" }
+    ]
+  }
+}

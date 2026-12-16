@@ -1,0 +1,89 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "datePillToday": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "port",
+    "phone": "441234567890",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Teleport Travel에 오신 것을 환영합니다",
+        "text": "성간 여행의 개척자",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-space-ios.jpg"
+      },
+      "messages": []
+    }
+  ],
+  "dialogOrder": [],
+  "businessLinks": [
+    {
+      "title": "안전",
+      "slug": "ZLsoBO93622",
+      "message": "Teleport Travel은 화성으로 가는 동안 승객 안전을 어떻게 보장하나요?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "비행 전에 어떤 훈련이 필요한가요?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "안녕하세요! 다음 화성행 항공편에 잔여 좌석이 있는지와 요금 안내를 받을 수 있을까요?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html",
+      "close": {
+        "duration": 500,
+        "curve": [
+          0.4,
+          0.0,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    "phoneLink": true
+  },
+  "languageFile": "lang.xml"
+}

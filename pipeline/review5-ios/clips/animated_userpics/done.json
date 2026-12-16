@@ -1,0 +1,5 @@
+{
+  "src": "six/ios/animated_userpics/trimmed.mp4",
+  "taps": "six/ios/animated_userpics/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

@@ -1,0 +1,266 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "avatarPath": "assets/av/me.jpg",
+  "showSetStatusRow": true,
+  "defaultStatusEmoji": [
+    "status-wave",
+    "status-zzz",
+    "status-minus",
+    "status-palm",
+    "status-cutlery",
+    "status-bag",
+    "status-briefcase",
+    "status-eyes",
+    "status-game",
+    "status-nails",
+    "status-grin",
+    "status-duck",
+    "status-strawberry",
+    "status-frog",
+    "status-chick",
+    "status-teacher",
+    "status-hand",
+    "status-fruit",
+    "status-monkey",
+    "status-island",
+    "status-robot",
+    "status-popcorn",
+    "status-gift"
+  ],
+  "customEmoji": {
+    "status-wave": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs",
+    "status-zzz": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-696.tgs",
+    "status-minus": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-713.tgs",
+    "status-palm": "assets/palm-static.tgs",
+    "status-cutlery": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-468.tgs",
+    "status-bag": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-227.tgs",
+    "status-briefcase": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-228.tgs",
+    "status-eyes": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-184.tgs",
+    "status-game": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-510.tgs",
+    "status-nails": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-216.tgs",
+    "status-grin": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-000.tgs",
+    "status-strawberry": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-410.tgs",
+    "status-frog": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs",
+    "status-chick": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-254.tgs",
+    "status-teacher": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-196.tgs",
+    "status-hand": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-156.tgs",
+    "status-fruit": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-413.tgs",
+    "status-monkey": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-247.tgs",
+    "status-island": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-537.tgs",
+    "status-robot": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-116.tgs",
+    "status-popcorn": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-446.tgs",
+    "status-gift": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-608.tgs",
+    "status-duck": "assets/duck/duck-hat.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "premium": true,
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:30",
+          "text": "Thứ Sáu này tụi mình làm gì mừng sinh nhật Jen?"
+        }
+      ],
+      "avatarPath": "assets/av/emma.jpg"
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/penelope.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:20",
+          "text": "🎉 tại văn phòng à?"
+        }
+      ]
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/roxanne.jpg",
+      "premium": true,
+      "isOnline": true,
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:05",
+          "text": "Bạn có đến buổi gặp mặt không?"
+        },
+        {
+          "incoming": true,
+          "time": "21:41:10",
+          "text": "Triển thôi!"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/roberto.jpg",
+      "premium": true,
+      "bio": "Nhà thiết kế 23 tuổi từ San Francisco",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:00",
+          "media": {
+            "type": "sticker",
+            "path": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:10 PM",
+          "text": "Các thử nghiệm mới nhất của đài quan sát sóng hấp dẫn"
+        }
+      ]
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "media": {
+          "type": "file",
+          "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/av/digital-nomads.jpg",
+      "memberCount": 24,
+      "onlineCount": 7,
+      "muted": true,
+      "members": [
+        "Emma Torreaux",
+        "Penelope",
+        "Roxanne",
+        "Roberto",
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "Emma Torreaux",
+          "time": "21:39:50",
+          "text": "Thứ Sáu này tụi mình làm gì mừng sinh nhật Jen?"
+        },
+        {
+          "from": "Penelope",
+          "time": "21:40:00",
+          "text": "🎉 tại văn phòng à?"
+        },
+        {
+          "from": "Roxanne",
+          "time": "21:40:10",
+          "text": "Triển thôi!"
+        },
+        {
+          "from": "Roberto",
+          "time": "21:40:20",
+          "media": {
+            "type": "sticker",
+            "path": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "colors": [
+        "#f6d365",
+        "#fda085"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "11:10 AM",
+          "text": "Đã tải các biểu tượng mới lên thư mục chung"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "10:05 AM",
+          "text": "Chốt lịch leo núi Chủ nhật nhé, gặp lúc 7:00 sáng"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Công việc",
+      "chats": [
+        "Emma Torreaux",
+        "Design Team"
+      ]
+    },
+    {
+      "title": "Nhóm",
+      "groups": true
+    },
+    {
+      "title": "Kênh",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "Android twin of taps.json for finish_clip.py on the Pixel/Android emulator take (1206x2622 @ 480 dpi = 402x874 dp; region BOTTOM, window y 271..874 dp). ESTIMATES from the 13.2 glass composer (48 dp field height per line, the in-field paperclip at the field's bottom-right next to the send button when the text's last line is short; gesture nav bar 24 dp) and the glass attach sheet (buttons row 72 dp above the bottom, each ~89 dp wide = 402/4.5, so 'File' (2nd) centres at ~134 dp; the document layout lists Internal Storage / Telegram / Gallery (3x64 dp) under a 56 dp title, then the 'Recent files' header (32 dp) and 56 dp rows). Replace with the autopilot log's live positions (composer.attach may resolve to the side-island button instead, D5).",
+  "screen_width_pt": 402,
+  "taps": [
+    { "t": 2.0,   "x": 318, "y": 802, "kind": "tap", "_note": "paperclip in the field (right of the text, left of the send plane); if isCaptionNearAttach() moved it to the side island use the logged position" },
+    { "t": 2.95,  "x": 134, "y": 846, "kind": "tap", "_note": "'File' glass attach button, 2nd of the bottom row" },
+    { "t": 4.467, "x": 201, "y": 547, "kind": "tap", "_note": "Presets.zip row centre: sheet top ~271 + title 56 + 3x64 rows + 32 header + 28 = 579 if the Telegram folder row exists, 515 without it; 547 is the midpoint estimate" }
+  ]
+}

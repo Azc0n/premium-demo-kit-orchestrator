@@ -1,0 +1,171 @@
+{
+  "feature": "business_location",
+  "region": "top",
+  "duration": 3.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "profile",
+    "peer": "Sweet Bakery",
+    "scroll": "infoBlockUnderNavBar",
+    "state": "header collapsed, bio shown in full, hours collapsed, location row with the map thumbnail (centre ~ (352, 330) dp with scrollOffset 14), Posts tab selected, two grid rows (the second one's top sliver ends the window)",
+    "note": "scroll 'infoBlockUnderNavBar' = the info block's first row (the bio) pinned right under the collapsed navigation bar; Android: PromoDemoScript.applyStartScroll -> ProfileActivity.promoDemoPinInfo() (anchored on userInfoRow, the bio expanded as a tap on 'more' leaves it); iOS: the first info section's top edge under the navigation bar",
+    "scrollOffset": 14,
+    "_scrollOffset": "Android, stage 2 (DECISIONS 15; business_hours row 24): the info card's top 14 dp below the bar, out of the 13.2 header's fade (the first bio line was washed out: min luma 108 against 0-53 for the other lines on the 11-05 delivery)"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "locationSheetTop": 448,
+  "zoomTransition": {
+    "duration": 0.333,
+    "curve": [
+      0.35,
+      0.05,
+      0.0,
+      1.0
+    ],
+    "dim": 0.295,
+    "fromScale": 0.2,
+    "windowBottom": 603,
+    "thumbFade": 0.06
+  },
+  "loop": {
+    "returnsToStart": true,
+    "check": "the logGeometry rows at t=0 and t=3.45 must be equal (every profile row at its t=0 top, the thumb point equal); the log has 'zoomTransition' open start/end and close start/end lines (4 in the take, 4 in the warm-up); last 0.5 s static; frame 209 == frame 0 (seam force)",
+    "pinned": [
+      "status bar clock",
+      "presence text (last seen recently)",
+      "demo date (Tuesday 10:30 AM) so Open and today's hours never recompute"
+    ]
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0",
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "wait",
+      "target": null,
+      "params": {}
+    },
+    {
+      "t": 0.4667,
+      "action": "tap",
+      "target": "profile.row:Location.thumbnail",
+      "hidden": false
+    },
+    {
+      "t": 0.867,
+      "action": "wait",
+      "target": null,
+      "params": {}
+    },
+    {
+      "t": 1.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "map",
+        "label": "map"
+      }
+    },
+    {
+      "t": 2.467,
+      "action": "tap",
+      "target": "nav.back",
+      "hidden": false
+    },
+    {
+      "t": 3.0,
+      "action": "wait",
+      "target": null,
+      "params": {}
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end",
+        "label": "end"
+      }
+    },
+    {
+      "t": 4.0,
+      "action": "end",
+      "target": null,
+      "params": {}
+    }
+  ],
+  "targets": {
+    "profile.row:Location": "Android: the ProfileLocationCell of the profile list, found by its class (PromoDemoTargets.locationRow; language-neutral); iOS: PeerInfoScreenAddressItemNode",
+    "profile.row:Location.thumbnail": "Android: ProfileLocationCell.promoDemoThumbCenter() = the 44 dp thumbnail's centre (right inset 16 dp, top 8 dp) in window coordinates — also the zoom's source rectangle (PromoDemoLocationZoom.thumbRect); iOS: the address item's image node centre",
+    "nav.back": "Android on LocationActivity: SimpleActionBar.getBackButton() (the glass back pill; getActionBar() is null there); iOS: the Location card's glass close (X)"
+  },
+  "setup": [
+    {
+      "action": "open",
+      "screen": "profile",
+      "peer": "Sweet Bakery",
+      "note": "pushed without animation right after launch"
+    },
+    {
+      "action": "tap",
+      "target": "profile.row:Location.thumbnail",
+      "note": "warm-up open of the Location screen (unrecorded; pays for the screen's first layout)"
+    },
+    {
+      "action": "wait",
+      "seconds": 2.0
+    },
+    {
+      "action": "tap",
+      "target": "nav.back",
+      "note": "warm-up close"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.0
+    },
+    {
+      "action": "scroll",
+      "target": "profile.list",
+      "to": "infoBlockUnderNavBar",
+      "note": "programmatic: info block top edge 14 dp under the collapsed navigation bar (start.scrollOffset); log 'positioned'"
+    }
+  ],
+  "postEffects": [
+    {
+      "name": "tapRingOpen",
+      "old": "composited light-blue ring f6-47 on the map thumbnail",
+      "proposal": "finishing pipeline (taps.json)",
+      "recommendation": "pipeline"
+    },
+    {
+      "name": "tapRingClose",
+      "old": "none (the close had no visible cause)",
+      "proposal": "finishing pipeline ring on the back pill, fades by ~f165",
+      "recommendation": "pipeline (show it)"
+    },
+    {
+      "name": "zoomOpenClose",
+      "old": "the thumbnail grows into a rounded card over a dimmed profile (f31-50) and shrinks back (f151-169), made in After Effects",
+      "proposal": "stage 2 (DECISIONS 26): made by the app — 'zoomTransition' (PromoDemoLocationZoom), measured on the old clip",
+      "recommendation": "in-app demo transition"
+    },
+    {
+      "name": "androidStatusBarCrop",
+      "old": "flat band, status bar cropped",
+      "proposal": "drop; standard 10:30 status bar stays",
+      "recommendation": "drop"
+    }
+  ],
+  "frames": 210
+}

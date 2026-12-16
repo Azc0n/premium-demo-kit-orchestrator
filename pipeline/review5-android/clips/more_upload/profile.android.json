@@ -1,0 +1,199 @@
+{
+  "_comment": "more_upload clip, Android 13.2.0 promo-demo profile (English). Group 'NYC Trip' (Alicia, Arthur, Mario): Alicia's duck sticker and 4 GB video (already downloading and playing at frame 0: startDownload in the lead, a scripted curve that never finishes), Arthur's '4 GB?' and Mario's whale + 'Big city, bigger files 🤩' (replies); the draft with an animated 🎉. The attach sheet's File tab lists moreUpload.recentFiles (sparse files in the app's private dir); a single tap on Presets.zip sends it with the draft as its caption (instant upload, sendMedia confirmed by the script). STAND-INS: the duck sticker, the whale, the video (an App Store aerial canyon clip for the NYC drone footage), avatars; default wallpaper (D4). Planner drafts in drafts/.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "_comment": "'Blue' is the built-in light default (Theme.java:211); liquidGlass for the glass composer/sheet as in the other remakes.",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "customEmoji": {
+    "party": "assets/party.tgs",
+    "starstruck": "assets/starstruck.tgs"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "premium": true,
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Arthur",
+      "username": "arthur",
+      "avatarPath": "assets/arthur.jpg",
+      "lastSeen": "recently"
+    },
+    {
+      "firstName": "Mario",
+      "username": "mario",
+      "avatarPath": "assets/mario.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NYC Trip",
+      "emoji": "🗽",
+      "memberCount": 4,
+      "members": [
+        "Alicia",
+        "Arthur",
+        "Mario"
+      ],
+      "messages": [
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Back from the trip! 🗽",
+          "_filler": true
+        },
+        {
+          "from": "Arthur",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Did anyone film the bridge at night?",
+          "_filler": true
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "I did, sending it now",
+          "_filler": true
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/ducks/duck-crane.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "from": "Alicia",
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Went to NYC and got plenty of stock footage",
+          "media": {
+            "type": "video",
+            "path": "assets/nyc-original.mp4",
+            "thumbnailPath": "assets/nyc-original.jpg",
+            "duration": 14,
+            "width": 534,
+            "height": 400,
+            "size": 4194304000,
+            "download": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0.369
+                ],
+                [
+                  9.8,
+                  0.97
+                ],
+                [
+                  120,
+                  0.97
+                ]
+              ],
+              "_curve": "seconds since startDownload (at -5.0 s): 0.369 at t0 (1.48 GB), 0.125/s, capped at 0.97 (never finishes)"
+            }
+          }
+        },
+        {
+          "from": "Arthur",
+          "time": "10:30 PM",
+          "read": true,
+          "replyTo": 4,
+          "text": "4 GB?"
+        },
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/whale.tgs",
+            "emoji": "🐳"
+          }
+        },
+        {
+          "from": "Mario",
+          "time": "10:30 PM",
+          "read": true,
+          "replyTo": 5,
+          "text": "Big city, bigger files [🤩](tg://emoji?name=starstruck)"
+        }
+      ]
+    }
+  ],
+  "moreUpload": {
+    "_comment": "recentFiles: the File tab's Recent files (sparse, newest first by ageMinutes); singleTapSends: a tap on a row sends it at once (D7); instantUploads (default): the upload completes at once",
+    "draft": "Here’s 4 GB of editing presets,\nshould make things easier\nfor your next video [🎉](tg://emoji?name=party)",
+    "singleTapSends": true,
+    "recentFiles": [
+      {
+        "name": "Presets.zip",
+        "size": 4193255424,
+        "ageMinutes": 3
+      },
+      {
+        "name": "Budget2022.doc",
+        "size": 15360,
+        "ageMinutes": 90
+      },
+      {
+        "name": "Contest.zip",
+        "size": 66060288,
+        "ageMinutes": 300
+      },
+      {
+        "name": "Telegram.apk",
+        "size": 67528294,
+        "ageMinutes": 900
+      },
+      {
+        "name": "DataClustering.zip",
+        "size": 540016640,
+        "ageMinutes": 2000
+      }
+    ]
+  },
+  "script": "script.json",
+  "chatThanos": false,
+  "visualClock": {
+    "downloadPeriodMs": 1000,
+    "attachmentMotion": 1
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Winter.png"
+}

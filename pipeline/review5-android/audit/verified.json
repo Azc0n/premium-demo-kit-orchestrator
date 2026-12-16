@@ -1,0 +1,144 @@
+{
+  "effects": {
+    "mode": "party33b",
+    "splices": null,
+    "frames": 1080,
+    "bytes": 18270823,
+    "sha256": "92aa605d5f7ff570c915b0bf4949f178887e8fa6804fc05fc5885ea88d66a38c",
+    "holds": [],
+    "seam_before_finish_luma": 10.301,
+    "preview_seam_exact": true,
+    "takes": [
+      {
+        "raw": "raw/clips/effects/out/effects.android.en.raw.webm",
+        "scale": 7.0,
+        "max_beat_delta_frames": 0.48,
+        "selected": "raw/clips/effects/out/effects.android.en.picks.json",
+        "unique_capture_frames": 1110,
+        "fps": 36.37,
+        "missed": 1,
+        "peak_shift": 0.7000000000000942,
+        "clock_layers": [
+          "ChatMessageCell",
+          "FireworksOverlay",
+          "ImageReceiver",
+          "SvgPlaceholder"
+        ],
+        "clock_intervals": 165
+      }
+    ]
+  },
+  "faster_download": {
+    "mode": "fast34b",
+    "splices": null,
+    "frames": 540,
+    "bytes": 6747406,
+    "sha256": "6a099518d90fd61ee2813359b69fe9094babd018c1100daf883aacadf28762c5",
+    "holds": [],
+    "seam_before_finish_luma": 0.056,
+    "preview_seam_exact": true,
+    "takes": [
+      {
+        "raw": "raw/clips/faster_download/out/faster_download.android.en.raw.webm",
+        "scale": 7.0,
+        "max_beat_delta_frames": 0.72,
+        "selected": "raw/clips/faster_download/out/faster_download.android.en.picks.json",
+        "unique_capture_frames": 570,
+        "fps": 53.76,
+        "missed": 0,
+        "peak_shift": 0.18285714285715315,
+        "clock_layers": [
+          "ChatMessageCell",
+          "ImageReceiver",
+          "MediaActionDrawable"
+        ],
+        "clock_intervals": 142
+      }
+    ]
+  },
+  "pm_noforwards": {
+    "mode": "pm34b",
+    "splices": null,
+    "frames": 780,
+    "bytes": 9732365,
+    "sha256": "15114936189836e326df65208fe928d763f995718d64aa9cc460dfdc16386e98",
+    "holds": [],
+    "seam_before_finish_luma": 0.0,
+    "preview_seam_exact": true,
+    "takes": [
+      {
+        "raw": "raw/clips/pm_noforwards/out/pm_noforwards.android.en.raw.webm",
+        "scale": 6.0,
+        "max_beat_delta_frames": 0.96,
+        "selected": "raw/clips/pm_noforwards/out/pm_noforwards.android.en.picks.json",
+        "unique_capture_frames": 810,
+        "fps": 53.85,
+        "missed": 0,
+        "peak_shift": 0.990000000000002,
+        "clock_layers": [
+          "ChatMessageCell",
+          "FireworksOverlay",
+          "TypingDotsDrawable"
+        ],
+        "clock_intervals": 75
+      }
+    ]
+  },
+  "rich_formatting": {
+    "mode": "art34",
+    "splices": null,
+    "frames": 840,
+    "bytes": 9308064,
+    "sha256": "7ba7202d0a8b35e629be546361184f2ff90d50a691378491c1226925b19e5f35",
+    "holds": [],
+    "seam_before_finish_luma": 0.01,
+    "preview_seam_exact": true,
+    "takes": [
+      {
+        "raw": "raw/clips/rich_formatting/out/rich_formatting.android.en.raw.webm",
+        "scale": 8.0,
+        "max_beat_delta_frames": 0.0,
+        "selected": "raw/clips/rich_formatting/out/rich_formatting.android.en.picks.json",
+        "unique_capture_frames": 876,
+        "fps": 48.81,
+        "missed": 0,
+        "peak_shift": 0.955000000000048,
+        "clock_layers": [
+          "ArticlePhoto",
+          "ChatMessageCell",
+          "FireworksOverlay",
+          "TypingDotsDrawable"
+        ],
+        "clock_intervals": 11
+      }
+    ]
+  },
+  "todo": {
+    "mode": "list33",
+    "splices": null,
+    "frames": 600,
+    "bytes": 10941970,
+    "sha256": "6b71d5a8d2aded2b278d402aff019c0211e08ff6f03215ad50dcbc9339a44460",
+    "holds": [],
+    "seam_before_finish_luma": 0.364,
+    "preview_seam_exact": true,
+    "takes": [
+      {
+        "raw": "raw/clips/todo/out/todo.android.en.raw.webm",
+        "scale": 7.0,
+        "max_beat_delta_frames": 0.42,
+        "selected": "raw/clips/todo/out/todo.android.en.picks.json",
+        "unique_capture_frames": 642,
+        "fps": 49.48,
+        "missed": 2,
+        "peak_shift": 1.4457142857142864,
+        "clock_layers": [
+          "ChatMessageCell",
+          "ImageReceiver",
+          "RecyclerListView"
+        ],
+        "clock_intervals": 104
+      }
+    ]
+  }
+}

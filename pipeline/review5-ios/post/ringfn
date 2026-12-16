@@ -1,0 +1,21 @@
+    # The reference is a single blue band with two soft coverage boundaries.
+    # The radii are in screen proportions, independent of the device's point width.
+    if alpha <= 0.0 or r_out <= 0.0:
+        return
+    h,w = frame.shape[:2]
+    sx = w / 720.0
+    r_out *= 402.0 / 390
+    r_in *= 402.0 / 390
+    pad = r_out + 3.0 * sx
+    x0, x1 = max(0, math.floor(cx - pad)), min(w, math.ceil(cx + pad))
+    y0, y1 = max(0, math.floor(cy - pad)), min(h, math.ceil(cy + pad))
+    if x0 >= x1 or y0 >= y1:
+        return
+    ys, xs = np.ogrid[y0:y1, x0:x1]
+    dist = np.hypot(xs.astype('f') + 0.5 - cx, ys.astype('f') + 0.5 - cy)
+    u = np.clip(0.5 + np.minimum(dist - r_in, r_out - dist) / (3.05 * sx), 0., 1.)
+    weight = (alpha * u * u * (3.-2.*u))[...,None]
+    box = frame[y0:y1,x0:x1]
+    box[:] = box + (np.asarray(colour,'f')-box) * weight + 0.5
+
+

@@ -1,0 +1,145 @@
+{
+  "appLanguage": "es",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "timezone": "Asia/Dubai",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "mapSnapshotPath": "assets/map.png",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Dulce Panadería",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "recently",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "bio": "Dulce Panadería ofrece una exquisita selección de pasteles, bollería y panes artesanales hechos con recetas tradicionales y los mejores ingredientes.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Isla Panadería, Calle Dulce, Dubái, EAU",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:30 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:31 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:32 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-4.jpg",
+          "time": "8:33 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:34 AM"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:35 AM"
+        }
+      ],
+      "sharedMediaTabs": [
+        "media",
+        "files",
+        "links",
+        "music",
+        "voice"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "¡Bienvenido a Dulce Panadería! Repostería fresca cada mañana.",
+          "time": "8:30 AM",
+          "weekday": "Sat"
+        },
+        {
+          "incoming": false,
+          "text": "¿Aceptan pedidos de pasteles personalizados?",
+          "time": "9:40 AM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "¡Sí! Envíanos tu idea y lo horneamos.",
+          "time": "9:41 AM",
+          "weekday": "Mon"
+        }
+      ]
+    }
+  ],
+  "languageFile": "lang.xml"
+}

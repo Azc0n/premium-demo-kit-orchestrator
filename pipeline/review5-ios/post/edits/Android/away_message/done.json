@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/away_message/out/away_message.android.en.cut.mov",
+  "taps": "android5/raw/clips/away_message/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

@@ -1,0 +1,926 @@
+{
+  "_comment": "App Store screenshot profile. Source: Figma Ibcmwk25Lav9wcomE9KnNB, page iOS, frames 'iOS 1 EN' … 'iOS 7 EN'. Times are today's local time ('time': 'H:MM AM/PM' or 'HH:MM[:SS]'); 'age' is seconds before launch. Paths are relative to this file.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "avatars/me.jpg",
+  "mapSnapshotPath": "photos/map.png",
+  "dicePack": [
+    "dice/dice-0.tgs",
+    "dice/dice-1.tgs",
+    "dice/dice-2.tgs",
+    "dice/dice-3.tgs",
+    "dice/dice-4.tgs",
+    "dice/dice-5.tgs",
+    "dice/dice-6.tgs"
+  ],
+  "storyOrder": [
+    "8Bit Times",
+    "Penelope",
+    "Roberto",
+    "Emma Torreaux",
+    "Halbert",
+    "Roxanne"
+  ],
+  "customEmoji": {
+    "work-w": "emoji/work-w.webp",
+    "work-o": "emoji/work-o.webp",
+    "work-r": "emoji/work-r.webp",
+    "work-k": "emoji/work-k.webp",
+    "dog": "emoji/dog.webp",
+    "leopard-ring": "emoji/leopard-ring.webp",
+    "pepe-heart": "emoji/pepe-heart.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "avatars/emma.jpg",
+      "verified": false,
+      "premium": true,
+      "lastSeen": "recently",
+      "pinned": true,
+      "wallpaperPath": "wallpapers/emma.jpg",
+      "stories": [
+        {
+          "path": "photos/roxanne-2.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:24 AM",
+          "media": {
+            "type": "liveLocation",
+            "latitude": 48.8584,
+            "longitude": 2.2945,
+            "period": 3600,
+            "remaining": 300
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:25 AM",
+          "text": "Send a dice emoji to roll a die!"
+        },
+        {
+          "incoming": true,
+          "time": "9:25 AM",
+          "media": {
+            "type": "dice",
+            "value": 6
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:25 AM",
+          "text": "Advance to Illinois Ave. If you pass Go, collect coffee"
+        },
+        {
+          "incoming": true,
+          "time": "9:25 AM",
+          "text": "Passed! 🎉"
+        },
+        {
+          "incoming": true,
+          "time": "9:25 AM",
+          "media": {
+            "type": "round",
+            "path": "media/emma-round.mp4",
+            "thumbnailPath": "photos/emma-round.jpg",
+            "duration": 23
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:25 AM",
+          "text": "Okay"
+        },
+        {
+          "incoming": false,
+          "time": "9:25 AM",
+          "text": "Wait for me there."
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "Bob says hi."
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "avatars/roberto.jpg",
+      "emojiStatus": "pepe-heart",
+      "lastSeen": "recently",
+      "unread": 1,
+      "stories": [
+        {
+          "path": "photos/roxanne-1.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Hey! Did you see the new release?",
+          "time": "9:12 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Just now. The gifts on the profile look amazing 🔥",
+          "time": "9:14 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Right? I pinned my favorite ones. The cap is the oldest one I have.",
+          "time": "9:15 PM"
+        },
+        {
+          "incoming": false,
+          "text": "How did you get the Plush Pepe? That's rare.",
+          "time": "9:17 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Won it in the auction last month. Still can't believe it 😅",
+          "time": "9:18 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Lucky you. Are we still on for the show on Saturday?",
+          "time": "9:24 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Yes! I have the tickets. Emma is coming too.",
+          "time": "9:26 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Perfect. Let's meet at 7 by the main entrance.",
+          "time": "9:33 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Deal. I'll bring the camera 📸",
+          "time": "9:35 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Say hello to Emma.",
+          "time": "9:41:55 PM"
+        }
+      ],
+      "phone": "",
+      "profileGifts": 6,
+      "music": {
+        "path": "media/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168,
+        "type": "audio"
+      },
+      "statusGift": "PlushPepe-831"
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "avatars/penelope.jpg",
+      "emojiStatus": "leopard-ring",
+      "isOnline": true,
+      "unread": 1,
+      "wallpaperPath": "wallpapers/penelope.jpg",
+      "stories": [
+        {
+          "path": "photos/cat-4.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:12 PM",
+          "text": "Table for four, 2 PM. Be there."
+        },
+        {
+          "incoming": true,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/cat-1.jpg",
+              "photos/cat-2.jpg",
+              "photos/cat-3.jpg",
+              "photos/cat-4.jpg",
+              "photos/cat-5.jpg"
+            ]
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "No limits on the size of your cats."
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "call",
+            "incoming": true,
+            "duration": 60
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "avatars/james.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "8:28 PM",
+          "text": "Check these out!",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/roxanne-4.jpg",
+              "photos/roxanne-6.jpg",
+              "photos/roxanne-9.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "avatars/roxanne.jpg",
+      "emojiStatus": "dog",
+      "isOnline": true,
+      "phone": "14155550144",
+      "bio": "23 y.o. pianist from Vienna.",
+      "messages": [
+        {
+          "incoming": true,
+          "age": 620000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 630000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 640000,
+          "media": {
+            "type": "video",
+            "path": "media/roxanne-video-1.mp4",
+            "thumbnailPath": "photos/roxanne-3.jpg",
+            "duration": 92,
+            "width": 720,
+            "height": 1080
+          }
+        },
+        {
+          "incoming": true,
+          "age": 650000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-4.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 660000,
+          "media": {
+            "type": "video",
+            "path": "media/roxanne-video-2.mp4",
+            "thumbnailPath": "photos/roxanne-5.jpg",
+            "duration": 14,
+            "width": 1080,
+            "height": 720
+          }
+        },
+        {
+          "incoming": true,
+          "age": 670000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-6.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 680000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-7.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 690000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-8.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 700000,
+          "media": {
+            "type": "photo",
+            "path": "photos/roxanne-9.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 616000,
+          "text": "The piece: https://en.wikipedia.org/wiki/Romeo_and_Juliet_(Prokofiev)"
+        },
+        {
+          "incoming": true,
+          "age": 615000,
+          "media": {
+            "type": "file",
+            "path": "photos/recital-program.pdf",
+            "name": "Recital program.pdf"
+          }
+        },
+        {
+          "incoming": true,
+          "age": 610000,
+          "media": {
+            "type": "audio",
+            "path": "media/dance-of-the-knights.mp3",
+            "title": "Dance of the Knights",
+            "performer": "Symphony Orchestra",
+            "duration": 168
+          }
+        },
+        {
+          "incoming": true,
+          "age": 600000,
+          "text": "Rehearsal recording from last night 🎹"
+        }
+      ],
+      "profileColor": 5,
+      "profileBackgroundEmoji": "dog",
+      "stories": [
+        {
+          "path": "photos/roxanne-8.jpg"
+        }
+      ],
+      "music": {
+        "type": "audio",
+        "path": "media/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168
+      }
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "avatars/little-sister.jpg",
+      "lastSeen": "justNow",
+      "messages": []
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "avatars/halbert.jpg",
+      "stories": [
+        {
+          "path": "photos/roxanne-5.jpg"
+        }
+      ],
+      "messages": []
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "avatars/jennie.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Dwayne",
+      "username": "dwayne",
+      "avatarPath": "avatars/dwayne.jpg",
+      "contact": false,
+      "messages": []
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Fri",
+        "time": "3:12 PM",
+        "media": {
+          "type": "file",
+          "path": "photos/IMG_420.png",
+          "name": "IMG_420.png"
+        }
+      }
+    ]
+  },
+  "secretChats": [
+    {
+      "contact": "Little Sister",
+      "timer": 60,
+      "wallpaperPath": "wallpapers/secret.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40 PM",
+          "text": "Any gift ideas for mom?"
+        },
+        {
+          "incoming": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "service",
+            "action": "timer",
+            "period": 60
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "A dog!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/secret-photo.jpg",
+            "ttl": 24
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "I’m serious. Let’s get her a puppy. 🐶"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "service",
+            "action": "screenshot"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41 PM",
+          "text": "I saw this!"
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "sticker",
+            "path": "stickers/pug.webp",
+            "emoji": "😱"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "text": "I needed proof this was your idea! 😰🫢"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "avatars/digital-nomads.jpg",
+      "memberCount": 2503,
+      "onlineCount": 736,
+      "muted": true,
+      "wallpaperPath": "wallpapers/digital-nomads.jpg",
+      "members": [
+        "James",
+        "Roxanne",
+        "Emma Torreaux",
+        "Jennie",
+        "Dwayne",
+        "Roberto",
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "time": "8:12 PM",
+          "text": "Good morning! 👋"
+        },
+        {
+          "from": "Dwayne",
+          "time": "8:13 PM",
+          "media": {
+            "type": "service",
+            "action": "joined"
+          }
+        },
+        {
+          "from": "Jennie",
+          "time": "8:14 PM",
+          "media": {
+            "type": "sticker",
+            "path": "stickers/avocado.webp",
+            "emoji": "😴"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "8:15 PM",
+          "text": "Do you have any idea what time it is? 🤣😴",
+          "replyTo": 0,
+          "reactions": [
+            {
+              "emoji": "😆",
+              "count": 5
+            },
+            {
+              "emoji": "👍",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "from": "Roxanne",
+          "time": "8:16 PM",
+          "media": {
+            "type": "poll",
+            "question": "Is it still morning? 🤔",
+            "options": [
+              "Sure!",
+              "Not sure"
+            ],
+            "votes": [
+              231,
+              114
+            ],
+            "chosen": 0,
+            "anonymous": true
+          }
+        },
+        {
+          "from": "Emma Torreaux",
+          "time": "8:17 PM",
+          "media": {
+            "type": "voice",
+            "path": "media/emma-voice.ogg",
+            "duration": 21
+          }
+        },
+        {
+          "from": "Jennie",
+          "time": "9:22 PM",
+          "text": "We just reached 2,500 members! WOO!"
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "colors": [
+        "#f6d365",
+        "#fda085"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "time": "7:08 PM",
+          "text": "Uploaded the new icons to the shared folder"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "Halbert",
+          "time": "6:41 PM",
+          "text": "Sunday trail is confirmed, meet at 7 AM"
+        }
+      ]
+    },
+    {
+      "title": "Book Club",
+      "emoji": "📚",
+      "colors": [
+        "#a1c4fd",
+        "#c2e9fb"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Roxanne"
+      ],
+      "messages": [
+        {
+          "from": "Roxanne",
+          "time": "6:12 PM",
+          "text": "Next pick: The Overstory"
+        }
+      ]
+    },
+    {
+      "title": "Weekend Football",
+      "emoji": "⚽️",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Roberto"
+      ],
+      "messages": [
+        {
+          "from": "Roberto",
+          "time": "5:30 PM",
+          "text": "Pitch booked for Saturday 10 AM"
+        }
+      ]
+    },
+    {
+      "title": "Apartment 4B",
+      "emoji": "🏠",
+      "colors": [
+        "#fddb92",
+        "#d1fdff"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Jennie"
+      ],
+      "messages": [
+        {
+          "from": "Jennie",
+          "time": "4:55 PM",
+          "text": "Plumber comes tomorrow morning"
+        }
+      ]
+    },
+    {
+      "title": "Coffee Lovers",
+      "emoji": "☕️",
+      "colors": [
+        "#e0c3fc",
+        "#8ec5fc"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "Halbert"
+      ],
+      "messages": [
+        {
+          "from": "Halbert",
+          "time": "3:20 PM",
+          "text": "New roastery opened on 5th street"
+        }
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "avatarPath": "avatars/8bit-times.jpg",
+      "subscriberCount": 128400,
+      "muted": true,
+      "unread": 1,
+      "live": true,
+      "stories": [
+        {
+          "path": "avatars/8bit-times.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "time": "9:10 PM",
+          "text": "Retro night starts in 30 minutes 🕹️",
+          "views": 48200
+        },
+        {
+          "time": "9:41 PM",
+          "media": {
+            "type": "service",
+            "action": "liveStream",
+            "text": "8Bit Times started a Live Stream"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bloomberg",
+      "username": "bloomberg",
+      "verified": true,
+      "avatarPath": "avatars/bloomberg.jpg",
+      "subscriberCount": 2140000,
+      "unread": 8,
+      "wallpaperPath": "wallpapers/channel.jpg",
+      "messages": [
+        {
+          "time": "9:30 AM",
+          "text": "Markets open higher as tech earnings beat expectations",
+          "views": 402100
+        },
+        {
+          "time": "9:33 AM",
+          "text": "Oil slips below $70 for the first time since March",
+          "views": 388000
+        },
+        {
+          "time": "9:35 AM",
+          "text": "Fed officials signal patience on the next rate move",
+          "views": 371500
+        },
+        {
+          "time": "9:37 AM",
+          "text": "Apple shares rise after record services revenue",
+          "views": 365200
+        },
+        {
+          "time": "9:38 AM",
+          "text": "Euro-area inflation steady at 2.1% in September",
+          "views": 351700
+        },
+        {
+          "time": "9:39 AM",
+          "text": "Trade between EU member states is slowing, data shows\nft.com",
+          "views": 591300,
+          "reactions": [
+            {
+              "emoji": "👍",
+              "count": 19500
+            },
+            {
+              "emoji": "👎",
+              "count": 5800
+            }
+          ],
+          "media": {
+            "type": "webpage",
+            "url": "https://www.ft.com/content/eu-internal-market-trade-slowing",
+            "displayUrl": "ft.com",
+            "siteName": "Financial Times",
+            "title": "Trade between EU member states is slowing, data shows",
+            "description": "Findings reinforce warnings from policymakers such as Christine Lagarde that internal market has 'stood still'",
+            "imagePath": "photos/ft-cover.jpg",
+            "instantView": {
+              "author": "Financial Times",
+              "paragraphs": [
+                "Trade between EU member states is slowing, reinforcing warnings from policymakers such as Christine Lagarde that the bloc's internal market has 'stood still' in recent years.",
+                "Goods trade between the 27 members grew more slowly than exports to the rest of the world over the past decade, according to new data, with cross-border services trade barely expanding at all.",
+                "The European Central Bank president has repeatedly argued that removing the remaining barriers inside the single market would do more for growth than any monetary policy decision.",
+                "Economists say regulatory fragmentation, differing tax regimes and uneven enforcement of common rules continue to hold back companies that want to scale across the region.",
+                "The findings add to pressure on the European Commission to deliver on its promise of a 'savings and investments union' and a simpler regulatory environment for businesses."
+              ]
+            }
+          }
+        },
+        {
+          "time": "9:40 AM",
+          "text": "Modi's failure to call Trump derailed trade deal, Lutnick says",
+          "views": 211000,
+          "media": {
+            "type": "photo",
+            "path": "photos/bloomberg-1.jpg"
+          }
+        },
+        {
+          "time": "9:41 AM",
+          "text": "US Commerce Secretary Howard Lutnick says a trade deal with India did not get done because Prime Minister Narendra Modi would not pick up the phone.",
+          "views": 180300,
+          "media": {
+            "type": "photo",
+            "path": "photos/bloomberg-1.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tucker Carlson",
+      "username": "tuckercarlson",
+      "avatarPath": "avatars/tucker-carlson.jpg",
+      "subscriberCount": 980000,
+      "messages": [
+        {
+          "time": "9:41 AM",
+          "text": "There's nothing like a crisp October morning of grouse hunting in Maine with your dogs.",
+          "views": 95000,
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/tucker-1.jpg",
+              "photos/tucker-2.jpg",
+              "photos/tucker-3.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Snoop Dogg",
+      "username": "snoopdogg",
+      "avatarPath": "avatars/snoop-dogg.jpg",
+      "subscriberCount": 1500000,
+      "messages": [
+        {
+          "time": "9:40 AM",
+          "text": "Bounce wit it",
+          "views": 120500
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "WORK",
+      "titleEmoji": [
+        "work-w",
+        "work-o",
+        "work-r",
+        "work-k"
+      ],
+      "chats": [
+        "Roberto",
+        "Penelope"
+      ]
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    }
+  ],
+  "missingAssets": [
+    "Animated avocado sticker (TGS) — screen 2; static WebP from the mockup is used",
+    "Pug sticker (TGS or WebP from the real pack) — screen 4; static WebP from the mockup is used",
+    "Custom emoji W/O/R/K, dog, leopard ring, pepe-heart as TGS — static WebP from the mockup is used",
+    "Dance of the Knights audio — a generated placeholder tone is used",
+    "Emma's round video and voice message — generated from the mockup frame / noise",
+    "Roxanne's two videos (1:32, 0:14) — generated stills from the grid photos",
+    "Financial Times article body — placeholder paragraphs",
+    "Profile background pattern emoji for Roxanne — not seeded",
+    "Dice animations: generated placeholder faces in dice/ (rolling + 1…6) — replace with the real 🎲 pack (7 TGS)"
+  ],
+  "reportDemo": {
+    "_comment": "reuses the report demo's reaction seeding (OfflineDemoReportProfile.swift) so reaction buttons have icons",
+    "reactions": [
+      "😆",
+      "👍",
+      "👎",
+      "❤",
+      "🔥",
+      "🎉",
+      "🤔"
+    ]
+  }
+}

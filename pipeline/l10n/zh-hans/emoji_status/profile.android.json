@@ -1,0 +1,334 @@
+{
+  "statusPreviewStatusBar": true,
+  "appLanguage": "zh_CN",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/av/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "status-wave": "assets/ce/RestrictedEmoji-160.tgs",
+    "status-zzz": "assets/ce/RestrictedEmoji-696.tgs",
+    "status-minus": "assets/ce/RestrictedEmoji-713.tgs",
+    "status-palm": "assets/ce/palm-static.tgs",
+    "status-cutlery": "assets/ce/RestrictedEmoji-468.tgs",
+    "status-bag": "assets/ce/RestrictedEmoji-227.tgs",
+    "status-briefcase": "assets/ce/RestrictedEmoji-228.tgs",
+    "status-eyes": "assets/ce/RestrictedEmoji-184.tgs",
+    "status-game": "assets/ce/RestrictedEmoji-510.tgs",
+    "status-nails": "assets/ce/RestrictedEmoji-216.tgs",
+    "status-grin": "assets/ce/RestrictedEmoji-000.tgs",
+    "status-strawberry": "assets/ce/RestrictedEmoji-410.tgs",
+    "status-frog": "assets/ce/RestrictedEmoji-245.tgs",
+    "status-chick": "assets/ce/RestrictedEmoji-254.tgs",
+    "status-teacher": "assets/ce/RestrictedEmoji-196.tgs",
+    "status-hand": "assets/ce/RestrictedEmoji-156.tgs",
+    "status-fruit": "assets/ce/RestrictedEmoji-413.tgs",
+    "status-monkey": "assets/ce/RestrictedEmoji-247.tgs",
+    "status-island": "assets/ce/RestrictedEmoji-537.tgs",
+    "status-robot": "assets/ce/RestrictedEmoji-116.tgs",
+    "status-popcorn": "assets/ce/RestrictedEmoji-446.tgs",
+    "status-gift": "assets/ce/RestrictedEmoji-608.tgs",
+    "status-duck": "assets/duck/duck-hat.tgs",
+    "duck-lol": "assets/apacks/DuckEmoji/00-duck-lol.tgs",
+    "duck-rain": "assets/apacks/DuckEmoji/01-duck-rain.tgs",
+    "duck-sad": "assets/apacks/DuckEmoji/02-duck-sad.tgs",
+    "duck-dance": "assets/apacks/DuckEmoji/03-duck-dance.tgs",
+    "duck-party": "assets/apacks/DuckEmoji/04-duck-party.tgs",
+    "duck-hat": "assets/apacks/DuckEmoji/05-duck-hat.tgs",
+    "duck-wednesday": "assets/apacks/DuckEmoji/06-duck-wednesday.tgs",
+    "duck-emoji": "assets/apacks/DuckEmoji/07-duck-emoji.tgs",
+    "bird-0": "assets/apacks/DuckEmoji/08-bird-0.tgs",
+    "bird-1": "assets/apacks/DuckEmoji/09-bird-1.tgs",
+    "bird-2": "assets/apacks/DuckEmoji/10-bird-2.tgs",
+    "bird-3": "assets/apacks/DuckEmoji/11-bird-3.tgs",
+    "bird-4": "assets/apacks/DuckEmoji/12-bird-4.tgs",
+    "bird-5": "assets/apacks/DuckEmoji/13-bird-5.tgs",
+    "bird-6": "assets/apacks/DuckEmoji/14-bird-6.tgs",
+    "bird-7": "assets/apacks/DuckEmoji/15-bird-7.tgs",
+    "bird-8": "assets/apacks/DuckEmoji/16-bird-8.tgs",
+    "bird-9": "assets/apacks/DuckEmoji/17-bird-9.tgs",
+    "bird-10": "assets/apacks/DuckEmoji/18-bird-10.tgs",
+    "bird-11": "assets/apacks/DuckEmoji/19-bird-11.tgs"
+  },
+  "defaultStatusEmoji": [
+    "status-wave",
+    "status-zzz",
+    "status-minus",
+    "status-palm",
+    "status-cutlery",
+    "status-bag",
+    "status-briefcase",
+    "status-eyes",
+    "status-game",
+    "status-nails",
+    "status-grin",
+    "status-duck",
+    "status-strawberry",
+    "status-frog",
+    "status-chick",
+    "status-teacher",
+    "status-hand",
+    "status-fruit",
+    "status-monkey",
+    "status-island",
+    "status-robot",
+    "status-popcorn",
+    "status-gift"
+  ],
+  "emojiPacks": [
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "dir": "assets/apacks/DuckEmoji"
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "dir": "assets/apacks/HandEmoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/apacks/LoveIcons"
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/apacks/RoboEmoji"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "premium": true,
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:30",
+          "text": "周五珍过生日我们怎么安排？"
+        }
+      ],
+      "avatarPath": "assets/av/emma.jpg"
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/av/penelope.jpg",
+      "premium": true,
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:20",
+          "text": "办公室里 🎉？"
+        }
+      ]
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/av/roxanne.jpg",
+      "premium": true,
+      "isOnline": true,
+      "unread": 2,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:05",
+          "text": "你来参加聚会吗？"
+        },
+        {
+          "incoming": true,
+          "time": "21:41:10",
+          "text": "就这么定了！"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "assets/av/roberto.jpg",
+      "premium": true,
+      "bio": "来自旧金山的 23 岁设计师",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "21:41:00",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/av/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:10 PM",
+          "text": "引力波天文台最新测试"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/av/digital-nomads.jpg",
+      "memberCount": 24,
+      "onlineCount": 7,
+      "muted": true,
+      "members": [
+        "Roberto",
+        "Emma Torreaux",
+        "Penelope",
+        "Roxanne",
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "Emma Torreaux",
+          "time": "21:39:50",
+          "text": "周五珍过生日我们怎么安排？"
+        },
+        {
+          "from": "Penelope",
+          "time": "21:40:00",
+          "text": "办公室里 🎉？"
+        },
+        {
+          "from": "Roxanne",
+          "time": "21:40:10",
+          "text": "就这么定了！"
+        },
+        {
+          "from": "Roberto",
+          "time": "21:40:20",
+          "media": {
+            "type": "sticker",
+            "path": "assets/st/RestrictedEmoji-615.tgs",
+            "emoji": "🎉"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Design Team",
+      "emoji": "🎨",
+      "colors": [
+        "#f6d365",
+        "#fda085"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "11:10 AM",
+          "text": "新图标已上传到共享文件夹"
+        }
+      ]
+    },
+    {
+      "title": "Hiking Club",
+      "emoji": "🥾",
+      "colors": [
+        "#84fab0",
+        "#8fd3f4"
+      ],
+      "memberCount": 24,
+      "unread": 1,
+      "members": [
+        "James"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "weekday": "Fri",
+          "time": "10:05 AM",
+          "text": "周日徒步已确定，早上 7 点集合"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "工作",
+      "chats": [
+        "Emma Torreaux",
+        "Design Team"
+      ]
+    },
+    {
+      "title": "群组",
+      "groups": true
+    },
+    {
+      "title": "频道",
+      "channels": true
+    },
+    {
+      "title": "机器人",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "text": "演奏会节目单"
+      }
+    ]
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Emma Torreaux",
+    "Penelope",
+    "Roxanne",
+    "Roberto",
+    "Digital Nomads",
+    "James",
+    "Design Team",
+    "Hiking Club"
+  ],
+  "script": "script.android.json",
+  "languageFile": "lang.xml"
+}

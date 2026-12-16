@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "你好，你们今天几点营业？",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "每天上午 11 点至晚上 8 点营业",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "可以看看菜单吗？",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "这是我们的最新菜单",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "需要提前预订吗？",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "这是我们的最新菜单",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "每天上午 11 点至晚上 8 点营业"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "本周特推是鲜马苏里拉番茄土豆团子，售价 $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "本店不接受预订——所有座位先到先得。"
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "以下是深受回头客喜爱的招牌美味：班尼迪克蛋、牛油果吐司和招牌澳白咖啡。",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "如果您有任何忌口或过敏原，请告诉我们，方便为您推荐合适的餐点。"
+        },
+        {
+          "text": "无麸质：我们的意式土豆团子、沙拉和每日例汤均可做成无麸质版本。"
+        },
+        {
+          "text": "无乳制品：番茄酱可去马苏里拉奶酪，所有咖啡均可选配燕麦奶。"
+        },
+        {
+          "text": "坚果过敏：青酱和格兰诺拉麦片含坚果，其余餐点均不含坚果。"
+        },
+        {
+          "text": "纯素：牛油果吐司、扁豆沙拉碗和番茄浓汤均为全素。"
+        },
+        {
+          "text": "蛋类：班尼迪克蛋、培根蛋面和提拉米苏均含鸡蛋。"
+        },
+        {
+          "text": "贝类海鲜：仅周五海鲜饭含有贝类。"
+        },
+        {
+          "text": "由于厨房空间有限，无法完全避免微量过敏原残留——点餐时请告知服务员。"
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "我们支持现金、信用卡/借记卡及移动支付。如需小票，请告知我们。"
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "支持自提！您可以先看这里的菜单再发订单给我们，大约 20 分钟即可备好。"
+        },
+        {
+          "text": "这是我们的最新菜单",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "请到柜台自取——报上您的姓名即可。"
+        },
+        {
+          "text": "满 $20 还可享 2 公里内配送服务。"
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "我们非常重视您的反馈！欢迎分享用餐体验或提出改进建议。"
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

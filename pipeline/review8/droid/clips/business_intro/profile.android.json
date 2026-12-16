@@ -1,0 +1,136 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "pinched": "assets/emoji-pinched.tgs",
+    "wrench": "assets/emoji-wrench.tgs"
+  },
+  "dialogOrder": [
+    "Emma Torreaux",
+    "Roberto"
+  ],
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Affordable Vintage Styles",
+        "text": "We buy and sell vintage designer clothes, both online and at our store in Brooklyn.",
+        "stickerPath": "assets/ducks/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Winter.png"
+      },
+      "messages": []
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "We deliver!",
+        "text": "Rated “Best of London” 2023, our signature pizzas are available for delivery and takeaway.",
+        "stickerPath": "assets/ducks/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Christmas.png"
+      },
+      "messages": [],
+      "emojiStatus": "pinched"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Computer and Phone Repair",
+        "text": "Cracked screen, black screen or blue screen – we fix them all at affordable prices!",
+        "stickerPath": "assets/ducks/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Math.png"
+      },
+      "messages": [],
+      "emojiStatus": "wrench"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Are we still on for Friday?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Sent you the photos 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "statusBarIcons": "dark",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Winter.png",
+  "sceneWallpaperByPeer": {
+    "Caitlyn's Closet": "assets/review-bg/Winter.png",
+    "Pizzeria Napoli": "assets/review-bg/Christmas.png",
+    "We Fix It": "assets/review-bg/Math.png"
+  },
+  "visualClock": {
+    "stableCard": 1,
+    "introGlass": 1
+  },
+  "demoLook": {
+    "glassBlurDp": 27
+  }
+}

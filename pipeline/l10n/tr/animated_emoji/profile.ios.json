@@ -1,0 +1,52 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "accentColor": "purple",
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "sunglasses": "assets/telemoji/32_😎.tgs",
+    "skull": "assets/skullemoji/01_💀.tgs",
+    "party": "assets/telemoji/35_🥳.tgs",
+    "ninny": "assets/ninnyemoji/01_😀.tgs",
+    "hearteyes": "assets/telemoji/18_😍.tgs",
+    "love": "assets/loveicons/01_❤️.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-love.jpg",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:00 PM",
+          "text": "[😎](tg://emoji?name=sunglasses)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "Yarın partiye geliyor musun? [💀](tg://emoji?name=skull)[🥳](tg://emoji?name=party)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "Ona hâlâ hediye almam lazım [🐸](tg://emoji?name=ninny)[😍](tg://emoji?name=hearteyes)[🍒](tg://emoji?name=love)"
+        }
+      ]
+    }
+  ]
+}

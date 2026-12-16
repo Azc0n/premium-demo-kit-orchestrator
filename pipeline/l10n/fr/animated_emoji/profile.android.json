@@ -1,0 +1,103 @@
+{
+  "appLanguage": "fr",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "emojiPacks": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "dir": "assets/telemoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/loveicons"
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "dir": "assets/mademoji"
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/foxpack"
+    },
+    {
+      "title": "Ninny Emoji",
+      "shortName": "NinnyEmoji",
+      "dir": "assets/ninnyemoji"
+    },
+    {
+      "title": "Skull Emoji",
+      "shortName": "SkullEmoji",
+      "dir": "assets/skullemoji"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-love.jpg"
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😎](tg://emoji?name=pack:Telemoji/32)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Tu viens à la fête demain ? [💀](tg://emoji?name=pack:SkullEmoji/1)[🥳](tg://emoji?name=pack:Telemoji/35)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Je dois encore lui acheter un cadeau [🐸](tg://emoji?name=pack:NinnyEmoji/1)[😍](tg://emoji?name=pack:Telemoji/18)[🍒](tg://emoji?name=pack:LoveIcons/1)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

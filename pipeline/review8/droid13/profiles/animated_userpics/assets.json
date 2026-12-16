@@ -1,0 +1,17 @@
+{
+  "packs": {},
+  "individual": [
+    "assets/avatar-conversation.tgs",
+    "assets/review8/grin.tgs"
+  ],
+  "tgs": {
+    "assets/avatar-conversation.tgs": {
+      "sha256": "b6711dfb49a903ba623134942e4a617c3217b17ed754284f0f7aeaf76670477c",
+      "source": "tgs/AniDucks/021.tgs"
+    },
+    "assets/review8/grin.tgs": {
+      "sha256": "e519cb8438b98583e832db2027a14dc533329d1df250ec9b71eb6b88761de4f5",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/4 😁 Beaming Face with Smiling Eyes (@visvoid)/😁.tgs"
+    }
+  }
+}

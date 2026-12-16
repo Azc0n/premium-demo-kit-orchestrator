@@ -1,0 +1,205 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "loopStickers": false,
+  "folders": [
+    {
+      "title": "Робота",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Групи",
+      "groups": true
+    },
+    {
+      "title": "Канали",
+      "channels": true
+    },
+    {
+      "title": "Боти",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Ми ще зустрічаємося на каву опівдні?",
+          "time": "9:41 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Premium",
+      "lastName": "Користувач",
+      "username": "premiumuser",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:15 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Поглянь на моє ім’я — у мене сьогодні з’явилася сяюча зірочка!"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:40:25 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:35 PM",
+          "text": "Вона сяє поруч із моїм іменем у кожному чаті!"
+        },
+        {
+          "incoming": false,
+          "time": "9:40:45 PM",
+          "text": "Вау, у списку чатів вона теж сяє..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Неймовірно!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "Але спершу — час на довгий обід"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Хто вчора приносив запасну зарядку?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Хто за похід на захід сонця цими вихідними?",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ]
+}

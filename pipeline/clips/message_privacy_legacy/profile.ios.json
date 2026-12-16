@@ -1,0 +1,53 @@
+{
+  "_comment": "message_privacy_legacy, iOS take A: the account is Stealth Duck (Premium, emoji status). Settings → Privacy and Security → Messages → My Contacts and Premium Users. Schema: telegram-ios-master OfflineDemoProfile.swift (launch --wallet-demo --demo-profile <this file>). Real keys only; unsupported needs are listed in _needs and marked with a leading underscore where they stand.",
+  "_needs": [
+    "top-level \"emojiStatus\" for the account (the schema has it only on contacts): OfflineDemoProfileFile + OfflineDemoProfile + offlineDemoUser(emojiStatusFileId:) at OfflineDemoAccount.swift:385 (~8 lines; folder_tags needs the same key)",
+    "\"privacy\" block → a seeded AccountPrivacySettings served by a demo branch of _internal_requestAccountPrivacySettings (UpdatedAccountPrivacySettings.swift:57) so the Privacy and Security rows do not read 'Loading' and the nav bar shows no spinner (~60 lines)",
+    "\"privacy.blockedCount\" → BlockedPeersContext demo totalCount (~10 lines); \"privacy.twoStep\": false → twoStepVerificationConfiguration() = .notSet offline (~5 lines); \"privacy.devices\" → ActiveSessionsContext demo state with otherSessionsCount = devices-1 (~15 lines, optional)",
+    "\"privacy.autoArchiveSection\": true → canAutoarchive forced under TelegramOfflineDemo.isEnabled (PrivacyAndSecurityController.swift:1607, 1 line)",
+    "\"settingsEditRows\": true → show the Change Emoji Status / Change Profile Photo / Set Username rows that demo mode hides (PeerInfoSettingsItems.swift:65,75,81; 3 lines; user decision 8)",
+    "\"emojiStatusFrozen\": true → the status TGS holds its first frame (loop seam); same mechanism folder_tags asks for",
+    "autopilot: --demo-script script.json (generic settings autopilot, OfflineDemoSettingsAutopilot.swift, ~300 lines): schema targets settings.row:Privacy and Security, settings.row:Messages, settings.row:My Contacts and Premium Users; finger scrolls as animated contentOffset; press feedback via setHighlighted + item.action()",
+    "assets/stealth-duck.jpg and assets/duck-graduate.tgs must come from the user (plan.md §4)",
+    "simulator device setup: Face ID enrolled, or the row reads 'Passcode Lock' (LocalAuth.swift:86-101)"
+  ],
+  "firstName": "Stealth",
+  "lastName": "Duck",
+  "phone": "88806006659",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/stealth-duck.jpg",
+  "_avatarPath": "needed from user: square ≥640 px, yellow duck face on a purple circle; re-encoded to 640×640 JPEG by the seeder",
+  "_emojiStatus": "duck-graduate",
+  "_emojiStatusNote": "not a real top-level key yet (see _needs); the contact-level key with the same name exists. Fallback stand-in: the official animated 🦆 telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-257.tgs",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "_settingsEditRows": true,
+  "_emojiStatusFrozen": true,
+  "_privacy": {
+    "phoneNumber": "nobody",
+    "lastSeen": "nobody",
+    "profilePhotos": "everybody",
+    "bio": "everybody",
+    "gifts": "everybody",
+    "birthday": "contacts",
+    "savedMusic": "everybody",
+    "forwards": "nobody",
+    "calls": "nobody",
+    "voiceMessages": "everybody",
+    "messages": "everybody",
+    "groups": "contacts",
+    "archiveAndMute": false,
+    "accountTtlDays": 180,
+    "autoDeleteMessages": 0,
+    "blockedCount": 9,
+    "devices": 3,
+    "twoStep": false,
+    "autoArchiveSection": true,
+    "_note": "the storyboard's seed: Phone Number Nobody, Last Seen Nobody, Profile Photos Everybody, Bio Everybody, Forwarded Messages Nobody, Calls Nobody, Groups & Channels My Contacts, Voice Messages Everybody, Messages Everybody (reset before every take), Archive and Mute OFF, If Away For 6 months, Blocked Users 9, Devices 3, Two-Step Off, Auto-Delete Off. gifts/birthday/savedMusic are new 13.2 rows with no old reference"
+  },
+  "contacts": [],
+  "_phoneNote": "skeptic: the demo header groups +888 numbers by three (PeerInfoHeaderNode.swift:1337-1341) → '+888 060 066 59', not the old '+888 0600 6659'"
+}

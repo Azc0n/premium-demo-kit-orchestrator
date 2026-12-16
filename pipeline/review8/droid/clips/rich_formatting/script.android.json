@@ -1,0 +1,213 @@
+{
+  "feature": "rich_formatting",
+  "region": "top",
+  "duration": 14.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Traveling Devs"
+  },
+  "lead": 1.0,
+  "tail": 0.6,
+  "warmup": false,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "stableMaxPixels": 0,
+  "beats": [
+    {
+      "t": -0.4,
+      "action": "command",
+      "name": "aiBurst",
+      "hidden": true,
+      "params": {
+        "path": "assets/ai-burst.tgs",
+        "from": 0,
+        "to": 88,
+        "rate": 1,
+        "sizeDp": 175,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "mirror": false,
+        "dxDp": 0,
+        "dyDp": 0,
+        "fadeFrames": 10
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.1,
+      "action": "command",
+      "name": "richEditorArmPhoto",
+      "params": {
+        "block": 2
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.15,
+      "action": "command",
+      "name": "richEditorArmTable",
+      "params": {
+        "block": 6
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Exploring the United Arab Emirates 🇦🇪\n\nFrom futuristic skylines to ancient desert settlements, the United Arab Emirates offers travelers an incredible blend of modern luxury, rich culture and breathtaking landscapes.",
+      "rollIn": true,
+      "stagger": 0.00325,
+      "params": {
+        "glyph": 0.138,
+        "maxLines": 11,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 1.983,
+      "action": "tap",
+      "target": "composer.expand"
+    },
+    {
+      "t": 2.533,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "titleEnd"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.033,
+      "action": "tap",
+      "target": "editor.toolbar:text"
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "contextMenu.item:Heading"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.04,
+      "action": "tap",
+      "target": "editor.toolbar:attach"
+    },
+    {
+      "t": 5.4,
+      "action": "scroll",
+      "target": "editor.document",
+      "by": 555,
+      "duration": 0.66,
+      "easing": "easeInOut",
+      "hidden": true
+    },
+    {
+      "t": 5.52,
+      "action": "command",
+      "name": "richEditorInsert",
+      "params": {
+        "blocks": [
+          3,
+          4,
+          5
+        ],
+        "atEnd": true,
+        "stagger": 0.12
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.1,
+      "action": "command",
+      "name": "richEditorFocus",
+      "params": {
+        "caret": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.117,
+      "action": "tap",
+      "target": "editor.toolbar:table"
+    },
+    {
+      "t": 6.2,
+      "action": "scroll",
+      "target": "editor.document",
+      "by": 190,
+      "duration": 0.4,
+      "easing": "easeOut"
+    },
+    {
+      "t": 6.667,
+      "action": "command",
+      "name": "richEditorInsert",
+      "params": {
+        "from": 7,
+        "atEnd": true,
+        "suppressReveal": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.72,
+      "action": "scroll",
+      "target": "editor.document",
+      "params": {
+        "toEnd": true
+      },
+      "duration": 4.52,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 11.983,
+      "action": "tap",
+      "target": "editor.send",
+      "params": {
+        "touch": false
+      }
+    },
+    {
+      "t": 11.983,
+      "action": "command",
+      "name": "richEditorSend",
+      "hidden": true
+    },
+    {
+      "t": 13.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.6,
+      "action": "end"
+    }
+  ],
+  "statusBarFrom": 0.853
+}

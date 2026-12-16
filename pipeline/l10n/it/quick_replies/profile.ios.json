@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Ciao, quali sono gli orari oggi?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Siamo aperti tutti i giorni dalle 11:00 alle 20:00",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Posso vedere il menu?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Ecco il nostro ultimo menu",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Serve prenotare?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Ecco il nostro ultimo menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Siamo aperti tutti i giorni dalle 11:00 alle 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Il piatto della settimana sono gli gnocchi al pomodoro con mozzarella fresca, a $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Non accettiamo prenotazioni – i tavoli si assegnano in ordine di arrivo."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Ecco i piatti preferiti dei nostri clienti: uova alla Benedict, avocado toast e il nostro flat white speciale.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Se hai allergie o esigenze alimentari, faccelo sapere così ti consigliamo i piatti giusti."
+        },
+        {
+          "text": "Senza glutine: gnocchi, insalate e zuppa del giorno possono essere preparati senza glutine."
+        },
+        {
+          "text": "Senza lattosio: chiedi il sugo al pomodoro senza mozzarella e il latte d’avena per ogni caffè."
+        },
+        {
+          "text": "Frutta a guscio: pesto e granola contengono noci; tutto il resto è preparato senza frutta a guscio."
+        },
+        {
+          "text": "Vegano: avocado toast, bowl di lenticchie e zuppa di pomodoro sono 100% vegani."
+        },
+        {
+          "text": "Uova: le uova alla Benedict, la carbonara e il tiramisù contengono uova."
+        },
+        {
+          "text": "Crostacei: solo la paella del venerdì contiene crostacei."
+        },
+        {
+          "text": "La nostra cucina è piccola, non possiamo escludere tracce di allergeni – avvisa il cameriere."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Accettiamo contanti, carte e pagamenti mobile. Dicci pure se ti serve la ricevuta."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Sì, facciamo asporto! Guarda il menu qui e inviaci l’ordine – sarà pronto in circa 20 minuti."
+        },
+        {
+          "text": "Ecco il nostro ultimo menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Ritiro al bancone – dicci solo il tuo nome."
+        },
+        {
+          "text": "Consegniamo anche entro 2 km per ordini sopra i $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "La tua opinione conta! Raccontaci la tua esperienza o cosa possiamo migliorare."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

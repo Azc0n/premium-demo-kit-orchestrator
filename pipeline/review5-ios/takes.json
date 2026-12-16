@@ -1,0 +1,417 @@
+{
+  "advanced_chat_management": {
+    "dir": "clips/advanced_chat_management/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/advanced_chat_management/assets/sticker-1.tgs": "@COLLECTIONS@/tgs/Crocosaurus/006.tgs"
+    },
+    "original": "@STUDIO@/six/ios/advanced_chat_management/take.raw.mp4",
+    "finalHash": "a2dedd1526667937318a0da4ccfc5b6c2a731fa95833885ea4b9c490cf3c7bf8",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/advanced_chat_management/take.mp4"
+  },
+  "ai_compose": {
+    "dir": "clips/ai_compose/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/ai_compose/assets/bg4/Gaming.png": "@COLLECTIONS@/Backgrounds/🎮 Gaming.png"
+    },
+    "original": "@STUDIO@/five/ios/ai_compose/take.raw.mp4",
+    "finalHash": "a12565a07f299876218989e77265bea7b9f01fef36a883049eee5549a38c6c65",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/ai_compose/trimmed.mp4"
+  },
+  "animated_emoji": {
+    "dir": "clips/animated_emoji/ios",
+    "options": {
+      "qr-assets": "pipeline/clips/animated_emoji/assets/qr-review3"
+    },
+    "identified": {
+      "pipeline/clips/animated_emoji/assets/promo4/024.tgs": "@COLLECTIONS@/tgs/DuckEmoji/024.tgs",
+      "pipeline/clips/animated_emoji/assets/telemoji/35_🥳.tgs": "@COLLECTIONS@/REACTIONS + INTERACTIVE/INTERACTIVE/🥳 Partying Face (@Aleks_Shy)/1) Эмодзи 🥳/🥳.tgs",
+      "pipeline/clips/animated_emoji/assets/bg4/Unicorn.png": "@COLLECTIONS@/Backgrounds/🌷 Unicorn.png"
+    },
+    "original": "@STUDIO@/five/ios/animated_emoji/take.raw.mp4",
+    "finalHash": "28a9e5b4d44be077d99db9081b3b41a8350c233c70c287ce8d49fa0aa6f168ec",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/animated_emoji/trimmed.mp4"
+  },
+  "animated_userpics": {
+    "dir": "clips/animated_userpics/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/animated_userpics/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png",
+      "pipeline/clips/animated_userpics/assets/promo4/avatar-conversation.tgs": "@COLLECTIONS@/tgs/AniDucks/021.tgs"
+    },
+    "original": "@STUDIO@/six/ios/animated_userpics/take.raw.mp4",
+    "finalHash": "34eb51e6aa28485a3e6f3349296e2f833bf022f31e1c86d777d581afbee7b1dd",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/animated_userpics/trimmed.mp4"
+  },
+  "away_message": {
+    "dir": "clips/away_message/ios",
+    "options": {},
+    "identified": {},
+    "original": "@STUDIO@/six/ios/away_message/take.raw.mp4",
+    "finalHash": "295c64866547df8907e1c38e3e7447a35058198a10aeb21b89b8492356e56fe9",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/away_message/trimmed.mp4"
+  },
+  "business_bots": {
+    "dir": "clips/business_bots/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/business_bots/assets/bg4/Beach.png": "@COLLECTIONS@/Backgrounds/💎 Beach.png"
+    },
+    "original": "@STUDIO@/six/ios/business_bots/take.raw.mp4",
+    "finalHash": "95ff77924fd86221dd5e03a3708774a2779702dffcd308341461b2eddb54fd8f",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/business_bots/trimmed.mp4"
+  },
+  "business_hours": {
+    "dir": "clips/business_hours/ios",
+    "options": {},
+    "identified": {},
+    "original": "@STUDIO@/four/ios/business_hours/take.raw.mp4",
+    "finalHash": "63541b6fd77fd35f2912b581de5f09db48d14bb50f6948e8f5d1c5768a56c32b",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/business_hours/take.mp4"
+  },
+  "business_intro": {
+    "dir": "clips/business_intro/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/business_intro/assets/promo4/duck-shopping.tgs": "@COLLECTIONS@/tgs/AniDucks/019.tgs",
+      "pipeline/clips/business_intro/assets/bg4/Winter.png": "@COLLECTIONS@/Backgrounds/⛄️ Winter.png",
+      "pipeline/clips/business_intro/assets/promo4/duck-pizza.tgs": "@COLLECTIONS@/tgs/AniDucks/009.tgs",
+      "pipeline/clips/business_intro/assets/bg4/Christmas.png": "@COLLECTIONS@/Backgrounds/🎄 Christmas.png",
+      "pipeline/clips/business_intro/assets/promo4/duck-devices.tgs": "@COLLECTIONS@/tgs/DMJDuckX2/001.tgs",
+      "pipeline/clips/business_intro/assets/bg4/Math.png": "@COLLECTIONS@/Backgrounds/👨‍🏫 Math.png"
+    },
+    "original": "@STUDIO@/six/ios/business_intro/take.raw.mp4",
+    "finalHash": "2ab8289f2b8406efabc2ee1ba0b7ca876790a3b2998cc819774ef451523dcd70",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/business_intro/take.mp4"
+  },
+  "business_links": {
+    "dir": "clips/business_links/ios",
+    "options": {
+      "strings": "pipeline/clips/business_links/ios/en-fixes.strings"
+    },
+    "identified": {
+      "pipeline/clips/business_links/assets/bg4/Gaming.png": "@COLLECTIONS@/Backgrounds/🎮 Gaming.png"
+    },
+    "original": "@STUDIO@/five/ios/business_links/take.raw.mp4",
+    "finalHash": "0fdefcfa06a14f8e1ea5045402d1e14301cde064f1f178344f9ebea84da815c1",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/business_links/take.mp4"
+  },
+  "business_location": {
+    "dir": "clips/business_location/ios",
+    "options": {},
+    "identified": {},
+    "original": "@STUDIO@/four/ios/business_location/take.raw.mp4",
+    "finalHash": "df822e871295e3888949dbebb04950339b17a84d1fcfa4681345faaae97073be",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/business_location/trimmed.mp4"
+  },
+  "effects": {
+    "dir": "clips/effects/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/effects/assets/bg4/Math.png": "@COLLECTIONS@/Backgrounds/👨‍🏫 Math.png"
+    },
+    "original": "@STUDIO@/six/ios/effects/take.raw.mp4",
+    "finalHash": "49f1826637f126e7adf3245c60851861fa5bf156e9ae26729c7ac175ee7f43df",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/effects/trimmed.mp4"
+  },
+  "emoji_status": {
+    "dir": "clips/emoji_status/ios",
+    "options": {
+      "qr-assets": "pipeline/clips/emoji_status/assets/qr-review3"
+    },
+    "identified": {
+      "pipeline/clips/emoji_status/assets/promo4/091.tgs": "@COLLECTIONS@/tgs/DuckEmoji/091.tgs",
+      "pipeline/clips/emoji_status/assets/bg4/Beach.png": "@COLLECTIONS@/Backgrounds/💎 Beach.png"
+    },
+    "original": "@STUDIO@/six/ios/emoji_status/take.raw.mp4",
+    "finalHash": "8798395a940350f5b3aa614e04daab081a37e6d35cc147bfafe02818c1d9c119",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/emoji_status/trimmed.mp4"
+  },
+  "faster_download": {
+    "dir": "clips/faster_download/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/faster_download/assets/bg4/Math.png": "@COLLECTIONS@/Backgrounds/👨‍🏫 Math.png"
+    },
+    "original": "@STUDIO@/six/ios/faster_download/take.raw.mp4",
+    "finalHash": "b9225cf0c99f2e05848734f4a3764447775fbe66f81cd8c158b976da9785be67",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/faster_download/trimmed.mp4"
+  },
+  "folder_tags": {
+    "dir": "clips/folder_tags/ios",
+    "options": {},
+    "identified": {},
+    "original": "@STUDIO@/four/ios/folder_tags/take.raw.mp4",
+    "finalHash": "cb271ff2ee213233e8ec6cd5670d21590c14e483862c4726b7fd2489f1a5c19c",
+    "newSession": false,
+    "source": "@STUDIO@/six/folds/iOS"
+  },
+  "gifts": {
+    "dir": "clips/gifts/ios",
+    "options": {
+      "qr-assets": "pipeline/review5-ios/clips/gifts/qr5"
+    },
+    "identified": {},
+    "original": "@STUDIO@/five/ios/gifts/take.raw.mp4",
+    "finalHash": "0e69bed2ca9f1e915ebca06b1780aa5abfadfb55b125cca4c1064f0035d5dffc",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/gifts/trimmed.mp4"
+  },
+  "greeting_message": {
+    "dir": "clips/greeting_message/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/greeting_message/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png"
+    },
+    "original": "@STUDIO@/six/ios/greeting_message/take.raw.mp4",
+    "finalHash": "9da606786de25253f5b78a72d2aad1d758d3ea61ab12fc5e37d83a099b308930",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/greeting_message/trimmed.mp4"
+  },
+  "infinite_reactions": {
+    "dir": "clips/infinite_reactions/ios",
+    "options": {
+      "qr-assets": "pipeline/review5-ios/clips/infinite_reactions/qr5"
+    },
+    "identified": {
+      "pipeline/review5-ios/clips/infinite_reactions/extra/T813.tgs": "@COLLECTIONS@/tgs/DuckEmoji/056.tgs",
+      "pipeline/review5-ios/clips/infinite_reactions/extra/T775.tgs": "@COLLECTIONS@/tgs/DuckEmoji/018.tgs",
+      "pipeline/review5-ios/clips/infinite_reactions/extra/T799.tgs": "@COLLECTIONS@/tgs/DuckEmoji/042.tgs",
+      "pipeline/review5-ios/clips/infinite_reactions/extra/T762.tgs": "@COLLECTIONS@/tgs/DuckEmoji/005.tgs",
+      "pipeline/clips/infinite_reactions/assets/bg4/Beach.png": "@COLLECTIONS@/Backgrounds/💎 Beach.png"
+    },
+    "original": "@STUDIO@/six/ios/infinite_reactions/take.raw.mp4",
+    "finalHash": "54d2e5eed5fdb10f268fc39e2092c9e531d3bc44b1d3d93c763f2b77f76443aa",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/infinite_reactions/trimmed.mp4"
+  },
+  "last_seen/A": {
+    "dir": "clips/last_seen/ios/A",
+    "options": {},
+    "identified": {
+      "pipeline/clips/last_seen/assets/promo4/091.tgs": "@COLLECTIONS@/tgs/DuckEmoji/091.tgs",
+      "pipeline/clips/last_seen/assets/promo4/wave-smiling.tgs": "@COLLECTIONS@/tgs/Hands4Friends/005.tgs",
+      "pipeline/clips/last_seen/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/four/ios/last_seen/A/take.raw.mp4",
+    "finalHash": "61f1a847653b4e69aedbcabd0fcb3ddc9fcb29e47bd4faac391b658bce5e2937",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/last_seen/assembly.mkv"
+  },
+  "last_seen/B": {
+    "dir": "clips/last_seen/ios/B",
+    "options": {},
+    "identified": {
+      "pipeline/clips/last_seen/assets/promo4/091.tgs": "@COLLECTIONS@/tgs/DuckEmoji/091.tgs",
+      "pipeline/clips/last_seen/assets/promo4/wave-smiling.tgs": "@COLLECTIONS@/tgs/Hands4Friends/005.tgs",
+      "pipeline/clips/last_seen/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/four/ios/last_seen/B/take.raw.mp4",
+    "finalHash": "61f1a847653b4e69aedbcabd0fcb3ddc9fcb29e47bd4faac391b658bce5e2937",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/last_seen/assembly.mkv"
+  },
+  "message_privacy/S": {
+    "dir": "clips/message_privacy/ios/S",
+    "options": {},
+    "identified": {
+      "pipeline/clips/message_privacy/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png"
+    },
+    "original": "@STUDIO@/four/ios/message_privacy/S/take.raw.mp4",
+    "finalHash": "510992514b9a4ee17941873632bafa6bb76f7a97795d2e7063fbecd998fccdf9",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/message_privacy/assembly.mkv"
+  },
+  "message_privacy/C": {
+    "dir": "clips/message_privacy/ios/C",
+    "options": {},
+    "identified": {
+      "pipeline/clips/message_privacy/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png"
+    },
+    "original": "@STUDIO@/four/ios/message_privacy/C/take.raw.mp4",
+    "finalHash": "510992514b9a4ee17941873632bafa6bb76f7a97795d2e7063fbecd998fccdf9",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/message_privacy/assembly.mkv"
+  },
+  "message_privacy_legacy/A": {
+    "dir": "clips/message_privacy_legacy/ios/A",
+    "options": {},
+    "identified": {
+      "pipeline/clips/message_privacy_legacy/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/four/ios/message_privacy_legacy/A/take.raw.mp4",
+    "finalHash": "a56a0c357df4535324ab7d9c057741af9923f8b01b7df643aee52f84c898b7ad",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/message_privacy_legacy/assembly.mkv"
+  },
+  "message_privacy_legacy/B": {
+    "dir": "clips/message_privacy_legacy/ios/B",
+    "options": {},
+    "identified": {
+      "pipeline/clips/message_privacy_legacy/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/four/ios/message_privacy_legacy/B/take.raw.mp4",
+    "finalHash": "a56a0c357df4535324ab7d9c057741af9923f8b01b7df643aee52f84c898b7ad",
+    "newSession": false,
+    "source": "@STUDIO@/four/ios/message_privacy_legacy/assembly.mkv"
+  },
+  "more_upload": {
+    "dir": "clips/more_upload/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/more_upload/assets/bg4/Winter.png": "@COLLECTIONS@/Backgrounds/⛄️ Winter.png"
+    },
+    "original": "@STUDIO@/five/ios/more_upload/take.raw.mp4",
+    "finalHash": "89de824c1fda10241a5d965a770db684a1eadf96ee8bbf17d0ac37916a761428",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/more_upload/trimmed.mp4"
+  },
+  "no_ads": {
+    "dir": "clips/no_ads/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/no_ads/assets/bg4/Gaming.png": "@COLLECTIONS@/Backgrounds/🎮 Gaming.png"
+    },
+    "original": "@STUDIO@/six/ios/no_ads/take.raw.mp4",
+    "finalHash": "e1b9d9c5c5b042cbf2f2f3faca55f4037531b07b8297ab320e9d904f6a059d48",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/no_ads/trimmed.mp4"
+  },
+  "peer_colors": {
+    "dir": "clips/peer_colors/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/peer_colors/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png"
+    },
+    "original": "@STUDIO@/six/ios/peer_colors/take.raw.mp4",
+    "finalHash": "517517f9a65f01a294289d18c36173b8344a3ce2b20d4b36d6e3e98dcc0e712b",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/peer_colors/trimmed.mp4"
+  },
+  "pm_noforwards": {
+    "dir": "clips/pm_noforwards/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/pm_noforwards/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png",
+      "pipeline/clips/pm_noforwards/assets/promo4/dino.tgs": "@COLLECTIONS@/tgs/Crocosaurus/006.tgs"
+    },
+    "original": "@STUDIO@/six/ios/pm_noforwards/take.raw.mp4",
+    "finalHash": "4eb924dd32fdedab62dff7bd2066991ff3474b2e3b3afc35ccc250ca9972ce4d",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/pm_noforwards/scene.mkv"
+  },
+  "profile_badge": {
+    "dir": "clips/profile_badge/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/profile_badge/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png",
+      "pipeline/clips/profile_badge/assets/promo4/duck-kiss.tgs": "@COLLECTIONS@/tgs/UtyaDuck/002.tgs"
+    },
+    "original": "@STUDIO@/five/ios/profile_badge/take.raw.mp4",
+    "finalHash": "06c3a14a7d3fc85e4ee6a489754ce9dff7e4454a60f505d0757068083503f003",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/profile_badge/trimmed.mp4"
+  },
+  "quick_replies": {
+    "dir": "clips/quick_replies/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/quick_replies/assets/bg4/Unicorn.png": "@COLLECTIONS@/Backgrounds/🌷 Unicorn.png"
+    },
+    "original": "@STUDIO@/five/ios/quick_replies/take.raw.mp4",
+    "finalHash": "fd200fcf5be4a1e1c9a1c245c2bfeb01498605ba90cd64f3d3f275eb8de501d8",
+    "newSession": false,
+    "source": "@STUDIO@/five/ios/quick_replies/trimmed.mp4"
+  },
+  "rich_formatting": {
+    "dir": "clips/rich_formatting/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/rich_formatting/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png"
+    },
+    "original": "@STUDIO@/six/ios/rich_formatting/take.raw.mp4",
+    "finalHash": "3c11a0f1ad53f78d7980deed577d470b3c56b9238dd816c701dc1e1bd2b33cb4",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/rich_formatting/trimmed.mp4"
+  },
+  "saved_tags": {
+    "dir": "clips/saved_tags/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/saved_tags/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/six/ios/saved_tags/take.raw.mp4",
+    "finalHash": "6749da92fe338fc8c0bb1669e4dc88dffcf733c0ca5a6ddd4017952379ff46b5",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/saved_tags/take.mp4"
+  },
+  "todo": {
+    "dir": "clips/todo/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/todo/assets/promo4/fiesta-pug.tgs": "@COLLECTIONS@/tgs/FredThePug/023.tgs",
+      "pipeline/clips/todo/assets/bg4/Beach.png": "@COLLECTIONS@/Backgrounds/💎 Beach.png"
+    },
+    "original": "@STUDIO@/six/ios/todo/take.raw.mp4",
+    "finalHash": "6dfc01ff303c4370752cd12823244a6f49a6215425a690beec96c354041e6f9b",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/todo/take.mp4"
+  },
+  "translations": {
+    "dir": "clips/translations/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/translations/assets/bg4/Math.png": "@COLLECTIONS@/Backgrounds/👨‍🏫 Math.png",
+      "pipeline/clips/translations/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png"
+    },
+    "original": "@STUDIO@/six/ios/translations/take.raw.mp4",
+    "finalHash": "5b01c8498531053d0ef40ee1dc5d78e6caf5219d998f6fb1e504868ef528426d",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/translations/take.mp4"
+  },
+  "voice_to_text": {
+    "dir": "clips/voice_to_text/ios",
+    "options": {},
+    "identified": {
+      "pipeline/clips/voice_to_text/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png"
+    },
+    "original": "@STUDIO@/six/ios/voice_to_text/take.raw.mp4",
+    "finalHash": "0369fe02c4ca007d81f2415b6643d8b2f9d09e6cf9c2f8517c226e0ea9659644",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/voice_to_text/trimmed.mp4"
+  },
+  "wallpapers": {
+    "dir": "clips/wallpapers/ios",
+    "options": {
+      "qr-assets": "telegram-ios-master/tools/promo-demo/qr-studio/assets"
+    },
+    "identified": {
+      "pipeline/clips/wallpapers/assets/bg4/Unicorn.png": "@COLLECTIONS@/Backgrounds/🌷 Unicorn.png",
+      "pipeline/clips/wallpapers/assets/bg4/Math.png": "@COLLECTIONS@/Backgrounds/👨‍🏫 Math.png",
+      "pipeline/clips/wallpapers/assets/bg4/Default.png": "@COLLECTIONS@/Backgrounds/🏠 Default.png",
+      "pipeline/clips/wallpapers/assets/bg4/Valentine.png": "@COLLECTIONS@/Backgrounds/💜 Valentine.png",
+      "pipeline/clips/wallpapers/assets/bg4/Beach.png": "@COLLECTIONS@/Backgrounds/💎 Beach.png",
+      "pipeline/clips/wallpapers/assets/bg4/Christmas.png": "@COLLECTIONS@/Backgrounds/🎄 Christmas.png",
+      "pipeline/clips/wallpapers/assets/bg4/Winter.png": "@COLLECTIONS@/Backgrounds/⛄️ Winter.png",
+      "pipeline/clips/wallpapers/assets/bg4/Animals.png": "@COLLECTIONS@/Backgrounds/🐥 Animals.png"
+    },
+    "original": "@STUDIO@/six/ios/wallpapers/take.raw.mp4",
+    "finalHash": "d73c71b0838cbb0ba085fa4948b3fd8766d94c8e461d3f79bd9398b84cdec48a",
+    "newSession": true,
+    "source": "@STUDIO@/six/ios/wallpapers/trimmed.mp4"
+  }
+}

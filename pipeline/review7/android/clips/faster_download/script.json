@@ -1,0 +1,170 @@
+{
+  "feature": "faster_download",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Garth Yates",
+    "scroll": "message:11:112"
+  },
+  "usefulHeight": 760,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Android take (iOS: ios/script.json). The old 9.000 s timeline (plan §3, Android onsets). Scripted downloads (profile media.download.curve → PromoDemoDownloads: progress on the take's clock, the staged file copied in at the end; the video plays inline muted from its start), the bubble zoom in-app (effect bubbleZoom), both stickers driven on one clock, the loop by scrolling the identical undownloaded block 2 into frame 0's place (start.scroll message:11:Y = the loop scroll's target). The chat laid out to the crop line, no scroll-down button. stableMaxPixels: the stickers loop on the start screen.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 0,
+        "rate": 1.0018553
+      },
+      "hidden": true,
+      "note": "both stickers on one clock: three loops (540 sticker frames) over 539 clip frames — the last frame is compared with the first"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.533,
+      "action": "tap",
+      "target": "chat.message[11].fileButton",
+      "note": "f32: ZIP#1's download button"
+    },
+    {
+      "t": 0.683,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 11,
+        "scale": 1.103,
+        "duration": 0.27
+      },
+      "note": "f41-57: the old clip's zoom (D2, in-app)"
+    },
+    {
+      "t": 1.94,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 11,
+        "scale": 1.0,
+        "duration": 0.22
+      },
+      "note": "f120-133: back while still downloading"
+    },
+    {
+      "t": 2.533,
+      "action": "tap",
+      "target": "chat.message[7].fileButton",
+      "note": "f152: PDF#1's button"
+    },
+    {
+      "t": 2.75,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 7,
+        "scale": 1.1,
+        "duration": 0.27
+      },
+      "note": "f165-181",
+      "_stage2": "DECISIONS 47: 1.27 ran the PDF bubble past the window's right edge"
+    },
+    {
+      "t": 4.083,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 7,
+        "scale": 1.0,
+        "duration": 0.234
+      },
+      "note": "f245-259 (the PDF done at ≈ f238)"
+    },
+    {
+      "t": 4.486,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 7,
+        "topOffset": 279,
+        "easing": "easeOut"
+      },
+      "duration": 0.535,
+      "hidden": true,
+      "note": "f270-300: the video into view (programmatic, D4); ends at 5.0 so the chip tap at 5.1 follows a still pause"
+    },
+    {
+      "t": 5.1,
+      "action": "tap",
+      "target": "chat.message[6].mediaButton",
+      "note": "f306: the video chip's download button (D3: after the scroll settles); plays inline muted from the start"
+    },
+    {
+      "t": 5.1,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 6,
+        "scale": 1.06,
+        "duration": 0.2
+      },
+      "note": "1.15 (1.2 in the old clip: the wider 13.2 video bubble would leave the screen)",
+      "_stage2": "DECISIONS 47: 1.15 ran the video bubble's ⋮ and corner past the right edge"
+    },
+    {
+      "t": 7.97,
+      "action": "effect",
+      "name": "bubbleZoom",
+      "params": {
+        "message": 6,
+        "scale": 1.0,
+        "duration": 0.26
+      },
+      "note": "f478-493 after 3.20 GB / 3.20 GB"
+    },
+    {
+      "t": 8.468,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 5,
+        "topOffset": 112,
+        "easing": "easeOut"
+      },
+      "duration": 0.401,
+      "hidden": true,
+      "note": "the loop: ZIP#2 to ZIP#1's place — 8.40 s for 0.45 s ease-out: settles ≈ f531, 8 still frames before the seam (DECISIONS 47)"
+    },
+    {
+      "t": 9.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.5,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 250000,
+  "_stage2": "DECISIONS 47: the loop scroll settles before the seam (8.40 + 0.45 s), the zoomed bubbles stay inside the window (PDF 1.2, video 1.08)",
+  "listClipTop": 109
+}

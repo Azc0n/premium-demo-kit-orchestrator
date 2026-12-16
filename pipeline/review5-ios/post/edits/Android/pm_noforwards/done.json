@@ -1,0 +1,5 @@
+{
+  "src": "android6/raw/clips/pm_noforwards/out/scene.mkv",
+  "taps": "android6/raw/clips/pm_noforwards/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

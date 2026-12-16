@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Сәлем, бүгін қалай жұмыс істейсіздер?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Күн сайын 11:00-ден 20:00-ге дейін ашықпыз",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Мәзірді көруге бола ма?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Міне, біздің жаңа мәзір",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Үстел брондау керек пе?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Міне, біздің жаңа мәзір",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Күн сайын 11:00-ден 20:00-ге дейін ашықпыз"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Осы аптаның арнайы тағамы — балғын моцарелла қосылған ньокки аль помодоро, $16,50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Үстел брондалмайды — барлық үстел кезек тәртібімен беріледі."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Қонақтарымыздың сүйікті тағамдары: Бенедикт жұмыртқасы, авокадо тосты және фирмалық флэт-уайт.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Егер аллергияңыз не тағам шектеулеріңіз болса, бізге айтыңыз — сізге сай тағамдарды ұсынамыз."
+        },
+        {
+          "text": "Глютенсіз: ньокки, салаттар мен күннің сорпасын глютенсіз дайындауға болады."
+        },
+        {
+          "text": "Сүтсіз: помодоро тұздығын моцарелласыз сұраңыз, ал кез келген кофені сұлы сүтімен жасаймыз."
+        },
+        {
+          "text": "Жаңғақ аллергиясы: песто мен гранолада жаңғақ бар, қалған тағамдар жаңғақсыз дайындалады."
+        },
+        {
+          "text": "Веган: авокадо тосты, жасымық боулы және қызанақ сорпасы толықтай веган."
+        },
+        {
+          "text": "Жұмыртқа: Бенедикт жұмыртқасы, карбонара және тирамису құрамында жұмыртқа бар."
+        },
+        {
+          "text": "Теңіз өнімдері: тек жұма күнгі паэльяда ұлулар бар."
+        },
+        {
+          "text": "Ас үйіміз шағын, сондықтан аллерген іздерін толық болдырмау мүмкін емес — даяшыға ескертіңіз."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Қолма-қол ақша, банк картасы және мобильді төлем қабылдаймыз. Түбіртек керек болса айтыңыз."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Иә, өзіңізбен алып кетуге болады! Мәзірді осы жерден көріп, тапсырыс жіберіңіз — шамамен 20 минутта дайын болады."
+        },
+        {
+          "text": "Міне, біздің жаңа мәзір",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Алып кету тіреуіште — тек атыңызды айтыңыз."
+        },
+        {
+          "text": "$20-дан жоғары тапсырыстарды 2 км радиуста жеткіземіз."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Пікіріңіз біз үшін маңызды! Әсеріңізбен бөлісіп, нені жақсарта алатынымызды жазыңыз."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

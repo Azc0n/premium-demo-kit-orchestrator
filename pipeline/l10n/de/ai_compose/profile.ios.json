@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Lass uns die Woche essen gehen"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Welcher Tag?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formell",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Kurz",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribal",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblisch",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Am Donnerstag bindet mich die Mühsal, doch am Freitag bei Sonnenuntergang bin ich frei. Oder lasset uns am Samstag zur Mittagsstunde das Brot brechen. Denn wahrlich, es steht geschrieben: \"Ein fröhliches Herz tut dem Leibe wohl.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Donnerstag geht’s nicht, also Freitagabend oder Samstagnachmittag",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Donnerstag geht’s nicht, also Freitagabend 🌛 oder Samstagnachmittag 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 43,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 69,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "Ich hätte sagen sollen, dass ich am Sonntag und Montag auch frei habe – das sind meine freien Tage. Wohin willst du gehen?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 4,
+            "length": 5,
+            "old": "häte"
+          },
+          {
+            "type": "replace",
+            "offset": 16,
+            "length": 12,
+            "old": "sollen das"
+          },
+          {
+            "type": "replace",
+            "offset": 36,
+            "length": 18,
+            "old": "sonntag und montag"
+          },
+          {
+            "type": "replace",
+            "offset": 70,
+            "length": 5,
+            "old": "–das"
+          },
+          {
+            "type": "replace",
+            "offset": 100,
+            "length": 5,
+            "old": "Wo hin"
+          },
+          {
+            "type": "replace",
+            "offset": 116,
+            "length": 5,
+            "old": "gehn"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

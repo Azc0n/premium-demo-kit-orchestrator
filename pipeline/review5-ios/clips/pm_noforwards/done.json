@@ -1,0 +1,5 @@
+{
+  "src": "six/ios/pm_noforwards/scene.mkv",
+  "taps": "six/ios/pm_noforwards/final_taps.json",
+  "tool": "@STUDIO@/six/pm-finish.py"
+}

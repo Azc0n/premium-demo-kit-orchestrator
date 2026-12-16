@@ -1,0 +1,190 @@
+{
+  "feature": "more_upload",
+  "region": "bottom",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "ru",
+  "start": {
+    "screen": "chat",
+    "peer": "NYC Trip",
+    "scroll": "message:4:275"
+  },
+  "stillBackground": true,
+  "hidePagedown": true,
+  "lead": 5.5,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.05,
+  "stableMaxPixels": 400000,
+  "_options": "Android take (iOS: ios/script.json). The old 6.500 s timeline (plan §3). Bottom window (no crop line). The video is downloading (scripted, never finishes) and playing from 5 s before t0; the attach sheet's File tab lists the staged recent files, one tap sends Presets.zip with the draft as caption; the rewind scrolls back, retypes the draft, puts the download back and deletes the sent file off screen.",
+  "beats": [
+    {
+      "t": -5.2,
+      "action": "command",
+      "name": "preloadGallery",
+      "hidden": true,
+      "note": "no warm-up (its reset leaves the video cell drawing nothing): the gallery albums loaded before the attach sheet"
+    },
+    {
+      "t": -5.0,
+      "action": "command",
+      "name": "startDownload",
+      "params": {
+        "message": 3
+      },
+      "hidden": true,
+      "note": "the video downloading and playing 5 s before t0 (0:05, 1.48 GB at t0)"
+    },
+    {
+      "t": -4.9,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 0,
+        "rate": 0.9871465
+      },
+      "hidden": true,
+      "note": "the duck (96 frames) 4 loops over the 389 frames between f0 and the last frame; the whale on the same clock (off screen at the seam)"
+    },
+    {
+      "t": -1.0,
+      "action": "type",
+      "text": "Вот 4 ГБ пресетов для монтажа,\nс ними будет проще делать\nследующее видео [🎉](tg://emoji?name=party)",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "the draft at t0 (no focus, no caret)"
+    },
+    {
+      "t": -0.3,
+      "action": "command",
+      "name": "restartDownload",
+      "params": {
+        "message": 3,
+        "at": 4.7
+      },
+      "hidden": true,
+      "note": "after the draft is typed (its relayout rebinds the video cell, which then draws nothing): the video re-applied at 4.7 s of the download, so t0 reads 5.0 s / 1.48 GB as the end does"
+    },
+    {
+      "t": -0.25,
+      "action": "command",
+      "name": "recordStartTops",
+      "hidden": true,
+      "note": "the start tops with the typed draft (the rewind scroll's reference)"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.1,
+      "action": "effect",
+      "name": "pillZoom",
+      "params": {
+        "message": 3,
+        "scale": 2.0,
+        "in": 0.45,
+        "hold": 0.42,
+        "out": 0.23
+      },
+      "note": "f6-72: the old clip's pill zoom (D2, in-app)"
+    },
+    {
+      "t": 2.0,
+      "action": "tap",
+      "target": "composer.attach",
+      "note": "f120: the paperclip"
+    },
+    {
+      "t": 2.95,
+      "action": "tap",
+      "target": "sheet.button:Файл",
+      "note": "f177: the File tab"
+    },
+    {
+      "t": 3.58,
+      "action": "effect",
+      "name": "sizePulse",
+      "params": {
+        "label": "4.00 GB",
+        "scale": 2.0,
+        "in": 0.2,
+        "hold": 0.4,
+        "out": 0.25
+      },
+      "note": "f215-266: the old clip's purple pulse (D2)"
+    },
+    {
+      "t": 4.47,
+      "action": "tap",
+      "target": "sheet.button:Presets.zip",
+      "note": "f268: one tap sends (D7), the draft as its caption"
+    },
+    {
+      "t": 6.0,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 5,
+        "topOffset": 250,
+        "easing": "easeOut"
+      },
+      "duration": 0.35,
+      "hidden": true,
+      "note": "the rewind: the duck (message 5 while the sent file exists) to 250 dp; the rest of the retyped draft lifts it to t0's 235 dp"
+    },
+    {
+      "t": 6.03,
+      "action": "type",
+      "text": "Вот 4 ГБ пресетов для монтажа,\nс ними будет проще делать\nследующее видео [🎉](tg://emoji?name=party)",
+      "rollIn": false,
+      "stagger": 0.0054,
+      "hidden": true,
+      "note": "f362-388: the draft retyped fast, 🎉 last (80 glyphs x 0.0054 s = 0.43 s, done before f389)"
+    },
+    {
+      "t": 6.05,
+      "action": "command",
+      "name": "restartDownload",
+      "params": {
+        "message": 4,
+        "at": 4.55
+      },
+      "hidden": true,
+      "note": "off screen: the counter and the video back to 4.55 s of the download (5.0 s / 1.48 GB at 6.5)"
+    },
+    {
+      "t": 6.3,
+      "action": "command",
+      "name": "deleteSent",
+      "hidden": true,
+      "note": "the sent file deleted below the fold; the duck (message 5, counted before the delete) kept at 250 dp",
+      "params": {
+        "toMessage": 5,
+        "topOffset": 250
+      }
+    },
+    {
+      "t": 6.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ],
+  "_stage2": "DECISIONS 48: Presets.zip reaches ✓✓ — autoConfirm 0.05 confirms the send 0.05 clip-s after it is held (the confirmSentMessages beat at 4.52 ran before the upload's sendMedia arrived, so the send stayed held at 4.00 GB / 4.00 GB with a clock); the camera cell without the emulator's live feed and no '!' on the Contact tab are demo-mode app fixes (ChatAttachAlertPhotoLayout.checkCamera, ChatAttachAlert.checkContactsPermission); confirmRead: the group reads the send at once (✓✓; the seeded outbox read state ended at the newest seeded message, take s2q2: one ✓)",
+  "confirmRead": true
+}

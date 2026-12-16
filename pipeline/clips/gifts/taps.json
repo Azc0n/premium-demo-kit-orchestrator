@@ -1,0 +1,14 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py taps previews, iOS 13.2 layout on a 402x874 pt screen (top 603 pt kept). Positions were derived from the old clip (720 px wide = 1.846 px/pt of a 390 pt screen, i.e. old px x 0.5583 = pt at 402 wide) and sanity-checked against the current layouts (3-column gift grids with a 16 pt side inset -> columns centred at x 74 / 201 / 328; pinned tab bar ~98-146, chip row ~150-190). They were NOT measured on a take; the autopilot log replaces this file with live control positions. kind: tap (press+release). t = clip seconds (frame/60) of the finger-down in the storyboard; the app's reaction follows at the release time.",
+  "_estimates": true,
+  "screen_width_pt": 402,
+  "taps": [
+    { "t": 2.667, "x": 201, "y": 394, "kind": "tap", "release": 3.017, "note": "plain Papakha tile, grid row 3 centre after the scroll (old 360,705 px); estimate" },
+    { "t": 3.633, "x": 201, "y": 553, "kind": "tap", "release": 4.0, "note": "'Upgrade' button of the gift sheet laid out inside the 603 pt window (old 360,990 px -> 553 pt); requires the sheet-height tweak, else the button is at ~y 800" },
+    { "t": 8.583, "x": 201, "y": 520, "kind": "tap", "release": 9.0, "note": "USE A GIFT tile row 1 col 2 (Durov's Cap); header 98 + preview card to ~340 + section header/chips to ~465 + tile row 1 centre ~520 (old 360,912 px -> 509 pt); estimate" },
+    { "t": 9.667, "x": 322, "y": 520, "kind": "tap", "release": 10.0, "note": "tile row 1 col 3 (Plush Pepe) (old 565,912 px -> 315 pt); estimate" },
+    { "t": 11.867, "x": 265, "y": 170, "kind": "tap", "release": 12.25, "note": "'Pepe' chip under the pinned tab bar on the other user's profile, before the row scrolls (old 475,305 px); chip x depends on label widths; estimate" },
+    { "t": 13.267, "x": 318, "y": 170, "kind": "tap", "release": 13.75, "note": "'Indigo' chip after the row scrolled left for Pepe (old 545,305 px -> 304 pt; shifts with the scroll); estimate" }
+  ],
+  "_android_note": "Android taps (402 dp screen, PromoDemoAutopilot resolves them live): Papakha tile ~(201, 394); Upgrade button ~(201, 553) inside the sheet laid out within 603 dp; appearance tiles ~(201, 500) and ~(322, 500) (full-bleed header, chips ~22 dp higher than iOS as in the old clip); chips Pepe ~(265, 158), Indigo ~(318, 158). Times identical to iOS."
+}

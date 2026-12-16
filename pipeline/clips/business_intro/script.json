@@ -1,0 +1,116 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Android take. No touches (taps.json stays empty). The card pop is a demo effect (the old clip's post scale-up); the chat changes are demo cross-fades (switchChat: snapshot, the next chat opened without animation, fade). The Caitlyn sticker (3.0 s TGS) is restarted 1.1 s before t0 and again at 7.9 s, 9.0 s apart, so frame 540 = frame 0.",
+  "beats": [
+    {
+      "t": -1.1,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "note": "phase: 9.0 s before the restart at 7.9"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "Caitlyn's Closet, empty, intro card, composer on the crop line"
+    },
+    {
+      "t": 0.5,
+      "action": "effect",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.115,
+        "up": 0.283,
+        "hold": 0.217,
+        "down": 0.283
+      },
+      "note": "card pop f30–77 (old clip: post effect)"
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "settle": 0.0,
+        "fade": 0.683,
+        "style": "lines"
+      },
+      "note": "dissolve to Pizzeria Napoli (old f110–150)",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 4.767,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "We Fix It",
+        "settle": 0.0,
+        "fade": 1.0,
+        "style": "lines"
+      },
+      "note": "dissolve to We Fix It (old f286–345)",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 5.2,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 142
+      },
+      "note": "stage 2: the We Fix It stand-in sticker phased (frame ~119 at the third switch's onset, its slow frames 118-163 inside the dissolve); its chat is pushed at 40 % of the switch (~5.17 s), the sticker still hidden here (fades in from 46 %)"
+    },
+    {
+      "t": 7.783,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "settle": 0.0,
+        "fade": 0.7,
+        "style": "lines"
+      },
+      "note": "dissolve back to Caitlyn's Closet (old f467–508)",
+      "_stage2": "DECISIONS 37 (Q12): the old card's lines go first (wiped top to bottom), then the chat dissolves and the new name / card lines come in — no text over text"
+    },
+    {
+      "t": 8.09,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "note": "stage 2: Caitlyn's chat is pushed at 40 % of the third switch (~8.06 s): restarted then at frame 11 = frame 0 at 7.9 (the seam's phase: frame ~66 at 9.0 s as at t0), its sticker still hidden (fades in from 46 %)",
+      "params": {
+        "frame": 11
+      }
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 150000,
+  "_stableMaxPixels": "the intro sticker loops on the start screen (a 112 dp card sticker ≈ 113k px at 3 px/dp): the start check allows that many changed pixels"
+}

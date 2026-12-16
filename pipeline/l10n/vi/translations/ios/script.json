@@ -1,0 +1,209 @@
+{
+  "feature": "translations",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "vi",
+  "start": {
+    "screen": "chat",
+    "peer": "Чим займемось?",
+    "scroll": "message:2:150"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.android.json). The channel at its first post under the translate bar; the translate taps skipped by the warm-up; the group reached through the app's own in-app notification (deliverIncomingMessage); the loop: the channel untranslated while covered, the pop re-pins its first post.",
+  "beats": [
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "scroll",
+      "target": "chat",
+      "duration": 1.55,
+      "easing": "easeInOut",
+      "note": "frames 1-96: post 1 (974 pt + the gap) until post 2's top is under the bar",
+      "by": 980
+    },
+    {
+      "t": 1.5,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false,
+      "note": "f90: Translate to English"
+    },
+    {
+      "t": 2.05,
+      "action": "scroll",
+      "target": "chat",
+      "by": 260,
+      "duration": 0.52,
+      "easing": "easeInOut",
+      "note": "V5: reveal translated bookstore post (kills 26f dead zone f134-160)"
+    },
+    {
+      "t": 2.77,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 2,
+        "topOffset": 150,
+        "track": true
+      },
+      "duration": 0.75,
+      "easing": "easeInOut",
+      "note": "f166-211: back to the first post (now English)"
+    },
+    {
+      "t": 3.33,
+      "action": "command",
+      "name": "deliverIncomingMessage",
+      "hidden": true,
+      "params": {
+        "peer": "旅行讨论：中国",
+        "from": "赵艺萌",
+        "text": "我会推荐北京：北京是一个高楼耸立的现代化大都市，但也有胡同和公园可以放松。",
+        "banner": true,
+        "translations": {
+          "en": "I'd recommend Beijing: it's a modern metropolis of high-rises, but it also has hutongs and parks to relax in.",
+          "ar": "أنصح ببكين: مدينة حديثة ناطحات سحابها عالية، لكن فيها أيضًا أزقة الهوتونغ وحدائق للاسترخاء."
+        }
+      },
+      "note": "the app's own in-app notification drops in"
+    },
+    {
+      "t": 3.95,
+      "action": "tap",
+      "note": "f237: the app's in-app notification (its centre: the banner sits under the island) → the group",
+      "x": 201,
+      "y": 95
+    },
+    {
+      "t": 4.4,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 2,
+        "topOffset": 285,
+        "track": true
+      },
+      "duration": 0.35,
+      "easing": "easeInOut",
+      "hidden": true,
+      "note": "V5.2: scroll laid-out Wu reply to 285pt so Melissa Chen (msg 3) scrolls into view at ~152pt and gets laid out"
+    },
+    {
+      "t": 4.95,
+      "action": "tap",
+      "target": "chat.translateBar",
+      "warmup": false,
+      "note": "f297: the group to English, the reply quote too"
+    },
+    {
+      "t": 5.38,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 152,
+        "track": true
+      },
+      "duration": 0.22,
+      "easing": "easeOut",
+      "hidden": true,
+      "note": "V5.1: re-pin Melissa Chen after English expansion"
+    },
+    {
+      "t": 5.98,
+      "action": "tap",
+      "target": "chat.translateMenu",
+      "note": "f359: ⋯ → the menu"
+    },
+    {
+      "t": 6.68,
+      "action": "tap",
+      "target": "contextMenu.item:Chọn ngôn ngữ khác",
+      "note": "f401: Choose Another Language → the language list"
+    },
+    {
+      "t": 7.45,
+      "action": "tap",
+      "target": "contextMenu.item:Tiếng Ả Rập",
+      "note": "f447: Arabic"
+    },
+    {
+      "t": 7.65,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 152,
+        "track": true
+      },
+      "duration": 0.2,
+      "easing": "easeOut",
+      "hidden": true,
+      "note": "V5.1: keep Melissa Chen pinned in Arabic view"
+    },
+    {
+      "t": 7.98,
+      "action": "scroll",
+      "target": "chat",
+      "params": {
+        "toMessage": 3,
+        "topOffset": 148,
+        "track": true
+      },
+      "duration": 0.18,
+      "easing": "easeOut",
+      "hidden": true,
+      "note": "V5.3: re-pin Melissa Chen AFTER Arabic bubble layout settles (kills f480-f520 header occlusion)"
+    },
+    {
+      "t": 8.42,
+      "action": "command",
+      "name": "resetTranslation",
+      "hidden": true,
+      "params": {
+        "peer": "Чим займемось?"
+      }
+    },
+    {
+      "t": 8.52,
+      "action": "command",
+      "name": "pop",
+      "hidden": true,
+      "params": {
+        "repin": {
+          "toMessage": 2,
+          "topOffset": 150
+        }
+      }
+    },
+    {
+      "t": 8.98,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.5,
+      "action": "end"
+    }
+  ],
+  "_stage2": "DECISIONS 49: translation 0.35 → 0 s latency (the app's own processing still takes ~25 frames: sharp English ≈ 24-32 f after the touch as in the old clip), the group scrolled to the question and the reply with its quote after the push",
+  "maxFrameRate": 60
+}

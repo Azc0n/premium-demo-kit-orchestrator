@@ -1,0 +1,120 @@
+{
+  "_comment": "pm_noforwards — Android script for PromoDemoScript (tmessages-beta-private docs/promo-demos-android.md 'Generic script autopilot'; run with Tools/promo-demo/paywall/record_android.py <clip dir> --profile profile.android.json). Same timing as script.json; Android targets. 13.2.0 gestures: a TAP on a message opens its popup, a longPress selects it. chat.message[n] skips service rows (the call is a TL_messageService): 0 = sticker, 1..5 = the five album photos (each grouped photo is its own MessageObject; resolve the one under the old ring ~(361,168) dp with 'cmd point' first). Commands/effects marked NEW are not in the registry yet (unknown names fail the take). The 'Screenshot Blocked' scene is finisher-only and is not listed here.",
+  "feature": "pm_noforwards",
+  "region": "top",
+  "duration": 13.0,
+  "theme": "light",
+  "language": "id",
+  "start": {
+    "screen": "chat",
+    "peer": "Penelope"
+  },
+  "lead": 1.2,
+  "tail": 0.5,
+  "warmup": true,
+  "dustSweep": 0.05,
+  "_stage2": "DECISIONS 52 (Android), 2026-11-15: (1) the 9.87 close is the app's own outside-tap close (closeMenu) instead of closePopups: closePopups -> PromoDemoWindows.dismissAll -> ActionBarPopupWindow.dismiss(false) skipped ChatActivity's dismiss() override, so dimBehindView(false) never ran: the 20% scrim stayed over the chat to the end of the take (the seam's ~31/255) and the album stayed the scrim view, drawn above the dim by the content view's own pass (not hidden by hideMessages' list alpha: the album in the Screenshot Blocked still); (2) removeRestrictedItems takes the rows to ThanosEffect's view path (the message-deletion dust, released at once by dustSweep 0.05: every grain moves from the first frame, the whole width together, as the old clip's rows) and the popup's height animates over collapseMs on collapseCurve (the old clip's f503-f520 fit). dustSweep also applies to the reset's pill deletion at 11.0 (under the scene).",
+  "beats": [
+    {
+      "t": 0.03,
+      "action": "tap",
+      "target": "nav.title",
+      "note": "ChatAvatarContainer -> profile slides in 0.48-0.95"
+    },
+    {
+      "t": 1.03,
+      "action": "tap",
+      "target": "nav.button:@AccDescrMoreOptions",
+      "note": "ProfileActivity.otherItem (content description AccDescrMoreOptions, :4054) -> popup 1.48-1.95"
+    },
+    {
+      "t": 2.5,
+      "action": "tap",
+      "target": "contextMenu.item:@DisableSharing",
+      "note": "ActionBarMenuSubItem enable_no_forwards (only with userInfo != null) -> BottomSheet with raised_hand"
+    },
+    {
+      "t": 4.48,
+      "action": "tap",
+      "target": "sheet.button:@DisableSharingInfoButton",
+      "note": "the sheet's onClick runs on dismiss -> toggleNoForwards(true) -> NEW responder answers -> finishFragmentIfPreviousIsChatActivity; service row 5.20-5.50"
+    },
+    {
+      "t": 5.5,
+      "action": "command",
+      "name": "popupShowsRestrictedItemsOnce",
+      "hidden": true,
+      "note": "NEW: the next message popup is built with noforwards/noforwardsOrPaidMedia = false but showNoForwards = true (footer kept, as in the old Android clip)"
+    },
+    {
+      "t": 6.53,
+      "action": "tap",
+      "target": "chat.message[3]",
+      "note": "an album photo (index to verify with cmd point); a tap opens the popup (createMenu); the old clip's held ring 6.53-6.88 can be kept in taps.json as kind press, hold 0.35. Popup 13.2.0 for a caption-less photo: Reply, Save to gallery, Forward, Pin, Delete (+ Copy only if the album has a caption; no Share for photos)"
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "redHighlight",
+      "params": {
+        "items": "@SaveToGallery,@Forward"
+      },
+      "hidden": true
+    },
+    {
+      "t": 8.38,
+      "action": "command",
+      "name": "removeRestrictedItems",
+      "params": {
+        "items": "@SaveToGallery,@Forward",
+        "collapseMs": 283,
+        "collapseCurve": [
+          0.35,
+          0.3,
+          0.35,
+          0.95
+        ],
+        "collapseDelayMs": 0
+      },
+      "note": "stage 2 (DECISIONS 52): one picture of both rows -> ThanosEffect's view path in a full-screen window over the popup (grains released at once: script dustSweep); on the effect's first frame each row becomes an empty spacer of its height that shrinks to 0 over 283 ms (17 frames) on cubic-bezier(0.35, 0.30, 0.35, 0.95) (old clip f503-f520), Delete and the footer card ride up; the popup window keeps its size until the end (container padding). Popup ends as Reply / Delete + footer",
+      "hidden": true
+    },
+    {
+      "t": 9.87,
+      "action": "command",
+      "name": "closeMenu",
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 52): ChatActivity.closeMenu() = an outside tap's close (no ring): the popup fades (dismiss(true), 220 ms = 13 f) and dimBehindView(false) fades the 20% scrim (320 ms EASE_OUT_QUINT) and clears the scrim view by ~10.19 s, before hideMessages; closePopups (dismiss(false)) left both for the rest of the take"
+    },
+    {
+      "t": 10.5,
+      "action": "command",
+      "name": "hideMessages",
+      "hidden": true,
+      "note": "the empty-chat still for the finisher (still frame 632 = 10.533 s); with the scrim cleared by closeMenu the list's alpha hides every row, the album included"
+    },
+    {
+      "t": 11.0,
+      "action": "command",
+      "name": "resetNoForwards",
+      "hidden": true,
+      "params": {
+        "showMessages": true
+      },
+      "note": "NEW: delete the service row, clear noforwards_my_enabled, userInfoDidLoad, re-scroll, sticker frame 0"
+    },
+    {
+      "t": 11.25,
+      "action": "command",
+      "name": "showMessages",
+      "hidden": true
+    },
+    {
+      "t": 13.5,
+      "action": "end"
+    }
+  ],
+  "usefulHeight": 603,
+  "menuBottomDp": 603,
+  "sheetInCrop": true
+}

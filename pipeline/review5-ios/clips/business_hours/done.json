@@ -1,0 +1,5 @@
+{
+  "src": "four/ios/business_hours/take.mp4",
+  "taps": "six/edits/iOS/business_hours/custom.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

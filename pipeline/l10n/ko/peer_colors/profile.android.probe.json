@@ -1,0 +1,212 @@
+{
+  "appLanguage": "ko",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Monika",
+    "lastName": "Lockwood",
+    "username": "monika",
+    "phone": "14155550199",
+    "avatarPath": "assets/av/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "nerd": "assets/ce/RestrictedEmoji-030.tgs",
+    "fox": "assets/ce/RestrictedEmoji-234.tgs",
+    "owl": "assets/ce/RestrictedEmoji-259.tgs",
+    "wave": "assets/ce/RestrictedEmoji-160.tgs",
+    "pattern-boar": "assets/ce/RestrictedEmoji-243.tgs",
+    "pattern-pumpkin": "assets/ce/RestrictedEmoji-117.tgs",
+    "pattern-croc": "assets/ce/RestrictedEmoji-245.tgs",
+    "pattern-heart": "assets/ce/RestrictedEmoji-648.tgs",
+    "pattern-coffee": "assets/ce/RestrictedEmoji-454.tgs",
+    "pattern-ghost": "assets/ce/RestrictedEmoji-111.tgs",
+    "pattern-cat": "assets/ce/RestrictedEmoji-324.tgs",
+    "profile-whale": "assets/ce/RestrictedEmoji-292.tgs",
+    "profile-palette": "assets/ce/RestrictedEmoji-495.tgs",
+    "profile-cap": "assets/ce/RestrictedEmoji-222.tgs",
+    "profile-star": "assets/ce/RestrictedEmoji-387.tgs",
+    "profile-bat": "assets/ce/RestrictedEmoji-260.tgs",
+    "profile-koala": "assets/ce/RestrictedEmoji-239.tgs",
+    "profile-balloon": "assets/ce/RestrictedEmoji-609.tgs"
+  },
+  "fullPeerColors": true,
+  "availableReactions": [
+    {
+      "emoji": "🔥",
+      "title": "🔥",
+      "path": "assets/rx/RestrictedEmoji-392.tgs"
+    },
+    {
+      "emoji": "🤩",
+      "title": "🤩",
+      "path": "assets/rx/RestrictedEmoji-033.tgs"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "lastName": "Fox",
+      "username": "sarahfox1995",
+      "avatarPath": "assets/av/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "bio": "런던 출신 아티스트.",
+      "emojiStatus": "wave",
+      "profileColor": 5,
+      "profileBackgroundEmoji": "profile-whale",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "11:02 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/cat-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:03 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/cat-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:04 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/cat-3.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:05 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/roxanne-1.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:06 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/roxanne-2.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "11:07 AM",
+          "media": {
+            "type": "photo",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/roxanne-4.jpg"
+          }
+        }
+      ],
+      "nameColor": 1,
+      "backgroundEmoji": "pattern-boar"
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Copper",
+      "username": "martin",
+      "avatarPath": "assets/av/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 5
+    },
+    {
+      "firstName": "Diana",
+      "username": "diana",
+      "avatarPath": "assets/av/roxanne.jpg",
+      "lastSeen": "recently",
+      "messages": [],
+      "nameColor": 3
+    }
+  ],
+  "groups": [
+    {
+      "title": "Dragon Tales",
+      "avatarPath": "assets/av/digital-nomads.jpg",
+      "memberCount": 127,
+      "onlineCount": 42,
+      "members": [
+        "Martin",
+        "Sarah",
+        "Diana"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Martin",
+          "time": "12:39 PM",
+          "text": "다음 주에 DND 하기로 했어 [🤓](tg://emoji?name=nerd)"
+        },
+        {
+          "incoming": false,
+          "time": "12:39 PM",
+          "text": "나 티플링으로 하기로 했어"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "text": "캐릭터 아트 아이디어 있어?"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "replyTo": 2,
+          "text": "캐릭터 만들 때 이 사이트 참고해 봐. 샘플 태그는 아래에 있어 [🦊](tg://emoji?name=fox)",
+          "reactions": [
+            {
+              "emoji": "🔥",
+              "count": 8
+            },
+            {
+              "emoji": "🤩",
+              "count": 5
+            }
+          ],
+          "media": {
+            "type": "webpage",
+            "url": "https://herocreator.example/wizard-tiefling",
+            "displayUrl": "herocreator.example",
+            "siteName": "Hero Creator",
+            "title": "Wizard Tiefling",
+            "description": "볼드 라인 아트, 선명한 색감, 정교한 패널 구성, 티플링, 초록 망토, 가죽 갑옷, 판타지 초상화, 캐릭터 시트, 콘셉트 아트",
+            "imagePath": "assets/photos/roxanne-3.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "from": "Diana",
+          "time": "12:42 PM",
+          "text": "와, 완전 마음에 들어! [🦉](tg://emoji?name=owl)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Dragon Tales"
+  ],
+  "script": "script.android.probe.json",
+  "languageFile": "lang.xml"
+}

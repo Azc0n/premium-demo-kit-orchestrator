@@ -1,0 +1,137 @@
+{
+  "_comment": "Official Telegram iOS (.strings) and Android (.xml) key mappings for every hardcoded English UI target across all 32 Premium Paywall clip scripts. Used by generate_l10n.py to rewrite script targets accurately into all 20 languages using pipeline/assets/language-packs/{ios,android}/.",
+  "targets": {
+    "Create a Link to Chat": {
+      "ios": { "key": "Business.Links.CreateAction" },
+      "android": { "key": "BusinessLinksAdd" }
+    },
+    "Set for 2 days": {
+      "ios": { "keys": ["SetTimeoutFor.Days_2", "SetTimeoutFor.Days_few", "SetTimeoutFor.Days_any"], "fmt": "2" },
+      "android": { "key": "SetEmojiStatusUntil2Days" }
+    },
+    "Set Emoji Status": {
+      "ios": { "key": "PeerInfo.SetEmojiStatus" },
+      "android": { "key": "SetEmojiStatus" }
+    },
+    "Confirm": {
+      "ios": { "key": "WebApp.Emoji.Confirm" },
+      "android": { "key": "BoostingConfirm" }
+    },
+    "Upgrade for Free": {
+      "ios": { "key": "Gift.View.UpgradeForFree" },
+      "android": { "key": "Gift2UpgradeButtonFree" }
+    },
+    "Hide Read Time": {
+      "ios": { "key": "Settings.Privacy.ReadTime" },
+      "android": { "key": "HideReadTime" }
+    },
+    "Last Seen": {
+      "ios": { "key": "PrivacySettings.LastSeen" },
+      "android": { "key": "PrivacyLastSeen" }
+    },
+    "Last Seen & Online": {
+      "ios": { "key": "PrivacySettings.LastSeenTitle" },
+      "android": { "key": "PrivacyLastSeen" }
+    },
+    "Nobody": {
+      "ios": { "key": "PrivacySettings.LastSeenNobody" },
+      "android": { "key": "LastSeenNobody" }
+    },
+    "Privacy & Security": {
+      "ios": { "key": "Settings.PrivacySettings" },
+      "android": { "key": "SettingsPrivacySecurity" }
+    },
+    "Privacy and Security": {
+      "ios": { "key": "Settings.PrivacySettings" },
+      "android": { "key": "SettingsPrivacySecurity" }
+    },
+    "Messages": {
+      "ios": { "key": "Privacy.Messages.Title" },
+      "android": { "key": "PrivacyMessages" }
+    },
+    "My Contacts and Premium Users": {
+      "ios": { "key": "Privacy.Messages.ValueContactsAndPremium" },
+      "android": { "key": "PrivacyMessagesContactsAndPremium" }
+    },
+    "Charge for Messages": {
+      "ios": { "key": "Privacy.Messages.ChargeForMessages" },
+      "android": { "key": "PrivateMessagesChargePrice" }
+    },
+    "Pay for 1 Message": {
+      "ios": { "keys": ["Chat.PaidMessage.Confirm.PayForMessage_1", "Chat.PaidMessage.Confirm.PayForMessage_any"], "fmt": "1" },
+      "android": { "keys": ["MessageLockedStarsConfirmMessagePay_one", "MessageLockedStarsConfirmMessagePay_other"], "fmt": "1" }
+    },
+    "Don't ask again": {
+      "ios": { "key": "Chat.PaidMessage.Confirm.DontAskAgain" },
+      "android": { "key": "DontAskAgain" }
+    },
+    "File": {
+      "ios": { "key": "AttachmentMenu.File" },
+      "android": { "key": "AttachDocument" }
+    },
+    "Disable Sharing": {
+      "ios": { "key": "PeerInfo.DisableSharing" },
+      "android": { "key": "DisableSharingInfoButton" }
+    },
+    "Saved Messages": {
+      "ios": { "key": "DialogList.SavedMessages" },
+      "android": { "key": "SavedMessages" }
+    },
+    "Search": {
+      "ios": { "key": "Common.Search" },
+      "android": { "key": "Search" }
+    },
+    "Checklist": {
+      "ios": { "key": "Attachment.Todo" },
+      "android": { "key": "Todo" }
+    },
+    "Choose Another Language": {
+      "ios": { "key": "Conversation.Translation.ChooseLanguage" },
+      "android": { "key": "TranslateTo" }
+    },
+    "Arabic": {
+      "ios": { "key": "Translation.Language.ar" },
+      "android": { "key": "TranslateLanguageAR" }
+    },
+    "Japanese": {
+      "ios": { "key": "Translation.Language.ja" },
+      "android": { "key": "TranslateLanguageJA" }
+    },
+    "Change Wallpaper": {
+      "ios": { "key": "UserInfo.ChangeWallpaper" },
+      "android": { "key": "SetWallpapers" }
+    },
+    "Choose Wallpaper from Photos": {
+      "ios": { "key": "Conversation.Theme.SetPhotoWallpaper" },
+      "android": { "key": "ChooseBackgroundFromGallery" }
+    },
+    "Heading": {
+      "ios": { "key": "RichText.MenuHeading" },
+      "android": { "key": "ArticleHeading" }
+    },
+    "Heading 1": {
+      "ios": { "key": "RichText.MenuHeadingItem", "fmt": "1" },
+      "android": { "key": "ArticleHeading1" }
+    },
+    "Message": {
+      "ios": { "key": "Call.Message" },
+      "android": { "key": "Message" }
+    },
+    "More": {
+      "ios": { "key": "PeerInfo.ButtonMore" },
+      "android": { "key": "AccDescrMoreOptions" }
+    },
+    "Emojify": {
+      "ios": { "key": "TextProcessing.Emojify" },
+      "android": { "key": "AIEditorEmojify" }
+    },
+    "Fix": {
+      "ios": { "key": "TextProcessing.TabFix" },
+      "android": { "key": "AIEditorTabFix" }
+    },
+    "read today at": {
+      "ios": { "key": "Chat.PrivateMessageSeenTimestamp.TodayAt", "stripPlaceholder": true },
+      "android": { "key": "PmReadTodayAt", "stripPlaceholder": true }
+    }
+  }
+}

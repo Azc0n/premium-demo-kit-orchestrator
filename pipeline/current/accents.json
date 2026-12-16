@@ -1,0 +1,102 @@
+{
+  "status-wave": {
+    "file": "accents/status-wave.tgs",
+    "source": "tgs/Hands4Friends/002.tgs",
+    "sha256": "bce51600cb05b1f0c3eed0978090c11467436e7fe11573aaa22dd4a8bf2858bc"
+  },
+  "status-zzz": {
+    "file": "accents/status-zzz.tgs",
+    "source": "tgs/DuckEmoji/063.tgs",
+    "sha256": "7d68beb524224a2169a6264026725221a7321968012a4ec4f13cb9a8e7698597"
+  },
+  "status-palm": {
+    "file": "accents/status-palm.tgs",
+    "source": "tgs/DuckEmoji/095.tgs",
+    "sha256": "58e6d2da8054dcfa0c47decd08f1a2360fa0d29bb8ed7c47d3eabddc794f6614"
+  },
+  "status-bag": {
+    "file": "accents/status-bag.tgs",
+    "source": "tgs/DuckEmoji/098.tgs",
+    "sha256": "d477365209a99d5680055e33e0590550296a76bc1f4b5aa6bcd6005381b2698a"
+  },
+  "status-study": {
+    "file": "accents/status-study.tgs",
+    "source": "tgs/DuckEmoji/090.tgs",
+    "sha256": "92fe6c21fa2568d626553ff940f7df05e48f2cd1d329ec914db0e803c8ba25ca"
+  },
+  "status-duck": {
+    "file": "accents/status-duck.tgs",
+    "source": "tgs/DuckEmoji/010.tgs",
+    "sha256": "0d3f7075673120e61450bcf42e55877670dd63cc2f4ef3d93b9dc0eacf5d9155"
+  },
+  "status-grin": {
+    "file": "accents/status-grin.tgs",
+    "source": "tgs/RabbitEmoji/002.tgs",
+    "sha256": "2ce7f0d71d8f1f6a543532e1b49ef1705b7a2c993d7cb0f64d64b97b7c728e03"
+  },
+  "status-hand": {
+    "file": "accents/status-hand.tgs",
+    "source": "tgs/Hands4Friends/001.tgs",
+    "sha256": "8b8bbd9ec04fd12b30f86198dcb153e9af2f8f66e9477db038ffb83746d9925c"
+  },
+  "status-chick": {
+    "file": "accents/status-chick.tgs",
+    "source": "tgs/DuckEmoji/027.tgs",
+    "sha256": "457ba09935d88245f95617f3331ae131cf2f52bc9a58178d7d43fea46b668733"
+  },
+  "status-island": {
+    "file": "accents/status-island.tgs",
+    "source": "tgs/DuckEmoji/103.tgs",
+    "sha256": "8023d62fa7958c7d564d1c780649fd5c66c4158e040f0b0b73f2025879f9f9fd"
+  },
+  "status-gift": {
+    "file": "accents/status-gift.tgs",
+    "source": "tgs/BirthdayCollection/013.tgs",
+    "sha256": "d802d9e6ed7b946a15d997b24ddb890133a2c5f0788396e5b87cf122a3c05023"
+  },
+  "status-briefcase": {
+    "file": "accents/status-briefcase.tgs",
+    "source": "tgs/DuckEmoji/097.tgs",
+    "sha256": "66128652d1200141cdedd355cbbd2b9e0af22fc99bc03de57ef8928095f04e5c"
+  },
+  "ninny": {
+    "file": "accents/ninny.tgs",
+    "source": "tgs/FroggoInLove/004.tgs",
+    "sha256": "d647607b076ccd2f844e07b78c5b37cfcc1550c9b5e8b705304eb83ef28c5ffe"
+  },
+  "hearteyes": {
+    "file": "accents/hearteyes.tgs",
+    "source": "tgs/RabbitEmoji/007.tgs",
+    "sha256": "b0f85742d78f86f01bd0a440bc4c8ad3be2548294afa3ee13f7decd768af969d"
+  },
+  "party": {
+    "file": "accents/party.tgs",
+    "source": "tgs/DuckEmoji/026.tgs",
+    "sha256": "61e3eb407f3b2e9c479186d4f6f43d3f4cacbd5bf45e4da9395d349a3a561ad8"
+  },
+  "react-pink-bunny": {
+    "file": "accents/react-pink-bunny.tgs",
+    "source": "tgs/RabbitEmoji/008.tgs",
+    "sha256": "39eb99bb581dcbe76643294007a8bcacebec58d907c594c02a8aef63319ccfce"
+  },
+  "react-duck-tongue": {
+    "file": "accents/react-duck-tongue.tgs",
+    "source": "tgs/DuckEmoji/020.tgs",
+    "sha256": "98223fc41cb092874bde15287b8636467786e564a42bd92c25e37f2cb02c9bde"
+  },
+  "react-rainbow-skull": {
+    "file": "accents/react-rainbow-skull.tgs",
+    "source": "tgs/SkullEmoji/015.tgs",
+    "sha256": "0fd5f5019ce31f7d70d3fcf412db6021faf4c40de17aaa8c057e9652a6c80d9f"
+  },
+  "big-pink-stareyes": {
+    "file": "accents/big-pink-stareyes.tgs",
+    "source": "tgs/MashupEmoji/020.tgs",
+    "sha256": "940c6c628561363db83dc271edf7dc36db673dea46bc10a9d43c22e3b942a3e6"
+  },
+  "hand-yellow": {
+    "file": "accents/hand-yellow.tgs",
+    "source": "tgs/Hands4Friends/005.tgs",
+    "sha256": "af72ceac2828f210e506d763f7be32c2f8e2e7ae574125b25a45ad5ca9dcde88"
+  }
+}

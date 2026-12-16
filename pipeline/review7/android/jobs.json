@@ -1,0 +1,343 @@
+{
+  "advanced_chat_management": {
+    "batch": "r72z",
+    "apk": "local",
+    "sha256": "12a0c77ec8fd059fc48c69c329c7a33faa0027337ba04b0c67d88693349ba0e9",
+    "frames": 285,
+    "source_files": {
+      "bench/r72z/recipes.json": "ea85ef137ab0af6a98f2661f221ff1ec2a5e6609f3beefbfa8cb3d5f241d93da",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.taps.json": "ef794b1cbb69643149b89f4ba89ad999408eaab7ad9b07b87358e0b172e8d254",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.log": "92751b728a75923f364eaa86250e1a7b3ccb92385a3600ad2f4ac477227e4762",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.picks.json": "8c34d12e044b1b638dc3911fb18742e3d66f93736beeb0605232f6f208f22ac7",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.raw.webm": "e3dad41e67546d33cede03ffb84252edcb81dd5950a09512c743328c14d1dc48",
+      "bench/r72z/clips/advanced_chat_management/out/touches.json": "b83c03b4cfe13fcee0f337c24f2bfafe421149b46625d5f55a043dc26492c689",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.cut.mov": "722b602a6c47379cf8d2254b19811ddb8aaf967e36575b91110e07ac181a84aa",
+      "bench/r72z/clips/advanced_chat_management/out/advanced_chat_management.android.en.take.json": "0aa1582f09cfe1c05c9b7325fb75c29665dd4395a4304151d71eacd35eb40a04"
+    }
+  },
+  "business_bots": {
+    "batch": "r73v",
+    "apk": "local",
+    "sha256": "b21389034c7eb5e570aaaaf88648ae29eb24d88ed2ca4869b9b73c322730a4c1",
+    "frames": 420,
+    "source_files": {
+      "bench/r73v/recipes.json": "2e5d400d20466e2283c27b77f1c1a1414248267f19deb8b37322289520c3edfa",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.log": "18d51afb25fd18288f7fc5fbb54d8f564b940c1c2a26ecc4ab48409f71efd458",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.take.json": "ba806b7e6374170185af6086221d718dce18c86775888d6961e6384e8ef95044",
+      "bench/r73v/clips/business_bots/out/touches.json": "d1afd16a16a3b42b1732f960972a01e5d9989c499da22d0e247856d5787da415",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.raw.webm": "91359fe1d98d3ade5a009b7377abcc57866a535b3fb00ba29bd11cff294aa7b1",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.taps.json": "bb47566dbdbda47b91cf9408061d944faa6addc846e3ec076692aad2f47996d9",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.cut.mov": "2cd0d0f1b9fab02362dafde990d0f3c6ae359856233ddbb32663ddea06fbec76",
+      "bench/r73v/clips/business_bots/out/business_bots.android.en.picks.json": "b08d762fed1a43aa04fdb0d64bc1cab4243763c177f23b06a9300e98e0fa1ddf"
+    }
+  },
+  "business_intro": {
+    "batch": "r72q",
+    "apk": "local",
+    "sha256": "ac5d9744c5eeb878264f32920be1097a9dfd81c5d5656e0b1acff1055c3076ab",
+    "frames": 360,
+    "source_files": {
+      "bench/r72q/recipes.json": "484995d64315305c554cca60a70082bcc1b7f4345ad3129d95a4c212185e1626",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.log": "ee0cbd2b16ddb8bd90b6dc95781419c9a05d0094b99e964c3aaf3f405bf2ef0f",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.take.json": "b97188ef5bf298d2119ecf0636f8d282ffe4ffdd4aae07f38e802c8e4849f7b7",
+      "bench/r72q/clips/business_intro/out/touches.json": "b751833d26eb6689ba103f23f4cd5bf393e1786cd0d6ea25832d2a79adc462f8",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.taps.json": "9539f4f6d752e2e7f5ba305463667b72e6c356f4b33dbc6716044942a46d9856",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.cut.mov": "b68bc00768769e062fd57575e1014a009129265e9e4890099328641886530656",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.picks.json": "b86367c2fd5a2f6d446a50c25d210d7aeb7b8634f5233ecf64f1549069f10125",
+      "bench/r72q/clips/business_intro/out/business_intro.android.en.raw.webm": "da8bf9a52ccc685e9546893e884cf9b0d5ca8f58480c70d7bdf17361f6992b90"
+    }
+  },
+  "business_links": {
+    "batch": "r73b",
+    "apk": "local",
+    "sha256": "b2df70e3ca9a790b83a0567998d92fe8e26b91c7f0d886431b3bee96c5fc5fdf",
+    "frames": 510,
+    "source_files": {
+      "bench/r73b/recipes.json": "2e5d400d20466e2283c27b77f1c1a1414248267f19deb8b37322289520c3edfa",
+      "bench/r73b/clips/business_links/out/business_links.android.en.raw.webm": "1d095e5bb2e65848985f1fc0a3df305a15d190d64f2dcdb056047b911ff05a55",
+      "bench/r73b/clips/business_links/out/business_links.android.en.log": "dd2a47fbf620d903da41b4ccb360e888d69c9fbe23a310d4f4e380045c01e893",
+      "bench/r73b/clips/business_links/out/business_links.android.en.picks.json": "320c7f3b03338d3912ec65ca0b9ef1e01749debef2fa93ff3a8ebd5a8ae9f4ed",
+      "bench/r73b/clips/business_links/out/business_links.android.en.cut.mov": "7f2c9acfca398f474cdaeaae5f205a25ee4f1a885e3e35597afe136251901788",
+      "bench/r73b/clips/business_links/out/business_links.android.en.take.json": "a92e68a98bbe51a94cb4fbfce14a73b07ed4e16f21500bd424a0c73567544a4e",
+      "bench/r73b/clips/business_links/out/touches.json": "37c8f0f25c5d6938f050b5878cfe8298ab60ff403821fb2096dadc4e6a95bc5d",
+      "bench/r73b/clips/business_links/out/business_links.android.en.taps.json": "e01cea57f61e2b5ffcd7ed8e397988796180177e1494aba3e2d116813167176a"
+    }
+  },
+  "effects": {
+    "batch": "revisedA",
+    "apk": "effects2",
+    "sha256": "2cb51691195b3afe55e45af2b2c92e935073c1086721e74fcbb24bd511515207",
+    "frames": 720,
+    "source_files": {
+      "bench/revisedA/recipes.json": "17f9ecf656f4d75e04d4d883ba6593b2aa913bb9ddc7ac77f436c99362c15055",
+      "bench/revisedA/clips/effects/out/effects.android.en.take.json": "090e4616928ac13224de6e5f62dad4216cd4c563834827ea33debe22fd6a40df",
+      "bench/revisedA/clips/effects/out/touches.json": "8d218650d66e7a5e404de945708b311fe80ba14888227293018c178793d5693c",
+      "bench/revisedA/clips/effects/out/effects.android.en.cut.mov": "65c0b00471e3f02cbd047bdd36c3f73fed1853061d5276ed599b3752034282c8",
+      "bench/revisedA/clips/effects/out/exposure-478.png": "80de75f514aeb4e8f821382e26e96b6ac61b27a6f7c3b984afda0a5601c4d10d",
+      "bench/revisedA/clips/effects/out/effects.android.en.raw.webm": "13d632c1c0232b9069538a63e5c3092a5d15ccb41582a22fa75b9eb35fa4939b",
+      "bench/revisedA/clips/effects/out/effects.android.en.picks.json": "a78259df4ecb0d5520b2e28c2271382acfcc4c54aa3697d03b1cd527b33086ce",
+      "bench/revisedA/clips/effects/out/effects.android.en.log": "75f611f394621037b4c94585037618a1a80c597a8e45efaed5dc0a3723e98552",
+      "bench/revisedA/clips/effects/out/effects.android.en.taps.json": "f4739d660ef254550ff7dc0be71199232be2c6522d976db376a3b50aafbd25f8",
+      "bench/revisedA/clips/effects/out/exposures.json": "0fe3ea21a270b4ecc37f1f86e53a294c06ee1fcf109459ad7fdcf4b3f37bef3b"
+    }
+  },
+  "faster_download": {
+    "batch": "r73f",
+    "apk": "local",
+    "sha256": "c18393c35ab44f704020c5106382b537b2458d63aa05a8cd12e84166b7f8fd26",
+    "frames": 540,
+    "source_files": {
+      "bench/r73f/recipes.json": "2e5d400d20466e2283c27b77f1c1a1414248267f19deb8b37322289520c3edfa",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.take.json": "0b838c9e01d518fe736fef848d9c796c3dcf87d53b22b74e221003d82836b85e",
+      "bench/r73f/clips/faster_download/out/touches.json": "1a4d520ea34b6757836cc79a57062a16aa7e952d5cbc3573f5922282135348d6",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.picks.json": "362e7bc7b888647a577a8894fee5ab39cb5c083916295c929892c028990748db",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.raw.webm": "fd0f8ec95e86d5454fab83f47fa9cef9a5f27d46e249a7f36c89d6e82f9e213a",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.log": "8085ad0a0037d452603a3079debcbd3e7dcb739bcdaa509e9ac972d63808959a",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.cut.mov": "633369b6fe71ce26d518d43ae9bc43bb7641817cf861727bc73b05055418da5e",
+      "bench/r73f/clips/faster_download/out/faster_download.android.en.taps.json": "937b4d6711764426367d61995b7d1db0cb99db2c540ffb291fd19ec4c73887e8"
+    }
+  },
+  "folder_tags": {
+    "batch": "r71m",
+    "apk": "local",
+    "sha256": "9caae2fd94cda06abca9f1d7efaa863c47fed0ea80ffd32908d4b05f08401582",
+    "frames": 210,
+    "source_files": {
+      "bench/r71m/recipes.json": "70ef5ddabe078d42785fd3e32a10159eea6a7995c3f8c7991a8891ca5bcb2000",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.picks.json": "5ff6c53d411a1e22bbd942e0073be19859e6dda884f58df89f250f0deeb0c03f",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.log": "552066e1afa4ad0e00250678012ec8e3dc0aa0aa9af26b6f16d9bb38ec2ab652",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.taps.json": "7ef5b4ce7e949db0fcf23396fa8c0e2fb8f307b1eb03ad6b021d3db7edd1484c",
+      "bench/r71m/clips/folder_tags/out/touches.json": "f2f667edb76d5eeaff97690073de140d4bed8c935bd89ddca4bf2a1195ba5510",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.raw.webm": "7f62ff501fa29b4bd5967c002c4afaab841edc413372553c863cdb93040c2377",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.take.json": "fe721f5582cb0b675583d7d1774f4ad206fc26f54bb6127cded061c94c262145",
+      "bench/r71m/clips/folder_tags/out/folder_tags.android.en.cut.mov": "329ee6882d132ed764a255faeb93eade2e73aba0e8eacfd2bfae475fa7e295f6"
+    }
+  },
+  "last_seen": {
+    "batch": "r74k",
+    "apk": "local",
+    "sha256": "4e857812fa977c1dddea856abcf53bbfc7e90b0b33a5a952450c3399bb9a280e",
+    "frames": 780,
+    "source_files": {
+      "bench/r74k/recipes.json": "17f9ecf656f4d75e04d4d883ba6593b2aa913bb9ddc7ac77f436c99362c15055",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.cut.mov": "32d89a4bdf785eaed98be1dd85a66ff8ed77918fe3102a6deb8390d6cee23590",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.taps.json": "f368f02fec99c1cb511e5126071ad059fbed34d84119bc3f6915f7ebc0763c9f",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.raw.webm": "021213a646ba26656e059862bad0f2e91f2fb10bca7620f85eeefa43261c983d",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.take.json": "ed1570d469d9857de7ac8a38852d7f1c8c96906df419be5a81935544fa831255",
+      "bench/r74k/clips/last_seen/out/composed.taps.json": "1c5e505dec3a356593a17ddfa5badedf484874d87b8445975c63991d33f6d24f",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.cut.mov": "bc9d7533eee123b8f755ace2ef321adc9d019f3c60da666719184eb7d0c346bb",
+      "bench/r74k/clips/last_seen/out/composed.mkv": "b8206be50ee1a075db33537aa4f29f17b7c73bf7e20f4d2bd08b05648235c96a",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.picks.json": "9c9f62effda63ce8bf9e5c35fada7a0f739bec0391157fe5f857aee5f357eea8",
+      "bench/r74k/clips/last_seen/out/touches.json": "3c3f3cb5700bba40d4fdfe3dd909a9f2e367ce28941e567784b2cb506cfd569f",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.raw.webm": "f209f09d8ca76a5da67c0344b3ee7a2b4d2e9b328dea605469a36b1471cb88ca",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.picks.json": "8c9d2bddb9ba2a90e1983fee76e0d2f7b4cffa95864cf6bef9b81b631748fadb",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.taps.json": "46b402160764ac897a4ac8938bf97bc6e48382c9a9caa2a2df85235705600bd9",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.take.json": "afe60f15f61bd6ec0688ec8a0a79c33cc7f216322ff79b4f286b9b1aeecb0329",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enA.log": "8a9eef6e8a4dad7276689cf0853e66adfa9f69e1b806b1c8641c3340ab90e0d0",
+      "bench/r74k/clips/last_seen/out/last_seen.android.enB.log": "dad040068885bd34a9b02f1aba6de2909f950fc48a6f9cf88bcef294276d92fc"
+    }
+  },
+  "message_privacy": {
+    "batch": "r73p",
+    "apk": "local",
+    "sha256": "b51b1a1f5a4d2932c20164ce148371120eb659f4a3a2dcc3939477aa280d437f",
+    "frames": 720,
+    "source_files": {
+      "bench/r73p/recipes.json": "17f9ecf656f4d75e04d4d883ba6593b2aa913bb9ddc7ac77f436c99362c15055",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.picks.json": "35adab2056c900b789ef002d285e3e21bb40846fb9a13a6eb580b72bb0a0bc4b",
+      "bench/r73p/clips/message_privacy/out/composed.taps.json": "05684bf0fe5b8d1dec7e7d88da48060bad7564770d68aeb2aea611f047e40b87",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.raw.webm": "94aaa009f35cca5cc3ef9dfc1d138435a3cc0f4ce762fd0ada1f2bdc51b23cc9",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.taps.json": "2d34eb4da809a0f05a96596826dd9b5a866163d8474142232d76296911eecf48",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.take.json": "e6821474ba9803f84363a5c4927b6f4889f0767d56be1a1a0e907444b4050f34",
+      "bench/r73p/clips/message_privacy/out/composed.mkv": "42f3c84d189a2241aa5b6a3a4a13879284bbbd2b88cc0363680e9b08d4fc1e29",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.cut.mov": "cf7b6ec6a0dc829d55a2ed832ef1aa42cba52c9bc98df467baa689b1e4d0a737",
+      "bench/r73p/clips/message_privacy/out/touches.json": "91c2206f7dee7630e7a24dd5be1052d1758593b8354ff9f8b663c7fb3f345070",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.cut.mov": "c75f214f3a80797758b64bee96c4b75bcc404540927709cd907a8de2c384f266",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.taps.json": "755db283bec7e15e1baaceba754cae93f4779f1697a2e9dac79649495a424917",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.take.json": "51e80fd3d2a871c5e272e735cba777e1a0a29efe21c377be12640700ff1859e9",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.raw.webm": "bd1abd18ec7418aebfdacff948cbeb5168191be0086835d95a04ebf0313994aa",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enC.log": "b91012818b1aa4287a43e57bd8caf019183dd3b55b70b6aa00e9adfd443c86e7",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.picks.json": "6f331d0211906e3669f875d3984a59bf3756b25a509fae63ffe8989263d74f6f",
+      "bench/r73p/clips/message_privacy/out/message_privacy.android.enS.log": "efce62719f930f5b188aa7af4b8428f1aa2610fd11d14b9ae0bc8cb8a5b82c31"
+    }
+  },
+  "message_privacy_legacy": {
+    "batch": "r72a",
+    "apk": "local",
+    "sha256": "d38fd26c5f441ad383b5fc12c573bab90d16f971868f85fd6599292a7f6af17b",
+    "frames": 360,
+    "source_files": {
+      "bench/r72a/recipes.json": "ea85ef137ab0af6a98f2661f221ff1ec2a5e6609f3beefbfa8cb3d5f241d93da",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.taps.json": "599ee80ddc7f586527cefc4f9a2c8158a52e0277e2cd70b3589902f19a67cae9",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.cut.mov": "8de89f26334dfc162649d786958bbcaafbeede982b319aefe49a763fa0fb8663",
+      "bench/r72a/clips/message_privacy_legacy/out/composed.taps.json": "930bbd799f5c279330fd0def730e50033b5e3deacb09327feb29b2e9c8280973",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.take.json": "0ce1040c78f813a2dfce0e29970bcd3b8af48488772f6ac742b90206255e78c1",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.raw.webm": "007b81f457d3888633ca30ec8700d3e2ca6467752bf59834e8582277c3dbd1f4",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.picks.json": "79778f2ae0416c0ecf7814f601511c6f330020745b0b4d1a1ffa84591606982a",
+      "bench/r72a/clips/message_privacy_legacy/out/composed.mkv": "3eabb47b2d6ceb71ac397c7073b978106c3b33f9315808150cded3e0fa1b1b87",
+      "bench/r72a/clips/message_privacy_legacy/out/touches.json": "4eb369ced8d7a6df7b4b0dad5ff68ac98c4202e1f7d8b030cce74f3eecb56713",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.cut.mov": "ac43c010e79c745e9d6ddb572c39b25c96625808b4e51659fb08255b013aa108",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.picks.json": "919fa34198b669dddd1485b25a8a00195edb5a97915697522b0b25d2cd01e98b",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.log": "cd767afdfe75f1d68e2cfbde586410a964db3dbf869134d1d4a2e8e340167287",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.log": "a0f1f75cbcf9acf7bb2968eb69446bd524a2c6ecf5b43f2c5ac81a0ce51d9fb6",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.taps.json": "e41776761084d034f5540442d7684a90dfb9fd6448a1ea8ec8356e2ac6234204",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enB.raw.webm": "8d85ea45d106eb26147af82fafb6bcf7aee96351032a4367d98b8557e07ef516",
+      "bench/r72a/clips/message_privacy_legacy/out/message_privacy_legacy.android.enA.take.json": "65ab3f52eca23c0a9b2f7f019fa35555237d294c404b72174d28fb73aa6d7717"
+    }
+  },
+  "more_upload": {
+    "batch": "v75u",
+    "apk": "local",
+    "sha256": "476ab18cd21f2306ce5ea3935db3e02113dc68afe3d7d73d49c52cd8b36c76e4",
+    "frames": 390,
+    "source_files": {
+      "bench/v75u/recipes.json": "bc19ad55f2e40fa9b1187ba67d2e708a75b412cc4ac631f442c5352efe28c31d",
+      "bench/v75u/lead.rgb": "a4ed54e02836a873439750a132da0914dc54a5a3a9655d670d2036d794e11bc7",
+      "bench/v75u/lead.indices.json": "fc4e35ed260bbc77e9d0542b166115f9bcae6d7f109ce29ad8401635cb077eb2",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.picks.json": "b6cfb4e2578f2d1afecac83fe22b5a34ab54260cd8fc943094f00ee69f040cd2",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.take.json": "0877dd0d73827c6e444d94e5fbb5feb685d89c8f175090e337c41e5473f1fa88",
+      "bench/v75u/clips/more_upload/out/touches.json": "02c96f6536f4817d884748c7d22028794611ec5162b2b36d0d91a34b76be55f9",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.cut.mov": "892f52ed98fc92fa3df0d824ee4d2670750593b746f18860df37657ebd1287ae",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.log": "7cee2d72ab64e1e85080c1acf4a54b0b838abd915252f62503ccf2dd415e0936",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.raw.webm": "f500117aa9112156cdc6d9ca827ddca618ca1aad613647e42180bcbd281fb156",
+      "bench/v75u/clips/more_upload/out/exposure-121.png": "5687cfe12ebbb8bdd231786e94784ddf1ffa321aaca7ffd220fe4d1d477d1ad5",
+      "bench/v75u/clips/more_upload/out/more_upload.android.en.taps.json": "05bcab98db6513129d69f73c445ece112cd63dd60bc45b38819a5603450ad390",
+      "bench/v75u/clips/more_upload/out/exposures.json": "b716c0f4bcf02bd77f4da4250b050fab5f4d71a29146f5624dd2f7b3a012f94b"
+    }
+  },
+  "no_ads": {
+    "batch": "v74n",
+    "apk": "local",
+    "sha256": "0b6c223073777e532e08ce20d13809f268c5c75e199b1e5c3a1d6b342b78a730",
+    "frames": 280,
+    "source_files": {
+      "bench/v74n/recipes.json": "bc19ad55f2e40fa9b1187ba67d2e708a75b412cc4ac631f442c5352efe28c31d",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.raw.webm": "8163dffd8346131736255bbbdc03391296f1f3db9d9766702da6c7323720a9c7",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.cut.mov": "5e76b615a6c6bc10cf840355085312c52bcb347afc69da2531acc21a965121ae",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.take.json": "dfba425543e55d9a0aa46e93277afc8db9e563212172fb2899c4d68b07326a3c",
+      "bench/v74n/clips/no_ads/out/touches.json": "a2bdee24787073a9fe6d8080ba92ada1bbf3e94362ae9e78dcd469310756799d",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.picks.json": "c7c29b672dc66faaf9c608e72d7619b5d6675f8266f27f11bb6faaf5ee11f3d2",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.taps.json": "15a6b4da1eb32966209d1c5f16102185439d4aca9e42b78d2bac6d45d2c5ff8e",
+      "bench/v74n/clips/no_ads/out/no_ads.android.en.log": "cc6014083952f0e9c8ffdf6defa275fdce55b7786835860dca8e8320079fea5d"
+    }
+  },
+  "pm_noforwards": {
+    "batch": "r74w",
+    "apk": "local",
+    "sha256": "e46ad4d0a4b1d0c7dc1d41491c5cde1144263fc9ffc9fb68993e000adfb0837d",
+    "frames": 660,
+    "source_files": {
+      "bench/r74w/recipes.json": "bc19ad55f2e40fa9b1187ba67d2e708a75b412cc4ac631f442c5352efe28c31d",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.raw.webm": "fd227aa1cf11174e7b2178ac2ac54443a44cf2daa89fe6e233625c4fced585ec",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.taps.json": "f06e36524b772302143c0bbef0a405961627689dcea1caaafae523038cfd2056",
+      "bench/r74w/clips/pm_noforwards/out/exposure-511.png": "257170dd06bf6e13b461d0af75385b079d63b7ddae04e97df71c81b5720e61cc",
+      "bench/r74w/clips/pm_noforwards/out/touches.json": "8859357b775555833d45b198f00bc3f6cae1808f874b2219f31125c22e5e4a48",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.cut.mov": "6beb6f85875bce113ac8dfe28d99d6584aaec9ff4f0df4f30452f80c2819c08c",
+      "bench/r74w/clips/pm_noforwards/out/exposures.json": "4a2b3c02957de4992f342e182a75b0c0cbfaf3e6b487d491b5d0dd6ea84897a4",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.take.json": "beca8d0e1152712e368652af60ef7b59644acaa3c29a66dc859a8f0db961a169",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.log": "f49f035e6d2646e2d242f5519dd40582c39060d3ed0a890fb3c98e67b87499fd",
+      "bench/r74w/clips/pm_noforwards/out/pm_noforwards.android.en.picks.json": "7c6aa88029a7190f7d10eb82d0bdbb59134fec1ccf626cec56799c21ffe1dee2"
+    }
+  },
+  "profile_badge": {
+    "batch": "r72x",
+    "apk": "local",
+    "sha256": "bfe9e1fe74f70de99c1810d9a59d6d63eeb164b41d704bc1d5cc79dcd46e9802",
+    "frames": 299,
+    "source_files": {
+      "bench/r72x/recipes.json": "ea85ef137ab0af6a98f2661f221ff1ec2a5e6609f3beefbfa8cb3d5f241d93da",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.take.json": "464c1d2d4a29a5d760b91a2dd1da7b728353824b758032ea2f5d00df2df42a4b",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.raw.webm": "9d14b35cc376338201ea5b787fb1d94f87f0378681473f712ea6bd13050342c0",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.cut.mov": "56b29c9094dc7d56b426860ea953e330589740af03cea5d4cb74735e731b243e",
+      "bench/r72x/clips/profile_badge/out/touches.json": "1373c53db1ada6a0faa83d71d7e296f5c72114297dc1047431a535a01ae8a647",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.log": "5d86e7c3b3cb4789d290f49ebbb79a5aa431c4d1b8775da87c20c50c457d1d32",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.picks.json": "2e73527834f615e1e8e3fc6b8e1855d0ddabcaa9a3e49b2c6b805ab292daebff",
+      "bench/r72x/clips/profile_badge/out/profile_badge.android.en.taps.json": "454dc9c01ff21644b0ab1ed0a835e7b9f0b96a5728db6ae1bc3bc62886424b44"
+    }
+  },
+  "quick_replies": {
+    "batch": "r72q",
+    "apk": "local",
+    "sha256": "113ad965b2a92a168f5fd54a8fce7e07537927c98ffe7158669b73f31307df3a",
+    "frames": 330,
+    "source_files": {
+      "bench/r72q/recipes.json": "484995d64315305c554cca60a70082bcc1b7f4345ad3129d95a4c212185e1626",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.picks.json": "cc5b0d58877cd8c2e9c4e475b23d52c91ae8c6844c774ce59de207ce5ec37bb6",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.take.json": "3f0274bf8f190b1acd0fa4b820c98947de657d72b3857a7b23734cb625e9e8be",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.raw.webm": "e560b64e6c2e8d8df8f3fb33739f52b91fbe74e4d23334bb86083da873369709",
+      "bench/r72q/clips/quick_replies/out/touches.json": "d9153ae332efe52bdc82e5e013bfad35224ceedea06351c03c4e3c7ee67e3e29",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.taps.json": "e56385fe9124ee7a01fa4e712639ce6223f068c67cff87b08e9e74d07cd736c6",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.log": "34f55b3a3aac511080e49f9cf363b05c07c0a9af73012ae120e5b36602c0b62b",
+      "bench/r72q/clips/quick_replies/out/quick_replies.android.en.cut.mov": "c342498a3880677724246e06fcdb7686708eaaa8d8d9b6b9bf1ccd5379630da9"
+    }
+  },
+  "rich_formatting": {
+    "batch": "v76r",
+    "apk": "local",
+    "sha256": "7cf7b1cb335651b94e7cbcbd3572021c9d206f1f3c710b52d4eca35dd8104db8",
+    "frames": 660,
+    "source_files": {
+      "bench/v76r/recipes.json": "bc19ad55f2e40fa9b1187ba67d2e708a75b412cc4ac631f442c5352efe28c31d",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.raw.webm": "00c0667396580a8d9810bf6c81c5d2b7dbb258ab97831c119d3fff6342b9c8d6",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.take.json": "5d23066b2a3cfc7e5e205fb02974af10c31dd5ef4cc7e08f0962d3a0c92ecba2",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.log": "79e9616eda66fe4ed55f3667a04dbeef3d0bfdf50e668bfe0a49f89d4ed9fa5f",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.picks.json": "218daddcb5c6cc5f917a025fd60ae903faa5d9619452db2566d37af7e7013039",
+      "bench/v76r/clips/rich_formatting/out/touches.json": "69d655a0e6c0e7a332256aca6eca7e29280db8470a10b57a4972245ca5f83d8c",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.cut.mov": "d8d263d36806fb29426008cd452f1f9582f6fda83a53f6a362175f898f0b1f3b",
+      "bench/v76r/clips/rich_formatting/out/rich_formatting.android.en.taps.json": "12277a91580b64ad9a5422cd0b65eded521d016a294b6a771197d2578a6d2493"
+    }
+  },
+  "todo": {
+    "batch": "revisedA",
+    "apk": "effects2",
+    "sha256": "fe51027129fdd49a70fa24abca6057c8365a81adfbee7912b8b6d4c32192a22e",
+    "frames": 510,
+    "source_files": {
+      "bench/revisedA/recipes.json": "17f9ecf656f4d75e04d4d883ba6593b2aa913bb9ddc7ac77f436c99362c15055",
+      "bench/revisedA/clips/todo/out/todo.android.en.cut.mov": "bec2d03e24366af933057d4f54eaf0a37549923dfbe64f3db1d87b5198727cbb",
+      "bench/revisedA/clips/todo/out/todo.android.en.take.json": "7ac4ce9b3dd5eb8c07a086893f89de5457f534c4ef05046b54e456bca9507708",
+      "bench/revisedA/clips/todo/out/touches.json": "9964d59c198821a0307a62c620751add1009c600b86015bebe4a94f438c9890a",
+      "bench/revisedA/clips/todo/out/todo.android.en.taps.json": "0d3dfc9e063648f9a7515b7a659985e92e1267d7665a1947d8b9579af30b6e28",
+      "bench/revisedA/clips/todo/out/todo.android.en.raw.webm": "794bd97bb4714bd1f89ea20c4df39bd1e7faa2f2455674333070fdc68cd15eaa",
+      "bench/revisedA/clips/todo/out/todo.android.en.picks.json": "1ebda46584d4e26c827ac00cd8b0f6357e1f3ed10e8858885077c16ea2f768b0",
+      "bench/revisedA/clips/todo/out/todo.android.en.log": "6949e808dc40b604842374fba531e09c5eda5ea21099a11b08045f339fa66470"
+    }
+  },
+  "translations": {
+    "batch": "v74n",
+    "apk": "local",
+    "sha256": "aa6ad13234dd734025dbb1cca335c366a1c615a8969519f1249b1c3871b39acd",
+    "frames": 360,
+    "source_files": {
+      "bench/v74n/recipes.json": "bc19ad55f2e40fa9b1187ba67d2e708a75b412cc4ac631f442c5352efe28c31d",
+      "bench/v74n/clips/translations/out/translations.android.en.cut.mov": "dc3db5f6a185199705a21ab6371bc1a8426023bc5769f2dc684444f6f2ad7c7d",
+      "bench/v74n/clips/translations/out/translations.android.en.log": "be593e64d3f208df35bd35535097ed6fdccb996993ff70fb8144999bc061fd83",
+      "bench/v74n/clips/translations/out/translations.android.en.taps.json": "0b468019c4e17ef01959979ea5fcb4cc7c847750d7def41aee62590ea9f92d72",
+      "bench/v74n/clips/translations/out/exposure-159.png": "40d23f9555da11656128718f19c94c78209e6024555bfdfdc07d3c57276a7a37",
+      "bench/v74n/clips/translations/out/translations.android.en.picks.json": "5c7803e70587312eb5b5ab771cf8ab7c06eed49e93201e51f8d7b45a5f5f771a",
+      "bench/v74n/clips/translations/out/touches.json": "280a46f2fcbaf45397b13a25a09e23104b8c9f0b7d109468c619cbf484514ad6",
+      "bench/v74n/clips/translations/out/exposure-327.png": "42a21f6c64cb9ff6484d86a34e679a008eb34e858325826deebb3efc161f3f62",
+      "bench/v74n/clips/translations/out/translations.android.en.raw.webm": "a0a95ab8f571a7ae8dbb4711bd9f78ef9410ab2c9cfa1f29e83f20f6520c7ba4",
+      "bench/v74n/clips/translations/out/exposure-119.png": "39d714c5633d86656876dad9ce869b1c8df6b9aa47ca39bbceaaf97d9389b8bc",
+      "bench/v74n/clips/translations/out/translations.android.en.take.json": "73264b8a05cb309593bbdae457ddba5b31ed91812412d3e38e02635e554833e5",
+      "bench/v74n/clips/translations/out/exposure-340.png": "4d61958739e71e3985e6038e268950f4542c502e1ff1519efe404f8f4e719274",
+      "bench/v74n/clips/translations/out/exposures.json": "c47fbfba3ec7d021824f0c8c3c66ee6199867994723ddefbbaa382ecf44098c7"
+    }
+  },
+  "wallpapers": {
+    "batch": "gal7b",
+    "apk": "gallery",
+    "sha256": "83628dad56ea92a59813db23206eb954553b1c4f2780b7e7ad70c9da4ba24126",
+    "frames": 720,
+    "source_files": {
+      "bench/gal7b/recipes.json": "65cc74fa4dbfd6e73a1ab6e1b5252376bdb580c9b2b50565dafcbcf4c8698889",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.log": "5f1933981c69289bf413ba75cf1c47f2ac0cf9978ff2928a16bde71feea19ea6",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.taps.json": "9c24d6adaf8b8fb67f1fc51900c510b5de5f84b1869e59cd21cc286c395f441f",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.raw.webm": "8272fddac60b0ed625b3d8afd0bca120b53093501f5ed9d50420262dd9c0a4cd",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.cut.mov": "c628b5ea35aada0ba9b512caebe7d4deeec9c3606cc40a3127500482afae2391",
+      "bench/gal7b/clips/wallpapers/out/touches.json": "022c93bc0bee2c9a8e8082c40d61060aa184e4d18dcab13bb71e3e91833f5cde",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.take.json": "825b90f2b2a4d26d14877ea0565f2c459a3b278da20dc1e4537004cb1602d9a7",
+      "bench/gal7b/clips/wallpapers/out/wallpapers.android.en.picks.json": "c9327c90a27c477ecf32ed482d3e028f719e9632db11feeaa555d32a56234ca3"
+    }
+  }
+}

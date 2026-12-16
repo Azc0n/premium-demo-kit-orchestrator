@@ -1,0 +1,80 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/jellyfish.tgs",
+    "coral": "assets/coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "phone": "",
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/placeholder-daniel-james.jpg",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "online",
+      "outgoingRead": true,
+      "phone": "",
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "Hai, saya perlukan sejambak bunga untuk teman wanita saya Ariel.\n\nRasanya dia suka teratai air, rumpai laut dan karang [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "Ini dia! Ada lagi sesuatu yang mungkin dia suka?",
+      "photos": [
+        "assets/album1-a.jpg",
+        "assets/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Dia pernah sebut dia suka bunga api dulu…"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "Jambangan ini pasti buat dia tergamam! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/album2-explosion.jpg",
+        "assets/album2-pompom.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Wah. S-saya rasa saya perlukan bantuan di sini…"
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

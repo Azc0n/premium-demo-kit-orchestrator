@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Cześć, w jakich godzinach jesteście dziś otwarci?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Jesteśmy otwarci codziennie od 11:00 do 20:00",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Czy mogę zobaczyć menu?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Oto nasze najnowsze menu",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Czy muszę zrobić rezerwację?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Oto nasze najnowsze menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Jesteśmy otwarci codziennie od 11:00 do 20:00"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Danie tygodnia to gnocchi al pomodoro ze świeżą mozzarellą za 16,50 $",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Nie przyjmujemy rezerwacji – stoliki zajmowane są według kolejności przyjścia."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Oto hity, dla których goście zawsze do nas wracają: jajka po benedyktyńsku, tost z awokado i nasza popisowa flat white.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Jeśli masz alergie lub ograniczenia dietetyczne, daj nam znać, a dobierzemy odpowiednie dania."
+        },
+        {
+          "text": "Bez glutenu: gnocchi, sałatki i zupę dnia możemy przygotować w wersji bezglutenowej."
+        },
+        {
+          "text": "Bez nabiału: poproś o sos pomodoro bez mozzarelli i mleko owsiane do każdej kawy."
+        },
+        {
+          "text": "Alergia na orzechy: pesto i granola zawierają orzechy; pozostałe dania są bez orzechów."
+        },
+        {
+          "text": "Wegańskie: tost z awokado, miska z soczewicą i zupa pomidorowa są w pełni wegańskie."
+        },
+        {
+          "text": "Jajka: jajka po benedyktyńsku, carbonara i tiramisu zawierają jajka."
+        },
+        {
+          "text": "Skorupiaki: tylko piątkowa paella zawiera skorupiaki."
+        },
+        {
+          "text": "Nasza kuchnia jest niewielka, więc śladowe ilości alergenów mogą wystąpić – poinformuj obsługę."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Akceptujemy gotówkę, karty płatnicze i płatności mobilne. Daj znać, jeśli potrzebujesz rachunku."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Tak, robimy na wynos! Zobacz nasze menu tutaj i wyślij zamówienie – będzie gotowe za około 20 minut."
+        },
+        {
+          "text": "Oto nasze najnowsze menu",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Odbiór przy ladzie – wystarczy podać swoje imię."
+        },
+        {
+          "text": "Dowozimy również w promieniu 2 km przy zamówieniach powyżej 20 $."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Cenimy Twoją opinię! Daj nam znać, jak oceniasz wizytę i co możemy ulepszyć."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

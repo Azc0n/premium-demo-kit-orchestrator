@@ -1,0 +1,103 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 11.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "profile",
+    "peer": "me"
+  },
+  "lead": 4.0,
+  "tail": 0.5,
+  "warmup": false,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.517,
+      "action": "scroll",
+      "target": "profile",
+      "by": 355,
+      "duration": 0.82,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 2.663,
+      "action": "tap",
+      "target": "gift.item:Neko Helmet"
+    },
+    {
+      "t": 3.365,
+      "action": "tap",
+      "target": "sheet.button:@Gift2UpgradeButtonFree"
+    },
+    {
+      "t": 3.975,
+      "action": "tap",
+      "target": "sheet.button:@Confirm"
+    },
+    {
+      "t": 7.983,
+      "action": "command",
+      "name": "openAppearance",
+      "hidden": true
+    },
+    {
+      "t": 8.4,
+      "action": "scroll",
+      "target": "top",
+      "by": 220,
+      "duration": 0.5,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 9.05,
+      "action": "tap",
+      "target": "gift.item:Durov"
+    },
+    {
+      "t": 10.46,
+      "action": "command",
+      "name": "resetStartScroll",
+      "params": {
+        "by": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.61,
+      "action": "command",
+      "name": "popToStart",
+      "params": {
+        "animated": true,
+        "unscroll": 355
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.5,
+      "action": "end"
+    }
+  ],
+  "frames": 690
+}

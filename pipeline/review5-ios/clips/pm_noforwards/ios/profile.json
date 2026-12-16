@@ -1,0 +1,141 @@
+{
+  "_comment": "pm_noforwards — iOS offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift header (docs/promo-demos.md 'Profile JSON'). Paths are relative to this file. Penelope and her chat reuse the App Store seed (tools/promo-demo/appstore/profile.json); the self user is Alex Carter. Message times: the newest row is 9:41:30 PM so bubbles read 9:41 PM (record before 21:41 local). Keys the schema does not have are listed in _needs and not written here.",
+  "_needs": [
+    "demo stub: _internal_toggleMessageCopyProtection offline (TelegramCore CopyProtection.swift) must set CachedUserData.myCopyProtectionEnabled + myCopyProtectionEnableDate and insert the outgoing service message .copyProtectionToggle(false -> true) locally; today the request never completes (OfflineNetworkEngine) and nothing changes after the sheet",
+    "contacts[].birthday: '01-04' -> CachedUserData.withUpdatedBirthday(TelegramBirthday(day: 4, month: 1, year: nil)) (~10 lines); the profile card must show 'date of birth / 4 Jan'",
+    "contacts[].pinnedGifts: 0 -> OfflineDemoContact.pinnedGiftCount = 0 (profileGifts pins every collectible around the avatar; the old header shows only the pig pattern) (~3 lines)",
+    "copyProtectionTips: false -> leave ApplicationSpecificNotice.incrementCopyProtectionTips out of offlineDemoSuppressTips (OfflineDemoProfile.swift:70) so the Disable Sharing sheet shows (it is skipped when the count > 3) (~5 lines)",
+    "hideSendMoney: true (or implied by walletDemo false) -> skip the Wallet_SendMoney row in the profile more menu; WalletConfiguration.isAvailable is forced true in demo mode (WalletContext.swift:646) (~3 lines)",
+    "loopAnimatedStickers: false -> stickerSettings.loopAnimatedStickers = false at bootstrap so the dino is still at frame 0; plus command playSticker (replay once) (~25 lines)",
+    "OPTIONAL wallpaper pattern: {'patternPath','colors','intensity'} -> .file wallpaper with gradient settings so the gradient animates on the service message; today only a static JPEG (.image) is supported",
+    "sticker media: assets/review/dino.tgs is the STATIC stand-in; the storyboard's animated dino (TGS 512x512, turns away, frame pink->purple->blue) must come from the user and replace the path",
+    "generic autopilot (--demo-script script.json) with commands contextMenuShowsRestrictedItemsOnce, highlightMenuItems, removeRestrictedItems (DustEffectLayer), dismissContextMenu, hideMessages, showMessages, resetNoForwards, playSticker; chat laid out with keyboard space (layoutWithKeyboardSpace) and no keyboard",
+    "CAPTURE PROTECTION BYPASS (mandatory, new): once copy protection is on, ChatControllerNode.swift:1329-1336 sets HistoryNodeContainer.isSecret (setLayerDisableScreenshots, release builds only; #if DEBUG forces false) and ChatControllerOpenMessageContextMenu.swift:338-339 passes disableScreenshots to the ContextController (ContextControllerImpl.swift:350, every build) -> the message list and the whole context menu are hidden from screenshots/recordings. Verify whether simctl io recordVideo honours it; either way gate isSecret/disableScreenshots off under TelegramOfflineDemo.isEnabled for the take (~4 lines). A real simctl screenshot taken WITH protection on is the app's own 'empty chat' still (decision 1b)",
+    "storiesSeen: mark the seeded profile stories as seen (Stories.PeerState maxReadId = count) or pinned-only, so the avatar has no unseen-story ring (~5 lines)",
+    "keyboard-space layout outside the quote clip: OfflineDemoQuoteScript.layoutWithKeyboardSpace is gated on --demo-quote-script + quoteReplies.usefulHeight (OfflineDemoQuoteAutopilot.swift:115-135); expose usefulHeight 603 for this clip (~10 lines)",
+    "OPTIONAL videoCalls: false -> CachedUserData.withUpdatedVideoCallsAvailable(false) so the header reads call / mute / search / more as the old clip (13.2 default: call, video, mute, search, more; PeerInfoData.swift:2733-2765)",
+    "context-menu hook detail: 13.2's album menu (ChatInterfaceStateContextMenus.swift contextMenuForChatPresentationInterfaceState :493-2530) is Reply (:1194), Copy (:1363), Save Image (:1529), Pin (:1768), Forward (:1967), Select (:2150), Select All (:2165), Delete; there is NO 'Share' item. contextMenuShowsRestrictedItemsOnce must build it with copyProtectionEnabled = false; the red box spans Copy+Save Image and Forward (Pin in between) unless the demo orders them contiguously"
+  ],
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/pm_noforwards/assets/me.jpg",
+  "customEmoji": {
+    "leopard-ring": "@PROJECT@/pipeline/clips/pm_noforwards/assets/leopard-ring.webp",
+    "pig": "@PROJECT@/pipeline/clips/pm_noforwards/assets/pig.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/pm_noforwards/assets/penelope.jpg",
+      "premium": true,
+      "emojiStatus": "leopard-ring",
+      "lastSeen": "justNow",
+      "bio": "Always chasing sunsets and new places.",
+      "music": {
+        "type": "audio",
+        "path": "assets/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168
+      },
+      "wallpaperPath": "@PROJECT@/pipeline/clips/pm_noforwards/assets/bg4/Valentine.png",
+      "profileColor": 6,
+      "profileBackgroundEmoji": "pig",
+      "profileGifts": 3,
+      "stories": [
+        {
+          "path": "@PROJECT@/pipeline/clips/pm_noforwards/assets/post-1.jpg"
+        },
+        {
+          "path": "@PROJECT@/pipeline/clips/pm_noforwards/assets/post-2.jpg"
+        },
+        {
+          "path": "@PROJECT@/pipeline/clips/pm_noforwards/assets/post-3.jpg"
+        }
+      ],
+      "_storiesNote": "Posts tab thumbnails: stand-ins (appstore roxanne-1..3). The old clip's castle / sunset / lavender field are optional from the user. Seeded stories are ACTIVE and unseen (seedStories: expiration now+1 day, maxReadId 0), so Penelope's avatar gets an unseen-story ring in the chat nav and the profile; the old frames show none -> _needs storiesSeen.",
+      "messages": [
+        {
+          "incoming": true,
+          "daysAgo": 1,
+          "time": "6:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/recital-program.pdf",
+            "name": "Recital program.pdf"
+          },
+          "_note": "decision 6: only to make the Files tab appear; above the visible area"
+        },
+        {
+          "incoming": true,
+          "daysAgo": 1,
+          "time": "6:13 PM",
+          "media": {
+            "type": "voice",
+            "path": "@PROJECT@/pipeline/clips/pm_noforwards/assets/voice.ogg",
+            "duration": 7
+          },
+          "_note": "decision 6: Voice tab"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "@PROJECT@/pipeline/clips/pm_noforwards/assets/cat-1.jpg",
+              "@PROJECT@/pipeline/clips/pm_noforwards/assets/cat-2.jpg",
+              "@PROJECT@/pipeline/clips/pm_noforwards/assets/cat-3.jpg",
+              "@PROJECT@/pipeline/clips/pm_noforwards/assets/cat-4.jpg",
+              "@PROJECT@/pipeline/clips/pm_noforwards/assets/cat-5.jpg"
+            ]
+          },
+          "_note": "chat.message[1]"
+        },
+        {
+          "incoming": false,
+          "time": "9:41:10 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/pm_noforwards/assets/promo4/dino.tgs",
+            "emoji": "🦖"
+          },
+          "_note": "chat.message[0] (action rows skipped); replace with the animated dino TGS (see _needs) or the Animated Emoji 🦖 (qr-studio/assets manifest emoji[280])"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:30 PM",
+          "media": {
+            "type": "call",
+            "incoming": true,
+            "duration": 60
+          }
+        }
+      ],
+      "_usernameNote": "no username: the profile info card would add a 'username @penelope' row; the old frames show only date of birth + bio. phone '' is mapped to nil by the seeder (OfflineDemoAccount.swift:337), which also drops 'Share Contact' from the more menu (PeerInfoScreenPerformButtonAction.swift:568)",
+      "birthday": "01-04",
+      "pinnedGifts": 0,
+      "storiesSeen": true
+    }
+  ],
+  "_unsupportedKeysUsedBelowForTheScript": {
+    "copyProtectionTips": false,
+    "hideSendMoney": true,
+    "loopAnimatedStickers": false,
+    "contacts[0].birthday": "01-04",
+    "contacts[0].pinnedGifts": 0,
+    "captureProtectionInDemo": false,
+    "contacts[0].storiesSeen": true
+  },
+  "keepCopyProtectionSheet": true,
+  "hideSendMoney": true,
+  "recordProtectedChats": true,
+  "loopStickers": false,
+  "wallpaperPath": "@PROJECT@/pipeline/clips/pm_noforwards/assets/bg4/Valentine.png"
+}

@@ -1,0 +1,5 @@
+{
+  "src": "six/ios/infinite_reactions/trimmed.mp4",
+  "taps": "six/ios/infinite_reactions/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

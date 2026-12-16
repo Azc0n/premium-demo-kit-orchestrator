@@ -1,0 +1,841 @@
+{
+  "packs": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "emoji": [
+        {
+          "emoji": "😀",
+          "name": "Telemoji 01",
+          "file": "../assets/telemoji/01_😀.tgs"
+        },
+        {
+          "emoji": "😃",
+          "name": "Telemoji 02",
+          "file": "../assets/telemoji/02_😃.tgs"
+        },
+        {
+          "emoji": "😄",
+          "name": "Telemoji 03",
+          "file": "../assets/telemoji/03_😄.tgs"
+        },
+        {
+          "emoji": "😁",
+          "name": "Telemoji 04",
+          "file": "../assets/telemoji/04_😁.tgs"
+        },
+        {
+          "emoji": "😆",
+          "name": "Telemoji 05",
+          "file": "../assets/telemoji/05_😆.tgs"
+        },
+        {
+          "emoji": "🥹",
+          "name": "Telemoji 06",
+          "file": "../assets/telemoji/06_🥹.tgs"
+        },
+        {
+          "emoji": "😅",
+          "name": "Telemoji 07",
+          "file": "../assets/telemoji/07_😅.tgs"
+        },
+        {
+          "emoji": "😂",
+          "name": "Telemoji 08",
+          "file": "../assets/telemoji/08_😂.tgs"
+        },
+        {
+          "emoji": "🤣",
+          "name": "Telemoji 09",
+          "file": "../assets/telemoji/09_🤣.tgs"
+        },
+        {
+          "emoji": "🥲",
+          "name": "Telemoji 10",
+          "file": "../assets/telemoji/10_🥲.tgs"
+        },
+        {
+          "emoji": "☺️",
+          "name": "Telemoji 11",
+          "file": "../assets/telemoji/11_☺️.tgs"
+        },
+        {
+          "emoji": "😊",
+          "name": "Telemoji 12",
+          "file": "../assets/telemoji/12_😊.tgs"
+        },
+        {
+          "emoji": "😇",
+          "name": "Telemoji 13",
+          "file": "../assets/telemoji/13_😇.tgs"
+        },
+        {
+          "emoji": "🙂",
+          "name": "Telemoji 14",
+          "file": "../assets/telemoji/14_🙂.tgs"
+        },
+        {
+          "emoji": "🙃",
+          "name": "Telemoji 15",
+          "file": "../assets/telemoji/15_🙃.tgs"
+        },
+        {
+          "emoji": "😉",
+          "name": "Telemoji 16",
+          "file": "../assets/telemoji/16_😉.tgs"
+        },
+        {
+          "emoji": "😌",
+          "name": "Telemoji 17",
+          "file": "../assets/telemoji/17_😌.tgs"
+        },
+        {
+          "emoji": "😍",
+          "name": "Telemoji 18",
+          "file": "../assets/telemoji/18_😍.tgs"
+        },
+        {
+          "emoji": "🥰",
+          "name": "Telemoji 19",
+          "file": "../assets/telemoji/19_🥰.tgs"
+        },
+        {
+          "emoji": "😘",
+          "name": "Telemoji 20",
+          "file": "../assets/telemoji/20_😘.tgs"
+        },
+        {
+          "emoji": "😗",
+          "name": "Telemoji 21",
+          "file": "../assets/telemoji/21_😗.tgs"
+        },
+        {
+          "emoji": "😙",
+          "name": "Telemoji 22",
+          "file": "../assets/telemoji/22_😙.tgs"
+        },
+        {
+          "emoji": "😚",
+          "name": "Telemoji 23",
+          "file": "../assets/telemoji/23_😚.tgs"
+        },
+        {
+          "emoji": "😋",
+          "name": "Telemoji 24",
+          "file": "../assets/telemoji/24_😋.tgs"
+        },
+        {
+          "emoji": "😛",
+          "name": "Telemoji 25",
+          "file": "../assets/telemoji/25_😛.tgs"
+        },
+        {
+          "emoji": "😝",
+          "name": "Telemoji 26",
+          "file": "../assets/telemoji/26_😝.tgs"
+        },
+        {
+          "emoji": "😜",
+          "name": "Telemoji 27",
+          "file": "../assets/telemoji/27_😜.tgs"
+        },
+        {
+          "emoji": "🤪",
+          "name": "Telemoji 28",
+          "file": "../assets/telemoji/28_🤪.tgs"
+        },
+        {
+          "emoji": "🤨",
+          "name": "Telemoji 29",
+          "file": "../assets/telemoji/29_🤨.tgs"
+        },
+        {
+          "emoji": "🧐",
+          "name": "Telemoji 30",
+          "file": "../assets/telemoji/30_🧐.tgs"
+        },
+        {
+          "emoji": "🤓",
+          "name": "Telemoji 31",
+          "file": "../assets/telemoji/31_🤓.tgs"
+        },
+        {
+          "emoji": "😎",
+          "name": "Telemoji 32",
+          "file": "../assets/telemoji/32_😎.tgs"
+        },
+        {
+          "emoji": "🥸",
+          "name": "Telemoji 33",
+          "file": "../assets/telemoji/33_🥸.tgs"
+        },
+        {
+          "emoji": "🤩",
+          "name": "Telemoji 34",
+          "file": "../assets/telemoji/34_🤩.tgs"
+        },
+        {
+          "emoji": "🥳",
+          "name": "Telemoji 35",
+          "file": "../assets/telemoji/35_🥳.tgs"
+        },
+        {
+          "emoji": "😏",
+          "name": "Telemoji 36",
+          "file": "../assets/telemoji/36_😏.tgs"
+        },
+        {
+          "emoji": "😒",
+          "name": "Telemoji 37",
+          "file": "../assets/telemoji/37_😒.tgs"
+        },
+        {
+          "emoji": "😞",
+          "name": "Telemoji 38",
+          "file": "../assets/telemoji/38_😞.tgs"
+        },
+        {
+          "emoji": "😔",
+          "name": "Telemoji 39",
+          "file": "../assets/telemoji/39_😔.tgs"
+        },
+        {
+          "emoji": "😟",
+          "name": "Telemoji 40",
+          "file": "../assets/telemoji/40_😟.tgs"
+        },
+        {
+          "emoji": "😕",
+          "name": "Telemoji 41",
+          "file": "../assets/telemoji/41_😕.tgs"
+        },
+        {
+          "emoji": "🙁",
+          "name": "Telemoji 42",
+          "file": "../assets/telemoji/42_🙁.tgs"
+        },
+        {
+          "emoji": "☹️",
+          "name": "Telemoji 43",
+          "file": "../assets/telemoji/43_☹️.tgs"
+        },
+        {
+          "emoji": "😣",
+          "name": "Telemoji 44",
+          "file": "../assets/telemoji/44_😣.tgs"
+        },
+        {
+          "emoji": "😖",
+          "name": "Telemoji 45",
+          "file": "../assets/telemoji/45_😖.tgs"
+        },
+        {
+          "emoji": "😫",
+          "name": "Telemoji 46",
+          "file": "../assets/telemoji/46_😫.tgs"
+        },
+        {
+          "emoji": "😩",
+          "name": "Telemoji 47",
+          "file": "../assets/telemoji/47_😩.tgs"
+        },
+        {
+          "emoji": "🥺",
+          "name": "Telemoji 48",
+          "file": "../assets/telemoji/48_🥺.tgs"
+        },
+        {
+          "emoji": "😢",
+          "name": "Telemoji 49",
+          "file": "../assets/telemoji/49_😢.tgs"
+        },
+        {
+          "emoji": "😭",
+          "name": "Telemoji 50",
+          "file": "../assets/telemoji/50_😭.tgs"
+        },
+        {
+          "emoji": "😤",
+          "name": "Telemoji 51",
+          "file": "../assets/telemoji/51_😤.tgs"
+        },
+        {
+          "emoji": "😠",
+          "name": "Telemoji 52",
+          "file": "../assets/telemoji/52_😠.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "Telemoji 53",
+          "file": "../assets/telemoji/53_😡.tgs"
+        },
+        {
+          "emoji": "🤬",
+          "name": "Telemoji 54",
+          "file": "../assets/telemoji/54_🤬.tgs"
+        },
+        {
+          "emoji": "🤯",
+          "name": "Telemoji 55",
+          "file": "../assets/telemoji/55_🤯.tgs"
+        },
+        {
+          "emoji": "😳",
+          "name": "Telemoji 56",
+          "file": "../assets/telemoji/56_😳.tgs"
+        },
+        {
+          "emoji": "🥵",
+          "name": "Telemoji 57",
+          "file": "../assets/telemoji/57_🥵.tgs"
+        },
+        {
+          "emoji": "🥶",
+          "name": "Telemoji 58",
+          "file": "../assets/telemoji/58_🥶.tgs"
+        },
+        {
+          "emoji": "😶‍🌫️",
+          "name": "Telemoji 59",
+          "file": "../assets/telemoji/59_😶‍🌫️.tgs"
+        },
+        {
+          "emoji": "😱",
+          "name": "Telemoji 60",
+          "file": "../assets/telemoji/60_😱.tgs"
+        },
+        {
+          "emoji": "😨",
+          "name": "Telemoji 61",
+          "file": "../assets/telemoji/61_😨.tgs"
+        },
+        {
+          "emoji": "😰",
+          "name": "Telemoji 62",
+          "file": "../assets/telemoji/62_😰.tgs"
+        },
+        {
+          "emoji": "😥",
+          "name": "Telemoji 63",
+          "file": "../assets/telemoji/63_😥.tgs"
+        },
+        {
+          "emoji": "😓",
+          "name": "Telemoji 64",
+          "file": "../assets/telemoji/64_😓.tgs"
+        },
+        {
+          "emoji": "🤗",
+          "name": "Telemoji 65",
+          "file": "../assets/telemoji/65_🤗.tgs"
+        },
+        {
+          "emoji": "🤔",
+          "name": "Telemoji 66",
+          "file": "../assets/telemoji/66_🤔.tgs"
+        },
+        {
+          "emoji": "🫣",
+          "name": "Telemoji 67",
+          "file": "../assets/telemoji/67_🫣.tgs"
+        },
+        {
+          "emoji": "🤭",
+          "name": "Telemoji 68",
+          "file": "../assets/telemoji/68_🤭.tgs"
+        },
+        {
+          "emoji": "🫢",
+          "name": "Telemoji 69",
+          "file": "../assets/telemoji/69_🫢.tgs"
+        },
+        {
+          "emoji": "🫡",
+          "name": "Telemoji 70",
+          "file": "../assets/telemoji/70_🫡.tgs"
+        },
+        {
+          "emoji": "🤫",
+          "name": "Telemoji 71",
+          "file": "../assets/telemoji/71_🤫.tgs"
+        },
+        {
+          "emoji": "🫠",
+          "name": "Telemoji 72",
+          "file": "../assets/telemoji/72_🫠.tgs"
+        },
+        {
+          "emoji": "🤥",
+          "name": "Telemoji 73",
+          "file": "../assets/telemoji/73_🤥.tgs"
+        },
+        {
+          "emoji": "😶",
+          "name": "Telemoji 74",
+          "file": "../assets/telemoji/74_😶.tgs"
+        },
+        {
+          "emoji": "🫥",
+          "name": "Telemoji 75",
+          "file": "../assets/telemoji/75_🫥.tgs"
+        },
+        {
+          "emoji": "😐",
+          "name": "Telemoji 76",
+          "file": "../assets/telemoji/76_😐.tgs"
+        },
+        {
+          "emoji": "🫤",
+          "name": "Telemoji 77",
+          "file": "../assets/telemoji/77_🫤.tgs"
+        },
+        {
+          "emoji": "😑",
+          "name": "Telemoji 78",
+          "file": "../assets/telemoji/78_😑.tgs"
+        },
+        {
+          "emoji": "🫨",
+          "name": "Telemoji 79",
+          "file": "../assets/telemoji/79_🫨.tgs"
+        },
+        {
+          "emoji": "😬",
+          "name": "Telemoji 80",
+          "file": "../assets/telemoji/80_😬.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Cherry Emoji",
+      "shortName": "LoveIcons",
+      "emoji": [
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 01",
+          "file": "../assets/reference/apple-laugh.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 02",
+          "file": "../assets/reference/apple-halo.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 03",
+          "file": "../assets/reference/apple-shiny.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 04",
+          "file": "../assets/reference/apple-nerd.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 05",
+          "file": "../assets/reference/apple-hearts.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 06",
+          "file": "../assets/reference/apple-sun.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 07",
+          "file": "../assets/reference/apple-star.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 08",
+          "file": "../assets/reference/apple-party.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Duck Emoji",
+      "shortName": "MadEmoji",
+      "emoji": [
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 01",
+          "file": "../assets/reference/duck-08.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 02",
+          "file": "../assets/reference/duck-04.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 03",
+          "file": "../assets/reference/duck-01.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 04",
+          "file": "../assets/reference/duck-05.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 05",
+          "file": "../assets/reference/duck-16.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 06",
+          "file": "../assets/reference/duck-09.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 07",
+          "file": "../assets/reference/duck-12.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 08",
+          "file": "../assets/reference/duck-30.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "RoboEmoji",
+      "emoji": [
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 01",
+          "file": "../assets/reference/fox-25.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 02",
+          "file": "../assets/reference/fox-03.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 03",
+          "file": "../assets/reference/fox-16.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 04",
+          "file": "../assets/reference/fox-09.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 05",
+          "file": "../assets/reference/fox-18.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 06",
+          "file": "../assets/reference/fox-22.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 07",
+          "file": "../assets/reference/fox-10.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 08",
+          "file": "../assets/reference/fox-24.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 09",
+          "file": "../assets/reference/fox-42.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 10",
+          "file": "../assets/reference/fox-01.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 11",
+          "file": "../assets/reference/fox-28.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 12",
+          "file": "../assets/reference/fox-20.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 13",
+          "file": "../assets/reference/fox-14.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 14",
+          "file": "../assets/reference/fox-12.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 15",
+          "file": "../assets/reference/fox-13.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 16",
+          "file": "../assets/reference/fox-26.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 17",
+          "file": "../assets/reference/fox-19.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 18",
+          "file": "../assets/reference/fox-05.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 19",
+          "file": "../assets/reference/fox-08.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 20",
+          "file": "../assets/reference/fox-29.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 21",
+          "file": "../assets/reference/fox-15.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 22",
+          "file": "../assets/reference/fox-33.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 23",
+          "file": "../assets/reference/fox-21.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 24",
+          "file": "../assets/reference/fox-37.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "emoji": [
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 01",
+          "file": "../assets/reference/frog-01.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 02",
+          "file": "../assets/reference/frog-02.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 03",
+          "file": "../assets/reference/frog-03.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 04",
+          "file": "../assets/reference/frog-04.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 05",
+          "file": "../assets/reference/frog-05.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 06",
+          "file": "../assets/reference/frog-06.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 07",
+          "file": "../assets/reference/frog-07.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 08",
+          "file": "../assets/reference/frog-08.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 09",
+          "file": "../assets/reference/frog-09.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 10",
+          "file": "../assets/reference/frog-10.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 11",
+          "file": "../assets/reference/frog-11.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 12",
+          "file": "../assets/reference/frog-12.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 13",
+          "file": "../assets/reference/frog-13.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 14",
+          "file": "../assets/reference/frog-14.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 15",
+          "file": "../assets/reference/frog-15.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 16",
+          "file": "../assets/reference/frog-16.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 17",
+          "file": "../assets/reference/frog-17.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 18",
+          "file": "../assets/reference/frog-18.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 19",
+          "file": "../assets/reference/frog-19.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 20",
+          "file": "../assets/reference/frog-20.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 21",
+          "file": "../assets/reference/frog-21.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 22",
+          "file": "../assets/reference/frog-22.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 23",
+          "file": "../assets/reference/frog-23.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 24",
+          "file": "../assets/reference/frog-24.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Skull Emoji",
+      "shortName": "SkullEmoji",
+      "emoji": [
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 01",
+          "file": "../assets/skullemoji/01_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 02",
+          "file": "../assets/skullemoji/02_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 03",
+          "file": "../assets/skullemoji/03_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 04",
+          "file": "../assets/skullemoji/04_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 05",
+          "file": "../assets/skullemoji/05_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 06",
+          "file": "../assets/skullemoji/06_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 07",
+          "file": "../assets/skullemoji/07_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 08",
+          "file": "../assets/skullemoji/08_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 09",
+          "file": "../assets/skullemoji/09_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 10",
+          "file": "../assets/skullemoji/10_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 11",
+          "file": "../assets/skullemoji/11_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 12",
+          "file": "../assets/skullemoji/12_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 13",
+          "file": "../assets/skullemoji/13_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 14",
+          "file": "../assets/skullemoji/14_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 15",
+          "file": "../assets/skullemoji/15_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 16",
+          "file": "../assets/skullemoji/16_💀.tgs"
+        }
+      ]
+    }
+  ],
+  "_reference": "The pack thumbnails show Cherry, Duck, Fox, Frog and Skull in that order. Short names are stable for the simulator script. The selected foxes are the winking face and the party hat."
+}

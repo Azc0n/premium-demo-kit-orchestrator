@@ -1,0 +1,246 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/me.jpg",
+  "folders": [
+    {
+      "title": "Work",
+      "chats": [
+        "Monica Dolton",
+        "James",
+        "Study Group"
+      ]
+    },
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ],
+    "wallpaperPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/bg4/Valentine.png"
+  },
+  "contacts": [
+    {
+      "firstName": "Monica",
+      "username": "penelope",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/monica.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:12 PM",
+          "text": "Table for four, 2 PM. Be there."
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "voice",
+            "path": "@PROJECT@/pipeline/clips/animated_userpics/assets/voice.ogg",
+            "duration": 21
+          }
+        }
+      ],
+      "lastName": "Dolton"
+    },
+    {
+      "firstName": "Skye",
+      "lastName": "Simmons",
+      "username": "skye",
+      "premium": true,
+      "isOnline": true,
+      "phone": "",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/skye-portrait.jpg",
+      "chatTheme": "🌸",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:05 PM",
+          "text": "Omg your profile video is so cute!"
+        },
+        {
+          "incoming": true,
+          "time": "9:40:10 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "@PROJECT@/pipeline/clips/animated_userpics/assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Now, I guess, it is way easier to find me among other chats"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:40:20 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/animated_userpics/assets/promo4/avatar-conversation.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "You should add some motion to your profile too 😁"
+        }
+      ]
+    },
+    {
+      "firstName": "Alexis",
+      "username": "rob",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:02 PM",
+          "text": "See you at the show on Saturday?"
+        },
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:03 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/animated_userpics/assets/avocado.webp",
+            "emoji": "😅"
+          }
+        }
+      ],
+      "lastName": "Cantrell"
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "11:20 AM",
+          "text": "Latest gravitational wave observatory tests"
+        }
+      ]
+    },
+    {
+      "firstName": "Belle",
+      "username": "jennie",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/jennie.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/halbert.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/roxanne.jpg",
+      "messages": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Study Group",
+      "avatarPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/study-group.jpg",
+      "memberCount": 2503,
+      "onlineCount": 736,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "James",
+        "Roxanne",
+        "Belle",
+        "Halbert",
+        "Alexis Cantrell"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "time": "8:57 PM",
+          "text": "Is the meetup still on for Thursday?"
+        },
+        {
+          "from": "Belle",
+          "time": "8:58 PM",
+          "text": "Who is bringing the projector?"
+        },
+        {
+          "from": "Belle",
+          "time": "8:59:15 PM",
+          "text": "Good question - I am still trying to figure out the schedule 🤔"
+        }
+      ]
+    }
+  ],
+  "channels": [],
+  "chatThemes": [
+    {
+      "emoticon": "🌸",
+      "title": "Pink",
+      "accent": "c15d85",
+      "messageColors": [
+        "fbe2ea",
+        "faccdc"
+      ],
+      "colors": [
+        "f8b2dd",
+        "e0bbef",
+        "eeadbd",
+        "f3cfa9"
+      ],
+      "intensity": 41,
+      "rotation": 0,
+      "night": {
+        "accent": "f07cb4",
+        "messageColors": [
+          "6a2c4c",
+          "7a3458"
+        ],
+        "colors": [
+          "2a1420",
+          "3d1d30",
+          "24101c",
+          "36192a"
+        ],
+        "intensity": -50,
+        "rotation": 0,
+        "wallpaperPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/bg4/Valentine.png"
+      },
+      "wallpaperPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/bg4/Valentine.png"
+    }
+  ],
+  "wallpaperPath": "@PROJECT@/pipeline/clips/animated_userpics/assets/bg4/Valentine.png"
+}

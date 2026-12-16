@@ -1,0 +1,50 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py tap previews: pt on a 402x874 pt screen (top 603 pt kept), iOS 13.2 layout: status bar 54, chat header 44 (54-98), translate panel 40 (98-138, centred button, ⋯ at the right with an 11 pt inset), in-app notification panel 74 pt under the status bar (54-128), context menu anchored under the ⋯ (first row centre about y 176; the language sub-list: 10 inset + Back 44 + separator 20 + English 44 (NO check mark: the panel passes no selectedLanguages) + separator 20 + Afrikaans, Albanian, Amharic 3x44 + Arabic = 6th row incl. Back, centre ≈ menu top + 292 ≈ y 438). The autopilot log replaces every value with the measured control centre. kind: tap only. t = clip seconds of the app's first reaction (storyboard frame / 60).",
+  "_estimates": true,
+  "_android_note": "Same t; dp on a 402x874 dp screen: status bar about 28, action bar 56 (28-84), translate button 36 (84-120) -> bar centre (201, 102), sliders icon (380, 102); demo banner card (201, 85); popup opened by showAsDropDown(menuView, 0, -menuView.height - 8dp), i.e. its top about 8 dp above the sliders icon's top (over the action bar): 'Translate To' row 56 dp -> about (271, 112); sub-list Back 48 + gap 8 + English ✓ 48 + suggested languages (device-dependent) + gap 8 + Afrikaans/Albanian/Amharic 3x48 + Arabic -> about (271, 364) with no suggested rows. The Android autopilot writes its own taps.json from the measured views.",
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 1.53,
+      "x": 201,
+      "y": 118,
+      "kind": "tap",
+      "note": "translate bar 'Translate to English' (channel); estimate"
+    },
+    {
+      "t": 4.02,
+      "x": 201,
+      "y": 95,
+      "kind": "tap",
+      "note": "in-app notification banner centre; estimate"
+    },
+    {
+      "t": 5.02,
+      "x": 201,
+      "y": 118,
+      "kind": "tap",
+      "note": "translate bar 'Translate to English' (group); estimate"
+    },
+    {
+      "t": 6.05,
+      "x": 380,
+      "y": 117,
+      "kind": "tap",
+      "note": "⋯ button at the right of the bar (Android: sliders icon); estimate"
+    },
+    {
+      "t": 6.75,
+      "x": 270,
+      "y": 176,
+      "kind": "tap",
+      "note": "menu item 'Choose Another Language' (Android 'Translate To'); estimate"
+    },
+    {
+      "t": 7.52,
+      "x": 270,
+      "y": 438,
+      "kind": "tap",
+      "note": "language list row 'Arabic' (6th row incl. Back; Back, English, Afrikaans, Albanian, Amharic, Arabic; the old clip had it 2nd); estimate"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "screen_width_pt": 402,
+ "screen_height_pt": 874,
+ "density": 3,
+ "timeScale": 7,
+ "feature": "business_bots",
+ "taps": [
+  {
+   "t": 1.4496666666666667,
+   "x": 346.3,
+   "y": 408,
+   "kind": "tap"
+  },
+  {
+   "t": 5.183000000000001,
+   "x": 317,
+   "y": 134,
+   "kind": "tap"
+  },
+  {
+   "t": 6.167,
+   "x": 373,
+   "y": 572,
+   "kind": "tap"
+  }
+ ]
+}

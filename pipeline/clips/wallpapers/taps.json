@@ -1,0 +1,149 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py previews: pt on a 402x874 pt screen with the app laid out in the top 402x603 window (iOS 13.2 Liquid Glass; status bar 54 pt, glass nav 44 pt). t = clip seconds of the app's first reaction (storyboard frame / 60). The iOS autopilot log replaces every x/y with the measured control centre. kinds: tap, drag (the disc follows the slider thumb). The carousel steps have no ring (the old clip showed none).",
+  "_estimates": true,
+  "_android_note": "The Android runner writes its own taps.json from the autopilot log (clip times after the 5x speed-up). Estimates in dp for the 402x603 dp window are listed in _android_taps below for previews only. The Android beats live in script.android.json.",
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 1.0,
+      "x": 201,
+      "y": 76,
+      "kind": "tap",
+      "note": "chat nav title 'Alicia / last seen just now' (glass nav bar centre); estimate"
+    },
+    {
+      "t": 1.7,
+      "x": 350,
+      "y": 325,
+      "kind": "tap",
+      "note": "profile action row, 5th capsule '•••' (call/video/mute/search/more, 16 pt margins); estimate — depends on the 13.2 cover height"
+    },
+    {
+      "t": 2.6,
+      "x": 255,
+      "y": 385,
+      "kind": "tap",
+      "note": "context menu row 1 'Change Wallpaper' (menu morphs out under the capsule, ~250 pt wide, right-aligned); estimate"
+    },
+    {
+      "t": 5.02,
+      "x": 201,
+      "y": 560,
+      "kind": "tap",
+      "note": "theme sheet bottom button 'Choose Wallpaper from Photos' (sheet ~280 pt tall at the bottom of the 603 pt window); estimate"
+    },
+    {
+      "t": 5.68,
+      "x": 201,
+      "y": 354,
+      "kind": "tap",
+      "note": "'Choose Wallpaper' grid row 2 column 2 (3 columns of ~132 pt, grid top ~156 pt after the sheet header); estimate"
+    },
+    {
+      "t": 6.68,
+      "x": 358,
+      "y": 92,
+      "kind": "tap",
+      "note": "modal preview: moon (dayNight) glass button, top right 44 pt, 16 pt from the edge below the status bar; estimate"
+    },
+    {
+      "t": 7.3,
+      "x": 270,
+      "y": 410,
+      "kind": "drag",
+      "to": [
+        120,
+        410
+      ],
+      "duration": 0.87,
+      "note": "brightness slider thumb from value 0.7 to 0.2 (slider ~x 30-372 above the Blurred/Motion row; buttons at y ~501 and ~561); estimate"
+    },
+    {
+      "t": 8.27,
+      "x": 120,
+      "y": 410,
+      "kind": "drag",
+      "to": [
+        270,
+        410
+      ],
+      "duration": 0.62,
+      "note": "slider back to 0.7; estimate"
+    },
+    {
+      "t": 11.02,
+      "x": 201,
+      "y": 561,
+      "kind": "tap",
+      "note": "'Apply for Me and Alicia' (second 52 pt button, 30 pt side insets, bottom of the 603 pt window); estimate"
+    }
+  ],
+  "_android_taps": [
+    {
+      "t": 0.7,
+      "x": 378,
+      "y": 52,
+      "kind": "tap",
+      "note": "⋮ in the action bar (24 dp status bar + 56 dp bar); estimate"
+    },
+    {
+      "t": 1.57,
+      "x": 300,
+      "y": 240,
+      "kind": "tap",
+      "note": "popup row 'Set Wallpaper' (offline: Mute ›, gap, Search, Set Wallpaper … 48 dp rows; no Call / Video Call without a seeded userFull); estimate"
+    },
+    {
+      "t": 4.02,
+      "x": 201,
+      "y": 560,
+      "kind": "tap",
+      "note": "'Choose Wallpaper from Gallery' link at the bottom of the theme sheet; estimate"
+    },
+    {
+      "t": 4.68,
+      "x": 201,
+      "y": 330,
+      "kind": "tap",
+      "note": "'Choose background' grid row 2 column 2 (no camera tile); estimate"
+    },
+    {
+      "t": 5.68,
+      "x": 378,
+      "y": 52,
+      "kind": "tap",
+      "note": "moon item in the 'Wallpaper' toolbar; estimate"
+    },
+    {
+      "t": 6.3,
+      "x": 148,
+      "y": 118,
+      "kind": "drag",
+      "to": [
+        233,
+        118
+      ],
+      "duration": 0.83,
+      "note": "Dimming bar (222x76 dp under the toolbar, range 0-0.9, native start 20 %): 20% → 60%, press 0.38 s then move; estimate"
+    },
+    {
+      "t": 7.28,
+      "x": 233,
+      "y": 118,
+      "kind": "drag",
+      "to": [
+        148,
+        118
+      ],
+      "duration": 0.6,
+      "note": "60% → 20%; estimate"
+    },
+    {
+      "t": 10.02,
+      "x": 201,
+      "y": 575,
+      "kind": "tap",
+      "note": "'Apply for Me and Alicia' (lower 48 dp BlurButton; 'Apply for Me' sits 58 dp above it); estimate"
+    }
+  ]
+}

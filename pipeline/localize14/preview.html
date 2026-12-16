@@ -1,0 +1,108 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Telegram Premium · Локализации</title>
+<style>
+*{box-sizing:border-box}body{background:#101217;color:#f5f6fa;margin:0 auto;max-width:1160px;padding:18px 24px;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header,.bar,.actions,figcaption{display:flex;align-items:center;gap:10px}header{justify-content:space-between;gap:24px;margin:0 0 15px}h1{font-size:19px;font-weight:600;letter-spacing:-.4px;margin:0}h1 b{color:#9e99ff;font-size:24px;vertical-align:-1px;margin-right:7px}small,.muted{color:#a2abbc;font-weight:400;font-variant-numeric:tabular-nums}small{display:block;font-size:12px}#summary{text-align:right}a{color:#8bcaff;text-decoration:none}a:hover{text-decoration:underline}button,select{padding:9px 12px;background:#222630;color:white;border:1px solid #333745;border-radius:10px;font:inherit;cursor:pointer;min-height:38px;min-width:0}button:hover,select:hover{background:#2a3040}button:disabled{cursor:default;opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #74c0ff}#scene{flex:1}#locale{max-width:38%}#nav{display:grid;grid-template-columns:repeat(32,1fr);gap:4px;margin:8px 0}#nav button{background:none;min-height:18px;border:none;padding:0}#nav button:before{display:block;height:5px;background:#383d4c;content:"";border-radius:6px}#nav .half:before{background:#6589b5}#nav .pair:before{background:#9788fa}#nav button[aria-current=true]:before{background:white;box-shadow:0 0 0 1px white}#view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:min(100%,calc((100dvh - 232px) * 1.333 + 16px));margin:0 auto}figure{margin:0}.screen{aspect-ratio:2/3;position:relative;background:#000;display:grid;place-items:center;overflow:hidden}video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}video[hidden]{display:none}.hint{color:#a9afbe;max-width:90%;text-align:center;line-height:1.4}figcaption{margin-bottom:8px;font-weight:600}figcaption a{margin-left:auto;font-size:13px;font-weight:400}i{border-radius:50%;width:8px;height:8px;background:#7acaff}figure+figure i{background:#8fe1be}.actions{margin-top:16px}#clock{font-size:13px;min-width:92px;font-variant-numeric:tabular-nums;text-align:right}input{min-width:60px;flex:1;accent-color:#9b95ff}#toggle{min-width:90px;background:#8075ea;border:none;font-weight:600}.note{text-align:center;margin-top:12px;line-height:1.5}
+@media(max-width:640px){body{padding:14px 12px}.bar{display:grid;grid-template-columns:1fr auto auto;gap:6px}#locale{grid-column:1/-1;max-width:100%}#scene{width:100%}h1{font-size:16px}#nav{gap:2px}#view{gap:6px;max-width:100%}figcaption{gap:4px;font-size:14px}.actions{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px}input{grid-column:1/-1;grid-row:1;width:100%}#clock{min-width:0;font-size:12px}#summary{font-size:11px}#view a{font-size:12px}}
+</style>
+<header><h1><b>★</b>Telegram Premium</h1><small id="summary"></small></header>
+<div class="bar"><select aria-label="Язык" id="locale"></select><select aria-label="Сцена" id="scene"></select><button id="prev" aria-label="Предыдущая сцена">‹</button><button id="next" aria-label="Следующая сцена">›</button></div>
+<nav id="nav" aria-label="Функции"></nav>
+<main id="view"></main>
+<div class="actions"><button id="toggle">Пуск</button><button id="back" aria-label="Кадр назад">−1</button><button id="forward" aria-label="Кадр вперёд">+1</button><input id="slider" aria-label="Номер кадра" type="range" min="0" step="1" value="0"><output id="clock"></output></div>
+<small class="note">Пробел — воспроизведение или пауза. Стрелки ← и → — по одному кадру.<br>Полоски показывают готовность пары. Список обновляется автоматически.</small>
+<script>
+const state=__STATE__, el=id=>document.getElementById(id),sel=el('scene'),language=el('locale'),slider=el('slider'),nav=el('nav');
+let videos=[],seq=0,playing=false,frame=0,run=0;
+const hash=location.hash.slice(1).split('/'),os=['iOS','android'];
+for(const [code,name] of Object.entries(state.names)){
+ const n=state.live[code].reduce((a,b)=>a+(b>0)+(b===3),0);
+ language.add(new Option(name+' · '+n+'/64',code));
+}
+language.value=state.names[hash[0]]?hash[0]:'en';
+state.features.forEach(([key,label],i)=>{
+ sel.add(new Option(String(i+1).padStart(2,'0')+'  '+label,i));
+ let b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);b.onclick=()=>choose(i);nav.append(b);
+});
+el('summary').innerHTML=state.count+' / 1 280 роликов<br>'+state.stamp;
+for(const [j,name] of ['iOS','Android'].entries()){
+ let f=document.createElement('figure');f.innerHTML='<figcaption><i></i>'+name+'<a target="_blank" rel="noopener">Открыть ↗</a></figcaption><div class="screen"><div class="hint"></div><video muted playsinline preload="auto"></video></div>';
+ el('view').append(f);
+}
+const figures=Array.from(document.querySelectorAll('figure'));
+const write=n=>{frame=n;slider.value=n;el('clock').value=(n+1)+' / '+(Number(slider.max)+1)};
+function pause(){run++;playing=false;videos.forEach(v=>v.pause());el('toggle').textContent='Пуск'}
+function go(n){pause();n=Math.max(0,Math.min(+slider.max,n));for(const v of videos)v.currentTime=(n+.1)/60;write(n)}
+function play(){
+ if(!videos.length)return;
+ if(frame>=+slider.max)go(0);
+ const id=seq,attempt=++run;playing=true;el('toggle').textContent='Пауза';
+ const start=()=>{
+   if(seq!==id||attempt!==run||!playing)return;
+   if(videos.some(v=>v.error)){pause();return}
+   if(videos.some(v=>v.readyState<3||v.seeking)){requestAnimationFrame(start);return}
+   Promise.all(videos.map(v=>v.play())).catch(()=>{if(seq===id&&attempt===run)pause()});
+ };
+ start();
+}
+function choose(i){
+ waitingForLoop=false;const id=++seq;pause();videos=[];i=(i+32)%32;sel.value=i;
+ const code=language.value,[key,label,N]=state.features[i];
+ location.hash=code+'/'+key;
+ slider.max=N-1;write(0);
+ [...nav.children].forEach((b,k)=>{const flag=state.live[code][k];b.className=flag===3?'pair':flag?'half':'';b.setAttribute('aria-current',String(k===i))});
+ figures.forEach((f,j)=>{
+  const v=f.querySelector('video'),a=f.querySelector('a'),h=f.querySelector('.hint');
+  const ok=!!(state.live[code][i]&(1<<j));
+  v.onended=v.onerror=null;v.pause();v.removeAttribute('src');v.load();v.hidden=a.hidden=!ok;h.textContent=ok?'':'Ожидает экспорта';
+  if(!ok){a.removeAttribute('href');return}
+  const src='premium/'+state.dirs[code]+'/'+os[j]+'/'+key+'.mp4';
+  a.href=src;v.muted=true;v.src=src+'?v='+state.versions[code+'/'+os[j]+'/'+key];
+  v.onended=()=>{if(playing&&id===seq){if(waitingForLoop)choose(+sel.value);go(0);play()}};
+  v.onerror=()=>{if(id===seq){v.hidden=a.hidden=true;h.textContent='Обновите страницу';pause()}};
+  videos.push(v);
+ });
+ for(const x of [slider,el('toggle'),el('back'),el('forward')])x.disabled=!videos.length;
+}
+let waitingForLoop=false;
+window.premiumUpdate=next=>{
+ if(next.stamp===state.stamp&&JSON.stringify(next.versions)===JSON.stringify(state.versions))return;
+ const code=language.value,i=+sel.value,key=state.features[i][0];
+ const changed=os.some(o=>{const k=code+'/'+o+'/'+key;return state.versions[k]!==next.versions[k]});
+ Object.assign(state,next);
+ for(const opt of language.options){
+   const n=state.live[opt.value].reduce((a,b)=>a+(b>0)+(b===3),0);
+   opt.text=state.names[opt.value]+' · '+n+'/64';
+ }
+ el('summary').innerHTML=state.count+' / 1 280 роликов<br>'+state.stamp;
+ [...nav.children].forEach((b,k)=>{const n=state.live[code][k];b.className=n===3?'pair':n?'half':''});
+ if(changed){
+    if(playing){waitingForLoop=true;return}
+    const at=frame;choose(i);if(at>0)go(at)
+ }
+};
+function poll(){
+ if(document.hidden||state.count===1280)return;
+ const s=document.createElement('script');
+ s.onload=s.onerror=()=>s.remove();
+ s.src='.premium-review-live.js?t='+Date.now();
+ document.head.append(s);
+}
+setInterval(poll,25000);
+document.addEventListener('visibilitychange',poll);
+function tick(){
+ if(playing&&videos.length){
+ const t=videos[0].currentTime;
+ const shown=Math.min(+slider.max,Math.floor(t*60));if(shown!==frame)write(shown);
+ // A seek while playing discards the decoder's pending frames. Start
+ // both tracks on the same refresh, then let the media clocks run.
+ }
+ requestAnimationFrame(tick);
+}
+language.onchange=sel.onchange=()=>choose(+sel.value);
+el('prev').onclick=()=>choose(+sel.value-1);el('next').onclick=()=>choose(+sel.value+1);
+el('toggle').onclick=()=>playing?pause():play();slider.oninput=()=>go(+slider.value);
+el('back').onclick=()=>go(frame-1);el('forward').onclick=()=>go(frame+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input'))return;if(e.code==='Space'||e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(e.code==='Space')el('toggle').click();else go(frame+(e.key==='ArrowRight'?1:-1))}});
+choose(Math.max(0,state.features.findIndex(([key])=>key===hash[1])));tick();
+</script></html>

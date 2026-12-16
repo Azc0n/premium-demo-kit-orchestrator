@@ -1,0 +1,69 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "441234567890",
+  "username": "port",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "businessIntroFooter": false,
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Добро пожаловать в Teleport Travel",
+        "text": "Первопроходцы межзвёздных путешествий",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "phone": "",
+      "wallpaperPath": "assets/wallpaper-space-ios.jpg"
+    }
+  ],
+  "businessLinks": [
+    {
+      "title": "Безопасность",
+      "slug": "ZLsoBO93622",
+      "message": "Как Teleport Travel обеспечивает безопасность пассажиров по пути на Марс?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "Какая подготовка нужна перед полётом?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "Здравствуйте! Есть ли свободные места на ближайший рейс на Марс и сколько стоят билеты?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html"
+    }
+  },
+  "sendTime": "9:41 PM",
+  "wallpaper": {
+    "colors": [
+      "#EFA3D8",
+      "#B39BF2",
+      "#8FDDEB",
+      "#F7C5DC"
+    ],
+    "intensity": 50,
+    "rotation": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "telegram-promo-demo",
+  "version": "1.0.0",
+  "description": "Compositor and helpers for Telegram promo demo clips (see docs/promo-demos.md)",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "render": "node render.js",
+    "snap": "node snap.js"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "puppeteer-core": "^24.43.1"
+  }
+}

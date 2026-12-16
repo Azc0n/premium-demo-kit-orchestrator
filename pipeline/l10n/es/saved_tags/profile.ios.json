@@ -1,0 +1,640 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "customEmoji": {
+    "t01⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "t02🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "t03🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "t04💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "t05✅": "assets/emoji/check-static.webp",
+    "t06✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "t07⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "t08🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "t09📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "t10✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "t11💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "t12💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "t13❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "t16🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "t17❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "t18🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "t14💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "t15🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "t16🏆": "Metas",
+    "t03🔑": "Claves",
+    "t09📚": "Estudio",
+    "t10✈️": "Viajes"
+  },
+  "storyOrder": [
+    "Sarah",
+    "Roberto",
+    "Halbert"
+  ],
+  "savedMessages": {
+    "pinned": false,
+    "wallpaperPath": "wallpapers/gradient.jpg",
+    "messages": [
+      {
+        "incoming": false,
+        "daysAgo": 400,
+        "time": "11:00 AM",
+        "text": "OKRs Q1: lanzar rediseño, contratar 2 ingenieros, reducir bajas un 10%.",
+        "tags": [
+          "t01⭐",
+          "t02🎓",
+          "t04💼",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 396,
+        "time": "11:00 AM",
+        "text": "Acceso al router Wi-Fi: ver etiqueta en la caja.",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 392,
+        "time": "11:00 AM",
+        "text": "Lecturas: Deep Work, Atomic Habits, The Pragmatic Programmer.",
+        "tags": [
+          "t09📚",
+          "t01⭐",
+          "t11💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 388,
+        "time": "11:00 AM",
+        "text": "Vuelo BA2491 LHR → KGL, 22 dic, 21:35. Asiento 14A.",
+        "tags": [
+          "t10✈️",
+          "t07⏰",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 384,
+        "time": "11:00 AM",
+        "text": "Los códigos de respaldo están en la caja fuerte, segundo estante.",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 380,
+        "time": "11:00 AM",
+        "text": "Dentista, 12 ene 10:00. Llevar tarjeta del seguro.",
+        "tags": [
+          "t07⏰",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 376,
+        "time": "11:00 AM",
+        "text": "Presupuesto mensual: alquiler 1.450 · súper 400 · ahorros 600.",
+        "tags": [
+          "t12💸",
+          "t04💼",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 372,
+        "time": "11:00 AM",
+        "text": "Diapositivas de defensa de tesis, versión final v7.",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 368,
+        "time": "11:00 AM",
+        "text": "Renovación del seguro del auto: 5 feb.",
+        "tags": [
+          "t12💸",
+          "t07⏰",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 364,
+        "time": "11:00 AM",
+        "text": "Maleta Lisboa: cargador, adaptador, bloqueador, gorra.",
+        "tags": [
+          "t10✈️",
+          "t08🛍️",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 360,
+        "time": "11:00 AM",
+        "text": "Reserva de hotel ref. 8841-PRG, check-in desde las 15:00.",
+        "tags": [
+          "t10✈️",
+          "t03🔑",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 356,
+        "time": "11:00 AM",
+        "text": "Apuntes de clase: Termodinámica, semana 3.",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 352,
+        "time": "11:00 AM",
+        "text": "Borrador: Estimado equipo, gracias por un año increíble…",
+        "tags": [
+          "t06✍️",
+          "t04💼",
+          "t14💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 348,
+        "time": "11:00 AM",
+        "text": "Ideas de blog: rituales remotos, stand-ups asíncronos, viernes de enfoque.",
+        "tags": [
+          "t06✍️",
+          "t11💡",
+          "t15🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 344,
+        "time": "11:00 AM",
+        "text": "Pista clave admin: primera mascota + número de calle.",
+        "tags": [
+          "t03🔑",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 340,
+        "time": "11:00 AM",
+        "text": "Regalos para mamá: pañuelo de seda, libro de jardinería, día de spa.",
+        "tags": [
+          "t08🛍️",
+          "t13❤️",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 336,
+        "time": "11:00 AM",
+        "text": "Esquema del ensayo: intro, tres argumentos y conclusión.",
+        "tags": [
+          "t02🎓",
+          "t06✍️",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 332,
+        "time": "11:00 AM",
+        "text": "Notas stand-up, 12 ene: bloqueos resueltos, demo el jueves.",
+        "tags": [
+          "t04💼",
+          "t06✍️",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 328,
+        "time": "11:00 AM",
+        "text": "Clave de recuperación de GitHub: en el gestor, carpeta Trabajo.",
+        "tags": [
+          "t03🔑",
+          "t04💼",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 324,
+        "time": "11:00 AM",
+        "text": "Revisión semanal cada viernes a las 16:00.",
+        "tags": [
+          "t07⏰",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 320,
+        "time": "11:00 AM",
+        "text": "Cuenta compartida de streaming — avisa a Dan antes de cambiarla.",
+        "tags": [
+          "t03🔑",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 318,
+        "time": "11:00 AM",
+        "text": "Recordatorio PIN del banco: el año que nos conocimos + 7.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 317,
+        "time": "11:00 AM",
+        "text": "Lectura del seminario: capítulos 4–6 para el lunes.",
+        "tags": [
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 316,
+        "time": "11:00 AM",
+        "text": "El código de la oficina cambia el día 1 — revisa el correo.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 315,
+        "time": "11:00 AM",
+        "text": "Panel de impresora: usuario admin, ver clave en la wiki de TI.",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "daysAgo": 315,
+        "time": "8:55 AM",
+        "text": "Una tierra de colinas increíbles y gorilas majestuosos, con una aventura inolvidable en el corazón de África.",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-square.jpg"
+        },
+        "tags": [
+          "t10✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "7:45 AM",
+        "text": "Tienda, saco de dormir, botas, mochila, cantimplora, frutos secos, botiquín, mapa y brújula, linterna, impermeable",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "daysAgo": 280,
+        "time": "11:30 AM",
+        "text": "Solo dos cosas: un mapa y una brújula. Así por fin encuentras la basura y la ropa sucia sin preguntar.\n\nCon amor, tu esposa 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "¿Qué comprar en el centro comercial?"
+        },
+        "tags": [
+          "t08🛍️",
+          "t18🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "6:10 PM",
+        "text": "Lista del súper: leche, pan y lo que olvidaré apenas entre a la tienda.",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "markdown": "Workout plan for this week:\n\n1. **Squat** (Legs, Glutes): 3 sets of 10 reps.\n2. **Bench Press** (Chest, Triceps): 3 sets of 10 reps.\n3. **Bent Over Barbell Row** (Back, Biceps): 3 sets of 10 reps.\n4. **Shoulder Press** (Shoulders): 3 sets of 10 reps.\n5. **Plank** (Core): 3 sets, hold for 30 seconds each.",
+        "tags": [
+          "t16🏆",
+          "t17❗"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "8:25 PM",
+        "text": "Estudia bajo el agua para enfocarte mejor y evitar distracciones.",
+        "tags": [
+          "t11💡",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "Hacerme millonario. Plan: ganar la lotería. Plan B: hacerme multimillonario.",
+        "tags": [
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "9:41:30 PM",
+        "text": "Aniversario mañana. ¡Comprar regalo, no solo una planta!",
+        "tags": []
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "stories": [
+        {
+          "path": "stories/sarah.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:20 PM",
+          "text": "¡Viéndola ahora!"
+        },
+        {
+          "incoming": true,
+          "time": "9:35 PM",
+          "text": "¿Alguien vio la última keynote?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:10 PM",
+          "text": "¡Buen día! ¿Café más tarde?"
+        },
+        {
+          "incoming": true,
+          "time": "9:30 PM",
+          "text": "Espero que disfrutes tu día tanto como yo."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:20 PM",
+          "text": "¿Te importa si invito a un amigo?"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "stories/roberto.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "avatarPath": "avatars/halbert.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "stories/halbert.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "nameColor": 1,
+      "hidden": true
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "colors": [
+        "#c3a6ff",
+        "#7b5cff"
+      ],
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "time": "9:38 PM",
+          "text": "¿Quién trae los altavoces?"
+        },
+        {
+          "from": "Jennie",
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "time": "9:12 PM",
+          "text": "¿Almorzamos mañana?"
+        },
+        {
+          "from": "Mark",
+          "time": "9:14 PM",
+          "text": "¡Me apunto!"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:16 PM",
+          "text": "Igual"
+        },
+        {
+          "from": "Jessica",
+          "time": "9:20 PM",
+          "text": "Cerca de la oficina, por favor"
+        },
+        {
+          "from": "Mark",
+          "time": "9:23 PM",
+          "text": "¿Tailandesa?"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:26 PM",
+          "text": "Comí tailandesa ayer 😅"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:29 PM",
+          "text": "¿Alguien conoce un buen restaurante vegano cerca de la oficina?"
+        }
+      ]
+    }
+  ]
+}

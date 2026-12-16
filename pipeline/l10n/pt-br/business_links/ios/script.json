@@ -1,0 +1,158 @@
+{
+  "feature": "business_links",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "pt-br",
+  "start": {
+    "screen": "businessLinks"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "_options": "iOS take (Android: ../script.json). Start: the Links to Chat screen pushed over Settings (start.screen businessLinks; Settings › Telegram Business waits for Premium data offline). The editor is the app's modal card; the website opens in the in-app browser (offline page) as the editor's card slides down; the page's button is clicked by script (a synthetic touch does not reach WebKit's links) with a ring-only tap; the link → the chat with Teleport Travel (no keyboard in demo) → send → reply → pop back.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 24
+      },
+      "_stage2": "DECISIONS 38: parked on the whole chain (frame 24 of 125; frame 1 is a speck)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 0.45,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 24
+      },
+      "_stage2": "DECISIONS 38: the old clip holds the chain ~30 frames, then it shrinks into the bubble (old f32-f56): played on from frame 24"
+    },
+    {
+      "t": 0.92,
+      "action": "tap",
+      "target": "settings.row:Criar Link para Conversar",
+      "note": "the stub answers at once; the editor's modal card slides up"
+    },
+    {
+      "t": 1.6,
+      "action": "command",
+      "name": "openWebsite",
+      "params": {
+        "url": "https://teleport.to.mars/",
+        "under": true
+      },
+      "note": "the site opens as a plain screen beneath the editor's card (loads there), after the card's spring and before the typing",
+      "_stage2": "DECISIONS 38: no black page — the card sliding down at 3.5 reveals the loaded site (old f216); the site's t.me link then pushes the chat over it (no Links to Chat list)"
+    },
+    {
+      "t": 2.0,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Olá! Ainda há vagas disponíveis para o próximo voo a Marte e vocês poderiam informar os valores?",
+      "note": "the preset message rolls in from 2.00 (the old clip types it f123-f161); the editor stands still after its card's spring, as the old clip's does (f92-f122)",
+      "stagger": 0.005,
+      "params": {
+        "glyph": 0.25,
+        "blur": false
+      },
+      "_stage2": "DECISIONS 38: the whole preset message: the roll-in starts once the field's model height holds the lines (1-2 frames), its glyphs riding up with the field as it grows; 0.005 s apart, 0.25 s each: the last glyph lands ~f159 (old clip: typed f123-f161; 0.0035 ended at f150, take bl_ios_s2_4)"
+    },
+    {
+      "t": 3.45,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "the ✓ (apply) saves the preset; no toast in demo"
+    },
+    {
+      "t": 3.5,
+      "action": "command",
+      "name": "dismissEditor",
+      "note": "the editor's card slides down first (a browser pushed into its modal container would go with it)"
+    },
+    {
+      "t": 3.7,
+      "action": "command",
+      "name": "webEval",
+      "params": {
+        "js": "promoStart()",
+        "measure": "#cta"
+      }
+    },
+    {
+      "t": 5.95,
+      "action": "tap",
+      "target": "web.button",
+      "touch": false,
+      "note": "ring only"
+    },
+    {
+      "t": 5.96,
+      "action": "command",
+      "name": "webClick",
+      "params": {
+        "selector": "#cta"
+      },
+      "note": "the t.me/m/HFyrJH87434 link → the browser closes, the chat opens with the message prefilled"
+    },
+    {
+      "t": 6.95,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 7.25,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      }
+    },
+    {
+      "t": 7.85,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "text": "Olá, explorador espacial! 🚀\nVagas para Marte em 12 jun 2027:\nEconômica: $1.2M, Executiva: $2.5M.\nEmbarque nessa jornada cósmica!"
+      }
+    },
+    {
+      "t": 8.45,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 24
+      },
+      "_stage2": "DECISIONS 38: parked on the whole chain (frame 24 of 125; frame 1 is a speck)"
+    },
+    {
+      "t": 8.55,
+      "action": "command",
+      "name": "backToLinks"
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

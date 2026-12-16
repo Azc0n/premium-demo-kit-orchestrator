@@ -1,0 +1,100 @@
+{
+  "_comment": "business_intro remake, iOS 13.2 offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift; new for this clip: contacts[].businessIntro {title, text, stickerPath, emoji} (CachedUserData.businessIntro), contacts[].wallpaper {colors, intensity, rotation} (the app's default doodle pattern over that gradient, CachedUserData.wallpaper), top-level businessIntroFooter: false. Same content and stand-ins as profile.android.json (duck stickers, the 💻 status for 🔧, rendered avatars, estimated gradients). Emma and Roberto only make the back button's unread badge read 2.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/me.jpg",
+  "businessIntroFooter": false,
+  "customEmoji": {
+    "pinched": "@PROJECT@/pipeline/clips/business_intro/assets/emoji-pinched.tgs",
+    "wrench": "@PROJECT@/pipeline/clips/business_intro/assets/emoji-wrench.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Caitlyn's Closet",
+      "username": "caitlynscloset",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/avatar-caitlyn.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Affordable Vintage Styles",
+        "text": "We buy and sell vintage\ndesigner clothes, both online\nand at our store in Brooklyn.",
+        "stickerPath": "@PROJECT@/pipeline/clips/business_intro/assets/promo4/duck-shopping.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "lastSeen": "online",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/business_intro/assets/bg4/Winter.png"
+    },
+    {
+      "firstName": "Pizzeria Napoli",
+      "username": "pizzerianapoli",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/avatar-pizzeria.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "We deliver!",
+        "text": "Rated “Best of London” 2023,\nour signature pizzas are available\nfor delivery and takeaway.",
+        "stickerPath": "@PROJECT@/pipeline/clips/business_intro/assets/promo4/duck-pizza.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "emojiStatus": "pinched",
+      "lastSeen": "online",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/business_intro/assets/bg4/Christmas.png"
+    },
+    {
+      "firstName": "We Fix It",
+      "username": "wefixit",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/avatar-wefixit.jpg",
+      "premium": true,
+      "isOnline": true,
+      "businessIntro": {
+        "title": "Computer and Phone Repair",
+        "text": "Cracked screen, black screen or\nblue screen – we fix them all at\naffordable prices!",
+        "stickerPath": "@PROJECT@/pipeline/clips/business_intro/assets/promo4/duck-devices.tgs",
+        "emoji": "🦆"
+      },
+      "messages": [],
+      "emojiStatus": "wrench",
+      "lastSeen": "online",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/business_intro/assets/bg4/Math.png"
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/emma.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Are we still on for Friday?",
+          "time": "9:12 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "@PROJECT@/pipeline/clips/business_intro/assets/roberto.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Sent you the photos 📸",
+          "time": "8:47 PM"
+        }
+      ]
+    }
+  ],
+  "_stage3": "2026-11-26 (Claude), Q13: pastel wallpapers as the new Android profile. Previous: profile.ios.json.pre-stage3.",
+  "_reference": "Three new 512px, 60 fps, 180-frame Telegram vector stickers redrawn and animated from the supplied duck motifs. No screen recording is used for the sticker files.",
+  "wallpaperPath": "@PROJECT@/pipeline/clips/business_intro/assets/bg4/Winter.png"
+}

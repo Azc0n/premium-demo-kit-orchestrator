@@ -1,0 +1,5 @@
+{
+  "src": "five/ios/animated_emoji/trimmed.mp4",
+  "taps": "five/ios/animated_emoji/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

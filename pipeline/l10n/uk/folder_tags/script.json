@@ -1,0 +1,176 @@
+{
+  "feature": "folder_tags",
+  "region": "top",
+  "duration": 3.5,
+  "frames": 210,
+  "fps": 60,
+  "theme": "light",
+  "language": "uk",
+  "start": {
+    "screen": "chatList"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "stableMaxPixels": 20000,
+  "_stableMaxPixels": "Android: the 🍰 status in the title loops on the start screen (a ~34 dp emoji ≈ 10k px at 3 px/dp): the start check allows that many changed pixels.",
+  "loop": {
+    "type": "cycle",
+    "note": "Stage 2: the 🍰 status is animated with a 3.5 s cycle (= the clip), so frame 210 equals frame 0; everything else as before (the effect is 0 at frames 0-1 and 180-209)."
+  },
+  "notes": [
+    "There are no user touches in this clip: no taps, no scrolls, no typing; taps.json has an empty list.",
+    "Times are clip seconds at 60 fps from the storyboard's iOS table (Android's old clip is within 1 frame; one timeline serves both). An effect beat's t is the LAST UNCHANGED frame: dim in changes frames 2-29 (beat at frame 1, 28 f), each spotlight slot changes frames s..s+27 (beat at s-1: grow 13 f to the peak at s+12, peak held s+12..s+14, shrink 14 f, at rest from s+28), dim out changes frames 152-179 (beat at 151), the list is the start state again from frame 180.",
+    "Easing: ease-in-out (cosine) on every ramp. Dim target: non-spotlight content at 30 % (blended towards white); kept at full strength: the status bar, the inactive folder-tab labels (Orders, Delivery, VIP, Feedback, the 'E…' peek) and every tag pill ('+N' included). Label: scale 1.15 about its centre, colour -> the folder colour (the pill colour). Pills of that folder: scale 1.05. Android header tint: dropped (plan.md decision 4: the 13.2 header is white, iOS has none).",
+    "Android: PromoDemoEffects 'dim' and 'spotlight' (in-app, on the demo clock; the geometry they use is logged as {\"event\":\"effect\"} lines: every hole of the dim, the label and pill rects of each spotlight, in dp of the 402x874 screen and in px). 'folderIndex' is the tab's position (0 = All Chats) so a translated profile needs no script change; 'folder' is the name for readers (used when folderIndex is absent).",
+    "iOS: the same beats are the input of the pipeline-side spotlight (plan.md §3.3) or of an in-app effect of the same names; the logged geometry of this take is the reference."
+  ],
+  "beats": [
+    {
+      "t": -0.7,
+      "action": "scroll",
+      "target": "chatList",
+      "by": 38,
+      "duration": 0.3,
+      "hidden": true,
+      "note": "stage 2 item 21: the Search Chats field scrolled away in the lead, so six full rows fit (as iOS)"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 180
+      },
+      "hidden": true,
+      "note": "the 🍰 status (emoji/cake-210.tgs: 210 frames at 60 fps = 3.5 s, one status frame per clip frame; the first version's 179 frames at 51.14 fps repeated every 7th picture) is put on frame 180 half a second before the clip, so it passes its frame 0 (the whole slice) on clip frame 0 with no jump inside the clip: a restart AT t=0 shows 1-2 frames late and left the old phase on frames 0-1 and on the seam copy"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "start state: log the folder tabs' label rects and the rows' pill rects (plus the lists)"
+    },
+    {
+      "t": 0.0167,
+      "action": "effect",
+      "name": "dim",
+      "params": {
+        "to": 0.3,
+        "duration": 0.4667,
+        "easing": "easeInOut",
+        "colour": "#FFFFFF",
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "keep": [
+          "statusBar",
+          "chatList.folderTab:inactive",
+          "chatList.row:*.tag:*"
+        ]
+      },
+      "until": 0.5,
+      "note": "dim in, frames 2-29: the title, search field, the selected 'All Chats' tab + underline, avatars, names, previews, times, checks and badges fade to 30 %; holes for the status bar, the inactive tab labels and every pill"
+    },
+    {
+      "t": 0.5167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Orders",
+        "folderIndex": 1,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 1.0,
+      "note": "frames 32-59: Orders label grows and turns red, ORDERS pills (Sister, Alicia) grow, then back; dimmed hold 60-61"
+    },
+    {
+      "t": 1.0167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Delivery",
+        "folderIndex": 2,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 1.5,
+      "note": "frames 62-89: Delivery, green; DELIVERY pills (Peter Parker, Alicia); dimmed hold 90-91"
+    },
+    {
+      "t": 1.5167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "VIP",
+        "folderIndex": 3,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 2.0,
+      "note": "frames 92-119: VIP, blue; VIP pills (Sister, Alicia, Patrick); dimmed hold 120-121"
+    },
+    {
+      "t": 2.0167,
+      "action": "effect",
+      "name": "spotlight",
+      "params": {
+        "folder": "Feedback",
+        "folderIndex": 4,
+        "labelScale": 1.32,
+        "pillScale": 1.24,
+        "colour": "folder",
+        "in": 0.2167,
+        "hold": 0.0333,
+        "out": 0.2333,
+        "easing": "easeInOut"
+      },
+      "until": 2.5,
+      "note": "frames 122-149: Feedback, purple; FEEDBACK pills (Rob, Patrick); dimmed hold 150-151"
+    },
+    {
+      "t": 2.5167,
+      "action": "effect",
+      "name": "dim",
+      "params": {
+        "to": 1.0,
+        "duration": 0.4667,
+        "easing": "easeInOut"
+      },
+      "until": 3.0,
+      "note": "dim out, frames 152-179 (reverse of the dim in); the overlay is removed at 180"
+    },
+    {
+      "t": 3.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "frames 180-209 = start state (loop hold); the end geometry must equal t0"
+    },
+    {
+      "t": 4.0,
+      "action": "end",
+      "note": "recording stop marker (duration + tail)"
+    }
+  ]
+}

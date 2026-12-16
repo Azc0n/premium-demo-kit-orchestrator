@@ -1,0 +1,184 @@
+{
+  "feature": "more_upload",
+  "region": "bottom",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "kk",
+  "start": {
+    "screen": "chat",
+    "peer": "NYC Trip",
+    "scroll": "message:4:275"
+  },
+  "stillBackground": true,
+  "hidePagedown": true,
+  "draftAsCaption": true,
+  "fileRowsSizeOnly": true,
+  "lead": 5.5,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "iOS take (Android: ../script.json). The old 6.500 s timeline (plan §3), bottom window (603 pt from y 271). Message indices count the loaded history from the newest (0 = Mario's text; the duck is 4, 5 while the sent file exists). The video downloads (scripted, never finishes) and plays inline from 5 s before t0; the File tab's Recently Sent Files come from Saved Messages; one tap sends Presets.zip with the draft as caption (draftAsCaption); the rewind scrolls back through a laid-out anchor, retypes the draft, restarts the download and the video, and deletes the sent file off screen.",
+  "beats": [
+    {
+      "t": -5.0,
+      "action": "command",
+      "name": "startDownload",
+      "params": {
+        "message": 3
+      },
+      "hidden": true,
+      "note": "the video downloading and playing 5 s before t0"
+    },
+    {
+      "t": -4.9,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 0,
+        "rate": 0.9871465
+      },
+      "hidden": true,
+      "note": "the duck (96 frames) 4 loops over the 389 frames between f0 and the last frame; the whale on the same clock"
+    },
+    {
+      "t": -1.0,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Міне, 4 ГБ монтаж пресеті,\nкелесі видеоңды жасауды\nжеңілдетеді [🎉](tg://emoji?name=party)",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "the draft at t0 (no focus)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.1,
+      "action": "effect",
+      "name": "pillZoom",
+      "params": {
+        "message": 3,
+        "scale": 2.0,
+        "in": 0.45,
+        "hold": 0.42,
+        "out": 0.23
+      },
+      "note": "f6-72: the old clip's pill zoom (D2, in-app)"
+    },
+    {
+      "t": 2.0,
+      "action": "tap",
+      "target": "composer.attach",
+      "note": "f120: the paperclip"
+    },
+    {
+      "t": 2.95,
+      "action": "tap",
+      "target": "sheet.button:Файл",
+      "note": "f177: the File tab"
+    },
+    {
+      "t": 3.58,
+      "action": "effect",
+      "name": "sizePulse",
+      "params": {
+        "title": "Presets.zip",
+        "scale": 2.0,
+        "in": 0.2,
+        "hold": 0.4,
+        "out": 0.25
+      },
+      "note": "f215-266: the old clip's purple pulse (D2)"
+    },
+    {
+      "t": 4.47,
+      "action": "tap",
+      "target": "sheet.button:Presets.zip",
+      "note": "f268: one tap sends, the draft as its caption (draftAsCaption)"
+    },
+    {
+      "t": 4.52,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "params": {
+        "read": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 5.8,
+      "action": "scroll",
+      "target": "chat",
+      "by": -484,
+      "duration": 0.5,
+      "easing": "easeInOut",
+      "hidden": true,
+      "note": "V5: delayed rewind to match REF + smooth glide upward"
+    },
+    {
+      "t": 5.82,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Міне, 4 ГБ монтаж пресеті,\nкелесі видеоңды жасауды\nжеңілдетеді [🎉](tg://emoji?name=party)",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "V5.1: crisp instant draft restore during upward glide (no blurred smear over Presets.zip)"
+    },
+    {
+      "t": 5.9,
+      "action": "command",
+      "name": "restartDownload",
+      "params": {
+        "message": 4,
+        "at": 4.4
+      },
+      "hidden": true,
+      "note": "off screen: counter & video back to 4.40 s (reaches exact 5.00 s at t=6.50)"
+    },
+    {
+      "t": 6.32,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 660,
+        "rate": 0.9871465
+      },
+      "hidden": true,
+      "note": "the duck back on screen re-armed in phase"
+    },
+    {
+      "t": 6.36,
+      "action": "command",
+      "name": "deleteSent",
+      "params": {
+        "toMessage": 4,
+        "topOffset": 275
+      },
+      "hidden": true,
+      "note": "V4: fires AFTER scroll arrives at 275 pt so Presets.zip vanishes silently off-screen with zero jump"
+    },
+    {
+      "t": 6.48,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

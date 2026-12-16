@@ -1,0 +1,640 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "emoji": "🧁",
+  "colors": [
+    "#f6a1b8",
+    "#c86dd7"
+  ],
+  "customEmoji": {
+    "t01⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "t02🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "t03🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "t04💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "t05✅": "assets/emoji/check-static.webp",
+    "t06✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "t07⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "t08🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "t09📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "t10✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "t11💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "t12💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "t13❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "t16🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "t17❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "t18🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "t14💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "t15🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "t16🏆": "लक्ष्य",
+    "t03🔑": "पासवर्ड",
+    "t09📚": "पढ़ाई",
+    "t10✈️": "यात्रा"
+  },
+  "storyOrder": [
+    "Sarah",
+    "Roberto",
+    "Halbert"
+  ],
+  "savedMessages": {
+    "pinned": false,
+    "wallpaperPath": "wallpapers/gradient.jpg",
+    "messages": [
+      {
+        "incoming": false,
+        "daysAgo": 400,
+        "time": "11:00 AM",
+        "text": "Q1 OKRs: रीडिज़ाइन लॉन्च करें, दो इंजीनियर हायर करें, चर्न 10% घटाएँ।",
+        "tags": [
+          "t01⭐",
+          "t02🎓",
+          "t04💼",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 396,
+        "time": "11:00 AM",
+        "text": "Wi-Fi राउटर एडमिन लॉगिन: बॉक्स पर लगा स्टिकर देखें।",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 392,
+        "time": "11:00 AM",
+        "text": "पढ़ने की लिस्ट: Deep Work, Atomic Habits, The Pragmatic Programmer।",
+        "tags": [
+          "t09📚",
+          "t01⭐",
+          "t11💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 388,
+        "time": "11:00 AM",
+        "text": "फ़्लाइट BA2491 LHR → KGL, 22 दिसं, 21:35। सीट 14A।",
+        "tags": [
+          "t10✈️",
+          "t07⏰",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 384,
+        "time": "11:00 AM",
+        "text": "बैकअप कोड तिजोरी में दूसरी शेल्फ़ पर हैं।",
+        "tags": [
+          "t03🔑",
+          "t01⭐",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 380,
+        "time": "11:00 AM",
+        "text": "डेंटिस्ट, 12 जन 10:00। इंश्योरेंस कार्ड साथ ले जाना।",
+        "tags": [
+          "t07⏰",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 376,
+        "time": "11:00 AM",
+        "text": "मासिक बजट: किराया 1,450 · राशन 400 · बचत 600।",
+        "tags": [
+          "t12💸",
+          "t04💼",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 372,
+        "time": "11:00 AM",
+        "text": "थीसिस डिफ़ेंस स्लाइड्स, फ़ाइनल वर्ज़न v7।",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t05✅",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 368,
+        "time": "11:00 AM",
+        "text": "कार इंश्योरेंस रिन्यूअल 5 फ़रवरी तक।",
+        "tags": [
+          "t12💸",
+          "t07⏰",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 364,
+        "time": "11:00 AM",
+        "text": "लिस्बन पैकिंग लिस्ट: चार्जर, एडॉप्टर, सनस्क्रीन, हैट।",
+        "tags": [
+          "t10✈️",
+          "t08🛍️",
+          "t07⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 360,
+        "time": "11:00 AM",
+        "text": "होटल बुकिंग रेफ़ 8841-PRG, चेक-इन 15:00 से।",
+        "tags": [
+          "t10✈️",
+          "t03🔑",
+          "t05✅",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 356,
+        "time": "11:00 AM",
+        "text": "लेक्चर नोट्स: थर्मोडायनामिक्स, सप्ताह 3।",
+        "tags": [
+          "t02🎓",
+          "t09📚",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 352,
+        "time": "11:00 AM",
+        "text": "ड्राफ़्ट: प्रिय टीम, एक शानदार साल के लिए आप सभी का धन्यवाद…",
+        "tags": [
+          "t06✍️",
+          "t04💼",
+          "t14💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 348,
+        "time": "11:00 AM",
+        "text": "ब्लॉग आइडियाज़: रिमोट-वर्क रूटीन, एसिंक स्टैंड-अप, डीप-वर्क फ़्राइडेज़।",
+        "tags": [
+          "t06✍️",
+          "t11💡",
+          "t15🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 344,
+        "time": "11:00 AM",
+        "text": "एडमिन पासवर्ड हिंट: पहला पालतू + गली नंबर।",
+        "tags": [
+          "t03🔑",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 340,
+        "time": "11:00 AM",
+        "text": "माँ के लिए गिफ़्ट आइडियाज़: सिल्क स्कार्फ़, बाग़वानी की किताब, स्पा डे।",
+        "tags": [
+          "t08🛍️",
+          "t13❤️",
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 336,
+        "time": "11:00 AM",
+        "text": "निबंध की रूपरेखा: परिचय, तीन तर्क, निष्कर्ष।",
+        "tags": [
+          "t02🎓",
+          "t06✍️",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 332,
+        "time": "11:00 AM",
+        "text": "स्टैंड-अप नोट्स, 12 जन: ब्लॉकर्स हट गए, डेमो गुरुवार को।",
+        "tags": [
+          "t04💼",
+          "t06✍️",
+          "t05✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 328,
+        "time": "11:00 AM",
+        "text": "GitHub रिकवरी की: पासवर्ड मैनेजर में, Work फ़ोल्डर के अंदर।",
+        "tags": [
+          "t03🔑",
+          "t04💼",
+          "t02🎓",
+          "t01⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 324,
+        "time": "11:00 AM",
+        "text": "साप्ताहिक रिव्यू हर शुक्रवार 16:00 बजे।",
+        "tags": [
+          "t07⏰",
+          "t04💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 320,
+        "time": "11:00 AM",
+        "text": "स्ट्रीमिंग शेयर्ड लॉगिन — बदलने से पहले डैन से पूछ लें।",
+        "tags": [
+          "t03🔑",
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 318,
+        "time": "11:00 AM",
+        "text": "बैंक ऐप पिन रिमाइंडर: हमारे मिलने का साल + 7।",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 317,
+        "time": "11:00 AM",
+        "text": "सेमिनार रीडिंग: सोमवार तक अध्याय 4–6।",
+        "tags": [
+          "t02🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 316,
+        "time": "11:00 AM",
+        "text": "ऑफ़िस के दरवाज़े का कोड 1 तारीख़ को बदलता है — मेल देख लेना।",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 315,
+        "time": "11:00 AM",
+        "text": "प्रिंटर एडमिन पेज: यूज़र admin, की के लिए IT विकी देखें।",
+        "tags": [
+          "t03🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "daysAgo": 315,
+        "time": "8:55 AM",
+        "text": "ख़ूबसूरत पहाड़ियों और शानदार गोरिल्लाओं की धरती, जो अफ़्रीका के दिल में एक अविस्मरणीय रोमांच का वादा करती है।",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-square.jpg"
+        },
+        "tags": [
+          "t10✈️"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "7:45 AM",
+        "text": "टेंट, स्लीपिंग बैग, हाइकिंग बूट्स, बैकपैक, पानी की बोतल, ट्रेल मिक्स, फ़र्स्ट एड किट, नक्शा और कंपास, टॉर्च, रेन गियर",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "daysAgo": 280,
+        "time": "11:30 AM",
+        "text": "बस दो चीज़ें: एक नक्शा और एक कंपास। अब तुम बिना रास्ता पूछे कूड़ेदान और लॉन्ड्री बास्केट ढूँढ पाओगे।\n\nप्यार सहित, तुम्हारी पत्नी 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "मॉल से क्या ख़रीदना है?"
+        },
+        "tags": [
+          "t08🛍️",
+          "t18🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "daysAgo": 280,
+        "time": "6:10 PM",
+        "text": "किराने की लिस्ट: दूध, ब्रेड, और वह चीज़ जो मैं दुकान में घुसते ही भूल जाऊँगा।",
+        "tags": [
+          "t08🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "markdown": "Workout plan for this week:\n\n1. **Squat** (Legs, Glutes): 3 sets of 10 reps.\n2. **Bench Press** (Chest, Triceps): 3 sets of 10 reps.\n3. **Bent Over Barbell Row** (Back, Biceps): 3 sets of 10 reps.\n4. **Shoulder Press** (Shoulders): 3 sets of 10 reps.\n5. **Plank** (Core): 3 sets, hold for 30 seconds each.",
+        "tags": [
+          "t16🏆",
+          "t17❗"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "8:25 PM",
+        "text": "ध्यान बढ़ाने और भटकाव से बचने के लिए पानी के नीचे पढ़ाई करें।",
+        "tags": [
+          "t11💡",
+          "t09📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "करोड़पति बनना है। प्लान: लॉटरी जीतना। बैकअप प्लान: अरबपति बनना।",
+        "tags": [
+          "t06✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "time": "9:41:30 PM",
+        "text": "कल एनिवर्सरी है। गिफ़्ट लेना है, सिर्फ़ पौधा नहीं!",
+        "tags": []
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "stories": [
+        {
+          "path": "stories/sarah.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:20 PM",
+          "text": "अभी देख रहा हूँ!"
+        },
+        {
+          "incoming": true,
+          "time": "9:35 PM",
+          "text": "क्या किसी ने लेटेस्ट कीनोट देखा?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:10 PM",
+          "text": "गुड मॉर्निंग! बाद में कॉफ़ी?"
+        },
+        {
+          "incoming": true,
+          "time": "9:30 PM",
+          "text": "उम्मीद है तुम्हारा दिन भी मेरी तरह शानदार बीत रहा होगा।"
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:20 PM",
+          "text": "क्या मैं अपने दोस्त को बुला लूँ?"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "avatarPath": "avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "stories/roberto.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Halbert",
+      "avatarPath": "avatars/halbert.jpg",
+      "lastSeen": "recently",
+      "hidden": true,
+      "stories": [
+        {
+          "path": "stories/halbert.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "colors": [
+        "#fbc2eb",
+        "#a6c1ee"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "colors": [
+        "#d4fc79",
+        "#96e6a1"
+      ],
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "nameColor": 1,
+      "hidden": true
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "colors": [
+        "#c3a6ff",
+        "#7b5cff"
+      ],
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "time": "9:38 PM",
+          "text": "स्पीकर कौन ला रहा है?"
+        },
+        {
+          "from": "Jennie",
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "time": "9:12 PM",
+          "text": "कल लंच?"
+        },
+        {
+          "from": "Mark",
+          "time": "9:14 PM",
+          "text": "मैं तैयार हूँ!"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:16 PM",
+          "text": "मेरा भी यही हाल है"
+        },
+        {
+          "from": "Jessica",
+          "time": "9:20 PM",
+          "text": "ऑफ़िस के आसपास कहीं प्लीज़"
+        },
+        {
+          "from": "Mark",
+          "time": "9:23 PM",
+          "text": "थाई?"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:26 PM",
+          "text": "कल ही थाई खाया था 😅"
+        },
+        {
+          "from": "Ryan",
+          "time": "9:29 PM",
+          "text": "ऑफ़िस के पास कोई अच्छा वीगन रेस्टोरेंट पता है क्या?"
+        }
+      ]
+    }
+  ]
+}

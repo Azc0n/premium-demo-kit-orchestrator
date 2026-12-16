@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "بیا این هفته شام بریم بیرون"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "چه روزی؟"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "رسمی",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "کوتاه",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "قبیله‌ای",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "ذن",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "انجیلی",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "اداری",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "پنج‌شنبه در بند کار و رنجم، اما آدینه به هنگام غروب رها می‌شوم. یا بیایید در اوج آفتاب شنبه با هم نان بشکنیم. که به راستی نوشته شده است: \"دل شاد همچون دارویی شفابخش است.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "پنج‌شنبه نمی‌توانم، پس یا عصر جمعه یا بعدازظهر شنبه",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "پنج‌شنبه نمی‌توانم، پس یا عصر جمعه 🌛 یا بعدازظهر شنبه 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 35,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 55,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "باید می‌گفتم که یکشنبه و دوشنبه هم آزادم – روزهای تعطیلم هستند. کجا می‌خواهی برویم؟",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 5,
+            "length": 7,
+            "old": "میگفتم"
+          },
+          {
+            "type": "replace",
+            "offset": 16,
+            "length": 6,
+            "old": "یکشمبه"
+          },
+          {
+            "type": "replace",
+            "offset": 25,
+            "length": 6,
+            "old": "دوشمبه"
+          },
+          {
+            "type": "replace",
+            "offset": 35,
+            "length": 5,
+            "old": "ازادم"
+          },
+          {
+            "type": "replace",
+            "offset": 50,
+            "length": 6,
+            "old": "تاتیلم"
+          },
+          {
+            "type": "replace",
+            "offset": 64,
+            "length": 3,
+            "old": "کوجا"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

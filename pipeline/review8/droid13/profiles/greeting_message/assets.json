@@ -1,0 +1,17 @@
+{
+  "packs": {},
+  "individual": [
+    "assets/hi-dino.tgs",
+    "assets/review8/cake.tgs"
+  ],
+  "tgs": {
+    "assets/hi-dino.tgs": {
+      "sha256": "15da76729418300a5bf990a4366e0a604735423ce74f07b2f6a70e752fc3e69a",
+      "source": "tgs/Crocosaurus/005.tgs"
+    },
+    "assets/review8/cake.tgs": {
+      "sha256": "14cff249a81f7b4335575221ffd8cd9b84d20cddd06fadcb8f252303b5de1402",
+      "source": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/87 🍰 Shortcake (@lebedevanastas)/🍰 static.tgs"
+    }
+  }
+}

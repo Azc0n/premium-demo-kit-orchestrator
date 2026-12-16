@@ -1,0 +1,89 @@
+{
+  "appLanguage": "hi",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "businessIntroFooter": false,
+  "datePillToday": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "port",
+    "phone": "441234567890",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Teleport Travel 🚀",
+      "username": "teleporttravel",
+      "avatarPath": "assets/avatar-teleport.jpg",
+      "contact": false,
+      "isOnline": true,
+      "premium": true,
+      "outgoingRead": true,
+      "businessIntro": {
+        "title": "Teleport Travel में आपका स्वागत है",
+        "text": "अंतरिक्ष यात्रा के अग्रणी",
+        "stickerPath": "assets/astronaut.tgs",
+        "emoji": "🧑‍🚀"
+      },
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-space-ios.jpg"
+      },
+      "messages": []
+    }
+  ],
+  "dialogOrder": [],
+  "businessLinks": [
+    {
+      "title": "सुरक्षा",
+      "slug": "ZLsoBO93622",
+      "message": "मंगल की यात्रा के दौरान Teleport Travel यात्रियों की सुरक्षा कैसे सुनिश्चित करता है?",
+      "clicks": 0
+    },
+    {
+      "slug": "ZLsoBO93623",
+      "message": "उड़ान से पहले मुझे किस ट्रेनिंग की ज़रूरत होगी?",
+      "clicks": 293
+    }
+  ],
+  "businessLinksDemo": {
+    "newLinkSlug": "HFyrJH87434",
+    "resolve": {
+      "HFyrJH87434": {
+        "peer": "Teleport Travel 🚀",
+        "message": "नमस्ते! क्या मंगल की अगली फ़्लाइट के लिए सीटें उपलब्ध हैं, और क्या आप किराए की जानकारी दे सकते हैं?"
+      }
+    },
+    "website": {
+      "url": "https://teleport.to.mars/",
+      "htmlPath": "website/teleport.html",
+      "close": {
+        "duration": 500,
+        "curve": [
+          0.4,
+          0.0,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    "phoneLink": true
+  },
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,281 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "loopStickers": false,
+  "folders": [
+    {
+      "title": "家人",
+      "chats": [
+        "Mom",
+        "Little Sister",
+        "Cousin Mary",
+        "Dad",
+        "Uncle Scrooge"
+      ]
+    },
+    {
+      "title": "工作",
+      "chats": [
+        "Shopping Assistant"
+      ]
+    },
+    {
+      "title": "游戏",
+      "chats": [
+        "Donald"
+      ]
+    },
+    {
+      "title": "新闻",
+      "chats": [
+        "Bird News"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Pizza",
+      "avatarPath": "assets/pizza.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:45 PM",
+          "text": "您的订单即将送达！🍕"
+        }
+      ]
+    },
+    {
+      "firstName": "Mr.Sticky",
+      "avatarPath": "assets/mr-sticky.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-1.tgs",
+            "emoji": "😄"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Shopping Assistant",
+      "avatarPath": "assets/shopping-assistant.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:30 PM",
+          "text": "好的，商场见。"
+        }
+      ]
+    },
+    {
+      "firstName": "Mom",
+      "avatarPath": "assets/mom.jpg",
+      "isOnline": true,
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:29 PM",
+          "text": "别忘了带饭盒 😋"
+        }
+      ]
+    },
+    {
+      "firstName": "Charlie",
+      "avatarPath": "assets/charlie.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "12:30 PM",
+          "text": "不用了，我知道个更好的地方。"
+        }
+      ]
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Fleming",
+      "avatarPath": "assets/martin-fleming.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:00 AM",
+          "text": "你到底得吃多少只虾啊？"
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "lastName": "Pond",
+      "avatarPath": "assets/james-pond.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:45 AM",
+          "text": "",
+          "media": {
+            "type": "photo",
+            "path": "assets/photo.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Canard",
+      "lastName": "McDuck",
+      "avatarPath": "assets/canard-mcduck.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:20 AM",
+          "text": "快如闪电，就像 Telegram 一样！"
+        }
+      ]
+    },
+    {
+      "firstName": "Donald",
+      "avatarPath": "assets/donald.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:19 AM",
+          "text": "嘎。"
+        }
+      ]
+    },
+    {
+      "firstName": "Little Sister",
+      "avatarPath": "assets/little-sister.jpg",
+      "isOnline": true,
+      "premium": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:15 AM",
+          "text": "耶，你太棒了！"
+        }
+      ]
+    },
+    {
+      "firstName": "Cousin Mary",
+      "avatarPath": "assets/cousin-mary.jpg",
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:05 AM",
+          "text": "我昨天看到一只浣熊",
+          "media": {
+            "type": "photo",
+            "path": "assets/raccoon.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Dad",
+      "avatarPath": "assets/dad.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "8:40 AM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/sticker-2.tgs",
+            "emoji": "🤔"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Uncle Scrooge",
+      "avatarPath": "assets/uncle-scrooge.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "7:00 AM",
+          "text": "你见过我的幸运币吗？"
+        }
+      ]
+    },
+    {
+      "firstName": "Duck Tales",
+      "avatarPath": "assets/duck-tales.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "6:00 PM",
+          "text": "今晚更新新一集！",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Bird News",
+      "avatarPath": "assets/bird-news.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "5:00 PM",
+          "text": "快讯：瓜子大促",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Blackwing",
+      "avatarPath": "assets/blackwing.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "4:00 PM",
+          "text": "我即黑夜。",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Rubber Duckman",
+      "avatarPath": "assets/rubber-duckman.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "3:00 PM",
+          "text": "吱",
+          "weekday": "Tue"
+        }
+      ]
+    },
+    {
+      "firstName": "Platypus",
+      "avatarPath": "assets/platypus.jpg",
+      "archived": true,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "2:00 PM",
+          "text": "我是佩里。",
+          "weekday": "Tue"
+        }
+      ]
+    }
+  ]
+}

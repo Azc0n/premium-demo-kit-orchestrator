@@ -1,0 +1,241 @@
+{
+  "_comment": "last_seen (Android) — PromoDemo profile draft, English. Schema: tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/PromoDemoProfile.java (+ seeder keys performanceClass, liquidGlass, startTab, clock). Paths relative to this file (device-setup.sh pushes the folder: copy assets/ and the reaction TGS next to it, un-gzipped). Everything the schema cannot express yet is in _needs; text placeholders marked [needs media] stand where the seeded media goes.",
+  "_needs": [
+    {
+      "key": "contacts[].lastSeen",
+      "value": "recentlyHidden",
+      "seeds": "TL_userStatusRecently.by_me = true (flag 0) — the 'when?' pill condition (ProfileActivity.java:11722); with me.premium false in segment B no gate is needed (else 1 line there)",
+      "estimate": "~10 lines + 1"
+    },
+    {
+      "key": "contacts[].revealLastSeen",
+      "value": "9:41",
+      "seeds": "the demo action behind the pill (ProfileActivity.java:11749): status → TL_userStatusOffline(expires = today 9:41), ThanosEffect over onlineTextView, per-glyph roll-in of 'last seen at 9:41' (Android's string)",
+      "estimate": "~90 lines"
+    },
+    {
+      "key": "me.emojiStatus / contacts[].emojiStatus",
+      "value": "customEmoji name",
+      "seeds": "TL_emojiStatus(document_id) with an animated TGS custom emoji staged un-gzipped + TL_photoPathSize thumb",
+      "estimate": "~40 lines"
+    },
+    {
+      "key": "contacts[].bio",
+      "value": "25 y.o. photographer from Rome",
+      "seeds": "TL_userFull{about} via MessagesStorage.updateUserInfo + putUserFull",
+      "estimate": "~30 lines"
+    },
+    {
+      "key": "privacy",
+      "value": {
+        "lastSeen": "everybody",
+        "phoneNumber": "nobody",
+        "profilePhoto": "everybody",
+        "bio": "everybody",
+        "hideReadTime": false,
+        "accountTtlDays": 180,
+        "blockedCount": 9,
+        "devices": 4,
+        "twoStep": false
+      },
+      "seeds": "PromoDemoLastSeen.respond in PromoDemo.handleRequest: account.getPrivacy per key → TL_account.privacyRules, getGlobalPrivacySettings, getAccountTTL, messages.getDefaultHistoryTTL, contacts.getBlocked (blockedSlice count 9), account.getAuthorizations (4), account.getPassword (has_password false)",
+      "estimate": "~130 lines incl. the read date below"
+    },
+    {
+      "key": "contacts[].messages[].readTime",
+      "value": "9:30:20",
+      "seeds": "messages.getOutboxReadDate → TL_outboxReadDate(date) answered by the stub (MessagePrivateSeenView.java:156)",
+      "estimate": "included above"
+    },
+    {
+      "key": "reactions",
+      "value": [
+        {
+          "emoji": "👍",
+          "pack": "reactions/👍 Thumbs Up (@krosspodnos)"
+        }
+      ],
+      "seeds": "TL_availableReaction list (static_icon webp thumb, appear/select/activate/effect/center TGS staged un-gzipped) written with MediaDataController.putReactionsToCache before loadReactions(cache=true)",
+      "estimate": "~150 lines"
+    },
+    {
+      "key": "messages[].media",
+      "value": {
+        "type": "sticker | webpage",
+        "path": "assets/wave-hand.tgs",
+        "emoji": "👋",
+        "url": "…",
+        "title": "LectureNotes.pdf",
+        "description": "7.6 MB",
+        "imagePath": "assets/lecture-notes-thumb.jpg"
+      },
+      "seeds": "TL_messageMediaDocument + TL_document (un-gzipped TGS, TL_photoPathSize thumb, attributeSticker) / TL_messageMediaWebPage + TL_webPage with a photo",
+      "estimate": "~185 + ~70 lines"
+    },
+    {
+      "key": "chat.usefulHeight",
+      "value": 1900,
+      "seeds": "ChatActivity.promoDemoKeyboardSpace + drawListImplClipped outside the quote clip's isActive() gate",
+      "estimate": "~15 lines"
+    },
+    {
+      "key": "autopilot targets",
+      "value": [
+        "profile.statusBadge",
+        "popup.outside",
+        "scroll to a row (landRowAtY)"
+      ],
+      "seeds": "PromoDemoTargets additions; settings.row / profile.action / chat.message / contextMenu.item / reactions.item already exist; fix PromoDemoScript.open('settings') waiting for a ProfileActivity; open profile params.expandPhoto",
+      "estimate": "~50 lines"
+    },
+    {
+      "key": "effects statusDust / statusRollIn",
+      "value": "PromoDemoEffects registry",
+      "seeds": "ThanosEffect over onlineTextView with Δt ÷ timeScale + per-glyph roll-in of the app's own status string",
+      "estimate": "included in revealLastSeen"
+    }
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "_comment": "device clock and frozen status-bar time (10:30, Android convention); device-setup.sh reads only date/time (no hourFormat key). Skeptic: 24-hour gives '09:41', 12-hour '9:41 AM' (plan §5, decision 10); 24-hour needs `adb shell settings put system time_12_24 24`.",
+    "date": "2026-10-27",
+    "time": "10:30"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "startTab": "settings",
+  "chat": {
+    "usefulHeight": 1900
+  },
+  "me": {
+    "firstName": "Stealth",
+    "lastName": "Duck",
+    "phone": "888 0600 6659",
+    "avatarPath": "assets/stealth-duck.jpg",
+    "_avatarPath_fallback": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/me.jpg",
+    "premium": true,
+    "emojiStatus": "duck-graduate"
+  },
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs",
+    "owl-book": "assets/owl-book.tgs",
+    "_fallback_duck-graduate": "../../../tmessages-beta-private/Tools/promo-demo/quote/emoji/pepe-heart.webp",
+    "_fallback_owl-book": "../../../tmessages-beta-private/Tools/promo-demo/quote/emoji/dog.webp",
+    "_fallback_duck-graduate_animated": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-257.tgs",
+    "_fallback_owl-book_animated": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs"
+  },
+  "privacy": {
+    "lastSeen": "everybody",
+    "phoneNumber": "nobody",
+    "profilePhoto": "everybody",
+    "bio": "everybody",
+    "hideReadTime": false,
+    "accountTtlDays": 180,
+    "blockedCount": 9,
+    "devices": 4,
+    "twoStep": false
+  },
+  "reactions": [
+    {
+      "emoji": "👍",
+      "pack": "reactions/👍 Thumbs Up (@krosspodnos)"
+    },
+    {
+      "emoji": "👎",
+      "pack": "reactions/👎 Thumbs Down (@krosspodnos)"
+    },
+    {
+      "emoji": "❤",
+      "pack": "reactions/❤️ Red Heart (@DolkaSan)"
+    },
+    {
+      "emoji": "🌭",
+      "pack": "reactions/🌭 Hot Dog (@Aleks_Shy)"
+    },
+    {
+      "emoji": "🐳",
+      "pack": "reactions/🐳 Whale (@DolkaSan)"
+    },
+    {
+      "emoji": "💩",
+      "pack": "reactions/💩 Pile of Poo (@BoggartOwl)"
+    },
+    {
+      "emoji": "🤯",
+      "pack": "reactions/🤯 Exploding Head (@DolkaSan)"
+    }
+  ],
+  "_reactions_source": "pipeline/clips/last_seen/reactions/<folder>/ (staged by the skeptic: TGS + WebP only); the seeder must gunzip the TGS when it stages them",
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "_avatarPath_fallback": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/penelope.jpg",
+      "emojiStatus": "owl-book",
+      "bio": "25 y.o. photographer from Rome",
+      "lastSeen": "recentlyHidden",
+      "revealLastSeen": "9:41",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:28",
+          "read": true,
+          "text": "[needs media] 👋 sticker",
+          "media": {
+            "type": "sticker",
+            "path": "assets/wave-hand.tgs",
+            "emoji": "👋",
+            "_fallback": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:30",
+          "read": true,
+          "text": "Need our lecture notes?",
+          "readTime": "9:30:20"
+        },
+        {
+          "incoming": true,
+          "time": "9:31",
+          "read": true,
+          "text": "[needs media] YEP sticker",
+          "media": {
+            "type": "sticker",
+            "path": "assets/yep-puppy.tgs",
+            "emoji": "👍",
+            "_fallback": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-230.tgs"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:32",
+          "read": true,
+          "text": "Here you go harvard.edu/cs50/lecture-notes-2024",
+          "readTime": "9:32:30",
+          "media": {
+            "type": "webpage",
+            "url": "https://harvard.edu/cs50/lecture-notes-2024",
+            "displayUrl": "harvard.edu/cs50/lecture-notes-2024",
+            "siteName": "Harvard CS50",
+            "title": "LectureNotes.pdf",
+            "description": "7.6 MB",
+            "imagePath": "assets/lecture-notes-thumb.jpg"
+          }
+        }
+      ]
+    }
+  ],
+  "script": "script.json",
+  "_script": "Skeptic: the generic PromoDemoScript runner replaces the autopilot.scenarios draft (its list.row: targets do not exist; a press on the bubble would select the message). One profile per segment: profile.android.A.json (premium true) → script.A.json, profile.android.B.json (premium false: the 'when?' pill shows natively, no gate) → script.B.json."
+}

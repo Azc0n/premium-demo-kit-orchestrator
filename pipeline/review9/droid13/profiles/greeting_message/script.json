@@ -1,0 +1,150 @@
+{
+  "feature": "greeting_message",
+  "region": "top",
+  "duration": 4.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Sweet Bakery"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "autoConfirm": 0,
+  "stableMaxPixels": 60000,
+  "loop": {
+    "kind": "in-app reset",
+    "note": "clearChat at f239 deletes both messages locally (the app's removal fade; the greeting card's fade-and-scale back in) and rotates the wallpaper gradient one position back (300 ms). The dino sticker is driven per 60 fps content tick: beats[0] (19 frames before t0, TGS 154) makes clip frame 0 = TGS 0; beats[9] (f180, the card hidden, TGS 84) makes clip frame 269 = TGS 0 again, so frame 269 shows the phase of frame 0; logGeometry at t0 and the end logs the card and the driven sticker frame (0 / 0)."
+  },
+  "beats": [
+    {
+      "t": -0.3167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 154
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "composer.input"
+    },
+    {
+      "t": 0.551,
+      "action": "type",
+      "text": "Good morning!",
+      "rollIn": false,
+      "stagger": 0.032,
+      "params": {
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 0.967,
+      "action": "wait"
+    },
+    {
+      "t": 1.5,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 1.983,
+      "action": "command",
+      "name": "injectMessage",
+      "target": "chat",
+      "params": {
+        "from": "Sweet Bakery",
+        "text": "Welcome to **Sweet Bakery**! 🍰\nWhat can we bake for you?"
+      }
+    },
+    {
+      "t": 2.517,
+      "action": "wait"
+    },
+    {
+      "t": 2.65,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "result"
+      }
+    },
+    {
+      "t": 3.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 84
+      }
+    },
+    {
+      "t": 3.983,
+      "action": "command",
+      "name": "splitClearChat",
+      "target": "chat",
+      "params": {
+        "duration": 0.233,
+        "rotateBack": true,
+        "fast": true
+      }
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 4.5,
+      "action": "end"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "slideApartReset",
+      "frames": "241-253",
+      "handling": "the app's own delete fade + card fade-and-scale (decision D4: in-app; the sideways slide is not reproduced; splitClearChat would reproduce it — not requested for this clip)"
+    },
+    {
+      "name": "cardShrinkOnSend",
+      "frames": "91-101",
+      "handling": "native on Android (the empty view's alpha + scale)"
+    }
+  ],
+  "translation": {
+    "textTargets": [
+      "start.peer",
+      "beats[3].text",
+      "beats[6].params.from",
+      "beats[6].params.text"
+    ],
+    "rule": "Keep the two short lines and bold bakery name. Leave the greeting input and sticker timing unchanged."
+  },
+  "listClipBottom": 550,
+  "insertAnimation": {
+    "duration": 433,
+    "curve": [
+      0.35,
+      0.0,
+      0.05,
+      0.9
+    ]
+  },
+  "greetingStickerDp": 144,
+  "frames": 270
+}

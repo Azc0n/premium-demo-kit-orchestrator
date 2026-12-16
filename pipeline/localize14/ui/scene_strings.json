@@ -1,0 +1,366 @@
+{
+  "advanced_chat_management": {
+    "android": {
+      "kk": {
+        "chat": {
+          "News": "Хабар"
+        }
+      }
+    }
+  },
+  "business_bots": {
+    "android": {
+      "kk": {
+        "chat": {
+          "Hi, I need a flower bouquet for my girlfriend Ariel.\n\nI guess she likes water lilies, kelp and corals [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)": "Сәлем, сүйіктім Ариэльге гүл шоғы керек.\n\nОған тұңғиық, балдыр мен маржандар ұнайтын сияқты [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      }
+    },
+    "ios": {
+      "kk": {
+        "chat": {
+          "Hi, I need a flower bouquet for my girlfriend Ariel.\n\nI guess she likes water lilies, kelp and corals [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)": "Сәлем, сүйіктім Ариэльге гүл шоғы керек.\n\nОған тұңғиық, балдыр мен маржандар ұнайтын сияқты [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      }
+    }
+  },
+  "effects": {
+    "android": {
+      "be": {
+        "chat": {
+          "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.": "З днём нараджэння! Шчасця і радасці на ўвесь год!"
+        },
+        "labels": {
+          "AIRewriteWithAI": "Перафразаваць з AI"
+        }
+      },
+      "fa": {
+        "chat": {
+          "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.": "تولدت مبارک! روز و سالی پر از شادی داشته باشی."
+        },
+        "labels": {
+          "AIRewriteWithAI": "بازنویسی با هوش مصنوعی"
+        }
+      },
+      "ko": {
+        "chat": {
+          "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.": "생일 축하해! 오늘 하루 행복으로 가득하고, 올 한 해 기쁨만 넘치길 바랄게.",
+          "Thank you so much! I appreciate your kind wishes and look forward to a joyful year ahead.": "정말 고마워! 따뜻한 축하 덕분에 행복한 한 해가 될 것 같아."
+        },
+        "labels": {
+          "AIRewriteWithAI": "AI로 다시 쓰기"
+        }
+      },
+      "pl": {
+        "labels": {
+          "AIRewriteWithAI": "Przepisz z AI"
+        }
+      },
+      "tr": {
+        "labels": {
+          "AIRewriteWithAI": "Yapay Zeka ile yeniden yaz"
+        }
+      }
+    }
+  },
+  "folder_tags": {
+    "android": {
+      "be": {
+        "chat": {
+          "Claim": "Скаргі",
+          "Nice, got it.": "Выдатна, атрымала."
+        }
+      },
+      "he": {
+        "chat": {
+          "Claim": "תלונות"
+        }
+      },
+      "ms": {
+        "chat": {
+          "Feedback": "Ulasan"
+        }
+      }
+    },
+    "ios": {
+      "be": {
+        "chat": {
+          "Claim": "Скаргі",
+          "Nice, got it.": "Выдатна, атрымала."
+        }
+      },
+      "he": {
+        "chat": {
+          "Claim": "תלונות"
+        }
+      },
+      "ms": {
+        "chat": {
+          "Feedback": "Ulasan"
+        }
+      }
+    }
+  },
+  "gifts": {
+    "android": {
+      "be": {
+        "labels": {
+          "OK": "Добра"
+        }
+      }
+    }
+  },
+  "message_privacy": {
+    "ios": {
+      "ar": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "الرسائل إلى %@ متاحة لمشتركي المميز فقط.",
+          "Chat.PaidMessage.Confirm.Single.Text": "رسوم مراسلة **%1$@** هي **%2$@** لكل رسالة واردة. هل ترغب في دفع **%3$@** لإرسال %4$@؟",
+          "Notification.PaidMessageYou": "قمت بدفع %1$@ لإرسال رسالة",
+          "Notification.PaidMessageYouMany": "قمت بدفع %1$@ لإرسال %2$@"
+        }
+      },
+      "be": {
+        "chat": {
+          "Hi! I just wanted to say that I love your channel!": "Прывітанне! Проста хачу сказаць, што вельмі люблю твой канал!"
+        },
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Пісаць у гэты чат можна толькі з Premium.",
+          "Chat.PaidMessage.Confirm.PayForMessage_1": "Заплаціць",
+          "Chat.PaidMessage.Confirm.PayForMessage_3_10": "Заплаціць",
+          "Chat.PaidMessage.Confirm.PayForMessage_any": "Заплаціць",
+          "Chat.PaidMessage.Confirm.PayForMessage_many": "Заплаціць",
+          "Privacy.Messages.MessagePriceInfo": "Вы атрымаеце %1$@% ад выбранай платы (%2$@) за кожнае ўваходнае паведамленне."
+        }
+      },
+      "de": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Abonniere **Premium**,\num **%@** anzuschreiben.",
+          "Chat.MessagingRestrictedPlaceholder": "Nur Premium-Nutzer können hier schreiben.",
+          "Privacy.Messages.MessagePriceInfo": "Du erhältst %1$@% der Gebühr (%2$@) pro eingehender Nachricht."
+        }
+      },
+      "he": {
+        "chat": {
+          "I'm from Italy, I hope you come make a video here soon": "אני מאיטליה, מקווה שבקרוב תבואי לצלם כאן סרטון",
+          "This summer, I promise!": "בקיץ הקרוב, מבטיחה!"
+        },
+        "labels": {
+          "StarsBalance.YourBalance": "היתרה שלך היא %@"
+        }
+      },
+      "uz": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Bu chatga faqat Premium bilan yozish mumkin."
+        }
+      }
+    }
+  },
+  "more_upload": {
+    "android": {
+      "ko": {
+        "chat": {
+          "Here’s 4 GB of editing presets,\nshould make things easier\nfor your next video [🎉](tg://emoji?name=party)": "편집 프리셋 4GB 보내줄게,\n다음 영상 작업할 때\n훨씬 편할 거야 [🎉](tg://emoji?name=party)"
+        }
+      }
+    },
+    "ios": {
+      "ko": {
+        "chat": {
+          "Here’s 4 GB of editing presets,\nshould make things easier\nfor your next video [🎉](tg://emoji?name=party)": "편집 프리셋 4GB 보내줄게,\n다음 영상 작업할 때\n훨씬 편할 거야 [🎉](tg://emoji?name=party)"
+        }
+      }
+    }
+  },
+  "quick_replies": {
+    "android": {
+      "de": {
+        "labels": {
+          "BusinessRepliesMore_few": "+%d weitere",
+          "BusinessRepliesMore_many": "+%d weitere",
+          "BusinessRepliesMore_other": "+%d weitere",
+          "BusinessRepliesMore_two": "+%d weitere",
+          "BusinessRepliesMore_zero": "+%d weitere"
+        }
+      }
+    }
+  },
+  "rich_formatting": {
+    "android": {
+      "ar": {
+        "places": {
+          "Burj Khalifa": "برج خليفة",
+          "Dubai Mall": "دبي مول",
+          "Dubai Marina": "دبي مارينا",
+          "Ferrari World": "عالم فيراري",
+          "Louvre Abu Dhabi": "اللوفر أبوظبي"
+        }
+      }
+    },
+    "ios": {
+      "ar": {
+        "places": {
+          "Burj Khalifa": "برج خليفة",
+          "Dubai Mall": "دبي مول",
+          "Dubai Marina": "دبي مارينا",
+          "Ferrari World": "عالم فيراري",
+          "Louvre Abu Dhabi": "اللوفر أبوظبي"
+        }
+      },
+      "be": {
+        "labels": {
+          "RichText.PlaceholderQuoteAuthor": "Дадаць аўтара"
+        },
+        "places": {
+          "Бурдж-Халіфа": "Бурдж‑Халіфа",
+          "Бурдж-Халіфу": "Бурдж‑Халіфу"
+        }
+      },
+      "fa": {
+        "labels": {
+          "RichText.PlaceholderQuoteAuthor": "افزودن نویسنده",
+          "RichText.PlaceholderCaption": "افزودن توضیحات"
+        },
+        "places": {
+          "Burj Khalifa": "برج خلیفه",
+          "Dubai Mall": "دبی مال",
+          "Dubai Marina": "مارینای دبی",
+          "Louvre Abu Dhabi": "لوور ابوظبی",
+          "Ferrari World": "دنیای فراری"
+        }
+      },
+      "uk": {
+        "places": {
+          "на **Burj Khalifa**": "на **Бурдж‑Халіфу**",
+          "Burj Khalifa": "Бурдж‑Халіфа",
+          "Dubai Mall": "Дубай Молл",
+          "Dubai Marina": "Дубай Марина",
+          "Louvre Abu Dhabi": "Лувр Абу-Дабі",
+          "Стає прохолодніше": "Прохолодно",
+          "Рекомендація": "Порада"
+        }
+      },
+      "nl": {
+        "places": {
+          "Binnenattracties": "Attracties binnen"
+        }
+      },
+      "ru": {
+        "places": {
+          "на **Burj Khalifa**": "на **Бурдж‑Халифу**",
+          "Burj Khalifa": "Бурдж‑Халифа",
+          "Dubai Mall": "Дубай Молл",
+          "Dubai Marina": "Дубай Марина",
+          "Louvre Abu Dhabi": "Лувр Абу-Даби"
+        }
+      },
+      "kk": {
+        "places": {
+          "Burj Khalifa": "Бурдж‑Халифа",
+          "Dubai Mall": "Дубай Молл",
+          "Dubai Marina": "Дубай Марина",
+          "Louvre Abu Dhabi": "Абу-Даби Лувры"
+        }
+      },
+      "ko": {
+        "places": {
+          "Burj Khalifa": "부르즈 할리파",
+          "Dubai Mall": "두바이 몰",
+          "Dubai Marina": "두바이 마리나",
+          "Louvre Abu Dhabi": "루브르 아부다비",
+          "Ferrari World": "페라리 월드"
+        }
+      },
+      "fr": {
+        "places": {
+          "Novembre–Mars": "Novembre–mars"
+        }
+      },
+      "es": {
+        "places": {
+          "Noviembre–Marzo": "Noviembre–marzo"
+        }
+      },
+      "it": {
+        "places": {
+          "Novembre–Marzo": "Novembre–marzo"
+        }
+      },
+      "pt-br": {
+        "places": {
+          "Novembro–Março": "Novembro–março"
+        }
+      }
+    }
+  },
+  "wallpapers": {
+    "ios": {
+      "de": {
+        "labels": {
+          "Wallpaper.ApplyForBoth": "Für mich und %@ anwenden"
+        }
+      },
+      "ko": {
+        "labels": {
+          "WallpaperPreview.NotAppliedInfo": "%@님도 이 배경화면을 적용할 수 있게 됩니다"
+        }
+      }
+    }
+  },
+  "todo": {
+    "android": {
+      "be": {
+        "chat": {
+          "John's Surprise Party": "Сюрпрыз для Джона"
+        }
+      },
+      "kk": {
+        "chat": {
+          "John's Surprise Party": "Джонға тосынсый"
+        }
+      },
+      "pl": {
+        "chat": {
+          "John's Surprise Party": "Niespodzianka dla Johna"
+        }
+      },
+      "ru": {
+        "chat": {
+          "John's Surprise Party": "Сюрприз для Джона"
+        }
+      },
+      "uk": {
+        "chat": {
+          "John's Surprise Party": "Сюрприз для Джона"
+        }
+      }
+    },
+    "ios": {
+      "be": {
+        "chat": {
+          "John's Surprise Party": "Сюрпрыз для Джона"
+        }
+      },
+      "kk": {
+        "chat": {
+          "John's Surprise Party": "Джонға тосынсый"
+        }
+      },
+      "pl": {
+        "chat": {
+          "John's Surprise Party": "Niespodzianka dla Johna"
+        }
+      },
+      "ru": {
+        "chat": {
+          "John's Surprise Party": "Сюрприз для Джона"
+        }
+      },
+      "uk": {
+        "chat": {
+          "John's Surprise Party": "Сюрприз для Джона"
+        }
+      }
+    }
+  }
+}

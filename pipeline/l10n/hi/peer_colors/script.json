@@ -1,0 +1,246 @@
+{
+  "feature": "peer_colors",
+  "region": "top",
+  "window_pt": [
+    402,
+    603
+  ],
+  "duration": 7.0,
+  "androidDuration": 7.0,
+  "theme": "light",
+  "language": "hi",
+  "start": {
+    "screen": "chat",
+    "peer": "Dragon Tales",
+    "layout": "composer on the crop line (usefulHeight 603 pt), scrolled to the bottom; 5 bubbles + Today pill visible",
+    "subject": "Sarah Fox: name colour 1 (orange) + boar pattern; profile colour blue (first profile swatch) + whale pattern"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returnTo": "start",
+    "how": "at 6.33 s, while the profile covers the chat, hidden commands reset Sarah's name colour/pattern and profile colour/pattern to the start values and remove the studio overlay without animation; the pop (6.50-6.97) then reveals the untouched chat; frames 6.97-7.00 are static and equal to frame 0",
+    "animatedAcrossSeam": "custom emoji 🦊 (Sarah), 🦉 (Diana) and the 🤩 reaction icon loop: freeze them on the seam frame (finish.py compares the first frame with the picture at start + duration) or seed non-animated stand-ins"
+  },
+  "_timing": "t = clip seconds (storyboard frame / 60); the Android storyboard matches frame for frame. Schema: pipeline/docs/script-schema.md (finger beats carry 'target', commands carry 'name' + 'params'). Taps on app controls land 0.08 s before the storyboard onset (touch-up = the app's reaction); the studio cards apply a pick on touch-down, so swatch beats sit on the onset. Targets marked NEW in 'note' do not exist yet on either platform (plan.md §2).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      },
+      "note": "log the chat geometry; must equal the value logged at 6.98"
+    },
+    {
+      "t": 0.42,
+      "action": "tap",
+      "target": "chat.message[1]",
+      "params": {
+        "press": 0.09
+      },
+      "note": "Sarah's bubble (2nd newest; chat.message:<x> is a text prefix in the schema). The demo catches the touch (NEW): never delivered to the cell (iOS: quote scrolls / preview opens the URL / custom emoji tooltip; Android: message menu). Touch-up 0.50 = ring T"
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "studioIn",
+      "params": {
+        "duration": 0.43,
+        "bubbleScale": 1.35,
+        "card": "nameColors",
+        "overshoot": true
+      },
+      "note": "demo overlay: chat blurs, bubble + avatar scale up to the upper-middle, white 3x7 card pops in at the bottom (tiny at 0.60, settled 0.93), orange ringed; NEW command"
+    },
+    {
+      "t": 0.97,
+      "action": "tap",
+      "target": "nameColors.swatch:r1c5",
+      "params": {
+        "nameColorId": 2,
+        "pattern": "pattern-pumpkin",
+        "crossfade": 0.15
+      },
+      "note": "violet; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 1.37,
+      "action": "tap",
+      "target": "nameColors.swatch:r2c2",
+      "params": {
+        "nameColorId": 10,
+        "pattern": "pattern-croc",
+        "crossfade": 0.15
+      },
+      "note": "green two-tone (striped bar); NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 1.73,
+      "action": "tap",
+      "target": "nameColors.swatch:r2c4",
+      "params": {
+        "nameColorId": 7,
+        "pattern": "pattern-heart",
+        "crossfade": 0.15
+      },
+      "note": "red two-tone; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 2.03,
+      "action": "tap",
+      "target": "nameColors.swatch:r2c6",
+      "params": {
+        "nameColorId": 11,
+        "pattern": "pattern-coffee",
+        "crossfade": 0.15
+      },
+      "note": "cyan two-tone; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 2.47,
+      "action": "tap",
+      "target": "nameColors.swatch:r3c1",
+      "params": {
+        "nameColorId": 14,
+        "pattern": "pattern-ghost",
+        "crossfade": 0.15
+      },
+      "note": "three-tone blue/red (white centre); NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 2.83,
+      "action": "tap",
+      "target": "nameColors.swatch:r3c5",
+      "params": {
+        "nameColorId": 18,
+        "pattern": "pattern-cat",
+        "crossfade": 0.15
+      },
+      "note": "three-tone orange/violet; ids by hue order, verify against the palette dump; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 3.42,
+      "action": "tap",
+      "target": "chat.avatar:Sarah",
+      "params": {
+        "press": 0.09
+      },
+      "note": "NEW target: the avatar next to the zoomed bubble inside the studio (iOS list header node copy; Android avatarImage); touch-up 3.50 = ring T"
+    },
+    {
+      "t": 3.5,
+      "action": "command",
+      "name": "openProfile",
+      "params": {
+        "name": "Sarah",
+        "push": 0.5,
+        "cardAt": 0.2,
+        "cardIn": 0.2,
+        "card": "profileColors"
+      },
+      "note": "real push of Sarah Fox's profile; the frosted 2x8 card is a child of the profile (slides with it), absent until 3.68, full at 3.90, blue ringed; NEW command"
+    },
+    {
+      "t": 4.0,
+      "action": "tap",
+      "target": "profileColors.swatch:r1c2",
+      "params": {
+        "pattern": "profile-palette"
+      },
+      "note": "green header; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 4.42,
+      "action": "tap",
+      "target": "profileColors.swatch:r1c3",
+      "params": {
+        "pattern": "profile-cap"
+      },
+      "note": "orange; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 4.83,
+      "action": "tap",
+      "target": "profileColors.swatch:r1c4",
+      "params": {
+        "pattern": "profile-star"
+      },
+      "note": "red; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 5.25,
+      "action": "tap",
+      "target": "profileColors.swatch:r2c5",
+      "params": {
+        "pattern": "profile-bat"
+      },
+      "note": "violet two-tone; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 5.67,
+      "action": "tap",
+      "target": "profileColors.swatch:r2c6",
+      "params": {
+        "pattern": "profile-koala"
+      },
+      "note": "cyan two-tone; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 6.07,
+      "action": "tap",
+      "target": "profileColors.swatch:r2c7",
+      "params": {
+        "pattern": "profile-balloon"
+      },
+      "note": "pink two-tone; NEW target family, pick applied on touch-down"
+    },
+    {
+      "t": 6.33,
+      "action": "command",
+      "name": "resetPeer",
+      "params": {
+        "name": "Sarah",
+        "nameColorId": 1,
+        "pattern": "pattern-boar",
+        "profileSwatch": "r1c1",
+        "profilePattern": "profile-whale"
+      },
+      "note": "hidden under the profile; NEW command"
+    },
+    {
+      "t": 6.33,
+      "action": "command",
+      "name": "studioOut",
+      "params": {
+        "animated": false
+      },
+      "note": "hidden under the profile; NEW command"
+    },
+    {
+      "t": 6.42,
+      "action": "tap",
+      "target": "nav.back",
+      "params": {
+        "press": 0.09
+      },
+      "note": "the profile's back control (iOS glass chevron; Android action bar ←); touch-up 6.50 = ring T, pop 6.50-6.97 lands on the start state"
+    },
+    {
+      "t": 6.98,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "must equal variant 0"
+    },
+    {
+      "t": 7.0,
+      "action": "end",
+      "note": "recording stops after the tail"
+    }
+  ]
+}

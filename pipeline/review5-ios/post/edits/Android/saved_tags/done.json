@@ -1,0 +1,5 @@
+{
+  "src": "android4/raw/v12/clips/saved_tags/out/saved_tags.android.en.cut.mov",
+  "taps": "android4/raw/v12/clips/saved_tags/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

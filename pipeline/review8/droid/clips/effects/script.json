@@ -1,0 +1,197 @@
+{
+  "feature": "effects",
+  "region": "top",
+  "duration": 18.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma"
+  },
+  "usefulHeight": 467,
+  "stillBackground": false,
+  "lead": 1.6,
+  "tail": 0.5,
+  "warmup": false,
+  "stableMaxPixels": 600000,
+  "autoConfirm": -1,
+  "dustSpeed": 1.6,
+  "loop": {
+    "mode": "natural",
+    "note": "V4: Thanos dust clearChat + re-type draft returns cleanly to frame 0 without cross-fade"
+  },
+  "beats": [
+    {
+      "t": -0.9,
+      "action": "type",
+      "text": "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true
+    },
+    {
+      "t": -0.83,
+      "action": "command",
+      "name": "openKeyboard",
+      "hidden": true
+    },
+    {
+      "t": -0.8,
+      "action": "command",
+      "name": "pinEffectIcons",
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "hidden": true,
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 150,
+        "rate": 1.0009267840593141
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.92,
+      "action": "longPress",
+      "target": "composer.send",
+      "hold": 0.145
+    },
+    {
+      "t": 1.9,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "menu"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.5,
+      "action": "tap",
+      "target": "reactions.item:❤️"
+    },
+    {
+      "t": 4.42,
+      "action": "tap",
+      "target": "reactions.expand"
+    },
+    {
+      "t": 5.28,
+      "action": "tap",
+      "target": "effectPicker.item:🍾"
+    },
+    {
+      "t": 6.4,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "picker"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.52,
+      "action": "scroll",
+      "target": "effectPicker",
+      "by": 330,
+      "duration": 0.68,
+      "hidden": true
+    },
+    {
+      "t": 7.3,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "stickers"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.5,
+      "action": "tap",
+      "target": "effectPicker.sticker[7]"
+    },
+    {
+      "t": 9.1,
+      "action": "command",
+      "name": "dismissEffectPicker",
+      "hidden": true
+    },
+    {
+      "t": 10.0,
+      "action": "tap",
+      "target": "sendMenu.send"
+    },
+    {
+      "t": 10.05,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true
+    },
+    {
+      "t": 10.15,
+      "action": "command",
+      "name": "playMessageEffect",
+      "params": {
+        "message": "lastOutgoing"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.5,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 14.89,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.75,
+      "action": "command",
+      "name": "clearChat",
+      "params": {
+        "rotateBack": true,
+        "fast": false
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.61,
+      "action": "type",
+      "text": "Happy Birthday! Wishing you a day filled with happiness and a year filled with joy.",
+      "rollIn": true,
+      "stagger": 0.0025,
+      "hidden": true,
+      "params": {
+        "glyph": 0.125,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 18.5,
+      "action": "end"
+    }
+  ],
+  "keyboard": true
+}

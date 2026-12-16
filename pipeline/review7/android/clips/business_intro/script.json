@@ -1,0 +1,98 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 6.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Caitlyn's Closet"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": false,
+  "beats": [
+    {
+      "t": -1.1,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 145
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.5,
+      "action": "effect",
+      "name": "cardPop",
+      "params": {
+        "scale": 1.085,
+        "up": 0.325,
+        "hold": 0.19,
+        "down": 0.36
+      }
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Pizzeria Napoli",
+        "settle": 0.0,
+        "fade": 0.683,
+        "style": "lines"
+      }
+    },
+    {
+      "t": 2.25,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 1
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.783333,
+      "action": "command",
+      "name": "switchChat",
+      "params": {
+        "peer": "Caitlyn's Closet",
+        "settle": 0.0,
+        "fade": 0.7,
+        "style": "lines"
+      }
+    },
+    {
+      "t": 5.083333,
+      "action": "command",
+      "name": "restartIntroSticker",
+      "params": {
+        "frame": 156
+      }
+    },
+    {
+      "t": 5.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 6.0,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 300000,
+  "_stableMaxPixels": "the intro sticker loops on the start screen (a 112 dp card sticker ≈ 113k px at 3 px/dp): the start check allows that many changed pixels",
+  "greetingStickerDp": 176
+}

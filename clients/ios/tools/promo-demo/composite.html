@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!--
+  Promo clip compositor (see docs/promo-demos.md).
+  A frame = mesh-gradient background + the device bezel + one frame of the screen recording inside the
+  bezel's screen hole + tap markers + optional captions. window.seek(t) renders the frame at second t;
+  render.js drives it frame by frame, so everything here is a pure function of t and config.js.
+  Loads: config.js (CONFIG, next to the clip), devices.js and engine.js (this folder).
+-->
+<style>
+  html,body{margin:0;width:1920px;height:1920px;overflow:hidden;background:#000;font-family:-apple-system,"SF Pro Display",system-ui}
+  #bg{position:absolute;left:0;top:0;width:1920px;height:1920px}
+  #phone{position:absolute;left:0;top:0;transform-origin:0 0}
+  #screen{position:absolute;overflow:hidden;background:#000}
+  #screen img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+  #bezel{position:absolute;left:0;top:0}
+  .tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 2px rgba(255,255,255,.4),0 8px 30px rgba(0,0,0,.12);opacity:0}
+  .cap{position:absolute;left:50%;top:78px;transform:translateX(-50%);padding:0 72px;height:176px;line-height:176px;border-radius:120px;background:rgba(255,255,255,.58);backdrop-filter:blur(50px);box-shadow:0 24px 70px rgba(50,30,100,.14),inset 0 0 0 2px rgba(255,255,255,.75);font-size:74px;font-weight:600;letter-spacing:-.8px;color:#17171c;white-space:nowrap;opacity:0;z-index:100}
+</style></head>
+<body>
+<canvas id="bg" width="1920" height="1920"></canvas>
+<div id="phone">
+  <div id="screen"><img id="frame" src=""><img id="frame2" src="" style="opacity:0"></div>
+  <img id="bezel" src="">
+  <div id="taps"></div>
+</div>
+<div id="caps"></div>
+<script src="engine.js"></script>
+<script src="devices.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const DEV = Object.assign({}, DEVICES[CONFIG.device || 'iphone18pro'], CONFIG.deviceOverrides || {});
+const [CW, CH] = DEV.canvas, [HX, HY, HW, HH] = DEV.hole;
+const LOOP = CONFIG.loop || 20, FPS = CONFIG.fps || 60;
+// screenOnly: the output is just the phone screen (the bezel's hole size), no background, no bezel; taps and the seam stay
+const SCREEN_ONLY = !!CONFIG.screenOnly;
+// meshOnly: just the 1920×1920 mesh background (for compositing elsewhere); the phone is hidden
+const MESH_ONLY = !!CONFIG.meshOnly;
+if (MESH_ONLY) { $('phone').style.display = 'none'; $('caps').style.display = 'none'; }
+window.CANVAS = SCREEN_ONLY ? [HW, HH] : [1920, 1920];
+if (SCREEN_ONLY) { for (const el of [document.documentElement, document.body]) { el.style.width = HW+'px'; el.style.height = HH+'px'; } $('bg').style.display = 'none'; $('bezel').style.display = 'none'; }
+
+// ---------- mesh background: control points on closed orbits, phase = 2π t / LOOP (seamless) ----------
+(function(){
+  const gl = $('bg').getContext('webgl', {preserveDrawingBuffer: true, antialias: false});
+  const P = Object.assign({ colors: ['#ccdeff','#e6d4ff','#ffd9e8','#ffedcc','#c7f2fa','#adccff'], vignette: true }, CONFIG.background || {});
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255]; };
+  const cols = P.colors.map(hex);
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+  const fs = `precision highp float; uniform float u_phase; uniform vec2 u_res; uniform vec3 c0,c1,c2,c3,c4,c5; uniform float u_vig;
+  vec2 orbit(vec2 c, float r, float k, float ph){ return c + r*vec2(cos(k*u_phase+ph), sin(k*u_phase+ph)); }
+  void main(){ vec2 uv = gl_FragCoord.xy / u_res;
+    vec2 p0 = orbit(vec2(0.15,0.85), 0.12, 1.0, 0.0); vec2 p1 = orbit(vec2(0.85,0.80), 0.10, 1.0, 2.1);
+    vec2 p2 = orbit(vec2(0.80,0.20), 0.14, 2.0, 0.7); vec2 p3 = orbit(vec2(0.20,0.15), 0.11, 1.0, 4.0);
+    vec2 p4 = orbit(vec2(0.50,0.55), 0.18, 1.0, 3.3); vec2 p5 = orbit(vec2(0.55,0.05), 0.10, 2.0, 5.2);
+    float w0 = 1.0/pow(distance(uv,p0),2.2)+1e-4; float w1 = 1.0/pow(distance(uv,p1),2.2)+1e-4; float w2 = 1.0/pow(distance(uv,p2),2.2)+1e-4;
+    float w3 = 1.0/pow(distance(uv,p3),2.2)+1e-4; float w4 = 1.0/pow(distance(uv,p4),2.2)+1e-4; float w5 = 1.0/pow(distance(uv,p5),2.2)+1e-4;
+    vec3 col = (c0*w0 + c1*w1 + c2*w2 + c3*w3 + c4*w4 + c5*w5) / (w0+w1+w2+w3+w4+w5);
+    float v = smoothstep(1.25, 0.35, distance(uv, vec2(0.5,0.52))); col = mix(col, mix(col*0.93, col*1.03, v), u_vig);
+    float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453); col += (n-0.5)/255.0;
+    gl_FragColor = vec4(col, 1.0); }`;
+  function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+  const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.uniform2f(gl.getUniformLocation(prog,'u_res'),1920,1920); gl.uniform1f(gl.getUniformLocation(prog,'u_vig'), P.vignette ? 1 : 0);
+  cols.forEach((c,i)=>gl.uniform3f(gl.getUniformLocation(prog,'c'+i), c[0], c[1], c[2]));
+  const uPhase=gl.getUniformLocation(prog,'u_phase');
+  const colLocs = cols.map((_, i) => gl.getUniformLocation(prog, 'c'+i));
+  // meshPalette: the per-frame screen colour (mesh_palette.py). Each of the six mesh colours keeps its own
+  // role (light tints, hue neighbours, one saturated anchor) but is pulled toward the screen colour, so the
+  // background follows what is chosen on screen: red for Fire Engine, violet for Cyberpunk and Plush Pepe.
+  const PAL = window.MESH_PALETTE || null;
+  const toHsl = (r,g,b) => { const max=Math.max(r,g,b), min=Math.min(r,g,b); let h=0, s=0; const l=(max+min)/2; if (max!==min){ const d=max-min; s = l>0.5 ? d/(2-max-min) : d/(max+min); if (max===r) h=((g-b)/d + (g<b?6:0)); else if (max===g) h=(b-r)/d+2; else h=(r-g)/d+4; h/=6; } return [h,s,l]; };
+  const fromHsl = (h,s,l) => { h=((h%1)+1)%1; if (s===0) return [l,l,l]; const q = l<0.5 ? l*(1+s) : l+s-l*s, p = 2*l-q; const f = t => { t=((t%1)+1)%1; if (t<1/6) return p+(q-p)*6*t; if (t<1/2) return q; if (t<2/3) return p+(q-p)*(2/3-t)*6; return p; }; return [f(h+1/3), f(h), f(h-1/3)]; };
+  const roles = [ [0.0,0.7,0.70], [0.08,0.75,0.64], [-0.08,0.75,0.66], [0.0,0.5,0.80], [0.03,0.9,0.52], [-0.04,0.65,0.74] ];  // hue shift, saturation, lightness
+  function paletteAt(t){
+    if (!PAL) return cols;
+    const i = Math.min(PAL.length-1, Math.max(0, Math.round(t*FPS)));
+    const [r,g,b] = PAL[i].map(v => v/255); const [h,s,l] = toHsl(r,g,b);
+    // black / dark grey backdrops keep the pastel palette (slightly dimmed); the tinted palette blends in
+    // continuously with the screen's saturation, so no frame flips between the two looks
+    const w = Math.min(1, Math.max(0, (s - 0.06) / 0.22)); const wt = w*w*(3-2*w);
+    return cols.map((c, k) => { const g = c.map(v => v*0.9 + l*0.1); const [dh, ss, ll] = roles[k]; const m = fromHsl(h+dh, Math.min(1, ss*(0.6+0.6*s)), ll); const tinted = c.map((v,j) => v*0.15 + m[j]*0.85); return g.map((v,j) => v*(1-wt) + tinted[j]*wt); });
+  }
+  window.drawBg = function(t){ paletteAt(t).forEach((c,i)=>gl.uniform3f(colLocs[i], c[0], c[1], c[2])); gl.uniform1f(uPhase, 2*Math.PI*(t/LOOP)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); gl.finish(); };
+})();
+
+// ---------- static layout from the device preset ----------
+$('phone').style.width = CW+'px'; $('phone').style.height = CH+'px';
+Object.assign($('screen').style, {left: HX+'px', top: HY+'px', width: HW+'px', height: HH+'px', borderRadius: DEV.radius+'px'});
+$('bezel').src = DEV.bezel; $('bezel').style.width = CW+'px'; $('bezel').style.height = CH+'px';
+const tapEls = (CONFIG.taps||[]).map(tp => { const d=document.createElement('div'); d.className='tap'; d.style.left=(HX+tp.x*DEV.ptScale)+'px'; d.style.top=(HY+tp.y*DEV.ptScale)+'px'; $('taps').appendChild(d); return d; });
+const capEls = (CONFIG.captions||[]).map(c => { const d=document.createElement('div'); d.className='cap'; d.textContent=c.text; $('caps').appendChild(d); return d; });
+
+// camera: keyframes {t, scale, top}; `scale` is relative to the bezel PNG, the phone is centred horizontally
+function camera(t){
+  const k = CONFIG.camera || [{t:0, scale: 1920/CH*0.98, top: 20}];
+  if (t <= k[0].t) return k[0];
+  for (let i=1;i<k.length;i++){ if (t <= k[i].t){ const p = seg(t, k[i-1].t, k[i].t, E.inOutCubic); return {scale: lerp(k[i-1].scale,k[i].scale,p), top: lerp(k[i-1].top,k[i].top,p)}; } }
+  return k[k.length-1];
+}
+function capState(t,a,b){ const i=seg(t,a,a+0.55,E.outBack), o=seg(t,b,b+0.4,E.inOutCubic); return {op:Math.min(i,1)*(1-o), sc:0.9+0.1*i-0.04*o, dy:10*(1-i)-30*o}; }
+function loadInto(img, i){ return new Promise(res => { const src = CONFIG.frames.replace('%05d', String(Math.max(0,i)).padStart(5,'0')); if (img.src.endsWith(src)) return res(); img.onload=()=>res(); img.onerror=()=>res(); img.src=src; }); }
+
+window.seek = async function(t){
+  if (MESH_ONLY) {
+    drawBg(t);
+    return;
+  } else if (SCREEN_ONLY) {
+    $('phone').style.transform = `translate(${-HX}px, ${-HY}px)`;
+  } else {
+    drawBg(t);
+    const cam = camera(t);
+    $('phone').style.transform = `translate(${(1920 - CW*cam.scale)/2}px, ${cam.top}px) scale(${cam.scale})`;
+  }
+  // screen: recording time = t + offset
+  await loadInto($('frame'), Math.round((t + (CONFIG.offset||0)) * FPS));
+  // loop seam: cross-fade the tail of the take into the frames right before the start, so frame LOOP == frame 0
+  const seam = CONFIG.seam || 0;
+  if (seam > 0 && t > LOOP - seam) {
+    await loadInto($('frame2'), Math.round(((t - LOOP) + (CONFIG.offset||0)) * FPS));
+    $('frame2').style.opacity = ((t - (LOOP - seam)) / seam).toFixed(3);
+  } else { $('frame2').style.opacity = 0; }
+  (CONFIG.taps||[]).forEach((tp,i)=>{ const d=t-tp.t, hold=tp.hold||0; let op=0, sc=0.2;
+    if (d>=0&&d<0.16){const p=E.outCubic(d/0.16); op=0.9*p; sc=0.3+0.7*p;}
+    else if (d>=0.16&&d<0.16+hold){op=0.9; sc=1;}
+    else if (d>=0.16+hold&&d<0.16+hold+0.32){const p=(d-0.16-hold)/0.32; op=0.9*(1-p); sc=1+0.5*p;}
+    tapEls[i].style.opacity=op.toFixed(3); tapEls[i].style.transform=`scale(${sc.toFixed(3)})`; });
+  (CONFIG.captions||[]).forEach((c,i)=>{ const s=capState(t,c.from,c.to); capEls[i].style.opacity=s.op.toFixed(3); capEls[i].style.transform=`translateX(-50%) translateY(${s.dy}px) scale(${s.sc})`; });
+};
+</script>
+</body></html>

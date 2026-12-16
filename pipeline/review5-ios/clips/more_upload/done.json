@@ -1,0 +1,5 @@
+{
+  "src": "five/ios/more_upload/trimmed.mp4",
+  "taps": "five/ios/more_upload/final_taps.json",
+  "tool": "@STUDIO@/six/inline.py"
+}

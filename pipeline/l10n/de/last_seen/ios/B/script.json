@@ -1,0 +1,88 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "duration": 16.0,
+  "theme": "light",
+  "language": "de",
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "start": {
+    "screen": "profile",
+    "peer": "Alicia"
+  },
+  "_stage3": "2026-11-25 (Claude), rebuilt (see A). The clip's clock: frames 482-958 are used. Row 54: the chat title agrees with the reveal (profile demoNow), the ring on the menu's dismiss (a real tap outside the menu at 14.633, old f878).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "hidden": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.133,
+      "action": "tap",
+      "target": "profile.subtitleBadge",
+      "touch": false,
+      "note": "when? (old ring f548); the product would push the Premium screen"
+    },
+    {
+      "t": 9.48,
+      "action": "command",
+      "name": "revealLastSeen",
+      "params": {
+        "peer": "Alicia",
+        "time": "9:41"
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "t": 11.3,
+      "action": "tap",
+      "target": "profile.action:Nachricht",
+      "note": "old f678"
+    },
+    {
+      "t": 12.65,
+      "action": "press",
+      "target": "chat.message:Brauchst du unsere Mitschriften?",
+      "hold": 0.35
+    },
+    {
+      "t": 14.633,
+      "action": "tap",
+      "x": 92,
+      "y": 478,
+      "note": "row 54: the menu closes by a tap outside it (ring)"
+    },
+    {
+      "t": 15.983,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.4,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

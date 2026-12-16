@@ -1,0 +1,21 @@
+/build-input/
+/bazel-*
+/build-system/appstore-configuration.json
+/build-system/fake-codesigning/
+/build-system/example-configuration/
+/build-system/AppleWWDRCAG3.cer
+/Telegram/Telegram-iOS/Config-*.xcconfig
+/tools/promo-demo/REACTIONS + INTERACTIVE
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.p8
+*.pem
+*.key
+*.der
+*.p12
+*.pfx
+**/xcuserdata/
+**/.build/
+**/node_modules/
+/third-party/tinyasr/tinyasr/models/

@@ -1,0 +1,123 @@
+{
+  "appLanguage": "de",
+  "script": "script.C.json",
+  "theme": {
+    "base": "Blue"
+  },
+  "liquidGlass": true,
+  "performanceClass": "high",
+  "capture": {
+    "timeScale": 5
+  },
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "me": {
+    "kind": "user",
+    "firstName": "Marco",
+    "lastName": "Rossi",
+    "username": "marcorossi",
+    "phone": "393331234567",
+    "premium": false,
+    "emoji": "🎬",
+    "starsBalance": 9500
+  },
+  "contacts": [
+    {
+      "kind": "user",
+      "firstName": "Alice",
+      "username": "alice",
+      "contact": false,
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/avatars/alice.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "messages": []
+    },
+    {
+      "kind": "user",
+      "firstName": "Little",
+      "lastName": "Sister",
+      "avatarPath": "assets/avatars/little-sister.jpg",
+      "lastSeen": "recently",
+      "unread": 3,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Kommst du zum Abendessen?"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Mama fragt"
+        },
+        {
+          "incoming": true,
+          "time": "9:38 PM",
+          "text": "Hallo??"
+        }
+      ]
+    },
+    {
+      "kind": "user",
+      "firstName": "Penelope",
+      "avatarPath": "assets/avatars/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 4,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Schau dir diese Orangen an"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Frisch vom Markt"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Ich bring morgen welche mit"
+        },
+        {
+          "incoming": true,
+          "time": "9:36 PM",
+          "text": "Deal?"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Alice",
+    "Little Sister",
+    "Penelope"
+  ],
+  "paidMessagesNoUndo": true,
+  "arrivals": [
+    {
+      "peer": "Alice",
+      "text": "Vielen Dank"
+    },
+    {
+      "peer": "Alice",
+      "media": {
+        "type": "sticker",
+        "path": "assets/kiss-sticker.tgs",
+        "emoji": "😘"
+      }
+    },
+    {
+      "peer": "Alice",
+      "text": "Diesen Sommer, versprochen!"
+    }
+  ],
+  "languageFile": "lang.xml"
+}

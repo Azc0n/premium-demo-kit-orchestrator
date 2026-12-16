@@ -1,0 +1,62 @@
+{
+  "packs": {},
+  "individual": [
+    "assets/ai-burst.tgs",
+    "assets/balloon-frog.tgs",
+    "assets/moon.tgs",
+    "assets/sun.tgs",
+    "assets/tone-biblical.tgs",
+    "assets/tone-corp.tgs",
+    "assets/tone-formal.tgs",
+    "assets/tone-short.tgs",
+    "assets/tone-tribal.tgs",
+    "assets/tone-zen.tgs",
+    "assets/yum.tgs"
+  ],
+  "tgs": {
+    "assets/ai-burst.tgs": {
+      "sha256": "a78bf61f2aa6442e03ccc1b23ad3bdd5ed8805ba198cb453e526119fb981178b",
+      "source": "REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE/✍️ Writing Hand (@pototsky_a)/3) Реакция ✍️/2) MINI ✍️/✍️ Реакция MINI.tgs"
+    },
+    "assets/balloon-frog.tgs": {
+      "sha256": "7fca2c321a2f544ae621a22969c1537d0de0ed6eb66ac9a692faf6cdeb59d0be",
+      "source": "tgs/FroggoInLove/005.tgs"
+    },
+    "assets/moon.tgs": {
+      "sha256": "0ae4cb8e909373395c748b50ac291d60458a06104b121d6d6535d0f3d3a99c5b",
+      "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/35 🌛 First Quarter Moon Face (@BoggartOwl)/🌛.tgs"
+    },
+    "assets/sun.tgs": {
+      "sha256": "a8c13c658e59b64193e43dd1c19d71e919431a21528a43105610bebc8e2ea403",
+      "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/33 🌞 Sun with Face (@BoggartOwl)/🌞.tgs"
+    },
+    "assets/tone-biblical.tgs": {
+      "sha256": "aa989bd3713b82a82596428f689611f05a4f43fec85198090c6b27608e8d7b7d",
+      "source": "tgs/RestrictedEmoji/996.tgs"
+    },
+    "assets/tone-corp.tgs": {
+      "sha256": "48ee524bae2ab63a47d6ffadaa1bd6de6b1ab40b53ba256aa3181535ad5e1145",
+      "source": "Gifts and Emoji/APPLE EMOJI/4) ОДЕЖДА И АКСЕССУАРЫ/41 💼 Briefcase (@DolkaSan)/💼.tgs"
+    },
+    "assets/tone-formal.tgs": {
+      "sha256": "4aa11c5825f2315c03442fb045fa290689be24b31097d621cf7ab29e141c1b0c",
+      "source": "Gifts and Emoji/APPLE EMOJI/2) РУКИ/6 🤝 Handshake (@krosspodnos)/🤝.tgs"
+    },
+    "assets/tone-short.tgs": {
+      "sha256": "ae64eca04f7955d3823482cffdbbde737e6b124dad221f3015fef41b8e4d352a",
+      "source": "tgs/RestrictedEmoji/995.tgs"
+    },
+    "assets/tone-tribal.tgs": {
+      "sha256": "4b9030c71bbe4753f2e41473afb2dc1648dc2d154454caceb5812425e912d00a",
+      "source": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/47 🍖(@vadymrozsokha)/🍖.tgs"
+    },
+    "assets/tone-zen.tgs": {
+      "sha256": "27257c56755055e68186a7570e2f3035e7793b41223487671f12e70f799e459b",
+      "source": "Gifts and Emoji/APPLE EMOJI/9) ПУТЕШЕСТВИЯ И МЕСТА/70 🗿 Moai (@BoggartOwl)/🗿.tgs"
+    },
+    "assets/yum.tgs": {
+      "sha256": "bc141a513dcf15c0d64b29cbd1c8cefd151783c612f50713bfa653c67f461ab4",
+      "source": "Gifts and Emoji/APPLE EMOJI/1) СМАЙЛИКИ/24 😋 Face Savoring Food (@DolkaSan)/😋.tgs"
+    }
+  }
+}

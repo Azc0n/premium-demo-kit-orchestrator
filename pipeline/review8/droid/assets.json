@@ -1,0 +1,68 @@
+{
+  "business_bots/assets/blossom-original.tgs": {
+    "user": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/30 🌸 Cherry Blossom (@BoggartOwl)/🌸.tgs",
+    "sha256": "1e996862996382913c3b018ff0de0d9f335dc7ffebc231ad30ece2dfb38e87fb",
+    "frames": 180,
+    "fps": 60
+  },
+  "business_bots/assets/tulip-original.tgs": {
+    "user": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/25 🌷 Tulip (@BoggartOwl)/🌷.tgs",
+    "sha256": "6c6f7279eb1412d9bf51d1bd2041883af1986e52f96ae33d7628d7c353c45982",
+    "frames": 160,
+    "fps": 60
+  },
+  "business_links/assets/rocket-original.tgs": {
+    "user": "Gifts and Emoji/APPLE EMOJI/9) ПУТЕШЕСТВИЯ И МЕСТА/51 🚀 Rocket (@owlhug, @mojlodets)/🚀.tgs",
+    "sha256": "8e29fb5e76c1e4b5932697911bafa38984cba84ec82a97209b230e404f631353",
+    "frames": 180,
+    "fps": 60
+  },
+  "folder_tags/assets/cake-original.tgs": {
+    "user": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/87 🍰 Shortcake (@lebedevanastas)/🍰.tgs",
+    "sha256": "6dddd404afe2cbe1cef7fd2bd13f99bf2afd8e7bcc4bef246118608a0e03c28f",
+    "frames": 179,
+    "fps": 60
+  },
+  "last_seen/assets/puppy-original.tgs": {
+    "user": "PREMIUM STICKERS/3 RedShibaInu (@snowyjellyfish)/😂🐕 RedShibaInu (@snowyjellyfish)/Sticker.tgs",
+    "sha256": "1121de3b36f0cefff927aab05f0aff697d7a6c73ba13aedc83b2d559726040b5",
+    "frames": 129,
+    "fps": 60
+  },
+  "message_privacy/assets/wolf-original.tgs": {
+    "user": "PREMIUM STICKERS/3 WolfAlpha (@DolkaSan)/😍🥰😘🐺 WolfAlpha (@DolkaSan)/Sticker.tgs",
+    "sha256": "8913e49c8e7933709ef6ef6f500edf286a26df30416f45f6e03440ad2abbae2e",
+    "frames": 180,
+    "fps": 60
+  },
+  "more_upload/assets/files-original.tgs": {
+    "user": "tgs/AniDucks/039.tgs",
+    "sha256": "8df053b84e4ef2e7932517e07e037c3fdb9ea3e51d0ec0c8725140a5ba9df492",
+    "frames": 240,
+    "fps": 60
+  },
+  "no_ads/assets/duck-original.tgs": {
+    "user": "tgs/DMJDuckX2/042.tgs",
+    "sha256": "05a57009f01932e4b2d7fdb441760e9c1792a46f9c291ee5f4062db50a137050",
+    "frames": 240,
+    "fps": 60
+  },
+  "pm_noforwards/assets/leopard-original.tgs": {
+    "user": "tgs/NailBracelet/019.tgs",
+    "sha256": "f0fa48585301ee1ce71e91fdf754cad0cb2280ab21ed92b1a40ae193252c924b",
+    "frames": 180,
+    "fps": 60
+  },
+  "translations/assets/dragon-original.tgs": {
+    "user": "PREMIUM STICKERS/1 ChineseDragon  (@owlhug)/🎆🎇✨🌟🐉🐲 ChineseDragon  (@owlhug + @visvoid)/Sticker.tgs",
+    "sha256": "eb79e1f9515d5ba4251f23c32168cf404e5525b8753d7b311c0a7bffeece9bb8",
+    "frames": 180,
+    "fps": 60
+  },
+  "wallpapers/assets/laugh-original.tgs": {
+    "user": "PREMIUM STICKERS/2 Colorful Messages (@gr33n_h34d)/😂🤣😆🤪ColorfulMessages (@gr33n_h34d)/Sticker.tgs",
+    "sha256": "ac122d6ebdedce3ab62621db5364cc46943d5c6cc70f457ccb8ab8f41e53ebb7",
+    "frames": 180,
+    "fps": 60
+  }
+}

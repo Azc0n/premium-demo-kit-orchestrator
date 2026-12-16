@@ -1,0 +1,46 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "We Fix It"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      }
+    },
+    {
+      "t": 8.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

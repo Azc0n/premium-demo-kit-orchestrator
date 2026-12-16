@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""A minimal ffprobe stand-in built on ffmpeg (no ffprobe on this Mac, no Homebrew, no downloads).
+
+Supports exactly what finish_clip.py and normalize_take.py ask:
+  ffprobe -v error [-count_frames] [-select_streams v:0] -show_entries stream=...[:format=...] -of json <file>
+  ffprobe -v error -select_streams v:0 -show_entries frame=pts_time -of csv=p=0 <file>
+  ffprobe -v error [-select_streams v:0] -show_entries stream=width,height -of csv=p=0 <file>
+Stream facts come from `ffmpeg -i` (codec, profile, size, pix_fmt and colour tags) and from a stream-copy framecrc
+pass (frame count, duration and time base). For frame=pts_time, decode in display order.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from fractions import Fraction
+
+FFMPEG = os.environ.get("FFMPEG") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "ffmpeg")
+if not os.path.exists(FFMPEG):
+    import shutil
+    FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+
+
+def packets(path, *, decoded=False):
+    """Return the time base and (pts, duration) pairs of the first video stream."""
+    # On VFR simctl captures, stream-copy remuxing can move a late update to the
+    # end of the clip. Match the decoder used by normalize.py. A tiny gray frame
+    # keeps CRC work cheap. Passthrough preserves gaps and microsecond precision
+    # avoids rounding a frame to a neighbouring 60 Hz slot.
+    mode = (["-vf", "scale=2:2:flags=neighbor,format=gray", "-fps_mode", "passthrough",
+             "-enc_time_base", "1/1000000"] if decoded else ["-c", "copy"])
+    # simctl sometimes repeats a PTS next to a long hold. FFmpeg's best-effort
+    # decoder can then switch to DTS for a run of B-frames, putting them in
+    # the past, and the muxer clamps them all to one timestamp. Keep PTS when
+    # present. Without a PTS the demuxer still retains the packet's DTS.
+    flags = ["-fflags", "+igndts"] if decoded else []
+    out = subprocess.run([FFMPEG, "-v", "error", "-nostdin", *flags, "-i", path, "-map", "0:v:0", *mode, "-f", "framecrc", "-"],
+                         capture_output=True, text=True, check=True).stdout
+    tb = Fraction(1, 1)
+    rows = []
+    for line in out.splitlines():
+        if line.startswith("#tb 0:"):
+            a, b = line.split(":", 1)[1].strip().split("/")
+            tb = Fraction(int(a), int(b))
+        elif line and not line.startswith("#"):
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) >= 4:
+                rows.append((int(parts[2]), int(parts[3])))
+    if not decoded:
+        rows.sort()
+    return tb, rows
+
+
+def header(path):
+    err = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-i", path], capture_output=True, text=True).stderr
+    info = {"streams": [], "format_name": ""}
+    m = re.search(r"Input #0, ([^,]+(?:,[^,\s]+)*), from", err)
+    if m:
+        info["format_name"] = m.group(1)
+    for line in err.splitlines():
+        m = re.match(r"\s*Stream #0:(\d+)[^:]*: (Video|Audio|Data|Subtitle): (.*)", line)
+        if not m:
+            continue
+        index, kind, rest = int(m.group(1)), m.group(2).lower(), m.group(3)
+        s = {"index": index, "codec_type": kind}
+        cm = re.match(r"(\w+)(?: \(([^)]+)\))?", rest)
+        if cm:
+            s["codec_name"] = cm.group(1)
+            if cm.group(2) and "/" not in cm.group(2):
+                s["profile"] = cm.group(2)
+        if kind == "video":
+            pm = re.search(r", (\w+)\(([^)]*)\), (\d+)x(\d+)", rest) or re.search(r", (\w+), (\d+)x(\d+)", rest)
+            if pm and len(pm.groups()) == 4:
+                s["pix_fmt"] = pm.group(1)
+                tags = [t.strip() for t in pm.group(2).split(",")]
+                s["width"], s["height"] = int(pm.group(3)), int(pm.group(4))
+                for t in tags:
+                    if t in ("tv", "pc"):
+                        s["color_range"] = t
+                    elif t in ("progressive", "top first", "bottom first") or t.startswith("left") or t == "topleft":
+                        if t in ("left", "topleft", "center"):
+                            s["chroma_location"] = t
+                    elif "/" in t:
+                        cs, pr, trc = (t.split("/") + ["", ""])[:3]
+                        s["color_space"], s["color_primaries"], s["color_transfer"] = cs, pr, trc
+                    elif re.match(r"^[a-z0-9\-]+$", t):
+                        s["color_space"] = s["color_primaries"] = s["color_transfer"] = t
+            elif pm:
+                s["pix_fmt"] = pm.group(1)
+                s["width"], s["height"] = int(pm.group(2)), int(pm.group(3))
+            tm = re.search(r"([\d.]+)k? tbr", rest)
+            if tm:
+                v = tm.group(1)
+                s["r_frame_rate"] = "%s/1" % v if "." not in v else str(Fraction(v).limit_denominator(1001))
+        info["streams"].append(s)
+    return info
+
+
+def main(argv):
+    path = argv[-1]
+    entries = ""
+    fmt = "json"
+    for i, a in enumerate(argv):
+        if a == "-show_entries":
+            entries = argv[i + 1]
+        if a == "-of":
+            fmt = argv[i + 1]
+    if entries.startswith("frame="):
+        tb, rows = packets(path, decoded=entries == "frame=pts_time")
+        if fmt == "json":
+            # 2026-11-25 (paywall pipeline): stories/capture_check.py reads {"frames": [{"pts_time": …}]}
+            print(json.dumps({"frames": [{"pts_time": "%.6f" % float(pts * tb)} for pts, _ in rows]}))
+            return 0
+        for pts, _ in rows:
+            print("%.6f" % float(pts * tb))
+        return 0
+    info = header(path)
+    tb, rows = packets(path)
+    n = len(rows)
+    if rows:
+        first = rows[0][0]
+        end = rows[-1][0] + (rows[-1][1] or (rows[-1][0] - rows[-2][0] if n > 1 else 0))
+        duration = float((end - first) * tb)
+    else:
+        duration = 0.0
+    streams = []
+    for s in info["streams"]:
+        if "-select_streams" in argv and s["codec_type"] != "video":
+            continue
+        if s["codec_type"] == "video":
+            s["nb_frames"] = str(n)
+            s["nb_read_frames"] = str(n)
+            s["duration"] = "%.6f" % duration
+            s["time_base"] = "%d/%d" % (tb.numerator, tb.denominator)
+            if duration > 0:
+                avg = Fraction(n) / Fraction(duration).limit_denominator(1000000)
+                avg = avg.limit_denominator(1001)
+                s["avg_frame_rate"] = "%d/%d" % (avg.numerator, avg.denominator)
+            s.setdefault("level", "")
+        streams.append(s)
+    doc = {"streams": streams, "format": {"duration": "%.6f" % duration, "nb_streams": len(info["streams"]), "format_name": info["format_name"]}}
+    if fmt.startswith("csv"):
+        # 2026-11-25 (paywall pipeline): `-show_entries stream=width,height -of csv=p=0` (takes.py, record_android.py)
+        fields = entries.split(":")[0].split("=", 1)[1].split(",") if entries.startswith("stream=") else []
+        for st in streams[:1]:
+            print(",".join(str(st.get(f, "")) for f in fields))
+        return 0
+    print(json.dumps(doc, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

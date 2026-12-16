@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Shu hafta birga kechki ovqat qilaylik"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Qaysi kuni?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Rasmiy",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Qisqa",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Qabila",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Dzen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Injil",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Korp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Payshanba kuni mehnatga bogʻlanganman, ammo juma kuni quyosh botishida ozod boʻlaman. Yoki shanba tush paytida birga non sindiraylik. Zero, haqiqatan ham shunday yozilgan: “Shod yurak — shifobaxsh dori”.",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Payshanba kuni boʻsh emasman, shuning uchun juma kechqurun yoki shanba tushdan keyin",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Payshanba kuni boʻsh emasman, shuning uchun juma kechqurun 🌛 yoki shanba tushdan keyin 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 59,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 88,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "Yakshanba va dushanba kunlari ham boʻsh ekanimni aytishim kerak edi — bu mening dam olish kunlarim. Qayerga borishni xohlaysan?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 13,
+            "length": 8,
+            "old": "dushanbe"
+          },
+          {
+            "type": "replace",
+            "offset": 30,
+            "length": 3,
+            "old": "xam"
+          },
+          {
+            "type": "replace",
+            "offset": 34,
+            "length": 5,
+            "old": "bosh"
+          },
+          {
+            "type": "replace",
+            "offset": 58,
+            "length": 5,
+            "old": "kerek"
+          },
+          {
+            "type": "replace",
+            "offset": 80,
+            "length": 9,
+            "old": "damolish"
+          },
+          {
+            "type": "replace",
+            "offset": 117,
+            "length": 9,
+            "old": "hohlaysan"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

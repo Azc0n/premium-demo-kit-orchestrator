@@ -1,0 +1,163 @@
+{
+  "screen_width_pt": 402,
+  "_estimates": "ALL coordinates are ESTIMATES in pt of the full 402×874 screen (top 603 pt kept), converted from the old iOS frames (1170 px / 390 pt = 3 px/pt, x scaled by 402/390, y shifted +13 pt for the taller iPhone 18 Pro status bar) and the current layout rules (reaction capsule above the bubble with the chevron at its right end; 8-column panel grid). They must be replaced by the autopilot's logged live positions after the first take (finish_clip.py taps --frame N previews them). Times are output-clip seconds of the touch-down (the frame in which the app reacts). The 'taps' list is the iOS take; 'taps_android' (ignored by the tool) holds the Android estimates in dp of the 402 dp AVD on the iOS-aligned timeline (decision 1) — for the old 21.0 s timeline use script.json t_android.",
+  "taps": [
+    {
+      "t": 0.45,
+      "x": 148,
+      "y": 276,
+      "kind": "press",
+      "hold": 0.6,
+      "_what": "long press on Charlotte's bubble 'Weekend is coming' (old px 430,790)"
+    },
+    {
+      "t": 2.05,
+      "x": 360,
+      "y": 219,
+      "kind": "tap",
+      "_what": "expand chevron at the right end of the reaction capsule (old px 1047,617)"
+    },
+    {
+      "t": 6.0,
+      "x": 134,
+      "y": 328,
+      "kind": "tap",
+      "_what": "grinning duck with sweat drop in the DUCK EMOJI section, row 4 col 3 (old px 390,945; ring from 5.67 in the old clip)"
+    },
+    {
+      "t": 7.98,
+      "x": 137,
+      "y": 240,
+      "kind": "press",
+      "hold": 0.4,
+      "_what": "long press on Emma's reply bubble 'Telemoji Fest' (old px 400,680)"
+    },
+    {
+      "t": 9.0,
+      "x": 311,
+      "y": 235,
+      "kind": "drag",
+      "to": [
+        312,
+        302
+      ],
+      "duration": 0.97,
+      "_what": "pull-down on the blurred area right of the menu, ~67 pt (old px 905,665 → 910,866)"
+    },
+    {
+      "t": 10.95,
+      "x": 182,
+      "y": 366,
+      "kind": "press",
+      "hold": 0.7,
+      "_what": "hold on the fox with star eyes, FOX EMOJI section row 3 col 4 (old px 530,1060); the item enlarges during the hold [skeptic: touch-down 10.95 hold 0.7 — the pick fires 0.7 s after touch-down]"
+    },
+    {
+      "t": 14.53,
+      "x": 75,
+      "y": 520,
+      "kind": "tap",
+      "_what": "Henry pill 1: mind-blown fox 65 (old px 220,1520)"
+    },
+    {
+      "t": 14.93,
+      "x": 137,
+      "y": 520,
+      "kind": "tap",
+      "_what": "Henry pill 2: pink cherry 47 (old px 400,1520)"
+    },
+    {
+      "t": 15.2,
+      "x": 201,
+      "y": 520,
+      "kind": "tap",
+      "_what": "Henry pill 3: QUACK duck 25 (old px 585,1520)"
+    },
+    {
+      "t": 15.5,
+      "x": 265,
+      "y": 520,
+      "kind": "tap",
+      "_what": "Henry pill 4: purple owl 12 (old px 770,1520); the app then drops pill 1 (3-per-user limit)"
+    }
+  ],
+  "taps_android": [
+    {
+      "t": 0.45,
+      "x": 239,
+      "y": 243,
+      "kind": "tap",
+      "_what": "long press on Maria's bubble over 'coming' + emoji (old px 700,720; old timeline t 0.83) [skeptic: a TAP opens the menu in 13.2; a long press selects]"
+    },
+    {
+      "t": 2.05,
+      "x": 335,
+      "y": 160,
+      "kind": "tap",
+      "_what": "chevron (old px 980,470; t_android 2.30)"
+    },
+    {
+      "t": 6.0,
+      "x": 150,
+      "y": 321,
+      "kind": "tap",
+      "_what": "duck, Duck Emoji row 2 col 3 (old px 440,955; t_android 7.72)"
+    },
+    {
+      "t": 7.98,
+      "x": 164,
+      "y": 256,
+      "kind": "tap",
+      "_what": "long press on Alexandra's bubble (old px 480,760; t_android 10.20) [skeptic: a TAP opens the menu in 13.2; a long press selects]"
+    },
+    {
+      "t": 9.0,
+      "x": 342,
+      "y": 216,
+      "kind": "drag",
+      "to": [
+        262,
+        216
+      ],
+      "duration": 0.97,
+      "_what": "short pull on the bar's end, reveals the 8th emoji (old px 1000,640 → 900,625; t_android 11.50) [skeptic: ≈80 dp left so pullingLeftOffset passes 0.95×42 dp; opens on release]"
+    },
+    {
+      "t": 10.5,
+      "x": 191,
+      "y": 286,
+      "kind": "press",
+      "hold": 1.17,
+      "_what": "hold on the star-eyed fox, Recently Used row 2 col 4 (old px 560,850; the 2nd panel sits higher; t_android 13.33)"
+    },
+    {
+      "t": 14.53,
+      "x": 91,
+      "y": 496,
+      "kind": "tap",
+      "_what": "Henry pill 1: fox 24 (old px 265,1480; t_android 17.53)"
+    },
+    {
+      "t": 14.93,
+      "x": 142,
+      "y": 496,
+      "kind": "tap",
+      "_what": "Henry pill 2: cherry 24 (old px 415,1480; t_android 17.80)"
+    },
+    {
+      "t": 15.2,
+      "x": 198,
+      "y": 496,
+      "kind": "tap",
+      "_what": "Henry pill 3: purple owl 24 (old px 580,1480; t_android 18.07)"
+    },
+    {
+      "t": 15.5,
+      "x": 250,
+      "y": 496,
+      "kind": "tap",
+      "_what": "Henry pill 4: frog 12 — only with decision 9 (the old Android clip had 3 taps)"
+    }
+  ],
+  "_skeptic": "iOS fox press moved to 10.95/0.7 s; Android message presses are taps; Android pull ≈80 dp. The runners write the real taps.json from live positions."
+}

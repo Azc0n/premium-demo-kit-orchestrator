@@ -1,0 +1,72 @@
+{
+  "appLanguage": "ar",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [],
+  "channels": [
+    {
+      "title": "Traveling Devs",
+      "username": "travelingdevs",
+      "avatarPath": "assets/traveling-devs.jpg",
+      "subscriberCount": 420670,
+      "messages": [
+        {
+          "markdownPath": "article.md",
+          "time": "9:41 PM",
+          "views": 42300,
+          "read": true,
+          "reactions": [
+            {
+              "emoji": "👍",
+              "count": 19500
+            },
+            {
+              "emoji": "👎",
+              "count": 5800
+            }
+          ]
+        }
+      ],
+      "admin": true
+    }
+  ],
+  "richFormatting": {
+    "article": "article.md"
+  },
+  "availableReactions": [
+    {
+      "emoji": "👍",
+      "title": "Thumbs Up",
+      "path": "assets/reactions/thumbs-up.tgs"
+    },
+    {
+      "emoji": "👎",
+      "title": "Thumbs Down",
+      "path": "assets/reactions/thumbs-down.tgs"
+    }
+  ],
+  "script": "script.android.json",
+  "languageFile": "lang.xml"
+}

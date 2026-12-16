@@ -1,0 +1,749 @@
+{
+  "_comment": "saved_tags, Android: Saved Messages with tags (custom emoji TGS) and titles, forwarded posts, a quote from another chat; the chat list as the old clip. STAND-INS: avatars (App Store cast + rendered emoji), photos (rendered), the gradient wallpaper (generated, decision 6).",
+  "_stage2": {
+    "date": "2026-11-15",
+    "rows": "DECISIONS 51 (Android): filter results not under the header and appearing smoothly; one check-mark effect; 'Rwanda Awaits' back; no search caret; no search arrows over the bubble.",
+    "savedTags": "new section, read by PromoDemoSavedTagsStage2 (demo-only; absent in every other profile = product behaviour).",
+    "rwanda": "the photo post shows its author line 'Rwanda Awaits' (savedTags.authorOnMedia) in orange (contact profileColor 1, as the old clip and the iOS twin's nameColor 1); its picture is photos/rwanda-tall.jpg = the same 1280x960 stand-in cropped to 840x960 (x 120..960): with the author line the post then fills the window from just under the chip strip to the window's bottom, the hotel booking above it behind the glass, as the old clip (and as the iOS twin with its 1000x960 crop; Android's window needs a taller picture). profile.no-crop.json = the same with the uncropped photo (Travel then shows the hotel booking whole and the post's bottom row cut by the window).",
+    "script": "the Android take plays script.android.json (this profile's 'script' key), unchanged in stage 2."
+  },
+  "_needs": [
+    "TGS custom emoji staging: PromoDemoSeeder.customEmoji handles WEBP only (thumb trick, :569-620); the 19 emoji here are TGS → un-gzipped file to getPathToAttach(doc, true) + MEDIA_DIR_CACHE, TL_documentAttributeCustomEmoji + Animated, non-empty TL_photoPathSize thumb. ~30 lines",
+    "message.tags: [emoji…] -> msg.reactions = TL_messageReactions{reactions_as_tags=true, results=[TL_reactionCount{reaction=TL_reactionCustomEmoji{document_id}, count=1, chosen_order=i}]}, msg.flags |= 1048576. ~25 lines",
+    "tagTitles + counts -> TL_messages_savedReactionsTags{tags:[TL_savedReactionTag{reaction, title (flag 1), count}]} answered for TL_messages_getSavedReactionTags in PromoDemo.handleRequest (PromoDemo.java:283-291; new PromoDemoSavedTags.respond) — the loader (MessagesController.java:24178-24240) caches it; alternative: write the saved_reaction_tags row directly. ~50 lines",
+    "message.forwardedFrom -> TL_messageFwdHeader{from_id, date, saved_from_peer, saved_from_msg_id} (flags |= 4) for the sender avatar + 'go to original' side button. ~15 lines",
+    "message.media photo/album (Rwanda photo + caption, NY24 album 10 → 3 preview thumbs, David photo): TL_messageMediaPhoto/TL_photo with sizes placed in the image cache like avatars (<-id>_<size>.jpg), TL_photoStrippedSize thumb (prepare.py), grouped_id for the album. ~60-80 lines. Fallback: text-only previews (decision 8)",
+    "message.replyQuote {author, text} -> TL_messageReplyHeader{reply_from=TL_messageFwdHeader{from_id: Alexander}, quote=true, quote_text}; Alexander user with color/profile_color + background emoji (verify the offline peer-colour palette; fallback plain quote). ~25 lines",
+    "savedMessages.wallpaperPath -> gradient/image chat background set in writeEarlyPreferences / Theme.setCurrentWallpaper. ~20 lines",
+    "hints: pre-set the prefs behind SavedTagSearchTooltipHint (ChatActivity.java:8995) and SavedTagLongpressHint in writeEarlyPreferences. ~4 lines",
+    "autopilot: new targets searchTags.item:<emoji|title> (ChatActivity.actionBarSearchTags.listView chips) and scroll list 'searchTags'; command 'scroll' with toTarget/edge (programmatic smoothScrollBy, no finger); commands 'back' (programmatic finishFragment, no ring) and 'closeMenu'; reactions.item for custom-emoji tags must match the document's emoji alt (reactionKey returns the document id today, PromoDemoTargets.java:619-627). ~40 lines",
+    "clock scaling under capture.timeScale: SearchTagsList smoothScrollBy, ReactionsContainerLayout appear/select + the flying tag emoji, ChatActivity.startMessageUnselect, search-header cross-fade, SearchTagsList.setChosen's runOnUIThread scroll (skill §5). verify on the first take",
+    "ChatActivity.promoDemoKeyboardSpace (composer below the 603 dp crop) as in the quote clip",
+    "contacts[].hidden: true -> users seeded without a dialog row (today a contact without messages has no row: PromoDemoSeeder.java:421-423 'continue'; keep messages empty for hidden peers); profileColor/profileBackgroundEmoji on a contact are new keys too",
+    "tags gate (missed in the first draft): writeEarlyPreferences must put mainconfig savedMessagesUnsupported=false — SavedMessagesController.java:32 reads it with default true and only a messages.getSavedDialogs answer clears it (:282/:316/:330); while true, ChatActivity.isSupportedTags() (:40261-40263) is false: plain search icon instead of navbar_search_tag, plain 'Search' hint, no tag long-press menu (:46458). Hints: mainconfig savedhint=1, savedsearchhint=1 (ChatActivity.java:28399-28410), savedsearchtaghint=1 (:28423-28450). ~4 lines",
+    "daysAgo is NOT an Android message key (PromoDemoProfile.java:286-300 parses incoming/read/text/from/time/weekday/age/views/markdownPath; resolveDate :305-343): add it (c.add(DAY_OF_YEAR, -daysAgo) after the time is set) or every saved message is dated today. ~3 lines. Inline 'markdown' is not supported either: the workout plan now uses markdownPath markdown/workout.md (a rich_message article, PromoDemoSeeder.java:458-461)",
+    "tag order: ties are sorted by document id DESCENDING on every local tag update (MessagesController.java:24022-24027, after the ✅ tap), the opposite of iOS — assign the tag emoji document ids descending in chip order (⭐ highest … 💸 lowest) and answer TL_messages_savedReactionsTags in that order so the list does not reorder when ✅ is added. The manifest alts carry U+FE0F differences (⭐️, ❗️, 🛍, 🗂): reactions.item / searchTags.item matching must ignore U+FE0F",
+    "command steps parse only args.variant (PromoDemoProfile.java:178-182): the new scroll command needs list/toTarget/edge/durationMs/easing parsed; the geometry command logs PromoDemoQuote's article frame (PromoDemoAutopilot.java:218-220) — add a chat-list variant for the loop check",
+    "chip auto-scroll: tapping the 2nd visible chip (🛍️ after the ⏰-at-left scroll) runs listView.smoothScrollBy(-50 dp) (SearchTagsList.java:281-289) at 8.017 — not in the storyboard (plan decision 12); it must also follow the time scale"
+  ],
+  "_placeholders": {
+    "avatars/sarah.jpg": "needed from user (rainbow-hair woman)",
+    "avatars/ny24-party.jpg": "needed from user (deer in tuxedo)",
+    "avatars/jessica.jpg": "needed from user (glasses + earmuffs)",
+    "avatars/foodie-friends.jpg": "needed from user (cartoon girl + food)",
+    "avatars/david.jpg": "needed from user (beard, cycling helmet)",
+    "avatars/mark.jpg": "copy of telegram-ios-master/tools/promo-demo/appstore/avatars/james.jpg",
+    "avatars/gym-coach.jpg": "needed from user (B/W bodybuilder)",
+    "avatars/life-goals.jpg": "needed from user (dartboard)",
+    "avatars/rwanda-awaits.jpg": "generate: three horizontal bands #00A1DE / #FAD201 / #20603D, 640x640",
+    "avatars/wife.jpg": "needed from user; placeholder appstore/avatars/penelope.jpg",
+    "avatars/roberto.jpg, avatars/halbert.jpg": "copies from appstore/avatars (story-stack fillers, iOS only)",
+    "photos/rwanda.jpg": "needed from user (misty hills, huts, gorilla)",
+    "photos/ny24-1..10.jpg": "3 needed from user (crowd, stage, fireworks); placeholders appstore/photos/roxanne-1..9.jpg + cat-1.jpg",
+    "photos/david.jpg": "needed from user (sunset); placeholder appstore/photos/cat-2.jpg",
+    "stories/*.jpg": "any 3 photos (story rings only, iOS; placeholders appstore/photos/cat-3..5.jpg)",
+    "wallpapers/gradient.jpg": "generate 1206x2622: deep green top-left → light yellow-green centre-right → brown/orange bottom-right"
+  },
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 6
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": false,
+  "startTab": "chats",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "emoji": "🧁",
+    "premium": true
+  },
+  "customEmoji": {
+    "⭐": "assets/emoji/RestrictedEmoji-387.tgs",
+    "🎓": "assets/emoji/RestrictedEmoji-222.tgs",
+    "🔑": "assets/emoji/RestrictedEmoji-601.tgs",
+    "💼": "assets/emoji/RestrictedEmoji-228.tgs",
+    "✅": "assets/emoji/RestrictedEmoji-695.tgs",
+    "✍️": "assets/emoji/RestrictedEmoji-167.tgs",
+    "⏰": "assets/emoji/RestrictedEmoji-564.tgs",
+    "🛍️": "assets/emoji/RestrictedEmoji-606.tgs",
+    "📚": "assets/emoji/RestrictedEmoji-636.tgs",
+    "✈️": "assets/emoji/RestrictedEmoji-517.tgs",
+    "💡": "assets/emoji/RestrictedEmoji-567.tgs",
+    "💸": "assets/emoji/RestrictedEmoji-569.tgs",
+    "❤️": "assets/emoji/RestrictedEmoji-648.tgs",
+    "🏆": "assets/emoji/RestrictedEmoji-484.tgs",
+    "❗": "assets/emoji/RestrictedEmoji-689.tgs",
+    "🤡": "assets/emoji/RestrictedEmoji-109.tgs",
+    "💬": "assets/emoji/RestrictedEmoji-726.tgs",
+    "🗂️": "assets/emoji/RestrictedEmoji-634.tgs",
+    "👻": "assets/emoji/RestrictedEmoji-111.tgs"
+  },
+  "tagTitles": {
+    "🏆": "Goals",
+    "🔑": "Passwords",
+    "📚": "Study",
+    "✈️": "Travel"
+  },
+  "savedTags": {
+    "_stage2": "DECISIONS 51. searchCaret false: no caret in 'Search messages or tags'. searchArrows false: no up/down buttons over the Anniversary bubble. landTopInset 3 (dp below the 38 dp chip strip, ~7.5 dp below the chips; landMaxShift 75 dp cap): a tag filter's first result lands whole below the strip, placed before the new rows' first frame (the app's cross-fade unchanged). applyBurst false + applyFlyMs 300: one check mark flies from the picker into the chip on the clip clock (lands ~f230), no copies / orange disc / rings. authorOnMedia true: the author line above a forwarded saved photo ('Rwanda Awaits').",
+    "searchCaret": false,
+    "searchArrows": false,
+    "landTopInset": 3,
+    "landMaxShift": 75,
+    "applyBurst": false,
+    "applyFlyMs": 300,
+    "authorOnMedia": true
+  },
+  "savedMessages": {
+    "messages": [
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 400,
+        "text": "Q1 OKRs: ship the redesign, hire two engineers, cut churn by 10%.",
+        "tags": [
+          "⭐",
+          "🎓",
+          "💼",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 396,
+        "text": "Wi-Fi router admin login: see the sticker on the box.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 392,
+        "text": "Reading list: Deep Work, Atomic Habits, The Pragmatic Programmer.",
+        "tags": [
+          "📚",
+          "⭐",
+          "💡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 388,
+        "text": "Flight BA2491 LHR → KGL, 22 Dec, 21:35. Seat 14A.",
+        "tags": [
+          "✈️",
+          "⏰",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 384,
+        "text": "Backup codes are in the safe, second shelf.",
+        "tags": [
+          "🔑",
+          "⭐",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 380,
+        "text": "Dentist, 12 Jan 10:00. Bring the insurance card.",
+        "tags": [
+          "⏰",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 376,
+        "text": "Monthly budget: rent 1,450 · groceries 400 · savings 600.",
+        "tags": [
+          "💸",
+          "💼",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 372,
+        "text": "Thesis defence slides, final version v7.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✅",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 368,
+        "text": "Car insurance renewal due 5 Feb.",
+        "tags": [
+          "💸",
+          "⏰",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 364,
+        "text": "Packing list Lisbon: charger, adapter, sunscreen, hat.",
+        "tags": [
+          "✈️",
+          "🛍️",
+          "⏰"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 360,
+        "text": "Hotel booking ref 8841-PRG, check-in from 15:00.",
+        "tags": [
+          "✈️",
+          "🔑",
+          "✅",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 356,
+        "text": "Lecture notes: Thermodynamics, week 3.",
+        "tags": [
+          "🎓",
+          "📚",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 352,
+        "text": "Draft: Dear team, thank you all for an incredible year…",
+        "tags": [
+          "✍️",
+          "💼",
+          "💬"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 348,
+        "text": "Blog ideas: remote-work rituals, async stand-ups, deep-work Fridays.",
+        "tags": [
+          "✍️",
+          "💡",
+          "🗂️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 344,
+        "text": "Admin password hint: first pet + street number.",
+        "tags": [
+          "🔑",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 340,
+        "text": "Gift ideas for Mom: silk scarf, the gardening book, a spa day.",
+        "tags": [
+          "🛍️",
+          "❤️",
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 336,
+        "text": "Essay outline: intro, three arguments, conclusion.",
+        "tags": [
+          "🎓",
+          "✍️",
+          "📚"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 332,
+        "text": "Stand-up notes, 12 Jan: blockers cleared, demo on Thursday.",
+        "tags": [
+          "💼",
+          "✍️",
+          "✅"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 328,
+        "text": "GitHub recovery key: in the password manager, folder Work.",
+        "tags": [
+          "🔑",
+          "💼",
+          "🎓",
+          "⭐"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 324,
+        "text": "Weekly review every Friday at 16:00.",
+        "tags": [
+          "⏰",
+          "💼"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 320,
+        "text": "Streaming shared login — ask Dan before changing it.",
+        "tags": [
+          "🔑",
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 318,
+        "text": "Bank app PIN reminder: the year we met + 7.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 317,
+        "text": "Seminar reading: chapters 4–6 by Monday.",
+        "tags": [
+          "🎓"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 316,
+        "text": "Office door code changes on the 1st — check the mail.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "11:00 AM",
+        "daysAgo": 315,
+        "text": "Printer admin page: user admin, see the IT wiki for the key.",
+        "tags": [
+          "🔑"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Rwanda Awaits",
+        "forwardedFrom": "Rwanda Awaits",
+        "time": "8:55 AM",
+        "daysAgo": 315,
+        "text": "A land of stunning hills and majestic gorillas, promising an unforgettable adventure in the heart of Africa.",
+        "media": {
+          "type": "photo",
+          "path": "photos/rwanda-tall.jpg"
+        },
+        "tags": [
+          "✈️"
+        ],
+        "_stage2": "photos/rwanda-tall.jpg: the stand-in cropped to 840x960 so the post (author line + 318 dp picture + caption) fills the Travel result under the strip (see _stage2.rwanda); the author line comes from savedTags.authorOnMedia"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "7:45 AM",
+        "daysAgo": 283,
+        "text": "Tent, Sleeping Bag, Hiking Boots, Backpack, Water Bottle, Trail Mix, First Aid Kit, Map and Compass, Flashlight, Rain Gear",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Wife",
+        "forwardedFrom": "Wife",
+        "time": "11:30 AM",
+        "daysAgo": 279,
+        "text": "Just two things: a map and a compass. Now you can finally find the trash can and the laundry basket without asking for directions.\n\nLove, Your Wife 😄",
+        "replyQuote": {
+          "author": "Alexander",
+          "text": "What to buy at the mall?"
+        },
+        "tags": [
+          "🛍️",
+          "🤡"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "6:10 PM",
+        "daysAgo": 277,
+        "text": "Grocery List: Milk, bread, the thing that I'll forget as soon as I enter the store.",
+        "tags": [
+          "🛍️"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Gym Coach",
+        "forwardedFrom": "Gym Coach",
+        "time": "8:00 PM",
+        "tags": [
+          "🏆",
+          "❗"
+        ],
+        "markdownPath": "markdown/workout.md"
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "8:25 PM",
+        "text": "Study underwater to enhance focus and escape distractions.",
+        "tags": [
+          "💡",
+          "📚"
+        ]
+      },
+      {
+        "incoming": true,
+        "read": true,
+        "from": "Life Goals",
+        "forwardedFrom": "Life Goals",
+        "time": "9:41:10 PM",
+        "text": "Become a millionaire. Plan: Win lottery. Backup Plan: Become a billionaire.",
+        "tags": [
+          "✍️"
+        ]
+      },
+      {
+        "incoming": false,
+        "read": true,
+        "time": "9:41:30 PM",
+        "text": "Anniversary tomorrow. Buy gift, not just plant!",
+        "tags": []
+      }
+    ],
+    "wallpaper": {
+      "imagePath": "assets/review-bg/Animals.png"
+    }
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "NY24 Party",
+    "Sarah",
+    "Jessica",
+    "Foodie Friends",
+    "David",
+    "Mark"
+  ],
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "username": "sarah",
+      "avatarPath": "avatars/sarah.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Watching it now!"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:35 PM",
+          "text": "Did anyone watch the latest keynote?"
+        }
+      ],
+      "stories": [
+        {
+          "type": "photo",
+          "path": "stories/sarah.jpg"
+        }
+      ]
+    },
+    {
+      "firstName": "Jessica",
+      "username": "jessica",
+      "avatarPath": "avatars/jessica.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "9:10 PM",
+          "text": "Morning! Coffee later?"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:30 PM",
+          "text": "I hope you're enjoying your day as much as I am."
+        }
+      ]
+    },
+    {
+      "firstName": "David",
+      "username": "david",
+      "avatarPath": "avatars/david.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:21 PM",
+          "media": {
+            "type": "photo",
+            "path": "photos/david.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Mark",
+      "username": "mark",
+      "avatarPath": "avatars/mark.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "9:20 PM",
+          "text": "Mind if I invite my friend?"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "emoji": "🎉",
+      "hidden": true
+    },
+    {
+      "firstName": "Ryan",
+      "emoji": "🥗",
+      "hidden": true
+    },
+    {
+      "firstName": "Gym",
+      "lastName": "Coach",
+      "avatarPath": "avatars/gym-coach.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Life Goals",
+      "avatarPath": "avatars/life-goals.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Rwanda Awaits",
+      "avatarPath": "avatars/rwanda-awaits.jpg",
+      "hidden": true,
+      "profileColor": 1,
+      "_stage2": "profileColor 1 = orange author line over the photo (the old clip's colour; iOS twin nameColor 1)"
+    },
+    {
+      "firstName": "Wife",
+      "avatarPath": "avatars/wife.jpg",
+      "hidden": true
+    },
+    {
+      "firstName": "Alexander",
+      "emoji": "🧭",
+      "hidden": true,
+      "premium": true,
+      "profileColor": 2,
+      "profileBackgroundEmoji": "👻"
+    }
+  ],
+  "groups": [
+    {
+      "title": "NY24 Party",
+      "avatarPath": "avatars/ny24-party.jpg",
+      "memberCount": 14,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Sarah",
+        "David"
+      ],
+      "messages": [
+        {
+          "from": "Sarah",
+          "incoming": true,
+          "read": true,
+          "time": "9:38 PM",
+          "text": "Who's bringing the speakers?"
+        },
+        {
+          "from": "Jennie",
+          "incoming": true,
+          "read": false,
+          "time": "9:40 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "photos/ny24-1.jpg",
+              "photos/ny24-2.jpg",
+              "photos/ny24-3.jpg",
+              "photos/ny24-4.jpg",
+              "photos/ny24-5.jpg",
+              "photos/ny24-6.jpg",
+              "photos/ny24-7.jpg",
+              "photos/ny24-8.jpg",
+              "photos/ny24-9.jpg",
+              "photos/ny24-10.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Foodie Friends",
+      "avatarPath": "avatars/foodie-friends.jpg",
+      "memberCount": 9,
+      "unread": 7,
+      "members": [
+        "Ryan",
+        "Jessica",
+        "Mark"
+      ],
+      "messages": [
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:12 PM",
+          "text": "Lunch tomorrow?"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:14 PM",
+          "text": "I'm in!"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:16 PM",
+          "text": "Same"
+        },
+        {
+          "from": "Jessica",
+          "incoming": true,
+          "read": false,
+          "time": "9:20 PM",
+          "text": "Somewhere near the office please"
+        },
+        {
+          "from": "Mark",
+          "incoming": true,
+          "read": false,
+          "time": "9:23 PM",
+          "text": "Thai?"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:26 PM",
+          "text": "Had Thai yesterday 😅"
+        },
+        {
+          "from": "Ryan",
+          "incoming": true,
+          "read": false,
+          "time": "9:29 PM",
+          "text": "Anyone know a good vegan restaurant near the office?"
+        }
+      ]
+    }
+  ],
+  "script": "script.android.json",
+  "availableReactions": [
+    {
+      "emoji": "👻",
+      "title": "Ghost",
+      "path": "assets/emoji/RestrictedEmoji-111.tgs"
+    }
+  ],
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Animals.png"
+}

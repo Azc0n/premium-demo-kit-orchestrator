@@ -1,0 +1,156 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "timezone": "Asia/Dubai",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "_comment": "'Blue' is the app's default light theme (Theme.java built-in names).",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 4.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "mapSnapshotPath": "assets/map.png",
+  "mapImagePath": "assets/map-full.jpg",
+  "customEmoji": {
+    "cake": "assets/review8/cake.tgs"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "recently",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "bio": "Sweet Bakery offers an exquisite selection of handmade cakes, pastries, and breads, crafted using traditional recipes and the finest ingredients.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Bakery Island, Sweet Street, Dubai, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:30 AM",
+          "_placeholder": "App Store seed photo roxanne-6.jpg (donuts) until the flower-crown cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:31 AM",
+          "_placeholder": "App Store seed photo roxanne-9.jpg (coffee) until the geometric cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:32 AM",
+          "_placeholder": "App Store seed photo roxanne-7.jpg (dried flowers) until the rainbow drip cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-4.jpg",
+          "time": "8:33 AM",
+          "_placeholder": "stage 2 (DECISIONS 8 / 25): grid row 2, App Store seed photo roxanne-4.jpg (toast) until three more bakery photos exist"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:34 AM",
+          "_placeholder": "grid row 2: post-1 again (only the row's top sliver is inside the window)"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:35 AM",
+          "_placeholder": "grid row 2: post-2 again"
+        }
+      ],
+      "sharedMediaTabs": [
+        "media",
+        "files",
+        "links",
+        "music",
+        "voice"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Welcome to Sweet Bakery! Fresh pastries every morning.",
+          "time": "8:30 AM",
+          "weekday": "Sat"
+        },
+        {
+          "incoming": false,
+          "text": "Do you take custom cake orders?",
+          "time": "9:40 AM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Yes! Send us your idea and we will bake it.",
+          "time": "9:41 AM",
+          "weekday": "Mon"
+        }
+      ]
+    }
+  ],
+  "traceVisualClock": true,
+  "demoLook": {
+    "glassBlurDp": 24
+  }
+}

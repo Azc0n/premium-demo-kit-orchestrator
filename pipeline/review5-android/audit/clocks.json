@@ -1,0 +1,114 @@
+{
+  "raw/logs/effects.android.en.clock.log": {
+    "ChatMessageCell": {
+      "samples": 155,
+      "expected": 7.0,
+      "measured": 7.0,
+      "worst_ms": 0.857
+    },
+    "ImageReceiver": {
+      "samples": 7,
+      "expected": 7.0,
+      "measured": 7.0001,
+      "worst_ms": 0.714
+    },
+    "FireworksOverlay": {
+      "samples": 1,
+      "expected": 7.0,
+      "measured": 6.9995,
+      "worst_ms": 0.429
+    },
+    "SvgPlaceholder": {
+      "samples": 2,
+      "expected": 7.0,
+      "measured": 7.0,
+      "worst_ms": 0.0
+    }
+  },
+  "raw/logs/faster_download.android.en.clock.log": {
+    "ChatMessageCell": {
+      "samples": 84,
+      "expected": 7.0,
+      "measured": 6.9999,
+      "worst_ms": 0.714
+    },
+    "MediaActionDrawable": {
+      "samples": 56,
+      "expected": 7.0,
+      "measured": 7.0002,
+      "worst_ms": 0.857
+    },
+    "ImageReceiver": {
+      "samples": 2,
+      "expected": 7.0,
+      "measured": 7.0004,
+      "worst_ms": 0.429
+    }
+  },
+  "raw/logs/pm_noforwards.android.en.clock.log": {
+    "ChatMessageCell": {
+      "samples": 72,
+      "expected": 6.0,
+      "measured": 6.0001,
+      "worst_ms": 0.833
+    },
+    "TypingDotsDrawable": {
+      "samples": 1,
+      "expected": 6.0,
+      "measured": 6.0005,
+      "worst_ms": 0.833
+    },
+    "FireworksOverlay": {
+      "samples": 2,
+      "expected": 6.0,
+      "measured": 6.0001,
+      "worst_ms": 0.167
+    }
+  },
+  "raw/logs/rich_formatting.android.en.clock.log": {
+    "ChatMessageCell": {
+      "samples": 5,
+      "expected": 8.0,
+      "measured": 7.9999,
+      "worst_ms": 0.375
+    },
+    "ArticlePhoto": {
+      "samples": 4,
+      "expected": 8.0,
+      "measured": 7.9846,
+      "worst_ms": 0.5
+    },
+    "TypingDotsDrawable": {
+      "samples": 1,
+      "expected": 8.0,
+      "measured": 7.9997,
+      "worst_ms": 0.625
+    },
+    "FireworksOverlay": {
+      "samples": 1,
+      "expected": 8.0,
+      "measured": 7.9998,
+      "worst_ms": 0.375
+    }
+  },
+  "raw/logs/todo.android.en.clock.log": {
+    "ChatMessageCell": {
+      "samples": 91,
+      "expected": 7.0,
+      "measured": 6.9998,
+      "worst_ms": 0.857
+    },
+    "RecyclerListView": {
+      "samples": 4,
+      "expected": 7.0,
+      "measured": 7.0028,
+      "worst_ms": 0.286
+    },
+    "ImageReceiver": {
+      "samples": 9,
+      "expected": 7.0,
+      "measured": 7.0002,
+      "worst_ms": 0.571
+    }
+  }
+}

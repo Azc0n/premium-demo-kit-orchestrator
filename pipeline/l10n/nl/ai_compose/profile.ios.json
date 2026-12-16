@@ -1,0 +1,192 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Zullen we deze week uit eten gaan?"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "Welke dag?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formeel",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Kort",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Stamstijl",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Bijbels",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Zakelijk",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Op donderdag ben ik gebonden aan zwoegen, maar op vrijdag bij zonsondergang ben ik vrij. Of laat ons brood breken bij zaterdagmiddags hoge zon. Want voorwaar staat er geschreven: \"Een vrolijk hart doet goed als een medicijn.\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Donderdag kan ik niet, dus vrijdagavond of zaterdagmiddag",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "Donderdag kan ik niet, dus vrijdagavond 🌛 of zaterdagmiddag 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 40,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 61,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "Ik had moeten zeggen dat ik zondag en maandag ook vrij ben – dat zijn mijn vrije dagen. Waar wil je heen?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 7,
+            "length": 6,
+            "old": "moete"
+          },
+          {
+            "type": "replace",
+            "offset": 14,
+            "length": 6,
+            "old": "zegge"
+          },
+          {
+            "type": "replace",
+            "offset": 59,
+            "length": 5,
+            "old": "–dat"
+          },
+          {
+            "type": "replace",
+            "offset": 70,
+            "length": 10,
+            "old": "me vrije"
+          },
+          {
+            "type": "replace",
+            "offset": 93,
+            "length": 6,
+            "old": "wilt je"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            450,
+            716,
+            983,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

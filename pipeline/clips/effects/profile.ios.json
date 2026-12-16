@@ -1,0 +1,78 @@
+{
+  "_comment": "effects clip, iOS promo-demo profile (English). Emma (premium, online), three bubbles yesterday at 9:41 PM; the draft is set by the script's lead. messageEffects: the manifest assets/effects.json (shared with Android: 71 emoji effects, 15 premium sticker effects; seeded into the availableMessageEffects cache). Arrivals (command deliver): Emma's thank-you with 🦄 and her round video with ❤️. STAND-INS: the sticker-effect set (on-disk premium packs, the strawberry with gift tapped), the round video (a cut of the App Store emma-round). Default wallpaper (decision). Planner drafts in drafts/. reportDemo: one 👍 reaction only — the effect picker's item action returns early without the account's reaction list.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:40 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/review/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Hey!",
+          "time": "9:41:10 PM",
+          "daysAgo": 0
+        },
+        {
+          "incoming": true,
+          "text": "I'm celebrating my birthday this Saturday at 7 PM and would love for you to join! Let me know if you can make it. 💃",
+          "time": "9:41:20 PM",
+          "daysAgo": 0
+        },
+        {
+          "incoming": false,
+          "text": "Thanks for the invite! I'm excited to celebrate with you. See you Saturday! 🥰",
+          "time": "9:41:30 PM",
+          "daysAgo": 0
+        }
+      ],
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma",
+      "incoming": true,
+      "text": "Thank you so much! I appreciate your kind wishes and look forward to a joyful year ahead.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/review/evening.mp4",
+        "thumbnailPath": "assets/review/evening.jpg",
+        "duration": 3,
+        "width": 480,
+        "height": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

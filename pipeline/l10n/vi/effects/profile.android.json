@@ -1,0 +1,96 @@
+{
+  "appLanguage": "vi",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Chào bạn!",
+          "read": true,
+          "time": "10:30:10 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Thứ Bảy này 19:00 mình tổ chức sinh nhật, rất mong bạn đến chung vui! Nhắn mình biết bạn đi được nhé. 💃",
+          "read": true,
+          "time": "10:30:20 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": false,
+          "text": "Cảm ơn lời mời nhé! Háo hức được chung vui với bạn lắm. Hẹn gặp Thứ Bảy! 🥰",
+          "read": true,
+          "time": "10:30:30 PM",
+          "weekday": "Mon"
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-math-ios.jpg"
+      }
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "Cảm ơn bạn rất nhiều! Mình rất trân trọng những lời chúc tốt đẹp và mong đón một năm mới thật vui.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "languageFile": "lang.xml"
+}

@@ -1,0 +1,128 @@
+{
+  "feature": "animated_emoji",
+  "region": "bottom",
+  "duration": 7.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "keyboard": true,
+  "stillBackground": true,
+  "lead": 2.6,
+  "tail": 0.5,
+  "warmup": true,
+  "autoConfirm": 0.05,
+  "stableMaxPixels": 300000,
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "command",
+      "name": "openKeyboard",
+      "hidden": true
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 1.033,
+      "action": "type",
+      "target": "composer.input",
+      "text": "I almost forgot ",
+      "rollIn": true,
+      "stagger": 0.024,
+      "params": {
+        "glyph": 0.146,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 2.383,
+      "action": "tap",
+      "target": "composer.emoji"
+    },
+    {
+      "t": 2.4,
+      "action": "command",
+      "name": "emojiPanelToPack",
+      "params": {
+        "pack": "Telemoji"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.017,
+      "action": "tap",
+      "target": "emoji.tile:Telemoji:😀"
+    },
+    {
+      "t": 3.83,
+      "action": "tap",
+      "target": "emoji.tab:RoboEmoji"
+    },
+    {
+      "t": 4.87,
+      "action": "tap",
+      "target": "emoji.tile:RoboEmoji:16"
+    },
+    {
+      "t": 5.62,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 6.935,
+      "action": "command",
+      "name": "openKeyboard",
+      "hidden": true
+    },
+    {
+      "t": 7.05,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.4,
+        "distance": 266
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.1,
+      "action": "command",
+      "name": "restartCustomEmoji",
+      "params": {
+        "frame": 7
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 8.0,
+      "action": "end"
+    }
+  ],
+  "_stage2": "DECISIONS 45: rewind in order (keyboard first at 9.40, slideReset at 9.55 after the resize) and no pending clock on the sent bubbles (autoConfirm 0.05: each send confirmed 0.05 clip-s after it is held; the confirmSentMessages beats at 5.783 / 8.533 left the clock ~15 frames)",
+  "frames": 450
+}

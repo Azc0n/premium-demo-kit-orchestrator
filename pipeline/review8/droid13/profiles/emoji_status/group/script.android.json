@@ -1,0 +1,335 @@
+{
+  "feature": "emoji_status",
+  "region": "top",
+  "duration": 19.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "profileTab"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "beats": [
+    {
+      "t": -0.6,
+      "action": "command",
+      "name": "statusQuietReset",
+      "params": {
+        "peers": [
+          "Sydney Parks",
+          "Katie",
+          "Brian Garner"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.88,
+      "action": "tap",
+      "target": "profile.status"
+    },
+    {
+      "t": 1.65,
+      "action": "tap",
+      "target": "status.item:status-game"
+    },
+    {
+      "t": 2.04,
+      "action": "command",
+      "name": "statusBurst",
+      "hidden": true,
+      "params": {
+        "peer": "me",
+        "where": "profile",
+        "sizeDp": 121,
+        "particles": 10
+      }
+    },
+    {
+      "t": 3.65,
+      "action": "tap",
+      "target": "profile.status"
+    },
+    {
+      "t": 4.43,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 2.2
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.29,
+      "action": "longPress",
+      "target": "status.tile:Duck Emoji/15",
+      "hold": 0.88
+    },
+    {
+      "t": 8.535,
+      "action": "tap",
+      "target": "contextMenu.item:@SetEmojiStatusUntil2Days"
+    },
+    {
+      "t": 8.89,
+      "action": "command",
+      "name": "statusBurst",
+      "hidden": true,
+      "params": {
+        "peer": "me",
+        "where": "profile",
+        "sizeDp": 121,
+        "particles": 10
+      }
+    },
+    {
+      "t": 10.133,
+      "action": "open",
+      "screen": "chatList"
+    },
+    {
+      "t": 11.067,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Sydney Parks",
+        "emoji": "status-gift"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.067,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Sydney Parks",
+        "where": "chatList",
+        "sizeDp": 88,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.6,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Katie",
+        "emoji": "status-palm"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.6,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Katie",
+        "where": "chatList",
+        "sizeDp": 88,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.067,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Brian Garner",
+        "emoji": "duck-lol"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.067,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Brian Garner",
+        "where": "chatList",
+        "sizeDp": 88,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.4,
+      "action": "command",
+      "name": "videoChatSetup",
+      "params": {
+        "group": "Digital Nomads",
+        "participants": [
+          {
+            "peer": "Katie",
+            "speaking": true
+          },
+          {
+            "peer": "Brian Garner",
+            "about": "23 y.o. designer from San Francisco"
+          },
+          {
+            "peer": "Monica Woods"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.7,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Digital Nomads",
+      "params": {
+        "animated": true
+      }
+    },
+    {
+      "t": 14.65,
+      "action": "tap",
+      "target": "chat.callPanel"
+    },
+    {
+      "t": 15.48,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Katie",
+        "where": "call",
+        "sizeDp": 78,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.52,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Brian Garner",
+        "where": "call",
+        "sizeDp": 78,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.5,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "me",
+        "where": "call",
+        "sizeDp": 78,
+        "particles": 8
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.4,
+      "action": "command",
+      "name": "statusReturn",
+      "params": {
+        "step": "cover",
+        "source": "call",
+        "tab": "profile",
+        "peers": [
+          "me",
+          "Sydney Parks",
+          "Katie",
+          "Brian Garner"
+        ],
+        "wait": 0.357
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.942,
+      "action": "command",
+      "name": "statusReturn",
+      "params": {
+        "step": "slide",
+        "duration": 0.463
+      },
+      "hidden": true
+    },
+    {
+      "t": 19.5,
+      "action": "end"
+    }
+  ],
+  "slideTransitionMs": 482,
+  "slideOpen402": [
+    0,
+    2,
+    8,
+    20,
+    38,
+    61,
+    88,
+    118,
+    150,
+    181,
+    212,
+    242,
+    269,
+    292,
+    312,
+    330,
+    345,
+    357,
+    368,
+    377,
+    384,
+    390,
+    394,
+    397,
+    399,
+    401,
+    402
+  ],
+  "slideClose402": [
+    0,
+    2,
+    8,
+    20,
+    38,
+    61,
+    88,
+    118,
+    150,
+    181,
+    212,
+    242,
+    269,
+    292,
+    312,
+    330,
+    345,
+    357,
+    368,
+    377,
+    384,
+    390,
+    394,
+    397,
+    399,
+    401,
+    402
+  ],
+  "frames": 1170
+}

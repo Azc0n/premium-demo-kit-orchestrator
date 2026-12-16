@@ -1,0 +1,124 @@
+{
+  "_comment": "voice_to_text clip, Android 13.2.0 promo-demo profile (English). Contact Lane Mccarthy (decision 1: the App Store cast for 'Lane Mccarthy'; the supplied Emma avatar). Arrivals (command deliver): the 0:06 voice and the 0:08 round video with their transcripts (PromoDemoVoice answers messages.transcribeAudio after each delay); voiceToText: the recorded outgoing voice's transcript and the 👍 reaction set (the designers' files). STAND-INS: the sauce-shelf picture (rendered), the duck sticker (UtyaD party duck for the old Utya wizard), the voice (a cut of the App Store emma-voice), the round video (a cut of the App Store emma-round). Planner drafts in drafts/.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "devicePermissions": [
+    "android.permission.RECORD_AUDIO"
+  ],
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Lane",
+      "lastName": "Mccarthy",
+      "username": "lane",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Valentine.png"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "text": "Oh my god, look at this selection of hot sauces!",
+          "time": "10:30 PM",
+          "media": {
+            "type": "photo",
+            "path": "assets/sauce-shop.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/transcribe.tgs",
+            "emoji": "🥳"
+          }
+        }
+      ],
+      "_stage2": "DECISIONS 11: no photo — the helmet stand-in (emma.jpg) is gone; the app's own initials avatar until the owner's file",
+      "avatarPath": "assets/lane.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Lane Mccarthy"
+  ],
+  "arrivals": [
+    {
+      "peer": "Lane Mccarthy",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "voice",
+        "path": "assets/voice-6s.ogg",
+        "duration": 6,
+        "transcription": "Get some hot ones and something less spicy for my parents.",
+        "transcriptionDelay": 0.9
+      }
+    },
+    {
+      "peer": "Lane Mccarthy",
+      "incoming": true,
+      "text": "",
+      "media": {
+        "type": "round",
+        "path": "assets/lane-message.mp4",
+        "thumbnailPath": "assets/lane-preview.jpg",
+        "duration": 8,
+        "size": 480,
+        "transcription": "Maybe a fiery cherry or a barbecue burner. I don't know actually, you're the expert on sauces.",
+        "transcriptionDelay": 0.45
+      }
+    }
+  ],
+  "voiceToText": {
+    "outgoingTranscription": "Is sweet sriracha ok?",
+    "outgoingDelay": 1.1,
+    "reaction": {
+      "emoji": "👍",
+      "title": "Thumbs Up",
+      "static": "assets/thumbsup-static.webp",
+      "appear": "assets/thumbsup-appear.tgs",
+      "select": "assets/thumbsup-select.tgs",
+      "activate": "assets/thumbsup-activate.tgs",
+      "effect": "assets/thumbsup-effect.tgs",
+      "center": "assets/thumbsup-center.tgs"
+    },
+    "recordedDuration": 3
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Valentine.png",
+  "visualClock": {
+    "messageHeaderFade": 59
+  }
+}

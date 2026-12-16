@@ -1,0 +1,188 @@
+{
+  "feature": "business_location",
+  "region": "top",
+  "duration": 3.5,
+  "theme": "light",
+  "language": "uz",
+  "_stage2": [
+    "Stage 2 (2026-11-13), Android. DECISIONS 26: the Location screen grows out of the map thumbnail and shrinks back into it ('zoomTransition', PromoDemoLocationZoom.java) instead of the product's fade / the demo's slide.",
+    "DECISIONS 5: 'pressHighlight': false removed (the row's ripple is back; the hold test lists a ripple's faint fade, it no longer fails it).",
+    "DECISIONS 7: 'tapMs': 130 removed (default 80 ms real = 1 clip frame): it existed for the old 9-frame fade, whose first frame was a 16 % blend right after the ring's landed frame; the zoom starts with a 1 % step, and with 130 ms the screen would react 3-4 frames after the ring lands instead of the old clip's 1-2. Put 'tapMs': 130 back only if verify flags the landed ring frame (f28/f29 or f147/f148) as a hold in motion.",
+    "DECISIONS 15 / 8 (the same Sweet Bakery start as business_hours, rows 24 / 25): 'start.scrollOffset': 14 (the first bio line out of the header's fade); six posts in profile.android.json (no grey band under a single grid row).",
+    "Beat times: the open tap moved 0.500 -> 0.483 (touch-down f29) and the close tap 2.483 -> 2.467 (f148), so the zoom's first frame lands where the old clip's did (f31 / f151): the click fires on the touch-up one frame after the touch-down, the screen is created and laid out within about one more frame, then the animator starts."
+  ],
+  "start": {
+    "screen": "profile",
+    "peer": "Shirin nonvoyxona",
+    "scroll": "infoBlockUnderNavBar",
+    "state": "header collapsed, bio shown in full, hours collapsed, location row with the map thumbnail (centre ~ (352, 330) dp with scrollOffset 14), Posts tab selected, two grid rows (the second one's top sliver ends the window)",
+    "note": "scroll 'infoBlockUnderNavBar' = the info block's first row (the bio) pinned right under the collapsed navigation bar; Android: PromoDemoScript.applyStartScroll -> ProfileActivity.promoDemoPinInfo() (anchored on userInfoRow, the bio expanded as a tap on 'more' leaves it); iOS: the first info section's top edge under the navigation bar",
+    "scrollOffset": 14,
+    "_scrollOffset": "Android, stage 2 (DECISIONS 15; business_hours row 24): the info card's top 14 dp below the bar, out of the 13.2 header's fade (the first bio line was washed out: min luma 108 against 0-53 for the other lines on the 11-05 delivery)"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "locationSheetTop": 448,
+  "_locationSheetTop": "Android, demo-only: the Location screen rests with its sheet's top edge 448 dp from the screen's top (the old clip's panel top, 431 pt of its 580 pt window, scaled to 603). 13.2 rests a shared place's sheet at ~699 dp of 874 (take 1 measured the padding row at -69.3 dp: the two rows end at the screen's bottom and the list clamps there, whatever offset the app asks for), i.e. below the top 603 dp window, so the panel would not be in the clip at all; the option adds bottom padding to the list and scrolls it so the sheet rests at the given place (the elements are the app's, their place is not). Drop the key for the app's own position.",
+  "zoomTransition": {
+    "duration": 0.333,
+    "curve": [
+      0.35,
+      0.05,
+      0.0,
+      1.0
+    ],
+    "dim": 0.295,
+    "fromScale": 0.2,
+    "windowBottom": 603,
+    "thumbFade": 0.06
+  },
+  "_zoomTransition": "Android, demo-only (DECISIONS 26; PromoDemoLocationZoom): LocationActivity opened from the profile's location row grows out of the row's 44 dp thumbnail and shrinks back into it on Back. One progress p for everything, 'duration' clip seconds on cubic-bezier 'curve' (the same forward curve on the way back): the card's rectangle goes linearly from the thumbnail's (radius 4 dp) to x 0..402, y 0..'windowBottom' dp (radius 0, no shadow); inside it the Location screen is scaled by lerp('fromScale', 1, p) about the map's camera point (the pin's tip), which travels linearly from the thumbnail's centre to its place; the profile under it is covered by black at 'dim' * p; the thumbnail's own picture stays over the card until p = 'thumbFade'. Measured on premium_promo_videos/android/business_location.mp4: edges and pin of f31-f49 and f151-f169 give p = 0.012 0.048 0.142 0.321 0.501 0.626 0.713 0.779 0.830 0.868 0.901 0.926 0.947 0.963 0.976 0.986 0.992 0.997 1.0 (20 frames, bezier fit rmse 0.004); dim 1 -> 0.705 on the same p; corner radius 4 dp -> 0 linearly. 'fromScale' 0.2 = how the thumbnail asset shows the same map (assets/map.png = the centre 660 px of map-full.jpg at 264 px, drawn at 132 px), so the map inside the card continues the thumbnail's (the old clip scaled its screen 0.49 -> 1: its thumbnail pin was 46 px against 94 px; ours is 9.8 dp against 44.3 dp = 0.22). Remove the key for the layout's own transition (the demo slide of 'slideTransitionMs').",
+  "loop": {
+    "returnsToStart": true,
+    "check": "the logGeometry rows at t=0 and t=3.45 must be equal (every profile row at its t=0 top, the thumb point equal); the log has 'zoomTransition' open start/end and close start/end lines (4 in the take, 4 in the warm-up); last 0.5 s static; frame 209 == frame 0 (seam force)",
+    "pinned": [
+      "status bar clock",
+      "presence text (last seen recently)",
+      "demo date (Tuesday 10:30 AM) so Open and today's hours never recompute"
+    ]
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0",
+        "label": "t0"
+      },
+      "note": "the start state's rows and the thumbnail position (compare with the 'end' line for the loop)"
+    },
+    {
+      "t": 0.0,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "static profile hold, frames 0-28; the finisher draws the approach ring of the tap from f2"
+    },
+    {
+      "t": 0.4667,
+      "action": "tap",
+      "target": "profile.row:Location.thumbnail",
+      "note": "touch-down frame 28 (0.4667; first stage-2 take: 0.483 gave the zoom's first step on f32 and its end on f51.3, one frame after the old clip's f31-f50) on the map thumbnail (the whole row is the control; the row's ripple shows): the click fires on the touch-up (80 ms real = 1 clip frame) -> ProfileActivity.openLocation -> LocationActivity(3) pushed -> LocationActivity.onCustomTransitionAnimation -> PromoDemoLocationZoom: the card grows out of the thumbnail from ~f31 (old clip: first step f31), half-way ~f35-36, the screen fills the window by ~f51 (old: f49-50); the profile under it dims to 70 %",
+      "hidden": false
+    },
+    {
+      "t": 0.867,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "hold on the Location screen f52-147 (old clip: f51-150): glass back pill + 'Open in Maps' pill over the map image with the pin, the sheet (pin icon, 'Sweet Bakery', the address, Directions) resting at locationSheetTop"
+    },
+    {
+      "t": 1.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "map",
+        "label": "map"
+      },
+      "note": "the Location screen's list rows (the padding row's bottom = the sheet's content top) for the notes"
+    },
+    {
+      "t": 2.467,
+      "action": "tap",
+      "target": "nav.back",
+      "note": "touch-down frame 148 on the Location screen's glass back pill (SimpleActionBar back button): finishFragment -> closeLastFragment -> LocationActivity.onCustomTransitionAnimation(false) -> PromoDemoLocationZoom: the screen shrinks into the thumbnail from ~f150 (old clip: f151 first step), the card is the thumbnail again by ~f170 (old: f169), the profile's dim goes with it. The old clip closed without a touch; the tap stays (plan decision 2; DECISIONS 7: a ring on every real touch)",
+      "hidden": false
+    },
+    {
+      "t": 3.0,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "profile hold f172-209 = the start state (old clip: f170-209)"
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end",
+        "label": "end"
+      },
+      "note": "must equal the t0 line (rows, thumb); inside the static hold"
+    },
+    {
+      "t": 4.0,
+      "action": "end",
+      "target": null,
+      "params": {},
+      "note": "duration 3.5 + tail 0.5"
+    }
+  ],
+  "targets": {
+    "profile.row:Location": "Android: the ProfileLocationCell of the profile list, found by its class (PromoDemoTargets.locationRow; language-neutral); iOS: PeerInfoScreenAddressItemNode",
+    "profile.row:Location.thumbnail": "Android: ProfileLocationCell.promoDemoThumbCenter() = the 44 dp thumbnail's centre (right inset 16 dp, top 8 dp) in window coordinates — also the zoom's source rectangle (PromoDemoLocationZoom.thumbRect); iOS: the address item's image node centre",
+    "nav.back": "Android on LocationActivity: SimpleActionBar.getBackButton() (the glass back pill; getActionBar() is null there); iOS: the Location card's glass close (X)"
+  },
+  "setup": [
+    {
+      "action": "open",
+      "screen": "profile",
+      "peer": "Sweet Bakery",
+      "note": "pushed without animation right after launch"
+    },
+    {
+      "action": "tap",
+      "target": "profile.row:Location.thumbnail",
+      "note": "warm-up open of the Location screen (unrecorded; pays for the screen's first layout)"
+    },
+    {
+      "action": "wait",
+      "seconds": 2.0
+    },
+    {
+      "action": "tap",
+      "target": "nav.back",
+      "note": "warm-up close"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.0
+    },
+    {
+      "action": "scroll",
+      "target": "profile.list",
+      "to": "infoBlockUnderNavBar",
+      "note": "programmatic: info block top edge 14 dp under the collapsed navigation bar (start.scrollOffset); log 'positioned'"
+    }
+  ],
+  "postEffects": [
+    {
+      "name": "tapRingOpen",
+      "old": "composited light-blue ring f6-47 on the map thumbnail",
+      "proposal": "finishing pipeline (taps.json)",
+      "recommendation": "pipeline"
+    },
+    {
+      "name": "tapRingClose",
+      "old": "none (the close had no visible cause)",
+      "proposal": "finishing pipeline ring on the back pill, fades by ~f165",
+      "recommendation": "pipeline (show it)"
+    },
+    {
+      "name": "zoomOpenClose",
+      "old": "the thumbnail grows into a rounded card over a dimmed profile (f31-50) and shrinks back (f151-169), made in After Effects",
+      "proposal": "stage 2 (DECISIONS 26): made by the app — 'zoomTransition' (PromoDemoLocationZoom), measured on the old clip",
+      "recommendation": "in-app demo transition"
+    },
+    {
+      "name": "androidStatusBarCrop",
+      "old": "flat band, status bar cropped",
+      "proposal": "drop; standard 10:30 status bar stays",
+      "recommendation": "drop"
+    }
+  ]
+}

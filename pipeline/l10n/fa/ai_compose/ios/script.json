@@ -1,0 +1,218 @@
+{
+  "feature": "ai_compose",
+  "region": "top",
+  "duration": 19.5,
+  "theme": "light",
+  "language": "fa",
+  "start": {
+    "screen": "chat",
+    "peer": "Emily Parker"
+  },
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stillBackground": true,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": true,
+  "dustSpeed": 3.0,
+  "_options": "iOS take (Android: ../script.json). The old 19.500 s timeline; a finger beat's t = its touch. Plain typing one character per frame (the ✨ button appears at the third line, f101-106); the AI Editor laid out over a 271 pt keyboard space (sheetInCrop); styles and results from the profile's aiEditor (stage 2: reveal / steps = how a result reaches the Result text); sends confirmed by the script; the loop deletes both sent messages with the dust (clearChat).",
+  "_stage2": "DECISIONS 43 + 6 + 11 (2026-11-15). Touches moved for the app's tap latency, measured on the old clip (sheet top at 40 % of the frame height): ✨ 2.97→2.86 (old crossing f187.4, current f194.1), Send 9.80 (f601.8 vs f613.5), ✨ 12.98→12.87 (f787.4 vs f793.9), Fix 14.0→13.87 (old Fix content f842-850, current tab switch f853), Send 2 16.98→16.92 (a compromise: the still Fix result 49 f and the hold on both messages 68 f as the old 49 / 65; the sheet goes down ~6 f after the old's f1020). Deletion: old dust onset f1110 → clearChat 18.45 (onset = beat + 3 f), dustSpeed 3 (at 2 the last grains need 69 f: past f1169). The frog and the big 😋 are played by the render server (prerendered frames, one key per display frame, a table of 1168 clip frames (N-2: the normaliser maps f0 from a fresh capture and the rest one behind): f1169 = f0): frog 9 loops (rate 1296/1168), 😋 7 loops (rate 1260/1168, ~8 % faster: DECISIONS 6 allows).",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "sticker",
+        "frame": 0,
+        "rate": 1.1095890410958904,
+        "renderServer": false,
+        "period": 1168
+      },
+      "hidden": true,
+      "note": "the frog at 1296/1168 frames per clip frame (9 loops over a 1168-key table), from its prerendered frames: phase 33 at f0 and f1169 (the normaliser maps f0 from a fresh capture and the rest one capture behind: the table is N-2 long, as voice_to_text)",
+      "_stage3": "experiment 2026-11-26: the frog on the main-thread stepped driver (frame from the clip clock every tick) instead of the render-server table, whose phase at the end came out ~40 frog frames off (seam 3.84); previous: script.json.s3-renderserver"
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 0,
+        "rate": 1.0787671232876712,
+        "renderServer": false,
+        "period": 1168
+      },
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 6): the big custom 😋 (180 frames) on its inline layer at 1260/1168 (7 loops over a 1168-key table): phase 32 at f0 and f1169"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "start"
+      }
+    },
+    {
+      "t": 0.55,
+      "action": "type",
+      "target": "composer.input",
+      "text": "پنج‌شنبه سرم شلوغه، ولی جمعه کل عصر آزادم – یا می‌تونیم شنبه حدود ظهر ناهار بریم.",
+      "rollIn": true,
+      "stagger": 0.012,
+      "note": "#33: the field grows 1→4 lines, ✨ pops in at line 3 (f101-106)",
+      "params": {
+        "glyph": 0.22,
+        "blur": true
+      }
+    },
+    {
+      "t": 1.25,
+      "action": "command",
+      "name": "effectBurst",
+      "params": {
+        "emoji": "z-sparkles",
+        "at": [
+          28,
+          535
+        ],
+        "size": 140
+      },
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 43, old f84-165): the app's generic status/reaction burst with ✨ in its placeholders around the ✨ button; its first pieces at ~f99, the ✨ pops f101-106, the last pieces end ~f181 (before the sheet, f183)"
+    },
+    {
+      "t": 2.86,
+      "action": "tap",
+      "target": "composer.ai",
+      "note": "#171: the AI Editor opens on Style (sheet visible f183 as the old)"
+    },
+    {
+      "t": 3.3,
+      "action": "drag",
+      "from": [
+        312,
+        348
+      ],
+      "to": [
+        122,
+        348
+      ],
+      "duration": 0.32,
+      "easing": "easeInOut",
+      "note": "13.2's row (Prompt, Add Style, six styles) scrolls: swiped fully left it shows the six styles, as the old clip",
+      "params": {
+        "scrollHorizontal": true
+      }
+    },
+    {
+      "t": 4.0,
+      "action": "tap",
+      "target": "sheet.button:انجیلی",
+      "note": "#240: result at ~f300 (latency 900 ms), streamed f304-f407 (profile reveal)"
+    },
+    {
+      "t": 7.0,
+      "action": "tap",
+      "target": "sheet.button:کوتاه",
+      "note": "#420: result at ~f478 (latency 870 ms), streamed f478-f528"
+    },
+    {
+      "t": 9.0,
+      "action": "tap",
+      "target": "sheet.button:تبدیل به اموجی",
+      "note": "#540: 🌛 🌞 after 0.17 s (at once, as the old)"
+    },
+    {
+      "t": 9.8,
+      "action": "tap",
+      "target": "sheet.send",
+      "note": "#588: the sheet goes down f601-608 (old f600-607), the bubble lands"
+    },
+    {
+      "t": 10.1,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "params": {
+        "read": true
+      }
+    },
+    {
+      "t": 11.05,
+      "action": "type",
+      "target": "composer.input",
+      "text": "باید میگفتم که یکشمبه و دوشمبه هم ازادم – روزهای تاتیلم هستند. کوجا می‌خواهی برویم؟",
+      "rollIn": true,
+      "stagger": 0.012,
+      "note": "#663",
+      "params": {
+        "glyph": 0.22,
+        "blur": true
+      }
+    },
+    {
+      "t": 12.87,
+      "action": "tap",
+      "target": "composer.ai",
+      "note": "#772: sheet visible f783 (old f783)"
+    },
+    {
+      "t": 13.87,
+      "action": "tap",
+      "target": "sheet.button:اصلاح",
+      "note": "#832: Fix content ~f845; the uncorrected text at once (latency 0), corrections f857 have, f870 I'm, f884 Sunday, f897 Monday, f909 they're, f921 Where (profile steps), still f939-f988"
+    },
+    {
+      "t": 16.82,
+      "action": "tap",
+      "target": "sheet.send",
+      "note": "V5: aligned with REF Send 2"
+    },
+    {
+      "t": 17.05,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "params": {
+        "read": true
+      }
+    },
+    {
+      "t": 18.45,
+      "action": "command",
+      "name": "clearChat",
+      "hidden": true,
+      "note": "both sent messages dust from ~f1110 (old f1110) at dustSpeed 3 (all grains gone ~f1156), the history slides back; hold on both messages ~f1041-1109",
+      "params": {
+        "dust": true
+      }
+    },
+    {
+      "t": 1.25,
+      "action": "command",
+      "name": "effectBurst",
+      "params": {
+        "release": true
+      },
+      "hidden": true,
+      "note": "the played (empty) burst view back to the pool: the take replays the warm-up's"
+    },
+    {
+      "t": 19.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 20.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60,
+  "_stage3": "2026-11-25 (Claude): maxFrameRate 60 — the stream reveal is driven per frame from the main thread; at the simulator's 120 Hz it stalled (6 holds f317-f348 in the 11-15 draft). Previous: script.json.pre-stage3."
+}

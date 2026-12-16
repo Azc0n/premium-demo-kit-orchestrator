@@ -1,0 +1,5764 @@
+{
+ "gifts": [
+  {
+   "title": "Durov’s Cap",
+   "number": 1704,
+   "slug": "DurovsCap-1704",
+   "issued": 4710,
+   "total": 4774,
+   "model": {
+    "name": "Seabreeze",
+    "file": "DurovsCap-1704-model.tgs"
+   },
+   "pattern": {
+    "name": "Ouroboros",
+    "file": "DurovsCap-1704-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Neon Blue",
+    "center": "#7596f9",
+    "edge": "#6862e4",
+    "pattern": "#2828bc",
+    "text": "#cfddff"
+   }
+  },
+  {
+   "title": "Plush Pepe",
+   "number": 831,
+   "slug": "PlushPepe-831",
+   "issued": 2825,
+   "total": 2861,
+   "model": {
+    "name": "X-Ray",
+    "file": "PlushPepe-831-model.tgs"
+   },
+   "pattern": {
+    "name": "Celtic Cross",
+    "file": "PlushPepe-831-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Electric Purple",
+    "center": "#ca70c6",
+    "edge": "#9662d4",
+    "pattern": "#620fb4",
+    "text": "#ebceff"
+   }
+  },
+  {
+   "title": "Resistance Dog",
+   "number": 4293,
+   "slug": "ResistanceDog-4293",
+   "issued": 14276,
+   "total": 16516,
+   "model": {
+    "name": "Guerrilla",
+    "file": "ResistanceDog-4293-model.tgs"
+   },
+   "pattern": {
+    "name": "Baby Bottle",
+    "file": "ResistanceDog-4293-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Onyx Black",
+    "center": "#4d5254",
+    "edge": "#313638",
+    "pattern": "#000000",
+    "text": "#a9abad"
+   }
+  },
+  {
+   "title": "Algorithm Cup",
+   "number": 163,
+   "slug": "AlgorithmCup-163",
+   "issued": 165,
+   "total": 188,
+   "model": {
+    "name": "Bronze",
+    "file": "AlgorithmCup-163-model.tgs"
+   },
+   "pattern": {
+    "name": "Sharp Sword",
+    "file": "AlgorithmCup-163-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Pure Gold",
+    "center": "#ccab41",
+    "edge": "#987b32",
+    "pattern": "#703c00",
+    "text": "#ffe5ab"
+   }
+  },
+  {
+   "title": "Neko Helmet",
+   "number": 12714,
+   "slug": "NekoHelmet-12714",
+   "issued": 15573,
+   "total": 16149,
+   "model": {
+    "name": "Retro-Future",
+    "file": "NekoHelmet-12714-model.tgs"
+   },
+   "pattern": {
+    "name": "Blood Drop",
+    "file": "NekoHelmet-12714-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Purple",
+    "center": "#ae6cae",
+    "edge": "#844784",
+    "pattern": "#470c47",
+    "text": "#f3cbf3"
+   }
+  },
+  {
+   "title": "Jolly Chimp",
+   "number": 68652,
+   "slug": "JollyChimp-68652",
+   "issued": 118031,
+   "total": 132155,
+   "model": {
+    "name": "Bellboy",
+    "file": "JollyChimp-68652-model.tgs"
+   },
+   "pattern": {
+    "name": "Smartphone",
+    "file": "JollyChimp-68652-pattern.tgs"
+   },
+   "backdrop": {
+    "name": "Seal Brown",
+    "center": "#664d45",
+    "edge": "#47362e",
+    "pattern": "#0a0605",
+    "text": "#d4bcb5"
+   }
+  }
+ ],
+ "emoji": [
+  {
+   "emoji": "😀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-000.tgs"
+  },
+  {
+   "emoji": "😃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-001.tgs"
+  },
+  {
+   "emoji": "😄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-002.tgs"
+  },
+  {
+   "emoji": "😁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-003.tgs"
+  },
+  {
+   "emoji": "😆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-004.tgs"
+  },
+  {
+   "emoji": "🥹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-005.tgs"
+  },
+  {
+   "emoji": "😅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-006.tgs"
+  },
+  {
+   "emoji": "😂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-007.tgs"
+  },
+  {
+   "emoji": "🤣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-008.tgs"
+  },
+  {
+   "emoji": "🥲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-009.tgs"
+  },
+  {
+   "emoji": "☺️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-010.tgs"
+  },
+  {
+   "emoji": "😊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-011.tgs"
+  },
+  {
+   "emoji": "😇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-012.tgs"
+  },
+  {
+   "emoji": "🙂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-013.tgs"
+  },
+  {
+   "emoji": "🙃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-014.tgs"
+  },
+  {
+   "emoji": "😉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-015.tgs"
+  },
+  {
+   "emoji": "😌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-016.tgs"
+  },
+  {
+   "emoji": "😍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-017.tgs"
+  },
+  {
+   "emoji": "🥰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-018.tgs"
+  },
+  {
+   "emoji": "😘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-019.tgs"
+  },
+  {
+   "emoji": "😗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-020.tgs"
+  },
+  {
+   "emoji": "😙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-021.tgs"
+  },
+  {
+   "emoji": "😚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-022.tgs"
+  },
+  {
+   "emoji": "😋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-023.tgs"
+  },
+  {
+   "emoji": "😛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-024.tgs"
+  },
+  {
+   "emoji": "😝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-025.tgs"
+  },
+  {
+   "emoji": "😜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-026.tgs"
+  },
+  {
+   "emoji": "🤪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-027.tgs"
+  },
+  {
+   "emoji": "🤨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-028.tgs"
+  },
+  {
+   "emoji": "🧐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-029.tgs"
+  },
+  {
+   "emoji": "🤓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-030.tgs"
+  },
+  {
+   "emoji": "😎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-031.tgs"
+  },
+  {
+   "emoji": "🥸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-032.tgs"
+  },
+  {
+   "emoji": "🤩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-033.tgs"
+  },
+  {
+   "emoji": "🥳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-034.tgs"
+  },
+  {
+   "emoji": "😏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-036.tgs"
+  },
+  {
+   "emoji": "😒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-037.tgs"
+  },
+  {
+   "emoji": "😞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-039.tgs"
+  },
+  {
+   "emoji": "😔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-040.tgs"
+  },
+  {
+   "emoji": "😟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-041.tgs"
+  },
+  {
+   "emoji": "😕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-042.tgs"
+  },
+  {
+   "emoji": "🙁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-043.tgs"
+  },
+  {
+   "emoji": "☹️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-044.tgs"
+  },
+  {
+   "emoji": "😣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-045.tgs"
+  },
+  {
+   "emoji": "😖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-046.tgs"
+  },
+  {
+   "emoji": "😫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-047.tgs"
+  },
+  {
+   "emoji": "😩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-048.tgs"
+  },
+  {
+   "emoji": "🥺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-049.tgs"
+  },
+  {
+   "emoji": "😢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-050.tgs"
+  },
+  {
+   "emoji": "😭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-051.tgs"
+  },
+  {
+   "emoji": "😤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-052.tgs"
+  },
+  {
+   "emoji": "😠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-053.tgs"
+  },
+  {
+   "emoji": "😡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-054.tgs"
+  },
+  {
+   "emoji": "🤬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-055.tgs"
+  },
+  {
+   "emoji": "🤯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-056.tgs"
+  },
+  {
+   "emoji": "😳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-057.tgs"
+  },
+  {
+   "emoji": "🥵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-058.tgs"
+  },
+  {
+   "emoji": "🥶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-059.tgs"
+  },
+  {
+   "emoji": "😶‍🌫️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-060.tgs"
+  },
+  {
+   "emoji": "😱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-061.tgs"
+  },
+  {
+   "emoji": "😨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-062.tgs"
+  },
+  {
+   "emoji": "😰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-063.tgs"
+  },
+  {
+   "emoji": "😥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-064.tgs"
+  },
+  {
+   "emoji": "😓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-065.tgs"
+  },
+  {
+   "emoji": "🤗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-066.tgs"
+  },
+  {
+   "emoji": "🤔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-067.tgs"
+  },
+  {
+   "emoji": "🫣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-068.tgs"
+  },
+  {
+   "emoji": "🤭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-069.tgs"
+  },
+  {
+   "emoji": "🫢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-070.tgs"
+  },
+  {
+   "emoji": "🫡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-071.tgs"
+  },
+  {
+   "emoji": "🤫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-072.tgs"
+  },
+  {
+   "emoji": "🫠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-073.tgs"
+  },
+  {
+   "emoji": "🤥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-074.tgs"
+  },
+  {
+   "emoji": "😶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-075.tgs"
+  },
+  {
+   "emoji": "🫥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-076.tgs"
+  },
+  {
+   "emoji": "😐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-077.tgs"
+  },
+  {
+   "emoji": "🫤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-078.tgs"
+  },
+  {
+   "emoji": "😑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-079.tgs"
+  },
+  {
+   "emoji": "🫨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-080.tgs"
+  },
+  {
+   "emoji": "😬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-081.tgs"
+  },
+  {
+   "emoji": "🙄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-082.tgs"
+  },
+  {
+   "emoji": "😯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-083.tgs"
+  },
+  {
+   "emoji": "😦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-084.tgs"
+  },
+  {
+   "emoji": "😧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-085.tgs"
+  },
+  {
+   "emoji": "😮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-086.tgs"
+  },
+  {
+   "emoji": "😲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-087.tgs"
+  },
+  {
+   "emoji": "🥱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-088.tgs"
+  },
+  {
+   "emoji": "😴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-089.tgs"
+  },
+  {
+   "emoji": "🤤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-090.tgs"
+  },
+  {
+   "emoji": "😪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-091.tgs"
+  },
+  {
+   "emoji": "😮‍💨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-092.tgs"
+  },
+  {
+   "emoji": "😵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-093.tgs"
+  },
+  {
+   "emoji": "😵‍💫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-094.tgs"
+  },
+  {
+   "emoji": "🤐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-095.tgs"
+  },
+  {
+   "emoji": "🥴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-096.tgs"
+  },
+  {
+   "emoji": "🤢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-097.tgs"
+  },
+  {
+   "emoji": "🤮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-098.tgs"
+  },
+  {
+   "emoji": "🤧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-099.tgs"
+  },
+  {
+   "emoji": "😷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-100.tgs"
+  },
+  {
+   "emoji": "🤒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-101.tgs"
+  },
+  {
+   "emoji": "🤕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-102.tgs"
+  },
+  {
+   "emoji": "🤑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-103.tgs"
+  },
+  {
+   "emoji": "🤠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-104.tgs"
+  },
+  {
+   "emoji": "😈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-105.tgs"
+  },
+  {
+   "emoji": "👿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-106.tgs"
+  },
+  {
+   "emoji": "👹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-107.tgs"
+  },
+  {
+   "emoji": "👺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-108.tgs"
+  },
+  {
+   "emoji": "🤡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-109.tgs"
+  },
+  {
+   "emoji": "💩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-110.tgs"
+  },
+  {
+   "emoji": "👻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-111.tgs"
+  },
+  {
+   "emoji": "💀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-112.tgs"
+  },
+  {
+   "emoji": "☠️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-113.tgs"
+  },
+  {
+   "emoji": "👽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-114.tgs"
+  },
+  {
+   "emoji": "👾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-115.tgs"
+  },
+  {
+   "emoji": "🤖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-116.tgs"
+  },
+  {
+   "emoji": "🎃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-117.tgs"
+  },
+  {
+   "emoji": "😺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-118.tgs"
+  },
+  {
+   "emoji": "😸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-119.tgs"
+  },
+  {
+   "emoji": "😹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-120.tgs"
+  },
+  {
+   "emoji": "😻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-121.tgs"
+  },
+  {
+   "emoji": "😼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-122.tgs"
+  },
+  {
+   "emoji": "😽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-123.tgs"
+  },
+  {
+   "emoji": "🙀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-124.tgs"
+  },
+  {
+   "emoji": "😿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-125.tgs"
+  },
+  {
+   "emoji": "😾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-126.tgs"
+  },
+  {
+   "emoji": "🫶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-127.tgs"
+  },
+  {
+   "emoji": "🤲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-128.tgs"
+  },
+  {
+   "emoji": "👐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-129.tgs"
+  },
+  {
+   "emoji": "🙌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-130.tgs"
+  },
+  {
+   "emoji": "👏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-131.tgs"
+  },
+  {
+   "emoji": "🤝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-132.tgs"
+  },
+  {
+   "emoji": "👍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-133.tgs"
+  },
+  {
+   "emoji": "👎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-134.tgs"
+  },
+  {
+   "emoji": "👊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-135.tgs"
+  },
+  {
+   "emoji": "✊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-136.tgs"
+  },
+  {
+   "emoji": "🤛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-137.tgs"
+  },
+  {
+   "emoji": "🤜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-138.tgs"
+  },
+  {
+   "emoji": "🫷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-139.tgs"
+  },
+  {
+   "emoji": "🫸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-140.tgs"
+  },
+  {
+   "emoji": "🤞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-141.tgs"
+  },
+  {
+   "emoji": "✌️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-142.tgs"
+  },
+  {
+   "emoji": "🫰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-143.tgs"
+  },
+  {
+   "emoji": "🤟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-144.tgs"
+  },
+  {
+   "emoji": "🤘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-145.tgs"
+  },
+  {
+   "emoji": "👌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-146.tgs"
+  },
+  {
+   "emoji": "🤌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-147.tgs"
+  },
+  {
+   "emoji": "🤏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-148.tgs"
+  },
+  {
+   "emoji": "🫳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-149.tgs"
+  },
+  {
+   "emoji": "🫴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-150.tgs"
+  },
+  {
+   "emoji": "👈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-151.tgs"
+  },
+  {
+   "emoji": "👉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-152.tgs"
+  },
+  {
+   "emoji": "👆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-153.tgs"
+  },
+  {
+   "emoji": "👇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-154.tgs"
+  },
+  {
+   "emoji": "☝️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-155.tgs"
+  },
+  {
+   "emoji": "✋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-156.tgs"
+  },
+  {
+   "emoji": "🤚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-157.tgs"
+  },
+  {
+   "emoji": "🖐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-158.tgs"
+  },
+  {
+   "emoji": "🖖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-159.tgs"
+  },
+  {
+   "emoji": "👋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-160.tgs"
+  },
+  {
+   "emoji": "🤙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-161.tgs"
+  },
+  {
+   "emoji": "🫲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-162.tgs"
+  },
+  {
+   "emoji": "🫱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-163.tgs"
+  },
+  {
+   "emoji": "💪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-164.tgs"
+  },
+  {
+   "emoji": "🦾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-165.tgs"
+  },
+  {
+   "emoji": "🖕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-166.tgs"
+  },
+  {
+   "emoji": "✍️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-167.tgs"
+  },
+  {
+   "emoji": "🙏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-168.tgs"
+  },
+  {
+   "emoji": "🫵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-169.tgs"
+  },
+  {
+   "emoji": "🦶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-170.tgs"
+  },
+  {
+   "emoji": "🦵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-171.tgs"
+  },
+  {
+   "emoji": "🦿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-172.tgs"
+  },
+  {
+   "emoji": "💄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-173.tgs"
+  },
+  {
+   "emoji": "💋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-174.tgs"
+  },
+  {
+   "emoji": "🫦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-175.tgs"
+  },
+  {
+   "emoji": "👄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-176.tgs"
+  },
+  {
+   "emoji": "🦷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-177.tgs"
+  },
+  {
+   "emoji": "👅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-178.tgs"
+  },
+  {
+   "emoji": "👂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-179.tgs"
+  },
+  {
+   "emoji": "🦻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-180.tgs"
+  },
+  {
+   "emoji": "👃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-181.tgs"
+  },
+  {
+   "emoji": "👣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-182.tgs"
+  },
+  {
+   "emoji": "👁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-183.tgs"
+  },
+  {
+   "emoji": "👀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-184.tgs"
+  },
+  {
+   "emoji": "🧠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-185.tgs"
+  },
+  {
+   "emoji": "🗣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-186.tgs"
+  },
+  {
+   "emoji": "👤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-187.tgs"
+  },
+  {
+   "emoji": "👥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-188.tgs"
+  },
+  {
+   "emoji": "🫂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-189.tgs"
+  },
+  {
+   "emoji": "👶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-190.tgs"
+  },
+  {
+   "emoji": "👵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-191.tgs"
+  },
+  {
+   "emoji": "👮‍♀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-192.tgs"
+  },
+  {
+   "emoji": "👮‍♂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-193.tgs"
+  },
+  {
+   "emoji": "👩‍⚕️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-194.tgs"
+  },
+  {
+   "emoji": "👨‍⚕️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-195.tgs"
+  },
+  {
+   "emoji": "👨‍🏫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-196.tgs"
+  },
+  {
+   "emoji": "👩‍💻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-197.tgs"
+  },
+  {
+   "emoji": "🧑‍💻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-198.tgs"
+  },
+  {
+   "emoji": "👨‍💻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-199.tgs"
+  },
+  {
+   "emoji": "🤶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-200.tgs"
+  },
+  {
+   "emoji": "🧑‍🎄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-201.tgs"
+  },
+  {
+   "emoji": "🎅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-202.tgs"
+  },
+  {
+   "emoji": "🧛‍♀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-203.tgs"
+  },
+  {
+   "emoji": "🧛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-204.tgs"
+  },
+  {
+   "emoji": "🧛‍♂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-205.tgs"
+  },
+  {
+   "emoji": "🧟‍♀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-206.tgs"
+  },
+  {
+   "emoji": "🧟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-207.tgs"
+  },
+  {
+   "emoji": "🧟‍♂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-208.tgs"
+  },
+  {
+   "emoji": "🤰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-209.tgs"
+  },
+  {
+   "emoji": "🤦‍♀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-210.tgs"
+  },
+  {
+   "emoji": "🤦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-211.tgs"
+  },
+  {
+   "emoji": "🤦‍♂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-212.tgs"
+  },
+  {
+   "emoji": "🤷‍♀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-213.tgs"
+  },
+  {
+   "emoji": "🤷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-214.tgs"
+  },
+  {
+   "emoji": "🤷‍♂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-215.tgs"
+  },
+  {
+   "emoji": "💅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-216.tgs"
+  },
+  {
+   "emoji": "💃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-217.tgs"
+  },
+  {
+   "emoji": "🕺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-218.tgs"
+  },
+  {
+   "emoji": "👠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-219.tgs"
+  },
+  {
+   "emoji": "👨‍👩‍👧‍👦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-220.tgs"
+  },
+  {
+   "emoji": "🎩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-221.tgs"
+  },
+  {
+   "emoji": "🎓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-222.tgs"
+  },
+  {
+   "emoji": "🪖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-223.tgs"
+  },
+  {
+   "emoji": "👑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-224.tgs"
+  },
+  {
+   "emoji": "💍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-225.tgs"
+  },
+  {
+   "emoji": "👛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-226.tgs"
+  },
+  {
+   "emoji": "👜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-227.tgs"
+  },
+  {
+   "emoji": "💼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-228.tgs"
+  },
+  {
+   "emoji": "🧳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-229.tgs"
+  },
+  {
+   "emoji": "🐶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-230.tgs"
+  },
+  {
+   "emoji": "🐱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-231.tgs"
+  },
+  {
+   "emoji": "🐭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-232.tgs"
+  },
+  {
+   "emoji": "🐹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-233.tgs"
+  },
+  {
+   "emoji": "🦊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-234.tgs"
+  },
+  {
+   "emoji": "🐰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-235.tgs"
+  },
+  {
+   "emoji": "🐻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-236.tgs"
+  },
+  {
+   "emoji": "🐼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-237.tgs"
+  },
+  {
+   "emoji": "🐻‍❄️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-238.tgs"
+  },
+  {
+   "emoji": "🐨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-239.tgs"
+  },
+  {
+   "emoji": "🐯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-240.tgs"
+  },
+  {
+   "emoji": "🦁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-241.tgs"
+  },
+  {
+   "emoji": "🐮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-242.tgs"
+  },
+  {
+   "emoji": "🐷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-243.tgs"
+  },
+  {
+   "emoji": "🐽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-244.tgs"
+  },
+  {
+   "emoji": "🐸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-245.tgs"
+  },
+  {
+   "emoji": "🐵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-246.tgs"
+  },
+  {
+   "emoji": "🙈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-247.tgs"
+  },
+  {
+   "emoji": "🙉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-248.tgs"
+  },
+  {
+   "emoji": "🙊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-249.tgs"
+  },
+  {
+   "emoji": "🐔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-250.tgs"
+  },
+  {
+   "emoji": "🐧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-251.tgs"
+  },
+  {
+   "emoji": "🐦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-252.tgs"
+  },
+  {
+   "emoji": "🐤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-253.tgs"
+  },
+  {
+   "emoji": "🐣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-254.tgs"
+  },
+  {
+   "emoji": "🐥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-255.tgs"
+  },
+  {
+   "emoji": "🪿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-256.tgs"
+  },
+  {
+   "emoji": "🦆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-257.tgs"
+  },
+  {
+   "emoji": "🐦‍⬛️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-258.tgs"
+  },
+  {
+   "emoji": "🦉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-259.tgs"
+  },
+  {
+   "emoji": "🦇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-260.tgs"
+  },
+  {
+   "emoji": "🐺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-261.tgs"
+  },
+  {
+   "emoji": "🐴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-262.tgs"
+  },
+  {
+   "emoji": "🦄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-263.tgs"
+  },
+  {
+   "emoji": "🐝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-264.tgs"
+  },
+  {
+   "emoji": "🪱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-265.tgs"
+  },
+  {
+   "emoji": "🐛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-266.tgs"
+  },
+  {
+   "emoji": "🦋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-267.tgs"
+  },
+  {
+   "emoji": "🐌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-268.tgs"
+  },
+  {
+   "emoji": "🐞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-269.tgs"
+  },
+  {
+   "emoji": "🐜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-270.tgs"
+  },
+  {
+   "emoji": "🪰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-271.tgs"
+  },
+  {
+   "emoji": "🪲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-272.tgs"
+  },
+  {
+   "emoji": "🪳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-273.tgs"
+  },
+  {
+   "emoji": "🦟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-274.tgs"
+  },
+  {
+   "emoji": "🦗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-275.tgs"
+  },
+  {
+   "emoji": "🕷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-276.tgs"
+  },
+  {
+   "emoji": "🕸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-277.tgs"
+  },
+  {
+   "emoji": "🦂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-278.tgs"
+  },
+  {
+   "emoji": "🐢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-279.tgs"
+  },
+  {
+   "emoji": "🐍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-280.tgs"
+  },
+  {
+   "emoji": "🦎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-281.tgs"
+  },
+  {
+   "emoji": "🦖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-282.tgs"
+  },
+  {
+   "emoji": "🦕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-283.tgs"
+  },
+  {
+   "emoji": "🐙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-284.tgs"
+  },
+  {
+   "emoji": "🦑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-285.tgs"
+  },
+  {
+   "emoji": "🦐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-286.tgs"
+  },
+  {
+   "emoji": "🦞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-287.tgs"
+  },
+  {
+   "emoji": "🦀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-288.tgs"
+  },
+  {
+   "emoji": "🐠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-289.tgs"
+  },
+  {
+   "emoji": "🐟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-290.tgs"
+  },
+  {
+   "emoji": "🐬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-291.tgs"
+  },
+  {
+   "emoji": "🐳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-292.tgs"
+  },
+  {
+   "emoji": "🐋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-293.tgs"
+  },
+  {
+   "emoji": "🦈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-294.tgs"
+  },
+  {
+   "emoji": "🦭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-295.tgs"
+  },
+  {
+   "emoji": "🐅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-296.tgs"
+  },
+  {
+   "emoji": "🐆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-297.tgs"
+  },
+  {
+   "emoji": "🦓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-298.tgs"
+  },
+  {
+   "emoji": "🦍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-299.tgs"
+  },
+  {
+   "emoji": "🦣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-300.tgs"
+  },
+  {
+   "emoji": "🐘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-301.tgs"
+  },
+  {
+   "emoji": "🦛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-302.tgs"
+  },
+  {
+   "emoji": "🦏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-303.tgs"
+  },
+  {
+   "emoji": "🐪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-304.tgs"
+  },
+  {
+   "emoji": "🐫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-305.tgs"
+  },
+  {
+   "emoji": "🦒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-306.tgs"
+  },
+  {
+   "emoji": "🦘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-307.tgs"
+  },
+  {
+   "emoji": "🦬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-308.tgs"
+  },
+  {
+   "emoji": "🐃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-309.tgs"
+  },
+  {
+   "emoji": "🐂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-310.tgs"
+  },
+  {
+   "emoji": "🐄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-311.tgs"
+  },
+  {
+   "emoji": "🐎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-312.tgs"
+  },
+  {
+   "emoji": "🐖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-313.tgs"
+  },
+  {
+   "emoji": "🐏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-314.tgs"
+  },
+  {
+   "emoji": "🐑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-315.tgs"
+  },
+  {
+   "emoji": "🦙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-316.tgs"
+  },
+  {
+   "emoji": "🐐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-317.tgs"
+  },
+  {
+   "emoji": "🦌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-318.tgs"
+  },
+  {
+   "emoji": "🐕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-319.tgs"
+  },
+  {
+   "emoji": "🐩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-320.tgs"
+  },
+  {
+   "emoji": "🦮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-321.tgs"
+  },
+  {
+   "emoji": "🐕‍🦺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-322.tgs"
+  },
+  {
+   "emoji": "🐈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-323.tgs"
+  },
+  {
+   "emoji": "🐈‍⬛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-324.tgs"
+  },
+  {
+   "emoji": "🐓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-325.tgs"
+  },
+  {
+   "emoji": "🦃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-326.tgs"
+  },
+  {
+   "emoji": "🦤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-327.tgs"
+  },
+  {
+   "emoji": "🦚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-328.tgs"
+  },
+  {
+   "emoji": "🦜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-329.tgs"
+  },
+  {
+   "emoji": "🦢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-330.tgs"
+  },
+  {
+   "emoji": "🦩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-331.tgs"
+  },
+  {
+   "emoji": "🕊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-332.tgs"
+  },
+  {
+   "emoji": "🐇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-333.tgs"
+  },
+  {
+   "emoji": "🦝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-334.tgs"
+  },
+  {
+   "emoji": "🦡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-335.tgs"
+  },
+  {
+   "emoji": "🦫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-336.tgs"
+  },
+  {
+   "emoji": "🦦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-337.tgs"
+  },
+  {
+   "emoji": "🦥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-338.tgs"
+  },
+  {
+   "emoji": "🐁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-339.tgs"
+  },
+  {
+   "emoji": "🐀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-340.tgs"
+  },
+  {
+   "emoji": "🐿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-341.tgs"
+  },
+  {
+   "emoji": "🦔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-342.tgs"
+  },
+  {
+   "emoji": "🐾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-343.tgs"
+  },
+  {
+   "emoji": "🐉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-344.tgs"
+  },
+  {
+   "emoji": "🐲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-345.tgs"
+  },
+  {
+   "emoji": "🌵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-346.tgs"
+  },
+  {
+   "emoji": "🎄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-347.tgs"
+  },
+  {
+   "emoji": "🌲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-348.tgs"
+  },
+  {
+   "emoji": "🌳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-349.tgs"
+  },
+  {
+   "emoji": "🌴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-350.tgs"
+  },
+  {
+   "emoji": "🪵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-351.tgs"
+  },
+  {
+   "emoji": "🌱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-352.tgs"
+  },
+  {
+   "emoji": "🌿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-353.tgs"
+  },
+  {
+   "emoji": "☘️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-354.tgs"
+  },
+  {
+   "emoji": "🍀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-355.tgs"
+  },
+  {
+   "emoji": "🎍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-356.tgs"
+  },
+  {
+   "emoji": "🪴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-357.tgs"
+  },
+  {
+   "emoji": "🍁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-358.tgs"
+  },
+  {
+   "emoji": "🍄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-359.tgs"
+  },
+  {
+   "emoji": "💐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-360.tgs"
+  },
+  {
+   "emoji": "🌷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-361.tgs"
+  },
+  {
+   "emoji": "🌹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-362.tgs"
+  },
+  {
+   "emoji": "🥀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-363.tgs"
+  },
+  {
+   "emoji": "🪻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-364.tgs"
+  },
+  {
+   "emoji": "🪷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-365.tgs"
+  },
+  {
+   "emoji": "🌺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-366.tgs"
+  },
+  {
+   "emoji": "🌸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-367.tgs"
+  },
+  {
+   "emoji": "🌼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-368.tgs"
+  },
+  {
+   "emoji": "🌻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-369.tgs"
+  },
+  {
+   "emoji": "🌞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-370.tgs"
+  },
+  {
+   "emoji": "🌝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-371.tgs"
+  },
+  {
+   "emoji": "🌛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-372.tgs"
+  },
+  {
+   "emoji": "🌜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-373.tgs"
+  },
+  {
+   "emoji": "🌚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-374.tgs"
+  },
+  {
+   "emoji": "🌕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-375.tgs"
+  },
+  {
+   "emoji": "🌖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-376.tgs"
+  },
+  {
+   "emoji": "🌗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-377.tgs"
+  },
+  {
+   "emoji": "🌘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-378.tgs"
+  },
+  {
+   "emoji": "🌑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-379.tgs"
+  },
+  {
+   "emoji": "🌒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-380.tgs"
+  },
+  {
+   "emoji": "🌓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-381.tgs"
+  },
+  {
+   "emoji": "🌔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-382.tgs"
+  },
+  {
+   "emoji": "🌎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-383.tgs"
+  },
+  {
+   "emoji": "🌍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-384.tgs"
+  },
+  {
+   "emoji": "🌏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-385.tgs"
+  },
+  {
+   "emoji": "💫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-386.tgs"
+  },
+  {
+   "emoji": "⭐️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-387.tgs"
+  },
+  {
+   "emoji": "🌟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-388.tgs"
+  },
+  {
+   "emoji": "✨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-389.tgs"
+  },
+  {
+   "emoji": "⚡️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-390.tgs"
+  },
+  {
+   "emoji": "💥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-391.tgs"
+  },
+  {
+   "emoji": "🔥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-392.tgs"
+  },
+  {
+   "emoji": "🌈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-393.tgs"
+  },
+  {
+   "emoji": "☀️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-394.tgs"
+  },
+  {
+   "emoji": "🌤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-395.tgs"
+  },
+  {
+   "emoji": "⛅️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-396.tgs"
+  },
+  {
+   "emoji": "🌥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-397.tgs"
+  },
+  {
+   "emoji": "☁️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-398.tgs"
+  },
+  {
+   "emoji": "🌦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-399.tgs"
+  },
+  {
+   "emoji": "🌧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-400.tgs"
+  },
+  {
+   "emoji": "⛈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-401.tgs"
+  },
+  {
+   "emoji": "🌩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-402.tgs"
+  },
+  {
+   "emoji": "🌨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-403.tgs"
+  },
+  {
+   "emoji": "❄️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-404.tgs"
+  },
+  {
+   "emoji": "☃️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-405.tgs"
+  },
+  {
+   "emoji": "⛄️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-406.tgs"
+  },
+  {
+   "emoji": "🍋‍🟩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-407.tgs"
+  },
+  {
+   "emoji": "🍌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-408.tgs"
+  },
+  {
+   "emoji": "🍉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-409.tgs"
+  },
+  {
+   "emoji": "🍓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-410.tgs"
+  },
+  {
+   "emoji": "🍒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-411.tgs"
+  },
+  {
+   "emoji": "🍑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-412.tgs"
+  },
+  {
+   "emoji": "🍆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-413.tgs"
+  },
+  {
+   "emoji": "🥖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-414.tgs"
+  },
+  {
+   "emoji": "🥨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-415.tgs"
+  },
+  {
+   "emoji": "🍳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-416.tgs"
+  },
+  {
+   "emoji": "🥞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-417.tgs"
+  },
+  {
+   "emoji": "🍗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-418.tgs"
+  },
+  {
+   "emoji": "🍖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-419.tgs"
+  },
+  {
+   "emoji": "🦴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-420.tgs"
+  },
+  {
+   "emoji": "🌭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-421.tgs"
+  },
+  {
+   "emoji": "🍔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-422.tgs"
+  },
+  {
+   "emoji": "🍟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-423.tgs"
+  },
+  {
+   "emoji": "🍕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-424.tgs"
+  },
+  {
+   "emoji": "🥪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-425.tgs"
+  },
+  {
+   "emoji": "🥙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-426.tgs"
+  },
+  {
+   "emoji": "🌮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-427.tgs"
+  },
+  {
+   "emoji": "🥗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-428.tgs"
+  },
+  {
+   "emoji": "🫕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-429.tgs"
+  },
+  {
+   "emoji": "🥫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-430.tgs"
+  },
+  {
+   "emoji": "🍣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-431.tgs"
+  },
+  {
+   "emoji": "🍱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-432.tgs"
+  },
+  {
+   "emoji": "🍙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-433.tgs"
+  },
+  {
+   "emoji": "🍘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-434.tgs"
+  },
+  {
+   "emoji": "🍥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-435.tgs"
+  },
+  {
+   "emoji": "🍢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-436.tgs"
+  },
+  {
+   "emoji": "🍡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-437.tgs"
+  },
+  {
+   "emoji": "🍦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-438.tgs"
+  },
+  {
+   "emoji": "🥧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-439.tgs"
+  },
+  {
+   "emoji": "🧁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-440.tgs"
+  },
+  {
+   "emoji": "🍰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-441.tgs"
+  },
+  {
+   "emoji": "🎂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-442.tgs"
+  },
+  {
+   "emoji": "🍮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-443.tgs"
+  },
+  {
+   "emoji": "🍭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-444.tgs"
+  },
+  {
+   "emoji": "🍫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-445.tgs"
+  },
+  {
+   "emoji": "🍿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-446.tgs"
+  },
+  {
+   "emoji": "🍩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-447.tgs"
+  },
+  {
+   "emoji": "🍪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-448.tgs"
+  },
+  {
+   "emoji": "🍯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-449.tgs"
+  },
+  {
+   "emoji": "🥛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-450.tgs"
+  },
+  {
+   "emoji": "🫗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-451.tgs"
+  },
+  {
+   "emoji": "🍼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-452.tgs"
+  },
+  {
+   "emoji": "🫖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-453.tgs"
+  },
+  {
+   "emoji": "☕️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-454.tgs"
+  },
+  {
+   "emoji": "🧃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-455.tgs"
+  },
+  {
+   "emoji": "🥤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-456.tgs"
+  },
+  {
+   "emoji": "🧋",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-457.tgs"
+  },
+  {
+   "emoji": "🍶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-458.tgs"
+  },
+  {
+   "emoji": "🍺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-459.tgs"
+  },
+  {
+   "emoji": "🍻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-460.tgs"
+  },
+  {
+   "emoji": "🥂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-461.tgs"
+  },
+  {
+   "emoji": "🍷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-462.tgs"
+  },
+  {
+   "emoji": "🥃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-463.tgs"
+  },
+  {
+   "emoji": "🍸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-464.tgs"
+  },
+  {
+   "emoji": "🍹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-465.tgs"
+  },
+  {
+   "emoji": "🧉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-466.tgs"
+  },
+  {
+   "emoji": "🍾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-467.tgs"
+  },
+  {
+   "emoji": "🍽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-468.tgs"
+  },
+  {
+   "emoji": "🧂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-469.tgs"
+  },
+  {
+   "emoji": "⚽️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-470.tgs"
+  },
+  {
+   "emoji": "🏀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-471.tgs"
+  },
+  {
+   "emoji": "🪀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-472.tgs"
+  },
+  {
+   "emoji": "🏓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-473.tgs"
+  },
+  {
+   "emoji": "🏸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-474.tgs"
+  },
+  {
+   "emoji": "⛳️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-475.tgs"
+  },
+  {
+   "emoji": "🪁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-476.tgs"
+  },
+  {
+   "emoji": "🏹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-477.tgs"
+  },
+  {
+   "emoji": "🤿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-478.tgs"
+  },
+  {
+   "emoji": "🥊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-479.tgs"
+  },
+  {
+   "emoji": "🛹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-480.tgs"
+  },
+  {
+   "emoji": "🛼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-481.tgs"
+  },
+  {
+   "emoji": "🛷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-482.tgs"
+  },
+  {
+   "emoji": "⛸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-483.tgs"
+  },
+  {
+   "emoji": "🏆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-484.tgs"
+  },
+  {
+   "emoji": "🥇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-485.tgs"
+  },
+  {
+   "emoji": "🥈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-486.tgs"
+  },
+  {
+   "emoji": "🥉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-487.tgs"
+  },
+  {
+   "emoji": "🏅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-488.tgs"
+  },
+  {
+   "emoji": "🎖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-489.tgs"
+  },
+  {
+   "emoji": "🏵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-490.tgs"
+  },
+  {
+   "emoji": "🎗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-491.tgs"
+  },
+  {
+   "emoji": "🎫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-492.tgs"
+  },
+  {
+   "emoji": "🎟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-493.tgs"
+  },
+  {
+   "emoji": "🎭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-494.tgs"
+  },
+  {
+   "emoji": "🎨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-495.tgs"
+  },
+  {
+   "emoji": "🎬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-496.tgs"
+  },
+  {
+   "emoji": "🎤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-497.tgs"
+  },
+  {
+   "emoji": "🎼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-498.tgs"
+  },
+  {
+   "emoji": "🎹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-499.tgs"
+  },
+  {
+   "emoji": "🪇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-500.tgs"
+  },
+  {
+   "emoji": "🥁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-501.tgs"
+  },
+  {
+   "emoji": "🪘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-502.tgs"
+  },
+  {
+   "emoji": "🎷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-503.tgs"
+  },
+  {
+   "emoji": "🎺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-504.tgs"
+  },
+  {
+   "emoji": "🪗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-505.tgs"
+  },
+  {
+   "emoji": "🎸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-506.tgs"
+  },
+  {
+   "emoji": "🪕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-507.tgs"
+  },
+  {
+   "emoji": "🎻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-508.tgs"
+  },
+  {
+   "emoji": "🪈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-509.tgs"
+  },
+  {
+   "emoji": "🎮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-510.tgs"
+  },
+  {
+   "emoji": "🚗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-511.tgs"
+  },
+  {
+   "emoji": "🚕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-512.tgs"
+  },
+  {
+   "emoji": "🏎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-513.tgs"
+  },
+  {
+   "emoji": "🚓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-514.tgs"
+  },
+  {
+   "emoji": "🚑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-515.tgs"
+  },
+  {
+   "emoji": "🚂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-516.tgs"
+  },
+  {
+   "emoji": "✈️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-517.tgs"
+  },
+  {
+   "emoji": "🛫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-518.tgs"
+  },
+  {
+   "emoji": "🛬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-519.tgs"
+  },
+  {
+   "emoji": "🛩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-520.tgs"
+  },
+  {
+   "emoji": "🛰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-521.tgs"
+  },
+  {
+   "emoji": "🚀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-522.tgs"
+  },
+  {
+   "emoji": "🛸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-523.tgs"
+  },
+  {
+   "emoji": "🚁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-524.tgs"
+  },
+  {
+   "emoji": "🛶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-525.tgs"
+  },
+  {
+   "emoji": "⛵️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-526.tgs"
+  },
+  {
+   "emoji": "🚤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-527.tgs"
+  },
+  {
+   "emoji": "🛥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-528.tgs"
+  },
+  {
+   "emoji": "🗺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-529.tgs"
+  },
+  {
+   "emoji": "🗿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-530.tgs"
+  },
+  {
+   "emoji": "🗽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-531.tgs"
+  },
+  {
+   "emoji": "🏰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-532.tgs"
+  },
+  {
+   "emoji": "🎡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-533.tgs"
+  },
+  {
+   "emoji": "🎢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-534.tgs"
+  },
+  {
+   "emoji": "🎠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-535.tgs"
+  },
+  {
+   "emoji": "🏖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-536.tgs"
+  },
+  {
+   "emoji": "🏝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-537.tgs"
+  },
+  {
+   "emoji": "🏕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-538.tgs"
+  },
+  {
+   "emoji": "🏠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-539.tgs"
+  },
+  {
+   "emoji": "🏭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-540.tgs"
+  },
+  {
+   "emoji": "🏢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-541.tgs"
+  },
+  {
+   "emoji": "🏬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-542.tgs"
+  },
+  {
+   "emoji": "🏣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-543.tgs"
+  },
+  {
+   "emoji": "🏤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-544.tgs"
+  },
+  {
+   "emoji": "🏥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-545.tgs"
+  },
+  {
+   "emoji": "🏦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-546.tgs"
+  },
+  {
+   "emoji": "🏨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-547.tgs"
+  },
+  {
+   "emoji": "🏪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-548.tgs"
+  },
+  {
+   "emoji": "🏫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-549.tgs"
+  },
+  {
+   "emoji": "🏛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-550.tgs"
+  },
+  {
+   "emoji": "🎆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-551.tgs"
+  },
+  {
+   "emoji": "🎇",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-552.tgs"
+  },
+  {
+   "emoji": "📱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-553.tgs"
+  },
+  {
+   "emoji": "📲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-554.tgs"
+  },
+  {
+   "emoji": "💻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-555.tgs"
+  },
+  {
+   "emoji": "⌨️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-556.tgs"
+  },
+  {
+   "emoji": "🖨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-557.tgs"
+  },
+  {
+   "emoji": "📹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-558.tgs"
+  },
+  {
+   "emoji": "📞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-559.tgs"
+  },
+  {
+   "emoji": "☎️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-560.tgs"
+  },
+  {
+   "emoji": "📺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-561.tgs"
+  },
+  {
+   "emoji": "🎙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-562.tgs"
+  },
+  {
+   "emoji": "🧭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-563.tgs"
+  },
+  {
+   "emoji": "⏰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-564.tgs"
+  },
+  {
+   "emoji": "⌛️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-565.tgs"
+  },
+  {
+   "emoji": "⏳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-566.tgs"
+  },
+  {
+   "emoji": "💡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-567.tgs"
+  },
+  {
+   "emoji": "🛢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-568.tgs"
+  },
+  {
+   "emoji": "💸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-569.tgs"
+  },
+  {
+   "emoji": "🪙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-570.tgs"
+  },
+  {
+   "emoji": "💰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-571.tgs"
+  },
+  {
+   "emoji": "🪪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-572.tgs"
+  },
+  {
+   "emoji": "💎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-573.tgs"
+  },
+  {
+   "emoji": "🧰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-574.tgs"
+  },
+  {
+   "emoji": "🧱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-575.tgs"
+  },
+  {
+   "emoji": "⛓️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-576.tgs"
+  },
+  {
+   "emoji": "⛓️‍💥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-577.tgs"
+  },
+  {
+   "emoji": "🔫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-578.tgs"
+  },
+  {
+   "emoji": "💣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-579.tgs"
+  },
+  {
+   "emoji": "🧨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-580.tgs"
+  },
+  {
+   "emoji": "🗡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-581.tgs"
+  },
+  {
+   "emoji": "⚔️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-582.tgs"
+  },
+  {
+   "emoji": "⚰️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-583.tgs"
+  },
+  {
+   "emoji": "🔮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-584.tgs"
+  },
+  {
+   "emoji": "🧿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-585.tgs"
+  },
+  {
+   "emoji": "🪬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-586.tgs"
+  },
+  {
+   "emoji": "💈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-587.tgs"
+  },
+  {
+   "emoji": "🔭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-588.tgs"
+  },
+  {
+   "emoji": "🔬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-589.tgs"
+  },
+  {
+   "emoji": "🩺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-590.tgs"
+  },
+  {
+   "emoji": "💊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-591.tgs"
+  },
+  {
+   "emoji": "💉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-592.tgs"
+  },
+  {
+   "emoji": "🦠",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-593.tgs"
+  },
+  {
+   "emoji": "🧪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-594.tgs"
+  },
+  {
+   "emoji": "🌡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-595.tgs"
+  },
+  {
+   "emoji": "🧻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-596.tgs"
+  },
+  {
+   "emoji": "🧼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-597.tgs"
+  },
+  {
+   "emoji": "🪥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-598.tgs"
+  },
+  {
+   "emoji": "🪒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-599.tgs"
+  },
+  {
+   "emoji": "🧽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-600.tgs"
+  },
+  {
+   "emoji": "🔑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-601.tgs"
+  },
+  {
+   "emoji": "🗝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-602.tgs"
+  },
+  {
+   "emoji": "🧸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-603.tgs"
+  },
+  {
+   "emoji": "🪆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-604.tgs"
+  },
+  {
+   "emoji": "🖼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-605.tgs"
+  },
+  {
+   "emoji": "🛍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-606.tgs"
+  },
+  {
+   "emoji": "🛒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-607.tgs"
+  },
+  {
+   "emoji": "🎁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-608.tgs"
+  },
+  {
+   "emoji": "🎈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-609.tgs"
+  },
+  {
+   "emoji": "🎏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-610.tgs"
+  },
+  {
+   "emoji": "🎀",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-611.tgs"
+  },
+  {
+   "emoji": "🪄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-612.tgs"
+  },
+  {
+   "emoji": "🪅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-613.tgs"
+  },
+  {
+   "emoji": "🎊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-614.tgs"
+  },
+  {
+   "emoji": "🎉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-615.tgs"
+  },
+  {
+   "emoji": "🪭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-616.tgs"
+  },
+  {
+   "emoji": "🎐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-617.tgs"
+  },
+  {
+   "emoji": "🪩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-618.tgs"
+  },
+  {
+   "emoji": "📨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-619.tgs"
+  },
+  {
+   "emoji": "💌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-620.tgs"
+  },
+  {
+   "emoji": "📥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-621.tgs"
+  },
+  {
+   "emoji": "📤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-622.tgs"
+  },
+  {
+   "emoji": "📪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-623.tgs"
+  },
+  {
+   "emoji": "📫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-624.tgs"
+  },
+  {
+   "emoji": "📬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-625.tgs"
+  },
+  {
+   "emoji": "📭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-626.tgs"
+  },
+  {
+   "emoji": "📊",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-627.tgs"
+  },
+  {
+   "emoji": "📈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-628.tgs"
+  },
+  {
+   "emoji": "📉",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-629.tgs"
+  },
+  {
+   "emoji": "📆",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-630.tgs"
+  },
+  {
+   "emoji": "🗳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-631.tgs"
+  },
+  {
+   "emoji": "📁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-632.tgs"
+  },
+  {
+   "emoji": "📂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-633.tgs"
+  },
+  {
+   "emoji": "🗂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-634.tgs"
+  },
+  {
+   "emoji": "📰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-635.tgs"
+  },
+  {
+   "emoji": "📚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-636.tgs"
+  },
+  {
+   "emoji": "📖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-637.tgs"
+  },
+  {
+   "emoji": "🔗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-638.tgs"
+  },
+  {
+   "emoji": "📎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-639.tgs"
+  },
+  {
+   "emoji": "🧮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-640.tgs"
+  },
+  {
+   "emoji": "✂️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-641.tgs"
+  },
+  {
+   "emoji": "📝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-642.tgs"
+  },
+  {
+   "emoji": "✏️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-643.tgs"
+  },
+  {
+   "emoji": "🔍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-644.tgs"
+  },
+  {
+   "emoji": "🔎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-645.tgs"
+  },
+  {
+   "emoji": "🔐",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-646.tgs"
+  },
+  {
+   "emoji": "🩷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-647.tgs"
+  },
+  {
+   "emoji": "❤️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-648.tgs"
+  },
+  {
+   "emoji": "🧡",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-649.tgs"
+  },
+  {
+   "emoji": "💛",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-650.tgs"
+  },
+  {
+   "emoji": "💚",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-651.tgs"
+  },
+  {
+   "emoji": "🩵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-652.tgs"
+  },
+  {
+   "emoji": "💙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-653.tgs"
+  },
+  {
+   "emoji": "💜",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-654.tgs"
+  },
+  {
+   "emoji": "🖤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-655.tgs"
+  },
+  {
+   "emoji": "🩶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-656.tgs"
+  },
+  {
+   "emoji": "🤍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-657.tgs"
+  },
+  {
+   "emoji": "🤎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-658.tgs"
+  },
+  {
+   "emoji": "💔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-659.tgs"
+  },
+  {
+   "emoji": "❤️‍🔥",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-660.tgs"
+  },
+  {
+   "emoji": "❤️‍🩹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-661.tgs"
+  },
+  {
+   "emoji": "❣️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-662.tgs"
+  },
+  {
+   "emoji": "💕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-663.tgs"
+  },
+  {
+   "emoji": "💞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-664.tgs"
+  },
+  {
+   "emoji": "💓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-665.tgs"
+  },
+  {
+   "emoji": "💗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-666.tgs"
+  },
+  {
+   "emoji": "💖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-667.tgs"
+  },
+  {
+   "emoji": "💘",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-668.tgs"
+  },
+  {
+   "emoji": "💝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-669.tgs"
+  },
+  {
+   "emoji": "💟",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-670.tgs"
+  },
+  {
+   "emoji": "⛎",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-671.tgs"
+  },
+  {
+   "emoji": "♈️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-672.tgs"
+  },
+  {
+   "emoji": "♉️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-673.tgs"
+  },
+  {
+   "emoji": "♊️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-674.tgs"
+  },
+  {
+   "emoji": "♋️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-675.tgs"
+  },
+  {
+   "emoji": "♌️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-676.tgs"
+  },
+  {
+   "emoji": "♍️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-677.tgs"
+  },
+  {
+   "emoji": "♎️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-678.tgs"
+  },
+  {
+   "emoji": "♏️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-679.tgs"
+  },
+  {
+   "emoji": "♐️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-680.tgs"
+  },
+  {
+   "emoji": "♑️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-681.tgs"
+  },
+  {
+   "emoji": "♒️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-682.tgs"
+  },
+  {
+   "emoji": "♓️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-683.tgs"
+  },
+  {
+   "emoji": "❌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-684.tgs"
+  },
+  {
+   "emoji": "💯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-685.tgs"
+  },
+  {
+   "emoji": "💢",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-686.tgs"
+  },
+  {
+   "emoji": "♨️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-687.tgs"
+  },
+  {
+   "emoji": "🔞",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-688.tgs"
+  },
+  {
+   "emoji": "❗️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-689.tgs"
+  },
+  {
+   "emoji": "❕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-690.tgs"
+  },
+  {
+   "emoji": "❓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-691.tgs"
+  },
+  {
+   "emoji": "❔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-692.tgs"
+  },
+  {
+   "emoji": "‼️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-693.tgs"
+  },
+  {
+   "emoji": "⁉️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-694.tgs"
+  },
+  {
+   "emoji": "✅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-695.tgs"
+  },
+  {
+   "emoji": "💤",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-696.tgs"
+  },
+  {
+   "emoji": "🛂",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-697.tgs"
+  },
+  {
+   "emoji": "🛃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-698.tgs"
+  },
+  {
+   "emoji": "🛄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-699.tgs"
+  },
+  {
+   "emoji": "🛅",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-700.tgs"
+  },
+  {
+   "emoji": "🚹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-701.tgs"
+  },
+  {
+   "emoji": "🚺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-702.tgs"
+  },
+  {
+   "emoji": "🚼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-703.tgs"
+  },
+  {
+   "emoji": "🆗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-704.tgs"
+  },
+  {
+   "emoji": "🆙",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-705.tgs"
+  },
+  {
+   "emoji": "🆒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-706.tgs"
+  },
+  {
+   "emoji": "🆕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-707.tgs"
+  },
+  {
+   "emoji": "🆓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-708.tgs"
+  },
+  {
+   "emoji": "🔄",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-709.tgs"
+  },
+  {
+   "emoji": "🎵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-710.tgs"
+  },
+  {
+   "emoji": "🎶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-711.tgs"
+  },
+  {
+   "emoji": "➕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-712.tgs"
+  },
+  {
+   "emoji": "➖",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-713.tgs"
+  },
+  {
+   "emoji": "➗",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-714.tgs"
+  },
+  {
+   "emoji": "✖️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-715.tgs"
+  },
+  {
+   "emoji": "💱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-716.tgs"
+  },
+  {
+   "emoji": "©️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-717.tgs"
+  },
+  {
+   "emoji": "®️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-718.tgs"
+  },
+  {
+   "emoji": "👁‍🗨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-719.tgs"
+  },
+  {
+   "emoji": "🔝",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-720.tgs"
+  },
+  {
+   "emoji": "✔️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-721.tgs"
+  },
+  {
+   "emoji": "☑️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-722.tgs"
+  },
+  {
+   "emoji": "🔔",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-723.tgs"
+  },
+  {
+   "emoji": "🔕",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-724.tgs"
+  },
+  {
+   "emoji": "📣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-725.tgs"
+  },
+  {
+   "emoji": "💬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-726.tgs"
+  },
+  {
+   "emoji": "💭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-727.tgs"
+  },
+  {
+   "emoji": "🗯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-728.tgs"
+  },
+  {
+   "emoji": "🏳️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-729.tgs"
+  },
+  {
+   "emoji": "🏴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-730.tgs"
+  },
+  {
+   "emoji": "🏴‍☠️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-731.tgs"
+  },
+  {
+   "emoji": "🏁",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-732.tgs"
+  },
+  {
+   "emoji": "🚩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-733.tgs"
+  },
+  {
+   "emoji": "🏳️‍🌈",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-734.tgs"
+  },
+  {
+   "emoji": "🏳️‍⚧️",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-735.tgs"
+  },
+  {
+   "emoji": "🇺🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-736.tgs"
+  },
+  {
+   "emoji": "🇦🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-737.tgs"
+  },
+  {
+   "emoji": "🇦🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-738.tgs"
+  },
+  {
+   "emoji": "🇦🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-739.tgs"
+  },
+  {
+   "emoji": "🇦🇽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-740.tgs"
+  },
+  {
+   "emoji": "🇦🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-741.tgs"
+  },
+  {
+   "emoji": "🇩🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-742.tgs"
+  },
+  {
+   "emoji": "🇦🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-743.tgs"
+  },
+  {
+   "emoji": "🇦🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-744.tgs"
+  },
+  {
+   "emoji": "🇦🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-745.tgs"
+  },
+  {
+   "emoji": "🇦🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-746.tgs"
+  },
+  {
+   "emoji": "🇦🇶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-747.tgs"
+  },
+  {
+   "emoji": "🇦🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-748.tgs"
+  },
+  {
+   "emoji": "🇦🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-749.tgs"
+  },
+  {
+   "emoji": "🇦🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-750.tgs"
+  },
+  {
+   "emoji": "🇦🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-751.tgs"
+  },
+  {
+   "emoji": "🇮🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-752.tgs"
+  },
+  {
+   "emoji": "🇦🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-753.tgs"
+  },
+  {
+   "emoji": "🇧🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-754.tgs"
+  },
+  {
+   "emoji": "🇧🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-755.tgs"
+  },
+  {
+   "emoji": "🇧🇧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-756.tgs"
+  },
+  {
+   "emoji": "🇧🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-757.tgs"
+  },
+  {
+   "emoji": "🇧🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-758.tgs"
+  },
+  {
+   "emoji": "🇧🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-759.tgs"
+  },
+  {
+   "emoji": "🇧🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-760.tgs"
+  },
+  {
+   "emoji": "🇧🇯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-761.tgs"
+  },
+  {
+   "emoji": "🇧🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-762.tgs"
+  },
+  {
+   "emoji": "🇧🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-763.tgs"
+  },
+  {
+   "emoji": "🇧🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-764.tgs"
+  },
+  {
+   "emoji": "🇧🇶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-765.tgs"
+  },
+  {
+   "emoji": "🇧🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-766.tgs"
+  },
+  {
+   "emoji": "🇧🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-767.tgs"
+  },
+  {
+   "emoji": "🇧🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-768.tgs"
+  },
+  {
+   "emoji": "🇧🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-769.tgs"
+  },
+  {
+   "emoji": "🇧🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-770.tgs"
+  },
+  {
+   "emoji": "🇧🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-771.tgs"
+  },
+  {
+   "emoji": "🇧🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-772.tgs"
+  },
+  {
+   "emoji": "🇻🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-773.tgs"
+  },
+  {
+   "emoji": "🇻🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-774.tgs"
+  },
+  {
+   "emoji": "🇬🇧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-775.tgs"
+  },
+  {
+   "emoji": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-776.tgs"
+  },
+  {
+   "emoji": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-777.tgs"
+  },
+  {
+   "emoji": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-778.tgs"
+  },
+  {
+   "emoji": "🇭🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-779.tgs"
+  },
+  {
+   "emoji": "🇻🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-780.tgs"
+  },
+  {
+   "emoji": "🇻🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-781.tgs"
+  },
+  {
+   "emoji": "🇻🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-782.tgs"
+  },
+  {
+   "emoji": "🇹🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-783.tgs"
+  },
+  {
+   "emoji": "🇻🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-784.tgs"
+  },
+  {
+   "emoji": "🇬🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-785.tgs"
+  },
+  {
+   "emoji": "🇭🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-786.tgs"
+  },
+  {
+   "emoji": "🇬🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-787.tgs"
+  },
+  {
+   "emoji": "🇬🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-788.tgs"
+  },
+  {
+   "emoji": "🇬🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-789.tgs"
+  },
+  {
+   "emoji": "🇬🇵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-790.tgs"
+  },
+  {
+   "emoji": "🇬🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-791.tgs"
+  },
+  {
+   "emoji": "🇬🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-792.tgs"
+  },
+  {
+   "emoji": "🇬🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-793.tgs"
+  },
+  {
+   "emoji": "🇩🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-794.tgs"
+  },
+  {
+   "emoji": "🇬🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-795.tgs"
+  },
+  {
+   "emoji": "🇬🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-796.tgs"
+  },
+  {
+   "emoji": "🇭🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-797.tgs"
+  },
+  {
+   "emoji": "🇭🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-798.tgs"
+  },
+  {
+   "emoji": "🇬🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-799.tgs"
+  },
+  {
+   "emoji": "🇬🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-800.tgs"
+  },
+  {
+   "emoji": "🇬🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-801.tgs"
+  },
+  {
+   "emoji": "🇬🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-802.tgs"
+  },
+  {
+   "emoji": "🇬🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-803.tgs"
+  },
+  {
+   "emoji": "🇩🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-804.tgs"
+  },
+  {
+   "emoji": "🇯🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-805.tgs"
+  },
+  {
+   "emoji": "🇩🇯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-806.tgs"
+  },
+  {
+   "emoji": "🇩🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-807.tgs"
+  },
+  {
+   "emoji": "🇩🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-808.tgs"
+  },
+  {
+   "emoji": "🇪🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-809.tgs"
+  },
+  {
+   "emoji": "🇪🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-810.tgs"
+  },
+  {
+   "emoji": "🇿🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-811.tgs"
+  },
+  {
+   "emoji": "🇪🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-812.tgs"
+  },
+  {
+   "emoji": "🇿🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-813.tgs"
+  },
+  {
+   "emoji": "🇮🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-814.tgs"
+  },
+  {
+   "emoji": "🇮🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-815.tgs"
+  },
+  {
+   "emoji": "🇮🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-816.tgs"
+  },
+  {
+   "emoji": "🇯🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-817.tgs"
+  },
+  {
+   "emoji": "🇮🇶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-818.tgs"
+  },
+  {
+   "emoji": "🇮🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-819.tgs"
+  },
+  {
+   "emoji": "🇮🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-820.tgs"
+  },
+  {
+   "emoji": "🇮🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-821.tgs"
+  },
+  {
+   "emoji": "🇪🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-822.tgs"
+  },
+  {
+   "emoji": "🇮🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-823.tgs"
+  },
+  {
+   "emoji": "🇾🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-824.tgs"
+  },
+  {
+   "emoji": "🇨🇻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-825.tgs"
+  },
+  {
+   "emoji": "🇰🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-826.tgs"
+  },
+  {
+   "emoji": "🇰🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-827.tgs"
+  },
+  {
+   "emoji": "🇨🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-828.tgs"
+  },
+  {
+   "emoji": "🇨🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-829.tgs"
+  },
+  {
+   "emoji": "🇮🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-830.tgs"
+  },
+  {
+   "emoji": "🇶🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-831.tgs"
+  },
+  {
+   "emoji": "🇰🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-832.tgs"
+  },
+  {
+   "emoji": "🇨🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-833.tgs"
+  },
+  {
+   "emoji": "🇰🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-834.tgs"
+  },
+  {
+   "emoji": "🇰🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-835.tgs"
+  },
+  {
+   "emoji": "🇨🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-836.tgs"
+  },
+  {
+   "emoji": "🇰🇵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-837.tgs"
+  },
+  {
+   "emoji": "🇨🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-838.tgs"
+  },
+  {
+   "emoji": "🇨🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-839.tgs"
+  },
+  {
+   "emoji": "🇰🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-840.tgs"
+  },
+  {
+   "emoji": "🇨🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-841.tgs"
+  },
+  {
+   "emoji": "🇨🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-842.tgs"
+  },
+  {
+   "emoji": "🇽🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-843.tgs"
+  },
+  {
+   "emoji": "🇨🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-844.tgs"
+  },
+  {
+   "emoji": "🇨🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-845.tgs"
+  },
+  {
+   "emoji": "🇨🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-846.tgs"
+  },
+  {
+   "emoji": "🇰🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-847.tgs"
+  },
+  {
+   "emoji": "🇨🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-848.tgs"
+  },
+  {
+   "emoji": "🇱🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-849.tgs"
+  },
+  {
+   "emoji": "🇱🇻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-850.tgs"
+  },
+  {
+   "emoji": "🇱🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-851.tgs"
+  },
+  {
+   "emoji": "🇱🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-852.tgs"
+  },
+  {
+   "emoji": "🇱🇧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-853.tgs"
+  },
+  {
+   "emoji": "🇱🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-854.tgs"
+  },
+  {
+   "emoji": "🇱🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-855.tgs"
+  },
+  {
+   "emoji": "🇱🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-856.tgs"
+  },
+  {
+   "emoji": "🇱🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-857.tgs"
+  },
+  {
+   "emoji": "🇲🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-858.tgs"
+  },
+  {
+   "emoji": "🇲🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-859.tgs"
+  },
+  {
+   "emoji": "🇲🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-860.tgs"
+  },
+  {
+   "emoji": "🇾🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-861.tgs"
+  },
+  {
+   "emoji": "🇲🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-862.tgs"
+  },
+  {
+   "emoji": "🇲🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-863.tgs"
+  },
+  {
+   "emoji": "🇲🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-864.tgs"
+  },
+  {
+   "emoji": "🇲🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-865.tgs"
+  },
+  {
+   "emoji": "🇲🇻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-866.tgs"
+  },
+  {
+   "emoji": "🇲🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-867.tgs"
+  },
+  {
+   "emoji": "🇲🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-868.tgs"
+  },
+  {
+   "emoji": "🇲🇶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-869.tgs"
+  },
+  {
+   "emoji": "🇲🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-870.tgs"
+  },
+  {
+   "emoji": "🇲🇽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-871.tgs"
+  },
+  {
+   "emoji": "🇫🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-872.tgs"
+  },
+  {
+   "emoji": "🇲🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-873.tgs"
+  },
+  {
+   "emoji": "🇲🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-874.tgs"
+  },
+  {
+   "emoji": "🇲🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-875.tgs"
+  },
+  {
+   "emoji": "🇲🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-876.tgs"
+  },
+  {
+   "emoji": "🇲🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-877.tgs"
+  },
+  {
+   "emoji": "🇲🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-878.tgs"
+  },
+  {
+   "emoji": "🇳🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-879.tgs"
+  },
+  {
+   "emoji": "🇳🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-880.tgs"
+  },
+  {
+   "emoji": "🇳🇵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-881.tgs"
+  },
+  {
+   "emoji": "🇳🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-882.tgs"
+  },
+  {
+   "emoji": "🇳🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-883.tgs"
+  },
+  {
+   "emoji": "🇳🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-884.tgs"
+  },
+  {
+   "emoji": "🇳🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-885.tgs"
+  },
+  {
+   "emoji": "🇳🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-886.tgs"
+  },
+  {
+   "emoji": "🇳🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-887.tgs"
+  },
+  {
+   "emoji": "🇳🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-888.tgs"
+  },
+  {
+   "emoji": "🇳🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-889.tgs"
+  },
+  {
+   "emoji": "🇮🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-890.tgs"
+  },
+  {
+   "emoji": "🇳🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-891.tgs"
+  },
+  {
+   "emoji": "🇨🇽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-892.tgs"
+  },
+  {
+   "emoji": "🇸🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-893.tgs"
+  },
+  {
+   "emoji": "🇵🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-894.tgs"
+  },
+  {
+   "emoji": "🇹🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-895.tgs"
+  },
+  {
+   "emoji": "🇦🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-896.tgs"
+  },
+  {
+   "emoji": "🇴🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-897.tgs"
+  },
+  {
+   "emoji": "🇰🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-898.tgs"
+  },
+  {
+   "emoji": "🇨🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-899.tgs"
+  },
+  {
+   "emoji": "🇵🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-900.tgs"
+  },
+  {
+   "emoji": "🇵🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-901.tgs"
+  },
+  {
+   "emoji": "🇵🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-902.tgs"
+  },
+  {
+   "emoji": "🇵🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-903.tgs"
+  },
+  {
+   "emoji": "🇵🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-904.tgs"
+  },
+  {
+   "emoji": "🇵🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-905.tgs"
+  },
+  {
+   "emoji": "🇵🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-906.tgs"
+  },
+  {
+   "emoji": "🇵🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-907.tgs"
+  },
+  {
+   "emoji": "🇵🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-908.tgs"
+  },
+  {
+   "emoji": "🇵🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-909.tgs"
+  },
+  {
+   "emoji": "🇰🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-910.tgs"
+  },
+  {
+   "emoji": "🇷🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-911.tgs"
+  },
+  {
+   "emoji": "🇷🇺",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-912.tgs"
+  },
+  {
+   "emoji": "🇷🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-913.tgs"
+  },
+  {
+   "emoji": "🇷🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-914.tgs"
+  },
+  {
+   "emoji": "🇸🇻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-915.tgs"
+  },
+  {
+   "emoji": "🇼🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-916.tgs"
+  },
+  {
+   "emoji": "🇸🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-917.tgs"
+  },
+  {
+   "emoji": "🇸🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-918.tgs"
+  },
+  {
+   "emoji": "🇸🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-919.tgs"
+  },
+  {
+   "emoji": "🇲🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-920.tgs"
+  },
+  {
+   "emoji": "🇲🇵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-921.tgs"
+  },
+  {
+   "emoji": "🇸🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-922.tgs"
+  },
+  {
+   "emoji": "🇧🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-923.tgs"
+  },
+  {
+   "emoji": "🇵🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-924.tgs"
+  },
+  {
+   "emoji": "🇸🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-925.tgs"
+  },
+  {
+   "emoji": "🇻🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-926.tgs"
+  },
+  {
+   "emoji": "🇰🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-927.tgs"
+  },
+  {
+   "emoji": "🇱🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-928.tgs"
+  },
+  {
+   "emoji": "🇷🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-929.tgs"
+  },
+  {
+   "emoji": "🇸🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-930.tgs"
+  },
+  {
+   "emoji": "🇸🇽",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-931.tgs"
+  },
+  {
+   "emoji": "🇸🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-932.tgs"
+  },
+  {
+   "emoji": "🇸🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-933.tgs"
+  },
+  {
+   "emoji": "🇸🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-934.tgs"
+  },
+  {
+   "emoji": "🇺🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-935.tgs"
+  },
+  {
+   "emoji": "🇸🇧",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-936.tgs"
+  },
+  {
+   "emoji": "🇸🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-937.tgs"
+  },
+  {
+   "emoji": "🇸🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-938.tgs"
+  },
+  {
+   "emoji": "🇸🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-939.tgs"
+  },
+  {
+   "emoji": "🇸🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-940.tgs"
+  },
+  {
+   "emoji": "🇹🇯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-941.tgs"
+  },
+  {
+   "emoji": "🇹🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-942.tgs"
+  },
+  {
+   "emoji": "🇹🇼",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-943.tgs"
+  },
+  {
+   "emoji": "🇹🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-944.tgs"
+  },
+  {
+   "emoji": "🇹🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-945.tgs"
+  },
+  {
+   "emoji": "🇹🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-946.tgs"
+  },
+  {
+   "emoji": "🇹🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-947.tgs"
+  },
+  {
+   "emoji": "🇹🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-948.tgs"
+  },
+  {
+   "emoji": "🇹🇻",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-949.tgs"
+  },
+  {
+   "emoji": "🇹🇳",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-950.tgs"
+  },
+  {
+   "emoji": "🇹🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-951.tgs"
+  },
+  {
+   "emoji": "🇹🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-952.tgs"
+  },
+  {
+   "emoji": "🇺🇬",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-953.tgs"
+  },
+  {
+   "emoji": "🇺🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-954.tgs"
+  },
+  {
+   "emoji": "🇺🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-955.tgs"
+  },
+  {
+   "emoji": "🇼🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-956.tgs"
+  },
+  {
+   "emoji": "🇺🇾",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-957.tgs"
+  },
+  {
+   "emoji": "🇫🇴",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-958.tgs"
+  },
+  {
+   "emoji": "🇫🇯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-959.tgs"
+  },
+  {
+   "emoji": "🇵🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-960.tgs"
+  },
+  {
+   "emoji": "🇫🇮",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-961.tgs"
+  },
+  {
+   "emoji": "🇫🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-962.tgs"
+  },
+  {
+   "emoji": "🇫🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-963.tgs"
+  },
+  {
+   "emoji": "🇬🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-964.tgs"
+  },
+  {
+   "emoji": "🇵🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-965.tgs"
+  },
+  {
+   "emoji": "🇹🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-966.tgs"
+  },
+  {
+   "emoji": "🇭🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-967.tgs"
+  },
+  {
+   "emoji": "🇨🇫",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-968.tgs"
+  },
+  {
+   "emoji": "🇹🇩",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-969.tgs"
+  },
+  {
+   "emoji": "🇲🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-970.tgs"
+  },
+  {
+   "emoji": "🇨🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-971.tgs"
+  },
+  {
+   "emoji": "🇨🇱",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-972.tgs"
+  },
+  {
+   "emoji": "🇨🇭",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-973.tgs"
+  },
+  {
+   "emoji": "🇸🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-974.tgs"
+  },
+  {
+   "emoji": "🇱🇰",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-975.tgs"
+  },
+  {
+   "emoji": "🇪🇨",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-976.tgs"
+  },
+  {
+   "emoji": "🇬🇶",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-977.tgs"
+  },
+  {
+   "emoji": "🇪🇷",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-978.tgs"
+  },
+  {
+   "emoji": "🇸🇿",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-979.tgs"
+  },
+  {
+   "emoji": "🇪🇪",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-980.tgs"
+  },
+  {
+   "emoji": "🇪🇹",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-981.tgs"
+  },
+  {
+   "emoji": "🇬🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-982.tgs"
+  },
+  {
+   "emoji": "🇿🇦",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-983.tgs"
+  },
+  {
+   "emoji": "🇸🇸",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-984.tgs"
+  },
+  {
+   "emoji": "🇯🇲",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-985.tgs"
+  },
+  {
+   "emoji": "🇯🇵",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-986.tgs"
+  },
+  {
+   "emoji": "🎌",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-987.tgs"
+  },
+  {
+   "emoji": "🎣",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-988.tgs"
+  },
+  {
+   "emoji": "🏑",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-989.tgs"
+  },
+  {
+   "emoji": "🏒",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-990.tgs"
+  },
+  {
+   "emoji": "🥍",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-991.tgs"
+  },
+  {
+   "emoji": "🪃",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-992.tgs"
+  },
+  {
+   "emoji": "🏏",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-993.tgs"
+  },
+  {
+   "emoji": "🎯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-994.tgs"
+  },
+  {
+   "emoji": "🕯",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-995.tgs"
+  },
+  {
+   "emoji": "🪓",
+   "name": "Animated Emoji",
+   "file": "RestrictedEmoji-996.tgs"
+  }
+ ],
+ "backdrops": [
+  {
+   "id": 0,
+   "name": "Black",
+   "center": "#363738",
+   "edge": "#0e0f0f",
+   "pattern": "#6c6868",
+   "text": "#8c8f91"
+  },
+  {
+   "id": 1,
+   "name": "Onyx Black",
+   "center": "#4d5254",
+   "edge": "#313638",
+   "pattern": "#000000",
+   "text": "#a9abad"
+  },
+  {
+   "id": 2,
+   "name": "Gunmetal",
+   "center": "#4c5d63",
+   "edge": "#2f3b42",
+   "pattern": "#04080a",
+   "text": "#b6c5cc"
+  },
+  {
+   "id": 3,
+   "name": "Midnight Blue",
+   "center": "#5c6985",
+   "edge": "#354057",
+   "pattern": "#030a18",
+   "text": "#bfcce0"
+  },
+  {
+   "id": 4,
+   "name": "Steel Grey",
+   "center": "#97a2ac",
+   "edge": "#63727c",
+   "pattern": "#334552",
+   "text": "#dfe4e8"
+  },
+  {
+   "id": 5,
+   "name": "Roman Silver",
+   "center": "#a3a8b5",
+   "edge": "#7c808a",
+   "pattern": "#3f4550",
+   "text": "#dadfe2"
+  },
+  {
+   "id": 6,
+   "name": "Raspberry",
+   "center": "#e07b85",
+   "edge": "#b65980",
+   "pattern": "#890638",
+   "text": "#ffd6e6"
+  },
+  {
+   "id": 7,
+   "name": "Carmine",
+   "center": "#e0574a",
+   "edge": "#a8383b",
+   "pattern": "#4f0100",
+   "text": "#ffb7ad"
+  },
+  {
+   "id": 8,
+   "name": "Fire Engine",
+   "center": "#f05f4f",
+   "edge": "#c43949",
+   "pattern": "#690009",
+   "text": "#ffb7a6"
+  },
+  {
+   "id": 9,
+   "name": "Burnt Sienna",
+   "center": "#d66f3c",
+   "edge": "#b54b2d",
+   "pattern": "#6b0902",
+   "text": "#ffccb0"
+  },
+  {
+   "id": 10,
+   "name": "Tomato",
+   "center": "#e6793e",
+   "edge": "#d44e3f",
+   "pattern": "#800b00",
+   "text": "#ffccbd"
+  },
+  {
+   "id": 11,
+   "name": "Copper",
+   "center": "#d08656",
+   "edge": "#9d6531",
+   "pattern": "#602901",
+   "text": "#f4d8be"
+  },
+  {
+   "id": 12,
+   "name": "Persimmon",
+   "center": "#e7a75a",
+   "edge": "#c5675f",
+   "pattern": "#ad0e00",
+   "text": "#ffe4d7"
+  },
+  {
+   "id": 13,
+   "name": "Orange",
+   "center": "#d19a3a",
+   "edge": "#c06f47",
+   "pattern": "#9d3907",
+   "text": "#ffe1c3"
+  },
+  {
+   "id": 14,
+   "name": "Caramel",
+   "center": "#d09932",
+   "edge": "#b77431",
+   "pattern": "#7d3600",
+   "text": "#ffd9b3"
+  },
+  {
+   "id": 15,
+   "name": "Mustard",
+   "center": "#d4980d",
+   "edge": "#c47712",
+   "pattern": "#7a2500",
+   "text": "#ffde9c"
+  },
+  {
+   "id": 16,
+   "name": "Old Gold",
+   "center": "#b58d38",
+   "edge": "#946925",
+   "pattern": "#4f3302",
+   "text": "#ffdd8c"
+  },
+  {
+   "id": 17,
+   "name": "Satin Gold",
+   "center": "#bf9b47",
+   "edge": "#8d7739",
+   "pattern": "#5d3b00",
+   "text": "#fee4a9"
+  },
+  {
+   "id": 18,
+   "name": "Amber",
+   "center": "#dab345",
+   "edge": "#b1802a",
+   "pattern": "#7a3100",
+   "text": "#ffedc7"
+  },
+  {
+   "id": 19,
+   "name": "Pure Gold",
+   "center": "#ccab41",
+   "edge": "#987b32",
+   "pattern": "#703c00",
+   "text": "#ffe5ab"
+  },
+  {
+   "id": 20,
+   "name": "Lemongrass",
+   "center": "#aeb85a",
+   "edge": "#559345",
+   "pattern": "#466a07",
+   "text": "#d8f2c2"
+  },
+  {
+   "id": 21,
+   "name": "Malachite",
+   "center": "#95b457",
+   "edge": "#3d9755",
+   "pattern": "#046b06",
+   "text": "#c2efbe"
+  },
+  {
+   "id": 22,
+   "name": "Shamrock Green",
+   "center": "#8ab163",
+   "edge": "#559345",
+   "pattern": "#126b00",
+   "text": "#d5fbc8"
+  },
+  {
+   "id": 23,
+   "name": "Mint Green",
+   "center": "#7ecb82",
+   "edge": "#459e5a",
+   "pattern": "#026b22",
+   "text": "#bdffcc"
+  },
+  {
+   "id": 24,
+   "name": "Emerald",
+   "center": "#78c585",
+   "edge": "#42a171",
+   "pattern": "#006532",
+   "text": "#b9f9d9"
+  },
+  {
+   "id": 25,
+   "name": "Pacific Green",
+   "center": "#6fc793",
+   "edge": "#3b9c84",
+   "pattern": "#006149",
+   "text": "#c6fff0"
+  },
+  {
+   "id": 26,
+   "name": "Jade Green",
+   "center": "#55c49c",
+   "edge": "#3b9977",
+   "pattern": "#044931",
+   "text": "#befee7"
+  },
+  {
+   "id": 27,
+   "name": "Deep Cyan",
+   "center": "#31b5aa",
+   "edge": "#189599",
+   "pattern": "#004f4f",
+   "text": "#d1fffd"
+  },
+  {
+   "id": 28,
+   "name": "Celtic Blue",
+   "center": "#45b8ed",
+   "edge": "#3886d9",
+   "pattern": "#003e85",
+   "text": "#c2e7ff"
+  },
+  {
+   "id": 29,
+   "name": "Cobalt Blue",
+   "center": "#6088cf",
+   "edge": "#5162b8",
+   "pattern": "#13247c",
+   "text": "#c2d3f5"
+  },
+  {
+   "id": 30,
+   "name": "Neon Blue",
+   "center": "#7596f9",
+   "edge": "#6862e4",
+   "pattern": "#2828bc",
+   "text": "#cfddff"
+  },
+  {
+   "id": 31,
+   "name": "Cyberpunk",
+   "center": "#858ff3",
+   "edge": "#865fd3",
+   "pattern": "#4318a6",
+   "text": "#e0d9ff"
+  },
+  {
+   "id": 32,
+   "name": "Electric Indigo",
+   "center": "#a980f3",
+   "edge": "#5b62d8",
+   "pattern": "#3722ab",
+   "text": "#d8d8ff"
+  },
+  {
+   "id": 33,
+   "name": "Lavender",
+   "center": "#b789e4",
+   "edge": "#8a5abc",
+   "pattern": "#5b10ab",
+   "text": "#e8d1ff"
+  },
+  {
+   "id": 34,
+   "name": "Grape",
+   "center": "#9d74c1",
+   "edge": "#794da0",
+   "pattern": "#3e0a6b",
+   "text": "#e0bdfe"
+  },
+  {
+   "id": 35,
+   "name": "French Violet",
+   "center": "#c260e6",
+   "edge": "#914ed9",
+   "pattern": "#4a018a",
+   "text": "#ebc7ff"
+  },
+  {
+   "id": 36,
+   "name": "Purple",
+   "center": "#ae6cae",
+   "edge": "#844784",
+   "pattern": "#470c47",
+   "text": "#f3cbf3"
+  },
+  {
+   "id": 37,
+   "name": "Electric Purple",
+   "center": "#ca70c6",
+   "edge": "#9662d4",
+   "pattern": "#620fb4",
+   "text": "#ebceff"
+  },
+  {
+   "id": 38,
+   "name": "Fandango",
+   "center": "#e28ab6",
+   "edge": "#a4588b",
+   "pattern": "#8e054e",
+   "text": "#ffc7eb"
+  },
+  {
+   "id": 39,
+   "name": "Mexican Pink",
+   "center": "#e36692",
+   "edge": "#c9497c",
+   "pattern": "#750230",
+   "text": "#ffd6e6"
+  },
+  {
+   "id": 40,
+   "name": "Burgundy",
+   "center": "#a35e66",
+   "edge": "#6d414a",
+   "pattern": "#340307",
+   "text": "#e7bcc0"
+  },
+  {
+   "id": 41,
+   "name": "Rosewood",
+   "center": "#b77a77",
+   "edge": "#814c52",
+   "pattern": "#551c22",
+   "text": "#edcacd"
+  },
+  {
+   "id": 42,
+   "name": "Chestnut",
+   "center": "#be6f54",
+   "edge": "#994838",
+   "pattern": "#601508",
+   "text": "#fec6b9"
+  },
+  {
+   "id": 43,
+   "name": "Coral Red",
+   "center": "#da896b",
+   "edge": "#c4654f",
+   "pattern": "#891200",
+   "text": "#ffd9d2"
+  },
+  {
+   "id": 44,
+   "name": "Strawberry",
+   "center": "#dd8e6f",
+   "edge": "#b75a60",
+   "pattern": "#a90c0c",
+   "text": "#ffd3d3"
+  },
+  {
+   "id": 45,
+   "name": "Mystic Pearl",
+   "center": "#d08b6d",
+   "edge": "#b05770",
+   "pattern": "#9b0526",
+   "text": "#fedde0"
+  },
+  {
+   "id": 46,
+   "name": "Carrot Juice",
+   "center": "#db9867",
+   "edge": "#c76f4f",
+   "pattern": "#8e2100",
+   "text": "#ffd7ca"
+  },
+  {
+   "id": 47,
+   "name": "Light Olive",
+   "center": "#c2af64",
+   "edge": "#887e45",
+   "pattern": "#594c04",
+   "text": "#f5ebbc"
+  },
+  {
+   "id": 48,
+   "name": "Khaki Green",
+   "center": "#adb070",
+   "edge": "#6b7d54",
+   "pattern": "#39501b",
+   "text": "#d3e6bb"
+  },
+  {
+   "id": 49,
+   "name": "Camo Green",
+   "center": "#75944d",
+   "edge": "#547341",
+   "pattern": "#163701",
+   "text": "#cfe8b9"
+  },
+  {
+   "id": 50,
+   "name": "Pistachio",
+   "center": "#97b07c",
+   "edge": "#5c814c",
+   "pattern": "#28471b",
+   "text": "#d9f2c9"
+  },
+  {
+   "id": 51,
+   "name": "Hunter Green",
+   "center": "#8fae78",
+   "edge": "#4b825b",
+   "pattern": "#1c491f",
+   "text": "#d8f5de"
+  },
+  {
+   "id": 52,
+   "name": "Pine Green",
+   "center": "#6ba97c",
+   "edge": "#3e7970",
+   "pattern": "#0b4833",
+   "text": "#d8f5e5"
+  },
+  {
+   "id": 53,
+   "name": "Gunship Green",
+   "center": "#558a65",
+   "edge": "#3d6657",
+   "pattern": "#07261d",
+   "text": "#b5e0d4"
+  },
+  {
+   "id": 54,
+   "name": "Tactical Pine",
+   "center": "#44826b",
+   "edge": "#2f6369",
+   "pattern": "#002624",
+   "text": "#b7e6d3"
+  },
+  {
+   "id": 55,
+   "name": "Aquamarine",
+   "center": "#60b195",
+   "edge": "#46abb4",
+   "pattern": "#035f67",
+   "text": "#c7fdfe"
+  },
+  {
+   "id": 56,
+   "name": "Pacific Cyan",
+   "center": "#5abea6",
+   "edge": "#3d95ba",
+   "pattern": "#02648d",
+   "text": "#b6efff"
+  },
+  {
+   "id": 57,
+   "name": "Turquoise",
+   "center": "#5ec0b8",
+   "edge": "#3d928e",
+   "pattern": "#11534c",
+   "text": "#bdf8f2"
+  },
+  {
+   "id": 58,
+   "name": "Moonstone",
+   "center": "#7eb1b4",
+   "edge": "#588390",
+   "pattern": "#164552",
+   "text": "#daf5fd"
+  },
+  {
+   "id": 59,
+   "name": "Sky Blue",
+   "center": "#58b4c8",
+   "edge": "#538bc2",
+   "pattern": "#07609b",
+   "text": "#cde8fd"
+  },
+  {
+   "id": 60,
+   "name": "Azure Blue",
+   "center": "#5db1cb",
+   "edge": "#448bab",
+   "pattern": "#025074",
+   "text": "#b5ecff"
+  },
+  {
+   "id": 61,
+   "name": "Sapphire",
+   "center": "#58a3c8",
+   "edge": "#5379c2",
+   "pattern": "#0d45b6",
+   "text": "#c1deff"
+  },
+  {
+   "id": 62,
+   "name": "Silver Blue",
+   "center": "#80a4b8",
+   "edge": "#607c91",
+   "pattern": "#15374b",
+   "text": "#c9e4f4"
+  },
+  {
+   "id": 63,
+   "name": "Indigo Dye",
+   "center": "#537991",
+   "edge": "#416479",
+   "pattern": "#031b29",
+   "text": "#c2dcee"
+  },
+  {
+   "id": 64,
+   "name": "French Blue",
+   "center": "#5c9bc4",
+   "edge": "#37739a",
+   "pattern": "#073b5c",
+   "text": "#c1e3f9"
+  },
+  {
+   "id": 65,
+   "name": "Navy Blue",
+   "center": "#6c9edd",
+   "edge": "#5c6ec9",
+   "pattern": "#1239a2",
+   "text": "#d3e1ff"
+  },
+  {
+   "id": 66,
+   "name": "English Violet",
+   "center": "#b186bb",
+   "edge": "#875a91",
+   "pattern": "#54225f",
+   "text": "#e6c7ed"
+  },
+  {
+   "id": 67,
+   "name": "Dark Lilac",
+   "center": "#b17da5",
+   "edge": "#8c577a",
+   "pattern": "#652852",
+   "text": "#f0c4e2"
+  },
+  {
+   "id": 68,
+   "name": "Seal Brown",
+   "center": "#664d45",
+   "edge": "#47362e",
+   "pattern": "#0a0605",
+   "text": "#d4bcb5"
+  },
+  {
+   "id": 69,
+   "name": "Chocolate",
+   "center": "#a46e58",
+   "edge": "#74443b",
+   "pattern": "#3e0a02",
+   "text": "#e4b6ac"
+  },
+  {
+   "id": 70,
+   "name": "Cappuccino",
+   "center": "#b1907e",
+   "edge": "#7c6356",
+   "pattern": "#4a3226",
+   "text": "#ebd4c8"
+  },
+  {
+   "id": 71,
+   "name": "Desert Sand",
+   "center": "#b39f82",
+   "edge": "#7e735b",
+   "pattern": "#504429",
+   "text": "#f2e5cd"
+  },
+  {
+   "id": 72,
+   "name": "Dark Green",
+   "center": "#516341",
+   "edge": "#2b452f",
+   "pattern": "#000501",
+   "text": "#bfd1a9"
+  },
+  {
+   "id": 73,
+   "name": "Ranger Green",
+   "center": "#5f7849",
+   "edge": "#3c4f3b",
+   "pattern": "#102209",
+   "text": "#b7c4b5"
+  },
+  {
+   "id": 74,
+   "name": "Marine Blue",
+   "center": "#4e689c",
+   "edge": "#3b4b7a",
+   "pattern": "#010821",
+   "text": "#bbcbf2"
+  },
+  {
+   "id": 75,
+   "name": "Ivory White",
+   "center": "#bab6b1",
+   "edge": "#a19d97",
+   "pattern": "#665f52",
+   "text": "#f5f4f2"
+  },
+  {
+   "id": 76,
+   "name": "Platinum",
+   "center": "#b2aea7",
+   "edge": "#88847e",
+   "pattern": "#3d382d",
+   "text": "#e9e7e2"
+  },
+  {
+   "id": 77,
+   "name": "Battleship Grey",
+   "center": "#8c8c85",
+   "edge": "#6c6c66",
+   "pattern": "#2b2a20",
+   "text": "#cfcec4"
+  },
+  {
+   "id": 78,
+   "name": "Rifle Green",
+   "center": "#64695c",
+   "edge": "#4b5241",
+   "pattern": "#0f120b",
+   "text": "#c3c7bd"
+  },
+  {
+   "id": 79,
+   "name": "Feldgrau",
+   "center": "#899288",
+   "edge": "#5e6b63",
+   "pattern": "#1c261f",
+   "text": "#dee9e1"
+  }
+ ],
+ "packs": [],
+ "statusGift": "PlushPepe-831",
+ "plainGifts": [
+  {
+   "title": "Teddy Bear",
+   "file": "RestrictedEmoji-603.tgs",
+   "stars": 15
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+  "appLanguage": "ms",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Hai!",
+          "read": true,
+          "time": "10:30:10 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Saya sambut hari lahir Sabtu ini pukul 7 malam dan harap awak dapat hadir! Beritahu jika awak boleh datang. 💃",
+          "read": true,
+          "time": "10:30:20 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": false,
+          "text": "Terima kasih atas jemputan! Teruja nak raikan bersama awak. Jumpa Sabtu ini! 🥰",
+          "read": true,
+          "time": "10:30:30 PM",
+          "weekday": "Mon"
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-math-ios.jpg"
+      }
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "Terima kasih banyak! Saya amat menghargai ucapan baik awak dan menantikan tahun yang penuh kegembiraan.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "languageFile": "lang.xml"
+}

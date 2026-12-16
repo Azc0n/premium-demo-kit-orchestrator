@@ -1,0 +1,288 @@
+{
+  "feature": "wallpapers",
+  "region": "top",
+  "duration": 15.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Alicia"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "windowHeight": 603,
+  "stillBackground": true,
+  "_options": "iOS take of the 930-frame timeline (plan §3.1): the app's window is the clip's 2:3 crop (windowHeight 603), so the theme sheet, the photo picker and the wallpaper preview lay out inside it as in the old recording. Theme steps are programmatic (no rings), the lock on 'Apply for Me and Alicia' is the demo overlay, the wallpaper applies through the offline stub, Alicia's ❤️‍🔥 arrives unseen so its SUPER effect plays.",
+  "_stage2": "DECISIONS 56 (iOS), pipeline/stage2/wallpapers/ios/BRIEF.md. (1) Theme sheet: no script change — its Apply Theme / Choose Wallpaper from Photos button was drawn in the demo themes' accent, which had no alpha byte until the 2026-11-14 fix in OfflineDemoProfile.offlineDemoTelegramTheme (| 0xff000000); a build with that fix draws it. (2) ❤️‍🔥 effect: playEmojiEffect at 12.62 (the arrival's scroll rests at f756) plays the emoji's full-screen effect from prerendered frames (wallpapersSetup prerenderEffect renders them in the warm-up), faded 14.67–14.85 before the reset. (3) Upload from 0 %: wallpapersSetup deferUpload — the Apply tap (moved 11.02 → 10.65 so the preview leaves at f662, the old clip's f662) closes the preview at once and parks the upload; startWallpaperUpload at 11.27 (the preview gone at f677) starts it: 'Setting new wallpaper… 0 %' → 100 % over 0.65 s (f676–f715); holdUploadingWallpaper keeps the green theme wallpaper until 100 %, then the background's 0.3 s cross-fade reveals the photo (old f717–f730). (4) No triple exposure: no --dissolve-to-start; the 😂 (profile: lol.tgs retimed to 186 frames) is played by the render server on one table of 928 clip frames (5 loops, rate 930/928, tears-full pose at f0 and f929); the reset moves 15.18 → 14.85 so the app's own deletion / scroll / wallpaper cross-fade rest by ~f925.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 156,
+        "rate": 1.0021551724137931,
+        "period": 928,
+        "renderServer": true
+      },
+      "hidden": true,
+      "_stage2": "row 6 / DECISIONS 56 (no triple exposure): the 😂 (profile: assets/lol-186.tgs = lol.tgs retimed to 186 frames) from prerendered frames on the render server, one table of N-2 = 928 clip frames holding 5 loops (rate 930/928 >= 1: no sticker frame repeats, 2 skipped over the clip). Armed at clip frame -30: key 0 = (156 + round(30 x 1.00216)) mod 186 = frame 0 (185 if the beat ticks one frame late): both in the tears-full window (185, 0-5). f929 shows key 928 = key 0; the step f928 -> f929 is an ordinary +1."
+    },
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true,
+      "note": "stage 3: the 🇫🇷 / 😋 inline emoji from frame 0 at -0.5 s (f0 shows frame 30)"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "applyForBothLock",
+      "params": {
+        "lock": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "followChatWallpaper",
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "wallpapersSetup",
+      "params": {
+        "deferUpload": true,
+        "uploadDuration": 0.485,
+        "holdUploadingWallpaper": true,
+        "prerenderEffect": "❤️‍🔥"
+      },
+      "hidden": true,
+      "_stage2": "OfflineDemoWallpapersStage2.swift: the Apply tap closes the preview at once and parks the upload (startWallpaperUpload starts it); 0 → 100 % in 0.65 s (the old clip: ~13 % at f674 → 100 % at f713); the chat keeps its wallpaper until 100 %; the ❤️‍🔥 effect frames rendered off the main thread during the warm-up."
+    },
+    {
+      "t": 0.82,
+      "action": "tap",
+      "target": "nav.title",
+      "note": "V5: pulled -0.18s earlier to align with REF"
+    },
+    {
+      "t": 1.533333,
+      "action": "tap",
+      "target": "profile.action:More"
+    },
+    {
+      "t": 2.483333,
+      "action": "tap",
+      "target": "contextMenu.item:Change Wallpaper"
+    },
+    {
+      "t": 3.133333,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💜"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.4,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "💎"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.566667,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🎄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.733333,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "⛄"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.916667,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🐥"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.116667,
+      "action": "command",
+      "name": "selectTheme",
+      "params": {
+        "emoticon": "🏠"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.9,
+      "action": "tap",
+      "target": "sheet.button:Choose Wallpaper from Photos"
+    },
+    {
+      "t": 5.55,
+      "action": "tap",
+      "x": 201,
+      "y": 455
+    },
+    {
+      "t": 6.616667,
+      "action": "tap",
+      "x": 364,
+      "y": 102
+    },
+    {
+      "t": 6.95,
+      "action": "drag",
+      "from": {
+        "x": 298,
+        "y": 442
+      },
+      "to": {
+        "x": 160,
+        "y": 442
+      },
+      "duration": 1.015
+    },
+    {
+      "t": 8.033333,
+      "action": "drag",
+      "from": {
+        "x": 160,
+        "y": 442
+      },
+      "to": {
+        "x": 298,
+        "y": 442
+      },
+      "duration": 0.72
+    },
+    {
+      "t": 9.25,
+      "action": "command",
+      "name": "applyForBothLock",
+      "params": {
+        "lock": false
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.65,
+      "action": "tap",
+      "x": 201,
+      "y": 567
+    },
+    {
+      "t": 11.333333,
+      "action": "command",
+      "name": "startWallpaperUpload",
+      "hidden": true
+    },
+    {
+      "t": 12.0,
+      "action": "command",
+      "name": "setPresence",
+      "params": {
+        "peer": "Alicia",
+        "state": "online"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.283333,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0,
+        "now": true,
+        "unseen": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.383333,
+      "action": "command",
+      "name": "playEmojiEffect",
+      "params": {
+        "emoji": "❤️‍🔥",
+        "fadeAt": 14.77,
+        "fade": 0.24
+      },
+      "hidden": true
+    },
+    {
+      "t": 15.016667,
+      "action": "command",
+      "name": "resetWallpaperChat",
+      "params": {
+        "peer": "Alicia"
+      },
+      "hidden": true,
+      "_stage2": "was 15.18: the app's deletion + scroll back + 0.3 s wallpaper cross-fade need ~32 frames to rest (stage-1 take: still moving at f929, 93 % of the scroll 17 frames after the start); from f891 they rest by ~f924 and f929 equals f0 without a dissolve"
+    },
+    {
+      "t": 15.2,
+      "action": "command",
+      "name": "restartInlineEmoji",
+      "params": {
+        "frame": 0
+      },
+      "hidden": true,
+      "warmup": false
+    },
+    {
+      "action": "command",
+      "hidden": true,
+      "t": 15.2,
+      "name": "restoreStatusBar",
+      "params": {}
+    },
+    {
+      "t": 15.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60,
+  "_stage3": "2026-11-25 (Claude): maxFrameRate 60 (the simulator's mixed 90/120 Hz cadences), restartInlineEmoji at -0.5 and 14.983 (seam phase of 🇫🇷/😋). Previous: script.json.pre-stage3."
+}

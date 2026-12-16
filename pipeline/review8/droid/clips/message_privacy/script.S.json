@@ -1,0 +1,66 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 6.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "PrivacyControlActivity",
+      "rulesType": 10
+    }
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.467,
+      "action": "tap",
+      "target": "settings.row:@PrivacyMessagesContactsAndPremium",
+      "params": {
+        "click": true
+      }
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "settings.row:@PrivateMessagesChargePrice",
+      "params": {
+        "click": true
+      }
+    },
+    {
+      "t": 5.0,
+      "action": "drag",
+      "from": "settings.slider",
+      "to": "settings.sliderValue:100",
+      "duration": 0.517,
+      "easing": "easeInOutQuad",
+      "slop": false
+    },
+    {
+      "t": 6.5,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "feature": "last_seen",
+  "region": "top",
+  "theme": "light",
+  "language": "en",
+  "lead": 3.42,
+  "tail": 0.5,
+  "warmup": false,
+  "duration": 3.9833333333333334,
+  "start": {
+    "screen": "settings"
+  },
+  "beats": [
+    {
+      "t": -2.53,
+      "action": "tap",
+      "target": "settings.row:Privacy & Security",
+      "hidden": true
+    },
+    {
+      "t": -1.82,
+      "action": "scroll",
+      "target": "settings",
+      "by": 156,
+      "duration": 0.505,
+      "easing": "easeInOut",
+      "hidden": true,
+      "note": "the Last Seen & Online row into the crop (it sits at 631 dp)"
+    },
+    {
+      "t": -1.04,
+      "action": "tap",
+      "target": "settings.row:Last Seen & Online",
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.867,
+      "action": "tap",
+      "target": "settings.row:Nobody",
+      "warmup": false
+    },
+    {
+      "action": "scroll",
+      "t": 1.62,
+      "by": 58,
+      "target": "settings",
+      "duration": 0.48,
+      "easing": "easeInOut",
+      "hidden": true
+    },
+    {
+      "t": 2.6,
+      "action": "tap",
+      "target": "settings.row:Hide Read Time",
+      "warmup": false
+    },
+    {
+      "t": 3.983,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.483,
+      "action": "end"
+    }
+  ],
+  "stableMaxPixels": 300000
+}

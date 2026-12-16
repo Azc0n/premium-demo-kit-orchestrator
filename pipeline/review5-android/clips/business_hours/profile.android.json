@@ -1,0 +1,162 @@
+{
+  "_comment": "business_hours clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile.java + PromoDemoSeeder.java + PromoDemoBusinessHours.java (tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/), docs/promo-demos-android.md 'business_hours'. Paths are relative to this file; the wrapper pushes the folder (except out/). Run: Tools/promo-demo/paywall/record_android.py <this clip dir> --profile profile.android.json --lang en (PromoDemoScript executes script.json: start = the bakery's profile pinned at the info block, warm-up + reset, then go; taps.json written by the app from the arrow's live position). The bakery has no username (it would add a Username row between the bio and the hours, ProfileActivity.java usernameRow) and no phone (no phone row).",
+  "_keys": [
+    "clock: 2026-11-03 is a Tuesday: ProfileHoursCell lists the six days after today, so the expanded rows read Wednesday..Monday as in the old clip; 10:30 AM is inside Tuesday's 9-18 hours, so the status reads 'Open' + today's hours. clock.timezone = the emulator's zone (device-setup.sh sets persist.sys.timezone before the clock); clock.hourFormat 12 = 'settings put system time_12_24 12' (en reads 9:00 AM - 6:00 PM, decision 3)",
+    "contacts[].bio / businessHours / businessLocation / posts -> a TL_userFull handed to MessagesController at seeding (users.getFullUser stays unanswered); businessHours.timezone 'device' = the emulator's zone, so no 'my time / local time' pill (the timezone list is seeded as the mainconfig 'timezones' preference and answered to help.getTimezonesList)",
+    "contacts[].emojiStatus: a customEmoji name (static WEBP) shown next to the name in the header; emojiStatusAlt its emoji",
+    "contacts[].posts: pinned profile posts = the 'Posts' tab (stories.getPinnedStories answered; photos staged as TL_photo sizes m/x); not the chat list's active stories, so the header avatar has no story ring",
+    "contacts[].sharedMediaTabs: messages.getSearchCounters answered with 1 per named tab (Media, Files, Links, Music, Voice in the 13.2 strip order) without any media message",
+    "mapSnapshotPath: the location row's 44 dp thumbnail (ProfileLocationCell demo branch; upload.getWebFile is never answered offline)",
+    "liquidGlass true: user decision G5 (Liquid Glass on for Android)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 AM",
+    "timezone": "Asia/Dubai",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "_comment": "'Blue' is the app's default light theme (Theme.java built-in names).",
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 4.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "mapSnapshotPath": "assets/map.png",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "contact": true,
+      "lastSeen": "recently",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "bio": "Sweet Bakery offers an exquisite selection of handmade cakes, pastries, and breads, crafted using traditional recipes and the finest ingredients.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Bakery Island, Sweet Street, Dubai, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "posts": [
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:30 AM",
+          "_placeholder": "App Store seed photo roxanne-6.jpg (donuts) until the flower-crown cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:31 AM",
+          "_placeholder": "App Store seed photo roxanne-9.jpg (coffee) until the geometric cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-3.jpg",
+          "time": "8:32 AM",
+          "_placeholder": "App Store seed photo roxanne-7.jpg (dried flowers) until the rainbow drip cake photo exists"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-4.jpg",
+          "time": "8:33 AM",
+          "_placeholder": "stage 2 (DECISIONS 25): grid row 2, App Store seed photo roxanne-4.jpg (toast) until three more bakery photos exist"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-1.jpg",
+          "time": "8:34 AM",
+          "_placeholder": "grid row 2: post-1 again (only the row's top sliver is inside the window)"
+        },
+        {
+          "type": "photo",
+          "path": "assets/post-2.jpg",
+          "time": "8:35 AM",
+          "_placeholder": "grid row 2: post-2 again"
+        }
+      ],
+      "sharedMediaTabs": [
+        "media",
+        "files",
+        "links",
+        "music",
+        "voice"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Welcome to Sweet Bakery! Fresh pastries every morning.",
+          "time": "8:30 AM",
+          "weekday": "Sat"
+        },
+        {
+          "incoming": false,
+          "text": "Do you take custom cake orders?",
+          "time": "9:40 AM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "Yes! Send us your idea and we will bake it.",
+          "time": "9:41 AM",
+          "weekday": "Mon"
+        }
+      ]
+    }
+  ],
+  "traceVisualClock": true
+}

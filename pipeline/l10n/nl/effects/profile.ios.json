@@ -1,0 +1,77 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Hey!",
+          "time": "9:41:10 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "Ik vier zaterdag om 19:00 mijn verjaardag en zou het geweldig vinden als je komt! Laat weten of je erbij bent. 💃",
+          "time": "9:41:20 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": false,
+          "text": "Bedankt voor de uitnodiging! Ik kijk er enorm naar uit om het samen te vieren. Tot zaterdag! 🥰",
+          "time": "9:41:30 PM",
+          "daysAgo": 1
+        }
+      ],
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "Heel erg bedankt! Ik waardeer je lieve wensen en kijk uit naar een prachtig jaar.",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "🎉",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

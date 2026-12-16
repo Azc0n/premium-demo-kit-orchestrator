@@ -1,0 +1,167 @@
+{
+  "feature": "business_bots",
+  "region": "top",
+  "duration": 7.517,
+  "theme": "light",
+  "language": "uk",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "org.telegram.ui.Business.ChatbotsActivity"
+    }
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "autoConfirm": 0.3,
+  "_options": "Android take (iOS: ios/script.json). 451 frames (7.517 s) as the old clip; storyboard pipeline/storyboards/business_bots.md, plan §3. The loop: a fresh Chat Automation screen under a 0.233 s snapshot fade (returnToStart) with the robot parked on frame 0 at both ends.",
+  "slideTransitionMs": 400,
+  "_stage2": "Stage 2 (DECISIONS 39 + global 3, 8, 10; BRIEF: stage2/android/BRIEF.md). slideTransitionMs 400 = the engine's default, written out: 'open chat' (unchanged, 1.583) is now the stage-2 slide (full width, ease-out quint, 24 frames). Measured on the old clip the chat's left edge is 0.228 / 0.140 / 0.087 / 0.054 / 0.032 / 0.018 of the width from its rest at f100 / 102 / 104 / 106 / 108 / 110; this slide started at f95.5 gives about 0.354 / 0.206 / 0.112 / 0.056 / 0.025 / 0.010 ((1 - k/24)^5, k frames after the start): the same settle from f104 on. The composer's type beat has NO target on purpose: PromoDemoScript arms the placeholder fade only for a type beat without a target (target null = the composer); its params.hintFadeLag 0 starts the fade at the beat (old clip: the hint is at 0.58 on the beat frame and gone 4 frames later). Everything else that changed is in the profile's 'bots' section (PromoDemoBotsStage2).",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "the robot on frame 0 at t0"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.033,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "the robot plays once (3.0 s)"
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "chatbots.field",
+      "text": "t.me/flowersbot24",
+      "rollIn": true,
+      "stagger": 0.01,
+      "params": {
+        "glyph": 0.22
+      },
+      "note": "the search runs from the field's own watcher after profile bots.searchDelay (4 frames): the bot row is inserted from f39; the placeholder fades f34-40 (profile bots.hintFadeLag 0)"
+    },
+    {
+      "t": 1.533,
+      "action": "tap",
+      "target": "chatbots.add",
+      "note": "ring T=92; a real touch (row ripple); the selection itself is delayed by profile bots.selectDelay, under the chat"
+    },
+    {
+      "t": 1.583,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Daniel Copper",
+      "params": {
+        "animated": true
+      },
+      "note": "stage 2: the slide push (script slideTransitionMs), f95.5-119.5; was the product's 150 ms fade"
+    },
+    {
+      "t": 2.117,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "note": "bot album 1 + caption"
+    },
+    {
+      "t": 2.983,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      }
+    },
+    {
+      "t": 3.667,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 2
+      },
+      "note": "bot album 2 + caption with 🧨"
+    },
+    {
+      "t": 4.35,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 3
+      }
+    },
+    {
+      "t": 5.183,
+      "action": "tap",
+      "target": "chat.botPause",
+      "note": "ring T=311; Stop → Start, 'bot stopped'"
+    },
+    {
+      "t": 5.7,
+      "action": "type",
+      "text": "Хвилинку, зараз виправлю ваш букет!",
+      "rollIn": true,
+      "stagger": 0.008,
+      "params": {
+        "glyph": 0.22,
+        "hintFadeLag": 0
+      },
+      "note": "no target = the composer: the engine fades the placeholder over 100 ms, f342-348 (hintFadeLag 0: with glyph 0.22 the first letter is half visible 4 frames after the beat; the engine's default lag 2 was tuned for glyph 0.42)"
+    },
+    {
+      "t": 6.167,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "ring T=370; autoConfirm 0.3 → ✓✓"
+    },
+    {
+      "t": 7.1,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      },
+      "note": "the fresh screen's robot rests on frame 0"
+    },
+    {
+      "t": 7.167,
+      "action": "command",
+      "name": "returnToStart",
+      "params": {
+        "fade": 0.233,
+        "drift": 4
+      },
+      "note": "old pop + dissolve f430–443"
+    },
+    {
+      "t": 7.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 7.517,
+      "action": "end"
+    }
+  ]
+}

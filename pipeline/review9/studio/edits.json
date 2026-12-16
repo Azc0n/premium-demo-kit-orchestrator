@@ -1,0 +1,2661 @@
+{
+  "packOrder": {
+    "pipeline/clips/animated_emoji/assets/qr-review3/qr-studio.json": [
+      "Telemoji",
+      "RabbitEmoji",
+      "MadEmoji",
+      "FredThePug",
+      "FroggoInLove",
+      "SkullEmoji",
+      "Hands4Friends",
+      "CrayonsEmoji",
+      "MashupEmoji",
+      "UtyaDuck",
+      "BirthdayCollection",
+      "JayAndNana",
+      "AnimatedAsianEmoji",
+      "ParentingVibes",
+      "CutieMadeline"
+    ],
+    "pipeline/review5-ios/clips/infinite_reactions/qr5/qr-studio.json": [
+      "HandEmoji",
+      "RabbitEmoji",
+      "FrogEmoji",
+      "DuckEmoji",
+      "FredThePug",
+      "MadEmoji",
+      "RoboEmoji",
+      "Hands4Friends",
+      "CrayonsEmoji",
+      "FroggoInLove",
+      "MashupEmoji",
+      "UtyaDuck",
+      "BirthdayCollection",
+      "JayAndNana",
+      "AnimatedAsianEmoji",
+      "ParentingVibes",
+      "CutieMadeline"
+    ]
+  },
+  "changes": {
+    "pipeline/review5-android/clips/faster_download/profile.android.json": [
+      [
+        [
+          "contacts",
+          0,
+          "wallpaper",
+          "imagePath"
+        ],
+        "assets/review-bg/Gaming.png"
+      ],
+      [
+        [
+          "sceneWallpaper"
+        ],
+        "assets/review-bg/Gaming.png"
+      ],
+      [
+        [
+          "demoLook"
+        ],
+        {
+          "glassBlurDp": 21,
+          "hideStickerTime": true,
+          "control": "#7079E3",
+          "link": "#5262BD",
+          "quote": "#5262BD",
+          "bubble": "#FCFFDC",
+          "outgoingTime": "#969538",
+          "incomingTime": "#88878B",
+          "messageTime": "10:30"
+        }
+      ]
+    ],
+    "pipeline/review5-android/clips/profile_badge/profile.android.json": [
+      [
+        [
+          "capture",
+          "timeScale"
+        ],
+        7
+      ],
+      [
+        [
+          "demoLook"
+        ],
+        {
+          "glassBlurDp": 18,
+          "control": "#9553D3",
+          "bubble": "#F9E7F3",
+          "link": "#8752BF",
+          "quote": "#8752BF",
+          "messageTime": "10:30",
+          "hideStickerTime": true
+        }
+      ]
+    ],
+    "pipeline/review5-android/clips/profile_badge/script.json": [
+      [
+        [],
+        {
+          "feature": "profile_badge",
+          "region": "top",
+          "duration": 5.0,
+          "theme": "light",
+          "language": "en",
+          "start": {
+            "screen": "chat",
+            "peer": "Premium User"
+          },
+          "lead": 1.0,
+          "tail": 0.5,
+          "warmup": false,
+          "usefulHeight": 660,
+          "stableMaxPixels": 300000,
+          "loop": {
+            "kind": "navigation",
+            "note": "chat -> back -> chat list -> tap the row -> the same chat pushed again, at its bottom; the sticker plays once per chat appearance (loopStickers false) and rests on its last frame from ~f236 on, as it rests at t0 (it played in the start state's own open). logGeometry at t0 and the end must agree."
+          },
+          "beats": [
+            {
+              "t": -0.35,
+              "action": "command",
+              "name": "playSticker",
+              "params": {
+                "message": "allStickers",
+                "frame": 99,
+                "rate": 1.0
+              },
+              "hidden": true
+            },
+            {
+              "t": 0.0,
+              "action": "command",
+              "name": "logGeometry",
+              "params": {
+                "tag": "t0"
+              }
+            },
+            {
+              "t": 1.448,
+              "action": "tap",
+              "target": "nav.back"
+            },
+            {
+              "t": 2.4,
+              "action": "wait"
+            },
+            {
+              "t": 3.11,
+              "action": "tap",
+              "target": "chatList.row:Premium User"
+            },
+            {
+              "t": 3.77,
+              "action": "command",
+              "name": "playSticker",
+              "params": {
+                "message": "allStickers",
+                "frame": 48,
+                "rate": 1.0
+              },
+              "hidden": true
+            },
+            {
+              "t": 4.4,
+              "action": "wait"
+            },
+            {
+              "t": 4.95,
+              "action": "command",
+              "name": "logGeometry",
+              "params": {
+                "tag": "end"
+              }
+            },
+            {
+              "t": 5.0,
+              "action": "end"
+            }
+          ],
+          "effects": [],
+          "postEffectsOfOldClip": [
+            {
+              "name": "flying3DStar",
+              "frames": "iOS 30-104, 150-234; Android 89-171, 204-286",
+              "handling": "dropped (G8, decision 6); the optional badge pulse is not built yet"
+            }
+          ],
+          "translation": {
+            "textTargets": [
+              "start.peer",
+              "beats[3].target"
+            ],
+            "rule": "the peer name in start.peer and the row target must be the translated firstName + lastName; nothing is typed"
+          },
+          "slideTransitionMs": 545,
+          "_slideTransitionMs": "stage 2 (DECISIONS 10): the push and the pop slide over the full width (the engine's EASE_OUT_QUINT; the old clip's push f205-f236 ~520 ms, as business_links' fitted 550).",
+          "slideClose402": [
+            0,
+            2,
+            6,
+            16,
+            28,
+            46,
+            66,
+            90,
+            116,
+            142,
+            166,
+            190,
+            214,
+            234,
+            254,
+            271,
+            287,
+            302,
+            315,
+            326,
+            337,
+            347,
+            356,
+            363,
+            370,
+            376,
+            382,
+            386,
+            391,
+            394,
+            398,
+            400,
+            402
+          ],
+          "slideOpen402": [
+            0,
+            1,
+            8,
+            18,
+            32,
+            49,
+            70,
+            94,
+            118,
+            144,
+            169,
+            192,
+            214,
+            236,
+            254,
+            270,
+            286,
+            300,
+            314,
+            324,
+            334,
+            344,
+            352,
+            360,
+            366,
+            372,
+            378,
+            382,
+            386,
+            390,
+            394,
+            396,
+            398,
+            400,
+            402
+          ]
+        }
+      ]
+    ],
+    "pipeline/review5-ios/clips/ai_compose/ios/profile.json": [
+      [
+        [
+          "aiEditor",
+          "aiResponses",
+          1,
+          "text"
+        ],
+        "Thursday I can't, so either Friday evening or Saturday afternoon"
+      ]
+    ],
+    "pipeline/review5-ios/clips/ai_compose/ios/script.json": [
+      [
+        [
+          "duration"
+        ],
+        18
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -1.0,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "emoji": "z-sparkles",
+              "at": [
+                28,
+                533
+              ],
+              "size": 68,
+              "directTGS": "../extra/writing-hand-effect.tgs",
+              "mirror": false,
+              "playAt": 1.32
+            },
+            "hidden": true
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "sticker",
+              "frame": 114,
+              "rate": 1.0,
+              "renderServer": false,
+              "period": 144
+            },
+            "hidden": true
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "emoji",
+              "frame": 150,
+              "rate": 1.0009267840593141,
+              "renderServer": true,
+              "period": 1080
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "start"
+            }
+          },
+          {
+            "t": 0.515,
+            "action": "type",
+            "target": "composer.input",
+            "text": "Thursday I'm busy, but Friday I'm free all evening – or we can do lunch on Saturday around noon instead.",
+            "rollIn": true,
+            "stagger": 0.0134,
+            "params": {
+              "glyph": 0.193,
+              "blur": true,
+              "hintFadeLag": -1.5
+            }
+          },
+          {
+            "t": 2.84,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "release": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.931,
+            "action": "tap",
+            "target": "composer.ai"
+          },
+          {
+            "t": 4.02,
+            "action": "tap",
+            "target": "sheet.button:Short"
+          },
+          {
+            "t": 5.3,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "sticker",
+              "frame": 103,
+              "rate": 1.0,
+              "renderServer": false,
+              "period": 144
+            },
+            "hidden": true,
+            "_hiddenRestart": true
+          },
+          {
+            "t": 6.15,
+            "action": "tap",
+            "target": "sheet.button:Emojify"
+          },
+          {
+            "t": 7.34,
+            "action": "tap",
+            "target": "sheet.send"
+          },
+          {
+            "t": 7.55,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "hidden": true,
+            "params": {
+              "read": true
+            }
+          },
+          {
+            "t": 8.64,
+            "action": "type",
+            "target": "composer.input",
+            "text": "I should of said that im also available sunday and monday – there my days off. Wear do you want to go?",
+            "rollIn": true,
+            "stagger": 0.01345,
+            "params": {
+              "glyph": 0.193,
+              "blur": true,
+              "hintFadeLag": -1.5
+            }
+          },
+          {
+            "t": 10.6,
+            "action": "tap",
+            "target": "composer.ai"
+          },
+          {
+            "t": 11.82,
+            "action": "tap",
+            "target": "sheet.button:Fix"
+          },
+          {
+            "t": 14.9,
+            "action": "tap",
+            "target": "sheet.send"
+          },
+          {
+            "t": 15.15,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "hidden": true,
+            "params": {
+              "read": true
+            }
+          },
+          {
+            "t": 16.75,
+            "action": "command",
+            "name": "clearChat",
+            "hidden": true,
+            "params": {
+              "dust": true
+            }
+          },
+          {
+            "t": 17.95,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 18.5,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "frames"
+        ],
+        1080
+      ]
+    ],
+    "pipeline/review5-ios/clips/animated_emoji/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "skull"
+        ],
+        "@PROJECT@/pipeline/art8/0a433a3c4cfb59d7.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "love"
+        ],
+        "@PROJECT@/pipeline/art8/2e0c2e4063148c39.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          1,
+          "text"
+        ],
+        "You coming to the party\ntomorrow? [✨](tg://emoji?name=skull) [🥳](tg://emoji?name=party)"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          2,
+          "text"
+        ],
+        "I still need to buy her a\npresent [🐸](tg://emoji?name=ninny) [😍](tg://emoji?name=hearteyes) [🎁](tg://emoji?name=love)"
+      ]
+    ],
+    "pipeline/review5-ios/clips/animated_emoji/ios/script.json": [
+      [
+        [
+          "beats",
+          10,
+          "target"
+        ],
+        "emoji.tile:Telemoji:1"
+      ],
+      [
+        [
+          "beats",
+          11,
+          "target"
+        ],
+        "emoji.tab:FredThePug"
+      ],
+      [
+        [
+          "beats",
+          12,
+          "target"
+        ],
+        "emoji.tile:FredThePug:16"
+      ]
+    ],
+    "pipeline/clips/animated_emoji/assets/qr-review3/qr-studio.json": [
+      [
+        [
+          "packs",
+          0,
+          "emoji",
+          0,
+          "file"
+        ],
+        "@PROJECT@/pipeline/art8/761921586998ac38.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/animated_userpics/ios/profile.json": [
+      [
+        [
+          "contacts",
+          2,
+          "messages",
+          1,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/d6987f748f2b3278.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/animated_userpics/ios/script.json": [
+      [
+        [
+          "lead"
+        ],
+        5.1
+      ],
+      [
+        [
+          "beats",
+          0,
+          "t"
+        ],
+        -4.819999999999999
+      ],
+      [
+        [
+          "beats",
+          0,
+          "params",
+          "path"
+        ],
+        "skye-8.mp4"
+      ],
+      [
+        [
+          "beats",
+          1,
+          "t"
+        ],
+        -0.302
+      ],
+      [
+        [
+          "beats",
+          3,
+          "params",
+          "scale"
+        ],
+        1.258
+      ],
+      [
+        [
+          "beats",
+          3,
+          "params",
+          "up"
+        ],
+        0.435
+      ],
+      [
+        [
+          "beats",
+          3,
+          "params",
+          "hold"
+        ],
+        1.4
+      ],
+      [
+        [
+          "beats",
+          3,
+          "params",
+          "down"
+        ],
+        0.26
+      ],
+      [
+        [
+          "beats",
+          5,
+          "t"
+        ],
+        1.942
+      ],
+      [
+        [
+          "beats",
+          5,
+          "params",
+          "duration"
+        ],
+        0.525
+      ],
+      [
+        [
+          "beats",
+          7,
+          "t"
+        ],
+        2.675
+      ],
+      [
+        [
+          "beats",
+          7,
+          "params",
+          "up"
+        ],
+        0.425
+      ],
+      [
+        [
+          "beats",
+          7,
+          "params",
+          "down"
+        ],
+        0.34
+      ],
+      [
+        [
+          "beats",
+          8,
+          "t"
+        ],
+        3.78
+      ],
+      [
+        [
+          "beats",
+          10,
+          "t"
+        ],
+        7.698
+      ]
+    ],
+    "pipeline/review5-ios/clips/away_message/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "cake"
+        ],
+        "@PROJECT@/pipeline/art8/14cff249a81f7b43.tgs"
+      ],
+      [
+        [
+          "greetingStickerPath"
+        ],
+        "@PROJECT@/pipeline/art8/71119c9939e83479.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/business_hours/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "cake"
+        ],
+        "@PROJECT@/pipeline/art8/14cff249a81f7b43.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/business_location/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "cake"
+        ],
+        "@PROJECT@/pipeline/art8/14cff249a81f7b43.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/emoji_status/ios/profile.json": [
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          3,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/e4db4e93aceae15c.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/emoji_status/ios/script.json": [
+      [
+        [
+          "duration"
+        ],
+        19.5
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "rowPulse",
+            "params": {
+              "target": "settings.row:Set Emoji Status",
+              "scale": 1.04,
+              "up": 0.415,
+              "down": 0.485,
+              "cornerRadius": 25.5
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.975,
+            "action": "tap",
+            "target": "settings.row:Set Emoji Status"
+          },
+          {
+            "t": 2.008,
+            "action": "tap",
+            "target": "status.item:status-game"
+          },
+          {
+            "t": 3.85,
+            "action": "tap",
+            "target": "settings.status"
+          },
+          {
+            "t": 4.65,
+            "action": "command",
+            "name": "scrollReactionPanel",
+            "params": {
+              "section": "Duck Emoji",
+              "duration": 2.153,
+              "easing": "easeOut",
+              "offset": 61
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.955,
+            "action": "press",
+            "target": "status.item:duck-hat",
+            "hold": 0.82
+          },
+          {
+            "t": 8.38,
+            "action": "tap",
+            "target": "contextMenu.item:Set for 2 days"
+          },
+          {
+            "t": 10.133,
+            "action": "open",
+            "screen": "chatList",
+            "hidden": true
+          },
+          {
+            "t": 11.067,
+            "action": "command",
+            "name": "setEmojiStatus",
+            "params": {
+              "peer": "Sydney Parks",
+              "emoji": "status-gift",
+              "burst": "chatList.row:Sydney Parks"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.6,
+            "action": "command",
+            "name": "setEmojiStatus",
+            "params": {
+              "peer": "Katie",
+              "emoji": "status-palm",
+              "burst": "chatList.row:Katie"
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.067,
+            "action": "command",
+            "name": "setEmojiStatus",
+            "params": {
+              "peer": "Brian Garner",
+              "emoji": "duck-lol",
+              "burst": "chatList.row:Brian Garner"
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.55,
+            "action": "command",
+            "name": "videoChatSetup",
+            "params": {
+              "group": "Digital Nomads",
+              "participants": [
+                {
+                  "peer": "Katie",
+                  "speaking": true
+                },
+                {
+                  "peer": "Brian Garner",
+                  "about": "23 y.o. designer from San Francisco"
+                },
+                {
+                  "peer": "Monica"
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.7,
+            "action": "open",
+            "screen": "chat",
+            "peer": "Digital Nomads",
+            "hidden": true
+          },
+          {
+            "t": 14.65,
+            "action": "tap",
+            "target": "chat.callPanel"
+          },
+          {
+            "t": 15.48,
+            "action": "command",
+            "name": "statusBurst",
+            "params": {
+              "target": "videoChat.participant:Katie"
+            },
+            "hidden": true
+          },
+          {
+            "t": 16.52,
+            "action": "command",
+            "name": "statusBurst",
+            "params": {
+              "target": "videoChat.participant:Brian Garner"
+            },
+            "hidden": true
+          },
+          {
+            "t": 17.5,
+            "action": "command",
+            "name": "statusBurst",
+            "params": {
+              "target": "videoChat.participant:Elizabeth"
+            },
+            "hidden": true
+          },
+          {
+            "t": 18.12,
+            "action": "command",
+            "name": "videoChatEnd",
+            "params": {
+              "step": "under",
+              "tab": "settings"
+            },
+            "hidden": true
+          },
+          {
+            "t": 18.17,
+            "action": "command",
+            "name": "setEmojiStatus",
+            "params": {
+              "peer": "me"
+            },
+            "hidden": true
+          },
+          {
+            "t": 18.62,
+            "action": "command",
+            "name": "videoChatEnd",
+            "params": {
+              "step": "dismiss"
+            },
+            "hidden": true
+          },
+          {
+            "t": 19.49,
+            "action": "command",
+            "name": "setEmojiStatus",
+            "params": {
+              "peers": [
+                {
+                  "peer": "me"
+                },
+                {
+                  "peer": "Sydney Parks"
+                },
+                {
+                  "peer": "Katie"
+                },
+                {
+                  "peer": "Brian Garner"
+                }
+              ]
+            },
+            "hidden": true
+          }
+        ]
+      ],
+      [
+        [
+          "frames"
+        ],
+        1170
+      ]
+    ],
+    "pipeline/review5-ios/clips/faster_download/ios/profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          4,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/04b75e0d3e336e69.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          10,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/04b75e0d3e336e69.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "wallpaperPath"
+        ],
+        "@PROJECT@/pipeline/clips/faster_download/assets/bg4/Gaming.png"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "chatTheme"
+        ],
+        "🎮"
+      ],
+      [
+        [
+          "wallpaperPath"
+        ],
+        "@PROJECT@/pipeline/clips/faster_download/assets/bg4/Gaming.png"
+      ],
+      [
+        [
+          "chatThemes"
+        ],
+        [
+          {
+            "emoticon": "🎮",
+            "title": "Gaming",
+            "accent": "626ed7",
+            "messageColors": [
+              "ffffe0",
+              "fcffd9"
+            ],
+            "colors": [
+              "8fc7eb",
+              "aea6df",
+              "f494c0",
+              "fbdf89"
+            ],
+            "intensity": 45,
+            "rotation": 0,
+            "wallpaperPath": "@PROJECT@/pipeline/clips/faster_download/assets/bg4/Gaming.png"
+          }
+        ]
+      ]
+    ],
+    "pipeline/review5-ios/clips/faster_download/ios/script.json": [
+      [
+        [
+          "beats",
+          0,
+          "params",
+          "rate"
+        ],
+        1.0018552875695732
+      ]
+    ],
+    "pipeline/review5-ios/clips/gifts/ios/script.json": [
+      [
+        [
+          "duration"
+        ],
+        19.0
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.2833333333333333,
+            "action": "scroll",
+            "target": "profile",
+            "by": 298,
+            "duration": 1.6666666666666667,
+            "easing": "easeInOut",
+            "params": {
+              "galleryCurve": true,
+              "detailsBottom": 423.0
+            }
+          },
+          {
+            "t": 2.05,
+            "action": "tap",
+            "target": "profile.gift:Neko Helmet, 500"
+          },
+          {
+            "t": 2.966666666666667,
+            "action": "tap",
+            "target": "sheet.button:Upgrade for Free"
+          },
+          {
+            "t": 4.016666666666667,
+            "action": "tap",
+            "target": "sheet.button:Confirm"
+          },
+          {
+            "t": 7.833333333333333,
+            "action": "tap",
+            "target": "sheet.button:OK"
+          },
+          {
+            "t": 8.166666666666666,
+            "action": "command",
+            "name": "openAppearance"
+          },
+          {
+            "t": 8.633333333333333,
+            "action": "scroll",
+            "by": 302,
+            "duration": 0.5333333333333333,
+            "easing": "easeInOut",
+            "params": {
+              "galleryCurve": true
+            }
+          },
+          {
+            "t": 9.416666666666666,
+            "action": "tap",
+            "target": "any.item:Durov"
+          },
+          {
+            "t": 10.416666666666666,
+            "action": "tap",
+            "target": "any.item:Plush Pepe #"
+          },
+          {
+            "t": 10.916666666666666,
+            "action": "command",
+            "name": "stageGiftPage",
+            "params": {
+              "peer": "Jennifer Brown"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.6,
+            "action": "command",
+            "name": "openPeerGifts",
+            "params": {
+              "peer": "Jennifer Brown"
+            }
+          },
+          {
+            "t": 12.283333333333333,
+            "action": "command",
+            "name": "giftCollection",
+            "params": {
+              "id": 2
+            },
+            "hidden": false
+          },
+          {
+            "t": 13.766666666666667,
+            "action": "command",
+            "name": "giftCollection",
+            "params": {
+              "id": 3
+            },
+            "hidden": false
+          },
+          {
+            "t": 14.266666666666667,
+            "action": "command",
+            "name": "stageGiftPage",
+            "params": {},
+            "hidden": true
+          },
+          {
+            "t": 14.9,
+            "action": "command",
+            "name": "openResale"
+          },
+          {
+            "t": 16.883333333333333,
+            "action": "scroll",
+            "by": 479,
+            "duration": 1.35,
+            "easing": "easeInOut",
+            "params": {
+              "revealCurve": true
+            }
+          },
+          {
+            "t": 18.233333333333334,
+            "action": "command",
+            "name": "resetStartScroll",
+            "hidden": true
+          },
+          {
+            "t": 18.4,
+            "action": "command",
+            "name": "popToStart",
+            "params": {
+              "animated": true
+            }
+          },
+          {
+            "t": 18.966666666666665,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 19.5,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "frames"
+        ],
+        1140
+      ]
+    ],
+    "pipeline/review5-ios/clips/gifts/qr5/qr-studio.json": [
+      [
+        [
+          "upgradeResult",
+          "model",
+          "name"
+        ],
+        "Solar Flare"
+      ]
+    ],
+    "pipeline/review5-ios/clips/infinite_reactions/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "frog"
+        ],
+        "@PROJECT@/pipeline/art8/0e19f3d96ab3ed6e.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "big-pink-stareyes"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2209.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "big-frog-block"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1062.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "big-duck-grin"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T803.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "big-fox-thinking"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/packs6/FredThePug/15_😲.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-fox-wow"
+        ],
+        "@PROJECT@/pipeline/art8/326c80926694c7b1.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-pink-cherry"
+        ],
+        "@PROJECT@/pipeline/art8/94778aa66b8263ca.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-skull"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G26.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-fox-mindblown"
+        ],
+        "@PROJECT@/pipeline/art8/678ecb87332e7b7a.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-purple-owl"
+        ],
+        "@PROJECT@/pipeline/art8/5fec9e079fd13099.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-pink-oio"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G152.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "react-pink-face"
+        ],
+        "@PROJECT@/pipeline/art8/b0f85742d78f86f0.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "fox-star-eyes"
+        ],
+        "@PROJECT@/pipeline/art8/3a177aa18d1bce6a.tgs"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          0,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/2f5f9cd201e93add.tgs"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          2,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T803.tgs"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "reactions",
+          0,
+          "count"
+        ],
+        22
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "reactions",
+          1,
+          "customEmoji"
+        ],
+        "react-purple-owl"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "reactions",
+          1,
+          "count"
+        ],
+        14
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          6,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/e4db4e93aceae15c.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/infinite_reactions/ios/script.json": [
+      [
+        [
+          "duration"
+        ],
+        17.0
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "contentBelowExpandedReactions",
+            "params": {
+              "on": true,
+              "height": 352
+            },
+            "hidden": true
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "allStickers",
+              "frame": 150,
+              "rate": 1.0598626104023552,
+              "gridMessage": 5,
+              "gridEmoji": [
+                "big-pink-stareyes",
+                "big-frog-block",
+                "big-duck-grin",
+                "big-fox-thinking"
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "snapshotReactions",
+            "params": {
+              "messages": [
+                "Weekend is coming",
+                "🤚 Telemoji Fest",
+                "Guys, OMG"
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.58,
+            "action": "press",
+            "target": "chat.message:Weekend is coming",
+            "hold": 0.53
+          },
+          {
+            "t": 2.0,
+            "action": "tap",
+            "target": "reactions.expand"
+          },
+          {
+            "t": 2.65,
+            "action": "command",
+            "name": "scrollReactionPanel",
+            "params": {
+              "section": "Froggo in Love",
+              "duration": 1.08,
+              "easing": "easeInOut",
+              "offset": -18
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.0,
+            "action": "command",
+            "name": "scrollReactionPanel",
+            "params": {
+              "section": "Duck Emoji",
+              "duration": 0.98,
+              "easing": "easeInOut",
+              "offset": 14
+            },
+            "hidden": true
+          },
+          {
+            "t": 5.6,
+            "action": "tap",
+            "target": "reactions.tile:duckemoji:duck-sweat"
+          },
+          {
+            "t": 6.35,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "Weekend is coming",
+              "reactions": [
+                {
+                  "customEmoji": "frog",
+                  "count": 1,
+                  "reactor": "Oliver"
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.65,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "Weekend is coming",
+              "reactions": [
+                {
+                  "customEmoji": "react-pink-face",
+                  "count": 1,
+                  "reactor": "Emma"
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 7.04,
+            "action": "command",
+            "name": "fadeReactionEffects",
+            "params": {
+              "duration": 0.145,
+              "suppressReplay": true
+            },
+            "hidden": true,
+            "warmup": false
+          },
+          {
+            "t": 7.35,
+            "action": "scroll",
+            "target": "chat",
+            "by": 426,
+            "duration": 0.68,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 8.25,
+            "action": "press",
+            "target": "chat.message:🤚 Telemoji Fest",
+            "hold": 0.47
+          },
+          {
+            "t": 9.65,
+            "action": "command",
+            "name": "pullReactionBar",
+            "params": {
+              "distance": 12.5,
+              "duration": 0.445
+            }
+          },
+          {
+            "t": 10.55,
+            "action": "command",
+            "name": "scrollReactionPanel",
+            "params": {
+              "section": "Fred the Pug",
+              "duration": 1.16,
+              "easing": "easeInOut",
+              "offset": -60
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.0,
+            "action": "press",
+            "target": "reactions.tile:fredthepug:16",
+            "hold": 0.97
+          },
+          {
+            "t": 13.295,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "pug"
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.5,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "🤚 Telemoji Fest",
+              "reactions": [
+                {
+                  "customEmoji": "selected-pug",
+                  "count": 11
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.75,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "🤚 Telemoji Fest",
+              "reactions": [
+                {
+                  "customEmoji": "react-skull",
+                  "count": 1
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.766666666666667,
+            "action": "scroll",
+            "target": "chat",
+            "by": -36,
+            "duration": 0.5666666666666667,
+            "easing": "easeInOut",
+            "hidden": true,
+            "params": {
+              "historyTravel": [
+                0.0,
+                0.04285714285714286,
+                0.07142857142857142,
+                0.11428571428571428,
+                0.14285714285714285,
+                0.2,
+                0.24285714285714285,
+                0.2857142857142857,
+                0.3142857142857143,
+                0.32857142857142857,
+                0.34285714285714286,
+                0.35714285714285715,
+                0.37142857142857144,
+                0.37142857142857144,
+                0.37142857142857144,
+                0.42857142857142855,
+                0.44285714285714284,
+                0.5,
+                0.5714285714285714,
+                0.6285714285714286,
+                0.7142857142857143,
+                0.7857142857142857,
+                0.8428571428571429,
+                0.8857142857142857,
+                0.9142857142857143,
+                0.9428571428571428,
+                0.9571428571428572,
+                0.9714285714285714,
+                0.9714285714285714,
+                0.9857142857142858,
+                0.9857142857142858,
+                0.9857142857142858,
+                0.9857142857142858,
+                0.9857142857142858,
+                1.0
+              ]
+            }
+          },
+          {
+            "t": 14.0,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "🤚 Telemoji Fest",
+              "reactions": [
+                {
+                  "customEmoji": "react-pink-oio",
+                  "count": 8
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 14.245,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "row"
+            },
+            "hidden": true
+          },
+          {
+            "t": 14.25,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "🤚 Telemoji Fest",
+              "reactions": [
+                {
+                  "customEmoji": "react-pink-cherry",
+                  "count": 6
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 14.5,
+            "action": "command",
+            "name": "addReactions",
+            "params": {
+              "message": "🤚 Telemoji Fest",
+              "reactions": [
+                {
+                  "customEmoji": "frog",
+                  "count": 4
+                }
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 15.3,
+            "action": "command",
+            "name": "fadeReactionEffects",
+            "params": {
+              "duration": 0.18,
+              "suppressReplay": true
+            },
+            "hidden": true,
+            "warmup": false
+          },
+          {
+            "t": 15.7,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "held"
+            },
+            "hidden": true
+          },
+          {
+            "t": 16.0,
+            "action": "command",
+            "name": "resetReactions",
+            "hidden": true
+          },
+          {
+            "t": 16.0,
+            "action": "scroll",
+            "target": "chat",
+            "duration": 0.68,
+            "easing": "easeInOut",
+            "params": {
+              "toMessage": 7,
+              "topOffset": 35,
+              "track": true
+            }
+          },
+          {
+            "t": 16.47,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true,
+            "warmup": false
+          },
+          {
+            "t": 16.93,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 17.5,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "usefulHeight"
+        ],
+        603
+      ],
+      [
+        [
+          "frames"
+        ],
+        1020
+      ]
+    ],
+    "pipeline/review5-ios/clips/infinite_reactions/qr5/qr-studio.json": [
+      [
+        [
+          "packs",
+          0,
+          "emoji"
+        ],
+        [
+          {
+            "name": "hand-clap",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1086.tgs"
+          },
+          {
+            "name": "hand-up",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1098.tgs"
+          },
+          {
+            "name": "hand-down",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1091.tgs"
+          },
+          {
+            "name": "hand-shake",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1094.tgs"
+          },
+          {
+            "name": "hand-05",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1087.tgs"
+          },
+          {
+            "name": "hand-06",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1101.tgs"
+          },
+          {
+            "name": "hand-07",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1116.tgs"
+          },
+          {
+            "name": "hand-08",
+            "emoji": "🤚",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1090.tgs"
+          }
+        ]
+      ],
+      [
+        [
+          "packs",
+          2,
+          "title"
+        ],
+        "Froggo in Love"
+      ],
+      [
+        [
+          "packs",
+          2,
+          "emoji"
+        ],
+        [
+          {
+            "name": "frog",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/art8/0e19f3d96ab3ed6e.tgs"
+          },
+          {
+            "name": "frog-02",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1068.tgs"
+          },
+          {
+            "name": "frog-03",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1073.tgs"
+          },
+          {
+            "name": "frog-04",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1076.tgs"
+          },
+          {
+            "name": "frog-05",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1072.tgs"
+          },
+          {
+            "name": "frog-06",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1067.tgs"
+          },
+          {
+            "name": "frog-07",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1071.tgs"
+          },
+          {
+            "name": "frog-08",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1070.tgs"
+          },
+          {
+            "name": "frog-09",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1059.tgs"
+          },
+          {
+            "name": "frog-10",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1060.tgs"
+          },
+          {
+            "name": "frog-11",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1061.tgs"
+          },
+          {
+            "name": "frog-12",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1063.tgs"
+          },
+          {
+            "name": "frog-13",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1064.tgs"
+          },
+          {
+            "name": "frog-14",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1065.tgs"
+          },
+          {
+            "name": "frog-15",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1066.tgs"
+          },
+          {
+            "name": "frog-16",
+            "emoji": "🐸",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1069.tgs"
+          }
+        ]
+      ],
+      [
+        [
+          "packs",
+          3,
+          "emoji"
+        ],
+        [
+          {
+            "name": "duck-01",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T758.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-grin",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T813.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-03",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T760.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-sweat",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T762.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-05",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T770.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-06",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T782.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-07",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T797.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-08",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T775.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-09",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T781.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-10",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T777.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-11",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T785.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-12",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T795.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-13",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T824.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-14",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T764.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-15",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T848.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-party",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T799.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-17",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T763.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-18",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T793.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-19",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T771.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-20",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T769.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-21",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T832.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-22",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T773.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-23",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T759.tgs",
+            "emoji": "🐥"
+          },
+          {
+            "name": "duck-24",
+            "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T776.tgs",
+            "emoji": "🐥"
+          }
+        ]
+      ],
+      [
+        [
+          "packs",
+          4,
+          "emoji",
+          15,
+          "name"
+        ],
+        "selected-pug"
+      ],
+      [
+        [
+          "packs",
+          4,
+          "emoji",
+          15,
+          "file"
+        ],
+        "@PROJECT@/pipeline/art8/3a177aa18d1bce6a.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/peer_colors/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "nerd"
+        ],
+        "@PROJECT@/pipeline/art8/b73dc97501dd8417.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/peer_colors/ios/script.json": [
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -1.2,
+            "action": "command",
+            "name": "resetPeerColors",
+            "params": {
+              "peer": "self",
+              "nameColor": 1,
+              "backgroundEmoji": "pattern-boar"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.5,
+            "action": "tap",
+            "target": "chat.message:Check this site",
+            "touch": false,
+            "hidden": true
+          },
+          {
+            "t": 0.5,
+            "action": "command",
+            "name": "studioIn",
+            "params": {
+              "peer": "Sarah Fox",
+              "message": "Check this site",
+              "cardBottom": 574,
+              "profileCardBottom": 591,
+              "zoom": 1.061,
+              "zoomCenterY": 258,
+              "namePatterns": [
+                "pattern-pumpkin",
+                "pattern-croc",
+                "pattern-heart",
+                "pattern-coffee",
+                "pattern-ghost",
+                "pattern-cat"
+              ],
+              "profilePatterns": [
+                "profile-palette",
+                "profile-cap",
+                "profile-star",
+                "profile-bat",
+                "profile-koala",
+                "profile-balloon"
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 1.13,
+            "action": "tap",
+            "target": "studio.name:r2c4",
+            "hidden": false
+          },
+          {
+            "t": 1.92,
+            "action": "tap",
+            "target": "studio.name:r3c1",
+            "hidden": false
+          },
+          {
+            "t": 2.72,
+            "action": "tap",
+            "target": "studio.name:r3c5",
+            "hidden": false
+          },
+          {
+            "t": 3.42,
+            "action": "tap",
+            "target": "studio.avatar",
+            "hidden": true
+          },
+          {
+            "t": 4.02,
+            "action": "tap",
+            "target": "studio.profile:r1c4",
+            "hidden": false
+          },
+          {
+            "t": 4.92,
+            "action": "tap",
+            "target": "studio.profile:r2c5",
+            "hidden": false
+          },
+          {
+            "t": 5.84,
+            "action": "tap",
+            "target": "studio.profile:r2c6",
+            "hidden": false
+          },
+          {
+            "t": 6.316667,
+            "action": "command",
+            "name": "resetPeerColors",
+            "params": {
+              "peer": "self",
+              "nameColor": 1,
+              "backgroundEmoji": "pattern-boar"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.333333,
+            "action": "command",
+            "name": "resetPeerColors",
+            "params": {
+              "peer": "Sarah Fox",
+              "nameColor": 1,
+              "backgroundEmoji": "pattern-boar"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.416667,
+            "action": "tap",
+            "target": "nav.back",
+            "hidden": true
+          },
+          {
+            "t": 6.9,
+            "action": "command",
+            "name": "studioOut",
+            "hidden": true
+          },
+          {
+            "t": 6.95,
+            "action": "command",
+            "name": "resetPeerColors",
+            "params": {
+              "peer": "Sarah Fox",
+              "profileColor": 5,
+              "profileBackgroundEmoji": "profile-whale"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.97,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 7.5,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "frames"
+        ],
+        420
+      ]
+    ],
+    "pipeline/review5-ios/clips/profile_badge/ios/script.json": [
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "message": "allStickers",
+              "frame": 60,
+              "rate": 1.0
+            },
+            "hidden": true,
+            "note": "Drive the original kiss sticker at its native frame rate."
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "note": "start: the chat (header star, online), voice + transcription, sticker at rest"
+          },
+          {
+            "t": 0.382,
+            "action": "tap",
+            "target": "nav.back",
+            "hidden": false,
+            "note": "f23 touch-down (the back button highlights; the normalizer anchors frame 0 on it, --anchor-region 0,40,402,80): the pop follows ~9 frames later = ~f32 (storyboard pop f31-32; cycle 1 with t 0.517 popped at f40)"
+          },
+          {
+            "t": 1.2,
+            "action": "wait",
+            "note": "chat list hold: Premium User with its blue star"
+          },
+          {
+            "t": 2.386,
+            "action": "tap",
+            "target": "chatList.row:Premium User",
+            "hold": 0.033,
+            "hidden": false,
+            "note": "V5: aligned push tap with 2-frame hold"
+          },
+          {
+            "t": 2.4,
+            "action": "command",
+            "name": "playSticker",
+            "hidden": true,
+            "params": {
+              "frame": 114,
+              "message": "allStickers",
+              "rate": 1.0
+            }
+          },
+          {
+            "t": 3.0,
+            "action": "wait",
+            "note": "chat hold; the sticker plays once and rests"
+          },
+          {
+            "t": 4.95,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "tEnd"
+            },
+            "note": "must equal t0"
+          },
+          {
+            "t": 5.0,
+            "action": "end",
+            "note": "duration; tail 0.5 s"
+          }
+        ]
+      ]
+    ],
+    "pipeline/review5-ios/clips/saved_tags/ios/profile.json": [
+      [
+        [
+          "customEmoji",
+          "t05✅"
+        ],
+        "@PROJECT@/pipeline/art8/88f8e740eae8690c.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/voice_to_text/ios/profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          1,
+          "media",
+          "path"
+        ],
+        "@PROJECT@/pipeline/art8/ac82b4362453faf7.tgs"
+      ]
+    ],
+    "pipeline/review5-ios/clips/voice_to_text/ios/script.json": [
+      [
+        [
+          "duration"
+        ],
+        11.0
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 147,
+              "rate": 1.0925644916540211,
+              "period": 660,
+              "renderServer": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.02,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "start"
+            }
+          },
+          {
+            "t": 0.067,
+            "action": "command",
+            "name": "setActivity",
+            "params": {
+              "peer": "Lane Mccarthy",
+              "action": "recordAudio"
+            },
+            "hidden": true
+          },
+          {
+            "t": 1.0,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.333,
+            "action": "tap",
+            "target": "chat.message[0].transcribe"
+          },
+          {
+            "t": 2.767,
+            "action": "command",
+            "name": "setActivity",
+            "params": {
+              "peer": "Lane Mccarthy",
+              "action": "none"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.75,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 1
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.533,
+            "action": "tap",
+            "target": "chat.message[0].transcribe"
+          },
+          {
+            "t": 5.0,
+            "action": "longPress",
+            "target": "composer.mic",
+            "hold": 1.5
+          },
+          {
+            "t": 6.55,
+            "action": "command",
+            "name": "confirmSentMessages",
+            "hidden": true,
+            "params": {
+              "read": true,
+              "newest": true
+            },
+            "_stage2": "DECISIONS 42: the send numbered above the arrivals' cloud ids (it was 1_000_000 + local below their 1_900_000+, and Postbox re-sorted the space by id at the voice's transcript: the bubble flew above both incoming ones)"
+          },
+          {
+            "t": 7.217,
+            "action": "tap",
+            "target": "chat.message[0].transcribe"
+          },
+          {
+            "t": 8.98,
+            "action": "command",
+            "name": "addReaction",
+            "params": {
+              "emoji": "👍",
+              "from": "Lane Mccarthy",
+              "big": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.74,
+            "action": "command",
+            "name": "fadeReactionEffects",
+            "params": {
+              "duration": 0.16
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.94,
+            "action": "command",
+            "name": "slideReset",
+            "params": {
+              "duration": 0.447,
+              "distance": 510,
+              "settleDelay": 0.214
+            },
+            "hidden": true
+          },
+          {
+            "t": 10.97,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            }
+          },
+          {
+            "t": 11.5,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "frames"
+        ],
+        660
+      ]
+    ]
+  },
+  "portraitPasses": {
+    "ap2": [
+      [
+        [
+          "lead"
+        ],
+        6.307
+      ],
+      [
+        [
+          "beats",
+          0,
+          "t"
+        ],
+        -6.027
+      ]
+    ],
+    "ap3": [],
+    "ap7": [
+      [
+        [
+          "lead"
+        ],
+        7.0
+      ],
+      [
+        [
+          "beats",
+          0,
+          "t"
+        ],
+        -6.72
+      ],
+      [
+        [
+          "beats",
+          4,
+          "t"
+        ],
+        2.45
+      ],
+      [
+        [
+          "beats",
+          5,
+          "t"
+        ],
+        2.542
+      ]
+    ],
+    "ap9": [
+      [
+        [
+          "lead"
+        ],
+        7.0
+      ],
+      [
+        [
+          "beats",
+          0,
+          "t"
+        ],
+        -6.72
+      ],
+      [
+        [
+          "beats",
+          9,
+          "t"
+        ],
+        7.822
+      ],
+      [
+        [
+          "beats",
+          10,
+          "t"
+        ],
+        7.923
+      ]
+    ]
+  },
+  "portraitSHA256": "b7d4fe73b6acdd4b7192effc3ac550420e0f65402bbc139934e9591f871103b4",
+  "collectibles": {
+    "2c9daff47eb7676f6dc62f5d97de471b47f6944cacd3eb05553fb0824176cb5f": "telegram-ios-master/tools/promo-demo/qr-studio/assets/NekoHelmet-12714-pattern.tgs",
+    "b16b5dfe53b82a2a0ae6b439a4e75c835e71f88f54eb506e2fd2b2f6fbe3f8e3": "telegram-ios-master/tools/promo-demo/qr-studio/assets/PlushPepe-831-pattern.tgs",
+    "3a749904bc6a3b090af0ee25989f1bceec18c72285262237ef823cdf73632d51": "telegram-ios-master/tools/promo-demo/qr-studio/assets/DurovsCap-1704-model.tgs",
+    "9adc02018ede2c53eff315715ebc667763150487b3cf3e52ef1e7ccca8bc6eb6": "telegram-ios-master/tools/promo-demo/qr-studio/assets/DurovsCap-1704-pattern.tgs",
+    "490f1a748b54464fade84725ac4e5f0a47be58b21ad9f29a9491013a86ecd836": "telegram-ios-master/tools/promo-demo/qr-studio/assets/JollyChimp-68652-pattern.tgs",
+    "1a752aef7b3e3fa6a7caf9a30c7c6794033976c63f82c4133dfd4246060808ce": "telegram-ios-master/tools/promo-demo/qr-studio/assets/ResistanceDog-4293-pattern.tgs",
+    "02fd8bdff166d42a16d24d46604198187446eab229bf2873fe87ef0da50a0053": "telegram-ios-master/tools/promo-demo/qr-studio/assets/AlgorithmCup-163-pattern.tgs",
+    "d6cd4f33e034cec8c6398c270325621bf61f1c9942999848ab183359bb4523a2": "pipeline/clips/gifts/assets/review/neko-01.tgs",
+    "1dc30230a9a7c453f8595f3c46dfa2e93ad3eb701a6927e6076af784ddce3622": "pipeline/clips/gifts/assets/review/neko-02.tgs",
+    "25607c68e62764fe341b3076a2185180bd29ee99649bcf78f06ead43abb8ec1a": "pipeline/clips/gifts/assets/review/neko-03.tgs",
+    "924ef0e24e801a64d45d75151b1f3f513f1f96fd2ef426cc7ed181c0290f582d": "pipeline/clips/gifts/assets/review/neko-04.tgs",
+    "ac90cb1edd176f2c421be77f5d043bb912d2d7b307ea0e185e5731e893cea69b": "pipeline/clips/gifts/assets/review/neko-05.tgs",
+    "6306c1119dcc4807d58543f54a2ede92f89d60d1be66c5f6c63a4446e064f180": "pipeline/clips/gifts/assets/review/neko-06.tgs",
+    "26fa77d3fb41f963259c84093afebc5d42d921e24c0cd73f75ef30f44a10ef39": "pipeline/clips/gifts/assets/review/neko-07.tgs",
+    "3d6ab8b90cad691fbfa967b1fb93851152f4432bc7d72721a89fb48056da1093": "pipeline/clips/gifts/assets/review/neko-08.tgs",
+    "e6f9319ddbfaea199b9fc82d939b7bde120ba3632ebd60c288b3e6ee3a286ed0": "pipeline/clips/gifts/assets/review/neko-09.tgs",
+    "4ce258ae6194c20e0bf595741fc002d474db41935083fc4330d4acd27fdd8394": "pipeline/clips/gifts/assets/review/neko-10.tgs",
+    "5000863bfa71852f18b6d29c887781037cfc9a213918f9f961dedb11b9dd1939": "pipeline/clips/gifts/assets/review/neko-11.tgs",
+    "3f4ffb8e8a6cd5535bc461aaddcbaa1503e97d3db7bb0cc4dfe1bd2799a5750b": "pipeline/clips/gifts/assets/review/neko-12.tgs",
+    "95ed87e04b555db23810fe92104ab8c6c812ab90a0e5cfb7d7c1f53b58bf666b": "pipeline/clips/gifts/assets/review/neko-13.tgs",
+    "3e5845f0fbd291b6b07fce7c4f6a4bccd666c71475c33588940c2f9fdb6256ee": "pipeline/clips/gifts/assets/review/neko-14.tgs",
+    "d2d12d9731c815d759009ce2159342f4d23c4ff8f8c01295eeb574a1846257be": "pipeline/clips/gifts/assets/review/neko-15.tgs",
+    "a8c4e7cd689bf620ecac66c9ca835365c2911cf2f8e1a75b97d169b52c0aebdd": "pipeline/clips/gifts/assets/review/neko-16.tgs",
+    "3ee9fbf5eb37d45beb937c6ca0cf6d5382e361671a2a6d91f55b46f0a2e7bf58": "pipeline/clips/gifts/assets/review/neko-17.tgs",
+    "29783d4e50a9dc3dd113e12753e022a4af31cbcf50d47077f91e71dd2a2aca6c": "pipeline/clips/gifts/assets/review/neko-18.tgs",
+    "4338aac38f0329d55553bfff9ff1ae432a5626f8611d55757bece2538dba46a0": "pipeline/clips/gifts/assets/review/neko-19.tgs",
+    "760d4dcd7dfd01dff6e7756abee9d824903ba1e4a12b37b84c14ed32ba810813": "pipeline/clips/gifts/assets/review/neko-20.tgs",
+    "98844821e662c049e344a27b7e858f62e1f603f2b1d12415e80a805679d97382": "pipeline/clips/gifts/assets/review/neko-21.tgs",
+    "c3872c7fde14b01a1627fbc4f5569318775371589c7d67b969675e4a18364172": "pipeline/clips/gifts/assets/review/neko-22.tgs",
+    "6eba1c822d480f4df28909a79145a96a8a33ef670c131e1801dbc2cd33db7803": "pipeline/clips/gifts/assets/review/neko-23.tgs",
+    "3f6f19bacb7a82ec2ccbd2f68fbec9bdb0a0b1d2014317ac2adc9f8a1c1561c2": "pipeline/clips/gifts/assets/review/neko-24.tgs",
+    "b03faa2b6f920bf3820c2e99f97f971db871a2fa63f80f34f27da49f4929d2f0": "telegram-ios-master/tools/promo-demo/qr-studio/assets/NekoHelmet-12714-model.tgs"
+  }
+}

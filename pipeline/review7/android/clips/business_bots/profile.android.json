@@ -1,0 +1,129 @@
+{
+  "_comment": "business_bots clip, Android 13.2.0 promo-demo profile (English). New keys for this clip (PromoDemoBots.java): contacts[].bot / businessBot (a business-capable bot), contacts[].managedByBot (the chat's 'bot manages this chat' panel), bots {search, robotSet} (contacts.search, the Chat Automation header's sticker set), arrivals [...] (the script's deliver command). Planner drafts in drafts/. STAND-INS (decision: approved for the English versions): the Flower Bot avatar (rendered 🤖🌸), Daniel Copper's avatar (the appstore James photo), the four bouquet photos (emoji bouquets on gradients), the coral and jellyfish custom emoji (official set 💐 RestrictedEmoji-360 / 🌸 RestrictedEmoji-367). The firecracker 🧨 and the robot are the real assets.",
+  "_stage2": "Stage 2 (DECISIONS 39 + global 3, 8, 10): datePillToday (the pill reads 'Today', not 'November 5'); bots.searchDelay 0.067 (clip s; the bot row starts at f39 as in the old clip f38-39) and bots.searchPlaceholder false (no spinner / 'Chatbot not found' cell); bots.selectDelay 0.5 (the tapped bot is selected under the pushed chat, at about 2.06 s: keep it > (open - tap) + slideTransitionMs/1000 = 0.45 and before deliver 0 at 2.117); bots.headerAttach false (no paperclip in the chat header's three-dot button); bots.hintFadeLag 0 (frames after the type beat; the Chatbots field's placeholder fades over 100 ms, f34-40; bots.hintFade false = off). All read by PromoDemoBotsStage2.java; removing a key gives the product's behaviour.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "datePillToday": true,
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/reference/bot-jellyfish.tgs",
+    "coral": "assets/reference/bot-coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/reference/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/reference/daniel.jpg",
+      "contact": false,
+      "isOnline": true,
+      "outgoingRead": true,
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Hi! Could I order a bouquet of water lilies?"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Daniel Copper"
+  ],
+  "bots": {
+    "search": [
+      "Flower Bot"
+    ],
+    "robotSet": {
+      "name": "tg_superplaceholders_android_2",
+      "path": "assets/robot.tgs",
+      "emoji": "🤖🏝️"
+    },
+    "searchDelay": 0.067,
+    "searchPlaceholder": false,
+    "selectDelay": 0.5,
+    "headerAttach": false,
+    "hintFadeLag": 0
+  },
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "How about these lilies?",
+      "photos": [
+        "assets/reference/album1-a.jpg",
+        "assets/reference/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Can a florist help?"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "These bouquets will surely blow her mind! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/reference/album2-pompom.jpg",
+        "assets/reference/album2-explosion.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "Oh wow. I-I think I need some help here…"
+    }
+  ],
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Default.png",
+  "visualClock": {
+    "singleText": 1,
+    "messageHeaderFade": 65
+  },
+  "demoLook": {
+    "glassBlurDp": 18,
+    "bubble": "#E0FFC7",
+    "outgoingTime": "#409445",
+    "messageTime": "11:45"
+  }
+}

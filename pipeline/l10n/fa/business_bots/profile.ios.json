@@ -1,0 +1,80 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "firecracker": "assets/firecracker.tgs",
+    "jellyfish": "assets/jellyfish.tgs",
+    "coral": "assets/coral.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Flower Bot",
+      "username": "flowersbot24",
+      "avatarPath": "assets/flower-bot.jpg",
+      "contact": false,
+      "lastSeen": "recently",
+      "bot": true,
+      "businessBot": true,
+      "phone": "",
+      "messages": []
+    },
+    {
+      "firstName": "Daniel",
+      "lastName": "Copper",
+      "avatarPath": "assets/placeholder-daniel-james.jpg",
+      "contact": false,
+      "isOnline": true,
+      "lastSeen": "online",
+      "outgoingRead": true,
+      "phone": "",
+      "managedByBot": "Flower Bot",
+      "botPaused": false,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:41:10 PM",
+          "text": "سلام، برای دوست‌دخترم آریل یه دسته‌گل می‌خوام.\n\nفکر کنم نیلوفر آبی، جلبک دریایی و مرجان دوست داره [🪸](tg://emoji?name=coral)[🪼](tg://emoji?name=jellyfish)"
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "بفرمایید! چیز دیگری هم هست که ممکن است دوست داشته باشد؟",
+      "photos": [
+        "assets/album1-a.jpg",
+        "assets/album1-b.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "یه بار گفته بود از آتش‌بازی خوشش میاد…"
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": false,
+      "viaBusinessBot": "Flower Bot",
+      "text": "این دسته‌گل‌ها حتماً غافلگیرش می‌کنن! [🧨](tg://emoji?name=firecracker)",
+      "photos": [
+        "assets/album2-explosion.jpg",
+        "assets/album2-pompom.jpg"
+      ]
+    },
+    {
+      "peer": "Daniel Copper",
+      "incoming": true,
+      "text": "اوه وای. ف-فکر کنم اینجا یه کم کمک لازم دارم…"
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

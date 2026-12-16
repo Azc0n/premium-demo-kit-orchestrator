@@ -1,0 +1,131 @@
+{
+  "feature": "pm_noforwards",
+  "region": "top",
+  "duration": 13.0,
+  "theme": "light",
+  "language": "ko",
+  "start": {
+    "screen": "chat",
+    "peer": "Penelope",
+    "scroll": "bottom",
+    "note": "album (top row partly under the nav bar), outgoing dino sticker (still), incoming call row; no service message; composer at the crop line, no keyboard; Penelope's avatar without an unseen-story ring (stories marked read, see profile _needs)"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "loop": {
+    "returnTo": "start",
+    "how": "hidden commands at 10.50 (hideMessages: the empty-chat still for the finisher) and 11.00 (resetNoForwards + showMessages: service pill deleted, copy-protection flags cleared, list re-scrolled, sticker at frame 0) run while the finisher's 'Screenshot Blocked' scene covers the picture; its zoom-back (12.48-12.80) lands on the live start-state frames; static hold 12.80-13.00 = frame 0",
+    "animatedAcrossSeam": "none: stickers do not loop (loopAnimatedStickers false, played once at 6.23), the emoji status is a static webp, the wallpaper is a static JPEG"
+  },
+  "_timing": "t = storyboard frame / 60 (both old clips share the AE template; Android differs only at the long press: 6.53 instead of 6.05, popup settles 7.25 vs 7.42, menu settle 1.95 vs 2.17).",
+  "_stage2": {
+    "rows": "DECISIONS 52 (iOS): the Disable Sharing sheet inside the 603-pt window; no glitch at the dust beat. Brief: pipeline/stage2/pm_noforwards/ios/BRIEF.md",
+    "sheetInCrop": "new key here: TelegramOfflineDemo.attachmentSheetHeight = usefulHeight (603); PeerCopyProtectionInfoScreen lays the sheet out compactly (46 pt less: top inset 24, hand 104 pt, gaps 18/17/17) and rests it with its button's bottom 10 pt above the 603 line (sheet top ~68 pt, button ~541-593 pt). No attachment sheet or AI editor appears in this clip, so the key changes nothing else here.",
+    "redHighlight": "7.467 -> 7.50 (review fix 3): the box's fade (0.893-0.94 s of its 0.94 s) now ends at 8.44, after the dust's first frame (~8.41) and on the collapse's start (~8.43), so no still frame between them (stage-1 f503).",
+    "removeRestrictedItems": "OfflineDemoNoForwardsDust.swift: the Forward row's picture to the dust at its own frame (grains at speed 1.8), the row hidden 3 display frames later, then the menu updated IN PLACE (Forward = an empty 0-pt action under the menu's demo id: the rows below slide up with the app's 0.3 s spring, no sideways push), the footer 0.2 s later (unrolls with the same spring; needs the ContextControllerActionsStackNode demo branch)."
+  },
+  "sheetInCrop": true,
+  "beats": [
+    {
+      "t": 0.05,
+      "action": "tap",
+      "target": "nav.title",
+      "note": "opens Penelope's profile (iOS: the title pill morphs into the profile 0.48-0.95; Android: slides in from the right)"
+    },
+    {
+      "t": 1.03,
+      "action": "tap",
+      "target": "profile.action:more",
+      "note": "overflow menu opens 1.47-2.17 (Android 1.48-1.95)"
+    },
+    {
+      "t": 2.5,
+      "action": "tap",
+      "target": "contextMenu.item:공유 비활성화",
+      "note": "menu -> Disable Sharing sheet 2.95-3.50 (iOS SheetComponent, HandRestrict lottie; Android BottomSheet, raised_hand); static 3.52-4.47"
+    },
+    {
+      "t": 4.48,
+      "action": "tap",
+      "target": "sheet.button:공유 비활성화",
+      "note": "sheet collapses 4.93-5.20, profile pops to the chat; the demo stub applies the toggle locally and the service pill 'You disabled sharing in this chat' pops in 5.20-5.50"
+    },
+    {
+      "t": 5.5,
+      "action": "command",
+      "name": "contextMenuShowsRestrictedItemsOnce",
+      "hidden": true,
+      "note": "the next message menu is built as if sharing were still enabled (copyProtectionEnabled = false for ChatInterfaceStateContextMenus; Copy / Save Image / Forward present, footer tip absent)"
+    },
+    {
+      "t": 6.05,
+      "action": "longPress",
+      "target": "chat.message[3]",
+      "hold": 0.85,
+      "note": "the album: from the bottom 0 = the service pill, 1 = the call, 2 = the sticker, 3 = the album. the album (action rows are skipped like PromoDemoTargets does: the incoming call is a TelegramMediaAction row, so 0 = st"
+    },
+    {
+      "t": 7.5,
+      "action": "command",
+      "name": "redHighlight",
+      "params": {
+        "items": "Forward"
+      },
+      "hidden": true,
+      "note": "13.2's menu of a caption-less album: Reply, Forward, Delete, Select, Select All — Forward is the only row sharing removes",
+      "_stage2": "was 7.467: the fade now overlaps the dust's first frame and the collapse's start"
+    },
+    {
+      "t": 8.38,
+      "action": "command",
+      "name": "removeRestrictedItems",
+      "params": {
+        "items": "Forward",
+        "speed": 1.8,
+        "hideAfterFrames": 3,
+        "collapseDelay": 0.0,
+        "tipDelay": 0.2
+      },
+      "note": "stage 2: Forward's picture dissolves in the app's dust at its own place (speed 1.8: the text has crumbled before Delete arrives); 3 display frames later the row is hidden and the menu is updated in place (Forward becomes an empty 0-pt action under the demo id), so Delete / Select / Select All slide up with the app's 0.3 s spring (no sideways push); 0.2 s later the footer 'You disabled copying and forwarding in this chat.' unrolls under them. Grains drift up and fade within ~2 s.",
+      "hidden": true
+    },
+    {
+      "t": 9.87,
+      "action": "command",
+      "name": "dismissOverlays",
+      "hidden": true,
+      "note": "no ring in the old clip; menu/blur/dim fade 9.87-10.15, nav/composer/status bar return; sticker back in pose 1 ~10.2; static until 10.48"
+    },
+    {
+      "t": 10.5,
+      "action": "command",
+      "name": "hideMessages",
+      "hidden": true,
+      "note": "white flash in the old clip (frame 630); from here the live chat shows no messages; the finisher takes the 'screenshot' still at 10.52. Alternative (decision 1b): the still is a real simctl screenshot taken while copy protection is on (HistoryNodeContainer.isSecret hides the list in captures)"
+    },
+    {
+      "t": 11.0,
+      "action": "command",
+      "name": "resetNoForwards",
+      "hidden": true,
+      "params": {
+        "showMessages": true
+      },
+      "note": "under the composited scene: delete the service pill, clear the flags, re-scroll to the bottom, sticker at frame 0"
+    },
+    {
+      "t": 11.25,
+      "action": "command",
+      "name": "showMessages",
+      "hidden": true
+    },
+    {
+      "t": 13.5,
+      "action": "end"
+    }
+  ],
+  "_platforms": "iOS script (the generic iOS --demo-script autopilot is still TBD). Android runs script.android.json (named by profile.android.json 'script'): PromoDemoScript ignores androidTarget/androidT, and 13.2.0 Android opens the message menu with a tap, not a long press.",
+  "usefulHeight": 603,
+  "menuBottom": 603
+}

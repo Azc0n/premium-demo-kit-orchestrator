@@ -1,0 +1,24 @@
+{
+  "_comment": "greeting_message remake, iOS 13.2 offline demo profile (English). Schema: telegram-ios-master/submodules/TelegramUI/Sources/OfflineDemoProfile.swift (header) and docs/promo-demos.md ('Generic script autopilot', away_message paragraph). Paths are relative to this file. Record: telegram-ios-master/tools/promo-demo/paywall/record_ios.sh <this dir>/ios --profile <this file> --release --loop --normalize '--anchor-beat 3 --anchor-region 0,520,402,83 --still 0.15'. The customer is Alex Carter (never visible). 'Sweet Bakery 🍰' is the business (the cake is part of the name, storyboard §5): a non-contact with a hidden phone and an empty chat, 'last seen just now' (lastSeen justNow = a presence 1 s before launch: the string holds for 60 s, so the take must end within a minute of the launch, which record_ios.sh does). greetingStickerPath = the user's 'Hi' dino (NEEDED S1). sendTime pins the typed message's bubble time (9:41 AM: a morning greeting); the injected greeting gets sendTime + 1 s. premium false on the bakery (2026-11-04, after the delivered take, which still shows the star): a premium user without an emoji status gets the blue star after its name, which the old clip does not show.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "greetingStickerPath": "assets/hi-dino.tgs",
+  "sendTime": "9:41:30 AM",
+  "contacts": [
+    {
+      "firstName": "Sweet Bakery 🍰",
+      "phone": "",
+      "contact": false,
+      "premium": false,
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "lastSeen": "justNow",
+      "messages": []
+    }
+  ]
+}

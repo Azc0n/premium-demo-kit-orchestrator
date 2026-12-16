@@ -1,0 +1,5 @@
+{
+  "src": "android4/raw/clips/business_hours/out/business_hours.android.en.cut.mov",
+  "taps": "android4/raw/clips/business_hours/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

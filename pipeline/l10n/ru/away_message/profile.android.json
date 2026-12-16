@@ -1,0 +1,49 @@
+{
+  "appLanguage": "ru",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Night"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "greetingSticker": "assets/greeting-heart-balloon.tgs",
+  "datePillToday": true,
+  "greetingStickerEmoji": "👋",
+  "script": "script.json",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": false
+  },
+  "contacts": [
+    {
+      "firstName": "Сладкая пекарня",
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "premium": true,
+      "contact": false,
+      "lastSeen": "8h",
+      "emojiStatus": "cake",
+      "emojiStatusAlt": "🍰",
+      "outgoingRead": true,
+      "messages": []
+    }
+  ],
+  "languageFile": "lang.xml"
+}

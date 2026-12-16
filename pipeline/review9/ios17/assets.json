@@ -1,0 +1,77 @@
+{
+  "astronaut.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/9) ПУТЕШЕСТВИЯ И МЕСТА/51 🚀 Rocket (@owlhug, @mojlodets)/🚀.tgs",
+    "sha256": "8e29fb5e76c1e4b5932697911bafa38984cba84ec82a97209b230e404f631353",
+    "path": "review5-android/clips/infinite_reactions/assets/st/RestrictedEmoji-522.tgs"
+  },
+  "pixel.tgs": {
+    "source": "PREMIUM STICKERS/2 Colorful Messages (@gr33n_h34d)/😂🤣😆🤪ColorfulMessages (@gr33n_h34d)/Sticker.tgs",
+    "sha256": "ac122d6ebdedce3ab62621db5364cc46943d5c6cc70f457ccb8ab8f41e53ebb7",
+    "path": "review5-android/clips/effects/assets/stickers/14/sticker.tgs"
+  },
+  "puppy-yep.tgs": {
+    "source": "PREMIUM STICKERS/3 RedShibaInu (@snowyjellyfish)/😂🐕 RedShibaInu (@snowyjellyfish)/Sticker.tgs",
+    "sha256": "1121de3b36f0cefff927aab05f0aff697d7a6c73ba13aedc83b2d559726040b5",
+    "path": "review9/ios17/assets/puppy.tgs"
+  },
+  "lantern.tgs": {
+    "source": "PREMIUM STICKERS/1 ChineseDragon  (@owlhug)/🎆🎇✨🌟🐉🐲 ChineseDragon  (@owlhug + @visvoid)/Sticker.tgs",
+    "sha256": "eb79e1f9515d5ba4251f23c32168cf404e5525b8753d7b311c0a7bffeece9bb8",
+    "path": "review9/ios17/assets/dragon.tgs"
+  },
+  "duck-crane.tgs": {
+    "source": "tgs/AniDucks/039.tgs",
+    "sha256": "8df053b84e4ef2e7932517e07e037c3fdb9ea3e51d0ec0c8725140a5ba9df492",
+    "path": "review9/ios17/assets/files.tgs"
+  },
+  "duck-catch-2.tgs": {
+    "source": "tgs/DMJDuckX2/042.tgs",
+    "sha256": "05a57009f01932e4b2d7fdb441760e9c1792a46f9c291ee5f4062db50a137050",
+    "path": "assets/originals/duck/hd-sunglasses.tgs"
+  },
+  "duck-15.tgs": {
+    "source": "tgs/DuckEmoji/015.tgs",
+    "sha256": "1c4cf0ac21c7062e04345875b8d5d31fb24f708630edd9ec6a7b09bc71a4612d",
+    "path": "assets/imported/infinite_reactions/qr5/T772.tgs"
+  },
+  "duck-silver-kiss.tgs": {
+    "source": "PREMIUM STICKERS/3 WolfAlpha (@DolkaSan)/😍🥰😘🐺 WolfAlpha (@DolkaSan)/Sticker.tgs",
+    "sha256": "8913e49c8e7933709ef6ef6f500edf286a26df30416f45f6e03440ad2abbae2e",
+    "path": "review9/ios17/assets/wolf.tgs"
+  },
+  "small-yellow-heart-650.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/3 💛Yellow Heart (@ValerieFortuna)/💛.tgs",
+    "sha256": "c2c73d0d0466a050591bf03d460b86f62b93b4866bd610dd8091c014fc95ef6d",
+    "path": "review5-android/clips/translations/assets/emoji/yellow-heart-650.tgs"
+  },
+  "small-blue-heart-653.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/11) СЕРДЦА И СИМВОЛЫ/5 💙Blue Heart (@ValerieFortuna)/💙.tgs",
+    "sha256": "eb0f6b89195c66f6123d1597b2012624aa9e2afea7c0fc7425d16eae361baa77",
+    "path": "review5-android/clips/translations/assets/emoji/blue-heart-653.tgs"
+  },
+  "bot-jellyfish.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/25 🌷 Tulip (@BoggartOwl)/🌷.tgs",
+    "sha256": "6c6f7279eb1412d9bf51d1bd2041883af1986e52f96ae33d7628d7c353c45982",
+    "path": "review9/ios17/assets/tulip.tgs"
+  },
+  "bot-coral.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/30 🌸 Cherry Blossom (@BoggartOwl)/🌸.tgs",
+    "sha256": "1e996862996382913c3b018ff0de0d9f335dc7ffebc231ad30ece2dfb38e87fb",
+    "path": "assets/imported/gifts/qr5/SakuraFlower-3741.tgs"
+  },
+  "star.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/6) ПРИРОДА И ПОГОДА/52 ⭐ Star (@pavlek)/⭐.tgs",
+    "sha256": "18359197646f50de647d9cd2796ceb797609a06ac61277684f76a20ecf9f0d58",
+    "path": "review9/ios17/assets/star.tgs"
+  },
+  "shortcake.tgs": {
+    "source": "Gifts and Emoji/APPLE EMOJI/7) ЕДА И НАПИТКИ/87 🍰 Shortcake (@lebedevanastas)/🍰.tgs",
+    "sha256": "6dddd404afe2cbe1cef7fd2bd13f99bf2afd8e7bcc4bef246118608a0e03c28f",
+    "path": "review9/ios17/assets/shortcake.tgs"
+  },
+  "leopard-ring.tgs": {
+    "source": "tgs/NailBracelet/019.tgs",
+    "sha256": "f0fa48585301ee1ce71e91fdf754cad0cb2280ab21ed92b1a40ae193252c924b",
+    "path": "review9/ios17/assets/leopard-ring.tgs"
+  }
+}

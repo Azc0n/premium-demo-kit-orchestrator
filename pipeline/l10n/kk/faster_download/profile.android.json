@@ -1,0 +1,470 @@
+{
+  "script": "script.json",
+  "appLanguage": "kk",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Garth",
+      "lastName": "Yates",
+      "username": "garth",
+      "avatarPath": "assets/garth.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "unread": 0,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3355443200
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/SimulationFiles.zip",
+            "name": "SimulationFiles.zip",
+            "size": 4089446400,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.03,
+                  0.0103
+                ],
+                [
+                  0.07,
+                  0.0172
+                ],
+                [
+                  0.1,
+                  0.0238
+                ],
+                [
+                  0.17,
+                  0.0379
+                ],
+                [
+                  0.27,
+                  0.0587
+                ],
+                [
+                  0.4,
+                  0.0854
+                ],
+                [
+                  0.47,
+                  0.102
+                ],
+                [
+                  0.67,
+                  0.142
+                ],
+                [
+                  0.87,
+                  0.185
+                ],
+                [
+                  1.07,
+                  0.228
+                ],
+                [
+                  1.27,
+                  0.256
+                ],
+                [
+                  1.47,
+                  0.333
+                ],
+                [
+                  1.57,
+                  0.359
+                ],
+                [
+                  1.67,
+                  0.385
+                ],
+                [
+                  1.87,
+                  0.436
+                ],
+                [
+                  2.07,
+                  0.513
+                ],
+                [
+                  2.47,
+                  0.641
+                ],
+                [
+                  2.67,
+                  0.692
+                ],
+                [
+                  2.87,
+                  0.744
+                ],
+                [
+                  3.07,
+                  0.821
+                ],
+                [
+                  3.27,
+                  0.897
+                ],
+                [
+                  3.37,
+                  0.949
+                ],
+                [
+                  3.47,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Гравитациялық толқын обсерваториясының жаңа сынақ деректері"
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Ого! 3,9 ГБ!"
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/racing.tgs",
+            "emoji": "🚗"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/SimulatedDwarfBH.pdf",
+            "name": "SimulatedDwarfBH.pdf",
+            "thumbnailPath": "assets/blackhole-thumb.jpg",
+            "size": 364000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.03,
+                  0.026
+                ],
+                [
+                  0.07,
+                  0.049
+                ],
+                [
+                  0.1,
+                  0.072
+                ],
+                [
+                  0.23,
+                  0.17
+                ],
+                [
+                  0.27,
+                  0.196
+                ],
+                [
+                  0.37,
+                  0.268
+                ],
+                [
+                  0.47,
+                  0.34
+                ],
+                [
+                  0.67,
+                  0.487
+                ],
+                [
+                  0.87,
+                  0.634
+                ],
+                [
+                  1.07,
+                  0.778
+                ],
+                [
+                  1.27,
+                  0.925
+                ],
+                [
+                  1.33,
+                  0.974
+                ],
+                [
+                  1.43,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3355443200,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.09,
+                  0.041
+                ],
+                [
+                  0.15,
+                  0.059
+                ],
+                [
+                  0.21,
+                  0.078
+                ],
+                [
+                  0.36,
+                  0.124
+                ],
+                [
+                  0.54,
+                  0.179
+                ],
+                [
+                  0.72,
+                  0.234
+                ],
+                [
+                  0.9,
+                  0.289
+                ],
+                [
+                  1.08,
+                  0.344
+                ],
+                [
+                  1.26,
+                  0.406
+                ],
+                [
+                  1.44,
+                  0.469
+                ],
+                [
+                  1.62,
+                  0.531
+                ],
+                [
+                  1.8,
+                  0.594
+                ],
+                [
+                  1.98,
+                  0.656
+                ],
+                [
+                  2.16,
+                  0.719
+                ],
+                [
+                  2.34,
+                  0.781
+                ],
+                [
+                  2.52,
+                  0.844
+                ],
+                [
+                  2.7,
+                  0.906
+                ],
+                [
+                  2.73,
+                  0.938
+                ],
+                [
+                  2.82,
+                  0.969
+                ],
+                [
+                  2.87,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/SimulationFiles.zip",
+            "name": "SimulationFiles.zip",
+            "size": 4089446400,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  3.47,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Гравитациялық толқын обсерваториясының жаңа сынақ деректері"
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "read": true,
+          "text": "Ого! 3,9 ГБ!"
+        },
+        {
+          "incoming": false,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/racing.tgs",
+            "emoji": "🚗"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "file",
+            "path": "assets/SimulatedDwarfBH.pdf",
+            "name": "SimulatedDwarfBH.pdf",
+            "thumbnailPath": "assets/blackhole-thumb.jpg",
+            "size": 364000000,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.43,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "incoming": true,
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "video",
+            "path": "assets/accretion-disk.mp4",
+            "thumbnailPath": "assets/accretion-disk-thumb.jpg",
+            "duration": 194,
+            "width": 640,
+            "height": 480,
+            "size": 3355443200,
+            "download": {
+              "startsOn": "tap",
+              "curve": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  2.87,
+                  1.0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "contact": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-math-ios.jpg"
+      }
+    }
+  ],
+  "chatThanos": false,
+  "languageFile": "lang.xml"
+}

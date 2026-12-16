@@ -1,0 +1,290 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": true,
+  "avatarPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "customEmoji": {
+    "fox-grin": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G2080.tgs",
+    "frog": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T1062.tgs",
+    "hand-yellow": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T1086.tgs",
+    "big-pink-stareyes": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G3462.tgs",
+    "big-frog-block": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T1062.tgs",
+    "big-duck-grin": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T813.tgs",
+    "big-fox-thinking": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/U289.tgs",
+    "react-purple-cat": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T1247.tgs",
+    "react-pink-bunny": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T2184.tgs",
+    "react-fox-wow": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/U287.tgs",
+    "react-duck-tongue": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T775.tgs",
+    "react-pink-cherry": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/U149.tgs",
+    "react-skull": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G26.tgs",
+    "react-fox-mindblown": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/U107.tgs",
+    "react-quack-duck": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T799.tgs",
+    "react-purple-owl": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G2018.tgs",
+    "react-pink-oio": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G152.tgs",
+    "react-rainbow-skull": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G22.tgs",
+    "react-pink-face": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T2209.tgs",
+    "fox-star-eyes": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G3462.tgs",
+    "duck-sweat": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/T762.tgs",
+    "react-love-heart": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G545.tgs",
+    "react-party-popper": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G318.tgs",
+    "react-blue-star": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/extra/G2239.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "James",
+      "lastName": "",
+      "username": "james",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/james-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "rocket sticker sender (old: young man, yellow frame glasses)",
+      "nameColor": 3
+    },
+    {
+      "firstName": "Charlotte",
+      "lastName": "",
+      "username": "charlotte",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/charlotte-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "msg 1 and 'Wow…' (old: woman in sunglasses + pink cap)",
+      "nameColor": 2
+    },
+    {
+      "firstName": "Roxanne",
+      "lastName": "",
+      "username": "roxanne",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/roxanne-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "the 4 big emoji + apple sticker (old: teal-background woman)",
+      "nameColor": 1
+    },
+    {
+      "firstName": "Oliver",
+      "lastName": "",
+      "username": "oliver",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/oliver-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "'Are there any events…' (old: dark-haired man, teal bg)",
+      "nameColor": 3
+    },
+    {
+      "firstName": "Emma",
+      "lastName": "",
+      "username": "emma",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/emma-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "the reply 'Telemoji Fest' (old: purple beanie, camera)",
+      "nameColor": 5
+    },
+    {
+      "firstName": "Henry",
+      "lastName": "",
+      "username": "henry",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/henry-original.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "'Guys, OMG…' (old: man in cap, red jacket)",
+      "nameColor": 6
+    },
+    {
+      "firstName": "Penelope",
+      "lastName": "",
+      "username": "penelope",
+      "avatarPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/penelope.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "reactor avatar in pills / '45 Reactions' row"
+    },
+    {
+      "firstName": "Halbert",
+      "lastName": "",
+      "username": "halbert",
+      "avatarPath": "@PROJECT@/telegram-ios-master/tools/promo-demo/appstore/avatars/halbert.jpg",
+      "premium": false,
+      "contact": true,
+      "_role": "reactor avatar"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Weekend Plans",
+      "avatarPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/av/weekend-original.jpg",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/bg4/Beach.png",
+      "memberCount": 256,
+      "onlineCount": 128,
+      "members": [
+        "James",
+        "Charlotte",
+        "Roxanne",
+        "Oliver",
+        "Emma",
+        "Henry",
+        "Penelope",
+        "Halbert"
+      ],
+      "pinned": false,
+      "muted": false,
+      "messages": [
+        {
+          "from": "James",
+          "time": "9:23:05 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/infinite_reactions/assets/rocket-right.tgs",
+            "emoji": "🚀"
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:11 PM",
+          "text": "Weekend is coming [🦊](tg://emoji?name=fox-grin)"
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:17 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/infinite_reactions/assets/faces.tgs",
+            "emoji": "🤩"
+          }
+        },
+        {
+          "from": "Oliver",
+          "time": "9:23:23 PM",
+          "text": "Are there any events\nthis weekend? [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-purple-cat",
+              "count": 22
+            },
+            {
+              "customEmoji": "react-pink-bunny",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "from": "Emma",
+          "time": "9:23:29 PM",
+          "replyTo": 3,
+          "text": "[🤚](tg://emoji?name=hand-yellow) Telemoji Fest [🐸](tg://emoji?name=frog)",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-wow",
+              "count": 27
+            },
+            {
+              "customEmoji": "react-duck-tongue",
+              "count": 18
+            }
+          ],
+          "readStats": {
+            "reactionCount": 45,
+            "peers": [
+              "Penelope",
+              "Halbert",
+              "Charlotte"
+            ]
+          }
+        },
+        {
+          "from": "Charlotte",
+          "time": "9:23:35 PM",
+          "text": "Wow, is this the best motion effect related fest ever?",
+          "reactions": [
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 20
+            },
+            {
+              "customEmoji": "react-skull",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "from": "Roxanne",
+          "time": "9:23:41 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/infinite_reactions/assets/peach-right.tgs",
+            "emoji": "🍎"
+          }
+        },
+        {
+          "from": "Henry",
+          "time": "9:23:47 PM",
+          "text": "Guys, OMG\nHave you heard the farmers vetoed the fest? They said there were too many apple trees around!",
+          "reactions": [
+            {
+              "customEmoji": "react-fox-mindblown",
+              "count": 65
+            },
+            {
+              "customEmoji": "react-pink-cherry",
+              "count": 47
+            },
+            {
+              "customEmoji": "react-quack-duck",
+              "count": 25
+            },
+            {
+              "customEmoji": "react-purple-owl",
+              "count": 12
+            }
+          ]
+        }
+      ],
+      "creator": true
+    }
+  ],
+  "reportDemo": {
+    "_comment": "Existing key (OfflineDemoReportProfile.swift:79-83): seeds AvailableReactions + CloudTopReactions from the designers' pack folder; the channel is optional. 8 entries: the 7 of the bar plus 🤔 revealed by the pull.",
+    "reactionPack": "@PROJECT@/pipeline/assets/emoji/REACTIONS + INTERACTIVE 4/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍",
+      "👎",
+      "❤️",
+      "🔥",
+      "🥰",
+      "👏",
+      "😁",
+      "🤔",
+      "❤️‍🔥",
+      "🤩",
+      "🤯",
+      "😍",
+      "🎉",
+      "🤣",
+      "😇",
+      "😎",
+      "💯",
+      "👀",
+      "🙏",
+      "😢",
+      "😱",
+      "🤬",
+      "🥴",
+      "🌚",
+      "🐳",
+      "🍾",
+      "🏆"
+    ],
+    "_skeptic": "With all 8 in CloudTopReactions the panel has NO POPULAR section (EmojiPagerContentSignals.swift:882-925 skips items already in the top row; seedOfflineDemoReactions writes every asset to both lists, OfflineDemoReportDemo.swift:205-231). Needs the new 'topCount' (only the first N go to CloudTopReactions) plus ≥ 9 more designer emoji in 'reactions' (the folder has 71).",
+    "topCount": 8,
+    "_topCount": "NOT SUPPORTED today (~5 lines in seedOfflineDemoReactions)"
+  },
+  "premiumReactionsPerMessage": 3,
+  "topReactionCount": 8,
+  "hideEmojiPackTip": true,
+  "loopStickers": true,
+  "wallpaperPath": "@PROJECT@/pipeline/clips/infinite_reactions/assets/bg4/Beach.png"
+}

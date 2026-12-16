@@ -1,0 +1,184 @@
+{
+  "feature": "effects",
+  "region": "top",
+  "duration": 18.0,
+  "theme": "light",
+  "language": "de",
+  "start": {
+    "screen": "chat",
+    "peer": "Emma Torreaux"
+  },
+  "usefulHeight": 603,
+  "stillBackground": false,
+  "lead": 2.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "loop": {
+    "mode": "dissolveToStart",
+    "frames": 16,
+    "note": "post only: finish_clip.py --dissolve-to-start 16"
+  },
+  "_options": "iOS take (Android: ../script.json). The old 18.000 s timeline (plan §3); a finger beat's t = its touch. The send-options screen lifted above the 603 pt crop line in demo; the effects seeded from the shared manifest; the loop is the finisher's 16-frame dissolve.",
+  "beats": [
+    {
+      "t": -1.0,
+      "action": "type",
+      "text": "Alles Gute zum Geburtstag! Ich wünsche dir einen wunderschönen Tag und ein Jahr voller Freude.",
+      "rollIn": false,
+      "stagger": 0,
+      "hidden": true,
+      "note": "the draft at t0 (set at once, no focus)"
+    },
+    {
+      "t": -0.9,
+      "action": "command",
+      "name": "prerenderEffects",
+      "hidden": true,
+      "note": "stage 2 (DECISIONS 46, 'no dropped frames'): message effects play from prerendered frames on the render server; the warm-up pass's first play of each effect renders them (the simulator's renderer dropped a frame every ~10 frames during the strawberry effect)"
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "start"
+      }
+    },
+    {
+      "t": 0.55,
+      "action": "longPress",
+      "target": "composer.send",
+      "hold": 0.45,
+      "note": "V5: pulled -0.10s to align with REF"
+    },
+    {
+      "t": 1.8,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "menu"
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.38,
+      "action": "tap",
+      "target": "reactions.item:❤️",
+      "note": "V5: aligned hearts effect"
+    },
+    {
+      "t": 4.38,
+      "action": "tap",
+      "target": "reactions.expand",
+      "note": "V5: aligned expand"
+    },
+    {
+      "t": 4.88,
+      "action": "tap",
+      "target": "effectPicker.item:🍾",
+      "note": "V5: aligned champagne"
+    },
+    {
+      "t": 6.28,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "picker"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.4,
+      "action": "scroll",
+      "target": "effectPicker",
+      "by": 330,
+      "duration": 0.68,
+      "hidden": true,
+      "note": "V5: scroll to Message Effects"
+    },
+    {
+      "t": 7.18,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "stickers"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.38,
+      "action": "tap",
+      "target": "effectPicker.sticker[7]",
+      "note": "V5: strawberry with gift"
+    },
+    {
+      "t": 9.88,
+      "action": "tap",
+      "target": "sendMenu.send",
+      "note": "V5: send bubble"
+    },
+    {
+      "t": 9.93,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "note": "pending -> sent"
+    },
+    {
+      "t": 12.38,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0,
+        "after": true
+      },
+      "hidden": true,
+      "note": "V5: Emma thank-you with 🦄"
+    },
+    {
+      "t": 14.55,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1,
+        "after": true
+      },
+      "hidden": true,
+      "note": "V5: Emma round video with 🎉 after unicorn clears"
+    },
+    {
+      "t": 16.75,
+      "action": "command",
+      "name": "clearChat",
+      "params": {
+        "dust": true
+      },
+      "hidden": true,
+      "note": "V5: Thanos dust reset at smooth 2.0 speed"
+    },
+    {
+      "t": 17.35,
+      "action": "type",
+      "text": "Alles Gute zum Geburtstag! Ich wünsche dir einen wunderschönen Tag und ein Jahr voller Freude.",
+      "rollIn": true,
+      "stagger": 0.004,
+      "hidden": true,
+      "note": "V5: smooth draft roll-in restoration"
+    },
+    {
+      "t": 17.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.5,
+      "action": "end"
+    }
+  ],
+  "dustSpeed": 2.0
+}

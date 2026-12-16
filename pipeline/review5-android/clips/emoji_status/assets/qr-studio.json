@@ -1,0 +1,787 @@
+{
+  "_comment": "emoji_status --demo-qr-assets manifest: the status picker's installed packs in order. STAND-INS: \"Duck Emoji\" = the 7 Utya premium stickers on disk (UtyaDuck, UtyaD, HalloUtya; the UtyaDuck emoji pack was not supplied; duck-hat plays the graduation-cap duck) + the official Animated Emoji ducks/birds; \"Hand Emoji\" = official Animated Emoji hands; Love Icons / Robo / Mad = the user's designer packs, Frog / Fox = Animated Emoji cuts (as infinite_reactions).",
+  "packs": [
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "emoji": [
+        {
+          "emoji": "🦆",
+          "name": "duck-lol",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-lol.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-rain",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-rain.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-sad",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-sad.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-dance",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-dance.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-party",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-party.tgs"
+        },
+        {
+          "emoji": "🎓",
+          "name": "duck-hat",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-hat.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-wednesday",
+          "file": "@PROJECT@/pipeline/clips/emoji_status/assets/duck/duck-wednesday.tgs"
+        },
+        {
+          "emoji": "🦆",
+          "name": "duck-emoji",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-257.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "bird-0",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-255.tgs"
+        },
+        {
+          "emoji": "🐤",
+          "name": "bird-1",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-253.tgs"
+        },
+        {
+          "emoji": "🐣",
+          "name": "bird-2",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-254.tgs"
+        },
+        {
+          "emoji": "🪿",
+          "name": "bird-3",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-256.tgs"
+        },
+        {
+          "emoji": "🐔",
+          "name": "bird-4",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-250.tgs"
+        },
+        {
+          "emoji": "🐧",
+          "name": "bird-5",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-251.tgs"
+        },
+        {
+          "emoji": "🦉",
+          "name": "bird-6",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs"
+        },
+        {
+          "emoji": "🐓",
+          "name": "bird-7",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-325.tgs"
+        },
+        {
+          "emoji": "🦜",
+          "name": "bird-8",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-329.tgs"
+        },
+        {
+          "emoji": "🦢",
+          "name": "bird-9",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-330.tgs"
+        },
+        {
+          "emoji": "🦩",
+          "name": "bird-10",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-331.tgs"
+        },
+        {
+          "emoji": "🕊",
+          "name": "bird-11",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-332.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "emoji": [
+        {
+          "emoji": "👋",
+          "name": "hand-0",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs"
+        },
+        {
+          "emoji": "✋",
+          "name": "hand-1",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-156.tgs"
+        },
+        {
+          "emoji": "🤚",
+          "name": "hand-2",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-157.tgs"
+        },
+        {
+          "emoji": "🖐",
+          "name": "hand-3",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-158.tgs"
+        },
+        {
+          "emoji": "👌",
+          "name": "hand-4",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-146.tgs"
+        },
+        {
+          "emoji": "✌️",
+          "name": "hand-5",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-142.tgs"
+        },
+        {
+          "emoji": "🤞",
+          "name": "hand-6",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-141.tgs"
+        },
+        {
+          "emoji": "🤟",
+          "name": "hand-7",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-144.tgs"
+        },
+        {
+          "emoji": "🤘",
+          "name": "hand-8",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-145.tgs"
+        },
+        {
+          "emoji": "🤙",
+          "name": "hand-9",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-161.tgs"
+        },
+        {
+          "emoji": "👈",
+          "name": "hand-10",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-151.tgs"
+        },
+        {
+          "emoji": "👉",
+          "name": "hand-11",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-152.tgs"
+        },
+        {
+          "emoji": "👆",
+          "name": "hand-12",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-153.tgs"
+        },
+        {
+          "emoji": "👇",
+          "name": "hand-13",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-154.tgs"
+        },
+        {
+          "emoji": "☝️",
+          "name": "hand-14",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-155.tgs"
+        },
+        {
+          "emoji": "👍",
+          "name": "hand-15",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-133.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "emoji": [
+        {
+          "emoji": "❤️",
+          "name": "love-angel",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/00.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-arm",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/01.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-arrowed-heart",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/02.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-ass",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/03.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-balloon",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/04.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-banana",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/05.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-banana2",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/06.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-bed",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/07.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-bow",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/08.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-bra",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/09.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-bride",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/10.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-bunny-ears",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/11.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-burning-heart",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/12.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-butterflies",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/13.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-cake",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/14.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-calendar",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/15.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-candle",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/16.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-chocolate-bar",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/17.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-cloud",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/18.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-clover",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/19.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-collar",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/20.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-condom",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/21.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-cream",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/22.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-crossed-out-heart",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/23.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-dinner",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/24.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-drops",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/25.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-eggplant",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/26.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-exclamation-point",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/27.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-flower",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/28.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-flying-hearts",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/29.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-gag",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/30.tgs"
+        },
+        {
+          "emoji": "❤️",
+          "name": "love-gears",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/love/31.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "emoji": [
+        {
+          "emoji": "✚",
+          "name": "robo-0",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/00.tgs"
+        },
+        {
+          "emoji": "👋",
+          "name": "robo-1",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/01.tgs"
+        },
+        {
+          "emoji": "👌",
+          "name": "robo-2",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/02.tgs"
+        },
+        {
+          "emoji": "👍",
+          "name": "robo-3",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/03.tgs"
+        },
+        {
+          "emoji": "👎",
+          "name": "robo-4",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/04.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "robo-5",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/05.tgs"
+        },
+        {
+          "emoji": "💩",
+          "name": "robo-6",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/06.tgs"
+        },
+        {
+          "emoji": "💯",
+          "name": "robo-7",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/07.tgs"
+        },
+        {
+          "emoji": "😅",
+          "name": "robo-8",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/08.tgs"
+        },
+        {
+          "emoji": "😆",
+          "name": "robo-9",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/09.tgs"
+        },
+        {
+          "emoji": "😈",
+          "name": "robo-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/10.tgs"
+        },
+        {
+          "emoji": "😉",
+          "name": "robo-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/11.tgs"
+        },
+        {
+          "emoji": "😊",
+          "name": "robo-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/12.tgs"
+        },
+        {
+          "emoji": "😍",
+          "name": "robo-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/13.tgs"
+        },
+        {
+          "emoji": "😘",
+          "name": "robo-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/14.tgs"
+        },
+        {
+          "emoji": "😝",
+          "name": "robo-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/15.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "robo-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/16.tgs"
+        },
+        {
+          "emoji": "😢",
+          "name": "robo-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/17.tgs"
+        },
+        {
+          "emoji": "😨",
+          "name": "robo-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/18.tgs"
+        },
+        {
+          "emoji": "😬",
+          "name": "robo-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/19.tgs"
+        },
+        {
+          "emoji": "😭",
+          "name": "robo-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/20.tgs"
+        },
+        {
+          "emoji": "😱",
+          "name": "robo-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/21.tgs"
+        },
+        {
+          "emoji": "😴",
+          "name": "robo-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/22.tgs"
+        },
+        {
+          "emoji": "😵",
+          "name": "robo-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/23.tgs"
+        },
+        {
+          "emoji": "😵‍💫",
+          "name": "robo-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/24.tgs"
+        },
+        {
+          "emoji": "🙅‍♂️",
+          "name": "robo-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/25.tgs"
+        },
+        {
+          "emoji": "🙏",
+          "name": "robo-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/26.tgs"
+        },
+        {
+          "emoji": "🤑",
+          "name": "robo-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/27.tgs"
+        },
+        {
+          "emoji": "🤡",
+          "name": "robo-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/28.tgs"
+        },
+        {
+          "emoji": "🤨",
+          "name": "robo-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/29.tgs"
+        },
+        {
+          "emoji": "🤩",
+          "name": "robo-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/30.tgs"
+        },
+        {
+          "emoji": "🤮",
+          "name": "robo-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/robo/31.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "emoji": [
+        {
+          "emoji": "🐸",
+          "name": "frog",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs"
+        },
+        {
+          "emoji": "🐢",
+          "name": "frog-extra-0",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-246.tgs"
+        },
+        {
+          "emoji": "🦎",
+          "name": "frog-extra-1",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-248.tgs"
+        },
+        {
+          "emoji": "🐍",
+          "name": "frog-extra-2",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-247.tgs"
+        },
+        {
+          "emoji": "🐊",
+          "name": "frog-extra-3",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-244.tgs"
+        },
+        {
+          "emoji": "🐉",
+          "name": "frog-extra-4",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-250.tgs"
+        },
+        {
+          "emoji": "🦕",
+          "name": "frog-extra-5",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-251.tgs"
+        },
+        {
+          "emoji": "🐲",
+          "name": "frog-extra-6",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-249.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "emoji": [
+        {
+          "emoji": "😀",
+          "name": "mad-0",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/00.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-1",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/01.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-2",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/02.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-3",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/03.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-4",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/04.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-5",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/05.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-6",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/06.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-7",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/07.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-8",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/08.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-9",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/09.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-10",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/10.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-11",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/11.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-12",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/12.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-13",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/13.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-14",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/14.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-15",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/15.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-16",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/16.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-17",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/17.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-18",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/18.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-19",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/19.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-20",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/20.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-21",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/21.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-22",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/22.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-23",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/23.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-24",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/24.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-25",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/25.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-26",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/26.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-27",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/27.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-28",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/28.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-29",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/29.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-30",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/30.tgs"
+        },
+        {
+          "emoji": "😀",
+          "name": "mad-31",
+          "file": "@PROJECT@/pipeline/clips/infinite_reactions/assets/packs/mad/31.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "FoxEmoji",
+      "emoji": [
+        {
+          "emoji": "🦊",
+          "name": "fox-star-eyes",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-033.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-grin",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-234.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-wow",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-057.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-mindblown",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-056.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-thinking",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-067.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-party",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-034.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-wink",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-036.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "fox-cool",
+          "file": "@PROJECT@/telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-031.tgs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "src": "four/ios/last_seen/assembly.mkv",
+  "taps": "six/edits/iOS/last_seen/custom.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

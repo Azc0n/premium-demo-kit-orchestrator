@@ -1,0 +1,248 @@
+{
+  "_comment": "profile_badge clip, Android 13.2.0 promo-demo profile (English). Keys: PromoDemoProfile.java + PromoDemoSeeder.java + PromoDemoMedia.java + PromoDemoFolderTags.java (tmessages-beta-private/TMessagesProj/src/main/java/org/telegram/messenger/promodemo/), docs/promo-demos-android.md 'profile_badge'. Paths are relative to this file (the folder is pushed). Run: Tools/promo-demo/paywall/record_android.py <this clip dir> --profile profile.android.json --lang en. The planner's drafts (with the old clip's song lyrics) are in drafts/; every lyric slot here carries the storyboard's original replacement text (§9).",
+  "_keys": [
+    "clock 2026-11-04 = a Wednesday, so Sun / Mon / Tue rows print weekday names (storyboard §9); 10:30 PM = the status-bar time (G2)",
+    "Premium User = the App Store cast's Emma (decision: App Store people), premium, no emoji status (the default premium star), online; the voice note carries a finished transcription shown expanded; the outgoing sticker is a STAND-IN (UtyaD party duck from PREMIUM STICKERS 5, 96 frames, played once per chat appearance with loopStickers false) until the Utya duck-with-heart TGS (NEEDED S11) is supplied as assets/duck-heart.tgs",
+    "wallpaper: the Blue theme's default (decision 5 stand-in: the old purple doodle wallpaper / chat theme is not supplied)",
+    "folders All · Work · Groups · Channels · Bots (decision 8: the tab row as in the old clip)",
+    "Alexis Cantrell: the 🤩 on a light-blue gradient (rendered JPEG); 'Amazing!' on Tuesday on both platforms (storyboard §9: unify)",
+    "hideFolderTabCounters: no unread counters on the folder tabs (the old Android clip had none)"
+  ],
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": true,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Alicia Torreaux",
+    "Premium User",
+    "Digital Nomads",
+    "Alexis Cantrell",
+    "Max Callan"
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Are we still meeting for coffee at noon?",
+          "time": "10:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Premium",
+      "lastName": "User",
+      "username": "premiumuser",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Look at my name, I got a shiny new star today!"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "It sparkles next to my name in every chat!"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Wow, it really shines in my chat list too..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Amazing!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "But first, it’s time for a long lunch break"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Who brought the extra charger yesterday?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Who's up for a sunset hike this weekend?",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Work",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groups",
+      "groups": true
+    },
+    {
+      "title": "Channels",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ],
+  "_stage2": "2026-11-14, DECISIONS 34: Premium User's chat on the purple theme of the theme set (chatTheme 💜; the authored 💜 entry of the wallpapers clip, the app's pattern over its gradient). themePattern = the app's doodle pattern over the theme's gradient (the wallpapers clip's assets/pattern.svg), as iOS draws it.",
+  "themePattern": "assets/pattern.svg"
+}

@@ -1,0 +1,255 @@
+{
+  "feature": "emoji_status",
+  "region": "top",
+  "duration": 19.5,
+  "theme": "light",
+  "language": "fa",
+  "start": {
+    "screen": "profileTab"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "sheetInCrop": true,
+  "stableMaxPixels": 450000,
+  "_comment": "Android take of emoji_status: the status picker from the star after the own name (13.2 Android has no 'Set Emoji Status' row), the contacts' statuses by command with the app's status-set burst, the group, its members with bursts, the slide back to the start (stage 2).",
+  "_stage2": {
+    "brief": "pipeline/stage2/emoji_status/android/BRIEF.md (2026-11-15); DECISIONS 59 Android + 4, 6, 7, 8, 10, 11, 13, 14, 15",
+    "first half": "unchanged (taps 0.88 / 1.65 / 3.65, scroll 4.43, long press 6.88, Set for 2 days 8.17); the status bar now stays during the long-press preview (profile statusPreviewStatusBar)",
+    "statusQuietReset": "lead: Penelope, Roxanne, Roberto cleared without the swap and every chat-list row re-reads its status (stage 1: the rows kept the warm-up's statuses and flipped back to the star at f704-f760)",
+    "second half": "re-timed to the old Android clip (premium_promo_videos/android/emoji_status.mp4): list f608 (old 600-616), 🎁 f664, 🌴 f696, 🦆 f724 (old 664 / 696 / 724, each with a burst), push to the group after f762 (old zoom 770-788), title tap f900 (old Join tap 900), member bursts Roxanne 🌴 f920 / Roberto 🦆 f978 / Alex 🦆 f1035 (old call bursts Katie 🌴 932 / Brian 🦆 995 / Elizabeth 🦆 1055; critic: Roberto, not Penelope, as the old clip and iOS), cover f1128, slide back f1155-f1185 on EASE_OUT_QUINT 0.5 s (old 1140-1166, fitted EASE_OUT_QUINT over 30 frames), hold f1185-f1200 = f0",
+    "open chat animated": "DECISIONS 10 + 8: the app's push (slideTransitionMs 400) instead of the instant cut; the push waits for the history (ActionBarLayout delayed open, <= 0.5 clip s), so the loading skeleton (stage 1 f840-f856) is never on screen",
+    "statusReturn": "DECISIONS 4: replaces the 45-frame dissolve (finish --dissolve-to-start 45) and the setEmojiStatus reset at 19.95; no --dissolve-to-start in the finish"
+  },
+  "beats": [
+    {
+      "t": -0.6,
+      "action": "command",
+      "name": "statusQuietReset",
+      "params": {
+        "peers": [
+          "Penelope",
+          "Roxanne",
+          "Roberto"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.88,
+      "action": "tap",
+      "target": "profile.status"
+    },
+    {
+      "t": 1.65,
+      "action": "tap",
+      "target": "status.item:status-game"
+    },
+    {
+      "t": 3.65,
+      "action": "tap",
+      "target": "profile.status"
+    },
+    {
+      "t": 4.43,
+      "action": "command",
+      "name": "scrollReactionPanel",
+      "params": {
+        "section": "Duck Emoji",
+        "duration": 2.2
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.88,
+      "action": "longPress",
+      "target": "status.tile:Duck Emoji/6",
+      "hold": 0.88
+    },
+    {
+      "t": 8.17,
+      "action": "tap",
+      "target": "contextMenu.item:@SetEmojiStatusUntil2Days"
+    },
+    {
+      "t": 10.133,
+      "action": "open",
+      "screen": "chatList"
+    },
+    {
+      "t": 11.067,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Penelope",
+        "emoji": "status-gift"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.067,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Penelope",
+        "where": "chatList"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.6,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Roxanne",
+        "emoji": "status-palm"
+      },
+      "hidden": true
+    },
+    {
+      "t": 11.6,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Roxanne",
+        "where": "chatList"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.067,
+      "action": "command",
+      "name": "setEmojiStatus",
+      "params": {
+        "peer": "Roberto",
+        "emoji": "duck-lol"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.067,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Roberto",
+        "where": "chatList"
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.4,
+      "action": "command",
+      "name": "videoChatSetup",
+      "params": {
+        "group": "Digital Nomads",
+        "participants": [
+          {
+            "peer": "Roxanne",
+            "speaking": true
+          },
+          {
+            "peer": "Roberto",
+            "about": "23 y.o. designer from San Francisco"
+          },
+          {
+            "peer": "Emma Torreaux"
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 12.7,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Digital Nomads",
+      "params": {
+        "animated": true
+      }
+    },
+    {
+      "t": 14.65,
+      "action": "tap",
+      "target": "chat.callPanel"
+    },
+    {
+      "t": 15.48,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Roxanne",
+        "where": "call"
+      },
+      "hidden": true
+    },
+    {
+      "t": 16.52,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "Roberto",
+        "where": "call"
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.5,
+      "action": "command",
+      "name": "statusBurst",
+      "params": {
+        "peer": "me",
+        "where": "call"
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.4,
+      "action": "command",
+      "name": "statusReturn",
+      "params": {
+        "step": "cover",
+        "source": "call",
+        "tab": "profile",
+        "peers": [
+          "me",
+          "Penelope",
+          "Roxanne",
+          "Roberto"
+        ],
+        "wait": 0.45
+      },
+      "hidden": true
+    },
+    {
+      "t": 18.85,
+      "action": "command",
+      "name": "statusReturn",
+      "params": {
+        "step": "slide",
+        "duration": 0.48
+      },
+      "hidden": true
+    },
+    {
+      "t": 19.5,
+      "action": "end"
+    }
+  ],
+  "_stage3_row60": {
+    "decision": "DECISIONS 60 (pipeline/stage3/row60/DESIGN.md): the group profile's member list is replaced by the old clip's video chat",
+    "setup": "12.40 videoChatSetup stages the offline call (PromoDemoVideoChat) before the chat opens (12.7): the chat's FragmentContextView reads 'Video Chat · 3 participants · Join' from its first layout",
+    "join": "14.65 a real tap on Join (old Android ring ~f877-882): VoIPHelper's demo branch -> VoIPService (no notification, no tgcalls, STATE_ESTABLISHED at once) -> GroupCallActivity at full height, sliding up (old f900-f928)",
+    "bursts": "statusBurst {where: call} on the call screen's rows: Roxanne 15.48 / Roberto 16.52 / me 17.50 (old call bursts f929 / f991 / f1050)",
+    "ending": "18.80 statusReturn cover with source call: a picture of the call screen over the activity, the call left under it, statuses reset, the Profile tab selected; 19.25 the picture slides off to the right (old f1140-f1166, EASE_OUT_QUINT 0.5 s); hold to f1200 = f0"
+  }
+}

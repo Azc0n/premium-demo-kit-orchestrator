@@ -1,0 +1,40 @@
+{
+  "feature": "business_intro",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Pizzeria Napoli"
+  },
+  "usefulHeight": 603,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "stableMaxPixels": 150000,
+  "beats": [
+    {
+      "t": -1.1,
+      "action": "command",
+      "name": "restartIntroSticker"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 7.9,
+      "action": "command",
+      "name": "restartIntroSticker"
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

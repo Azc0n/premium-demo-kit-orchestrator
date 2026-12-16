@@ -1,0 +1,99 @@
+{
+  "feature": "profile_badge",
+  "region": "top",
+  "duration": 5.0,
+  "frames": 300,
+  "fps": 60,
+  "theme": "light",
+  "language": "vi",
+  "start": {
+    "screen": "chat",
+    "peer": "Người dùng Premium"
+  },
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "usefulHeight": 655,
+  "loop": {
+    "returnsToStart": true,
+    "seam": "force",
+    "note": "chat -> back -> chat list -> tap the row -> the same chat pushed again at its bottom; the sticker plays once per chat appearance (loopStickers false) and rests on its last frame at both ends; logGeometry t0 = tEnd."
+  },
+  "notes": [
+    "iOS take script (../script.json is Android's). Storyboard §9 shared 300-frame timeline: back f26-31 / pop f31-66, row touch f132-137 / push f138-173, sticker done ~f236, end hold >= 24 frames.",
+    "t of a finger beat = its first visible reaction (the normalizer anchors frame 0 on the first finger beat's reaction and retimes the rings)."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "start: the chat (header star, online), voice + transcription, sticker at rest"
+    },
+    {
+      "t": 0.383,
+      "action": "command",
+      "name": "starFlight",
+      "params": {
+        "kind": "pop",
+        "row": "Premium User",
+        "delay": 0.04
+      },
+      "_stage2": "DECISIONS 33: the 3D star leaves the header with the pop (old clip: the star f31, the pop f32); frame 0 eight frames after the back tap (the pop moves from f32)"
+    },
+    {
+      "t": 0.383,
+      "action": "tap",
+      "target": "nav.back",
+      "hidden": false,
+      "note": "f23 touch-down (the back button highlights; the normalizer anchors frame 0 on it, --anchor-region 0,40,402,80): the pop follows ~9 frames later = ~f32 (storyboard pop f31-32; cycle 1 with t 0.517 popped at f40)"
+    },
+    {
+      "t": 1.2,
+      "action": "wait",
+      "note": "chat list hold: Premium User with its blue star"
+    },
+    {
+      "t": 2.37,
+      "action": "command",
+      "name": "starFlight",
+      "params": {
+        "kind": "push",
+        "row": "Premium User",
+        "delay": 0.05
+      },
+      "_stage2": "V5: aligned push starFlight +10f later to match REF"
+    },
+    {
+      "t": 2.37,
+      "action": "tap",
+      "target": "chatList.row:Người dùng Premium",
+      "hold": 0.033,
+      "hidden": false,
+      "note": "V5: aligned push tap with 2-frame hold"
+    },
+    {
+      "t": 3.0,
+      "action": "wait",
+      "note": "chat hold; the sticker plays once and rests"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "tEnd"
+      },
+      "note": "must equal t0"
+    },
+    {
+      "t": 5.0,
+      "action": "end",
+      "note": "duration; tail 0.5 s"
+    }
+  ]
+}

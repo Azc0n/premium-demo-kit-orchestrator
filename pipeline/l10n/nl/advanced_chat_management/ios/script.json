@@ -1,0 +1,128 @@
+{
+  "feature": "advanced_chat_management",
+  "region": "top",
+  "duration": 4.75,
+  "theme": "light",
+  "language": "nl",
+  "start": {
+    "screen": "chatList",
+    "folder": "all",
+    "scroll": "top"
+  },
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": true,
+  "maxFrameRate": 60,
+  "_options": "iOS take (Android: ../script.json). Stage 2 (DECISIONS 35/36, MY-REMARKS 07): 4.75 s, a staged in-app animation, no finger: archivePrepare makes the three row cards on the still screen, archiveFly flies them into the Archived Chats row (the chats archived underneath), dragTab lifts All as an opaque 1.5x pill to slot 2 while the page slides to Family, dragTab back carries it to slot 1 while the All page slides in from the left, unarchiveFly brings the three cards back down into their rows (unarchived as they land). No rings (programmatic steps, DECISIONS 7). The end state is the start state (seam).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "note": "All tab, the archive row 'Duck Tales, Bird News, Blackwing, Rubber Duckman, Platypus', Pizza …"
+    },
+    {
+      "t": 0.25,
+      "action": "command",
+      "name": "archivePrepare",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ]
+      },
+      "note": "the cards made ahead on the still screen (31 ms of main thread at the takeoff otherwise)"
+    },
+    {
+      "t": 0.583,
+      "action": "command",
+      "name": "archiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "delays": [
+          0.0,
+          0.133,
+          0.217
+        ],
+        "scales": [
+          0.69,
+          0.745,
+          0.555
+        ],
+        "frames": 22
+      },
+      "_stage2": "DECISIONS 35: the old clip's archive — the three rows fly as cards into the Archived Chats row (old f32 / f40 / f45, ~22 frames each), the chats archived underneath"
+    },
+    {
+      "t": 1.833,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "All",
+        "onto": "Family",
+        "duration": 0.667,
+        "select": "onto",
+        "ring": false,
+        "log": true
+      },
+      "note": "All lifts as an opaque 1.5x pill and moves to slot 2, Family slides into slot 1, the page slides to Family (15 % in), the pill sets down into the tab (cross-fade, last fifth), the drop saves the order",
+      "_stage2": "DECISIONS 35: old f110-f150"
+    },
+    {
+      "t": 3.65,
+      "action": "command",
+      "name": "dragTab",
+      "params": {
+        "from": "All",
+        "onto": "Family",
+        "duration": 0.52,
+        "select": "dragged",
+        "ring": false,
+        "log": true
+      },
+      "note": "V5.1: return drag aligned closer to REF",
+      "_stage2": "MY-REMARKS 07 (3): the return by reverse animations — the tab back"
+    },
+    {
+      "t": 4.1,
+      "action": "command",
+      "name": "unarchiveFly",
+      "params": {
+        "rows": [
+          "Pizza",
+          "Mr.Sticky",
+          "Shopping Assistant"
+        ],
+        "delays": [
+          0.0,
+          0.09,
+          0.16
+        ],
+        "frames": 18,
+        "landingLead": 0.05
+      },
+      "note": "the three cards come out of the archive row and land in their rows (Pizza, Mr.Sticky, Shopping Assistant); each chat unarchived 3 frames before its card lands, the card fades once the row's own insertion fade is over; last landing ~4.28 s",
+      "_stage2": "MY-REMARKS 07 (3): the return by reverse animations — the unarchive"
+    },
+    {
+      "t": 4.7,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 4.75,
+      "action": "end"
+    }
+  ]
+}

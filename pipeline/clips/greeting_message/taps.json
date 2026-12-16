@@ -1,0 +1,21 @@
+{
+  "screen_width_pt": 402,
+  "screen_height_pt": 874,
+  "density": 3,
+  "timeScale": 5,
+  "feature": "greeting_message",
+  "taps": [
+    {
+      "t": 0.5,
+      "x": 179,
+      "y": 572.3,
+      "kind": "tap"
+    },
+    {
+      "t": 1.5,
+      "x": 373,
+      "y": 572,
+      "kind": "tap"
+    }
+  ]
+}

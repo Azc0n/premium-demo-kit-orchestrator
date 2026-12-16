@@ -1,0 +1,107 @@
+{
+  "feature": "no_ads",
+  "region": "bottom",
+  "duration": 4.667,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "8Bit Times",
+    "scroll": "message:8:575"
+  },
+  "lead": 0.5,
+  "tail": 0.3,
+  "warmup": true,
+  "_options": "iOS take of the old 280-frame timeline. Simplified loop: no 1 pt/frame drift and no 'Unread Messages' divider (see NOTES): frame 0 and the last frame are the same still layout one content period apart (period 1's Cyberduck post top at 575 pt, then period 2's), the inline player seeks to the same phase before capture. The ad stands after period 1's sticker (channel sponsored.afterMessage 4).",
+  "beats": [
+    {
+      "action": "command",
+      "hidden": true,
+      "t": -0.285,
+      "name": "seekInlineVideo",
+      "params": {
+        "message": 8,
+        "at": 0.246
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "allStickers",
+        "frame": 102,
+        "rate": 1.0
+      },
+      "hidden": true,
+      "note": "At clip frame 78 the duck starts watching the ad, then takes the sponsored card on the app’s close action."
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.145,
+      "action": "scroll",
+      "target": "chat",
+      "by": 814,
+      "duration": 1.5,
+      "easing": "easeInOut",
+      "note": "V5.1: REF-matched smooth scroll pacing (no -19f early fling)"
+    },
+    {
+      "t": 2.025,
+      "action": "tap",
+      "target": "chat.adClose",
+      "warmup": false,
+      "note": "Close the ad and let the card settle in the duck’s wings as the list closes the gap.",
+      "touch": false
+    },
+    {
+      "t": 2.025,
+      "action": "command",
+      "name": "openNoAdsDemo",
+      "warmup": false,
+      "hidden": true
+    },
+    {
+      "t": 3.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "afterRemoval"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.735,
+      "action": "scroll",
+      "target": "chat",
+      "by": 527.3333333333,
+      "duration": 0.785,
+      "easing": "easeInOut",
+      "note": "V5: smooth eased glide to start offset"
+    },
+    {
+      "t": 4.667,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.967,
+      "action": "end"
+    }
+  ],
+  "hidePagedown": true,
+  "maxFrameRate": 60,
+  "_stage3": "2026-11-26 (Claude): maxFrameRate 60 try (the simulator's mixed cadences / main-thread stalls at 120 Hz). Previous: script.json.pre-stage3."
+}

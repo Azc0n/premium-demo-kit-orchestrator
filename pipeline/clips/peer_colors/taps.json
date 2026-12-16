@@ -1,0 +1,113 @@
+{
+  "_comment": "ESTIMATES for finish_clip.py tap previews: pt on a 402x874 pt screen (top 603 pt kept), iOS 13.2 layout. The card geometry is scaled from the old clip (names card x 35-370, y 425-574 pt, 3 rows of 7 x 32 pt circles; profile card x 31-370, y 489-590 pt, 2 rows of 8); the bubble/avatar/back positions come from the current layouts. The autopilot log replaces every value with the measured control centre. kind: tap only (no long press, no drag). t = clip seconds of the app's first reaction (storyboard frames / 60). Skeptic: finger beats on app controls are at 0.42 / 3.42 / 6.42 in script.json (touch-up = these t); the Android runner logs taps.json at the actual touch time, so its own output may read 0.08 s earlier than these estimates.",
+  "_estimates": true,
+  "_android_note": "Same t; x/y in dp are the same numbers (402x874 dp at 3 px/dp) except the back button (action bar under a 24 dp status bar: ~(28, 52)) and the profile card, which may sit a few dp higher on ProfileActivity.",
+  "screen_width_pt": 402,
+  "taps": [
+    {
+      "t": 0.5,
+      "x": 200,
+      "y": 300,
+      "kind": "tap",
+      "note": "Sarah's bubble (4th message; bubble ~x 62-370, y 200-420 before the zoom); estimate"
+    },
+    {
+      "t": 0.97,
+      "x": 246,
+      "y": 450,
+      "kind": "tap",
+      "note": "names card row 1 col 5 (violet)"
+    },
+    {
+      "t": 1.37,
+      "x": 116,
+      "y": 500,
+      "kind": "tap",
+      "note": "row 2 col 2 (green two-tone)"
+    },
+    {
+      "t": 1.73,
+      "x": 202,
+      "y": 500,
+      "kind": "tap",
+      "note": "row 2 col 4 (red two-tone)"
+    },
+    {
+      "t": 2.03,
+      "x": 289,
+      "y": 500,
+      "kind": "tap",
+      "note": "row 2 col 6 (cyan two-tone)"
+    },
+    {
+      "t": 2.47,
+      "x": 73,
+      "y": 549,
+      "kind": "tap",
+      "note": "row 3 col 1 (three-tone blue/red)"
+    },
+    {
+      "t": 2.83,
+      "x": 246,
+      "y": 549,
+      "kind": "tap",
+      "note": "row 3 col 5 (three-tone orange/violet)"
+    },
+    {
+      "t": 3.5,
+      "x": 36,
+      "y": 380,
+      "kind": "tap",
+      "note": "Sarah's avatar beside the zoomed bubble (bubble ~x 65-364, y 120-396 pt in the studio); estimate"
+    },
+    {
+      "t": 4.0,
+      "x": 103,
+      "y": 514,
+      "kind": "tap",
+      "note": "profile card row 1 col 2 (green)"
+    },
+    {
+      "t": 4.42,
+      "x": 142,
+      "y": 514,
+      "kind": "tap",
+      "note": "row 1 col 3 (orange)"
+    },
+    {
+      "t": 4.83,
+      "x": 181,
+      "y": 514,
+      "kind": "tap",
+      "note": "row 1 col 4 (red)"
+    },
+    {
+      "t": 5.25,
+      "x": 220,
+      "y": 565,
+      "kind": "tap",
+      "note": "row 2 col 5 (violet two-tone)"
+    },
+    {
+      "t": 5.67,
+      "x": 259,
+      "y": 565,
+      "kind": "tap",
+      "note": "row 2 col 6 (cyan two-tone)"
+    },
+    {
+      "t": 6.07,
+      "x": 298,
+      "y": 565,
+      "kind": "tap",
+      "note": "row 2 col 7 (pink two-tone)"
+    },
+    {
+      "t": 6.5,
+      "x": 30,
+      "y": 62,
+      "kind": "tap",
+      "note": "profile back control (Android nav.back) (iOS glass round chevron top-left under the 54 pt status bar area); Android ~(28, 52)"
+    }
+  ]
+}

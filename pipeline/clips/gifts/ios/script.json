@@ -1,0 +1,133 @@
+{
+  "feature": "gifts",
+  "region": "top",
+  "duration": 19.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "myProfile"
+  },
+  "lead": 0.15,
+  "tail": 0.5,
+  "warmup": false,
+  "windowHeight": 603,
+  "_options": "Each launch reseeds the collection. The Received Gift page leads into the scrollable Upgrade Gift details and reveal.",
+  "beats": [
+    {
+      "t": 0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.23,
+      "action": "scroll",
+      "target": "profile",
+      "by": 255,
+      "duration": 1.42,
+      "easing": "easeInOut",
+      "note": "the header collapses, the Gifts grid and Send Gifts to Friends"
+    },
+    {
+      "t": 1.88,
+      "action": "tap",
+      "target": "profile.gift:Neko Helmet",
+      "note": "Open the wrapped gift."
+    },
+    {
+      "t": 2.8,
+      "action": "tap",
+      "target": "sheet.button:Upgrade for Free",
+      "note": "the Upgrade Gift page"
+    },
+    {
+      "t": 4.04,
+      "action": "tap",
+      "target": "sheet.button:Confirm",
+      "note": "the reveal: backdrop, symbol, model"
+    },
+    {
+      "t": 8.12,
+      "action": "tap",
+      "target": "sheet.button:OK",
+      "note": "Close the completed gift with its native downward sheet transition."
+    },
+    {
+      "t": 8.78,
+      "action": "command",
+      "name": "openAppearance"
+    },
+    {
+      "t": 9.32,
+      "action": "scroll",
+      "by": 330,
+      "duration": 0.57,
+      "easing": "easeInOut",
+      "note": "USE A GIFT into view (the window is the 2:3 crop)"
+    },
+    {
+      "t": 10.18,
+      "action": "tap",
+      "target": "any.item:Durov",
+      "note": "the cap: status and backdrop preview"
+    },
+    {
+      "t": 11.16,
+      "action": "tap",
+      "target": "any.item:Plush Pepe",
+      "note": "Pepe worn"
+    },
+    {
+      "t": 12.5,
+      "action": "command",
+      "name": "openPeerGifts",
+      "params": {
+        "peer": "Jennifer Brown"
+      }
+    },
+    {
+      "t": 14.94,
+      "action": "command",
+      "name": "openResale"
+    },
+    {
+      "t": 15.79,
+      "action": "scroll",
+      "by": 392,
+      "duration": 1.92,
+      "easing": "easeInOut"
+    },
+    {
+      "t": 18.07,
+      "action": "command",
+      "name": "resetStartScroll",
+      "hidden": true
+    },
+    {
+      "t": 18.19,
+      "action": "command",
+      "name": "popToStart",
+      "params": {
+        "animated": true
+      }
+    },
+    {
+      "t": 18.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 19.5,
+      "action": "end"
+    }
+  ],
+  "stillBackground": true,
+  "maxFrameRate": 60
+}

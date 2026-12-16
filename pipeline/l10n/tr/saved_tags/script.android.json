@@ -1,0 +1,104 @@
+{
+  "feature": "saved_tags",
+  "region": "top",
+  "duration": 10.017,
+  "theme": "light",
+  "language": "tr",
+  "start": {
+    "screen": "chatList"
+  },
+  "usefulHeight": 660,
+  "menuBottomDp": 603,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "_options": "Android take of the old 10.017 s timeline (plan §3.1, script.json). usefulHeight 660: the composer sits just under the 603 dp crop, the newest message touches the crop's bottom. The warm-up opens the menu and closes it instead of tagging (the ✅ tap is skipped there, a warmupOnly closePopups runs instead), so the take starts with ✅ 7 and an untagged Anniversary message. The pop is a command (no back press: the search mode would close first).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "hidden": true,
+      "note": "positioned; frames 0-60 still"
+    },
+    {
+      "t": 1.017,
+      "action": "tap",
+      "target": "chatList.row:Kayıtlı Mesajlar",
+      "note": "f61: push into Saved Messages"
+    },
+    {
+      "t": 1.967,
+      "action": "tap",
+      "target": "chat.message[0]",
+      "note": "the Anniversary message: on Android a tap opens the context menu (a long press selects the message), the menu at f120"
+    },
+    {
+      "t": 3.517,
+      "action": "tap",
+      "target": "reactions.item:✅",
+      "warmup": false,
+      "note": "f211: ✅ flies to the bubble (the 5th-6th item: the picker is sorted by count, decision 1)"
+    },
+    {
+      "t": 3.517,
+      "action": "command",
+      "name": "closeMenu",
+      "warmupOnly": true,
+      "hidden": true,
+      "note": "warm-up only: the menu closed without tagging"
+    },
+    {
+      "t": 4.517,
+      "action": "tap",
+      "target": "nav.button:@Search",
+      "note": "f271: the tag-search icon -> search mode with the chip strip"
+    },
+    {
+      "t": 4.983,
+      "action": "scroll",
+      "target": "searchTags",
+      "params": {
+        "toItem": "searchTags.item:⏰",
+        "duration": 0.95,
+        "easing": "easeOut"
+      },
+      "note": "f301-358: the strip scrolls (no finger) until ⏰ is at its left edge"
+    },
+    {
+      "t": 6.517,
+      "action": "tap",
+      "target": "searchTags.item:✈️",
+      "note": "f391: Travel -> the Rwanda post"
+    },
+    {
+      "t": 8.017,
+      "action": "tap",
+      "target": "searchTags.item:🛍️",
+      "note": "f481: 🛍️ -> Tent list, the Wife message, Grocery list (the strip auto-scrolls 50 dp, decision 12)"
+    },
+    {
+      "t": 9.433,
+      "action": "command",
+      "name": "pop",
+      "hidden": true,
+      "note": "f566: back to the chat list (decision 9: settled by f596)"
+    },
+    {
+      "t": 10.017,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 10.517,
+      "action": "end"
+    }
+  ]
+}

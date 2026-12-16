@@ -1,0 +1,239 @@
+{
+  "appLanguage": "it",
+  "clock": {
+    "date": "2026-11-04",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "loopStickers": true,
+  "hideFolderTabCounters": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "dialogOrder": [
+    "Saved Messages",
+    "Alicia Torreaux",
+    "Utente Premium",
+    "Digital Nomads",
+    "Alexis Cantrell",
+    "Max Callan"
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Ci vediamo ancora per un caffè a mezzogiorno?",
+          "time": "10:30 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Utente",
+      "lastName": "Premium",
+      "username": "premiumuser",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Guarda il mio nome, oggi ho una nuova stella brillante!"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Brilla accanto al mio nome in ogni chat!"
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "Wow, brilla anche nella mia lista chat..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Fantastico!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "Ma prima, è ora di una lunga pausa pranzo"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Chi ha portato il caricatore extra ieri?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Chi ci sta per un’escursione al tramonto questo weekend?",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "title": "Lavoro",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Gruppi",
+      "groups": true
+    },
+    {
+      "title": "Canali",
+      "channels": true
+    },
+    {
+      "title": "Bot",
+      "bots": true
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ],
+  "themePattern": "assets/pattern.svg",
+  "languageFile": "lang.xml"
+}

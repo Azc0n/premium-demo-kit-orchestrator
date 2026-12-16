@@ -1,0 +1,195 @@
+{
+  "feature": "peer_colors",
+  "region": "top",
+  "duration": 7.0,
+  "theme": "light",
+  "language": "ar",
+  "start": {
+    "screen": "chat",
+    "peer": "Dragon Tales"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "_options": "iOS take of the 420-frame timeline (plan §3): the colour studio is the demo overlay (decision: overlay); Sarah's own message is quoted, so name, quote, link preview and pattern follow her colour (decision B); the hidden reset under the profile returns the chat to its start state.",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "chat.message:تصفّح هذا الموقع",
+      "touch": false,
+      "note": "the ring; the studio is the command (a real tap would open the link or the quote)"
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "studioIn",
+      "params": {
+        "peer": "Sarah Fox",
+        "message": "Check this site",
+        "cardBottom": 589,
+        "profileCardBottom": 586,
+        "zoom": 1.12,
+        "zoomCenterY": 230,
+        "namePatterns": [
+          "pattern-pumpkin",
+          "pattern-croc",
+          "pattern-heart",
+          "pattern-coffee",
+          "pattern-ghost",
+          "pattern-cat"
+        ],
+        "profilePatterns": [
+          "profile-palette",
+          "profile-cap",
+          "profile-star",
+          "profile-bat",
+          "profile-koala",
+          "profile-balloon"
+        ]
+      },
+      "hidden": true,
+      "_stage2": "DECISIONS 58: profileCardBottom 589 -> 603 — with Sarah's phone row gone the username and bio sit above the card; at 589 the card's top cut the bio line and a strip of the media grid showed under it (take pc_ios_s2_1)"
+    },
+    {
+      "t": 1.03,
+      "action": "tap",
+      "target": "studio.name:r1c3",
+      "note": "violet, 🎃"
+    },
+    {
+      "t": 1.37,
+      "action": "tap",
+      "target": "studio.name:r2c4",
+      "note": "green two-tone, 🐸"
+    },
+    {
+      "t": 1.73,
+      "action": "tap",
+      "target": "studio.name:r2c1",
+      "note": "red two-tone, ❤️"
+    },
+    {
+      "t": 2.03,
+      "action": "tap",
+      "target": "studio.name:r2c5",
+      "note": "cyan two-tone, ☕️"
+    },
+    {
+      "t": 2.47,
+      "action": "tap",
+      "target": "studio.name:r3c1",
+      "note": "blue/red three-tone, 👻"
+    },
+    {
+      "t": 2.83,
+      "action": "tap",
+      "target": "studio.name:r3c6",
+      "note": "violet/orange three-tone, 🐈‍⬛"
+    },
+    {
+      "t": 3.42,
+      "action": "tap",
+      "target": "studio.avatar",
+      "note": "Sarah's profile with the profile-colour card"
+    },
+    {
+      "t": 4.0,
+      "action": "tap",
+      "target": "studio.profile:r1c2",
+      "note": "green, 🎨"
+    },
+    {
+      "t": 4.42,
+      "action": "tap",
+      "target": "studio.profile:r1c3",
+      "note": "orange, 🎓"
+    },
+    {
+      "t": 4.83,
+      "action": "tap",
+      "target": "studio.profile:r1c4",
+      "note": "red, ⭐️"
+    },
+    {
+      "t": 5.25,
+      "action": "tap",
+      "target": "studio.profile:r2c5",
+      "note": "violet two-tone, 🦇"
+    },
+    {
+      "t": 5.67,
+      "action": "tap",
+      "target": "studio.profile:r2c6",
+      "note": "cyan two-tone, 🐨"
+    },
+    {
+      "t": 6.07,
+      "action": "tap",
+      "target": "studio.profile:r2c7",
+      "note": "pink two-tone, 🎈"
+    },
+    {
+      "t": 6.42,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "Sarah Fox",
+        "nameColor": 1,
+        "backgroundEmoji": "pattern-boar"
+      },
+      "hidden": true,
+      "note": "the name colour back, under the profile"
+    },
+    {
+      "t": 6.52,
+      "action": "tap",
+      "target": "nav.back",
+      "note": "V5.1: pop cleanly while profile color card remains intact during slide-out"
+    },
+    {
+      "t": 6.88,
+      "action": "command",
+      "name": "studioOut",
+      "hidden": true
+    },
+    {
+      "t": 6.92,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "Sarah Fox",
+        "profileColor": 5,
+        "profileBackgroundEmoji": "profile-whale"
+      },
+      "hidden": true,
+      "note": "the profile colour back, after the pop"
+    },
+    {
+      "t": 6.97,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.5,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

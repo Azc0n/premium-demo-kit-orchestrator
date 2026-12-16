@@ -1,0 +1,5 @@
+{
+  "src": "four/ios/message_privacy/assembly.mkv",
+  "taps": "four/ios/message_privacy/final_taps.json",
+  "tool": "@PROJECT@/pipeline/tools/finish_clip.py"
+}

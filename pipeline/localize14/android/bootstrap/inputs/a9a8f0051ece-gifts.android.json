@@ -1,0 +1,1997 @@
+{
+  "_comment": "Native Android gifts. The same Snoop Dogg, Pepe and Indigo collections as the iOS reference take.",
+  "backdrops": [
+    {
+      "id": 0,
+      "name": "Black",
+      "center": "#363738",
+      "edge": "#0e0f0f",
+      "pattern": "#6c6868",
+      "text": "#8c8f91"
+    },
+    {
+      "id": 1,
+      "name": "Onyx Black",
+      "center": "#4d5254",
+      "edge": "#313638",
+      "pattern": "#000000",
+      "text": "#a9abad"
+    },
+    {
+      "id": 2,
+      "name": "Gunmetal",
+      "center": "#4c5d63",
+      "edge": "#2f3b42",
+      "pattern": "#04080a",
+      "text": "#b6c5cc"
+    },
+    {
+      "id": 3,
+      "name": "Midnight Blue",
+      "center": "#5c6985",
+      "edge": "#354057",
+      "pattern": "#030a18",
+      "text": "#bfcce0"
+    },
+    {
+      "id": 4,
+      "name": "Steel Grey",
+      "center": "#97a2ac",
+      "edge": "#63727c",
+      "pattern": "#334552",
+      "text": "#dfe4e8"
+    },
+    {
+      "id": 5,
+      "name": "Roman Silver",
+      "center": "#a3a8b5",
+      "edge": "#7c808a",
+      "pattern": "#3f4550",
+      "text": "#dadfe2"
+    },
+    {
+      "id": 6,
+      "name": "Raspberry",
+      "center": "#e07b85",
+      "edge": "#b65980",
+      "pattern": "#890638",
+      "text": "#ffd6e6"
+    },
+    {
+      "id": 7,
+      "name": "Carmine",
+      "center": "#e0574a",
+      "edge": "#a8383b",
+      "pattern": "#4f0100",
+      "text": "#ffb7ad"
+    },
+    {
+      "id": 8,
+      "name": "Fire Engine",
+      "center": "#f05f4f",
+      "edge": "#c43949",
+      "pattern": "#690009",
+      "text": "#ffb7a6"
+    },
+    {
+      "id": 9,
+      "name": "Burnt Sienna",
+      "center": "#d66f3c",
+      "edge": "#b54b2d",
+      "pattern": "#6b0902",
+      "text": "#ffccb0"
+    },
+    {
+      "id": 10,
+      "name": "Tomato",
+      "center": "#e6793e",
+      "edge": "#d44e3f",
+      "pattern": "#800b00",
+      "text": "#ffccbd"
+    },
+    {
+      "id": 11,
+      "name": "Copper",
+      "center": "#d08656",
+      "edge": "#9d6531",
+      "pattern": "#602901",
+      "text": "#f4d8be"
+    },
+    {
+      "id": 12,
+      "name": "Persimmon",
+      "center": "#e7a75a",
+      "edge": "#c5675f",
+      "pattern": "#ad0e00",
+      "text": "#ffe4d7"
+    },
+    {
+      "id": 13,
+      "name": "Orange",
+      "center": "#d19a3a",
+      "edge": "#c06f47",
+      "pattern": "#9d3907",
+      "text": "#ffe1c3"
+    },
+    {
+      "id": 14,
+      "name": "Caramel",
+      "center": "#d09932",
+      "edge": "#b77431",
+      "pattern": "#7d3600",
+      "text": "#ffd9b3"
+    },
+    {
+      "id": 15,
+      "name": "Mustard",
+      "center": "#d4980d",
+      "edge": "#c47712",
+      "pattern": "#7a2500",
+      "text": "#ffde9c"
+    },
+    {
+      "id": 16,
+      "name": "Old Gold",
+      "center": "#b58d38",
+      "edge": "#946925",
+      "pattern": "#4f3302",
+      "text": "#ffdd8c"
+    },
+    {
+      "id": 17,
+      "name": "Satin Gold",
+      "center": "#bf9b47",
+      "edge": "#8d7739",
+      "pattern": "#5d3b00",
+      "text": "#fee4a9"
+    },
+    {
+      "id": 18,
+      "name": "Amber",
+      "center": "#dab345",
+      "edge": "#b1802a",
+      "pattern": "#7a3100",
+      "text": "#ffedc7"
+    },
+    {
+      "id": 19,
+      "name": "Pure Gold",
+      "center": "#ccab41",
+      "edge": "#987b32",
+      "pattern": "#703c00",
+      "text": "#ffe5ab"
+    },
+    {
+      "id": 20,
+      "name": "Lemongrass",
+      "center": "#aeb85a",
+      "edge": "#559345",
+      "pattern": "#466a07",
+      "text": "#d8f2c2"
+    },
+    {
+      "id": 21,
+      "name": "Malachite",
+      "center": "#95b457",
+      "edge": "#3d9755",
+      "pattern": "#046b06",
+      "text": "#c2efbe"
+    },
+    {
+      "id": 22,
+      "name": "Shamrock Green",
+      "center": "#8ab163",
+      "edge": "#559345",
+      "pattern": "#126b00",
+      "text": "#d5fbc8"
+    },
+    {
+      "id": 23,
+      "name": "Mint Green",
+      "center": "#7ecb82",
+      "edge": "#459e5a",
+      "pattern": "#026b22",
+      "text": "#bdffcc"
+    },
+    {
+      "id": 24,
+      "name": "Emerald",
+      "center": "#78c585",
+      "edge": "#42a171",
+      "pattern": "#006532",
+      "text": "#b9f9d9"
+    },
+    {
+      "id": 25,
+      "name": "Pacific Green",
+      "center": "#6fc793",
+      "edge": "#3b9c84",
+      "pattern": "#006149",
+      "text": "#c6fff0"
+    },
+    {
+      "id": 26,
+      "name": "Jade Green",
+      "center": "#55c49c",
+      "edge": "#3b9977",
+      "pattern": "#044931",
+      "text": "#befee7"
+    },
+    {
+      "id": 27,
+      "name": "Deep Cyan",
+      "center": "#31b5aa",
+      "edge": "#189599",
+      "pattern": "#004f4f",
+      "text": "#d1fffd"
+    },
+    {
+      "id": 28,
+      "name": "Celtic Blue",
+      "center": "#45b8ed",
+      "edge": "#3886d9",
+      "pattern": "#003e85",
+      "text": "#c2e7ff"
+    },
+    {
+      "id": 29,
+      "name": "Cobalt Blue",
+      "center": "#6088cf",
+      "edge": "#5162b8",
+      "pattern": "#13247c",
+      "text": "#c2d3f5"
+    },
+    {
+      "id": 30,
+      "name": "Neon Blue",
+      "center": "#7596f9",
+      "edge": "#6862e4",
+      "pattern": "#2828bc",
+      "text": "#cfddff"
+    },
+    {
+      "id": 31,
+      "name": "Cyberpunk",
+      "center": "#858ff3",
+      "edge": "#865fd3",
+      "pattern": "#4318a6",
+      "text": "#e0d9ff"
+    },
+    {
+      "id": 32,
+      "name": "Electric Indigo",
+      "center": "#a980f3",
+      "edge": "#5b62d8",
+      "pattern": "#3722ab",
+      "text": "#d8d8ff"
+    },
+    {
+      "id": 33,
+      "name": "Lavender",
+      "center": "#b789e4",
+      "edge": "#8a5abc",
+      "pattern": "#5b10ab",
+      "text": "#e8d1ff"
+    },
+    {
+      "id": 34,
+      "name": "Grape",
+      "center": "#9d74c1",
+      "edge": "#794da0",
+      "pattern": "#3e0a6b",
+      "text": "#e0bdfe"
+    },
+    {
+      "id": 35,
+      "name": "French Violet",
+      "center": "#c260e6",
+      "edge": "#914ed9",
+      "pattern": "#4a018a",
+      "text": "#ebc7ff"
+    },
+    {
+      "id": 36,
+      "name": "Purple",
+      "center": "#ae6cae",
+      "edge": "#844784",
+      "pattern": "#470c47",
+      "text": "#f3cbf3"
+    },
+    {
+      "id": 37,
+      "name": "Electric Purple",
+      "center": "#ca70c6",
+      "edge": "#9662d4",
+      "pattern": "#620fb4",
+      "text": "#ebceff"
+    },
+    {
+      "id": 38,
+      "name": "Fandango",
+      "center": "#e28ab6",
+      "edge": "#a4588b",
+      "pattern": "#8e054e",
+      "text": "#ffc7eb"
+    },
+    {
+      "id": 39,
+      "name": "Mexican Pink",
+      "center": "#e36692",
+      "edge": "#c9497c",
+      "pattern": "#750230",
+      "text": "#ffd6e6"
+    },
+    {
+      "id": 40,
+      "name": "Burgundy",
+      "center": "#a35e66",
+      "edge": "#6d414a",
+      "pattern": "#340307",
+      "text": "#e7bcc0"
+    },
+    {
+      "id": 41,
+      "name": "Rosewood",
+      "center": "#b77a77",
+      "edge": "#814c52",
+      "pattern": "#551c22",
+      "text": "#edcacd"
+    },
+    {
+      "id": 42,
+      "name": "Chestnut",
+      "center": "#be6f54",
+      "edge": "#994838",
+      "pattern": "#601508",
+      "text": "#fec6b9"
+    },
+    {
+      "id": 43,
+      "name": "Coral Red",
+      "center": "#da896b",
+      "edge": "#c4654f",
+      "pattern": "#891200",
+      "text": "#ffd9d2"
+    },
+    {
+      "id": 44,
+      "name": "Strawberry",
+      "center": "#dd8e6f",
+      "edge": "#b75a60",
+      "pattern": "#a90c0c",
+      "text": "#ffd3d3"
+    },
+    {
+      "id": 45,
+      "name": "Mystic Pearl",
+      "center": "#d08b6d",
+      "edge": "#b05770",
+      "pattern": "#9b0526",
+      "text": "#fedde0"
+    },
+    {
+      "id": 46,
+      "name": "Carrot Juice",
+      "center": "#db9867",
+      "edge": "#c76f4f",
+      "pattern": "#8e2100",
+      "text": "#ffd7ca"
+    },
+    {
+      "id": 47,
+      "name": "Light Olive",
+      "center": "#c2af64",
+      "edge": "#887e45",
+      "pattern": "#594c04",
+      "text": "#f5ebbc"
+    },
+    {
+      "id": 48,
+      "name": "Khaki Green",
+      "center": "#adb070",
+      "edge": "#6b7d54",
+      "pattern": "#39501b",
+      "text": "#d3e6bb"
+    },
+    {
+      "id": 49,
+      "name": "Camo Green",
+      "center": "#75944d",
+      "edge": "#547341",
+      "pattern": "#163701",
+      "text": "#cfe8b9"
+    },
+    {
+      "id": 50,
+      "name": "Pistachio",
+      "center": "#97b07c",
+      "edge": "#5c814c",
+      "pattern": "#28471b",
+      "text": "#d9f2c9"
+    },
+    {
+      "id": 51,
+      "name": "Hunter Green",
+      "center": "#8fae78",
+      "edge": "#4b825b",
+      "pattern": "#1c491f",
+      "text": "#d8f5de"
+    },
+    {
+      "id": 52,
+      "name": "Pine Green",
+      "center": "#6ba97c",
+      "edge": "#3e7970",
+      "pattern": "#0b4833",
+      "text": "#d8f5e5"
+    },
+    {
+      "id": 53,
+      "name": "Gunship Green",
+      "center": "#558a65",
+      "edge": "#3d6657",
+      "pattern": "#07261d",
+      "text": "#b5e0d4"
+    },
+    {
+      "id": 54,
+      "name": "Tactical Pine",
+      "center": "#44826b",
+      "edge": "#2f6369",
+      "pattern": "#002624",
+      "text": "#b7e6d3"
+    },
+    {
+      "id": 55,
+      "name": "Aquamarine",
+      "center": "#60b195",
+      "edge": "#46abb4",
+      "pattern": "#035f67",
+      "text": "#c7fdfe"
+    },
+    {
+      "id": 56,
+      "name": "Pacific Cyan",
+      "center": "#5abea6",
+      "edge": "#3d95ba",
+      "pattern": "#02648d",
+      "text": "#b6efff"
+    },
+    {
+      "id": 57,
+      "name": "Turquoise",
+      "center": "#5ec0b8",
+      "edge": "#3d928e",
+      "pattern": "#11534c",
+      "text": "#bdf8f2"
+    },
+    {
+      "id": 58,
+      "name": "Moonstone",
+      "center": "#7eb1b4",
+      "edge": "#588390",
+      "pattern": "#164552",
+      "text": "#daf5fd"
+    },
+    {
+      "id": 59,
+      "name": "Sky Blue",
+      "center": "#58b4c8",
+      "edge": "#538bc2",
+      "pattern": "#07609b",
+      "text": "#cde8fd"
+    },
+    {
+      "id": 60,
+      "name": "Azure Blue",
+      "center": "#5db1cb",
+      "edge": "#448bab",
+      "pattern": "#025074",
+      "text": "#b5ecff"
+    },
+    {
+      "id": 61,
+      "name": "Sapphire",
+      "center": "#58a3c8",
+      "edge": "#5379c2",
+      "pattern": "#0d45b6",
+      "text": "#c1deff"
+    },
+    {
+      "id": 62,
+      "name": "Silver Blue",
+      "center": "#80a4b8",
+      "edge": "#607c91",
+      "pattern": "#15374b",
+      "text": "#c9e4f4"
+    },
+    {
+      "id": 63,
+      "name": "Indigo Dye",
+      "center": "#537991",
+      "edge": "#416479",
+      "pattern": "#031b29",
+      "text": "#c2dcee"
+    },
+    {
+      "id": 64,
+      "name": "French Blue",
+      "center": "#5c9bc4",
+      "edge": "#37739a",
+      "pattern": "#073b5c",
+      "text": "#c1e3f9"
+    },
+    {
+      "id": 65,
+      "name": "Navy Blue",
+      "center": "#6c9edd",
+      "edge": "#5c6ec9",
+      "pattern": "#1239a2",
+      "text": "#d3e1ff"
+    },
+    {
+      "id": 66,
+      "name": "English Violet",
+      "center": "#b186bb",
+      "edge": "#875a91",
+      "pattern": "#54225f",
+      "text": "#e6c7ed"
+    },
+    {
+      "id": 67,
+      "name": "Dark Lilac",
+      "center": "#b17da5",
+      "edge": "#8c577a",
+      "pattern": "#652852",
+      "text": "#f0c4e2"
+    },
+    {
+      "id": 68,
+      "name": "Seal Brown",
+      "center": "#664d45",
+      "edge": "#47362e",
+      "pattern": "#0a0605",
+      "text": "#d4bcb5"
+    },
+    {
+      "id": 69,
+      "name": "Chocolate",
+      "center": "#a46e58",
+      "edge": "#74443b",
+      "pattern": "#3e0a02",
+      "text": "#e4b6ac"
+    },
+    {
+      "id": 70,
+      "name": "Cappuccino",
+      "center": "#b1907e",
+      "edge": "#7c6356",
+      "pattern": "#4a3226",
+      "text": "#ebd4c8"
+    },
+    {
+      "id": 71,
+      "name": "Desert Sand",
+      "center": "#b39f82",
+      "edge": "#7e735b",
+      "pattern": "#504429",
+      "text": "#f2e5cd"
+    },
+    {
+      "id": 72,
+      "name": "Dark Green",
+      "center": "#516341",
+      "edge": "#2b452f",
+      "pattern": "#000501",
+      "text": "#bfd1a9"
+    },
+    {
+      "id": 73,
+      "name": "Ranger Green",
+      "center": "#5f7849",
+      "edge": "#3c4f3b",
+      "pattern": "#102209",
+      "text": "#b7c4b5"
+    },
+    {
+      "id": 74,
+      "name": "Marine Blue",
+      "center": "#4e689c",
+      "edge": "#3b4b7a",
+      "pattern": "#010821",
+      "text": "#bbcbf2"
+    },
+    {
+      "id": 75,
+      "name": "Ivory White",
+      "center": "#bab6b1",
+      "edge": "#a19d97",
+      "pattern": "#665f52",
+      "text": "#f5f4f2"
+    },
+    {
+      "id": 76,
+      "name": "Platinum",
+      "center": "#b2aea7",
+      "edge": "#88847e",
+      "pattern": "#3d382d",
+      "text": "#e9e7e2"
+    },
+    {
+      "id": 77,
+      "name": "Battleship Grey",
+      "center": "#8c8c85",
+      "edge": "#6c6c66",
+      "pattern": "#2b2a20",
+      "text": "#cfcec4"
+    },
+    {
+      "id": 78,
+      "name": "Rifle Green",
+      "center": "#64695c",
+      "edge": "#4b5241",
+      "pattern": "#0f120b",
+      "text": "#c3c7bd"
+    },
+    {
+      "id": 79,
+      "name": "Feldgrau",
+      "center": "#899288",
+      "edge": "#5e6b63",
+      "pattern": "#1c261f",
+      "text": "#dee9e1"
+    }
+  ],
+  "statusGift": "WinterHat-29",
+  "gifts": [
+    {
+      "title": "Ruby Hat",
+      "number": 29,
+      "slug": "WinterHat-29",
+      "issued": 3100,
+      "total": 5000,
+      "model": {
+        "file": "assets/tgs/pap-021.tgs",
+        "name": "Ruby"
+      },
+      "pattern": {
+        "name": "Crowns",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 65,
+        "name": "Navy Blue",
+        "center": "#6c7991",
+        "edge": "#485778",
+        "pattern": "#13254A",
+        "text": "#d3e1ff"
+      }
+    },
+    {
+      "title": "Plush Pepe",
+      "number": 831,
+      "slug": "PlushPepe-831",
+      "issued": 2800,
+      "total": 3000,
+      "model": {
+        "name": "Black",
+        "file": "assets/collect/PlushPepe-831-model.tgs"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "assets/collect/PlushPepe-831-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 37,
+        "name": "Electric Purple",
+        "center": "#ca70c6",
+        "edge": "#9662d4",
+        "pattern": "#620fb4",
+        "text": "#ebceff"
+      }
+    },
+    {
+      "title": "Durov's Cap",
+      "number": 1704,
+      "slug": "DurovsCap-1704",
+      "issued": 4710,
+      "total": 5000,
+      "model": {
+        "name": "Seabreeze",
+        "file": "assets/collect/DurovsCap-1704-model.tgs"
+      },
+      "pattern": {
+        "name": "Leaves",
+        "file": "assets/collect/DurovsCap-1704-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 22,
+        "name": "Shamrock Green",
+        "center": "#8ab163",
+        "edge": "#559345",
+        "pattern": "#126b00",
+        "text": "#d5fbc8"
+      }
+    },
+    {
+      "title": "Spartan Helmet",
+      "number": 77,
+      "slug": "SpartanHelmet-77",
+      "issued": 4800,
+      "total": 5000,
+      "model": {
+        "name": "Gold",
+        "file": "assets/collect/gifts-heroic-helmet.tgs"
+      },
+      "pattern": {
+        "name": "Spears",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 5,
+        "name": "Roman Silver",
+        "center": "#a3a8b5",
+        "edge": "#7c808a",
+        "pattern": "#3f4550",
+        "text": "#dadfe2"
+      }
+    },
+    {
+      "title": "Swag Bag",
+      "number": 412,
+      "slug": "SwagBag-412",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/SwagBag-3893.tgs"
+      },
+      "pattern": {
+        "name": "Graffiti",
+        "file": "assets/collect/JollyChimp-68652-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Coral Red",
+        "center": "#da896b",
+        "edge": "#c4654f",
+        "pattern": "#891200",
+        "text": "#ffd9d2"
+      }
+    },
+    {
+      "title": "Westside Sign",
+      "number": 915,
+      "slug": "WestsideSign-915",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Gold",
+        "file": "assets/collect/WestsideSign-3650.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 59,
+        "name": "Sky Blue",
+        "center": "#58b4c8",
+        "edge": "#538bc2",
+        "pattern": "#07609b",
+        "text": "#cde8fd"
+      }
+    },
+    {
+      "title": "Snoop Dogg",
+      "number": 731,
+      "slug": "SnoopDogg-731",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/SnoopDogg-3731.tgs"
+      },
+      "pattern": {
+        "name": "Berries",
+        "file": "assets/collect/AlgorithmCup-163-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 52,
+        "name": "Pine Green",
+        "center": "#6ba97c",
+        "edge": "#3e7970",
+        "pattern": "#0b4833",
+        "text": "#d8f5e5"
+      }
+    },
+    {
+      "title": "Low Rider",
+      "number": 185,
+      "slug": "LowRider-185",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Cadillac",
+        "file": "assets/collect/LowRider-3891.tgs"
+      },
+      "pattern": {
+        "name": "Leaves",
+        "file": "assets/collect/DurovsCap-1704-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 36,
+        "name": "Purple",
+        "center": "#ae6cae",
+        "edge": "#844784",
+        "pattern": "#470c47",
+        "text": "#f3cbf3"
+      }
+    },
+    {
+      "title": "Star Notepad",
+      "number": 490,
+      "slug": "StarNotepad-490",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Brown",
+        "file": "assets/collect/StarNotepad-3734.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 59,
+        "name": "Sky Blue",
+        "center": "#58b4c8",
+        "edge": "#538bc2",
+        "pattern": "#07609b",
+        "text": "#cde8fd"
+      }
+    },
+    {
+      "title": "Snoop Cigar",
+      "number": 775,
+      "slug": "SnoopCigar-775",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/SnoopCigar-3654.tgs"
+      },
+      "pattern": {
+        "name": "Smoke",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 39,
+        "name": "Mexican Pink",
+        "center": "#e36692",
+        "edge": "#c9497c",
+        "pattern": "#750230",
+        "text": "#ffd6e6"
+      }
+    },
+    {
+      "title": "Swiss Watch",
+      "number": 87,
+      "slug": "SwissWatch-87",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Gold",
+        "file": "assets/collect/SwissWatch-3646.tgs"
+      },
+      "pattern": {
+        "name": "Gears",
+        "file": "assets/collect/JollyChimp-68652-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 5,
+        "name": "Roman Silver",
+        "center": "#a3a8b5",
+        "edge": "#7c808a",
+        "pattern": "#3f4550",
+        "text": "#dadfe2"
+      }
+    }
+  ],
+  "plainGifts": [
+    {
+      "title": "Papakha",
+      "file": "assets/tgs/wrapped.tgs",
+      "stars": 1500
+    },
+    {
+      "title": "Hero",
+      "file": "assets/tgs/top_hat.tgs",
+      "stars": 250
+    },
+    {
+      "title": "Dog in Cap",
+      "file": "assets/tgs/dog.tgs",
+      "stars": 300
+    }
+  ],
+  "pinnedGiftCount": 4,
+  "upgradablePlain": "Papakha",
+  "giftsTabFirst": true,
+  "upgradeResult": {
+    "title": "Papakha",
+    "number": 2893,
+    "slug": "Papakha-2893",
+    "issued": 14500,
+    "total": 15000,
+    "model": {
+      "file": "assets/tgs/pap-004.tgs",
+      "name": "Highland King"
+    },
+    "pattern": {
+      "name": "Clover",
+      "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+    },
+    "backdrop": {
+      "id": 62,
+      "name": "Silver Blue",
+      "center": "#80a4b8",
+      "edge": "#607c91",
+      "pattern": "#15374b",
+      "text": "#c9e4f4"
+    }
+  },
+  "resale": {
+    "title": "Papakha",
+    "items": [
+      {
+        "slug": "Papakha-3164",
+        "title": "Papakha",
+        "number": 3164,
+        "stars": 3638,
+        "model": {
+          "file": "assets/tgs/pap-002.tgs",
+          "name": "Midnight"
+        },
+        "backdrop": {
+          "id": 81,
+          "name": "Midnight",
+          "center": "#86a469",
+          "edge": "#5a733e",
+          "pattern": "#2b4f14",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Crowns",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-3669",
+        "title": "Papakha",
+        "number": 3669,
+        "stars": 3713,
+        "model": {
+          "file": "assets/tgs/pap-022.tgs",
+          "name": "Meadow"
+        },
+        "backdrop": {
+          "id": 82,
+          "name": "Candy",
+          "center": "#62cf99",
+          "edge": "#339e6c",
+          "pattern": "#126643",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Sparkles",
+          "file": "assets/tgs/PlushPepe-831-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-13951",
+        "title": "Papakha",
+        "number": 13951,
+        "stars": 3713,
+        "model": {
+          "file": "assets/tgs/pap-023.tgs",
+          "name": "Emerald"
+        },
+        "backdrop": {
+          "id": 83,
+          "name": "Lime",
+          "center": "#aa73cb",
+          "edge": "#76469c",
+          "pattern": "#3c086e",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Leaves",
+          "file": "assets/tgs/DurovsCap-1704-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-4604",
+        "title": "Papakha",
+        "number": 4604,
+        "stars": 3724,
+        "model": {
+          "file": "assets/tgs/pap-041.tgs",
+          "name": "Dagestan"
+        },
+        "backdrop": {
+          "id": 84,
+          "name": "Hot Rod",
+          "center": "#8b83ef",
+          "edge": "#5e56cf",
+          "pattern": "#3321a3",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Stars",
+          "file": "assets/tgs/ResistanceDog-4293-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-14126",
+        "title": "Papakha",
+        "number": 14126,
+        "stars": 3724,
+        "model": {
+          "file": "assets/tgs/pap-010.tgs",
+          "name": "Golden"
+        },
+        "backdrop": {
+          "id": 85,
+          "name": "Aurora",
+          "center": "#b37e70",
+          "edge": "#753e36",
+          "pattern": "#562419",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Berries",
+          "file": "assets/tgs/AlgorithmCup-163-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-5645",
+        "title": "Papakha",
+        "number": 5645,
+        "stars": 3937,
+        "model": {
+          "file": "assets/tgs/pap-003.tgs",
+          "name": "Champion"
+        },
+        "backdrop": {
+          "id": 86,
+          "name": "Lemon",
+          "center": "#ee7b42",
+          "edge": "#be5027",
+          "pattern": "#762308",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Gears",
+          "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-8402",
+        "title": "Papakha",
+        "number": 8402,
+        "stars": 3937,
+        "model": {
+          "file": "assets/tgs/pap-044.tgs",
+          "name": "Sherpa"
+        },
+        "backdrop": {
+          "id": 87,
+          "name": "Circuit",
+          "center": "#61d39f",
+          "edge": "#31977d",
+          "pattern": "#145f43",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Spears",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-12332",
+        "title": "Papakha",
+        "number": 12332,
+        "stars": 3937,
+        "model": {
+          "file": "assets/tgs/pap-021.tgs",
+          "name": "Ruby"
+        },
+        "backdrop": {
+          "id": 88,
+          "name": "Scarlet",
+          "center": "#4e7c62",
+          "edge": "#305947",
+          "pattern": "#1c3a30",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Graffiti",
+          "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-3587",
+        "title": "Papakha",
+        "number": 3587,
+        "stars": 4081,
+        "model": {
+          "file": "assets/tgs/pap-031.tgs",
+          "name": "Thunder"
+        },
+        "backdrop": {
+          "id": 89,
+          "name": "Sunrise",
+          "center": "#b987d7",
+          "edge": "#824fae",
+          "pattern": "#451c7a",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Pens",
+          "file": "assets/tgs/ResistanceDog-4293-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-12883",
+        "title": "Papakha",
+        "number": 12883,
+        "stars": 4244,
+        "model": {
+          "file": "assets/tgs/pap-026.tgs",
+          "name": "Festival"
+        },
+        "backdrop": {
+          "id": 90,
+          "name": "Solstice",
+          "center": "#849964",
+          "edge": "#4d6738",
+          "pattern": "#314e15",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Smoke",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-6740",
+        "title": "Papakha",
+        "number": 6740,
+        "stars": 4255,
+        "model": {
+          "file": "assets/tgs/pap-032.tgs",
+          "name": "Sapphire"
+        },
+        "backdrop": {
+          "id": 91,
+          "name": "Electra",
+          "center": "#eda54f",
+          "edge": "#bc742a",
+          "pattern": "#814300",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Leaves",
+          "file": "assets/tgs/DurovsCap-1704-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-12629",
+        "title": "Papakha",
+        "number": 12629,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-013.tgs",
+          "name": "Fighter"
+        },
+        "backdrop": {
+          "id": 92,
+          "name": "Iris",
+          "center": "#5bca8b",
+          "edge": "#339666",
+          "pattern": "#1b662e",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Crowns",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-4598",
+        "title": "Papakha",
+        "number": 4598,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-006.tgs",
+          "name": "Flame"
+        },
+        "backdrop": {
+          "id": 93,
+          "name": "Berry",
+          "center": "#6582db",
+          "edge": "#435ebe",
+          "pattern": "#16288c",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Sparkles",
+          "file": "assets/tgs/PlushPepe-831-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-6278",
+        "title": "Papakha",
+        "number": 6278,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-033.tgs",
+          "name": "Summer"
+        },
+        "backdrop": {
+          "id": 94,
+          "name": "Energy",
+          "center": "#eb9d55",
+          "edge": "#c87634",
+          "pattern": "#893a16",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Leaves",
+          "file": "assets/tgs/DurovsCap-1704-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-6524",
+        "title": "Papakha",
+        "number": 6524,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-047.tgs",
+          "name": "Shades"
+        },
+        "backdrop": {
+          "id": 95,
+          "name": "Deep Sea",
+          "center": "#ee8c91",
+          "edge": "#bc525e",
+          "pattern": "#83202f",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Stars",
+          "file": "assets/tgs/ResistanceDog-4293-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-8346",
+        "title": "Papakha",
+        "number": 8346,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-039.tgs",
+          "name": "Bison"
+        },
+        "backdrop": {
+          "id": 96,
+          "name": "Truffle",
+          "center": "#5fbedc",
+          "edge": "#3191af",
+          "pattern": "#0f5a77",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Berries",
+          "file": "assets/tgs/AlgorithmCup-163-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-8962",
+        "title": "Papakha",
+        "number": 8962,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-053.tgs",
+          "name": "Winter"
+        },
+        "backdrop": {
+          "id": 97,
+          "name": "Velocity",
+          "center": "#51785e",
+          "edge": "#34664d",
+          "pattern": "#163527",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Gears",
+          "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-9158",
+        "title": "Papakha",
+        "number": 9158,
+        "stars": 4256,
+        "model": {
+          "file": "assets/tgs/pap-056.tgs",
+          "name": "Crescent"
+        },
+        "backdrop": {
+          "id": 98,
+          "name": "Copper",
+          "center": "#d69852",
+          "edge": "#a56325",
+          "pattern": "#753e0b",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Spears",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-1279",
+        "title": "Papakha",
+        "number": 1279,
+        "stars": 4280,
+        "model": {
+          "file": "assets/tgs/pap-024.tgs",
+          "name": "Frost"
+        },
+        "backdrop": {
+          "id": 99,
+          "name": "Frost",
+          "center": "#ab96df",
+          "edge": "#6758be",
+          "pattern": "#282174",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Graffiti",
+          "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-9873",
+        "title": "Papakha",
+        "number": 9873,
+        "stars": 4310,
+        "model": {
+          "file": "assets/tgs/pap-029.tgs",
+          "name": "Comet"
+        },
+        "backdrop": {
+          "id": 100,
+          "name": "Comet",
+          "center": "#9b7880",
+          "edge": "#765058",
+          "pattern": "#452c3a",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Pens",
+          "file": "assets/tgs/ResistanceDog-4293-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-13342",
+        "title": "Papakha",
+        "number": 13342,
+        "stars": 4420,
+        "model": {
+          "file": "assets/tgs/pap-035.tgs",
+          "name": "Keychain"
+        },
+        "backdrop": {
+          "id": 101,
+          "name": "Sea Glass",
+          "center": "#707cc4",
+          "edge": "#505299",
+          "pattern": "#191a55",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Smoke",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-4872",
+        "title": "Papakha",
+        "number": 4872,
+        "stars": 4590,
+        "model": {
+          "file": "assets/tgs/pap-048.tgs",
+          "name": "Ninja"
+        },
+        "backdrop": {
+          "id": 102,
+          "name": "Bumblebee",
+          "center": "#6eb3a0",
+          "edge": "#3f8872",
+          "pattern": "#1c4d40",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Leaves",
+          "file": "assets/tgs/DurovsCap-1704-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-9113",
+        "title": "Papakha",
+        "number": 9113,
+        "stars": 4770,
+        "model": {
+          "file": "assets/tgs/pap-034.tgs",
+          "name": "Autumn"
+        },
+        "backdrop": {
+          "id": 103,
+          "name": "Flare",
+          "center": "#ff9cac",
+          "edge": "#cf617b",
+          "pattern": "#923449",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Crowns",
+          "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      },
+      {
+        "slug": "Papakha-3714",
+        "title": "Papakha",
+        "number": 3714,
+        "stars": 4810,
+        "model": {
+          "file": "assets/tgs/pap-016.tgs",
+          "name": "Volcano"
+        },
+        "backdrop": {
+          "id": 104,
+          "name": "Hyperdrive",
+          "center": "#81aac5",
+          "edge": "#487190",
+          "pattern": "#29526e",
+          "text": "#ffffff"
+        },
+        "pattern": {
+          "name": "Sparkles",
+          "file": "assets/tgs/PlushPepe-831-pattern.tgs"
+        },
+        "issued": 15000,
+        "total": 15000
+      }
+    ],
+    "count": 1318
+  },
+  "peerGifts": [
+    {
+      "title": "Snoop Dogg",
+      "number": 525,
+      "slug": "SnoopDogg-525",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Original",
+        "file": "assets/collect/SnoopDogg-3731.tgs"
+      },
+      "pattern": {
+        "name": "Crowns",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 65,
+        "name": "Navy Blue",
+        "center": "#6c7991",
+        "edge": "#485778",
+        "pattern": "#13254A",
+        "text": "#d3e1ff"
+      }
+    },
+    {
+      "title": "Swag Bag",
+      "number": 1787,
+      "slug": "SwagBag-1787",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/SwagBag-3893.tgs"
+      },
+      "pattern": {
+        "name": "Smoke",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 39,
+        "name": "Mexican Pink",
+        "center": "#e36692",
+        "edge": "#c9497c",
+        "pattern": "#750230",
+        "text": "#ffd6e6"
+      }
+    },
+    {
+      "title": "Snoop Cigar",
+      "number": 187,
+      "slug": "SnoopCigar-187",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Original",
+        "file": "assets/collect/SnoopCigar-3654.tgs"
+      },
+      "pattern": {
+        "name": "Berries",
+        "file": "assets/collect/AlgorithmCup-163-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 52,
+        "name": "Pine Green",
+        "center": "#6ba97c",
+        "edge": "#3e7970",
+        "pattern": "#0b4833",
+        "text": "#d8f5e5"
+      }
+    },
+    {
+      "title": "Low Rider",
+      "number": 922,
+      "slug": "LowRider-922",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Vintage",
+        "file": "assets/collect/LowRider-3891.tgs"
+      },
+      "pattern": {
+        "name": "Smoke",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 39,
+        "name": "Mexican Pink",
+        "center": "#e36692",
+        "edge": "#c9497c",
+        "pattern": "#750230",
+        "text": "#ffd6e6"
+      }
+    },
+    {
+      "title": "Westside Sign",
+      "number": 1800,
+      "slug": "WestsideSign-1800",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/WestsideSign-3650.tgs"
+      },
+      "pattern": {
+        "name": "Crowns",
+        "file": "assets/collect/NekoHelmet-12714-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 65,
+        "name": "Navy Blue",
+        "center": "#6c7991",
+        "edge": "#485778",
+        "pattern": "#13254A",
+        "text": "#d3e1ff"
+      }
+    },
+    {
+      "title": "Plush Pepe",
+      "number": 1230,
+      "slug": "PlushPepe-1230",
+      "issued": 2800,
+      "total": 3000,
+      "model": {
+        "name": "Blue",
+        "file": "assets/collect/PlushPepe-048.tgs"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "assets/collect/PlushPepe-831-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 83,
+        "name": "Lime",
+        "center": "#aa73cb",
+        "edge": "#76469c",
+        "pattern": "#3c086e",
+        "text": "#ffffff"
+      }
+    },
+    {
+      "title": "Plush Pepe",
+      "number": 1486,
+      "slug": "PlushPepe-1486",
+      "issued": 2800,
+      "total": 3000,
+      "model": {
+        "name": "Gold",
+        "file": "assets/collect/PlushPepe-005.tgs"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "assets/collect/PlushPepe-831-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 85,
+        "name": "Aurora",
+        "center": "#b37e70",
+        "edge": "#753e36",
+        "pattern": "#562419",
+        "text": "#ffffff"
+      }
+    },
+    {
+      "title": "Plush Pepe",
+      "number": 2766,
+      "slug": "PlushPepe-2766",
+      "issued": 2800,
+      "total": 3000,
+      "model": {
+        "name": "Galaxy",
+        "file": "assets/collect/PlushPepe-008.tgs"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "assets/collect/PlushPepe-831-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 95,
+        "name": "Deep Sea",
+        "center": "#ee8c91",
+        "edge": "#bc525e",
+        "pattern": "#83202f",
+        "text": "#ffffff"
+      }
+    },
+    {
+      "title": "Record Player",
+      "number": 271,
+      "slug": "RecordPlayer-271",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Orange",
+        "file": "assets/collect/RecordPlayer-3884.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    },
+    {
+      "title": "Star Notepad",
+      "number": 1942,
+      "slug": "StarNotepad-1942",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Brown",
+        "file": "assets/collect/StarNotepad-3734.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    },
+    {
+      "title": "Perfume Bottle",
+      "number": 967,
+      "slug": "PerfumeBottle-967",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "White",
+        "file": "assets/collect/PerfumeBottle-3889.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    },
+    {
+      "title": "Heart Locket",
+      "number": 460,
+      "slug": "HeartLocket-460",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Original",
+        "file": "assets/collect/HeartLocket-3651.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    },
+    {
+      "title": "Durov's Cap",
+      "number": 1281,
+      "slug": "DurovsCap-1281",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Classic",
+        "file": "assets/collect/DurovsCap-3648.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    },
+    {
+      "title": "Astral Shard",
+      "number": 1481,
+      "slug": "AstralShard-1481",
+      "issued": 4577,
+      "total": 5000,
+      "model": {
+        "name": "Crystal",
+        "file": "assets/collect/AstralShard-3885.tgs"
+      },
+      "pattern": {
+        "name": "Stars",
+        "file": "assets/collect/ResistanceDog-4293-pattern.tgs"
+      },
+      "backdrop": {
+        "id": 43,
+        "name": "Indigo",
+        "center": "#b1caff",
+        "edge": "#7581dc",
+        "pattern": "#23227b",
+        "text": "#f2f5ff"
+      }
+    }
+  ],
+  "upgradeSamples": [
+    {
+      "slug": "Papakha-13951",
+      "title": "Papakha",
+      "number": 13951,
+      "stars": 3713,
+      "model": {
+        "file": "assets/tgs/pap-023.tgs",
+        "name": "Emerald"
+      },
+      "backdrop": {
+        "id": 83,
+        "name": "Lime",
+        "center": "#aa73cb",
+        "edge": "#76469c",
+        "pattern": "#3c086e",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Leaves",
+        "file": "assets/tgs/DurovsCap-1704-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    },
+    {
+      "slug": "Papakha-12332",
+      "title": "Papakha",
+      "number": 12332,
+      "stars": 3937,
+      "model": {
+        "file": "assets/tgs/pap-021.tgs",
+        "name": "Ruby"
+      },
+      "backdrop": {
+        "id": 88,
+        "name": "Scarlet",
+        "center": "#4e7c62",
+        "edge": "#305947",
+        "pattern": "#1c3a30",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Graffiti",
+        "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    },
+    {
+      "slug": "Papakha-5645",
+      "title": "Papakha",
+      "number": 5645,
+      "stars": 3937,
+      "model": {
+        "file": "assets/tgs/pap-003.tgs",
+        "name": "Champion"
+      },
+      "backdrop": {
+        "id": 86,
+        "name": "Lemon",
+        "center": "#ee7b42",
+        "edge": "#be5027",
+        "pattern": "#762308",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Gears",
+        "file": "assets/tgs/JollyChimp-68652-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    },
+    {
+      "slug": "Papakha-3164",
+      "title": "Papakha",
+      "number": 3164,
+      "stars": 3638,
+      "model": {
+        "file": "assets/tgs/pap-002.tgs",
+        "name": "Midnight"
+      },
+      "backdrop": {
+        "id": 81,
+        "name": "Midnight",
+        "center": "#86a469",
+        "edge": "#5a733e",
+        "pattern": "#2b4f14",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Crowns",
+        "file": "assets/tgs/NekoHelmet-12714-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    },
+    {
+      "slug": "Papakha-3587",
+      "title": "Papakha",
+      "number": 3587,
+      "stars": 4081,
+      "model": {
+        "file": "assets/tgs/pap-031.tgs",
+        "name": "Thunder"
+      },
+      "backdrop": {
+        "id": 89,
+        "name": "Sunrise",
+        "center": "#b987d7",
+        "edge": "#824fae",
+        "pattern": "#451c7a",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Pens",
+        "file": "assets/tgs/ResistanceDog-4293-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    },
+    {
+      "slug": "Papakha-3669",
+      "title": "Papakha",
+      "number": 3669,
+      "stars": 3713,
+      "model": {
+        "file": "assets/tgs/pap-022.tgs",
+        "name": "Meadow"
+      },
+      "backdrop": {
+        "id": 82,
+        "name": "Candy",
+        "center": "#62cf99",
+        "edge": "#339e6c",
+        "pattern": "#126643",
+        "text": "#ffffff"
+      },
+      "pattern": {
+        "name": "Sparkles",
+        "file": "assets/tgs/PlushPepe-831-pattern.tgs"
+      },
+      "issued": 15000,
+      "total": 15000
+    }
+  ],
+  "_cacheNote": "Only 12 collection items are presented. Extra models after profileGifts prime native 80dp Lottie previews for the owner profile before recording."
+}

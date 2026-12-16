@@ -1,0 +1,243 @@
+{
+  "packs": {},
+  "individual": [],
+  "tgs": {},
+  "collectibles": {
+    "assets/collect/AlgorithmCup-163-pattern.tgs": {
+      "sha256": "02fd8bdff166d42a16d24d46604198187446eab229bf2873fe87ef0da50a0053",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/AstralShard-3885.tgs": {
+      "sha256": "eb5dca235f51e8b2de39c1c178c9fe43169f9ad22787397f7c315033ad4e7f0c",
+      "source": "Gifts and Emoji/NFT GIFTS/500 Astral Shard (@serafuzzya)/Astral Shard.tgs"
+    },
+    "assets/collect/DurovsCap-1704-model.tgs": {
+      "sha256": "3a749904bc6a3b090af0ee25989f1bceec18c72285262237ef823cdf73632d51",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/DurovsCap-1704-pattern.tgs": {
+      "sha256": "9adc02018ede2c53eff315715ebc667763150487b3cf3e52ef1e7ccca8bc6eb6",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/DurovsCap-3648.tgs": {
+      "sha256": "f749c8f9f0b04c22c2a9c8b72e17624efcf945ed8d189ce8889599a2e35f72b2",
+      "source": "Gifts and Emoji/NFT GIFTS/1000 Durov's Cap (@DolkaSan)/Durov's Cap.tgs"
+    },
+    "assets/collect/HeartLocket-3651.tgs": {
+      "sha256": "607ccd384b3ad91233ec720c5bfac0d73b9f5cc5f71527466f671655409e8d7d",
+      "source": "Gifts and Emoji/NFT GIFTS/10000🩷 Heart Locket (@Garacia + @supremuslevenus)/Heart Locket.tgs"
+    },
+    "assets/collect/JollyChimp-68652-pattern.tgs": {
+      "sha256": "490f1a748b54464fade84725ac4e5f0a47be58b21ad9f29a9491013a86ecd836",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/LowRider-3891.tgs": {
+      "sha256": "338ce4ba319c71119ac2b71358ce99ba7853f72997d3bcded1a6f37781404e74",
+      "source": "Gifts and Emoji/NFT GIFTS/5000🚬 Low Rider (@egorzhgun)/Low Rider.tgs"
+    },
+    "assets/collect/NekoHelmet-12714-pattern.tgs": {
+      "sha256": "2c9daff47eb7676f6dc62f5d97de471b47f6944cacd3eb05553fb0824176cb5f",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/PerfumeBottle-3889.tgs": {
+      "sha256": "b3310e0749481f305f2a558516089e601c2ab3b29d429561a5063576d0580ee3",
+      "source": "Gifts and Emoji/NFT GIFTS/500 Perfume Bottle (@hustlenbustle)/Perfume Bottle.tgs"
+    },
+    "assets/collect/PlushPepe-005.tgs": {
+      "sha256": "1f82347acea7e17fed05b12732eed23fec7edc4ae952d0fcdc5e63edadbb3bd1",
+      "source": "tgs/PlushPepeSkins/035.tgs"
+    },
+    "assets/collect/PlushPepe-008.tgs": {
+      "sha256": "50ecfd506f01ce10979ef0c61c6bc5ec95010c9899a9a75fe91319e1595c0774",
+      "source": "tgs/PlushPepeSkins/049.tgs"
+    },
+    "assets/collect/PlushPepe-048.tgs": {
+      "sha256": "e309275554fbf4e21a4e9d6cc8a79d787e2a8a3e1a38a68e2966a66d64f6b9e7",
+      "source": "tgs/PlushPepeSkins/009.tgs"
+    },
+    "assets/collect/PlushPepe-831-model.tgs": {
+      "sha256": "084246ba6c8a1c485bf8ac6c9666f6348da65683f1e20d4dc0ed837b57a549f8",
+      "source": "tgs/PlushPepeSkins/031.tgs"
+    },
+    "assets/collect/PlushPepe-831-pattern.tgs": {
+      "sha256": "b16b5dfe53b82a2a0ae6b439a4e75c835e71f88f54eb506e2fd2b2f6fbe3f8e3",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/RecordPlayer-3884.tgs": {
+      "sha256": "cee3aeffb469d9eec575427f7113f35c2a1a72fc60d40d0ed6f3c7b32d8144a4",
+      "source": "Gifts and Emoji/NFT GIFTS/50 Record Player (@Nikita_Konyukhov)/Record Player.tgs"
+    },
+    "assets/collect/ResistanceDog-4293-pattern.tgs": {
+      "sha256": "1a752aef7b3e3fa6a7caf9a30c7c6794033976c63f82c4133dfd4246060808ce",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/collect/SnoopCigar-3654.tgs": {
+      "sha256": "d1d93ff81e46af88bd6ecc9003e7e52628d0b1b59f5bd6badfda18960ecff311",
+      "source": "Gifts and Emoji/NFT GIFTS/1000🚬 Snoop Cigar (@owlhug + @Aleks_Shy)/Snoop Cigar.tgs"
+    },
+    "assets/collect/SnoopDogg-3731.tgs": {
+      "sha256": "45ee002ba712a55093aafe4fdc31b6da1d48586200b7537134a688fbd6c7cf93",
+      "source": "Gifts and Emoji/NFT GIFTS/200🚬 Snoop DogG (@blackkittendy)/Snoop DogG.tgs"
+    },
+    "assets/collect/StarNotepad-3734.tgs": {
+      "sha256": "430451b13f1b098d6623222d33be34341539c5b572bb4e03389459009fe61897",
+      "source": "Gifts and Emoji/NFT GIFTS/25 Star Notepad (@MishaXgraphic + @pototsky_a)/Star Notepad.tgs"
+    },
+    "assets/collect/SwagBag-3893.tgs": {
+      "sha256": "be3538eaaf43c557ff71356b8d90e170cf3a15364b57fffd3d4ff6a2e63c712f",
+      "source": "Gifts and Emoji/NFT GIFTS/500🚬 Swag Bag (@owlhug + @DolkaSan) /Swag Bag.tgs"
+    },
+    "assets/collect/SwissWatch-3646.tgs": {
+      "sha256": "9d19aff6bcc9a5b65a40f1107e549d33da819ec3b5ae5b589cfb499d48d8be04",
+      "source": "Gifts and Emoji/NFT GIFTS/100 Swiss Watch (@Garacia + @nzh_cg)/Swiss Watch.tgs"
+    },
+    "assets/collect/WestsideSign-3650.tgs": {
+      "sha256": "b3aaa501a1ebc04edb1bfd09a1e8b905650bd3d73ec01d7f9703a2882c365da2",
+      "source": "Gifts and Emoji/NFT GIFTS/10000🚬 Westside Sign (@owlhug + @Aleks_Shy)/Westside Sign.tgs"
+    },
+    "assets/collect/gifts-heroic-helmet.tgs": {
+      "sha256": "b2b7f957dd2a0be4ebd8b02fe76ee9bae53f4e4577b669b0e38acfcab992629d",
+      "source": "Gifts and Emoji/NFT GIFTS/5000💪 Heroic Helmet (@owlhug + @Qiony) /Heroic Helmet.tgs"
+    },
+    "assets/collect/gifts-neko-helmet.tgs": {
+      "sha256": "27b586750ad6c284c08ab0fb27de1779fc154b97545fa3b3cf21d2047afdcead",
+      "source": "Gifts and Emoji/NFT GIFTS/2500🌹 Neko Helmet (@AnzhelikaJoy + @alexkan86)/Neko Helmet.tgs"
+    },
+    "assets/tgs/AlgorithmCup-163-pattern.tgs": {
+      "sha256": "02fd8bdff166d42a16d24d46604198187446eab229bf2873fe87ef0da50a0053",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/DurovsCap-1704-pattern.tgs": {
+      "sha256": "9adc02018ede2c53eff315715ebc667763150487b3cf3e52ef1e7ccca8bc6eb6",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/JollyChimp-68652-pattern.tgs": {
+      "sha256": "490f1a748b54464fade84725ac4e5f0a47be58b21ad9f29a9491013a86ecd836",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/NekoHelmet-12714-model.tgs": {
+      "sha256": "b03faa2b6f920bf3820c2e99f97f971db871a2fa63f80f34f27da49f4929d2f0",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/NekoHelmet-12714-pattern.tgs": {
+      "sha256": "2c9daff47eb7676f6dc62f5d97de471b47f6944cacd3eb05553fb0824176cb5f",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/PlushPepe-831-pattern.tgs": {
+      "sha256": "b16b5dfe53b82a2a0ae6b439a4e75c835e71f88f54eb506e2fd2b2f6fbe3f8e3",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/ResistanceDog-4293-pattern.tgs": {
+      "sha256": "1a752aef7b3e3fa6a7caf9a30c7c6794033976c63f82c4133dfd4246060808ce",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/dog.tgs": {
+      "sha256": "9eb64cb33f7abb84a5f9926cac3e563fea7d1c740915072cad18d132f2df4942",
+      "source": "Gifts and Emoji/APPLE EMOJI/5) ЖИВОТНЫЕ/1 🐶 Dog Face dog (@Aleks_Shy)/🐶.tgs"
+    },
+    "assets/tgs/neko-01.tgs": {
+      "sha256": "d6cd4f33e034cec8c6398c270325621bf61f1c9942999848ab183359bb4523a2",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-02.tgs": {
+      "sha256": "1dc30230a9a7c453f8595f3c46dfa2e93ad3eb701a6927e6076af784ddce3622",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-03.tgs": {
+      "sha256": "25607c68e62764fe341b3076a2185180bd29ee99649bcf78f06ead43abb8ec1a",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-04.tgs": {
+      "sha256": "924ef0e24e801a64d45d75151b1f3f513f1f96fd2ef426cc7ed181c0290f582d",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-05.tgs": {
+      "sha256": "ac90cb1edd176f2c421be77f5d043bb912d2d7b307ea0e185e5731e893cea69b",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-06.tgs": {
+      "sha256": "6306c1119dcc4807d58543f54a2ede92f89d60d1be66c5f6c63a4446e064f180",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-07.tgs": {
+      "sha256": "26fa77d3fb41f963259c84093afebc5d42d921e24c0cd73f75ef30f44a10ef39",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-08.tgs": {
+      "sha256": "3d6ab8b90cad691fbfa967b1fb93851152f4432bc7d72721a89fb48056da1093",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-09.tgs": {
+      "sha256": "e6f9319ddbfaea199b9fc82d939b7bde120ba3632ebd60c288b3e6ee3a286ed0",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-10.tgs": {
+      "sha256": "4ce258ae6194c20e0bf595741fc002d474db41935083fc4330d4acd27fdd8394",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-11.tgs": {
+      "sha256": "5000863bfa71852f18b6d29c887781037cfc9a213918f9f961dedb11b9dd1939",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-12.tgs": {
+      "sha256": "3f4ffb8e8a6cd5535bc461aaddcbaa1503e97d3db7bb0cc4dfe1bd2799a5750b",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-13.tgs": {
+      "sha256": "95ed87e04b555db23810fe92104ab8c6c812ab90a0e5cfb7d7c1f53b58bf666b",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-14.tgs": {
+      "sha256": "3e5845f0fbd291b6b07fce7c4f6a4bccd666c71475c33588940c2f9fdb6256ee",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-15.tgs": {
+      "sha256": "d2d12d9731c815d759009ce2159342f4d23c4ff8f8c01295eeb574a1846257be",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-16.tgs": {
+      "sha256": "a8c4e7cd689bf620ecac66c9ca835365c2911cf2f8e1a75b97d169b52c0aebdd",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-17.tgs": {
+      "sha256": "3ee9fbf5eb37d45beb937c6ca0cf6d5382e361671a2a6d91f55b46f0a2e7bf58",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-18.tgs": {
+      "sha256": "29783d4e50a9dc3dd113e12753e022a4af31cbcf50d47077f91e71dd2a2aca6c",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-19.tgs": {
+      "sha256": "4338aac38f0329d55553bfff9ff1ae432a5626f8611d55757bece2538dba46a0",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-20.tgs": {
+      "sha256": "760d4dcd7dfd01dff6e7756abee9d824903ba1e4a12b37b84c14ed32ba810813",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-21.tgs": {
+      "sha256": "98844821e662c049e344a27b7e858f62e1f603f2b1d12415e80a805679d97382",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-22.tgs": {
+      "sha256": "c3872c7fde14b01a1627fbc4f5569318775371589c7d67b969675e4a18364172",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-23.tgs": {
+      "sha256": "6eba1c822d480f4df28909a79145a96a8a33ef670c131e1801dbc2cd33db7803",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/neko-24.tgs": {
+      "sha256": "3f6f19bacb7a82ec2ccbd2f68fbec9bdb0a0b1d2014317ac2adc9f8a1c1561c2",
+      "source": "Telegram Android collectible model or pattern"
+    },
+    "assets/tgs/top_hat.tgs": {
+      "sha256": "85005d6c941868cdfb6feb72d90f0f9e10f058dbe7880ecbaca94d0cf5aed49d",
+      "source": "Gifts and Emoji/APPLE EMOJI/4) ОДЕЖДА И АКСЕССУАРЫ/30 🎩 Top Hat (@syrreel)/🎩.tgs"
+    },
+    "assets/tgs/wrapped.tgs": {
+      "sha256": "410c249d7a53e498a1dbc9e5151d2afc8df5a48d80f843a584764b7168dd75a1",
+      "source": "Gifts and Emoji/NFT GIFTS/2500🌹 Neko Helmet (@AnzhelikaJoy + @alexkan86)/Упаковки/Package (@origash)/Surprise (Gift Box).tgs"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "appLanguage": "hi",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/wallpaper-gaming-ios.jpg"
+      },
+      "messages": [
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "इस हफ़्ते डिनर पर चलें"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 PM",
+          "text": "किस दिन?"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg"
+    }
+  ],
+  "dialogOrder": [
+    "Emily Parker"
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "औपचारिक",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "संक्षिप्त",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "कबीलाई",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "ज़ेन",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "बाइबिल",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "कॉर्प",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 1000,
+        "text": "बृहस्पतिवार को मैं श्रम के बंधन में हूँ, परंतु शुक्रवार को सूर्यास्त पर मुक्त होऊँगा। अथवा आइए शनिवार के मध्याह्न सूर्य तले साथ भोजन करें। क्योंकि सत्य ही लिखा है: \"प्रसन्न मन औषधि के समान लाभकारी होता है।\"",
+        "stream": {
+          "by": "word",
+          "ms": 1800,
+          "minLines": 3
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 1033,
+        "text": "गुरुवार को नहीं हो पाएगा, तो या तो शुक्रवार शाम या शनिवार दोपहर",
+        "stream": {
+          "by": "word",
+          "ms": 833,
+          "minLines": 2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "गुरुवार को नहीं हो पाएगा, तो या तो शुक्रवार शाम 🌛 या शनिवार दोपहर 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 48,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 67,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 200,
+        "text": "मुझे यह भी बताना चाहिए था कि मैं रविवार और सोमवार को भी फ़्री हूँ – ये मेरी छुट्टी के दिन हैं। तुम कहाँ जाना चाहते हो?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 17,
+            "length": 5,
+            "old": "चाहीए"
+          },
+          {
+            "type": "replace",
+            "offset": 26,
+            "length": 2,
+            "old": "की"
+          },
+          {
+            "type": "replace",
+            "offset": 29,
+            "length": 3,
+            "old": "मै"
+          },
+          {
+            "type": "replace",
+            "offset": 33,
+            "length": 6,
+            "old": "रवीवार"
+          },
+          {
+            "type": "replace",
+            "offset": 43,
+            "length": 6,
+            "old": "सोमवर"
+          },
+          {
+            "type": "replace",
+            "offset": 99,
+            "length": 4,
+            "old": "कहा"
+          }
+        ],
+        "stream": {
+          "by": "diff",
+          "stepsMs": [
+            250,
+            500,
+            667,
+            867,
+            1150,
+            1483
+          ]
+        }
+      }
+    ]
+  },
+  "datePillToday": true,
+  "languageFile": "lang.xml"
+}

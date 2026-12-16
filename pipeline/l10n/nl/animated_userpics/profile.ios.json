@@ -1,0 +1,256 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "folders": [
+    {
+      "title": "Werk",
+      "chats": [
+        "Penelope",
+        "James",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Groepen",
+      "groups": true
+    },
+    {
+      "title": "Kanalen",
+      "channels": true
+    },
+    {
+      "title": "Bots",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "3:12 PM",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/penelope.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:12 PM",
+          "text": "Tafel voor vier, 14:00. Wees op tijd."
+        },
+        {
+          "incoming": true,
+          "time": "9:41 PM",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 21
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "Skye",
+      "lastName": "Simmons",
+      "username": "skye",
+      "premium": true,
+      "isOnline": true,
+      "phone": "",
+      "avatarPath": "assets/skye-avatar.jpg",
+      "chatTheme": "🌸",
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:40:00 PM",
+          "text": "Omg, je profielvideo is zo schattig!"
+        },
+        {
+          "incoming": true,
+          "time": "9:40:10 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Nu is het vast veel makkelijker om mij tussen andere chats te vinden"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:40:20 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck.tgs",
+            "emoji": "🦆"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:30 PM",
+          "text": "Jij zou ook wat beweging aan je profiel moeten toevoegen 😁"
+        }
+      ]
+    },
+    {
+      "firstName": "Roberto",
+      "username": "rob",
+      "avatarPath": "assets/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:02 PM",
+          "text": "Zie ik je zaterdag bij de show?"
+        },
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "6:03 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/avocado.webp",
+            "emoji": "😅"
+          }
+        }
+      ]
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "11:20 AM",
+          "text": "Nieuwste tests van het zwaartekrachtsgolfobservatorium"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "assets/halbert.jpg",
+      "messages": []
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "messages": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 2503,
+      "onlineCount": 736,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "James",
+        "Roxanne",
+        "Jennie",
+        "Halbert",
+        "Roberto"
+      ],
+      "messages": [
+        {
+          "from": "James",
+          "time": "8:57 PM",
+          "text": "Gaat de meetup van donderdag nog door?"
+        },
+        {
+          "from": "Jennie",
+          "time": "8:58 PM",
+          "text": "Wie neemt de beamer mee?"
+        },
+        {
+          "from": "Jennie",
+          "time": "8:59 PM",
+          "text": "Goede vraag – ik ben de planning nog aan het uitzoeken 🤔"
+        }
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "title": "8Bit Times",
+      "username": "8bittimes",
+      "avatarPath": "assets/8bit-times.jpg",
+      "subscriberCount": 128400,
+      "muted": true,
+      "messages": [
+        {
+          "weekday": "Sun",
+          "time": "9:41 AM",
+          "text": "Retro-avond begint over 30 minuten 🕹️",
+          "views": 48200
+        }
+      ]
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "🌸",
+      "title": "Pink",
+      "accent": "d65695",
+      "messageColors": [
+        "fbd8e8",
+        "f4c0da"
+      ],
+      "colors": [
+        "f8c8df",
+        "e8a6d4",
+        "fbe0ee",
+        "f2b5dc"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "f07cb4",
+        "messageColors": [
+          "6a2c4c",
+          "7a3458"
+        ],
+        "colors": [
+          "2a1420",
+          "3d1d30",
+          "24101c",
+          "36192a"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "feature": "greeting_message",
+  "region": "top",
+  "duration": 4.5,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Sweet Bakery 🍰"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "autoConfirm": 0,
+  "stableMaxPixels": 60000,
+  "_options": "Android keys (iOS uses ios/script.json). stableMaxPixels: the wrapper's start-state stillness check accepts screenshots that differ in up to 60000 pixels (the dino in its 336 px box changes ~22000: it never rests); usefulHeight 603: the composer on the top window's bottom edge; autoConfirm 0: the sent message confirmed at once (✓✓ with the profile's outgoingRead); no stillBackground: the wallpaper gradient steps on the send (the app's own, decision D5) and clearChat rotateBack steps it back during the reset, so the loop ends in the start's phase. No pressHighlight key: ripples stay on (DECISIONS 5).",
+  "_stage2": "2026-11-13, DECISIONS 32 (+ 3, 6). (1) Sticker phase = the old clip's: the dino's TGS frame n on clip frame n while the card is up (old Android clip measured: old f(n) = TGS n for f0..f96, TGS n-98 for f243..f269). beats[0] puts the sticker on TGS 154 eighteen shown frames before t0, so clip f0 = TGS 0 (mouth wide open, the 'Hi' balloon full); the tap on Send (f90) lands on the dino's look-back (TGS 79-90) and the dino dives (TGS 91-99) while the card fades (f93-97): never an empty puddle in an opaque card. beats[9] re-phases the sticker while the card is hidden (f180, TGS 84), so the card returns with the dino up (f241 = TGS 144), 'Hi' pops f259-264 and f269 = TGS 0 = f0; the stage-1 restart at f250 (a visible jump from the sunk dino to 'Hi' on the returned card) is gone. Arithmetic: a restart due on clip frame D with params.frame F is first shown on frame D+1, so frame n shows TGS (F + n - D - 1) mod 172: F1 = (0 + 18) -> 154 for D = -19; F2 = (D - 268) mod 172 = 84 for D = 180. (2) The type beat carries NO target: PromoDemoScript arms the composer's placeholder fade (DECISIONS 3) only for a type beat without a target; null = the composer. (3) Everything else (\"Today\" pill, 10:30 AM, \"last seen recently\") is in profile.android.json.",
+  "_notRequested": "Not applied (no DECISIONS row; see stage2/android/BRIEF.md 'Not requested'): \"listClipBottom\": 550 (the reply's text shows below / through the composer island at f119-130; the island spans 550.0-593.7 dp); \"insertAnimation\": {\"duration\": 433, \"curve\": [0.35, 0, 0.05, 0.9]} (the old clip's 26-30 frame arrival instead of the app's 15); the ending as \"splitClearChat\" {\"duration\": 0.233, \"rotateBack\": true, \"fast\": true} (the old clip's slide-apart).",
+  "loop": {
+    "kind": "in-app reset",
+    "note": "clearChat at f239 deletes both messages locally (the app's removal fade; the greeting card's fade-and-scale back in) and rotates the wallpaper gradient one position back (300 ms). The dino sticker is driven per 60 fps content tick: beats[0] (19 frames before t0, TGS 154) makes clip frame 0 = TGS 0; beats[9] (f180, the card hidden, TGS 84) makes clip frame 269 = TGS 0 again, so frame 269 shows the phase of frame 0; logGeometry at t0 and the end logs the card and the driven sticker frame (0 / 0)."
+  },
+  "beats": [
+    {
+      "t": -0.3167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 154
+      },
+      "note": "pre-roll inside the lead, 19 frames before t0: TGS 154 shown on clip frame -18, TGS 0 (the open-mouth 'Hi', the old clip's f0) on clip frame 0; logGeometry t0 must log drivenFrame 0 (stage 1: frame 0 here -> f0 = TGS 18, the 'Hi' gone by f8)"
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      },
+      "note": "start: empty chat, card 'No messages here yet...' + the dino saying 'Hi' (mouth open), subtitle 'last seen recently', composer idle"
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "composer.input",
+      "note": "f30: the ring lands on the field (no keyboard, no caret while a script runs); the storyboard's placeholder clearance f30"
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "text": "Good morning!",
+      "rollIn": true,
+      "stagger": 0.032,
+      "note": "f34, the composer (no target on purpose: only a type beat without a target arms the stage-2 placeholder fade, PromoDemoScript 'type'): the text is in the field (mic -> send from f35), the placeholder fades f36-f42 (hintFadeLag 2 frames, 100 ms) over the first rolled-in glyphs; the 13th glyph starts at f57 (12 intervals x 0.032 s), as the storyboard's typing f34-57"
+    },
+    {
+      "t": 0.967,
+      "action": "wait",
+      "note": "hold with the text; the sticker plays (idle grin TGS 34-78, the look-back from TGS 79)"
+    },
+    {
+      "t": 1.5,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "f90 down (the dino looks back: TGS 90), the click on the up (80 ms real = f91): the bubble leaves the field from ~f92-93 (storyboard: text nudges f91, bubble f92-93); the card fades f93-97 while the dino dives (TGS 91-99), as the old clip f91-98; the wallpaper gradient steps (500 ms)"
+    },
+    {
+      "t": 1.983,
+      "action": "command",
+      "name": "injectMessage",
+      "target": "chat",
+      "params": {
+        "from": "Sweet Bakery 🍰",
+        "text": "Welcome to **Sweet Bakery**! 🍰\n\nWe're thrilled to have you here. If you have any questions about our menu, special dietary options, or would like to place an order, please let us know. Our team is here to help you find the perfect treat. How can we make your day sweeter?"
+      },
+      "note": "f119: the greeting arrives as the server's updateShortMessage (bold on the name); two frames to the first drawn change = f121 (storyboard f122; not f122 itself: f120 is an x264 IDR of the delivered file and a static f121 between the IDR step and the motion reads as a hold). With the profile's keepLastSeen the subtitle stays 'last seen recently' (stage 1: it would flip to 'online' here)"
+    },
+    {
+      "t": 2.517,
+      "action": "wait",
+      "note": "static hold f151..f240"
+    },
+    {
+      "t": 2.65,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "result"
+      },
+      "note": "the settled result"
+    },
+    {
+      "t": 3.0,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 84
+      },
+      "note": "f180, inside the static hold, the card hidden: the sticker re-phased out of sight (TGS 84 shown on f181 -> f241 = TGS 144, f269 = TGS 172 = 0). Nothing changes on screen; the log line reads cardShown false. Pairs with beats[0]: 199 clip frames apart, the same content-tick phase"
+    },
+    {
+      "t": 3.983,
+      "action": "command",
+      "name": "splitClearChat",
+      "target": "chat",
+      "params": {
+        "duration": 0.233,
+        "rotateBack": true,
+        "fast": true
+      },
+      "note": "stage 3 (Q5, D7): the old clip's ending — the bubbles slide apart while the chat clears (as 04), the gradient steps back"
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      },
+      "note": "f269: card rect and driven sticker frame must equal t0's (0)"
+    },
+    {
+      "t": 4.5,
+      "action": "end",
+      "note": "duration; tail 0.5 s still recorded"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "slideApartReset",
+      "frames": "241-253",
+      "handling": "the app's own delete fade + card fade-and-scale (decision D4: in-app; the sideways slide is not reproduced; splitClearChat would reproduce it — not requested for this clip)"
+    },
+    {
+      "name": "cardShrinkOnSend",
+      "frames": "91-101",
+      "handling": "native on Android (the empty view's alpha + scale)"
+    }
+  ],
+  "translation": {
+    "textTargets": [
+      "start.peer",
+      "beats[3].text",
+      "beats[6].params.from",
+      "beats[6].params.text"
+    ],
+    "rule": "typing window fixed f34-f57: stagger = 0.384 s / (glyph slots - 1) (D11); the greeting text near 240 characters so the date pill and the sent bubble stay in the 603 pt window; ** ** around the translated name; params.from = the translated firstName; the two playGreetingSticker beats (frames 154 / 84) do not depend on the language"
+  },
+  "listClipBottom": 550,
+  "insertAnimation": {
+    "duration": 433,
+    "curve": [
+      0.35,
+      0.0,
+      0.05,
+      0.9
+    ]
+  },
+  "_stage3": "2026-11-26 (Claude): Q3 listClipBottom 550 (the inserted greeting does not show through the glass composer), Q4 insertAnimation 433 ms (~26 frames as iOS / the old clip; was the app's 15), Q5 splitClearChat ending. Previous: script.json.pre-stage3."
+}

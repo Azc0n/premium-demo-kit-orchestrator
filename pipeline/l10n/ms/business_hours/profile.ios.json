@@ -1,0 +1,139 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "mapSnapshotPath": "assets/map-ios.png",
+  "demoNow": "2026-11-03 09:41",
+  "customEmoji": {
+    "cake": "assets/cake.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Bakeri Manis",
+      "phone": "",
+      "avatarPath": "assets/sweet-bakery-avatar.jpg",
+      "premium": true,
+      "emojiStatus": "cake",
+      "lastSeen": "recently",
+      "bio": "Bakeri Manis menawarkan pilihan hebat kek, pastri dan roti buatan tangan dengan resipi tradisional dan bahan terbaik.",
+      "businessHours": {
+        "timezone": "device",
+        "weekly": [
+          {
+            "day": "Mon",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Tue",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Wed",
+            "open": "09:00",
+            "close": "18:00"
+          },
+          {
+            "day": "Thu",
+            "open": "00:00",
+            "close": "24:00"
+          },
+          {
+            "day": "Fri",
+            "open": "09:00",
+            "close": "14:00"
+          },
+          {
+            "day": "Fri",
+            "open": "16:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "businessLocation": {
+        "address": "Bakery Island, Sweet Street, Dubai, UAE",
+        "latitude": 25.1124,
+        "longitude": 55.139
+      },
+      "stories": [
+        {
+          "path": "assets/post-3.jpg"
+        },
+        {
+          "path": "assets/post-2.jpg"
+        },
+        {
+          "path": "assets/post-1.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Selamat datang ke Bakeri Manis! Pastri segar setiap pagi.",
+          "time": "8:30 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "photo",
+            "path": "assets/post-1.jpg"
+          },
+          "time": "8:31 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "file",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/photos/recital-program.pdf",
+            "name": "Menu.pdf"
+          },
+          "time": "8:32 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "voice",
+            "path": "../../../telegram-ios-master/tools/promo-demo/appstore/media/emma-voice.ogg",
+            "duration": 7
+          },
+          "time": "8:33 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": true,
+          "media": {
+            "type": "webpage",
+            "url": "https://t.me/sweetbakery",
+            "displayUrl": "t.me/sweetbakery",
+            "siteName": "Telegram",
+            "title": "Bakeri Manis",
+            "description": "Kek, pastri dan roti buatan tangan."
+          },
+          "time": "8:34 AM",
+          "daysAgo": 3
+        },
+        {
+          "incoming": false,
+          "text": "Adakah anda terima tempahan kek khas?",
+          "time": "9:40 AM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "Ya! Hantarkan idea anda dan kami akan membakarnya.",
+          "time": "9:41 AM",
+          "daysAgo": 1
+        }
+      ]
+    }
+  ]
+}

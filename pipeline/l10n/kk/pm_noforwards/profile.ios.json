@@ -1,0 +1,108 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "customEmoji": {
+    "leopard-ring": "assets/leopard-ring.webp",
+    "pig": "assets/pig.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Penelope",
+      "phone": "",
+      "avatarPath": "assets/penelope.jpg",
+      "premium": true,
+      "emojiStatus": "leopard-ring",
+      "lastSeen": "justNow",
+      "bio": "Үнемі күн батуы мен жаңа жерлерді іздеуде.",
+      "music": {
+        "type": "audio",
+        "path": "assets/dance-of-the-knights.mp3",
+        "title": "Dance of the Knights",
+        "performer": "Symphony Orchestra",
+        "duration": 168
+      },
+      "wallpaperPath": "assets/penelope-wallpaper.jpg",
+      "profileColor": 2,
+      "profileBackgroundEmoji": "pig",
+      "profileGifts": 3,
+      "stories": [
+        {
+          "path": "assets/post-1.jpg"
+        },
+        {
+          "path": "assets/post-2.jpg"
+        },
+        {
+          "path": "assets/post-3.jpg"
+        }
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "daysAgo": 1,
+          "time": "6:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/recital-program.pdf",
+            "name": "Recital program.pdf"
+          }
+        },
+        {
+          "incoming": true,
+          "daysAgo": 1,
+          "time": "6:13 PM",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 7
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "album",
+            "paths": [
+              "assets/cat-1.jpg",
+              "assets/cat-2.jpg",
+              "assets/cat-3.jpg",
+              "assets/cat-4.jpg",
+              "assets/cat-5.jpg"
+            ]
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:10 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/dino.webp",
+            "emoji": "🦖"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:41:30 PM",
+          "media": {
+            "type": "call",
+            "incoming": true,
+            "duration": 60
+          }
+        }
+      ],
+      "birthday": "01-04",
+      "pinnedGifts": 0,
+      "storiesSeen": true
+    }
+  ],
+  "keepCopyProtectionSheet": true,
+  "hideSendMoney": true,
+  "recordProtectedChats": true,
+  "loopStickers": false
+}

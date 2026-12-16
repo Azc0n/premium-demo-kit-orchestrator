@@ -1,0 +1,116 @@
+{
+  "_comment": "effects clip, Android 13.2.0 promo-demo profile (English). Emma (premium, online), three bubbles yesterday; the draft is typed by the script's lead. messageEffects: the manifest assets/effects.json (71 emoji effects from the designers' reaction packs, 15 premium sticker effects from PREMIUM STICKERS 5, built by assets/make_assets.py; shared with iOS). Arrivals (command deliver): Emma's thank-you with 🦄 and her round video with ❤️. STAND-INS: the sticker-effect set (the 2024 server set is not on disk: on-disk premium packs, the strawberry with gift as the tapped one), the round video (a cut of the App Store emma-round). Default wallpaper (decision). Planner drafts in drafts/.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "",
+          "read": true,
+          "time": "10:30:02 PM",
+          "weekday": "Mon",
+          "media": {
+            "type": "sticker",
+            "path": "assets/cake.tgs",
+            "emoji": "🎂"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Hey!",
+          "read": true,
+          "time": "10:30:10 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": true,
+          "text": "I'm celebrating my birthday this Saturday at 7 PM and would love for you to join! Let me know if you can make it. 💃",
+          "read": true,
+          "time": "10:30:20 PM",
+          "weekday": "Mon"
+        },
+        {
+          "incoming": false,
+          "text": "Thanks for the invite! I'm excited to celebrate with you. See you Saturday! 🥰",
+          "read": true,
+          "time": "10:30:30 PM",
+          "weekday": "Mon"
+        }
+      ],
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Math.png"
+      }
+    }
+  ],
+  "dialogOrder": [
+    "Emma"
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma",
+      "incoming": true,
+      "text": "Thank you!"
+    },
+    {
+      "peer": "Emma",
+      "incoming": true,
+      "text": "",
+      "effect": "❤️",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "size": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Math.png",
+  "demoLook": {
+    "glassBlurDp": 18,
+    "bubble": "#E0FFC7",
+    "outgoingTime": "#409445",
+    "messageTime": "10:30",
+    "hideStickerTime": true
+  }
+}

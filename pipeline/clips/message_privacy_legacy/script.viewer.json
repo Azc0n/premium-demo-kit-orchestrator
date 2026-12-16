@@ -1,0 +1,62 @@
+{
+  "feature": "message_privacy_legacy",
+  "region": "top",
+  "duration": 4.05,
+  "fps": 60,
+  "theme": "light",
+  "language": "en",
+  "_take": "iOS take B (profile.ios.viewer.json, non-Premium Alex Carter). Script t = clip t − 5.70 s: window clip 6.70-9.75 s = t 1.00-4.05; full frame 7.517-9.500 = t 1.817-3.800; lock at clip 8.033 = t 2.333.",
+  "_needs": [
+    "start.screen chat for a peer with no messages (no chat-list row)",
+    "command playLottie on chat.emptyState.lock (ChatEmptyNodePremiumRequiredChatContent.icon, loop:false in demo, ChatEmptyNode.swift:1238) — user decision 10",
+    "the emoji status frozen in the chat title (loop is not affected here, but parity with take A)"
+  ],
+  "start": {
+    "screen": "chat",
+    "peer": "Stealth Duck"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "notes": [
+    "Skeptic-corrected: one script per take and platform (no runner switches accounts inside a script; the Android parser ignores per-beat 'android' overrides). Post effects (rings, lift, flips) are NOT beats: an unknown effect name fails an Android take (PromoDemoEffects registry: dimHighlight only)."
+  ],
+  "beats": [
+    {
+      "t": 1.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "elements": [
+          "statusBar",
+          "nav.title",
+          "chat.emptyState.card",
+          "chat.emptyState.lock",
+          "chat.emptyState.button"
+        ]
+      },
+      "note": "clip 6.70 s: first edge-on, the chat must already be settled"
+    },
+    {
+      "t": 2.333,
+      "action": "command",
+      "name": "playLottie",
+      "params": {
+        "target": "chat.emptyState.lock",
+        "once": true
+      },
+      "note": "clip 8.033 s, frames 482-512"
+    },
+    {
+      "t": 2.85,
+      "action": "wait",
+      "until": 4.05,
+      "note": "hold to clip 9.75 s (second edge-on 9.72 s)"
+    },
+    {
+      "t": 4.55,
+      "action": "end",
+      "note": "duration + tail"
+    }
+  ]
+}

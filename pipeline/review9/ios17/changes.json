@@ -1,0 +1,1119 @@
+{
+  "advanced_chat_management": {},
+  "business_bots": {
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "jellyfish"
+        ],
+        "{root}/pipeline/review9/ios17/assets/tulip.tgs"
+      ],
+      [
+        [
+          "customEmoji",
+          "coral"
+        ],
+        "{root}/pipeline/assets/imported/gifts/qr5/SakuraFlower-3741.tgs"
+      ],
+      [
+        [
+          "contacts",
+          1,
+          "messages",
+          0,
+          "text"
+        ],
+        "Hi, I need a flower bouquet for my girlfriend Ariel. [🌷](tg://emoji?name=jellyfish)\n\nI guess she likes water lilies, kelp and corals [🌸](tg://emoji?name=coral)"
+      ],
+      [
+        [
+          "wallpaperPath"
+        ],
+        "{project}/pipeline/clips/wallpapers/assets/bg4/Default.png"
+      ]
+    ]
+  },
+  "business_intro": {},
+  "business_links": {
+    "script.json": [
+      [
+        [
+          "beats",
+          5,
+          "text"
+        ],
+        "Hello! Are there any seats\navailable for the next flight to\nMars, and could you provide the\nprice details?"
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "businessIntro",
+          "stickerPath"
+        ],
+        "{root}/pipeline/review5-android/clips/infinite_reactions/assets/st/RestrictedEmoji-522.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "businessIntro",
+          "emoji"
+        ],
+        "🚀"
+      ],
+      [
+        [
+          "businessLinksDemo",
+          "resolve",
+          "HFyrJH87434",
+          "message"
+        ],
+        "Hello! Are there any seats\navailable for the next flight to\nMars, and could you provide the\nprice details?"
+      ]
+    ]
+  },
+  "effects": {
+    "script.json": [
+      [
+        [
+          "stillBackground"
+        ],
+        true
+      ]
+    ]
+  },
+  "folder_tags": {
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "cake"
+        ],
+        "{root}/pipeline/review9/ios17/assets/shortcake.tgs"
+      ]
+    ]
+  },
+  "last_seen/A": {
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          2,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review9/ios17/assets/puppy.tgs"
+      ],
+      [
+        [
+          "reportDemo",
+          "reactionPack"
+        ],
+        "{project}/pipeline/clips/last_seen/reactions"
+      ]
+    ]
+  },
+  "last_seen/B": {
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          2,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review9/ios17/assets/puppy.tgs"
+      ],
+      [
+        [
+          "reportDemo",
+          "reactionPack"
+        ],
+        "{project}/pipeline/clips/last_seen/reactions"
+      ]
+    ]
+  },
+  "message_privacy/C": {
+    "script.json": [
+      [
+        [
+          "beats",
+          3,
+          "text"
+        ],
+        "Hi! I just wanted to say\nthat I love your channel!"
+      ],
+      [
+        [
+          "beats",
+          10,
+          "text"
+        ],
+        "I'm from Italy, I hope you\ncome make a video here\nsoon"
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "arrivals",
+          1,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review9/ios17/assets/wolf.tgs"
+      ]
+    ]
+  },
+  "message_privacy/S": {},
+  "message_privacy_legacy/A": {
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "duck-graduate"
+        ],
+        "{root}/pipeline/assets/imported/infinite_reactions/qr5/T772.tgs"
+      ]
+    ]
+  },
+  "message_privacy_legacy/B": {
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "duck-graduate"
+        ],
+        "{root}/pipeline/assets/imported/infinite_reactions/qr5/T772.tgs"
+      ]
+    ]
+  },
+  "more_upload": {
+    "script.json": [
+      [
+        [
+          "start",
+          "scroll"
+        ],
+        "message:4:251"
+      ],
+      [
+        [
+          "beats",
+          1,
+          "params",
+          "frame"
+        ],
+        4
+      ],
+      [
+        [
+          "beats",
+          1,
+          "params",
+          "rate"
+        ],
+        0.9254498714652957
+      ],
+      [
+        [
+          "beats",
+          10,
+          "params",
+          "at"
+        ],
+        4.39
+      ],
+      [
+        [
+          "beats",
+          10,
+          "params",
+          "videoAt"
+        ],
+        4.4
+      ],
+      [
+        [
+          "beats",
+          12,
+          "by"
+        ],
+        -557.33
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          3,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review9/ios17/assets/files.tgs"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "media",
+          "path"
+        ],
+        "{project}/pipeline/review5-ios/clips/more_upload/ios/drone-crop.mp4"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "media",
+          "thumbnailPath"
+        ],
+        "{project}/pipeline/review5-ios/clips/more_upload/ios/drone-crop.jpg"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          4,
+          "media",
+          "width"
+        ],
+        474
+      ]
+    ]
+  },
+  "no_ads": {
+    "script.json": [
+      [
+        [
+          "beats",
+          0,
+          "params",
+          "at"
+        ],
+        0.396
+      ],
+      [
+        [
+          "beats",
+          1,
+          "params",
+          "frame"
+        ],
+        20
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "channels",
+          0,
+          "messages",
+          1,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/assets/originals/duck/hd-sunglasses.tgs"
+      ],
+      [
+        [
+          "channels",
+          0,
+          "messages",
+          6,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/assets/originals/duck/hd-sunglasses.tgs"
+      ],
+      [
+        [
+          "channels",
+          0,
+          "messages",
+          11,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/assets/originals/duck/hd-sunglasses.tgs"
+      ]
+    ]
+  },
+  "pm_noforwards": {
+    "script.json": [
+      [
+        [
+          "windowHeight"
+        ],
+        {
+          "remove": true
+        }
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "customEmoji",
+          "leopard-ring"
+        ],
+        "{root}/pipeline/review9/ios17/assets/leopard-ring.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "profileBackgroundEmoji"
+        ],
+        {
+          "remove": true
+        }
+      ]
+    ]
+  },
+  "quick_replies": {
+    "profile.json": [
+      [
+        [
+          "wallpaperPath"
+        ],
+        "{project}/pipeline/clips/wallpapers/assets/bg4/Default.png"
+      ]
+    ]
+  },
+  "rich_formatting": {
+    "script.json": [
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "type",
+            "target": "composer.input",
+            "text": "",
+            "rollIn": false,
+            "hidden": true,
+            "note": "an empty composer (a draft left by an aborted pass); keeps its target so no placeholder fade is armed for it"
+          },
+          {
+            "t": 0.1,
+            "action": "command",
+            "name": "richEditorArmPhoto",
+            "params": {
+              "photo": 0
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.15,
+            "action": "command",
+            "name": "richEditorArmTable",
+            "params": {
+              "blocks": [
+                6
+              ]
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.567,
+            "action": "type",
+            "text": "Exploring the United Arab Emirates 🇦🇪\n\nFrom futuristic skylines to ancient desert settlements, the United Arab Emirates offers travelers an incredible blend of modern luxury, rich culture and breathtaking landscapes.",
+            "rollIn": true,
+            "stagger": 0.000885,
+            "note": "Reveal the whole draft as the panel opens. Keep the flag with the heading and leave an empty line before the lead.",
+            "params": {
+              "glyph": 0.174,
+              "blur": true,
+              "hintFade": true,
+              "hintFadeLag": -2.5,
+              "growLines": false
+            }
+          },
+          {
+            "t": 0.8166666666666667,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "emoji": "reveal-pencil",
+              "target": "composer.expand",
+              "size": 174,
+              "directTGS": "{project}/pipeline/review5-ios/clips/rich_formatting/extra/writing-hand-effect.tgs",
+              "mirror": false
+            },
+            "hidden": true,
+            "note": "Play the original Telegram writing effect at 60 fps around the composer button."
+          },
+          {
+            "t": 1.6,
+            "action": "command",
+            "name": "richEditorAnimate",
+            "params": {
+              "italicBlock": 2,
+              "photoImage": "../assets/review/dubai.jpg",
+              "photoDuration": 0.55,
+              "fade": 0.3
+            },
+            "hidden": true,
+            "note": "stage 2 (DECISIONS 55): arms the italic lead for the Heading step, decodes the flight's picture (the same JPEG the profile seeds), installs the photo flight / table fade"
+          },
+          {
+            "t": 1.983,
+            "action": "tap",
+            "target": "composer.expand",
+            "note": "the article editor opens"
+          },
+          {
+            "t": 2.43,
+            "action": "command",
+            "name": "effectBurst",
+            "params": {
+              "release": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 2.5,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "titleEnd"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.033,
+            "action": "tap",
+            "target": "editor.toolbar:add"
+          },
+          {
+            "t": 3.983,
+            "action": "tap",
+            "target": "contextMenu.item:Heading"
+          },
+          {
+            "t": 4.95,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 4.983,
+            "action": "tap",
+            "target": "editor.toolbar:attach",
+            "note": "the armed photo, no attachment menu; stage 2: it flies out of the paperclip into its block (f305-f341), no caret reveal jump"
+          },
+          {
+            "t": 5.083,
+            "action": "command",
+            "name": "richEditorScroll",
+            "params": {
+              "from": 5.083,
+              "until": 12.017,
+              "curve": [
+                0.236,
+                0.004,
+                0.444,
+                0.977
+              ],
+              "endOffset": 2333.5,
+              "finalAt": 6.9
+            },
+            "hidden": true,
+            "note": "stage 2: one scroll from the photo to Send (old clip f301-f720: cubic-bezier fit of its per-frame shifts, rms 0.003); the take scrolls to the end the warm-up measured, endOffset (the stage-1 log's end) only without a warm-up"
+          },
+          {
+            "t": 5.51,
+            "action": "command",
+            "name": "richEditorReveal",
+            "params": {
+              "blocks": [
+                3,
+                4,
+                5
+              ],
+              "atEnd": true,
+              "stagger": 0.098,
+              "fade": 0.255
+            },
+            "hidden": true,
+            "note": "V5: delayed Dubai reveal cleanly before table pop"
+          },
+          {
+            "t": 5.96,
+            "action": "command",
+            "name": "richEditorFocus",
+            "params": {
+              "caret": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 6.0,
+            "action": "tap",
+            "target": "editor.toolbar:table",
+            "note": "V5: radial spring pop from table toolbar button"
+          },
+          {
+            "t": 6.61,
+            "action": "command",
+            "name": "richEditorReveal",
+            "params": {
+              "blocks": [
+                7,
+                8
+              ],
+              "atEnd": true,
+              "stagger": 0.146,
+              "fade": 0.285
+            },
+            "hidden": true,
+            "note": "'Things to Do' then its list"
+          },
+          {
+            "t": 6.955,
+            "action": "command",
+            "name": "richEditorReveal",
+            "params": {
+              "from": 9,
+              "atEnd": true,
+              "fade": 0.3
+            },
+            "hidden": true,
+            "note": "the rest of the article, below the fold (0.15 s after the list's timer, so a stall cannot put it before the list)"
+          },
+          {
+            "t": 11.983,
+            "action": "tap",
+            "target": "editor.send",
+            "note": "the ring; the send is the command (a synthetic touch does not reach the glass button); swallowed: the editor closes, the composer empties",
+            "touch": false
+          },
+          {
+            "t": 11.983,
+            "action": "command",
+            "name": "richEditorSend",
+            "hidden": true
+          },
+          {
+            "t": 13.8,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 14.6,
+            "action": "end"
+          }
+        ]
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "reportDemo",
+          "reactionPack"
+        ],
+        "{project}/pipeline/clips/rich_formatting/assets/reactions"
+      ]
+    ]
+  },
+  "todo": {
+    "script.json": [
+      [
+        [
+          "beats",
+          17,
+          "params",
+          "frame"
+        ],
+        73
+      ],
+      [
+        [
+          "beats",
+          18,
+          "t"
+        ],
+        8.511
+      ],
+      [
+        [
+          "beats",
+          19,
+          "t"
+        ],
+        8.621
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "wallpaperPath"
+        ],
+        "{project}/pipeline/clips/wallpapers/assets/bg4/Valentine.png"
+      ]
+    ]
+  },
+  "translations": {
+    "script.json": [
+      [
+        [
+          "beats",
+          15,
+          "t"
+        ],
+        8.3
+      ],
+      [
+        [
+          "beats",
+          16,
+          "t"
+        ],
+        8.403
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "reportDemo",
+          "reactions",
+          0,
+          "path"
+        ],
+        "{root}/pipeline/review5-android/clips/translations/assets/emoji/yellow-heart-650.tgs"
+      ],
+      [
+        [
+          "reportDemo",
+          "reactions",
+          1,
+          "path"
+        ],
+        "{root}/pipeline/review5-android/clips/translations/assets/emoji/blue-heart-653.tgs"
+      ],
+      [
+        [
+          "groups",
+          0,
+          "messages",
+          2,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review9/ios17/assets/dragon.tgs"
+      ]
+    ]
+  },
+  "wallpapers": {
+    "script.json": [
+      [
+        [
+          "duration"
+        ],
+        14.5
+      ],
+      [
+        [
+          "lead"
+        ],
+        1.5
+      ],
+      [
+        [
+          "beats"
+        ],
+        [
+          {
+            "t": -1.14,
+            "action": "scroll",
+            "target": "chat",
+            "by": 150,
+            "duration": 0.46,
+            "easing": "easeInOut",
+            "hidden": true
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "playSticker",
+            "params": {
+              "frame": 150,
+              "rate": 1.0368663594470047,
+              "period": 868,
+              "renderServer": true
+            },
+            "hidden": true,
+            "_stage2": "row 6 / DECISIONS 56 (no triple exposure): the 😂 (profile: assets/lol-186.tgs = lol.tgs retimed to 186 frames) from prerendered frames on the render server, one table of N-2 = 928 clip frames holding 5 loops (rate 930/928 >= 1: no sticker frame repeats, 2 skipped over the clip). Armed at clip frame -30: key 0 = (156 + round(30 x 1.00216)) mod 186 = frame 0 (185 if the beat ticks one frame late): both in the tears-full window (185, 0-5). f929 shows key 928 = key 0; the step f928 -> f929 is an ordinary +1."
+          },
+          {
+            "t": -0.5,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true,
+            "note": "stage 3: the 🇫🇷 / 😋 inline emoji from frame 0 at -0.5 s (f0 shows frame 30)"
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "t0"
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "applyForBothLock",
+            "params": {
+              "lock": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "followChatWallpaper",
+            "hidden": true
+          },
+          {
+            "t": 0.0,
+            "action": "command",
+            "name": "wallpapersSetup",
+            "params": {
+              "deferUpload": true,
+              "uploadDuration": 0.485,
+              "holdUploadingWallpaper": true,
+              "prerenderEffect": "❤️‍🔥"
+            },
+            "hidden": true,
+            "_stage2": "OfflineDemoWallpapersStage2.swift: the Apply tap closes the preview at once and parks the upload (startWallpaperUpload starts it); 0 → 100 % in 0.65 s (the old clip: ~13 % at f674 → 100 % at f713); the chat keeps its wallpaper until 100 %; the ❤️‍🔥 effect frames rendered off the main thread during the warm-up."
+          },
+          {
+            "t": 0.82,
+            "action": "tap",
+            "target": "nav.title",
+            "note": "V5: pulled -0.18s earlier to align with REF"
+          },
+          {
+            "t": 1.533333,
+            "action": "tap",
+            "target": "profile.action:More"
+          },
+          {
+            "t": 2.483333,
+            "action": "tap",
+            "target": "contextMenu.item:Change Wallpaper"
+          },
+          {
+            "t": 3.133333,
+            "action": "command",
+            "name": "selectTheme",
+            "params": {
+              "emoticon": "💜"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.315,
+            "action": "command",
+            "name": "selectTheme",
+            "params": {
+              "emoticon": "🎄"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.5,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at3.5"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.548,
+            "action": "command",
+            "name": "selectTheme",
+            "params": {
+              "emoticon": "🏠"
+            },
+            "hidden": true
+          },
+          {
+            "t": 3.9,
+            "action": "tap",
+            "target": "sheet.button:Choose Wallpaper from Photos"
+          },
+          {
+            "t": 4.55,
+            "action": "tap",
+            "x": 201,
+            "y": 342
+          },
+          {
+            "t": 5.616667,
+            "action": "tap",
+            "x": 364,
+            "y": 102
+          },
+          {
+            "t": 5.95,
+            "action": "drag",
+            "from": {
+              "x": 298,
+              "y": 442
+            },
+            "to": {
+              "x": 160,
+              "y": 442
+            },
+            "duration": 1.015
+          },
+          {
+            "t": 7.033333,
+            "action": "drag",
+            "from": {
+              "x": 160,
+              "y": 442
+            },
+            "to": {
+              "x": 298,
+              "y": 442
+            },
+            "duration": 0.72
+          },
+          {
+            "t": 8.25,
+            "action": "command",
+            "name": "applyForBothLock",
+            "params": {
+              "lock": false
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.4,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at9.4"
+            },
+            "hidden": true
+          },
+          {
+            "t": 9.65,
+            "action": "tap",
+            "x": 201,
+            "y": 567
+          },
+          {
+            "t": 10.2,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at10.2"
+            },
+            "hidden": true
+          },
+          {
+            "t": 10.333333,
+            "action": "command",
+            "name": "startWallpaperUpload",
+            "hidden": true
+          },
+          {
+            "t": 10.5,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at10.5"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.0,
+            "action": "command",
+            "name": "setPresence",
+            "params": {
+              "peer": "Alicia",
+              "state": "online"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.2,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at11.2"
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.283333,
+            "action": "command",
+            "name": "deliver",
+            "params": {
+              "message": 0,
+              "now": true,
+              "unseen": true
+            },
+            "hidden": true
+          },
+          {
+            "t": 11.383333,
+            "action": "command",
+            "name": "playEmojiEffect",
+            "params": {
+              "emoji": "❤️‍🔥",
+              "fadeAt": 13.77,
+              "fade": 0.24
+            },
+            "hidden": true
+          },
+          {
+            "t": 12.4,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at12.4"
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.7,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "at13.7"
+            },
+            "hidden": true
+          },
+          {
+            "t": 13.9,
+            "action": "command",
+            "name": "resetWallpaperChat",
+            "params": {
+              "peer": "Alicia"
+            },
+            "hidden": true,
+            "_stage2": "was 15.18: the app's deletion + scroll back + 0.3 s wallpaper cross-fade need ~32 frames to rest (stage-1 take: still moving at f929, 93 % of the scroll 17 frames after the start); from f891 they rest by ~f924 and f929 equals f0 without a dissolve"
+          },
+          {
+            "t": 14.2,
+            "action": "command",
+            "name": "restartInlineEmoji",
+            "params": {
+              "frame": 0
+            },
+            "hidden": true,
+            "warmup": false
+          },
+          {
+            "action": "command",
+            "hidden": true,
+            "t": 14.2,
+            "name": "restoreStatusBar",
+            "params": {}
+          },
+          {
+            "t": 14.45,
+            "action": "command",
+            "name": "logGeometry",
+            "params": {
+              "label": "end"
+            },
+            "hidden": true
+          },
+          {
+            "t": 15.0,
+            "action": "end"
+          }
+        ]
+      ],
+      [
+        [
+          "sheetTopInset"
+        ],
+        7
+      ],
+      [
+        [
+          "hidePagedown"
+        ],
+        true
+      ]
+    ],
+    "profile.json": [
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          0,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review5-android/clips/wallpapers/assets/paris-original.jpg"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "messages",
+          3,
+          "media",
+          "path"
+        ],
+        "{root}/pipeline/review5-android/clips/effects/assets/stickers/14/sticker.tgs"
+      ],
+      [
+        [
+          "contacts",
+          0,
+          "profileBackgroundEmoji"
+        ],
+        {
+          "remove": true
+        }
+      ]
+    ]
+  }
+}

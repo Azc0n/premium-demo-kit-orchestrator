@@ -1,0 +1,5 @@
+# Библиотеки сборки Android
+
+Архив android-vendor.zip для версии 13.4.7 (7432, beta/private, ee5e9a7659a42aaea77ddd6d233b708adaab2781) переносит на другой Mac 8 894 файла, нужных для промосборки. В комплект входят исходники Media3 и JLaTeXMath, файлы CMake, заголовки, готовые статические библиотеки из рабочей версии. Проверка использует SHA-256 из clients/android/dependencies.tsv и двух записей в clients/android/dependencies.demo.tsv. В демоверсии libtwidget_rust.a обезличен путь к кешу Rust, а из комментария в openssl/pem.h убран пример публичного ключа. Длины файлов при этом остались прежними. Отдельная копия tmessages-beta-private для этого способа не нужна.
+
+Файл `dependencies/android-vendor.zip` включён в дерево исходников. SHA-256 закреплён в [загрузчике](../pipeline/localize14/android/bootstrap.py) и [контрольной сумме](android-vendor.zip.sha256). При запуске из корня проекта команда `python pipeline/localize14/rebuild.py prepare --offline --platform android` проверяет материалы для всех языков и разворачивает архив в рабочей копии клиента. Для настройки SDK повторите эту команду без `--offline`.

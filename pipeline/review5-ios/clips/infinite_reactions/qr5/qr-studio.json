@@ -1,0 +1,1160 @@
+{
+  "packs": [
+    {
+      "title": "Fox & Friends",
+      "shortName": "FoxEmoji",
+      "emoji": [
+        {
+          "name": "fox-01",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1304.tgs"
+        },
+        {
+          "name": "fox-02",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U109.tgs"
+        },
+        {
+          "name": "fox-03",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U235.tgs"
+        },
+        {
+          "name": "fox-04",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U107.tgs"
+        },
+        {
+          "name": "fox-grin",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2080.tgs"
+        },
+        {
+          "name": "fox-06",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U239.tgs"
+        },
+        {
+          "name": "fox-07",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U237.tgs"
+        },
+        {
+          "name": "fox-08",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U241.tgs"
+        },
+        {
+          "name": "fox-09",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U289.tgs"
+        },
+        {
+          "name": "fox-10",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U285.tgs"
+        },
+        {
+          "name": "fox-11",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U283.tgs"
+        },
+        {
+          "name": "fox-12",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U287.tgs"
+        },
+        {
+          "name": "fox-13",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G40.tgs"
+        },
+        {
+          "name": "fox-14",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G42.tgs"
+        },
+        {
+          "name": "fox-15",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G44.tgs"
+        },
+        {
+          "name": "fox-16",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G48.tgs"
+        },
+        {
+          "name": "fox-17",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U275.tgs"
+        },
+        {
+          "name": "fox-18",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U277.tgs"
+        },
+        {
+          "name": "fox-19",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2184.tgs"
+        },
+        {
+          "name": "fox-star-eyes",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3462.tgs"
+        },
+        {
+          "name": "fox-21",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2191.tgs"
+        },
+        {
+          "name": "fox-22",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2187.tgs"
+        },
+        {
+          "name": "fox-23",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2190.tgs"
+        },
+        {
+          "name": "fox-24",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2209.tgs"
+        },
+        {
+          "name": "fox-25",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1246.tgs"
+        },
+        {
+          "name": "fox-26",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1247.tgs"
+        },
+        {
+          "name": "fox-27",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1248.tgs"
+        },
+        {
+          "name": "fox-mindblown",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U149.tgs"
+        },
+        {
+          "name": "fox-29",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U151.tgs"
+        },
+        {
+          "name": "fox-30",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U153.tgs"
+        },
+        {
+          "name": "fox-31",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2185.tgs"
+        },
+        {
+          "name": "fox-32",
+          "emoji": "🦊",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2018.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Hand Emoji",
+      "shortName": "HandEmoji",
+      "emoji": [
+        {
+          "name": "hand-clap",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1086.tgs"
+        },
+        {
+          "name": "hand-up",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1098.tgs"
+        },
+        {
+          "name": "hand-down",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1091.tgs"
+        },
+        {
+          "name": "hand-shake",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1094.tgs"
+        },
+        {
+          "name": "hand-05",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1087.tgs"
+        },
+        {
+          "name": "hand-06",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1101.tgs"
+        },
+        {
+          "name": "hand-07",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1116.tgs"
+        },
+        {
+          "name": "hand-08",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1090.tgs"
+        },
+        {
+          "name": "hand-09",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1088.tgs"
+        },
+        {
+          "name": "hand-10",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1089.tgs"
+        },
+        {
+          "name": "hand-11",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1092.tgs"
+        },
+        {
+          "name": "hand-12",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1093.tgs"
+        },
+        {
+          "name": "hand-13",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1095.tgs"
+        },
+        {
+          "name": "hand-14",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1096.tgs"
+        },
+        {
+          "name": "hand-15",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1097.tgs"
+        },
+        {
+          "name": "hand-16",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1099.tgs"
+        },
+        {
+          "name": "hand-17",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1100.tgs"
+        },
+        {
+          "name": "hand-18",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1102.tgs"
+        },
+        {
+          "name": "hand-19",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1103.tgs"
+        },
+        {
+          "name": "hand-20",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1104.tgs"
+        },
+        {
+          "name": "hand-21",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1105.tgs"
+        },
+        {
+          "name": "hand-22",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1107.tgs"
+        },
+        {
+          "name": "hand-23",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1108.tgs"
+        },
+        {
+          "name": "hand-24",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1109.tgs"
+        },
+        {
+          "name": "hand-25",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1110.tgs"
+        },
+        {
+          "name": "hand-26",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1111.tgs"
+        },
+        {
+          "name": "hand-27",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1112.tgs"
+        },
+        {
+          "name": "hand-28",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1113.tgs"
+        },
+        {
+          "name": "hand-29",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1114.tgs"
+        },
+        {
+          "name": "hand-30",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1115.tgs"
+        },
+        {
+          "name": "hand-31",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1117.tgs"
+        },
+        {
+          "name": "hand-32",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1118.tgs"
+        },
+        {
+          "name": "hand-33",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1119.tgs"
+        },
+        {
+          "name": "hand-34",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1120.tgs"
+        },
+        {
+          "name": "hand-35",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1501.tgs"
+        },
+        {
+          "name": "hand-36",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1581.tgs"
+        },
+        {
+          "name": "hand-37",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1468.tgs"
+        },
+        {
+          "name": "hand-38",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1478.tgs"
+        },
+        {
+          "name": "hand-39",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1457.tgs"
+        },
+        {
+          "name": "hand-40",
+          "emoji": "🤚",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1511.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "emoji": [
+        {
+          "name": "frog",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1062.tgs"
+        },
+        {
+          "name": "frog-02",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1068.tgs"
+        },
+        {
+          "name": "frog-03",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1073.tgs"
+        },
+        {
+          "name": "frog-04",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1076.tgs"
+        },
+        {
+          "name": "frog-05",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1072.tgs"
+        },
+        {
+          "name": "frog-06",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1067.tgs"
+        },
+        {
+          "name": "frog-07",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1071.tgs"
+        },
+        {
+          "name": "frog-08",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1070.tgs"
+        },
+        {
+          "name": "frog-09",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1059.tgs"
+        },
+        {
+          "name": "frog-10",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1060.tgs"
+        },
+        {
+          "name": "frog-11",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1061.tgs"
+        },
+        {
+          "name": "frog-12",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1063.tgs"
+        },
+        {
+          "name": "frog-13",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1064.tgs"
+        },
+        {
+          "name": "frog-14",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1065.tgs"
+        },
+        {
+          "name": "frog-15",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1066.tgs"
+        },
+        {
+          "name": "frog-16",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1069.tgs"
+        },
+        {
+          "name": "frog-17",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1074.tgs"
+        },
+        {
+          "name": "frog-18",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1075.tgs"
+        },
+        {
+          "name": "frog-19",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1077.tgs"
+        },
+        {
+          "name": "frog-20",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1078.tgs"
+        },
+        {
+          "name": "frog-21",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1079.tgs"
+        },
+        {
+          "name": "frog-22",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1080.tgs"
+        },
+        {
+          "name": "frog-23",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1081.tgs"
+        },
+        {
+          "name": "frog-24",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1082.tgs"
+        },
+        {
+          "name": "frog-25",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1083.tgs"
+        },
+        {
+          "name": "frog-26",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1084.tgs"
+        },
+        {
+          "name": "frog-27",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T1085.tgs"
+        },
+        {
+          "name": "frog-28",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U7.tgs"
+        },
+        {
+          "name": "frog-29",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U9.tgs"
+        },
+        {
+          "name": "frog-30",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G1985.tgs"
+        },
+        {
+          "name": "frog-31",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/U93.tgs"
+        },
+        {
+          "name": "frog-32",
+          "emoji": "🐸",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T2133.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Duck Emoji",
+      "shortName": "DuckEmoji",
+      "emoji": [
+        {
+          "name": "duck-01",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T758.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-grin",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T813.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-03",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T760.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-sweat",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T762.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-05",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T770.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-06",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T782.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-07",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T797.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-08",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T775.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-09",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T781.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-10",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T777.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-11",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T785.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-12",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T795.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-13",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T824.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-14",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T764.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-15",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T848.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-party",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T799.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-17",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T763.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-18",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T793.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-19",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T771.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-20",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T769.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-21",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T832.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-22",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T773.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-23",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T759.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-24",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T776.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-25",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T761.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-26",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T794.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-27",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T826.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-28",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T792.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-29",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T772.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-30",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T766.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-31",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T788.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-32",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T807.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-33",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T783.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-34",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T767.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-35",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T778.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-36",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T765.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-37",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T779.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-38",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T780.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-39",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T798.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-40",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T787.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-41",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T809.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-42",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T768.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-43",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T810.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-44",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T774.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-45",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T789.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-46",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T786.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-47",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T812.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-48",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T840.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-49",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T834.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-50",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T796.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-51",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T784.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-52",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T811.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-53",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T803.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-54",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T820.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-55",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T800.tgs",
+          "emoji": "🐥"
+        },
+        {
+          "name": "duck-56",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/T802.tgs",
+          "emoji": "🐥"
+        }
+      ]
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "emoji": [
+        {
+          "emoji": "😡",
+          "name": "mad-0",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3110.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-1",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3111.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-2",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3112.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-3",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3113.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-4",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3114.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-5",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3115.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-6",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3116.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-7",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3117.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-8",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3118.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-9",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3119.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-10",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3120.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-11",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3121.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-12",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3122.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-13",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3123.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-14",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3124.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-15",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3125.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-16",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3126.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-17",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3127.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-18",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3128.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-19",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3129.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-20",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3130.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-21",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3131.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-22",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3132.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-23",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3133.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-24",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3134.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-25",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3135.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-26",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3136.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-27",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3137.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-28",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3138.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-29",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3139.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-30",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3140.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "mad-31",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G3141.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Robo Emoji",
+      "shortName": "RoboEmoji",
+      "emoji": [
+        {
+          "emoji": "🤖",
+          "name": "robo-0",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2930.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-1",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2931.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-2",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2932.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-3",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2933.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-4",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2934.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-5",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2935.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-6",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2936.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-7",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2937.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-8",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2938.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-9",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2939.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-10",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2940.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-11",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2941.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-12",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2942.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-13",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2943.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-14",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2944.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-15",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2945.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-16",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2946.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-17",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2947.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-18",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2948.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-19",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2949.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-20",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2950.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-21",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2951.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-22",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2952.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-23",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2953.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-24",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2954.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-25",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2955.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-26",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2956.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-27",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2957.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-28",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2958.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-29",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2959.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-30",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2960.tgs"
+        },
+        {
+          "emoji": "🤖",
+          "name": "robo-31",
+          "file": "@PROJECT@/pipeline/review5-ios/clips/infinite_reactions/qr5/G2961.tgs"
+        }
+      ]
+    }
+  ]
+}

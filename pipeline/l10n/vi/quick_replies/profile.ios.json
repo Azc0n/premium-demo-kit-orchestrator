@@ -1,0 +1,185 @@
+{
+  "firstName": "Cozy Cup",
+  "lastName": "Café",
+  "phone": "14155550100",
+  "username": "cozycup",
+  "premium": true,
+  "walletDemo": false,
+  "avatarPath": "assets/cafe-logo.jpg",
+  "contacts": [
+    {
+      "firstName": "Evelyn",
+      "phone": "",
+      "username": "evelyn",
+      "contact": true,
+      "premium": true,
+      "isOnline": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "👋",
+          "time": "9:41:02 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Chào quán, hôm nay quán mở cửa mấy giờ?",
+          "time": "9:41:03 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Quán mở cửa từ 11:00 đến 20:00 mỗi ngày",
+          "time": "9:41:06 PM"
+        },
+        {
+          "incoming": true,
+          "text": "Cho mình xem thực đơn nhé?",
+          "time": "9:41:09 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Đây là thực đơn mới nhất của quán",
+          "time": "9:41:12 PM",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "incoming": true,
+          "text": "Mình có cần đặt bàn trước không?",
+          "time": "9:41:15 PM"
+        }
+      ],
+      "outgoingRead": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/evelyn.jpg"
+    }
+  ],
+  "quickReplies": [
+    {
+      "shortcut": "menu",
+      "messages": [
+        {
+          "text": "Đây là thực đơn mới nhất của quán",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "hours",
+      "messages": [
+        {
+          "text": "Quán mở cửa từ 11:00 đến 20:00 mỗi ngày"
+        }
+      ]
+    },
+    {
+      "shortcut": "special",
+      "messages": [
+        {
+          "text": "Món đặc biệt tuần này là gnocchi sốt pomodoro với phô mai mozzarella tươi, giá $16.50",
+          "media": {
+            "type": "photo",
+            "path": "assets/gnocchi.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "reservation",
+      "messages": [
+        {
+          "text": "Quán không nhận đặt bàn – phục vụ theo thứ tự khách đến trước."
+        }
+      ]
+    },
+    {
+      "shortcut": "favorites",
+      "messages": [
+        {
+          "text": "Các món bán chạy nhất khiến khách hàng luôn quay lại: trứng chần Benedict, bánh mì bơ nướng và flat white đặc trưng của quán.",
+          "media": {
+            "type": "photo",
+            "path": "assets/eggs-benedict.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "shortcut": "allergies",
+      "messages": [
+        {
+          "text": "Nếu bạn có chế độ ăn kiêng hay dị ứng nào, hãy báo cho chúng tôi để được gợi ý món phù hợp nhé."
+        },
+        {
+          "text": "Không gluten: món gnocchi, salad và súp trong ngày đều có thể chế biến không gluten."
+        },
+        {
+          "text": "Không sữa động vật: chọn sốt pomodoro không mozzarella và sữa yến mạch cho mọi loại cà phê."
+        },
+        {
+          "text": "Dị ứng hạt: sốt pesto và granola có chứa hạt; các món còn lại đều không có hạt."
+        },
+        {
+          "text": "Thuần chay: bánh mì bơ nướng, tô đậu lăng và súp cà chua hoàn toàn thuần chay."
+        },
+        {
+          "text": "Trứng: trứng chần Benedict, mì carbonara và tiramisu đều có trứng."
+        },
+        {
+          "text": "Động vật có vỏ: chỉ món cơm paella Thứ Sáu có chứa hải sản có vỏ."
+        },
+        {
+          "text": "Bếp của quán khá nhỏ nên không thể loại trừ hoàn toàn dấu vết chất gây dị ứng – vui lòng báo cho nhân viên phục vụ."
+        }
+      ]
+    },
+    {
+      "shortcut": "payment",
+      "messages": [
+        {
+          "text": "Chúng tôi nhận tiền mặt, thẻ tín dụng/ghi nợ và thanh toán di động. Hãy báo nếu bạn cần hóa đơn nhé."
+        }
+      ]
+    },
+    {
+      "shortcut": "takeout",
+      "messages": [
+        {
+          "text": "Có ạ, quán có bán mang về! Bạn xem thực đơn tại đây và gửi đơn – món sẽ sẵn sàng sau khoảng 20 phút."
+        },
+        {
+          "text": "Đây là thực đơn mới nhất của quán",
+          "media": {
+            "type": "file",
+            "path": "assets/menu.pdf",
+            "name": "menu.pdf",
+            "thumbnailPath": "assets/menu-cover.jpg"
+          }
+        },
+        {
+          "text": "Nhận đồ tại quầy – chỉ cần đọc tên của bạn."
+        },
+        {
+          "text": "Chúng tôi cũng giao hàng trong bán kính 2 km với đơn trên $20."
+        }
+      ]
+    },
+    {
+      "shortcut": "feedback",
+      "messages": [
+        {
+          "text": "Chúng tôi rất trân trọng góp ý của bạn! Hãy chia sẻ trải nghiệm hoặc điều bạn muốn quán cải thiện nhé."
+        }
+      ]
+    }
+  ],
+  "sendTime": "9:41:30 PM"
+}

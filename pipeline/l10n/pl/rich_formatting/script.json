@@ -1,0 +1,239 @@
+{
+  "feature": "rich_formatting",
+  "region": "top",
+  "duration": 14.0,
+  "frames": 840,
+  "fps": 60,
+  "theme": "light",
+  "language": "pl",
+  "start": {
+    "screen": "chat",
+    "peer": "Traveling Devs",
+    "scroll": "bottom",
+    "composer": "empty (Broadcast placeholder)"
+  },
+  "lead": 2.0,
+  "tail": 0.6,
+  "warmup": true,
+  "loop": {
+    "type": "fixedPoint",
+    "note": "The start already contains the result: the seeded article is the last bubble at frame 0 and at frame 839. The send is swallowed in demo mode (no message enqueued), so the chat returns to the identical offset; the composer must read 'Broadcast' with the mic button again. Geometry (list offset, composer height) is logged at t=0 and t=13.8 and must be equal; the delivered last frame is bit-identical to the first (finish_clip.py --seam force)."
+  },
+  "notes": [
+    "Times are clip seconds at 60 fps from the storyboard (frame/60); the two platforms share one timeline.",
+    "Beats 'select' and 'menu' conflict with the current apps: a text selection switches the iOS toolbar to the formatting bar (no '+'; its quote icon opens the block menu WITHOUT Heading) and the Android toolbar to its formatting panel for any selection over paragraph text. Plan A on both: the selection beat is replaced by a first-responder caret in the title (keyboard suppressed), which the Heading command needs. Plan B in plan.md section 3 needs a demo tweak.",
+    "The current Heading item opens a sub-menu (Heading 1-6, both platforms). Default plan: one extra visible tap on 'Heading 1' at 4.35 s; the restyle moves to 4.37-4.75 s and the hold before the paperclip shrinks (plan.md section 6, decision 1).",
+    "Post-production effects of the old clip (marker doodles, lens/liquid-glass inserts, text write-in with blur, per-block grey fade-in, tap rings) are not app features: see plan.md section 3 for the per-effect proposal. Tap rings come from taps.json via finish_clip.py.",
+    "Android: 'Aa' = editor.toolbar:text (iv_text icon), status bar 10:30 per the final-requirements doc (the old Android clip had none).",
+    "Skeptic review: Android toolbar order is emoji, Aa, list, table, formula, attach (not Aa first); taps.json x values are old-frame positions, not the current pills."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "target": "chat",
+      "params": {
+        "name": "logGeometry",
+        "elements": [
+          "chat.list.offset",
+          "composer",
+          "nav"
+        ]
+      },
+      "note": "positioned (frames 0-29 static hold)"
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "composer.input",
+      "params": {
+        "text": "Odkrywając Zjednoczone Emiraty Arabskie 🇦🇪\nOd futurystycznych panoram po dawne pustynne osady – Zjednoczone Emiraty Arabskie oferują niezwykłe połączenie nowoczesnego luksusu, bogatej kultury i zapierających dech w piersiach krajobrazów.",
+        "rollIn": true,
+        "stagger": 0.002
+      },
+      "note": "frames 34-53: draft appears, composer grows, Ai + expand buttons pop in, list scrolls up ~153 pt; composer stays unfocused (no keyboard). Old clip: left-to-right blur reveal (post) -> in-app roll-in. Skeptic fix: stagger is per character (~213): 0.002 s -> reveal 0.43 s (storyboard 34-53), last glyph ~1.42 s; 0.012 s would still be rolling at the expand tap"
+    },
+    {
+      "t": 0.867,
+      "action": "effect",
+      "target": "composer.expand",
+      "params": {
+        "name": "markerDoodles",
+        "until": 2.27
+      },
+      "note": "frames 52-136: 3D marker pens scribble around the expand icon, particle burst at 120-139. Post-production motion graphic; proposal (b) pipeline overlay from the user's AE comp, else (c) drop"
+    },
+    {
+      "t": 1.983,
+      "action": "tap",
+      "target": "composer.expand",
+      "note": "frame 119 touch (ring 98-119); editor opens 120-139 (iOS: modal sheet, status bar white on black; Android: full-screen page with animateEnterView)"
+    },
+    {
+      "t": 2.533,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "placeCaret",
+        "block": "title",
+        "offset": "end",
+        "firstResponder": true,
+        "suppressKeyboard": true
+      },
+      "hidden": true,
+      "note": "plan A: the editor becomes first responder with the keyboard suppressed (iOS customInputView = EmptyInputView; Android hardware keyboard) and the caret at the end of the title. REQUIRED, not cosmetic: without a caret iOS Heading 1 appends a new empty H1 at the document end and Android Heading is a no-op. The caret is visible (blinks)."
+    },
+    {
+      "t": 2.533,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "selectWord",
+        "text": "Exploring",
+        "planB": true
+      },
+      "hidden": true,
+      "note": "plan B only, refuted as a product path on BOTH platforms: a selection removes '+' and Heading on iOS (RichTextAttachmentScreen.swift:2053-2102, :1112) and swaps Android's toolbar for the formatting panel (RichEditor.java:481); keeping it needs a demo tweak that fakes the toolbar"
+    },
+    {
+      "t": 3.033,
+      "action": "tap",
+      "target": "editor.toolbar:add",
+      "note": "frame 182 touch; iOS '+' (Chat/Context Menu/Add) opens the block context menu (Heading, Text, Quote, Pullquote, Code, Formula, Button) 184-206; Android 'Aa' (iv_text) opens the ItemOptions popup (Heading, Text, Quote, Pullquote, Code, Footer)"
+    },
+    {
+      "t": 3.983,
+      "action": "tap",
+      "target": "editor.menu:Nagłówek",
+      "note": "frame 239 touch; current apps open the Heading 1-6 sub-menu (iOS pushItems with Back; Android swipeback)"
+    },
+    {
+      "t": 4.35,
+      "action": "tap",
+      "target": "editor.menu:Nagłówek 1",
+      "note": "EXTRA tap vs the old clip (decision 1); the caret's block (title) becomes a serif H1, menu dismisses 4.37-4.75; the 🇦🇪 flag is already in the draft title (decision 2)"
+    },
+    {
+      "t": 4.983,
+      "action": "tap",
+      "target": "editor.toolbar:attach",
+      "note": "frame 299 touch; the picker is bypassed: the demo inserts photos/dubai-skyline.jpg as a local image block right away (300-347). Old clip: lens bubble -> card -> full-bleed (post) -> dropped; the app's own insert animation plays"
+    },
+    {
+      "t": 4.95,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "placeCaret",
+        "block": "paragraph",
+        "offset": "end"
+      },
+      "hidden": true,
+      "note": "photo is inserted at the caret: it must land below the lead paragraph"
+    },
+    {
+      "t": 5.0,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "insertPhoto",
+        "index": 0
+      },
+      "hidden": true,
+      "note": "editor.insertMedia(local TelegramMediaImage) / listView.attachMedia(PhotoEntry); the document scrolls so the block is visible"
+    },
+    {
+      "t": 5.933,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "appendSection",
+        "blocks": "dubai",
+        "rollIn": true
+      },
+      "hidden": true,
+      "note": "frames 356-396: 'Dubai: The City of the Future' (H2), paragraph, 'Must-See Attractions' (H3) roll in below the photo (in-app glyph roll-in instead of the old blur write-in)"
+    },
+    {
+      "t": 6.1,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "placeCaret",
+        "block": "Must-See Attractions",
+        "offset": "end"
+      },
+      "hidden": true,
+      "note": "table is inserted at the caret"
+    },
+    {
+      "t": 6.117,
+      "action": "tap",
+      "target": "editor.toolbar:table",
+      "note": "frame 367 touch; the app inserts a table; the demo prefills it with the 'Where to go | What to do' rows (frames 368-408). Old clip: lens bubble with warped text (post) -> dropped"
+    },
+    {
+      "t": 6.13,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "fillTable",
+        "blocks": "dubaiTable"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.667,
+      "action": "command",
+      "target": "editor",
+      "params": {
+        "name": "appendRest",
+        "blocks": "rest"
+      },
+      "hidden": true,
+      "note": "everything after the first table is appended below the fold before the scroll starts (bullets, divider, photo 2, Abu Dhabi, quote, Highlights table, divider, Best Times table, divider, Final Thoughts)"
+    },
+    {
+      "t": 6.667,
+      "action": "scroll",
+      "target": "editor.document",
+      "params": {
+        "to": "end",
+        "duration": 5.316,
+        "easing": "storyboard",
+        "profile": "motion.csv peaks at 6.3/7.0/8.7 s, decelerating to 11.98 s"
+      },
+      "note": "frames 400-719 auto-scroll; per-block grey->colour fade-in of the old clip is post -> dropped (decision 4)"
+    },
+    {
+      "t": 11.983,
+      "action": "tap",
+      "target": "editor.send",
+      "note": "frame 719 touch (ring 698-719); demo send = swallow: editor dismisses 720-743 into the channel, composer cleared ('Broadcast', mic), seeded article remains the last bubble"
+    },
+    {
+      "t": 12.4,
+      "action": "wait",
+      "until": 13.8,
+      "note": "frames 744-827 settle; the list must land exactly on the start offset (no residual drift)"
+    },
+    {
+      "t": 13.8,
+      "action": "command",
+      "target": "chat",
+      "params": {
+        "name": "logGeometry",
+        "elements": [
+          "chat.list.offset",
+          "composer",
+          "nav"
+        ]
+      },
+      "note": "must equal the t=0 geometry; frames 828-839 static hold"
+    },
+    {
+      "t": 14.6,
+      "action": "end"
+    }
+  ]
+}

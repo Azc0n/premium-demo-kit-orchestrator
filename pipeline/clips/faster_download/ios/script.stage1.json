@@ -1,0 +1,170 @@
+{
+ "feature": "faster_download",
+ "region": "top",
+ "duration": 9.0,
+ "theme": "light",
+ "language": "en",
+ "start": {
+  "screen": "chat",
+  "peer": "Garth Yates",
+  "scroll": "message:11:110"
+ },
+ "usefulHeight": 603,
+ "stillBackground": true,
+ "lead": 2.5,
+ "tail": 0.5,
+ "warmup": false,
+ "_options": "iOS take (Android: ../script.json). As Android; bubbleZoom is a command on iOS; message indices count the loaded history from the newest (chat.historyMessage[n]). Re-take 2026-11-08: no warm-up (the take after the warm-up reset lost PDF#1: the reset re-stores the scripted-file messages, whose late history updates move the list).",
+ "beats": [
+  {
+   "t": -0.5,
+   "action": "command",
+   "name": "playSticker",
+   "params": {
+    "message": "allStickers",
+    "frame": 0,
+    "rate": 1.0018553
+   },
+   "hidden": true,
+   "note": "both stickers on one clock: three loops (540 sticker frames) over 539 clip frames — the last frame is compared with the first"
+  },
+  {
+   "t": 0.02,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "t0"
+   }
+  },
+  {
+   "t": 0.633,
+   "action": "tap",
+   "target": "chat.historyMessage[11].fileButton",
+   "note": "f38: ZIP#1's download button"
+  },
+  {
+   "t": 0.683,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 11,
+    "scale": 1.27,
+    "duration": 0.27
+   },
+   "hidden": true,
+   "note": "f41-57"
+  },
+  {
+   "t": 2.0,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 11,
+    "scale": 1.0,
+    "duration": 0.22
+   },
+   "hidden": true,
+   "note": "f120-133"
+  },
+  {
+   "t": 2.5,
+   "action": "tap",
+   "target": "chat.historyMessage[7].fileButton",
+   "note": "f150: PDF#1"
+  },
+  {
+   "t": 2.75,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 7,
+    "scale": 1.27,
+    "duration": 0.27
+   },
+   "hidden": true,
+   "note": "f165-181"
+  },
+  {
+   "t": 4.02,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 7,
+    "scale": 1.0,
+    "duration": 0.28
+   },
+   "hidden": true,
+   "note": "f241-258"
+  },
+  {
+   "t": 4.5,
+   "action": "scroll",
+   "target": "chat",
+   "params": {
+    "toMessage": 7,
+    "topOffset": 170
+   },
+   "duration": 0.5,
+   "easing": "easeOut",
+   "hidden": true,
+   "note": "f270-300: the video into view"
+  },
+  {
+   "t": 5.1,
+   "action": "tap",
+   "target": "chat.historyMessage[6].mediaButton",
+   "note": "f306: the video chip (D3)"
+  },
+  {
+   "t": 5.1,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 6,
+    "scale": 1.16,
+    "duration": 0.2
+   },
+   "hidden": true,
+   "note": "1.16 on iOS"
+  },
+  {
+   "t": 7.75,
+   "action": "command",
+   "name": "bubbleZoom",
+   "params": {
+    "message": 6,
+    "scale": 1.0,
+    "duration": 0.3
+   },
+   "hidden": true,
+   "note": "f465-483 (the shrink starts at 2.9 GB)"
+  },
+  {
+   "t": 8.5,
+   "action": "scroll",
+   "target": "chat",
+   "params": {
+    "toMessage": 5,
+    "topOffset": 110
+   },
+   "duration": 0.48,
+   "easing": "easeOut",
+   "hidden": true,
+   "note": "the loop: ZIP#2 to ZIP#1's place"
+  },
+  {
+   "t": 9.0,
+   "action": "command",
+   "name": "logGeometry",
+   "params": {
+    "label": "end"
+   },
+   "hidden": true
+  },
+  {
+   "t": 9.5,
+   "action": "end"
+  }
+ ],
+ "hidePagedown": true
+}

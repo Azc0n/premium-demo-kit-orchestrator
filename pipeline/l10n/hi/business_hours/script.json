@@ -1,0 +1,150 @@
+{
+  "feature": "business_hours",
+  "region": "top",
+  "duration": 3.5,
+  "theme": "light",
+  "language": "hi",
+  "start": {
+    "screen": "profile",
+    "peer": "स्वीट बेकरी",
+    "scroll": "infoBlockUnderNavBar",
+    "scrollOffset": 14,
+    "_scrollOffset": "Android, stage 2 (DECISIONS 24): the info card's top 14 dp below the bar, out of the 13.2 header's fade (the first bio line was washed out)",
+    "state": "hours collapsed, chevron down, Stories/Posts tab selected",
+    "note": "scroll 'infoBlockUnderNavBar' = the info block's first row (the bio) pinned right under the collapsed navigation bar; Android: PromoDemoScript.applyStartScroll -> ProfileActivity.promoDemoPinInfo() (anchored on userInfoRow); iOS: the first info section's top edge under the navigation bar"
+  },
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "pressHighlight": false,
+  "_pressHighlight": "V5: disable heavy Android cell ripple rectangle that lingered across f45-f60 & f165",
+  "loop": {
+    "returnsToStart": true,
+    "check": "the logGeometry rows at t=0 and t=3.45 must be equal (the hours cell back at 60 dp, every row at its t=0 top); last 0.5 s static; frame 209 == frame 0 (seam force)",
+    "pinned": [
+      "status bar clock",
+      "presence text (last seen recently)",
+      "demo date (Tuesday 10:30 AM) so Open and today's hours never recompute"
+    ]
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0",
+        "label": "t0"
+      },
+      "note": "the start state's rows and the arrow position (compare with the 'end' line for the loop)"
+    },
+    {
+      "t": 0.0,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "static collapsed hold, frames 0-29; the finisher draws the approach ring of beat 2 from ~f3"
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "note": "touch-down frame 30: the row toggles (iOS PeerInfoScreenBusinessHoursItemNode.demoTap -> isExpanded + requestLayout(true); Android PromoDemoScript tap (80 ms real) on ProfileHoursCell.arrowView -> onItemClick bizHoursRow). The app's own expand animation runs from f31 (Android: 320 ms fades + the rows below moving)",
+      "hidden": false
+    },
+    {
+      "t": 1.0,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "expanded hold f60-148 (1.483 s); the app's animation ends earlier, the hold is simply longer"
+    },
+    {
+      "t": 2.483,
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "note": "touch-down frame 149: collapse (f150-~179). The old clip showed no ring here; shown per requirements (user decision 1)",
+      "hidden": false
+    },
+    {
+      "t": 3.0,
+      "action": "wait",
+      "target": null,
+      "params": {},
+      "note": "collapsed hold f180-209 = the start state"
+    },
+    {
+      "t": 3.45,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end",
+        "label": "end"
+      },
+      "note": "must equal the t0 line (rows, arrow); inside the static hold"
+    },
+    {
+      "t": 4.0,
+      "action": "end",
+      "target": null,
+      "params": {},
+      "note": "duration 3.5 + tail 0.5"
+    }
+  ],
+  "targets": {
+    "profile.row:BusinessHours": "iOS: PeerInfoScreenBusinessHoursItemNode (item id ItemBusinessHours) via a demo hook in the PeerInfoScreen module; Android: the ProfileHoursCell of the profile list, found by its class (PromoDemoTargets.hoursRow; language-neutral)",
+    "profile.row:BusinessHours.chevron": "iOS: arrowIcon view (BundleIconComponent 'Item List/DownArrow', 16 pt from the right edge) centre in window; Android: ProfileHoursCell.promoDemoArrowView() centre in window (the arrow sits in the status line, so the point is the same collapsed and expanded)"
+  },
+  "setup": [
+    {
+      "action": "open",
+      "screen": "profile",
+      "peer": "Sweet Bakery",
+      "note": "pushed without animation right after launch"
+    },
+    {
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "note": "warm-up expand (unrecorded)"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.2
+    },
+    {
+      "action": "tap",
+      "target": "profile.row:BusinessHours.chevron",
+      "note": "warm-up collapse"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.0
+    },
+    {
+      "action": "scroll",
+      "target": "profile.list",
+      "to": "infoBlockUnderNavBar",
+      "note": "programmatic: info block top edge just under the collapsed navigation bar; log 'positioned'"
+    }
+  ],
+  "postEffects": [
+    {
+      "name": "tapRingExpand",
+      "old": "composited light-blue ring f5-48",
+      "proposal": "finishing pipeline (taps.json)",
+      "recommendation": "pipeline"
+    },
+    {
+      "name": "tapRingCollapse",
+      "old": "none (invisible tap at f149)",
+      "proposal": "finishing pipeline ring, fades by ~f166",
+      "recommendation": "pipeline (show it)"
+    },
+    {
+      "name": "androidStatusBarCrop",
+      "old": "flat blue band, status bar cropped",
+      "proposal": "drop; standard 10:30 status bar stays",
+      "recommendation": "drop"
+    }
+  ]
+}

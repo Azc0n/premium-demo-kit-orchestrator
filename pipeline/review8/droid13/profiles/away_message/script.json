@@ -1,0 +1,145 @@
+{
+  "feature": "away_message",
+  "region": "top",
+  "duration": 4.5,
+  "theme": "dark",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Sweet Bakery"
+  },
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "autoConfirm": 0,
+  "stableMaxPixels": 60000,
+  "loop": {
+    "kind": "in-app reset",
+    "note": "The chat returns to its empty state by splitClearChat at f239 (the bubbles leave sideways, the date pill shrinks away, the app's own empty-state fade-and-scale brings the card back). The greeting sticker is driven per content tick (playGreetingSticker): from frame 0 at -19 frames, and from frame 167 at f237 while the card is hidden, so frame 269 shows the phase of frame 0 (sticker frame 19) and nothing jumps on the visible card. logGeometry at t0 and at the end logs the card and the sticker frame for the check."
+  },
+  "beats": [
+    {
+      "t": -0.3167,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.45,
+      "action": "tap",
+      "target": "composer.input"
+    },
+    {
+      "t": 0.498,
+      "action": "type",
+      "target": "composer.input",
+      "text": "Good evening!",
+      "rollIn": false,
+      "stagger": 0.029,
+      "params": {
+        "glyph": 0.3,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 0.95,
+      "action": "wait"
+    },
+    {
+      "t": 1.517,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 1.967,
+      "action": "command",
+      "name": "injectMessage",
+      "target": "chat",
+      "params": {
+        "from": "Sweet Bakery",
+        "text": "**Sweet Bakery** is closed 🌙\nWe'll reply at 9 AM."
+      }
+    },
+    {
+      "t": 2.517,
+      "action": "wait"
+    },
+    {
+      "t": 2.6,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "result"
+      }
+    },
+    {
+      "t": 3.95,
+      "action": "command",
+      "name": "playGreetingSticker",
+      "params": {
+        "frame": 167
+      }
+    },
+    {
+      "t": 4.0167,
+      "action": "command",
+      "name": "splitClearChat",
+      "target": "chat",
+      "params": {
+        "duration": 0.233
+      }
+    },
+    {
+      "t": 4.483,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 4.5,
+      "action": "end"
+    }
+  ],
+  "effects": [],
+  "postEffectsOfOldClip": [
+    {
+      "name": "splitPushReset",
+      "frames": "241-253",
+      "handling": "dropped: the app's own delete animation (decision D7)"
+    }
+  ],
+  "translation": {
+    "textTargets": [
+      "beats[3].text",
+      "beats[6].params.text",
+      "start.peer"
+    ],
+    "rule": "Keep the two short lines and bold bakery name. Leave the greeting input and sticker timing unchanged."
+  },
+  "listClipBottom": 550,
+  "insertAnimation": {
+    "duration": 433,
+    "curve": [
+      0.35,
+      0.0,
+      0.05,
+      0.9
+    ]
+  },
+  "greetingStickerDp": 144,
+  "frames": 270
+}

@@ -1,0 +1,106 @@
+{
+  "Android/ai_compose.mp4": {
+    "frames": 720,
+    "sha256": "2bf626f1c351ad003ace2b5883d3280fccbbb5f342a06b45bbb248c71a03fe40"
+  },
+  "Android/animated_emoji.mp4": {
+    "frames": 450,
+    "sha256": "bc12a91630cddefb465d861dc86bbbef46a79aedc8df443509e012e0be688f0b"
+  },
+  "Android/animated_userpics.mp4": {
+    "frames": 480,
+    "sha256": "f4a51445aab311f73804a3b484538954f3df93caad5c9cbd638d81d47fede837"
+  },
+  "Android/away_message.mp4": {
+    "frames": 270,
+    "sha256": "16016ab5afb545d20c0b3e1ff27c377220b067b6acdd5203dc0e3553592dfdcc"
+  },
+  "Android/business_hours.mp4": {
+    "frames": 210,
+    "sha256": "ba38a64195b164331ff9f6e4403a6e2e59e746c75a36fa08ac77aec74c3623fd"
+  },
+  "Android/business_location.mp4": {
+    "frames": 210,
+    "sha256": "12fc729c5ec64bc3f984d8a91de8da71b5ed64fa3d9a0e84984843e44754b8e5"
+  },
+  "Android/emoji_status.mp4": {
+    "frames": 660,
+    "sha256": "3db750a2524da1de982be60bbbcf5378235a897395b9e6a4a9b8fe0dcc36b1cc"
+  },
+  "Android/gifts.mp4": {
+    "frames": 690,
+    "sha256": "0ba20648066c3c549be6972123bbc47e668c5ba179863b730ba10035441a5f3a"
+  },
+  "Android/greeting_message.mp4": {
+    "frames": 270,
+    "sha256": "4675201667dc9ff8ca3d55f8e0ee9d4649c573692e9b246d687f8ad2487e855d"
+  },
+  "Android/infinite_reactions.mp4": {
+    "frames": 720,
+    "sha256": "92a0d3bdeb0ad1e37e12f38366389ffc0228ce930ec597b750cd01d82dfa68e7"
+  },
+  "Android/peer_colors.mp4": {
+    "frames": 420,
+    "sha256": "ed716776848ddccd5075511f55f2f2e365a1297c70f02d828a9249ac791ea2f8"
+  },
+  "Android/saved_tags.mp4": {
+    "frames": 601,
+    "sha256": "eccffbf8935c3a2f9c2f48fb67703c6eedf9794342af32cfbf3400c1ce27b8d6"
+  },
+  "Android/voice_to_text.mp4": {
+    "frames": 450,
+    "sha256": "a57d3542568e64f7f4862cefabf3bdf34fed8fd5d9cfef154741aaeb01683420"
+  },
+  "iOS/ai_compose.mp4": {
+    "frames": 720,
+    "sha256": "754f1b6e6be324fca531da172f585e4e2cc23c0e7a5fd9125d9963f21fd84a3f"
+  },
+  "iOS/animated_emoji.mp4": {
+    "frames": 450,
+    "sha256": "2818bffc8cbd6128ff0b78ae7d21c57bd76df17c0ab3ffe8bf54857618a2cc3e"
+  },
+  "iOS/animated_userpics.mp4": {
+    "frames": 480,
+    "sha256": "59567128636c6759684d79a548678ceb016eaf61196e6901a7bb59bccf27a7b7"
+  },
+  "iOS/away_message.mp4": {
+    "frames": 270,
+    "sha256": "cb18299b65db5184b7001b63ca8a256cd442d263bb8af4643f636d592c4186bc"
+  },
+  "iOS/business_hours.mp4": {
+    "frames": 210,
+    "sha256": "257c3cb3a00161198f1cbdbd031c9ddebd3a6bc7cc7ee34518c0f5e1eff4d655"
+  },
+  "iOS/business_location.mp4": {
+    "frames": 210,
+    "sha256": "49366bdb661ef44ee3e9664a515e8e675d4cab76caba67159b55068ef5b37732"
+  },
+  "iOS/emoji_status.mp4": {
+    "frames": 660,
+    "sha256": "ac9b44562031bc5cc9db74859b27773119403e598f4dfc079cc774d207650186"
+  },
+  "iOS/gifts.mp4": {
+    "frames": 690,
+    "sha256": "948fb640bca5df798770c346ae8b233e1a04d690b7c509cad4d86cfa5dce7ca3"
+  },
+  "iOS/greeting_message.mp4": {
+    "frames": 270,
+    "sha256": "ad29fc39e5db935871070752e47ba238dfdd9986930c0bf43a3eb6f847cfc89c"
+  },
+  "iOS/infinite_reactions.mp4": {
+    "frames": 720,
+    "sha256": "831ec35bb0c8eb5a809c6547a01fb6627b7b322e4ef0a6df7e46b553714ad9d4"
+  },
+  "iOS/peer_colors.mp4": {
+    "frames": 420,
+    "sha256": "f395545e0375fe9cea70c0b7896734bfdb8e4d459c9e51d4720c2a9724753768"
+  },
+  "iOS/saved_tags.mp4": {
+    "frames": 601,
+    "sha256": "46148fa1c539f2dbcd0cc043efc9a96d3e65c8da2969af2df1c7c7e36ee84182"
+  },
+  "iOS/voice_to_text.mp4": {
+    "frames": 450,
+    "sha256": "9670214fee63ee339172e7e8254c769736fb93a393360e0fabeec1e5a8a27759"
+  }
+}

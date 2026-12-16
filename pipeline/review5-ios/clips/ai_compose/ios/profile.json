@@ -1,0 +1,206 @@
+{
+  "_comment": "ai_compose clip, iOS promo-demo profile (English). Emily Parker (stage 2, DECISIONS 11: no photo, the app's initials avatar until the supplied file), the user's S3 frog, the big 😋 as a custom emoji message; the chat's own wallpaper = the old clip's gradient over the app's doodle pattern (STAND-IN for the games pattern); aiEditor shared with Android (the styles cache + the scripted results, Translate.swift). Stage 2 (DECISIONS 43): aiResponses[].reveal streams a result word by word (TextProcessingOfflineDemo.Reveal: delayMs, durationMs, exponent of the ease-out, measured on the old clip), .steps shows a fix result correction by correction (timesMs after its arrival, crossfadeMs; diff[].old = the replaced text); customEmoji z-sparkles = the burst's ✨ (pipeline/assets APPLE EMOJI 3 ✨; named to sort last: custom emoji file ids follow the sorted names, so the other emoji keep theirs). Planner draft: drafts/profile.ios.json.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "@PROJECT@/pipeline/clips/ai_compose/assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-formal.tgs",
+    "tone-short": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-short.tgs",
+    "tone-tribal": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-tribal.tgs",
+    "tone-zen": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-zen.tgs",
+    "tone-biblical": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-biblical.tgs",
+    "tone-corp": "@PROJECT@/pipeline/clips/ai_compose/assets/tone-corp.tgs",
+    "moon": "@PROJECT@/pipeline/clips/ai_compose/assets/moon.tgs",
+    "sun": "@PROJECT@/pipeline/clips/ai_compose/assets/sun.tgs",
+    "yum": "@PROJECT@/pipeline/clips/ai_compose/assets/yum.tgs",
+    "z-sparkles": "@PROJECT@/pipeline/clips/ai_compose/assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "_stage2": "DECISIONS 11: the helmet stand-in (App Store Emma, assets/emily.jpg) is gone; the app draws its initials avatar until the supplied Emily photo",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "@PROJECT@/pipeline/clips/ai_compose/assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "Let's do dinner this week"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "What day?"
+        }
+      ],
+      "avatarPath": "@PROJECT@/pipeline/clips/ai_compose/assets/reference/emily.jpg",
+      "wallpaperPath": "@PROJECT@/pipeline/clips/ai_compose/assets/bg4/Gaming.png"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "Formal",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "Short",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "Tribal",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "Zen",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "Biblical",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "Corp",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "Thursday I am bound by toil, but Friday at sundown I go free. Or let us break bread at Saturday’s high sun. For verily it is written: \"A merry heart doeth good like a medicine.\"",
+        "reveal": {
+          "delayMs": 6,
+          "durationMs": 1810,
+          "exponent": 2.45
+        },
+        "_reveal": "Word timing matched to ink coverage and card growth through the fifth line. Let native glyphs finish settling before Short."
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "Thursday I can't, so either Friday evening or Saturday afternoon",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 815,
+          "exponent": 2.38
+        },
+        "_reveal": "Weight the first half of the line as the card shrinks. Let the last word resolve before Emojify."
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 115,
+        "text": "Thursday I can't, so either Friday evening 🌛 or Saturday afternoon 🌞",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 43,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 68,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "I should have said that I'm also available Sunday and Monday – they're my days off. Where do you want to go?",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 9,
+            "length": 4,
+            "old": "of"
+          },
+          {
+            "type": "replace",
+            "offset": 24,
+            "length": 3,
+            "old": "im"
+          },
+          {
+            "type": "replace",
+            "offset": 43,
+            "length": 6,
+            "old": "sunday"
+          },
+          {
+            "type": "replace",
+            "offset": 54,
+            "length": 6,
+            "old": "monday"
+          },
+          {
+            "type": "replace",
+            "offset": 63,
+            "length": 7,
+            "old": "there"
+          },
+          {
+            "type": "replace",
+            "offset": 84,
+            "length": 5,
+            "old": "Wear"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            240,
+            473,
+            706,
+            939,
+            1172,
+            1405
+          ],
+          "crossfadeMs": 178
+        },
+        "_steps": "old clip: the correction wave crosses line 1 f855-905, line 2 f883-945, line 3 f919-958; with the Fix touch at 13.87 the result arrives ~f846 (latency 0: no shimmer, the old showed the uncorrected text at once) and the corrections land f857 / 870 / 884 / 897 / 909 / 921, each dissolving 18 f; still f939-f988 (old 951-999, 49 f)",
+        "_diff": "diff_text = result text with TL_messageEntityDiffReplace over have, I'm, Sunday, Monday, they're, Where (UTF-16 offsets)"
+      }
+    ]
+  },
+  "wallpaperPath": "@PROJECT@/pipeline/clips/ai_compose/assets/bg4/Gaming.png"
+}

@@ -1,0 +1,187 @@
+{
+  "_comment": "animated_emoji clip, Android 13.2.0 promo-demo profile (English). Emma Torreaux (App Store cast); installed emoji packs (emojiPacks, PromoDemoEmoji) — STAND-INS: Apple-style animated smileys for Telemoji and the designers' Love Icons / Mad Emoji / Robo Emoji / Ninny Emoji packs in the old Cherry / Utya / Fox / Frog slots, the supplied Skull pack; message emoji are pack items (tg://emoji?name=pack:<shortName>/<n>). Planner draft: drafts/profile.android.json.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 AM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 6.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "chatThanos": false,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "emojiPacks": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "dir": "assets/telemoji"
+    },
+    {
+      "title": "Love Icons",
+      "shortName": "LoveIcons",
+      "dir": "assets/loveicons"
+    },
+    {
+      "title": "Mad Emoji",
+      "shortName": "MadEmoji",
+      "dir": "assets/mademoji"
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "RoboEmoji",
+      "dir": "assets/fox-characters"
+    },
+    {
+      "title": "Ninny Emoji",
+      "shortName": "NinnyEmoji",
+      "dir": "assets/ninnyemoji"
+    },
+    {
+      "title": "Skull Emoji",
+      "shortName": "SkullEmoji",
+      "dir": "assets/skullemoji"
+    },
+    {
+      "title": "Rabbit Emoji",
+      "shortName": "RabbitEmoji",
+      "dir": "assets/packs6/RabbitEmoji"
+    },
+    {
+      "title": "Hands 4 Friends",
+      "shortName": "Hands4Friends",
+      "dir": "assets/packs6/Hands4Friends"
+    },
+    {
+      "title": "Fred the Pug",
+      "shortName": "FredThePug",
+      "dir": "assets/packs6/FredThePug"
+    },
+    {
+      "title": "Crayons Emoji",
+      "shortName": "CrayonsEmoji",
+      "dir": "assets/packs6/CrayonsEmoji"
+    },
+    {
+      "title": "Froggo in Love",
+      "shortName": "FroggoInLove",
+      "dir": "assets/packs6/FroggoInLove"
+    },
+    {
+      "title": "Mashup Emoji",
+      "shortName": "MashupEmoji",
+      "dir": "assets/packs6/MashupEmoji"
+    },
+    {
+      "title": "Utya Duck",
+      "shortName": "UtyaDuck",
+      "dir": "assets/packs6/UtyaDuck"
+    },
+    {
+      "title": "Birthday Collection",
+      "shortName": "BirthdayCollection",
+      "dir": "assets/packs6/BirthdayCollection"
+    },
+    {
+      "title": "Jay and Nana",
+      "shortName": "JayAndNana",
+      "dir": "assets/packs6/JayAndNana"
+    },
+    {
+      "title": "Animated Asian Emoji",
+      "shortName": "AnimatedAsianEmoji",
+      "dir": "assets/packs6/AnimatedAsianEmoji"
+    },
+    {
+      "title": "Parenting Vibes",
+      "shortName": "ParentingVibes",
+      "dir": "assets/packs6/ParentingVibes"
+    },
+    {
+      "title": "Cutie Madeline",
+      "shortName": "CutieMadeline",
+      "dir": "assets/packs6/CutieMadeline"
+    }
+  ],
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "outgoingRead": true,
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Unicorn.png"
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "[😎](tg://emoji?name=pack:Telemoji/32)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "You coming to the party tomorrow? [💀](tg://emoji?name=pack:SkullEmoji/1)[🥳](tg://emoji?name=party)"
+        },
+        {
+          "incoming": true,
+          "read": true,
+          "time": "10:30 AM",
+          "text": "I still need to buy her a present [🐸](tg://emoji?name=ninny)[😍](tg://emoji?name=hearteyes)[🍒](tg://emoji?name=pack:LoveIcons/1)"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Emma Torreaux"
+  ],
+  "datePillToday": true,
+  "_stage3_datePillToday": "2026-11-26 (Claude), Q1 / D7: the current day's date pill reads 'Today' as the old clips and iOS (was 'November N'). Previous: profile.android.json.pre-stage3.",
+  "_stage3_fox": "REFERENCE-REVIEW: RoboEmoji slot = the real fox pack (assets/foxpack). Previous: profile.android.json.pre-stage3-fox.",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Unicorn.png",
+  "visualClock": {
+    "typingCaret": 1,
+    "turnSmile": 1
+  },
+  "panelTake": true,
+  "customEmoji": {
+    "party": "assets/promo6/party.tgs",
+    "ninny": "assets/promo6/ninny.tgs",
+    "hearteyes": "assets/promo6/hearteyes.tgs"
+  },
+  "demoLook": {
+    "glassBlurDp": 18,
+    "control": "#9553D3",
+    "link": "#8752BF",
+    "quote": "#8752BF",
+    "bubble": "#F9E7F3",
+    "incomingTime": "#96959C",
+    "messageTime": "10:30",
+    "hideStickerTime": true
+  }
+}

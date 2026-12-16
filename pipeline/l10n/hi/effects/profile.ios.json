@@ -1,0 +1,77 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41 PM",
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "हाय!",
+          "time": "9:41:10 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": true,
+          "text": "मैं इस शनिवार शाम 7 बजे अपना जन्मदिन मना रही हूँ और चाहूँगी कि तुम ज़रूर आओ! बताना अगर आ सको। 💃",
+          "time": "9:41:20 PM",
+          "daysAgo": 1
+        },
+        {
+          "incoming": false,
+          "text": "न्योते के लिए धन्यवाद! तुम्हारे साथ जश्न मनाने के लिए बहुत उत्साहित हूँ। शनिवार को मिलते हैं! 🥰",
+          "time": "9:41:30 PM",
+          "daysAgo": 1
+        }
+      ],
+      "wallpaperPath": "assets/wallpaper-math-ios.jpg"
+    }
+  ],
+  "arrivals": [
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "बहुत-बहुत धन्यवाद! आपकी प्यारी शुभकामनाओं के लिए आभारी हूँ और एक खुशहाल नए साल की उम्मीद करती हूँ।",
+      "effect": "🦄"
+    },
+    {
+      "peer": "Emma Torreaux",
+      "incoming": true,
+      "text": "",
+      "effect": "🎉",
+      "media": {
+        "type": "round",
+        "path": "assets/round.mp4",
+        "thumbnailPath": "assets/round-thumb.jpg",
+        "duration": 8,
+        "width": 480,
+        "height": 480
+      }
+    }
+  ],
+  "messageEffects": {
+    "manifest": "assets/effects.json"
+  },
+  "reportDemo": {
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE",
+    "reactions": [
+      "👍"
+    ]
+  }
+}

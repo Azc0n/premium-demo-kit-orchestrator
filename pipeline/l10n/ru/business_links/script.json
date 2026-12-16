@@ -1,0 +1,148 @@
+{
+  "feature": "business_links",
+  "region": "top",
+  "duration": 9.0,
+  "theme": "light",
+  "language": "ru",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "org.telegram.ui.Business.BusinessLinksActivity"
+    }
+  },
+  "usefulHeight": 603,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": true,
+  "slideTransitionMs": 550,
+  "_slideTransitionMs": "stage 2 (DECISIONS 10): the editor's push and the return to the list slide over the full width. 550 ms = the engine's EASE_OUT_QUINT fitted to the old clip (push f63-f91: best 583 ms, rmse 0.014; pop f512-f533: best 500 ms, rmse 0.017; the engine default 400 gives rmse 0.052 / 0.041). Fallback: delete the key (400).",
+  "autoConfirm": 0.3,
+  "_options": "Android take (iOS: ios/script.json). 9.0 s. The created link is answered by the demo and never drawn (PromoDemoBusinessLinks.isHidden), dropped while hidden. The website is the offline page in the in-app browser; its button timeline starts with webEval promoStart().",
+  "_stage2": "2026-11-13, DECISIONS 38 + 3, 4, 5, 6, 8, 10. (38/6/8) the header animation rests on its full-chain frame 19 (was the empty frame 1) on frame 0 and at the end, and plays on from that frame at 0.25 s; (38/8) the website link closes the browser instead of minimising it into the tab strip (profile businessLinksDemo.website.close), so the customer chat's composer sits on the window's bottom edge; (38) 'Today' pill = profile datePillToday; (38/4) end: the finished chat rests 22 frames, the pop starts at 8.27 and is at rest by ~f517 (was: pop 8.05, 48 still frames); (5) pressHighlight:false removed; (3) the type beat has no target: PromoDemoScript.java:748 arms the placeholder fade only for a target-less type beat; (10) slideTransitionMs.",
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      },
+      "note": "stage 2: biz_links frame 19 = the whole chain at its largest (the scale keyframe 78 %; frames 0-3 are a speck). Inside the lead."
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "t0"
+      }
+    },
+    {
+      "t": 0.25,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 19
+      },
+      "note": "stage 2: the chain rests 15 frames, then shrinks into the bubble: the bubble's first frame (Lottie 36) at f32 as in the old clip, its largest (Lottie 46) at ~f42 (old f47)"
+    },
+    {
+      "t": 0.92,
+      "action": "tap",
+      "target": "settings.row:@BusinessLinksAdd",
+      "note": "Create a Link to Chat: the stub answers, the editor is pushed (slide)"
+    },
+    {
+      "t": 2.05,
+      "action": "type",
+      "text": "Здравствуйте! Есть ли свободные места на ближайший рейс на Марс и сколько стоят билеты?",
+      "rollIn": true,
+      "stagger": 0.006,
+      "note": "the preset message rolls in. No target on purpose (= the composer): the placeholder's 100 ms fade is armed only for a target-less type beat"
+    },
+    {
+      "t": 3.45,
+      "action": "tap",
+      "target": "composer.done",
+      "note": "✓ saves the preset (the edit request stays unanswered: no bulletin)"
+    },
+    {
+      "t": 3.53,
+      "action": "command",
+      "name": "openWebsite",
+      "params": {
+        "url": "https://teleport.to.mars/"
+      },
+      "note": "the customer's side: the in-app browser over the editor"
+    },
+    {
+      "t": 4.0,
+      "action": "command",
+      "name": "webEval",
+      "params": {
+        "js": "promoStart()"
+      },
+      "note": "the button's own timeline: fill, link typed, decoded to Contact Tour Operator, shimmer"
+    },
+    {
+      "t": 5.95,
+      "action": "tap",
+      "target": "web.button",
+      "note": "the page's t.me/m/HFyrJH87434 link → the chat with Teleport Travel opens under the browser (the app's own no-animation present), the browser sheet slides down and closes (stage 2: no tab strip)"
+    },
+    {
+      "t": 6.95,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "send; autoConfirm 0.3 s → ✓✓"
+    },
+    {
+      "t": 7.6,
+      "action": "command",
+      "name": "injectMessage",
+      "params": {
+        "from": "Teleport Travel 🚀",
+        "text": "Привет, покоритель космоса! 🚀\nМеста на Марс на 12 июня 2027 г.:\nЭконом — $1,2 млн, Бизнес — $2,5 млн.\nОтправляйтесь в космическое путешествие!"
+      },
+      "note": "the reply (7.60: the send's wallpaper step ends ~7.45; a reply a frame after it left a single still frame)"
+    },
+    {
+      "t": 8.17,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 19
+      },
+      "note": "hidden: the list is covered; its header comes back on the full chain (TopViewCell.promoDemoParkedFrame + parkWhenLoaded, which waits up to 4 s real = 0.8 s of the clip for the list)"
+    },
+    {
+      "t": 8.18,
+      "action": "command",
+      "name": "forgetNewLink"
+    },
+    {
+      "t": 8.19,
+      "action": "command",
+      "name": "closeWebTabs",
+      "note": "kept as a guard: with the browser closed on the link there is no tab left"
+    },
+    {
+      "t": 8.27,
+      "action": "command",
+      "name": "backToLinks",
+      "note": "stage 2: the app's own pop (slide) to the Links to Chat list: the finished chat rests f474-f496 (old 20 frames), the list is at rest from ~f517"
+    },
+    {
+      "t": 8.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 9.0,
+      "action": "end"
+    }
+  ]
+}

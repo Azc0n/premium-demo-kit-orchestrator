@@ -1,0 +1,138 @@
+{
+  "feature": "saved_tags",
+  "region": "top",
+  "duration": 10.017,
+  "frames": 601,
+  "fps": 60,
+  "theme": "light",
+  "language": "uz",
+  "start": {
+    "screen": "chatList",
+    "folder": null,
+    "scroll": 0,
+    "note": "Saved Messages row first (latest message 9:41:30 PM); no folders, no search field open"
+  },
+  "lead": 0.5,
+  "tail": 0.5,
+  "warmup": true,
+  "warmupNote": "Open Saved Messages, open the context menu and dismiss it WITHOUT tagging, open search, tap Travel, pop twice; the ✅ tag must not exist before the take (counts read ✅ 7 at frame 0 and the Anniversary message is untagged).",
+  "loop": {
+    "type": "returnToStart",
+    "note": "The pop (30 frames) must be fully settled before frame 600: it starts at 9.433 (frame 566), five frames before the storyboard's 571, so frames 596-600 are static; finish_clip.py --seam force makes the last frame bit-identical to the first. The chat list must not change across the take: tagging does not update the Saved Messages row (preview/time 9:41 unchanged), no story-ring state changes, no 'Updating…'."
+  },
+  "notes": [
+    "Times are clip seconds at 60 fps from the storyboard's iOS table; Android shares the same onsets except the long-press ring (Android 99-119 vs iOS 91-119, same menu time 2.000).",
+    "Taps are resolved by name at run time; taps.json coordinates are estimates for preview only and are replaced by the autopilot log.",
+    "No keyboard anywhere: the search field is activated without becoming first responder; the composer stays below the 603 pt crop.",
+    "The tag picker's ✅ is the 5th/6th item in the current apps (items are sorted by count), not the 3rd as in the old clip (plan.md decision 1); the target name makes the position irrelevant.",
+    "The chip-strip scroll is the app's own programmatic scroll (no finger, no ring), distance resolved live so that the ⏰ chip lands at the left edge (localized chip widths change the distance).",
+    "Skeptic: the long press is logged with T = 1.967 (ring landing), not the finger-down time — with T = 1.517 finish_clip would start the ring at frame 64, inside the push."
+  ],
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "target": "chatList",
+      "params": {
+        "name": "logGeometry",
+        "elements": [
+          "statusBar",
+          "chatList.row:Saved Messages",
+          "header"
+        ]
+      },
+      "note": "positioned; frames 0-38 static hold"
+    },
+    {
+      "t": 1.017,
+      "action": "tap",
+      "target": "chatList.row:Saqlangan xabarlar",
+      "note": "frame 61; ring 0.650-1.000 (storyboard row 2); push 61-90 lands on the chat with the newest message at the crop bottom"
+    },
+    {
+      "t": 1.967,
+      "action": "longPress",
+      "target": "chat.message[0]",
+      "params": {
+        "hold": 0.033,
+        "menuAt": 2.0,
+        "androidFingerDown": 1.92,
+        "androidFingerUp": 2.07
+      },
+      "note": "ring T = frame 118 (finish_clip draws the approach 27 frames before T, i.e. 91-117 as in the storyboard); iOS calls openMessageContextMenu() at 2.000 (frame 120) through the real ContextGesture path; Android puts the finger down at 1.920 so the real 400 ms long-press timeout (0.08 s clip) opens the menu at 2.000, finger up 2.070. Spring settles ~2.517; hold to 3.100"
+    },
+    {
+      "t": 3.517,
+      "action": "tap",
+      "target": "reactions.item:✅",
+      "note": "frame 211; ring 3.117-3.500; the ✅ flies from the pill into the bubble (211-230), menu closes, bubble grows by the tag line, list shifts up"
+    },
+    {
+      "t": 3.85,
+      "action": "wait",
+      "until": 4.15,
+      "note": "frames 231-249 hold with the new tag"
+    },
+    {
+      "t": 4.517,
+      "action": "tap",
+      "target": "nav.button:search",
+      "note": "frame 271; ring 4.167-4.500; the nav bar morphs into search mode (iOS glass field + round ×; Android white search header) with the chip strip ⭐ 9 · 🎓 9 · 🔑 Passwords 9 · 💼 8 · ✅ 8 · ✍️ … — no keyboard"
+    },
+    {
+      "t": 5.017,
+      "action": "scroll",
+      "target": "searchTags",
+      "params": {
+        "toItem": "searchTags.item:⏰",
+        "edge": "left",
+        "duration": 0.95,
+        "easing": "easeOut"
+      },
+      "note": "frames 301-357, programmatic, no finger; reveals ✍️ 7, ⏰ 6, 🛍️ 5, 📚 Study 5, ✈️ Travel 4, 💡 3, 💸"
+    },
+    {
+      "t": 5.967,
+      "action": "wait",
+      "until": 6.15,
+      "note": "frames 358-368 hold"
+    },
+    {
+      "t": 6.517,
+      "action": "tap",
+      "target": "searchTags.item:✈️",
+      "note": "frame 391; ring 6.150-6.500; chip turns blue, the list cross-fades to the 'Rwanda Awaits' photo post (391-410); hold to 7.650"
+    },
+    {
+      "t": 8.017,
+      "action": "tap",
+      "target": "searchTags.item:🛍️",
+      "note": "frame 481; ring 7.650-8.000; Travel deselects, 🛍️ selects, the list cross-fades to Tent list / Wife (Alexander quote) / Grocery list (481-500); hold 501-565"
+    },
+    {
+      "t": 9.433,
+      "action": "back",
+      "hidden": true,
+      "note": "frame 566 (storyboard 571 - 5): programmatic pop, no ring; the chat (still in search mode with 🛍️ selected) slides out, the chat list slides in; settled by frame 596"
+    },
+    {
+      "t": 10.017,
+      "action": "command",
+      "target": "chatList",
+      "params": {
+        "name": "logGeometry",
+        "elements": [
+          "statusBar",
+          "chatList.row:Saved Messages",
+          "header"
+        ]
+      },
+      "note": "must equal the t = 0 geometry (loop check)"
+    },
+    {
+      "t": 10.517,
+      "action": "end",
+      "note": "recording stop marker (duration + tail)"
+    }
+  ]
+}

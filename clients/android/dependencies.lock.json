@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "base": "ee5e9a7659a42aaea77ddd6d233b708adaab2781",
+  "listSHA256": "1094d9a21de98deb64f278336ac54937547a3549571c360517490beaf8fedf14",
+  "groups": [
+    {
+      "path": "TMessagesProj/jni/mtproto-engine",
+      "baseCommit": "0ba93d87ea300178ad8d2c0f6acdf636163d0000",
+      "url": "https://github.com/TelegramMessenger/mtproto-engine.git",
+      "files": 275,
+      "bytes": 4936689,
+      "manifestSha256": "1a881ff4f9f0d89cb2464b792006efaec8af426e593ae70c4550caa374e8cc1f"
+    },
+    {
+      "path": "TMessagesProj/jni/td",
+      "baseCommit": "022d60202e446ad1287b9fb68e687c8a0760788b",
+      "url": "https://github.com/tdlib/td.git",
+      "files": 1661,
+      "bytes": 29405143,
+      "manifestSha256": "26bd6e7e9d25c479398a9aa9586eca1709833b3b6b2ace557c9b142d497d8c1a"
+    },
+    {
+      "path": "TMessagesProj/jni/tgcalls",
+      "baseCommit": "eee7f4cc783e13937f0bda8f9a8229027ce79898",
+      "url": "https://github.com/TelegramMessenger/tgcalls.git",
+      "files": 867,
+      "bytes": 10048068,
+      "manifestSha256": "4b56b0433fb385b03e08b0fd9133fe975bec6c9f95e57608a4f37b236bded4bc"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/absl",
+      "baseCommit": "d9b93ccc244c39cb02fc9a3413dbeeed0ac95e70",
+      "url": "https://github.com/abseil/abseil-cpp.git",
+      "files": 1612,
+      "bytes": 11853035,
+      "manifestSha256": "363d46b060bc8723c6d756ce4bec2bb38995615405f72e823203559c319293a7"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/boringssl",
+      "baseCommit": "3dc4b63808921e914a3fb1fa61869abc3938781b",
+      "url": "https://github.com/google/boringssl.git",
+      "files": 7706,
+      "bytes": 238659309,
+      "manifestSha256": "3dfcfba64f0b669c1b479264549f82249846f6479e1920855905fcc918829019"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/dav1d",
+      "baseCommit": "6c7bee685677fd997a431302be4fea8ea4017606",
+      "url": "https://github.com/videolan/dav1d.git",
+      "files": 367,
+      "bytes": 12207143,
+      "manifestSha256": "2bfafec938b403d9065c3d99d22429a0b150c04fa1adf9eabca733e3fe36912f"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/ffmpeg",
+      "baseCommit": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+      "url": "https://github.com/FFmpeg/FFmpeg.git",
+      "files": 11051,
+      "bytes": 93641931,
+      "manifestSha256": "9e916b867a4f433746d49f9cdc7b9e0f5bb1e6616a5ddcf49444b48846e6111d"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/libprisma",
+      "baseCommit": "4ecbce04572bfdb8245d353416b997ddb4447960",
+      "url": "https://github.com/TelegramMessenger/libprisma.git",
+      "files": 43,
+      "bytes": 1486923,
+      "manifestSha256": "e3f0c4bebc7467ae5bff7c50b831cbedc3ee3e3556c9ff241c825bcb7cd5e4a8"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/libsrtp",
+      "baseCommit": "cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e",
+      "url": "https://chromium.googlesource.com/chromium/deps/libsrtp",
+      "files": 75,
+      "bytes": 869145,
+      "manifestSha256": "34d89e3021512069f674a1bff87b53eef296c14fead16d1e19a0642a268c6ce4"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/libvpx",
+      "baseCommit": "6df3ec34557879fff673706f4a1d9fbd0f3a6f0e",
+      "url": "https://github.com/webmproject/libvpx.git",
+      "files": 1258,
+      "bytes": 24795211,
+      "manifestSha256": "0a476199c1e188fe410c7cf837bc8ab6980ae2dac4370193b0cfcdaf24b40ad5"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/libyuv",
+      "baseCommit": "1e2e3a35993609da1d89ac170b907719d555f4b3",
+      "url": "https://chromium.googlesource.com/libyuv/libyuv",
+      "files": 199,
+      "bytes": 6196521,
+      "manifestSha256": "47336e18b76c33eecddb97a09f86842149abe0fa3a0b51368b0c63aec2159683"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/openh264",
+      "baseCommit": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+      "url": "https://github.com/cisco/openh264.git",
+      "files": 716,
+      "bytes": 72686850,
+      "manifestSha256": "d3ae6cf76651202b3eeb0bd6c11077ca61d9f40245a38e77ce842701a913532b"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/sframe",
+      "baseCommit": "6a37f061f4eda0c6594c91ecf99b5ff498c8c124",
+      "url": "https://github.com/cisco/sframe",
+      "files": 39,
+      "bytes": 467067,
+      "manifestSha256": "f406a3bfc986043ccbda920d86a5f5dc218d439e42efcbe4eabd890b978e7205"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/sqlite",
+      "baseCommit": "57520227c95396ce39ba6ecaac8d475b78dd3964",
+      "url": "https://github.com/sqlite/sqlite.git",
+      "files": 2290,
+      "bytes": 113150111,
+      "manifestSha256": "0b1d3cc13872b61cfbec9a645f042ec5bdf87f941e48f57c33c76cd53834ecb0"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/xiph/ogg",
+      "baseCommit": "be05b13e98b048f0b5a0f5fa8ce514d56db5f822",
+      "url": "https://github.com/xiph/ogg.git",
+      "files": 125,
+      "bytes": 734607,
+      "manifestSha256": "6c675517933199f341443d8d128d7d819c7c69757515b74a43f2ddcb8eebf16f"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/xiph/opus",
+      "baseCommit": "22244de5a79bd1d6d623c32e72bf1954b56235be",
+      "url": "https://github.com/xiph/opus.git",
+      "files": 752,
+      "bytes": 19555426,
+      "manifestSha256": "75f0312b49d8196ce7e15a92ebd3d4a1166a94ad9ad7696128a054edff5eca88"
+    },
+    {
+      "path": "TMessagesProj/jni/third_party/xiph/opusfile",
+      "baseCommit": "a55c164e9891a9326188b7d4d216ec9a88373739",
+      "url": "https://github.com/xiph/opusfile.git",
+      "files": 46,
+      "bytes": 584580,
+      "manifestSha256": "1e782b661593f20a9fce493c1225d65fc917e5298929db6dad9ff0094de0fe85"
+    },
+    {
+      "path": "TMessagesProj/jni/tinyasr",
+      "baseCommit": "70dc7786290e6481693242ab9f296b6e446576e1",
+      "url": "https://github.com/dkaraush/tinyasr.git",
+      "files": 47,
+      "bytes": 434243849,
+      "manifestSha256": "14f7668e5405ae65b9e51135411b97c76288397eda45ee27b596609c022a4e51"
+    },
+    {
+      "path": "TMessagesProj/jni/tinylid",
+      "baseCommit": "5fea3f090665ecec763589a5b1c5af43595e3e6d",
+      "url": "https://github.com/dkaraush/tinylid.git",
+      "files": 11,
+      "bytes": 3927314,
+      "manifestSha256": "150fc86fd59a58c1cfb533d81422e7ec610542fd007f07795a46acb06ace4c01"
+    },
+    {
+      "path": "TMessagesProj/jni/tlottie",
+      "baseCommit": "59164037c284f877c75b9b791d2cdd098b4352a9",
+      "url": "https://github.com/dkaraush/tlottie.git",
+      "files": 105,
+      "bytes": 4001013,
+      "manifestSha256": "a226b90760d7db90bd88b9dac253476c13feaad50390ceca1d0793519790896c"
+    },
+    {
+      "path": "TMessagesProj/jni/twidget/nova-safe",
+      "baseCommit": "a0d05eaabffd719627c9e7304604d60af04acb32",
+      "url": "https://github.com/TelegramMessenger/nova-safe.git",
+      "files": 902,
+      "bytes": 18825408,
+      "manifestSha256": "6562d9e1b8e87e9ef5d96dfcb0cd24e937ce9394dc6858aa4e25ed600aef6799"
+    },
+    {
+      "path": "TMessagesProj/jni/twidget/twidget",
+      "baseCommit": "fc24c4ebaf8cbdf4ffb4efa9b5ef2fbe504c11f4",
+      "url": "https://github.com/TelegramMessenger/twidget.git",
+      "files": 2344,
+      "bytes": 22070132,
+      "manifestSha256": "6439bb152293685119c018000c8c7b7ff22e963aa54bcfeba78003671516c3a4"
+    },
+    {
+      "path": "TMessagesProj/jni/twidget/widget-sandbox",
+      "baseCommit": "e4601ae1873e5421d46eb4020124241531460adf",
+      "url": "https://github.com/TelegramMessenger/widget-sandbox.git",
+      "files": 1705,
+      "bytes": 29320263,
+      "manifestSha256": "85585b016ec8a1f19a3d68ceab606836a880462a293d4e970e558704812d4c03"
+    },
+    {
+      "path": "TMessagesProj/jni/voip/webrtc",
+      "baseCommit": "f52456fd658c01de0551d23a44ebfffe0f35c128",
+      "url": "https://github.com/ali-fareed/webrtc.git",
+      "files": 7667,
+      "bytes": 106165014,
+      "manifestSha256": "a0622c0239eb61726ae90b901291a09f4ba8a1d078b0f0c9f77a0fb0e6b4a447"
+    },
+    {
+      "path": "TMessagesProj/jni/wallet-engine",
+      "baseCommit": "5c65e47cb8d68727c20d89382d0bc51292486b9a",
+      "url": "https://github.com/dkaraush/wallet-engine.git",
+      "files": 743,
+      "bytes": 5685167,
+      "manifestSha256": "a20ed25942ae19f4028a0aac91a213ba84eb149de75e29af835cd64ef10f4309"
+    },
+    {
+      "path": "TMessagesProj_Modules/jlatexmath",
+      "baseCommit": "7f5bf74af829081093b01155dbdd85acd2ee7c90",
+      "url": "https://github.com/dkaraush/jlatexmath-android.git",
+      "files": 450,
+      "bytes": 4761984,
+      "manifestSha256": "583c99cbbfa06c78280611e8ddf69455114d3fb80aeaf6070eac202cbcb683bd"
+    },
+    {
+      "path": "TMessagesProj_Modules/media",
+      "baseCommit": "393837e1b6f2591d0fa943c176fefeb5952955ad",
+      "url": "https://github.com/Arseny271/media.git",
+      "files": 3965,
+      "bytes": 45897453,
+      "manifestSha256": "ff51636034b82bd1abe55ba722f06583e79962376ade3a711c171f0127fac5c4"
+    },
+    {
+      "path": "binary_inputs",
+      "files": 66,
+      "bytes": 267136756,
+      "manifestSha256": "63070c889918cf8e3bd8d0a057a63fb3fd417bfdedbd075fbc8d353764417ea8"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-03",
+    "time": "10:30 PM"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 8.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "contacts": [],
+  "channels": [
+    {
+      "title": "Traveling Devs",
+      "username": "travelingdevs",
+      "avatarPath": "assets/traveling-devs.jpg",
+      "subscriberCount": 420670,
+      "messages": [
+        {
+          "markdownPath": "article.md",
+          "time": "9:41 PM",
+          "views": 42300,
+          "read": true,
+          "reactions": [
+            {
+              "emoji": "👍",
+              "count": 19500
+            },
+            {
+              "emoji": "👎",
+              "count": 5800
+            }
+          ]
+        }
+      ],
+      "admin": true
+    }
+  ],
+  "richFormatting": {
+    "article": "article.md"
+  },
+  "availableReactions": [
+    {
+      "emoji": "👍",
+      "title": "Thumbs Up",
+      "path": "assets/reactions/thumbs-up.tgs"
+    },
+    {
+      "emoji": "👎",
+      "title": "Thumbs Down",
+      "path": "assets/reactions/thumbs-down.tgs"
+    }
+  ],
+  "script": "script.android.json",
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Default.png",
+  "visualClock": {
+    "richBurst": 1,
+    "articleTitleSp": 27
+  },
+  "demoLook": {
+    "glassBlurDp": 18,
+    "messageTime": "10:30",
+    "outgoingTime": "#409445",
+    "hideStickerTime": true
+  }
+}

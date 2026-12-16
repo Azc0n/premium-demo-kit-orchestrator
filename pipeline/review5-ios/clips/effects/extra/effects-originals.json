@@ -1,0 +1,658 @@
+{
+  "emoji": [
+    {
+      "id": 2120220673,
+      "emoticon": "👍",
+      "icon": "assets/emoji/01/icon.tgs",
+      "effect": "assets/emoji/01/effect.tgs",
+      "source": "👍 Thumbs Up (@krosspodnos)"
+    },
+    {
+      "id": 2120220674,
+      "emoticon": "👎",
+      "icon": "assets/emoji/02/icon.tgs",
+      "effect": "assets/emoji/02/effect.tgs",
+      "source": "👎 Thumbs Down (@krosspodnos)"
+    },
+    {
+      "id": 2120220675,
+      "emoticon": "❤️",
+      "icon": "assets/emoji/03/icon.tgs",
+      "effect": "assets/emoji/03/effect.tgs",
+      "source": "❤️ Red Heart (@DolkaSan)"
+    },
+    {
+      "id": 2120220676,
+      "emoticon": "🔥",
+      "icon": "assets/emoji/04/icon.tgs",
+      "effect": "assets/emoji/04/effect.tgs",
+      "source": "🔥 Fire (@pavlek)"
+    },
+    {
+      "id": 2120220677,
+      "emoticon": "🎉",
+      "icon": "assets/emoji/05/icon.tgs",
+      "effect": "assets/emoji/05/effect.tgs",
+      "source": "🎉 Party Popper (@DolkaSan)"
+    },
+    {
+      "id": 2120220678,
+      "emoticon": "💩",
+      "icon": "assets/emoji/06/icon.tgs",
+      "effect": "assets/emoji/06/effect.tgs",
+      "source": "💩 Pile of Poo (@BoggartOwl)"
+    },
+    {
+      "id": 2120220679,
+      "emoticon": "🥰",
+      "icon": "assets/emoji/07/icon.tgs",
+      "effect": "assets/emoji/07/effect.tgs",
+      "source": "🥰 Smiling Face with Hearts (@BoggartOwl)"
+    },
+    {
+      "id": 2120220680,
+      "emoticon": "👏",
+      "icon": "assets/emoji/08/icon.tgs",
+      "effect": "assets/emoji/08/effect.tgs",
+      "source": "👏 Clapping Hands (@krosspodnos)"
+    },
+    {
+      "id": 2120220681,
+      "emoticon": "😁",
+      "icon": "assets/emoji/09/icon.tgs",
+      "effect": "assets/emoji/09/effect.tgs",
+      "source": "😁 Beaming Face with Smiling Eyes (@DolkaSan)"
+    },
+    {
+      "id": 2120220682,
+      "emoticon": "🤔",
+      "icon": "assets/emoji/10/icon.tgs",
+      "effect": "assets/emoji/10/effect.tgs",
+      "source": "🤔 Thinking Face (@pavlek)"
+    },
+    {
+      "id": 2120220683,
+      "emoticon": "🤯",
+      "icon": "assets/emoji/11/icon.tgs",
+      "effect": "assets/emoji/11/effect.tgs",
+      "source": "🤯 Exploding Head (@DolkaSan)"
+    },
+    {
+      "id": 2120220684,
+      "emoticon": "😱",
+      "icon": "assets/emoji/12/icon.tgs",
+      "effect": "assets/emoji/12/effect.tgs",
+      "source": "😱 Face Screaming in Fear (@DolkaSan)"
+    },
+    {
+      "id": 2120220685,
+      "emoticon": "🤬",
+      "icon": "assets/emoji/13/icon.tgs",
+      "effect": "assets/emoji/13/effect.tgs",
+      "source": "🤬 Face with Symbols on Mouth  (@pavlek)"
+    },
+    {
+      "id": 2120220686,
+      "emoticon": "😢",
+      "icon": "assets/emoji/14/icon.tgs",
+      "effect": "assets/emoji/14/effect.tgs",
+      "source": "😢 Crying Face (@BoggartOwl)"
+    },
+    {
+      "id": 2120220687,
+      "emoticon": "🤩",
+      "icon": "assets/emoji/15/icon.tgs",
+      "effect": "assets/emoji/15/effect.tgs",
+      "source": "🤩 Star-Struck (@pototsky_a)"
+    },
+    {
+      "id": 2120220688,
+      "emoticon": "🤮",
+      "icon": "assets/emoji/16/icon.tgs",
+      "effect": "assets/emoji/16/effect.tgs",
+      "source": "🤮 Face Vomiting (@BoggartOwl)"
+    },
+    {
+      "id": 2120220689,
+      "emoticon": "🙏",
+      "icon": "assets/emoji/17/icon.tgs",
+      "effect": "assets/emoji/17/effect.tgs",
+      "source": "🙏 Folded Hands (@krosspodnos)"
+    },
+    {
+      "id": 2120220690,
+      "emoticon": "👌",
+      "icon": "assets/emoji/18/icon.tgs",
+      "effect": "assets/emoji/18/effect.tgs",
+      "source": "👌 OK Hand (@DolkaSan)"
+    },
+    {
+      "id": 2120220691,
+      "emoticon": "🕊️",
+      "icon": "assets/emoji/19/icon.tgs",
+      "effect": "assets/emoji/19/effect.tgs",
+      "source": "🕊️ Dove of piece  (@DolkaSan)"
+    },
+    {
+      "id": 2120220692,
+      "emoticon": "🤡",
+      "icon": "assets/emoji/20/icon.tgs",
+      "effect": "assets/emoji/20/effect.tgs",
+      "source": "🤡 Clown Face (@pototsky_a)"
+    },
+    {
+      "id": 2120220693,
+      "emoticon": "🥱",
+      "icon": "assets/emoji/21/icon.tgs",
+      "effect": "assets/emoji/21/effect.tgs",
+      "source": "🥱 Yawning Face  (@pavlek + @DolkaSan)"
+    },
+    {
+      "id": 2120220694,
+      "emoticon": "🍾",
+      "icon": "assets/emoji/22/icon.tgs",
+      "effect": "assets/emoji/22/effect.tgs",
+      "source": "🍾 Champagne (@DolkaSan)"
+    },
+    {
+      "id": 2120220695,
+      "emoticon": "😍",
+      "icon": "assets/emoji/23/icon.tgs",
+      "effect": "assets/emoji/23/effect.tgs",
+      "source": "😍 Smiling Face with Heart-Eyes (@BoggartOwl) "
+    },
+    {
+      "id": 2120220696,
+      "emoticon": "🐳",
+      "icon": "assets/emoji/24/icon.tgs",
+      "effect": "assets/emoji/24/effect.tgs",
+      "source": "🐳 Whale (@DolkaSan)"
+    },
+    {
+      "id": 2120220697,
+      "emoticon": "❤️‍🔥",
+      "icon": "assets/emoji/25/icon.tgs",
+      "effect": "assets/emoji/25/effect.tgs",
+      "source": "❤️‍🔥 Heart on Fire (@Nikita_Konyukhov)"
+    },
+    {
+      "id": 2120220698,
+      "emoticon": "🌚",
+      "icon": "assets/emoji/26/icon.tgs",
+      "effect": "assets/emoji/26/effect.tgs",
+      "source": "🌚 New Moon Face (@BoggartOwl)"
+    },
+    {
+      "id": 2120220699,
+      "emoticon": "🌭",
+      "icon": "assets/emoji/27/icon.tgs",
+      "effect": "assets/emoji/27/effect.tgs",
+      "source": "🌭 Hot Dog (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220700,
+      "emoticon": "💯",
+      "icon": "assets/emoji/28/icon.tgs",
+      "effect": "assets/emoji/28/effect.tgs",
+      "source": "💯 Hundred Points (@serafuzzya)"
+    },
+    {
+      "id": 2120220701,
+      "emoticon": "🤣",
+      "icon": "assets/emoji/29/icon.tgs",
+      "effect": "assets/emoji/29/effect.tgs",
+      "source": "🤣 Rolling on the Floor Laughing (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220702,
+      "emoticon": "⚡️",
+      "icon": "assets/emoji/30/icon.tgs",
+      "effect": "assets/emoji/30/effect.tgs",
+      "source": "⚡️ High Voltage(@Nikita_Konyukhov) "
+    },
+    {
+      "id": 2120220703,
+      "emoticon": "🍌",
+      "icon": "assets/emoji/31/icon.tgs",
+      "effect": "assets/emoji/31/effect.tgs",
+      "source": "🍌 Banana (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220704,
+      "emoticon": "🏆",
+      "icon": "assets/emoji/32/icon.tgs",
+      "effect": "assets/emoji/32/effect.tgs",
+      "source": "🏆 Trophy (@BoggartOwl)"
+    },
+    {
+      "id": 2120220705,
+      "emoticon": "💔",
+      "icon": "assets/emoji/33/icon.tgs",
+      "effect": "assets/emoji/33/effect.tgs",
+      "source": "💔 Broken Heart (@BoggartOwl)"
+    },
+    {
+      "id": 2120220706,
+      "emoticon": "🤨",
+      "icon": "assets/emoji/34/icon.tgs",
+      "effect": "assets/emoji/34/effect.tgs",
+      "source": "🤨 Face With Raised Eyebrow (@Serafuzzya)"
+    },
+    {
+      "id": 2120220707,
+      "emoticon": "😐",
+      "icon": "assets/emoji/35/icon.tgs",
+      "effect": "assets/emoji/35/effect.tgs",
+      "source": "😐 Neutral Face (@pototsky_a)"
+    },
+    {
+      "id": 2120220708,
+      "emoticon": "🍓",
+      "icon": "assets/emoji/36/icon.tgs",
+      "effect": "assets/emoji/36/effect.tgs",
+      "source": "🍓 Strawberry (@Nikita_Konyukhov)"
+    },
+    {
+      "id": 2120220709,
+      "emoticon": "💋",
+      "icon": "assets/emoji/37/icon.tgs",
+      "effect": "assets/emoji/37/effect.tgs",
+      "source": "💋 Kiss Mark (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220710,
+      "emoticon": "🖕",
+      "icon": "assets/emoji/38/icon.tgs",
+      "effect": "assets/emoji/38/effect.tgs",
+      "source": "🖕 Middle Finger (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220711,
+      "emoticon": "😈",
+      "icon": "assets/emoji/39/icon.tgs",
+      "effect": "assets/emoji/39/effect.tgs",
+      "source": "😈 Smiling Face with Horns (@serafuzzya)"
+    },
+    {
+      "id": 2120220712,
+      "emoticon": "😴",
+      "icon": "assets/emoji/40/icon.tgs",
+      "effect": "assets/emoji/40/effect.tgs",
+      "source": "😴 Sleeping (@volgaglo) Interactive"
+    },
+    {
+      "id": 2120220713,
+      "emoticon": "😭",
+      "icon": "assets/emoji/41/icon.tgs",
+      "effect": "assets/emoji/41/effect.tgs",
+      "source": "😭 Loudly Crying Face (@BoggartOwl)"
+    },
+    {
+      "id": 2120220714,
+      "emoticon": "🤓",
+      "icon": "assets/emoji/42/icon.tgs",
+      "effect": "assets/emoji/42/effect.tgs",
+      "source": "🤓 Nerd Face (@serafuzzya)"
+    },
+    {
+      "id": 2120220715,
+      "emoticon": "👻",
+      "icon": "assets/emoji/43/icon.tgs",
+      "effect": "assets/emoji/43/effect.tgs",
+      "source": "👻 Ghost (@DolkaSan) "
+    },
+    {
+      "id": 2120220716,
+      "emoticon": "👨‍💻",
+      "icon": "assets/emoji/44/icon.tgs",
+      "effect": "assets/emoji/44/effect.tgs",
+      "source": "👨‍💻 Man Technologist (Aleks_Shy)"
+    },
+    {
+      "id": 2120220717,
+      "emoticon": "👀",
+      "icon": "assets/emoji/45/icon.tgs",
+      "effect": "assets/emoji/45/effect.tgs",
+      "source": "👀 Eyes (@BoggartOwl)"
+    },
+    {
+      "id": 2120220718,
+      "emoticon": "🎃",
+      "icon": "assets/emoji/46/icon.tgs",
+      "effect": "assets/emoji/46/effect.tgs",
+      "source": "🎃 Jack-O-Lantern (@DolkaSan)"
+    },
+    {
+      "id": 2120220719,
+      "emoticon": "🙈",
+      "icon": "assets/emoji/47/icon.tgs",
+      "effect": "assets/emoji/47/effect.tgs",
+      "source": "🙈 See no evil (@alexkan86)"
+    },
+    {
+      "id": 2120220720,
+      "emoticon": "😇",
+      "icon": "assets/emoji/48/icon.tgs",
+      "effect": "assets/emoji/48/effect.tgs",
+      "source": "😇 Smiling Face with Halo (@Nikita_Konyukhov)"
+    },
+    {
+      "id": 2120220721,
+      "emoticon": "😨",
+      "icon": "assets/emoji/49/icon.tgs",
+      "effect": "assets/emoji/49/effect.tgs",
+      "source": "😨 Fearful Face (@nzh_cg)"
+    },
+    {
+      "id": 2120220722,
+      "emoticon": "🤝",
+      "icon": "assets/emoji/50/icon.tgs",
+      "effect": "assets/emoji/50/effect.tgs",
+      "source": "🤝Handshake (@serafuzzya)"
+    },
+    {
+      "id": 2120220723,
+      "emoticon": "✍️",
+      "icon": "assets/emoji/51/icon.tgs",
+      "effect": "assets/emoji/51/effect.tgs",
+      "source": "✍️ Writing Hand (@pototsky_a)"
+    },
+    {
+      "id": 2120220724,
+      "emoticon": "🤗",
+      "icon": "assets/emoji/52/icon.tgs",
+      "effect": "assets/emoji/52/effect.tgs",
+      "source": "🤗 Hugging face (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220725,
+      "emoticon": "🫡",
+      "icon": "assets/emoji/53/icon.tgs",
+      "effect": "assets/emoji/53/effect.tgs",
+      "source": "🫡 Saluting face (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220726,
+      "emoticon": "🎅",
+      "icon": "assets/emoji/54/icon.tgs",
+      "effect": "assets/emoji/54/effect.tgs",
+      "source": "🎅 Santa Claus (@Aleks_Shy)"
+    },
+    {
+      "id": 2120220727,
+      "emoticon": "🎄",
+      "icon": "assets/emoji/55/icon.tgs",
+      "effect": "assets/emoji/55/effect.tgs",
+      "source": "🎄 Christmas Tree (alexkan86)"
+    },
+    {
+      "id": 2120220728,
+      "emoticon": "☃️",
+      "icon": "assets/emoji/56/icon.tgs",
+      "effect": "assets/emoji/56/effect.tgs",
+      "source": "☃️ Snowman (@zhgun)"
+    },
+    {
+      "id": 2120220729,
+      "emoticon": "💅",
+      "icon": "assets/emoji/57/icon.tgs",
+      "effect": "assets/emoji/57/effect.tgs",
+      "source": "💅 Nail Polish (@krosspodnos) Reaction"
+    },
+    {
+      "id": 2120220730,
+      "emoticon": "🤪",
+      "icon": "assets/emoji/58/icon.tgs",
+      "effect": "assets/emoji/58/effect.tgs",
+      "source": "🤪 Zany Face (@serafuzzya)"
+    },
+    {
+      "id": 2120220731,
+      "emoticon": "🗿",
+      "icon": "assets/emoji/59/icon.tgs",
+      "effect": "assets/emoji/59/effect.tgs",
+      "source": "🗿 Moai (@xinksio)"
+    },
+    {
+      "id": 2120220732,
+      "emoticon": "🆒",
+      "icon": "assets/emoji/60/icon.tgs",
+      "effect": "assets/emoji/60/effect.tgs",
+      "source": "🆒 Cool Button (@zzzpcp)"
+    },
+    {
+      "id": 2120220733,
+      "emoticon": "💘",
+      "icon": "assets/emoji/61/icon.tgs",
+      "effect": "assets/emoji/61/effect.tgs",
+      "source": "💘 Heart with Arrow (Aleks_Shy)"
+    },
+    {
+      "id": 2120220734,
+      "emoticon": "🙉",
+      "icon": "assets/emoji/62/icon.tgs",
+      "effect": "assets/emoji/62/effect.tgs",
+      "source": "🙉 Hear-No-Evil Monkey (@alexkan86)"
+    },
+    {
+      "id": 2120220735,
+      "emoticon": "🦄",
+      "icon": "assets/emoji/63/icon.tgs",
+      "effect": "assets/emoji/63/effect.tgs",
+      "source": "🦄 Unicorn (@xinksio)"
+    },
+    {
+      "id": 2120220736,
+      "emoticon": "😘",
+      "icon": "assets/emoji/64/icon.tgs",
+      "effect": "assets/emoji/64/effect.tgs",
+      "source": "😘 Face Blowing a Kiss (@nzh_cg)"
+    },
+    {
+      "id": 2120220737,
+      "emoticon": "💊",
+      "icon": "assets/emoji/65/icon.tgs",
+      "effect": "assets/emoji/65/effect.tgs",
+      "source": "💊 Pill (@pototsky_a)"
+    },
+    {
+      "id": 2120220738,
+      "emoticon": "🙊",
+      "icon": "assets/emoji/66/icon.tgs",
+      "effect": "assets/emoji/66/effect.tgs",
+      "source": "🙊 Speak-No-Evil Monkey (@alexkan86)"
+    },
+    {
+      "id": 2120220739,
+      "emoticon": "😎",
+      "icon": "assets/emoji/67/icon.tgs",
+      "effect": "assets/emoji/67/effect.tgs",
+      "source": "😎 Smiling Face with Sunglasses (@alexkan86)"
+    },
+    {
+      "id": 2120220740,
+      "emoticon": "👾",
+      "icon": "assets/emoji/68/icon.tgs",
+      "effect": "assets/emoji/68/effect.tgs",
+      "source": "👾 AlienMonster (@azpekt)"
+    },
+    {
+      "id": 2120220741,
+      "emoticon": "🤷‍♂️",
+      "icon": "assets/emoji/69/icon.tgs",
+      "effect": "assets/emoji/69/effect.tgs",
+      "source": "🤷‍♂️(🤷‍♀️🤷) Shrugging (@DolkaSan)"
+    },
+    {
+      "id": 2120220742,
+      "emoticon": "😡",
+      "icon": "assets/emoji/70/icon.tgs",
+      "effect": "assets/emoji/70/effect.tgs",
+      "source": "😡Rage (Aleks_Shy)"
+    },
+    {
+      "id": 2120220743,
+      "emoticon": "🥴",
+      "icon": "assets/emoji/71/icon.tgs",
+      "effect": "assets/emoji/71/effect.tgs",
+      "source": "🥴 Woozy Face (@DolkaSan) "
+    }
+  ],
+  "stickers": [
+    {
+      "id": 2120286209,
+      "emoticon": "👿",
+      "sticker": "assets/stickers/01/sticker.tgs",
+      "effect": "assets/stickers/01/effect.tgs",
+      "premium": true,
+      "source": "🎃1 MyLittleDevil (@gricica)/😱👿👻💀🧟🎃 MyLittleDevil (@gricica)"
+    },
+    {
+      "id": 2120286210,
+      "emoticon": "🥰",
+      "sticker": "assets/stickers/02/sticker.tgs",
+      "effect": "assets/stickers/02/effect.tgs",
+      "premium": true,
+      "source": "2 BadCupid (@xinksio)/😏🥰😍🌷🌹🌸 BadCupid (@xinksio)"
+    },
+    {
+      "id": 2120286211,
+      "emoticon": "😂",
+      "sticker": "assets/stickers/03/sticker.tgs",
+      "effect": "assets/stickers/03/effect.tgs",
+      "premium": true,
+      "source": "4 UtyaDuck (@egorzhgun)/😂🤣😄🦆💥 UtyaDuck (@egorzhgun)"
+    },
+    {
+      "id": 2120286212,
+      "emoticon": "🎉",
+      "sticker": "assets/stickers/04/sticker.tgs",
+      "effect": "assets/stickers/04/effect.tgs",
+      "premium": true,
+      "source": "4 UtyaDuck (@egorzhgun)/🥳🎉🕺🎊💃🐱🐈🦆 UtyaDuck (@egorzhgun)"
+    },
+    {
+      "id": 2120286213,
+      "emoticon": "👍",
+      "sticker": "assets/stickers/05/sticker.tgs",
+      "effect": "assets/stickers/05/effect.tgs",
+      "premium": true,
+      "source": "2 HeartyHearts (@alenasofina)/👌👍 HeartyHearts (@alenasofina)"
+    },
+    {
+      "id": 2120286214,
+      "emoticon": "🎆",
+      "sticker": "assets/stickers/06/sticker.tgs",
+      "effect": "assets/stickers/06/effect.tgs",
+      "premium": true,
+      "source": "4 Flame (@nzh_cg)/🥳🎈🎉🎊🎆 Flamy (@nzh_cg)"
+    },
+    {
+      "id": 2120286215,
+      "emoticon": "🍑",
+      "sticker": "assets/stickers/07/sticker.tgs",
+      "effect": "assets/stickers/07/effect.tgs",
+      "premium": true,
+      "source": "3 LovelyPeachy (@rusya1821 + @owlhug)/🤩✨🌸🍑 LovelyPeachy (@rusya1821 + @owlhug)"
+    },
+    {
+      "id": 2120286216,
+      "emoticon": "🎁",
+      "sticker": "assets/stickers/08/sticker.tgs",
+      "effect": "assets/stickers/08/effect.tgs",
+      "premium": true,
+      "source": "4 SweetyStrawberry (@pototsky_a + @MishaXgraphic)/🎁🎉🎊🥳 SweetyStrawberry (@pototsky_a + @MishaXgraphic)"
+    },
+    {
+      "id": 2120286217,
+      "emoticon": "😻",
+      "sticker": "assets/stickers/09/sticker.tgs",
+      "effect": "assets/stickers/09/effect.tgs",
+      "premium": true,
+      "source": "3 ValentineCat (@Antonsub87)/❤️😻🌹🐈🎀 ValentineCat  (@Antonsub87)"
+    },
+    {
+      "id": 2120286218,
+      "emoticon": "🏖",
+      "sticker": "assets/stickers/10/sticker.tgs",
+      "effect": "assets/stickers/10/effect.tgs",
+      "premium": true,
+      "source": "4 MrCroco (@BoggartOwl)/🏖🏝🧳 MrCroco (@BoggartOwl)"
+    },
+    {
+      "id": 2120286219,
+      "emoticon": "🍒",
+      "sticker": "assets/stickers/11/sticker.tgs",
+      "effect": "assets/stickers/11/effect.tgs",
+      "premium": true,
+      "source": "3 HotCherry (@owlhug)/👍👌🔥🆗🆒 HotCherry (@avocadenko + @owlhug)"
+    },
+    {
+      "id": 2120286220,
+      "emoticon": "❤️",
+      "sticker": "assets/stickers/12/sticker.tgs",
+      "effect": "assets/stickers/12/effect.tgs",
+      "premium": true,
+      "source": "5 ColoredCats (@xinksio)/❤️💕😍🥰🫶🫰ColoredCats (@xinksio)"
+    },
+    {
+      "id": 2120286221,
+      "emoticon": "🤯",
+      "sticker": "assets/stickers/13/sticker.tgs",
+      "effect": "assets/stickers/13/effect.tgs",
+      "premium": true,
+      "source": "2 HeartyHearts (@alenasofina)/😱😨🤯💣🧨 HeartyHearts (@alenasofina)"
+    },
+    {
+      "id": 2120286222,
+      "emoticon": "🤣",
+      "sticker": "assets/stickers/14/sticker.tgs",
+      "effect": "assets/stickers/14/effect.tgs",
+      "premium": true,
+      "source": "2 Colorful Messages (@gr33n_h34d)/😂🤣😆🤪ColorfulMessages (@gr33n_h34d)"
+    },
+    {
+      "id": 2120286223,
+      "emoticon": "🎂",
+      "sticker": "assets/stickers/15/sticker.tgs",
+      "effect": "assets/stickers/15/effect.tgs",
+      "premium": true,
+      "source": "4 MrCroco (@BoggartOwl)/🥳🎂🎁🎉 MrCroco (@BoggartOwl)"
+    },
+    {
+      "id": 2120286224,
+      "emoticon": "💞",
+      "premium": true,
+      "effect": "premium-r5/16-effect.tgs",
+      "sticker": "premium-r5/16-sticker.tgs"
+    },
+    {
+      "id": 2120286225,
+      "emoticon": "⭐️",
+      "premium": true,
+      "effect": "premium-r5/17-effect.tgs",
+      "sticker": "premium-r5/17-sticker.tgs"
+    },
+    {
+      "id": 2120286226,
+      "emoticon": "🐯",
+      "premium": true,
+      "effect": "premium-r5/18-effect.tgs",
+      "sticker": "premium-r5/18-sticker.tgs"
+    },
+    {
+      "id": 2120286227,
+      "emoticon": "😸",
+      "premium": true,
+      "effect": "premium-r5/19-effect.tgs",
+      "sticker": "premium-r5/19-sticker.tgs"
+    },
+    {
+      "id": 2120286228,
+      "emoticon": "💋",
+      "premium": true,
+      "effect": "premium-r5/20-effect.tgs",
+      "sticker": "premium-r5/20-sticker.tgs"
+    }
+  ]
+}

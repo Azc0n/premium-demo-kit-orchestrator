@@ -1,0 +1,53 @@
+{
+  "_comment": "Quote replies in articles (rich messages): tools/promo-demo/quote-replies/README.md. The article is article.md; the clip's choreography is quoteReplies.",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "../appstore/avatars/me.jpg",
+  "customEmoji": {
+    "dog": "../appstore/emoji/dog.webp",
+    "pepe-heart": "../appstore/emoji/pepe-heart.webp"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "../appstore/avatars/emma.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "markdownPath": "article.md",
+          "time": "9:41:30 PM"
+        }
+      ]
+    }
+  ],
+  "quoteReplies": {
+    "chat": "Emma",
+    "quote": "Launch day 🎉",
+    "reply": "Love this part! 🙌",
+    "usefulHeight": 597,
+    "timeline": {
+      "lead": 2.0,
+      "press": 0.3,
+      "lift": 0.3,
+      "hold": 1.15,
+      "drag": 1.75,
+      "dragDuration": 0.5,
+      "quote": 2.6,
+      "type": 3.55,
+      "stagger": 0.042,
+      "send": 4.95,
+      "confirm": 0.3,
+      "tapReply": 5.9,
+      "highlight": 1.2,
+      "warmUp": true
+    }
+  }
+}

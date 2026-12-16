@@ -1,0 +1,1795 @@
+{
+ "Android/advanced_chat_management.mp4": {
+  "sha256": "2e35e36d88446822759810b82a192bf2d34d3f4da16c7777fb6a9ed8c67a0622",
+  "taps": []
+ },
+ "Android/ai_compose.mp4": {
+  "sha256": "1cd4c4f3ea78ef3b4efe981db3eae3fe92108d1e4cd0a3f05cda4fff80ee0b54",
+  "taps": [
+   {
+    "frame": 176,
+    "x": 61,
+    "y": 1035,
+    "kind": "tap"
+   },
+   {
+    "frame": 241,
+    "x": 214,
+    "y": 667,
+    "kind": "tap"
+   },
+   {
+    "frame": 369,
+    "x": 593,
+    "y": 830,
+    "kind": "tap"
+   },
+   {
+    "frame": 440,
+    "x": 699,
+    "y": 1087,
+    "kind": "tap"
+   },
+   {
+    "frame": 636,
+    "x": 61,
+    "y": 994,
+    "kind": "tap"
+   },
+   {
+    "frame": 709,
+    "x": 624,
+    "y": 511,
+    "kind": "tap"
+   },
+   {
+    "frame": 894,
+    "x": 699,
+    "y": 1087,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/animated_emoji.mp4": {
+  "sha256": "3c8a602893d9575ef64599043494bc647e12ca0771e231c66bf4f679d859bdeb",
+  "taps": [
+   {
+    "frame": 143,
+    "x": 62,
+    "y": 543,
+    "kind": "tap"
+   },
+   {
+    "frame": 181,
+    "x": 57,
+    "y": 781,
+    "kind": "tap"
+   },
+   {
+    "frame": 230,
+    "x": 371,
+    "y": 638,
+    "kind": "tap"
+   },
+   {
+    "frame": 292,
+    "x": 723,
+    "y": 861,
+    "kind": "tap"
+   },
+   {
+    "frame": 337,
+    "x": 724,
+    "y": 543,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/animated_userpics.mp4": {
+  "sha256": "8061e1aa91df97ca77a7ae60c1e503fe1c099a5d993c1d3df2acb70baa8dc9fe",
+  "taps": [
+   {
+    "frame": 102,
+    "x": 126,
+    "y": 731,
+    "kind": "tap"
+   },
+   {
+    "frame": 225,
+    "x": 163,
+    "y": 211,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/away_message.mp4": {
+  "sha256": "4ec3c4656eaa67f488d17143602f4ba46812cbc6e2c3cd13d2b226e884df376e",
+  "taps": [
+   {
+    "frame": 27,
+    "x": 347,
+    "y": 1110,
+    "kind": "tap"
+   },
+   {
+    "frame": 91,
+    "x": 724,
+    "y": 1110,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/business_bots.mp4": {
+  "sha256": "78c90c7c197d352941995516b9c581fc42c7efb79f2517eada731a6d9a35c69d",
+  "taps": [
+   {
+    "frame": 89,
+    "x": 672,
+    "y": 792,
+    "kind": "tap"
+   },
+   {
+    "frame": 311,
+    "x": 615,
+    "y": 260,
+    "kind": "tap"
+   },
+   {
+    "frame": 370,
+    "x": 724,
+    "y": 1110,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/business_hours.mp4": {
+  "sha256": "b0b2eb6a5563dc40d21950b80b8c856ea7362eb7d6a5bbf44ef1b05c734f4143",
+  "taps": [
+   {
+    "frame": 30,
+    "x": 722,
+    "y": 539,
+    "kind": "tap"
+   },
+   {
+    "frame": 149,
+    "x": 722,
+    "y": 540,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/business_intro.mp4": {
+  "sha256": "0a85d967ebc05835af54697eac679f00ad65693fa859b15691b3be056d020136",
+  "taps": []
+ },
+ "Android/business_links.mp4": {
+  "sha256": "e5f658442458013249f0c12a8975366a4d7c4284449f8adb9624438884e4dc15",
+  "taps": [
+   {
+    "frame": 60,
+    "x": 276,
+    "y": 655,
+    "kind": "tap"
+   },
+   {
+    "frame": 207,
+    "x": 724,
+    "y": 1110,
+    "kind": "tap"
+   },
+   {
+    "frame": 357,
+    "x": 390,
+    "y": 1010,
+    "kind": "tap"
+   },
+   {
+    "frame": 417,
+    "x": 724,
+    "y": 1110,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/business_location.mp4": {
+  "sha256": "2bae61c2082b5f4927d1674469cf041a3a593396454f25c0ecd534535bf919be",
+  "taps": [
+   {
+    "frame": 28,
+    "x": 683,
+    "y": 640,
+    "kind": "tap"
+   },
+   {
+    "frame": 148,
+    "x": 56,
+    "y": 155,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/effects.mp4": {
+  "sha256": "27472d3ce72eac81f0e97563d96ed48a7156b85f5d713499f1d1ff06fdab397d",
+  "taps": [
+   {
+    "end": 64,
+    "frame": 55,
+    "kind": "press",
+    "x": 724,
+    "y": 844
+   },
+   {
+    "frame": 150,
+    "kind": "tap",
+    "x": 293,
+    "y": 279
+   },
+   {
+    "frame": 265,
+    "kind": "tap",
+    "x": 681,
+    "y": 279
+   },
+   {
+    "frame": 317,
+    "kind": "tap",
+    "x": 550,
+    "y": 339
+   },
+   {
+    "frame": 450,
+    "kind": "tap",
+    "x": 465,
+    "y": 479
+   },
+   {
+    "frame": 600,
+    "kind": "tap",
+    "x": 724,
+    "y": 429
+   }
+  ]
+ },
+ "Android/emoji_status.mp4": {
+  "sha256": "b172143820ba3c0c736903244fb2f9963c3400649490064f87a3869d8c47e398",
+  "taps": [
+   {
+    "frame": 53,
+    "x": 464,
+    "y": 411,
+    "kind": "tap"
+   },
+   {
+    "frame": 99,
+    "x": 290,
+    "y": 723,
+    "kind": "tap"
+   },
+   {
+    "frame": 219,
+    "x": 464,
+    "y": 411,
+    "kind": "tap"
+   },
+   {
+    "frame": 437,
+    "x": 642,
+    "y": 680,
+    "kind": "press",
+    "end": 448
+   },
+   {
+    "frame": 512,
+    "x": 390,
+    "y": 858,
+    "kind": "tap"
+   },
+   {
+    "frame": 879,
+    "x": 686,
+    "y": 260,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/faster_download.mp4": {
+  "sha256": "29a5287c740cdb834fd0d912db7390d835b28c74a0c21c70fc61335484b93ca6",
+  "taps": [
+   {
+    "frame": 32,
+    "x": 87,
+    "y": 283,
+    "kind": "tap"
+   },
+   {
+    "frame": 152,
+    "x": 109,
+    "y": 1053,
+    "kind": "tap"
+   },
+   {
+    "frame": 306,
+    "x": 64,
+    "y": 768,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/folder_tags.mp4": {
+  "sha256": "892b3a2cd454d925c2ac76e8cd3fbd94e1a73ff1761a3aaf5c899a0a6e936b97",
+  "taps": []
+ },
+ "Android/gifts.mp4": {
+  "sha256": "2c625b2f5eb05320146eb0d4fece703d983e624afb0b0501ffc62367cd41d05a",
+  "taps": [
+   {
+    "frame": 160,
+    "x": 390,
+    "y": 1001,
+    "kind": "tap"
+   },
+   {
+    "frame": 202,
+    "x": 390,
+    "y": 1100,
+    "kind": "tap"
+   },
+   {
+    "frame": 238,
+    "x": 390,
+    "y": 1100,
+    "kind": "tap"
+   },
+   {
+    "frame": 464,
+    "x": 390,
+    "y": 1101,
+    "kind": "tap"
+   },
+   {
+    "frame": 543,
+    "x": 640,
+    "y": 761,
+    "kind": "tap"
+   },
+   {
+    "frame": 603,
+    "x": 390,
+    "y": 761,
+    "kind": "tap"
+   },
+   {
+    "frame": 737,
+    "x": 498,
+    "y": 476,
+    "kind": "tap"
+   },
+   {
+    "frame": 826,
+    "x": 664,
+    "y": 476,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/greeting_message.mp4": {
+  "sha256": "94593ee676d4d1e99b40f4559a29e8decc588e0a4810aac89f692138a91d9ec6",
+  "taps": [
+   {
+    "frame": 30,
+    "x": 347,
+    "y": 1110,
+    "kind": "tap"
+   },
+   {
+    "frame": 90,
+    "x": 724,
+    "y": 1110,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/infinite_reactions.mp4": {
+  "sha256": "17316ba13bce251456edff8a638b2f0b287b7e92b8ae7b1cda7e33f668bab67f",
+  "taps": [
+   {
+    "frame": 35,
+    "x": 342,
+    "y": 537,
+    "kind": "tap"
+   },
+   {
+    "frame": 120,
+    "x": 574,
+    "y": 252,
+    "kind": "tap"
+   },
+   {
+    "frame": 336,
+    "x": 295,
+    "y": 230,
+    "kind": "tap"
+   },
+   {
+    "frame": 495,
+    "x": 318,
+    "y": 598,
+    "kind": "tap"
+   },
+   {
+    "frame": 579,
+    "x": 504,
+    "y": 299,
+    "kind": "drag",
+    "to": [
+     349,
+     299
+    ],
+    "end": 630
+   },
+   {
+    "frame": 720,
+    "x": 576,
+    "y": 300,
+    "kind": "press",
+    "end": 787
+   }
+  ]
+ },
+ "Android/last_seen.mp4": {
+  "sha256": "cc1f4f915a95b17867f9d072dba86919b4f92d41a5d5841f7fb42f5f4b71c0d9",
+  "taps": [
+   {
+    "frame": 78,
+    "x": 287,
+    "y": 780,
+    "kind": "tap"
+   },
+   {
+    "frame": 178,
+    "x": 254,
+    "y": 923,
+    "kind": "tap"
+   },
+   {
+    "frame": 262,
+    "x": 691,
+    "y": 539,
+    "kind": "tap"
+   },
+   {
+    "frame": 366,
+    "x": 669,
+    "y": 940,
+    "kind": "tap"
+   },
+   {
+    "frame": 548,
+    "x": 296,
+    "y": 741,
+    "kind": "tap"
+   },
+   {
+    "frame": 678,
+    "x": 144,
+    "y": 848,
+    "kind": "tap"
+   },
+   {
+    "frame": 759,
+    "x": 514,
+    "y": 644,
+    "kind": "tap"
+   },
+   {
+    "frame": 878,
+    "x": 634,
+    "y": 887,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/message_privacy.mp4": {
+  "sha256": "2201c241314e66a9265dc8f4112ee0ed40b8bf1ce884d4c3769fac8ab6face86",
+  "taps": [
+   {
+    "frame": 28,
+    "x": 691,
+    "y": 441,
+    "kind": "tap"
+   },
+   {
+    "frame": 239,
+    "x": 691,
+    "y": 539,
+    "kind": "tap"
+   },
+   {
+    "frame": 300,
+    "x": 415,
+    "y": 881,
+    "kind": "drag",
+    "to": [
+     216,
+     881
+    ],
+    "end": 331
+   },
+   {
+    "frame": 584,
+    "x": 685,
+    "y": 1110,
+    "kind": "tap"
+   },
+   {
+    "frame": 630,
+    "x": 112,
+    "y": 662,
+    "kind": "tap"
+   },
+   {
+    "frame": 674,
+    "x": 565,
+    "y": 762,
+    "kind": "tap"
+   },
+   {
+    "frame": 825,
+    "x": 685,
+    "y": 1110,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/message_privacy_legacy.mp4": {
+  "sha256": "effe7a35bef25f0cf788f7c9d408fe839b3c1c00bf0fc86c603b585a3c919a0b",
+  "taps": [
+   {
+    "frame": 93,
+    "x": 283,
+    "y": 780,
+    "kind": "tap"
+   },
+   {
+    "frame": 252,
+    "x": 136,
+    "y": 841,
+    "kind": "tap"
+   },
+   {
+    "frame": 345,
+    "x": 691,
+    "y": 441,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/more_upload.mp4": {
+  "sha256": "5c5270b0103abd0be4f8ec5fdff08e0f9df31cb264cf3b7fe06a9e14d3e2c71e",
+  "taps": [
+   {
+    "frame": 118,
+    "kind": "tap",
+    "x": 718,
+    "y": 879
+   },
+   {
+    "frame": 182,
+    "kind": "tap",
+    "x": 207,
+    "y": 1052
+   },
+   {
+    "frame": 274,
+    "kind": "tap",
+    "x": 237,
+    "y": 795
+   }
+  ]
+ },
+ "Android/no_ads.mp4": {
+  "sha256": "b1af632ca94144fe3b29b4b0734056de6821d89b303c063b47825ba148678869",
+  "taps": [
+   {
+    "frame": 123,
+    "kind": "tap",
+    "x": 631,
+    "y": 754
+   }
+  ]
+ },
+ "Android/peer_colors.mp4": {
+  "sha256": "ecc7483a193e484e99927906f3a878b19b9f678922899fe9a3b39dc3ea26ac84",
+  "taps": [
+   {
+    "frame": 30,
+    "x": 353,
+    "y": 704,
+    "kind": "tap"
+   },
+   {
+    "frame": 205,
+    "x": 108,
+    "y": 686,
+    "kind": "tap"
+   },
+   {
+    "frame": 378,
+    "x": 56,
+    "y": 155,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/pm_noforwards.mp4": {
+  "sha256": "a7719feeec920083592a3e4483c7c37c9a5f2fc8603f0716dcb3c01d7250f59a",
+  "taps": [
+   {
+    "frame": 29,
+    "kind": "tap",
+    "x": 277,
+    "y": 138
+   },
+   {
+    "frame": 87,
+    "kind": "tap",
+    "x": 724,
+    "y": 155
+   },
+   {
+    "frame": 176,
+    "kind": "tap",
+    "x": 551,
+    "y": 741
+   },
+   {
+    "frame": 295,
+    "kind": "tap",
+    "x": 390,
+    "y": 1092
+   },
+   {
+    "frame": 412,
+    "kind": "tap",
+    "x": 96,
+    "y": 271
+   }
+  ]
+ },
+ "Android/profile_badge.mp4": {
+  "sha256": "dee7bf4cc0f4f7f68f47ae6161e49cc219a90e4f76bb86e539c187c608b2fa04",
+  "taps": [
+   {
+    "frame": 87,
+    "x": 56,
+    "y": 155,
+    "kind": "tap"
+   },
+   {
+    "frame": 187,
+    "x": 305,
+    "y": 712,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/quick_replies.mp4": {
+  "sha256": "5cfe0ac65fddbcd754e06bc815e59d37af19230d05f169bbb4dcf2d59126bfe6",
+  "taps": [
+   {
+    "frame": 299,
+    "x": 202,
+    "y": 1007,
+    "kind": "tap"
+   },
+   {
+    "frame": 449,
+    "x": 186,
+    "y": 875,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/rich_formatting.mp4": {
+  "sha256": "22e564f1aad683e4f5411aba845e0d30ff963782faef1f47e34f83adbc025f54",
+  "taps": [
+   {
+    "frame": 119,
+    "x": 724,
+    "y": 831,
+    "kind": "tap"
+   },
+   {
+    "frame": 182,
+    "x": 274,
+    "y": 1112,
+    "kind": "tap"
+   },
+   {
+    "frame": 239,
+    "x": 190,
+    "y": 547,
+    "kind": "tap"
+   },
+   {
+    "frame": 302,
+    "x": 584,
+    "y": 1112,
+    "kind": "tap"
+   },
+   {
+    "frame": 367,
+    "x": 429,
+    "y": 1112,
+    "kind": "tap"
+   },
+   {
+    "frame": 719,
+    "x": 722,
+    "y": 1112,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/saved_tags.mp4": {
+  "sha256": "4cbc4fdf6e1cbbd741c10b964c96b50bf86a9a9b86ddd96a37681399e5151b44",
+  "taps": [
+   {
+    "frame": 61,
+    "x": 390,
+    "y": 278,
+    "kind": "tap"
+   },
+   {
+    "frame": 118,
+    "x": 469,
+    "y": 1108,
+    "kind": "tap"
+   },
+   {
+    "frame": 211,
+    "x": 365,
+    "y": 514,
+    "kind": "tap"
+   },
+   {
+    "frame": 271,
+    "x": 650,
+    "y": 155,
+    "kind": "tap"
+   },
+   {
+    "frame": 391,
+    "x": 434,
+    "y": 241,
+    "kind": "tap"
+   },
+   {
+    "frame": 481,
+    "x": 434,
+    "y": 241,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/todo.mp4": {
+  "sha256": "3c0816faa3931523fde19904a6aa4f82f403a7f036bab127de4a9cfdb9a3a6b8",
+  "taps": [
+   {
+    "frame": 26,
+    "kind": "tap",
+    "x": 638,
+    "y": 1110
+   },
+   {
+    "frame": 80,
+    "kind": "tap",
+    "x": 705,
+    "y": 1099
+   },
+   {
+    "frame": 240,
+    "kind": "tap",
+    "x": 695,
+    "y": 204
+   }
+  ]
+ },
+ "Android/translations.mp4": {
+  "sha256": "a9c9f82e909ed807f9c16d59eea64875c77576fbac5f7337fc8c15729b78ed2d",
+  "taps": [
+   {
+    "frame": 90,
+    "kind": "tap",
+    "x": 357,
+    "y": 248
+   },
+   {
+    "frame": 237,
+    "kind": "tap",
+    "x": 390,
+    "y": 195
+   },
+   {
+    "frame": 297,
+    "kind": "tap",
+    "x": 357,
+    "y": 248
+   },
+   {
+    "frame": 359,
+    "kind": "tap",
+    "x": 724,
+    "y": 248
+   },
+   {
+    "frame": 401,
+    "kind": "tap",
+    "x": 588,
+    "y": 274
+   },
+   {
+    "frame": 447,
+    "kind": "tap",
+    "x": 443,
+    "y": 763
+   }
+  ]
+ },
+ "Android/voice_to_text.mp4": {
+  "sha256": "0cb814292e9264f64cd692b1e0f7ced9aabb0a3ea173eb51a05a928f7f6af68a",
+  "taps": [
+   {
+    "frame": 140,
+    "x": 396,
+    "y": 955,
+    "kind": "tap"
+   },
+   {
+    "frame": 272,
+    "x": 547,
+    "y": 1011,
+    "kind": "tap"
+   },
+   {
+    "frame": 300,
+    "x": 724,
+    "y": 1110,
+    "kind": "press",
+    "end": 390
+   },
+   {
+    "frame": 433,
+    "x": 706,
+    "y": 955,
+    "kind": "tap"
+   }
+  ]
+ },
+ "Android/wallpapers.mp4": {
+  "sha256": "61e5ffeca0c098854f3ae6a386f2c0f0c1d8d20bd978cc2192d8f44b1a2bcc63",
+  "taps": [
+   {
+    "frame": 42,
+    "kind": "tap",
+    "x": 724,
+    "y": 155
+   },
+   {
+    "frame": 94,
+    "kind": "tap",
+    "x": 578,
+    "y": 353
+   },
+   {
+    "frame": 218,
+    "kind": "tap",
+    "x": 431,
+    "y": 673
+   },
+   {
+    "frame": 341,
+    "kind": "tap",
+    "x": 733,
+    "y": 155
+   },
+   {
+    "frame": 601,
+    "kind": "tap",
+    "x": 390,
+    "y": 1054
+   }
+  ]
+ },
+ "iOS/advanced_chat_management.mp4": {
+  "sha256": "582755db87c360658f6dcbee412b7ee602e7b0a5889b6476a5ec55c372865701",
+  "taps": []
+ },
+ "iOS/ai_compose.mp4": {
+  "sha256": "54f0510dca8975165f35b2a80dc124491a47dbf23f47ead59d3f2657fc6cd2fa",
+  "taps": [
+   {
+    "frame": 177,
+    "x": 54,
+    "y": 1038,
+    "kind": "tap"
+   },
+   {
+    "frame": 243,
+    "x": 226,
+    "y": 699,
+    "kind": "tap"
+   },
+   {
+    "frame": 370,
+    "x": 650,
+    "y": 838,
+    "kind": "tap"
+   },
+   {
+    "frame": 443,
+    "x": 699,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 637,
+    "x": 54,
+    "y": 1038,
+    "kind": "tap"
+   },
+   {
+    "frame": 711,
+    "x": 624,
+    "y": 489,
+    "kind": "tap"
+   },
+   {
+    "frame": 896,
+    "x": 699,
+    "y": 1089,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/animated_emoji.mp4": {
+  "sha256": "a11a54d8b19fabc7cd13fec925b798bceae819d7fc8779c4ec670a41c9c90b1e",
+  "taps": [
+   {
+    "frame": 139,
+    "x": 636,
+    "y": 532,
+    "kind": "tap"
+   },
+   {
+    "frame": 178,
+    "x": 52,
+    "y": 700,
+    "kind": "tap"
+   },
+   {
+    "frame": 231,
+    "x": 260,
+    "y": 569,
+    "kind": "tap"
+   },
+   {
+    "frame": 294,
+    "x": 727,
+    "y": 811,
+    "kind": "tap"
+   },
+   {
+    "frame": 341,
+    "x": 720,
+    "y": 466,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/animated_userpics.mp4": {
+  "sha256": "95ceaab7a2565add9bb63c5560611353bdddb9c5e0533731e70b1426bcada90a",
+  "taps": [
+   {
+    "frame": 116,
+    "x": 244,
+    "y": 664,
+    "kind": "tap"
+   },
+   {
+    "frame": 232,
+    "x": 693,
+    "y": 170,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/away_message.mp4": {
+  "sha256": "616af7fc130a8bf10f189717c5d4d3e81fd84f44e41767045ba804e12623ce81",
+  "taps": [
+   {
+    "frame": 27,
+    "x": 390,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 88,
+    "x": 720,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/business_bots.mp4": {
+  "sha256": "66f91642a4c66675749649f3c9efd9c701e62da6d1b56fb11cdde26769507e89",
+  "taps": [
+   {
+    "frame": 88,
+    "x": 682,
+    "y": 777,
+    "kind": "tap"
+   },
+   {
+    "frame": 313,
+    "x": 598,
+    "y": 275,
+    "kind": "tap"
+   },
+   {
+    "frame": 376,
+    "x": 720,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/business_hours.mp4": {
+  "sha256": "c6f12663ca550cdcedb76019ed22ce73daa1e5793c41199782e338eac0504398",
+  "taps": [
+   {
+    "frame": 29,
+    "x": 706,
+    "y": 537,
+    "kind": "tap"
+   },
+   {
+    "frame": 148,
+    "x": 706,
+    "y": 537,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/business_intro.mp4": {
+  "sha256": "01af56817372fce21c206ae018a9d490ca41e222b00c04b6b5bca7a76e8df091",
+  "taps": []
+ },
+ "iOS/business_links.mp4": {
+  "sha256": "0bf4caf8d36b7302fb9b554955816929441e485d06962a0245b85e10ac08b707",
+  "taps": [
+   {
+    "frame": 57,
+    "x": 390,
+    "y": 697,
+    "kind": "tap"
+   },
+   {
+    "frame": 212,
+    "x": 720,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 360,
+    "x": 390,
+    "y": 927,
+    "kind": "tap"
+   },
+   {
+    "frame": 421,
+    "x": 720,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/business_location.mp4": {
+  "sha256": "35848d1774f1fa348426ed264f182684cdaadab6fdb62e2cff0c514066cd1750",
+  "taps": [
+   {
+    "frame": 25,
+    "x": 664,
+    "y": 664,
+    "kind": "tap"
+   },
+   {
+    "frame": 149,
+    "x": 74,
+    "y": 159,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/effects.mp4": {
+  "sha256": "de3e05393eabd3146a7259248ca079cd4eb865597f06a9d97a0d4467e83a16e9",
+  "taps": [
+   {
+    "frame": 39,
+    "x": 720,
+    "y": 893,
+    "kind": "press",
+    "end": 66
+   },
+   {
+    "frame": 148,
+    "x": 274,
+    "y": 716,
+    "kind": "tap"
+   },
+   {
+    "frame": 268,
+    "x": 700,
+    "y": 716,
+    "kind": "tap"
+   },
+   {
+    "frame": 298,
+    "x": 530,
+    "y": 503,
+    "kind": "tap"
+   },
+   {
+    "frame": 446,
+    "x": 401,
+    "y": 544,
+    "kind": "tap"
+   },
+   {
+    "frame": 594,
+    "x": 726,
+    "y": 893,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/emoji_status.mp4": {
+  "sha256": "e91f29982147cfbfeb4a0d6bf90cf70e6d0177726ed4429e6db00ac4cb85928c",
+  "taps": [
+   {
+    "frame": 59,
+    "x": 390,
+    "y": 603,
+    "kind": "tap"
+   },
+   {
+    "frame": 121,
+    "x": 168,
+    "y": 794,
+    "kind": "tap"
+   },
+   {
+    "frame": 231,
+    "x": 505,
+    "y": 390,
+    "kind": "tap"
+   },
+   {
+    "frame": 418,
+    "x": 523,
+    "y": 749,
+    "kind": "press",
+    "end": 453
+   },
+   {
+    "frame": 503,
+    "x": 390,
+    "y": 912,
+    "kind": "tap"
+   },
+   {
+    "frame": 879,
+    "x": 687,
+    "y": 277,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/faster_download.mp4": {
+  "sha256": "073dd3af3cd1e2c8522116349e1815e5f5bb387f819072dc78b251c6431124e5",
+  "taps": [
+   {
+    "frame": 41,
+    "x": 83,
+    "y": 307,
+    "kind": "tap"
+   },
+   {
+    "frame": 164,
+    "x": 105,
+    "y": 980,
+    "kind": "tap"
+   },
+   {
+    "frame": 307,
+    "x": 81,
+    "y": 761,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/folder_tags.mp4": {
+  "sha256": "68e7c37a334e3aae402d875efb11db192a21ec59839caf14a52f08886530e007",
+  "taps": []
+ },
+ "iOS/gifts.mp4": {
+  "sha256": "59c4a15ccb06c3a90f8c2308729d1022f95eb4f36a30e3f250b24d60073bb150",
+  "taps": [
+   {
+    "frame": 123,
+    "x": 390,
+    "y": 967,
+    "kind": "tap"
+   },
+   {
+    "frame": 178,
+    "x": 390,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 241,
+    "x": 390,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 470,
+    "x": 390,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 566,
+    "x": 615,
+    "y": 970,
+    "kind": "tap"
+   },
+   {
+    "frame": 626,
+    "x": 390,
+    "y": 970,
+    "kind": "tap"
+   },
+   {
+    "frame": 737,
+    "x": 511,
+    "y": 382,
+    "kind": "tap"
+   },
+   {
+    "frame": 826,
+    "x": 672,
+    "y": 382,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/greeting_message.mp4": {
+  "sha256": "46311a0f43b06a0482824a65852bab7f0ae031880b8501c31139a9e72f7e555d",
+  "taps": [
+   {
+    "frame": 28,
+    "x": 390,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 88,
+    "x": 720,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/infinite_reactions.mp4": {
+  "sha256": "b71326a995fb77362dc26341a207cbda082fa83ad2562aca239fc72789408fad",
+  "taps": [
+   {
+    "frame": 35,
+    "x": 326,
+    "y": 517,
+    "kind": "press",
+    "end": 67
+   },
+   {
+    "frame": 120,
+    "x": 677,
+    "y": 407,
+    "kind": "tap"
+   },
+   {
+    "frame": 336,
+    "x": 336,
+    "y": 444,
+    "kind": "tap"
+   },
+   {
+    "frame": 495,
+    "x": 368,
+    "y": 505,
+    "kind": "press",
+    "end": 523
+   },
+   {
+    "frame": 579,
+    "x": 677,
+    "y": 208,
+    "kind": "drag",
+    "to": [
+     644,
+     435
+    ],
+    "end": 606
+   },
+   {
+    "frame": 720,
+    "x": 677,
+    "y": 539,
+    "kind": "press",
+    "end": 778
+   }
+  ]
+ },
+ "iOS/last_seen.mp4": {
+  "sha256": "24c7522fcaf72fefc9bccaf1102954b1f5bfeb85f73f5611ab9c7fb2e412c6ff",
+  "taps": [
+   {
+    "frame": 94,
+    "x": 301,
+    "y": 415,
+    "kind": "tap"
+   },
+   {
+    "frame": 191,
+    "x": 136,
+    "y": 920,
+    "kind": "tap"
+   },
+   {
+    "frame": 272,
+    "x": 210,
+    "y": 576,
+    "kind": "tap"
+   },
+   {
+    "frame": 383,
+    "x": 665,
+    "y": 911,
+    "kind": "tap"
+   },
+   {
+    "frame": 557,
+    "x": 527,
+    "y": 817,
+    "kind": "tap"
+   },
+   {
+    "frame": 681,
+    "x": 99,
+    "y": 922,
+    "kind": "tap"
+   },
+   {
+    "frame": 754,
+    "x": 439,
+    "y": 578,
+    "kind": "press",
+    "end": 782
+   },
+   {
+    "frame": 901,
+    "x": 151,
+    "y": 854,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/message_privacy.mp4": {
+  "sha256": "5e61c6fcd1ea95bcf047af2ae77b1de3aad2e95030830b77a56693e16eb45163",
+  "taps": [
+   {
+    "frame": 29,
+    "x": 390,
+    "y": 475,
+    "kind": "tap"
+   },
+   {
+    "frame": 241,
+    "x": 307,
+    "y": 576,
+    "kind": "tap"
+   },
+   {
+    "frame": 300,
+    "x": 390,
+    "y": 939,
+    "kind": "drag"
+   },
+   {
+    "frame": 586,
+    "x": 680,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 630,
+    "x": 390,
+    "y": 641,
+    "kind": "tap"
+   },
+   {
+    "frame": 676,
+    "x": 390,
+    "y": 746,
+    "kind": "tap"
+   },
+   {
+    "frame": 827,
+    "x": 680,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/message_privacy_legacy.mp4": {
+  "sha256": "536eeb85236ff4ab63a91542ed85e1ba5b38b6358b9b3b77022f003f5eef559b",
+  "taps": [
+   {
+    "frame": 104,
+    "x": 301,
+    "y": 565,
+    "kind": "tap"
+   },
+   {
+    "frame": 261,
+    "x": 138,
+    "y": 699,
+    "kind": "tap"
+   },
+   {
+    "frame": 361,
+    "x": 390,
+    "y": 475,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/more_upload.mp4": {
+  "sha256": "2df972bd6cc23fe5415507829b9e30e0c140dd09294e8cde63ea2e7baf774111",
+  "taps": [
+   {
+    "frame": 118,
+    "x": 93,
+    "y": 1077,
+    "kind": "tap"
+   },
+   {
+    "frame": 182,
+    "x": 246,
+    "y": 1056,
+    "kind": "tap"
+   },
+   {
+    "frame": 270,
+    "x": 239,
+    "y": 652,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/no_ads.mp4": {
+  "sha256": "d8c191b4cfb639552181b125c13a1fbcf3ea7d25182c4307764f86ace6fb6096",
+  "taps": [
+   {
+    "frame": 123,
+    "x": 588,
+    "y": 756,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/peer_colors.mp4": {
+  "sha256": "9df13b677ef3b12df6710fbe6a8ca35bdd286b2ae85e6dc308bed3405b7846c6",
+  "taps": []
+ },
+ "iOS/pm_noforwards.mp4": {
+  "sha256": "49486c2a4c7ad7b80b229b1593e4d41e84a161593de3176184295d91664b2f17",
+  "taps": [
+   {
+    "frame": 23,
+    "x": 390,
+    "y": 167,
+    "kind": "tap"
+   },
+   {
+    "frame": 91,
+    "x": 681,
+    "y": 669,
+    "kind": "tap"
+   },
+   {
+    "frame": 177,
+    "x": 528,
+    "y": 1042,
+    "kind": "tap"
+   },
+   {
+    "frame": 295,
+    "x": 390,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 385,
+    "x": 310,
+    "y": 352,
+    "kind": "press",
+    "end": 430
+   }
+  ]
+ },
+ "iOS/profile_badge.mp4": {
+  "sha256": "986464d5bf44ef7c85042838c2f394aea07985a8a8242cc3f7e5bc596edda125",
+  "taps": [
+   {
+    "frame": 26,
+    "x": 66,
+    "y": 167,
+    "kind": "tap"
+   },
+   {
+    "frame": 150,
+    "x": 305,
+    "y": 658,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/quick_replies.mp4": {
+  "sha256": "50a6d5e064f1b4b3f26081c85e2a64c1ebcdbae18c70a4939835bf8c95fe742f",
+  "taps": [
+   {
+    "frame": 298,
+    "x": 295,
+    "y": 1021,
+    "kind": "tap"
+   },
+   {
+    "frame": 447,
+    "x": 276,
+    "y": 964,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/rich_formatting.mp4": {
+  "sha256": "5e251afc7b2da61555db589d1357d59a3d0420d300d08751282a9969ab120869",
+  "taps": [
+   {
+    "frame": 120,
+    "x": 720,
+    "y": 801,
+    "kind": "tap"
+   },
+   {
+    "frame": 184,
+    "x": 167,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 240,
+    "x": 355,
+    "y": 609,
+    "kind": "tap"
+   },
+   {
+    "frame": 300,
+    "x": 501,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 361,
+    "x": 389,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 720,
+    "x": 714,
+    "y": 1116,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/saved_tags.mp4": {
+  "sha256": "358c663dcb9809f0c438707f68cf4c3cafe91e74f81d24ebacd6ba687ec1cc1c",
+  "taps": [
+   {
+    "frame": 58,
+    "x": 390,
+    "y": 413,
+    "kind": "tap"
+   },
+   {
+    "frame": 99,
+    "x": 452,
+    "y": 1088,
+    "kind": "press",
+    "end": 123
+   },
+   {
+    "frame": 206,
+    "x": 444,
+    "y": 380,
+    "kind": "tap"
+   },
+   {
+    "frame": 259,
+    "x": 706,
+    "y": 167,
+    "kind": "tap"
+   },
+   {
+    "frame": 387,
+    "x": 413,
+    "y": 268,
+    "kind": "tap"
+   },
+   {
+    "frame": 477,
+    "x": 413,
+    "y": 268,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/todo.mp4": {
+  "sha256": "a207521a604a456daa25eb38a3cff69d9e2d976e810e9e2d4beb89232304a932",
+  "taps": [
+   {
+    "frame": 26,
+    "x": 54,
+    "y": 1116,
+    "kind": "tap"
+   },
+   {
+    "frame": 84,
+    "x": 600,
+    "y": 1089,
+    "kind": "tap"
+   },
+   {
+    "frame": 237,
+    "x": 706,
+    "y": 211,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/translations.mp4": {
+  "sha256": "0f9cf6d06b577ea3a406c89b3c442141e573cbfc03e1bbe07116929b9dc82c48",
+  "taps": [
+   {
+    "frame": 90,
+    "x": 390,
+    "y": 268,
+    "kind": "tap"
+   },
+   {
+    "frame": 237,
+    "x": 390,
+    "y": 184,
+    "kind": "tap"
+   },
+   {
+    "frame": 297,
+    "x": 390,
+    "y": 268,
+    "kind": "tap"
+   },
+   {
+    "frame": 359,
+    "x": 699,
+    "y": 266,
+    "kind": "tap"
+   },
+   {
+    "frame": 401,
+    "x": 555,
+    "y": 398,
+    "kind": "tap"
+   },
+   {
+    "frame": 447,
+    "x": 487,
+    "y": 580,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/voice_to_text.mp4": {
+  "sha256": "2d435c5f111fcf21aa27aa7e57db7b64534b688abb49d438c0dfd26ba82fe251",
+  "taps": [
+   {
+    "frame": 142,
+    "x": 532,
+    "y": 958,
+    "kind": "tap"
+   },
+   {
+    "frame": 274,
+    "x": 456,
+    "y": 1020,
+    "kind": "tap"
+   },
+   {
+    "frame": 300,
+    "x": 726,
+    "y": 1116,
+    "kind": "press",
+    "end": 390
+   },
+   {
+    "frame": 435,
+    "x": 716,
+    "y": 958,
+    "kind": "tap"
+   }
+  ]
+ },
+ "iOS/wallpapers.mp4": {
+  "sha256": "32f5b653b149493c06b2a3c5ccb4d8a18f7115ae3a09eedb87c3da176104a6f0",
+  "taps": [
+   {
+    "frame": 52,
+    "x": 390,
+    "y": 167,
+    "kind": "tap"
+   },
+   {
+    "frame": 97,
+    "x": 681,
+    "y": 592,
+    "kind": "tap"
+   },
+   {
+    "frame": 155,
+    "x": 547,
+    "y": 400,
+    "kind": "tap"
+   },
+   {
+    "frame": 238,
+    "x": 430,
+    "y": 664,
+    "kind": "tap"
+   },
+   {
+    "frame": 338,
+    "x": 706,
+    "y": 198,
+    "kind": "tap"
+   },
+   {
+    "frame": 580,
+    "x": 390,
+    "y": 1100,
+    "kind": "tap"
+   }
+  ]
+ }
+}

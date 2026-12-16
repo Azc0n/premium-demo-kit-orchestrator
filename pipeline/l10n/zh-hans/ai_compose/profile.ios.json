@@ -1,0 +1,199 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "tone-formal": "assets/tone-formal.tgs",
+    "tone-short": "assets/tone-short.tgs",
+    "tone-tribal": "assets/tone-tribal.tgs",
+    "tone-zen": "assets/tone-zen.tgs",
+    "tone-biblical": "assets/tone-biblical.tgs",
+    "tone-corp": "assets/tone-corp.tgs",
+    "moon": "assets/moon.tgs",
+    "sun": "assets/sun.tgs",
+    "yum": "assets/yum.tgs",
+    "z-sparkles": "assets/sparkles.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "Parker",
+      "username": "emily",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true,
+      "pinned": true,
+      "messages": [
+        {
+          "incoming": false,
+          "time": "9:41:00 PM",
+          "media": {
+            "type": "sticker",
+            "path": "assets/balloon-frog.tgs",
+            "emoji": "🐸"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:41:02 PM",
+          "text": "这周一起吃顿晚饭吧"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:05 PM",
+          "text": "[😋](tg://emoji?name=yum)"
+        },
+        {
+          "incoming": true,
+          "time": "9:41:08 PM",
+          "text": "哪天？"
+        }
+      ],
+      "avatarPath": "assets/emily.jpg",
+      "wallpaperPath": "assets/wallpaper-gaming-ios.jpg"
+    }
+  ],
+  "aiEditor": {
+    "aiStyles": [
+      {
+        "title": "正式",
+        "emoji": "tone-formal",
+        "tone": "formal"
+      },
+      {
+        "title": "简短",
+        "emoji": "tone-short",
+        "tone": "short"
+      },
+      {
+        "title": "部落",
+        "emoji": "tone-tribal",
+        "tone": "tribal"
+      },
+      {
+        "title": "禅意",
+        "emoji": "tone-zen",
+        "tone": "zen"
+      },
+      {
+        "title": "圣经",
+        "emoji": "tone-biblical",
+        "tone": "biblical"
+      },
+      {
+        "title": "职场",
+        "emoji": "tone-corp",
+        "tone": "corp"
+      }
+    ],
+    "aiResponses": [
+      {
+        "mode": "stylize",
+        "tone": "biblical",
+        "emojify": false,
+        "latencyMs": 900,
+        "text": "周四我为劳苦所困，然周五日落之时必得自由。或于周六烈日当空之际，与君共擘饼同食。经上诚然记着说：\"喜乐的心，乃是良药。\"",
+        "reveal": {
+          "delayMs": 70,
+          "durationMs": 1800,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": false,
+        "latencyMs": 870,
+        "text": "周四不行，周五晚上或周六下午都可以",
+        "reveal": {
+          "delayMs": 0,
+          "durationMs": 900,
+          "exponent": 2.2
+        }
+      },
+      {
+        "mode": "stylize",
+        "tone": "short",
+        "emojify": true,
+        "latencyMs": 170,
+        "text": "周四不行，周五晚上 🌛 或周六下午 🌞 都可以",
+        "entities": [
+          {
+            "type": "customEmoji",
+            "name": "moon",
+            "offset": 10,
+            "length": 2
+          },
+          {
+            "type": "customEmoji",
+            "name": "sun",
+            "offset": 19,
+            "length": 2
+          }
+        ]
+      },
+      {
+        "mode": "fix",
+        "latencyMs": 0,
+        "text": "我应该早说的，我周日和周一也有空——那两天我休息。你想去哪里？",
+        "diff": [
+          {
+            "type": "replace",
+            "offset": 1,
+            "length": 2,
+            "old": "因该"
+          },
+          {
+            "type": "replace",
+            "offset": 4,
+            "length": 2,
+            "old": "说得"
+          },
+          {
+            "type": "replace",
+            "offset": 14,
+            "length": 2,
+            "old": "又空"
+          },
+          {
+            "type": "replace",
+            "offset": 18,
+            "length": 3,
+            "old": "哪两天"
+          },
+          {
+            "type": "replace",
+            "offset": 22,
+            "length": 2,
+            "old": "修息"
+          },
+          {
+            "type": "replace",
+            "offset": 28,
+            "length": 2,
+            "old": "那里"
+          }
+        ],
+        "steps": {
+          "timesMs": [
+            183,
+            396,
+            610,
+            823,
+            1037,
+            1250
+          ],
+          "crossfadeMs": 300
+        }
+      }
+    ]
+  }
+}

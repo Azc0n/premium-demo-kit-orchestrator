@@ -1,0 +1,97 @@
+{
+  "feature": "quick_replies",
+  "region": "top",
+  "duration": 7.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Evelyn"
+  },
+  "usefulHeight": 611,
+  "stillBackground": true,
+  "lead": 1.5,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.3,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 150
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.633333,
+      "action": "type",
+      "target": "composer.input",
+      "text": "/",
+      "rollIn": false,
+      "stagger": 0,
+      "params": {
+        "hintFade": false
+      }
+    },
+    {
+      "t": 1.566667,
+      "action": "type",
+      "target": "composer.input",
+      "text": "sp",
+      "rollIn": false,
+      "stagger": 0.085,
+      "params": {
+        "append": true,
+        "filterOnce": true
+      }
+    },
+    {
+      "t": 2.683333,
+      "action": "tap",
+      "target": "mentions.row:/special"
+    },
+    {
+      "t": 4.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "message": "emoji",
+        "frame": 30
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.3,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.667,
+        "distance": 790
+      }
+    },
+    {
+      "t": 6.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ],
+  "_usefulHeight": "DECISIONS 15 (window height): 603 -> 611 moves the composer, panel and bubbles 8 dp down (the header stays): with the phase-0 wave the 👋 clears the glass header by ~8.4 dp at f0 (was 0.8 dp), its wave peaks reach 0.4 dp under the title pill instead of 8.4 dp; the composer island ends 1 dp above the clip's bottom edge (was 9); every panel edge keeps its relation to the text (investigation wf_ea070dfb-164 row15-geometry + its skeptic: 610 left f0 at 7.4 dp)"
+}

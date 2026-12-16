@@ -1,0 +1,841 @@
+{
+  "packs": [
+    {
+      "title": "Telemoji",
+      "shortName": "Telemoji",
+      "emoji": [
+        {
+          "emoji": "😀",
+          "name": "Telemoji 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/01_😀.tgs"
+        },
+        {
+          "emoji": "😃",
+          "name": "Telemoji 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/02_😃.tgs"
+        },
+        {
+          "emoji": "😄",
+          "name": "Telemoji 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/03_😄.tgs"
+        },
+        {
+          "emoji": "😁",
+          "name": "Telemoji 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/04_😁.tgs"
+        },
+        {
+          "emoji": "😆",
+          "name": "Telemoji 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/05_😆.tgs"
+        },
+        {
+          "emoji": "🥹",
+          "name": "Telemoji 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/06_🥹.tgs"
+        },
+        {
+          "emoji": "😅",
+          "name": "Telemoji 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/07_😅.tgs"
+        },
+        {
+          "emoji": "😂",
+          "name": "Telemoji 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/08_😂.tgs"
+        },
+        {
+          "emoji": "🤣",
+          "name": "Telemoji 09",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/09_🤣.tgs"
+        },
+        {
+          "emoji": "🥲",
+          "name": "Telemoji 10",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/10_🥲.tgs"
+        },
+        {
+          "emoji": "☺️",
+          "name": "Telemoji 11",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/11_☺️.tgs"
+        },
+        {
+          "emoji": "😊",
+          "name": "Telemoji 12",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/12_😊.tgs"
+        },
+        {
+          "emoji": "😇",
+          "name": "Telemoji 13",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/13_😇.tgs"
+        },
+        {
+          "emoji": "🙂",
+          "name": "Telemoji 14",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/14_🙂.tgs"
+        },
+        {
+          "emoji": "🙃",
+          "name": "Telemoji 15",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/15_🙃.tgs"
+        },
+        {
+          "emoji": "😉",
+          "name": "Telemoji 16",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/16_😉.tgs"
+        },
+        {
+          "emoji": "😌",
+          "name": "Telemoji 17",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/17_😌.tgs"
+        },
+        {
+          "emoji": "😍",
+          "name": "Telemoji 18",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/18_😍.tgs"
+        },
+        {
+          "emoji": "🥰",
+          "name": "Telemoji 19",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/19_🥰.tgs"
+        },
+        {
+          "emoji": "😘",
+          "name": "Telemoji 20",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/20_😘.tgs"
+        },
+        {
+          "emoji": "😗",
+          "name": "Telemoji 21",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/21_😗.tgs"
+        },
+        {
+          "emoji": "😙",
+          "name": "Telemoji 22",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/22_😙.tgs"
+        },
+        {
+          "emoji": "😚",
+          "name": "Telemoji 23",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/23_😚.tgs"
+        },
+        {
+          "emoji": "😋",
+          "name": "Telemoji 24",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/24_😋.tgs"
+        },
+        {
+          "emoji": "😛",
+          "name": "Telemoji 25",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/25_😛.tgs"
+        },
+        {
+          "emoji": "😝",
+          "name": "Telemoji 26",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/26_😝.tgs"
+        },
+        {
+          "emoji": "😜",
+          "name": "Telemoji 27",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/27_😜.tgs"
+        },
+        {
+          "emoji": "🤪",
+          "name": "Telemoji 28",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/28_🤪.tgs"
+        },
+        {
+          "emoji": "🤨",
+          "name": "Telemoji 29",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/29_🤨.tgs"
+        },
+        {
+          "emoji": "🧐",
+          "name": "Telemoji 30",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/30_🧐.tgs"
+        },
+        {
+          "emoji": "🤓",
+          "name": "Telemoji 31",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/31_🤓.tgs"
+        },
+        {
+          "emoji": "😎",
+          "name": "Telemoji 32",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/32_😎.tgs"
+        },
+        {
+          "emoji": "🥸",
+          "name": "Telemoji 33",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/33_🥸.tgs"
+        },
+        {
+          "emoji": "🤩",
+          "name": "Telemoji 34",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/34_🤩.tgs"
+        },
+        {
+          "emoji": "🥳",
+          "name": "Telemoji 35",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/35_🥳.tgs"
+        },
+        {
+          "emoji": "😏",
+          "name": "Telemoji 36",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/36_😏.tgs"
+        },
+        {
+          "emoji": "😒",
+          "name": "Telemoji 37",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/37_😒.tgs"
+        },
+        {
+          "emoji": "😞",
+          "name": "Telemoji 38",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/38_😞.tgs"
+        },
+        {
+          "emoji": "😔",
+          "name": "Telemoji 39",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/39_😔.tgs"
+        },
+        {
+          "emoji": "😟",
+          "name": "Telemoji 40",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/40_😟.tgs"
+        },
+        {
+          "emoji": "😕",
+          "name": "Telemoji 41",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/41_😕.tgs"
+        },
+        {
+          "emoji": "🙁",
+          "name": "Telemoji 42",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/42_🙁.tgs"
+        },
+        {
+          "emoji": "☹️",
+          "name": "Telemoji 43",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/43_☹️.tgs"
+        },
+        {
+          "emoji": "😣",
+          "name": "Telemoji 44",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/44_😣.tgs"
+        },
+        {
+          "emoji": "😖",
+          "name": "Telemoji 45",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/45_😖.tgs"
+        },
+        {
+          "emoji": "😫",
+          "name": "Telemoji 46",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/46_😫.tgs"
+        },
+        {
+          "emoji": "😩",
+          "name": "Telemoji 47",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/47_😩.tgs"
+        },
+        {
+          "emoji": "🥺",
+          "name": "Telemoji 48",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/48_🥺.tgs"
+        },
+        {
+          "emoji": "😢",
+          "name": "Telemoji 49",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/49_😢.tgs"
+        },
+        {
+          "emoji": "😭",
+          "name": "Telemoji 50",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/50_😭.tgs"
+        },
+        {
+          "emoji": "😤",
+          "name": "Telemoji 51",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/51_😤.tgs"
+        },
+        {
+          "emoji": "😠",
+          "name": "Telemoji 52",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/52_😠.tgs"
+        },
+        {
+          "emoji": "😡",
+          "name": "Telemoji 53",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/53_😡.tgs"
+        },
+        {
+          "emoji": "🤬",
+          "name": "Telemoji 54",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/54_🤬.tgs"
+        },
+        {
+          "emoji": "🤯",
+          "name": "Telemoji 55",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/55_🤯.tgs"
+        },
+        {
+          "emoji": "😳",
+          "name": "Telemoji 56",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/56_😳.tgs"
+        },
+        {
+          "emoji": "🥵",
+          "name": "Telemoji 57",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/57_🥵.tgs"
+        },
+        {
+          "emoji": "🥶",
+          "name": "Telemoji 58",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/58_🥶.tgs"
+        },
+        {
+          "emoji": "😶‍🌫️",
+          "name": "Telemoji 59",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/59_😶‍🌫️.tgs"
+        },
+        {
+          "emoji": "😱",
+          "name": "Telemoji 60",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/60_😱.tgs"
+        },
+        {
+          "emoji": "😨",
+          "name": "Telemoji 61",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/61_😨.tgs"
+        },
+        {
+          "emoji": "😰",
+          "name": "Telemoji 62",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/62_😰.tgs"
+        },
+        {
+          "emoji": "😥",
+          "name": "Telemoji 63",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/63_😥.tgs"
+        },
+        {
+          "emoji": "😓",
+          "name": "Telemoji 64",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/64_😓.tgs"
+        },
+        {
+          "emoji": "🤗",
+          "name": "Telemoji 65",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/65_🤗.tgs"
+        },
+        {
+          "emoji": "🤔",
+          "name": "Telemoji 66",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/66_🤔.tgs"
+        },
+        {
+          "emoji": "🫣",
+          "name": "Telemoji 67",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/67_🫣.tgs"
+        },
+        {
+          "emoji": "🤭",
+          "name": "Telemoji 68",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/68_🤭.tgs"
+        },
+        {
+          "emoji": "🫢",
+          "name": "Telemoji 69",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/69_🫢.tgs"
+        },
+        {
+          "emoji": "🫡",
+          "name": "Telemoji 70",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/70_🫡.tgs"
+        },
+        {
+          "emoji": "🤫",
+          "name": "Telemoji 71",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/71_🤫.tgs"
+        },
+        {
+          "emoji": "🫠",
+          "name": "Telemoji 72",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/72_🫠.tgs"
+        },
+        {
+          "emoji": "🤥",
+          "name": "Telemoji 73",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/73_🤥.tgs"
+        },
+        {
+          "emoji": "😶",
+          "name": "Telemoji 74",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/74_😶.tgs"
+        },
+        {
+          "emoji": "🫥",
+          "name": "Telemoji 75",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/75_🫥.tgs"
+        },
+        {
+          "emoji": "😐",
+          "name": "Telemoji 76",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/76_😐.tgs"
+        },
+        {
+          "emoji": "🫤",
+          "name": "Telemoji 77",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/77_🫤.tgs"
+        },
+        {
+          "emoji": "😑",
+          "name": "Telemoji 78",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/78_😑.tgs"
+        },
+        {
+          "emoji": "🫨",
+          "name": "Telemoji 79",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/79_🫨.tgs"
+        },
+        {
+          "emoji": "😬",
+          "name": "Telemoji 80",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/telemoji/80_😬.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Cherry Emoji",
+      "shortName": "LoveIcons",
+      "emoji": [
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-laugh.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-halo.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-shiny.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-nerd.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-hearts.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-sun.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-star.tgs"
+        },
+        {
+          "emoji": "🍒",
+          "name": "LoveIcons 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/apple-party.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Duck Emoji",
+      "shortName": "MadEmoji",
+      "emoji": [
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-08.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-04.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-01.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-05.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-16.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-09.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-12.tgs"
+        },
+        {
+          "emoji": "🐥",
+          "name": "MadEmoji 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/qr-review3/duck-30.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Fox Emoji",
+      "shortName": "RoboEmoji",
+      "emoji": [
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-25.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-03.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-16.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-09.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-18.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-22.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-10.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-24.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 09",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-42.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 10",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-01.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 11",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-28.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 12",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-20.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 13",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-14.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 14",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-12.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 15",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-13.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 16",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-26.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 17",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-19.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 18",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-05.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 19",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-08.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 20",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-29.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 21",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-15.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 22",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-33.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 23",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-21.tgs"
+        },
+        {
+          "emoji": "🦊",
+          "name": "RoboEmoji 24",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/fox-37.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Frog Emoji",
+      "shortName": "FrogEmoji",
+      "emoji": [
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-01.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-02.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-03.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-04.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-05.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-06.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-07.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-08.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 09",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-09.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 10",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-10.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 11",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-11.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 12",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-12.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 13",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-13.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 14",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-14.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 15",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-15.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 16",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-16.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 17",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-17.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 18",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-18.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 19",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-19.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 20",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-20.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 21",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-21.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 22",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-22.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 23",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-23.tgs"
+        },
+        {
+          "emoji": "🐸",
+          "name": "FrogEmoji 24",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/reference/frog-24.tgs"
+        }
+      ]
+    },
+    {
+      "title": "Skull Emoji",
+      "shortName": "SkullEmoji",
+      "emoji": [
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 01",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/01_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 02",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/02_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 03",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/03_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 04",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/04_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 05",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/05_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 06",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/06_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 07",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/07_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 08",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/08_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 09",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/09_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 10",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/10_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 11",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/11_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 12",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/12_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 13",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/13_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 14",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/14_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 15",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/15_💀.tgs"
+        },
+        {
+          "emoji": "💀",
+          "name": "SkullEmoji 16",
+          "file": "@PROJECT@/pipeline/clips/animated_emoji/assets/skullemoji/16_💀.tgs"
+        }
+      ]
+    }
+  ],
+  "_reference": "The pack thumbnails show Cherry, Duck, Fox, Frog and Skull in that order. Short names are stable for the simulator script. The selected foxes are the winking face and the party hat."
+}

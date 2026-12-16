@@ -1,0 +1,14 @@
+{
+ "frame0_take_seconds": 6.003333,
+ "first_reaction_take_seconds": 1.7043329999999992,
+ "anchor_beat": 0,
+ "still": false,
+ "raw_frames": 501,
+ "frames": 451,
+ "duration": 7.517,
+ "worst_beat_delta_ms": 14.000000000000002,
+ "drops": 0,
+ "repeats": 0,
+ "failures": [],
+ "taps": []
+}

@@ -1,0 +1,162 @@
+{
+  "feature": "message_privacy",
+  "region": "top",
+  "duration": 16.5,
+  "theme": "light",
+  "language": "uk",
+  "start": {
+    "screen": "chat",
+    "peer": "Alice"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.0,
+  "tail": 0.5,
+  "warmup": false,
+  "_options": "iOS take C (Android: ../../script.C.json): the sender's chat with Alice; clip time; frames 91-179 (face B: Premium required) and 421-959 (face C: 100 Stars, two paid sends) go into finish_clip.py compose. No warm-up: the paid flow leaves state behind (the alert's 'don't ask', the requirement, the balance).",
+  "beats": [
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 4.0,
+      "action": "command",
+      "name": "setRequirement",
+      "params": {
+        "peer": "Alice",
+        "premium": false,
+        "stars": 100
+      },
+      "hidden": true,
+      "note": "behind the settings face: Alice charges 100 Stars"
+    },
+    {
+      "t": 6.4,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "faceC"
+      },
+      "hidden": true
+    },
+    {
+      "t": 8.8,
+      "action": "type",
+      "text": "Привіт! Просто хотів сказати, що обожнюю твій канал!",
+      "rollIn": true,
+      "stagger": 0.01,
+      "note": "f540: no keyboard, the send button with the price",
+      "staggerNote": "the old clip rolls a message in within ~0.4 s (2026-11-06; 0.042 left the text rolling in at Send)",
+      "glyph": 0.25,
+      "_stage2": "DECISIONS 50: typing ends before Send (last glyph ≈ 9.55 s, the send tap 9.733 s; the alert opened over a half-typed text)"
+    },
+    {
+      "t": 9.733,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "f584: Confirm Payment + the balance"
+    },
+    {
+      "t": 10.5,
+      "action": "tap",
+      "target": "alert.button:Більше не питати",
+      "note": "f630: the finger ticks 'Don't ask again' (ring on the checkbox)",
+      "_stage2": "DECISIONS 50: a visible, ringed tap on the checkbox (it ticked with no finger)"
+    },
+    {
+      "t": 11.233,
+      "action": "tap",
+      "target": "alert.button:Оплатити 1 повідомлення",
+      "note": "f674: paid, the bubble"
+    },
+    {
+      "t": 11.45,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "params": {
+        "read": true
+      },
+      "_stage2": "DECISIONS 50: ✓✓ (read) — the bubbles kept one ✓ after Alice replied"
+    },
+    {
+      "t": 11.767,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0,
+        "now": true
+      },
+      "hidden": true,
+      "note": "Thanks so much"
+    },
+    {
+      "t": 11.867,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1,
+        "now": true
+      },
+      "hidden": true,
+      "note": "the sticker"
+    },
+    {
+      "t": 12.8,
+      "action": "type",
+      "text": "Я з Італії, сподіваюся, скоро приїдеш зняти відео в нас",
+      "rollIn": true,
+      "stagger": 0.01,
+      "staggerNote": "the old clip rolls a message in within ~0.4 s (2026-11-06; 0.042 left the text rolling in at Send)",
+      "glyph": 0.25,
+      "_stage2": "DECISIONS 50: typing ends before Send (≈ 13.6 s < 13.75 s; the partial field text overlapped the flying bubble)"
+    },
+    {
+      "t": 13.75,
+      "action": "tap",
+      "target": "composer.send",
+      "note": "f825: no alert; the toast 'Message Sent / You paid 100 Stars'"
+    },
+    {
+      "t": 14.1,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "params": {
+        "read": true
+      },
+      "_stage2": "DECISIONS 50: ✓✓ (read) — the bubbles kept one ✓ after Alice replied"
+    },
+    {
+      "t": 14.5,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 2,
+        "now": true
+      },
+      "hidden": true,
+      "note": "This summer, I promise!"
+    },
+    {
+      "t": 16.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 17.0,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

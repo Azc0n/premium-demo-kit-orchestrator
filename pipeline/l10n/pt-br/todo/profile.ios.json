@@ -1,0 +1,149 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "accentColor": "purple",
+  "wallpaper": {
+    "colors": [
+      "#E4B2EA",
+      "#8376C2",
+      "#EAB9D9",
+      "#B493E6"
+    ],
+    "intensity": 50
+  },
+  "avatarPath": "assets/me.jpg",
+  "sendTime": "9:41:30 PM",
+  "customEmoji": {
+    "cake": "assets/cake.tgs",
+    "confetti": "assets/confetti.tgs",
+    "popcorn": "assets/popcorn.tgs",
+    "drink": "assets/drink.tgs",
+    "disco": "assets/disco.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "phone": "",
+      "avatarPath": "assets/emma.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "phone": "",
+      "avatarPath": "assets/jennie.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "phone": "",
+      "avatarPath": "assets/james.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "phone": "",
+      "avatarPath": "assets/roberto.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "phone": "",
+      "avatarPath": "assets/halbert.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "phone": "",
+      "avatarPath": "assets/roxanne.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "phone": "",
+      "avatarPath": "assets/penelope.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "Festa surpresa do John",
+      "emoji": "🎂",
+      "colors": [
+        "#F27AB5",
+        "#8B5CF6"
+      ],
+      "memberCount": 8,
+      "onlineCount": 5,
+      "members": [
+        "Emma Torreaux",
+        "Jennie",
+        "James",
+        "Roberto",
+        "Halbert",
+        "Roxanne",
+        "Penelope"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Roberto",
+          "text": "Around 7 PM before John gets back 🤫",
+          "time": "9:39:00 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Awesome, I'll book the spot right now!",
+          "time": "9:40:00 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Emma Torreaux",
+          "text": "Não esquece, a festa é nesta sexta!",
+          "time": "9:41:00 PM"
+        },
+        {
+          "incoming": true,
+          "from": "James",
+          "media": {
+            "type": "sticker",
+            "path": "assets/party-dog.tgs",
+            "emoji": "🎉"
+          },
+          "time": "9:41:05 PM"
+        },
+        {
+          "incoming": false,
+          "text": "Olha o que temos até agora",
+          "time": "9:41:10 PM"
+        }
+      ]
+    }
+  ]
+}

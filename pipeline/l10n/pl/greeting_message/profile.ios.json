@@ -1,0 +1,23 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "greetingStickerPath": "assets/hi-dino.tgs",
+  "sendTime": "9:41:30 AM",
+  "contacts": [
+    {
+      "firstName": "Słodka Piekarnia 🍰",
+      "phone": "",
+      "contact": false,
+      "premium": false,
+      "avatarPath": "assets/sweet-bakery.jpg",
+      "lastSeen": "justNow",
+      "messages": []
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "feature": "voice_to_text",
+  "region": "top",
+  "duration": 11.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Lane Mccarthy"
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 2.7,
+  "tail": 0.5,
+  "warmup": true,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "playSticker",
+      "params": {
+        "frame": 102,
+        "rate": 1.0,
+        "period": 660,
+        "renderServer": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "start"
+      }
+    },
+    {
+      "t": 0.067,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Lane Mccarthy",
+        "action": "recordAudio"
+      },
+      "hidden": true,
+      "note": "#4: 'recording a voice message...'"
+    },
+    {
+      "t": 1.0,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      },
+      "hidden": true,
+      "note": "#61: the 0:06 voice slides in"
+    },
+    {
+      "t": 1.26,
+      "action": "command",
+      "name": "voiceTranscriptionHint",
+      "params": {
+        "duration": 0.95
+      },
+      "hidden": true
+    },
+    {
+      "t": 2.333,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#141: the arc, the transcript at 3.25"
+    },
+    {
+      "t": 2.767,
+      "action": "command",
+      "name": "setActivity",
+      "params": {
+        "peer": "Lane Mccarthy",
+        "action": "none"
+      },
+      "hidden": true
+    },
+    {
+      "t": 3.75,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      },
+      "hidden": true,
+      "note": "#226: the 0:08 round video (muted autoplay)"
+    },
+    {
+      "t": 4.533,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#273: the circle collapses into the transcribed bubble at 5.0"
+    },
+    {
+      "t": 5.0,
+      "action": "longPress",
+      "target": "composer.mic",
+      "hold": 1.5,
+      "note": "#300-390: recording with the hold ring (DECISIONS 7/42, press ring f273-405); the release sends the 0:03 voice"
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "confirmSentMessages",
+      "hidden": true,
+      "note": "✓✓ right after the release (no sending circle on the new bubble)",
+      "params": {
+        "read": true,
+        "newest": true
+      },
+      "_stage2": "DECISIONS 42: the send numbered above the arrivals' cloud ids (it was 1_000_000 + local below their 1_900_000+, and Postbox re-sorted the space by id at the voice's transcript: the bubble flew above both incoming ones)"
+    },
+    {
+      "t": 7.217,
+      "action": "tap",
+      "target": "chat.message[0].transcribe",
+      "note": "#434: 'Is sweet sriracha ok?' at 8.33"
+    },
+    {
+      "t": 8.98,
+      "action": "command",
+      "name": "addReaction",
+      "params": {
+        "emoji": "👍",
+        "from": "Lane Mccarthy",
+        "big": true
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.74,
+      "action": "command",
+      "name": "fadeReactionEffects",
+      "params": {
+        "duration": 0.16
+      },
+      "hidden": true
+    },
+    {
+      "t": 9.94,
+      "action": "command",
+      "name": "slideReset",
+      "params": {
+        "duration": 0.447,
+        "distance": 510,
+        "settleDelay": 0.214
+      },
+      "hidden": true,
+      "note": "Hold the outgoing frame while history settles, then slide the two message stacks together."
+    },
+    {
+      "t": 10.97,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      }
+    },
+    {
+      "t": 11.5,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

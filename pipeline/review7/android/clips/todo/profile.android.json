@@ -1,0 +1,167 @@
+{
+  "_comment": "todo clip (Checklists), Android 13.2.0 promo-demo profile (English). Cast = the App Store seed people (decision 1): Emily (old 'Emily'), Jennie (old 'Alice', the supplied Girl avatar), James (old 'Martin Lee', also the sticker sender), Roberto (old 'Patrick Brown'); silent members Halbert, Roxanne, Penelope. Group keys: onlineCount (chatFull participants, decision 6) and wallpaper (the app's doodle pattern over the iOS purple preset's gradient, still). STAND-INS: the party sticker (SalchichaDog 🎉 premium sticker for the old party pug), the 🎂 group avatar (rendered), the gallery (App Store seed photos, pushed by push_gallery.sh). Planner draft in drafts/.",
+  "appLanguage": "en",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "12"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 7.0
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "cake": "assets/cake.tgs",
+    "confetti": "assets/confetti.tgs",
+    "popcorn": "assets/popcorn.tgs",
+    "drink": "assets/drink.tgs",
+    "disco": "assets/disco.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emily",
+      "lastName": "",
+      "username": "emily",
+      "avatarPath": "assets/emily.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "assets/halbert.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/penelope.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "John's Surprise Party",
+      "avatarPath": "assets/group-cake.jpg",
+      "memberCount": 8,
+      "onlineCount": 5,
+      "members": [
+        "Emily",
+        "Jennie",
+        "James",
+        "Roberto",
+        "Halbert",
+        "Roxanne",
+        "Penelope"
+      ],
+      "wallpaper": {
+        "imagePath": "assets/review-bg/Valentine.png"
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Emily",
+          "text": "Don't forget, the party\nis this Friday!",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "from": "James",
+          "text": "",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/fiesta-pug.tgs",
+            "emoji": "🎉"
+          }
+        },
+        {
+          "incoming": false,
+          "text": "Here's what we have so far",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true
+    }
+  ],
+  "dialogOrder": [
+    "John's Surprise Party"
+  ],
+  "richEditor": false,
+  "inappCamera": false,
+  "devicePermissions": [
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_MEDIA_AUDIO"
+  ],
+  "traceVisualClock": true,
+  "sceneWallpaper": "assets/review-bg/Valentine.png",
+  "visualClock": {
+    "attachmentMotion": 1
+  },
+  "demoLook": {
+    "glassBlurDp": 18,
+    "control": "#9553D3",
+    "bubble": "#F9E7F3",
+    "link": "#8752BF",
+    "quote": "#8752BF",
+    "messageTime": "10:30",
+    "hideStickerTime": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_comment": "rich_formatting (Premium 'Formatting Tools'), iOS 13.2 offline demo profile, used with ios/script.json (OfflineDemoScript runner). The account owns 'Traveling Devs' (channels[].admin); its only post is article.md through the app's own markdown converter, its two '![](…)' lines as photo blocks. Stand-ins: the suitcase avatar (rendered 🧳 on green) and both photos (drawn); default wallpaper (G4).",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "../../../telegram-ios-master/tools/promo-demo/appstore/avatars/me.jpg",
+  "contacts": [],
+  "channels": [
+    {
+      "title": "Traveling Devs",
+      "username": "travelingdevs",
+      "avatarPath": "assets/traveling-devs.jpg",
+      "subscriberCount": 420670,
+      "messages": [
+        {
+          "incoming": true,
+          "markdownPath": "article-review.md",
+          "time": "9:41 PM",
+          "views": 42300,
+          "reactions": [
+            {
+              "emoji": "👍",
+              "count": 19500
+            },
+            {
+              "emoji": "👎",
+              "count": 5800
+            }
+          ]
+        }
+      ],
+      "admin": true
+    }
+  ],
+  "reportDemo": {
+    "_comment": "reaction icons for the two pills (OfflineDemoReportProfile.swift loader -> seedOfflineDemoReactions, OfflineDemoReportDemo.swift:199-233; works without reportDemo.channel). A bare emoji is drawn as a static system-emoji WebP; reactionPack (skeptic addition) resolves 👍/👎 from the official packs ('👍 Thumbs Up (@krosspodnos)', '👎 Thumbs Down (@krosspodnos)') for the real reaction icons.",
+    "reactions": [
+      "👍",
+      "👎"
+    ],
+    "reactionPack": "../../../telegram-ios-master/tools/promo-demo/REACTIONS + INTERACTIVE/REACTIONS + INTERACTIVE"
+  },
+  "customEmoji": {
+    "reveal-pencil": "../../assets/emoji/APPLE EMOJI 3/10) ОБЪЕКТЫ/216 ✏️ Pencil (@VRozsokha)/✏️.tgs"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_comment": "message_privacy_legacy iOS take B: non-Premium viewer Alex Carter in empty chat with Stealth Duck (requiresPremium: true).",
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/viewer-me.jpg",
+  "customEmoji": {
+    "duck-graduate": "assets/review/duck-15.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Stealth Duck",
+      "lastName": "",
+      "phone": "",
+      "username": "stealthduck",
+      "contact": false,
+      "premium": true,
+      "emojiStatus": "duck-graduate",
+      "isOnline": true,
+      "lastSeen": "online",
+      "avatarPath": "assets/review/duck-green.jpg",
+      "requiresPremium": true,
+      "chargesStars": 0,
+      "pinned": true,
+      "messages": [],
+      "wallpaper": {
+        "colors": [
+          "#95D687",
+          "#C9DF72",
+          "#68BFC0",
+          "#65AED8"
+        ],
+        "intensity": 32,
+        "rotation": 0
+      }
+    }
+  ]
+}

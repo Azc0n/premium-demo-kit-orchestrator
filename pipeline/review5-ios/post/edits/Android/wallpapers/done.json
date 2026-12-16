@@ -1,0 +1,5 @@
+{
+  "src": "android4/raw/v12/clips/wallpapers/out/wallpapers.android.en.cut.mov",
+  "taps": "android4/raw/v12/clips/wallpapers/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

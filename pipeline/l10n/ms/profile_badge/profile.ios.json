@@ -1,0 +1,205 @@
+{
+  "firstName": "Alex",
+  "lastName": "Carter",
+  "phone": "14155550199",
+  "username": "alex",
+  "premium": false,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/me.jpg",
+  "loopStickers": false,
+  "folders": [
+    {
+      "title": "Kerja",
+      "chats": [
+        "Alicia Torreaux",
+        "Digital Nomads"
+      ]
+    },
+    {
+      "title": "Grup",
+      "groups": true
+    },
+    {
+      "title": "Saluran",
+      "channels": true
+    },
+    {
+      "title": "Bot",
+      "bots": true
+    }
+  ],
+  "savedMessages": {
+    "pinned": true,
+    "messages": [
+      {
+        "incoming": false,
+        "weekday": "Sun",
+        "time": "11:20 AM",
+        "text": "",
+        "media": {
+          "type": "file",
+          "path": "assets/docs.pdf",
+          "name": "docs.pdf"
+        }
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "firstName": "Alicia",
+      "lastName": "Torreaux",
+      "username": "alicia",
+      "avatarPath": "assets/alicia.jpg",
+      "lastSeen": "recently",
+      "unread": 1,
+      "messages": [
+        {
+          "incoming": true,
+          "text": "Kita masih jadi jumpa minum kopi tengah hari ni?",
+          "time": "9:41 PM"
+        }
+      ]
+    },
+    {
+      "firstName": "Pengguna",
+      "lastName": "Premium",
+      "username": "premiumuser",
+      "phone": "",
+      "premium": true,
+      "isOnline": true,
+      "avatarPath": "assets/premium-user.jpg",
+      "messages": [
+        {
+          "incoming": true,
+          "time": "9:40:15 PM",
+          "text": "",
+          "media": {
+            "type": "voice",
+            "path": "assets/voice.ogg",
+            "duration": 12,
+            "transcription": "Lihat nama saya, hari ini saya dapat bintang baharu yang berkilau!"
+          }
+        },
+        {
+          "incoming": false,
+          "time": "9:40:25 PM",
+          "text": "",
+          "media": {
+            "type": "sticker",
+            "path": "assets/duck-party.tgs",
+            "emoji": "🥳"
+          }
+        },
+        {
+          "incoming": true,
+          "time": "9:40:35 PM",
+          "text": "Ia berkilau di sebelah nama saya dalam setiap sembang!"
+        },
+        {
+          "incoming": false,
+          "time": "9:40:45 PM",
+          "text": "Wah, ia benar-benar menyerlah dalam senarai sembang saya juga..."
+        }
+      ],
+      "chatTheme": "💜"
+    },
+    {
+      "firstName": "Alexis",
+      "lastName": "Cantrell",
+      "username": "alexis",
+      "avatarPath": "assets/alexis.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Tue",
+          "time": "6:12 PM",
+          "text": "Hebat!"
+        }
+      ]
+    },
+    {
+      "firstName": "Max",
+      "lastName": "Callan",
+      "username": "max",
+      "avatarPath": "assets/max.jpg",
+      "lastSeen": "recently",
+      "messages": [
+        {
+          "incoming": true,
+          "weekday": "Mon",
+          "time": "1:05 PM",
+          "text": "Tapi mula-mula, masa untuk rehat makan tengah hari yang panjang"
+        }
+      ]
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "lastSeen": "recently"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Digital Nomads",
+      "avatarPath": "assets/digital-nomads.jpg",
+      "memberCount": 24,
+      "muted": true,
+      "unread": 2,
+      "members": [
+        "Jennie",
+        "Alicia Torreaux"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Siapa yang bawa pengecas tambahan semalam?",
+          "time": "8:58 PM"
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Siapa nak mendaki waktu senja hujung minggu ini?",
+          "time": "8:59 PM"
+        }
+      ]
+    }
+  ],
+  "chatThemes": [
+    {
+      "emoticon": "💜",
+      "title": "Purple",
+      "accent": "7d5ce0",
+      "messageColors": [
+        "e2d8fb",
+        "d3c4f7"
+      ],
+      "colors": [
+        "c284bb",
+        "e0c3b0",
+        "e1bdd3",
+        "d8a7ca"
+      ],
+      "intensity": 50,
+      "rotation": 0,
+      "night": {
+        "accent": "a38cff",
+        "messageColors": [
+          "463478",
+          "503c88"
+        ],
+        "colors": [
+          "1e1736",
+          "2c2250",
+          "19132e",
+          "261d44"
+        ],
+        "intensity": -50,
+        "rotation": 0
+      }
+    }
+  ]
+}

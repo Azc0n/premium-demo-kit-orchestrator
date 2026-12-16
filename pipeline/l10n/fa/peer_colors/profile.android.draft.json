@@ -1,0 +1,132 @@
+{
+  "appLanguage": "fa",
+  "clock": {
+    "date": "2026-10-27",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "me": {
+    "firstName": "Monika",
+    "lastName": "Lockwood",
+    "username": "monika",
+    "phone": "14155550199",
+    "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "nerd": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-030.tgs",
+    "fox": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-234.tgs",
+    "owl": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-259.tgs",
+    "wave": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-160.tgs",
+    "pattern-boar": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-243.tgs",
+    "pattern-pumpkin": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-117.tgs",
+    "pattern-croc": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-245.tgs",
+    "pattern-heart": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-648.tgs",
+    "pattern-coffee": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-454.tgs",
+    "pattern-ghost": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-111.tgs",
+    "pattern-cat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-324.tgs",
+    "profile-whale": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-292.tgs",
+    "profile-palette": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-495.tgs",
+    "profile-cap": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-222.tgs",
+    "profile-star": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-387.tgs",
+    "profile-bat": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-260.tgs",
+    "profile-koala": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-239.tgs",
+    "profile-balloon": "../../../telegram-ios-master/tools/promo-demo/qr-studio/assets/RestrictedEmoji-609.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Sarah",
+      "lastName": "Fox",
+      "username": "sarahfox1995",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/emma.jpg",
+      "premium": true,
+      "isOnline": true,
+      "messages": []
+    },
+    {
+      "firstName": "Martin",
+      "lastName": "Copper",
+      "username": "martin",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/roberto.jpg",
+      "lastSeen": "recently",
+      "messages": []
+    },
+    {
+      "firstName": "Diana",
+      "username": "diana",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/roxanne.jpg",
+      "lastSeen": "recently",
+      "messages": []
+    }
+  ],
+  "groups": [
+    {
+      "title": "Dragon Tales",
+      "avatarPath": "../../../tmessages-beta-private/Tools/promo-demo/stories/avatars/digital-nomads.jpg",
+      "memberCount": 127,
+      "members": [
+        "Martin",
+        "Sarah",
+        "Diana"
+      ],
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Martin",
+          "time": "12:39 PM",
+          "read": true,
+          "text": "هفته دیگه DND بازی می‌کنیم 🤓"
+        },
+        {
+          "incoming": false,
+          "time": "12:39 PM",
+          "read": true,
+          "text": "تصمیم گرفتم تیفلینگ بشم"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "read": true,
+          "text": "ایده‌ای برای طراحی شخصیت داری؟"
+        },
+        {
+          "incoming": true,
+          "from": "Sarah",
+          "time": "12:39 PM",
+          "read": true,
+          "text": "برای ساخت شخصیت این سایت رو ببین. چند تگ نمونه پایین هست 🦊"
+        },
+        {
+          "incoming": true,
+          "from": "Diana",
+          "time": "12:42 PM",
+          "read": true,
+          "text": "واو، عاشقش شدم!"
+        }
+      ]
+    }
+  ],
+  "dialogOrder": [
+    "Dragon Tales",
+    "Sarah",
+    "Martin",
+    "Diana"
+  ],
+  "layout": {
+    "usefulHeight": 1809
+  },
+  "script": "script.json",
+  "languageFile": "lang.xml"
+}

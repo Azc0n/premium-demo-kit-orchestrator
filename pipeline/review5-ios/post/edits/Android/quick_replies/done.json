@@ -1,0 +1,5 @@
+{
+  "src": "android5/raw/clips/quick_replies/out/quick_replies.android.en.cut.mov",
+  "taps": "android5/raw/clips/quick_replies/out/touches.json",
+  "tool": "@STUDIO@/four/fine/finish.py"
+}

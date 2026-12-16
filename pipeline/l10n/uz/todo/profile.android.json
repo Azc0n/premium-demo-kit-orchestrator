@@ -1,0 +1,180 @@
+{
+  "appLanguage": "uz",
+  "clock": {
+    "date": "2026-11-05",
+    "time": "10:30 PM",
+    "hourFormat": "24"
+  },
+  "theme": {
+    "base": "Blue",
+    "accent": "#7F63C3"
+  },
+  "capture": {
+    "timeScale": 5
+  },
+  "network": {
+    "mode": "fast"
+  },
+  "performanceClass": "high",
+  "liquidGlass": true,
+  "script": "script.json",
+  "me": {
+    "firstName": "Alex",
+    "lastName": "Carter",
+    "username": "alex",
+    "phone": "14155550199",
+    "avatarPath": "assets/me.jpg",
+    "premium": true
+  },
+  "customEmoji": {
+    "cake": "assets/cake.tgs",
+    "confetti": "assets/confetti.tgs",
+    "popcorn": "assets/popcorn.tgs",
+    "drink": "assets/drink.tgs",
+    "disco": "assets/disco.tgs"
+  },
+  "contacts": [
+    {
+      "firstName": "Emma",
+      "lastName": "Torreaux",
+      "username": "emma",
+      "avatarPath": "assets/emma.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Jennie",
+      "username": "jennie",
+      "avatarPath": "assets/jennie.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "James",
+      "username": "james",
+      "avatarPath": "assets/james.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Roberto",
+      "username": "roberto",
+      "avatarPath": "assets/roberto.jpg",
+      "isOnline": true,
+      "lastSeen": "online",
+      "contact": true
+    },
+    {
+      "firstName": "Halbert",
+      "username": "halbert",
+      "avatarPath": "assets/halbert.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Roxanne",
+      "username": "roxanne",
+      "avatarPath": "assets/roxanne.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    },
+    {
+      "firstName": "Penelope",
+      "username": "penelope",
+      "avatarPath": "assets/penelope.jpg",
+      "isOnline": false,
+      "lastSeen": "recently",
+      "contact": true
+    }
+  ],
+  "groups": [
+    {
+      "title": "Jon uchun syurpriz bazm",
+      "avatarPath": "assets/group-cake.jpg",
+      "memberCount": 8,
+      "onlineCount": 5,
+      "members": [
+        "Emma Torreaux",
+        "Jennie",
+        "James",
+        "Roberto",
+        "Halbert",
+        "Roxanne",
+        "Penelope"
+      ],
+      "wallpaper": {
+        "patternPath": "assets/pattern.svg",
+        "colors": [
+          "#e4b2ea",
+          "#8376c2",
+          "#eab9d9",
+          "#b493e6"
+        ],
+        "intensity": 50
+      },
+      "messages": [
+        {
+          "incoming": true,
+          "from": "Roberto",
+          "text": "Are we still keeping it a total secret until Friday evening?",
+          "time": "10:25 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "from": "Jennie",
+          "text": "Yes!! I already picked up the balloons and streamers.",
+          "time": "10:27 PM",
+          "read": true
+        },
+        {
+          "incoming": false,
+          "text": "Awesome, let's make sure nothing gets missed.",
+          "time": "10:29 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "from": "Emma Torreaux",
+          "text": "Unutma, bazm shu juma kuni!",
+          "time": "10:30 PM",
+          "read": true
+        },
+        {
+          "incoming": true,
+          "from": "James",
+          "text": "",
+          "time": "10:30 PM",
+          "read": true,
+          "media": {
+            "type": "sticker",
+            "path": "assets/party-dog.tgs",
+            "emoji": "🎉"
+          }
+        },
+        {
+          "incoming": false,
+          "text": "Hozircha borlari shu",
+          "time": "10:30 PM",
+          "read": true
+        }
+      ],
+      "outgoingRead": true
+    }
+  ],
+  "dialogOrder": [
+    "John's Surprise Party"
+  ],
+  "richEditor": false,
+  "inappCamera": false,
+  "devicePermissions": [
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_MEDIA_AUDIO"
+  ],
+  "languageFile": "lang.xml"
+}

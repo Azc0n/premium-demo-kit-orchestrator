@@ -1,0 +1,215 @@
+{
+  "feature": "peer_colors",
+  "region": "top",
+  "duration": 7.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "chat",
+    "peer": "Dragon Tales"
+  },
+  "lead": 1.65,
+  "tail": 0.5,
+  "warmup": true,
+  "usefulHeight": 657,
+  "stillBackground": true,
+  "hidePagedown": true,
+  "beats": [
+    {
+      "t": -1.2,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "self",
+        "nameColor": 1,
+        "backgroundEmoji": "pattern-boar"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.0,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "t0"
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.5,
+      "action": "tap",
+      "target": "chat.message:Check this site",
+      "touch": false,
+      "note": "the ring; the studio is the command (a real tap would open the link or the quote)",
+      "hidden": true
+    },
+    {
+      "t": 0.5,
+      "action": "command",
+      "name": "studioIn",
+      "params": {
+        "peer": "Sarah Fox",
+        "message": "Check this site",
+        "cardBottom": 574,
+        "profileCardBottom": 591,
+        "zoom": 1.061,
+        "zoomCenterY": 258,
+        "namePatterns": [
+          "pattern-pumpkin",
+          "pattern-croc",
+          "pattern-heart",
+          "pattern-coffee",
+          "pattern-ghost",
+          "pattern-cat"
+        ],
+        "profilePatterns": [
+          "profile-palette",
+          "profile-cap",
+          "profile-star",
+          "profile-bat",
+          "profile-koala",
+          "profile-balloon"
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "t": 0.95,
+      "action": "tap",
+      "target": "studio.name:r1c5",
+      "hidden": true
+    },
+    {
+      "t": 1.3,
+      "action": "tap",
+      "target": "studio.name:r2c2",
+      "hidden": true
+    },
+    {
+      "t": 1.633333,
+      "action": "tap",
+      "target": "studio.name:r2c4",
+      "hidden": true
+    },
+    {
+      "t": 1.966667,
+      "action": "tap",
+      "target": "studio.name:r2c6",
+      "hidden": true
+    },
+    {
+      "t": 2.366667,
+      "action": "tap",
+      "target": "studio.name:r3c1",
+      "hidden": true
+    },
+    {
+      "t": 2.75,
+      "action": "tap",
+      "target": "studio.name:r3c5",
+      "hidden": true
+    },
+    {
+      "t": 3.42,
+      "action": "tap",
+      "target": "studio.avatar",
+      "note": "Sarah's profile with the profile-colour card",
+      "hidden": true
+    },
+    {
+      "t": 3.95,
+      "action": "tap",
+      "target": "studio.profile:r1c2",
+      "hidden": true
+    },
+    {
+      "t": 4.366667,
+      "action": "tap",
+      "target": "studio.profile:r1c3",
+      "hidden": true
+    },
+    {
+      "t": 4.783333,
+      "action": "tap",
+      "target": "studio.profile:r1c4",
+      "hidden": true
+    },
+    {
+      "t": 5.2,
+      "action": "tap",
+      "target": "studio.profile:r2c5",
+      "hidden": true
+    },
+    {
+      "t": 5.616667,
+      "action": "tap",
+      "target": "studio.profile:r2c6",
+      "hidden": true
+    },
+    {
+      "t": 6.033333,
+      "action": "tap",
+      "target": "studio.profile:r2c7",
+      "hidden": true
+    },
+    {
+      "t": 6.316667,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "self",
+        "nameColor": 1,
+        "backgroundEmoji": "pattern-boar"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.333333,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "Sarah Fox",
+        "nameColor": 1,
+        "backgroundEmoji": "pattern-boar"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.416667,
+      "action": "tap",
+      "target": "nav.back",
+      "hidden": true
+    },
+    {
+      "t": 6.9,
+      "action": "command",
+      "name": "studioOut",
+      "hidden": true
+    },
+    {
+      "t": 6.95,
+      "action": "command",
+      "name": "resetPeerColors",
+      "params": {
+        "peer": "Sarah Fox",
+        "profileColor": 5,
+        "profileBackgroundEmoji": "profile-whale"
+      },
+      "hidden": true
+    },
+    {
+      "t": 6.97,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "label": "end"
+      },
+      "hidden": true
+    },
+    {
+      "t": 7.5,
+      "action": "end"
+    }
+  ],
+  "maxFrameRate": 60
+}

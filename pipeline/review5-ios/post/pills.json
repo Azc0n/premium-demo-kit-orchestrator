@@ -1,0 +1,61 @@
+{
+  "_comment": "folder_tags spotlight timeline for pipeline/tools/spotlight.py: frames of the 210-frame / 60 fps clip, from the storyboard's iOS table (scratchpad/storyboards/folder_tags.md section 3; Android's old clip is within 1 frame). Shared by both platforms and every language: the geometry (which label, which pills) comes from each take's autopilot log, the colours from the app's folder colours in that log.",
+  "fps": 60,
+  "frames": 210,
+  "easing": "easeInOut",
+  "dim": {
+    "level": 0.3,
+    "colour": "#FFFFFF",
+    "in": [
+      2,
+      29
+    ],
+    "out": [
+      152,
+      179
+    ],
+    "_note": "Everything except the status bar, the inactive folder-tab labels and the tag pills fades to 30 % towards white over frames 2-29 (frame 1 = full, frame 29 = dimmed), holds, and returns over 152-179 (frame 151 = dimmed, frame 179 = full). Frames 0-1 and 180-209 are the untouched take (frame 0 == frame 209)."
+  },
+  "slot": {
+    "in": 12,
+    "hold": 5,
+    "out": 12
+  },
+  "label": {
+    "scale": 1.34
+  },
+  "pill": {
+    "scale": 1.40
+  },
+  "slots": [
+    {
+      "folder": "Orders",
+      "tab": 1,
+      "start": 32
+    },
+    {
+      "folder": "Delivery",
+      "tab": 2,
+      "start": 62
+    },
+    {
+      "folder": "VIP",
+      "tab": 3,
+      "start": 92
+    },
+    {
+      "folder": "Feedback",
+      "tab": 4,
+      "start": 122
+    }
+  ],
+  "_slot_note": "A slot matches its tab by title, or by 'tab' (position in the strip, 0 = All) when a translated take has other titles, so one timeline serves every language. Scales measured on the old iOS clip (second moments of the ink at the peak vs the dimmed hold): labels 1.20x (Orders 1.198, VIP 1.198, Feedback 1.196), pills 1.09x (ORDERS 1.087, DELIVERY 1.083, FEEDBACK 1.093); the storyboard's rounder 1.17x / 1.05x read 1.167 / 1.046 in the first renders. A slot starting at s: the tab label grows to label.scale about its centre and takes the folder colour, the matching pills grow to pill.scale, over frames s..s+12 (13 f, frame s-1 at rest, s+12 at the peak), peak held s+12..s+14 (3 f), back over s+14..s+27 (13 f, frame s+27 at rest), dimmed hold s+28..s+29. Orders 32-59, Delivery 62-89, VIP 92-119, Feedback 122-149.",
+  "colours": {
+    "Orders": "#FF3B30",
+    "Delivery": "#34C759",
+    "VIP": "#007AFF",
+    "Feedback": "#AF52DE"
+  },
+  "_stage2_note": "2026-11-13, DECISIONS items 18 and 20: scales 1.25 / 1.12 on both platforms (Android: script.json labelScale / pillScale); the highlighted tab label takes the old clip's saturated colours instead of the app's folder palette (the pills keep the app's colours). The slots match tabs by position, so the colour keys are the English titles of this timeline, not of a translated take: spotlight.py also accepts the override by slot folder name.",
+  "_colours_note": "Optional overrides {folder title: #RRGGBB} for the highlight colour; by default the label takes the folder's colour as the app drew its pills (the log's 'colour')."
+}

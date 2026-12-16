@@ -1,0 +1,186 @@
+{
+  "feature": "business_bots",
+  "region": "top",
+  "duration": 7.0,
+  "theme": "light",
+  "language": "en",
+  "start": {
+    "screen": "settings",
+    "params": {
+      "page": "org.telegram.ui.Business.ChatbotsActivity"
+    }
+  },
+  "usefulHeight": 603,
+  "stillBackground": true,
+  "lead": 1.0,
+  "tail": 0.5,
+  "warmup": false,
+  "autoConfirm": 0.3,
+  "slideTransitionMs": 354,
+  "beats": [
+    {
+      "t": -0.5,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 0.02,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "start"
+      }
+    },
+    {
+      "t": 0.033,
+      "action": "command",
+      "name": "restartHeaderLottie",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 0.567,
+      "action": "type",
+      "target": "chatbots.field",
+      "text": "t.me/flowersbot24",
+      "rollIn": true,
+      "stagger": 0.01,
+      "params": {
+        "glyph": 0.22,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 1.483,
+      "action": "tap",
+      "target": "chatbots.add"
+    },
+    {
+      "t": 1.583,
+      "action": "open",
+      "screen": "chat",
+      "peer": "Daniel Copper",
+      "params": {
+        "animated": true
+      }
+    },
+    {
+      "t": 2.117,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 0
+      }
+    },
+    {
+      "t": 3.416667,
+      "action": "command",
+      "name": "deliver",
+      "params": {
+        "message": 1
+      }
+    },
+    {
+      "t": 4.416667,
+      "action": "tap",
+      "target": "chat.botPause"
+    },
+    {
+      "t": 5.0,
+      "action": "type",
+      "text": "Of course! I can help.",
+      "rollIn": true,
+      "stagger": 0.014,
+      "params": {
+        "glyph": 0.17,
+        "hintFadeLag": 0
+      }
+    },
+    {
+      "t": 5.65,
+      "action": "tap",
+      "target": "composer.send"
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "parkHeaderLottie",
+      "params": {
+        "frame": 0
+      }
+    },
+    {
+      "t": 6.55,
+      "action": "command",
+      "name": "returnToStart",
+      "params": {
+        "fade": 0.355,
+        "drift": 4
+      }
+    },
+    {
+      "t": 6.95,
+      "action": "command",
+      "name": "logGeometry",
+      "params": {
+        "tag": "end"
+      }
+    },
+    {
+      "t": 7.0,
+      "action": "end"
+    }
+  ],
+  "slideOpen402": [
+    0,
+    3,
+    17,
+    42,
+    81,
+    133,
+    185,
+    229,
+    267,
+    295,
+    317,
+    335,
+    350,
+    362,
+    371,
+    379,
+    386,
+    392,
+    396,
+    399,
+    401,
+    402
+  ],
+  "slideClose402": [
+    0,
+    3,
+    17,
+    42,
+    81,
+    133,
+    185,
+    229,
+    267,
+    295,
+    317,
+    335,
+    350,
+    362,
+    371,
+    379,
+    386,
+    392,
+    396,
+    399,
+    401,
+    402
+  ]
+}

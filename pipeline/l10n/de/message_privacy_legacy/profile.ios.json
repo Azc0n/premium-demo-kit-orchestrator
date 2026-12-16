@@ -1,0 +1,13 @@
+{
+  "firstName": "Stealth",
+  "lastName": "Duck",
+  "phone": "88806006659",
+  "premium": true,
+  "walletDemo": false,
+  "qrStudio": false,
+  "avatarPath": "assets/stealth-duck.jpg",
+  "customEmoji": {
+    "duck-graduate": "assets/duck-graduate.tgs"
+  },
+  "contacts": []
+}
