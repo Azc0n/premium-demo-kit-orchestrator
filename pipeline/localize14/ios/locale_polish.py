@@ -171,7 +171,8 @@ def edit(seq,name,N,root):
     if name=='emoji_status':
         from review import menu
         from returns import finish
-        yield from finish(menu(seq,root),True);return
+        from status_arrival import arrive
+        yield from finish(arrive(menu(seq,root)),True);return
     if name=='business_bots':
         from returns import finish
         from bouquet import bloom

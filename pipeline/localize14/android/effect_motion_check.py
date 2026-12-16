@@ -36,12 +36,23 @@ def _shift(before, after):
     return shift, int(np.count_nonzero(abs(np.array(values)-shift) <= 1))
 
 
+def date_ink(frame):
+    """Locate the dark service-chip fill independently of the translated text."""
+    # The old date was centred horizontally, but its height in the chat
+    # depends on how many lines the greeting and reply occupy. Slide one
+    # chip-height window over all possible positions in the conversation.
+    b, g, r = frame[192:756, 295:485].astype('i2').transpose(2, 0, 1)
+    service = ((g > 84) & (g < 148) & (g-r > 26) & (g-b > 6) & (b-r > -6))
+    return int(np.convolve(service.sum(1), np.ones(43, dtype='i'), 'valid').max())
+
+
 def picker(path):
-    """All rows must be live as soon as the sheet opens. Count every frame."""
+    """Check the palette opening, swipe and uninterrupted same-day chat."""
     capture = cv.VideoCapture(str(path), cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 1])
     steps, failed, minima, opening = [], [], [], []
     previous = None
     hearts = []
+    chips = []
     try:
         for start, end in ((276, 319), (381, 424)):
             capture.set(cv.CAP_PROP_POS_FRAMES, start)
@@ -87,6 +98,17 @@ def picker(path):
                         if count < 236:
                             failed.append(i)
                     previous = current
+        # After the reply settles, before the round video rises, the
+        # unwanted date is unobscured in every language. Even the narrowest
+        # of the old chips contributes over 2,000 pixels in this interval.
+        capture.set(cv.CAP_PROP_POS_FRAMES, 854)
+        for i in range(854, 889):
+            ok, frame = capture.read()
+            if not ok:
+                raise ValueError(f'Incomplete Android effects chat at {i}')
+            chips.append(date_ink(frame))
+            if chips[-1] > 700:
+                failed.append(i)
     finally:
         capture.release()
     natural = (538 <= sum(steps) <= 544 and 18 <= max(steps) <= 26 and
@@ -95,4 +117,5 @@ def picker(path):
     return dict(opening=[276, 287], opening_min_ink=opening,
                 ready=[288, 319], min_ink=np.min(minima, axis=0).tolist(),
                 swipe=[381, 424], steps=steps, signed_distance=sum(steps),
-                kiss_ink=hearts, failed=failed, ok=bool(natural and not failed))
+                kiss_ink=hearts, date_window=[854, 888], max_date_ink=max(chips),
+                failed=failed, ok=bool(natural and not failed))

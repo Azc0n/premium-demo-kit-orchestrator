@@ -4,6 +4,8 @@ The source under a button is already composited. Use the same post while it
 is in the clear, with the measured scroll displacement of this exact take.
 The wallpaper, buttons and system gesture indicator stay in screen space.
 """
+import hashlib
+
 import cv2 as cv
 import numpy as np
 
@@ -123,16 +125,9 @@ class Toolbar:
     def __init__(self, effect):
         self.wall = effect.wall[952:]
         self.ios = effect.ios
-        self.plate = effect.barplate.copy()
-        self.controls = effect.bar.astype('f')
-        if self.ios:
-            from search_inset import CX
-            # Place the search lens before composition. Covering its old
-            # position with wallpaper afterwards would erase the post.
-            dx = 725 - CX
-            if dx:
-                self.controls[:, 636:] = np.roll(self.controls, -dx, axis=1)[:, 636:]
-                self.plate[:, 636:] = np.roll(self.plate, -dx, axis=1)[:, 636:]
+        self.pending = []
+        self.surfaces = []
+        self.exposures = {}
         self.gutter = 983 - 952
         y = np.arange(952, 1170, dtype='f')[:, None]
         lip = 1037 if self.ios else 1019
@@ -140,13 +135,24 @@ class Toolbar:
         # still visible at the upper edge, and behind the floating buttons.
         self.dim = np.broadcast_to(.87 * ease((y-lip+44.)/148.),
                                    self.wall.shape[:2]).copy()
-        self.tint = ease((self.plate.min(2).astype('f') - 163.)/60.)
         if not self.ios:
+            self.plate = effect.barplate.copy()
+            self.controls = effect.bar.astype('f')
+            self.tint = ease((self.plate.min(2).astype('f') - 163.)/60.)
             self.tint[139:] = 0.  # Android gesture bar is fixed opaque ink
 
     def compose(self, image, moving):
-        out = image.copy()
         field = cv.blendLinear(self.wall, moving, self.dim, 1.-self.dim)
+        if self.ios:
+            # All type, glass and shadows are composed by UIKit in one pass.
+            # Reuse an exposure only for a byte-identical static background.
+            key = hashlib.sha256(field).digest()
+            if key not in self.exposures:
+                self.exposures[key] = len(self.surfaces)
+                self.surfaces.append(field)
+            self.pending.append((image, self.exposures[key]))
+            return
+        out = image.copy()
         under = field[self.gutter:]
         # Only the inside of the translucent material transmits a little
         # of the current scene colour. Do not blur the exposed chat.
@@ -283,6 +289,22 @@ def through_glass(frames, effect):
             if out is home:
                 out = home.copy()
             clock.frost(out)
-        yield toolbar.compose(out, out[952:])
+        finished = toolbar.compose(out, out[952:])
+        if not effect.ios:
+            yield finished
+    if effect.ios:
+        from channel_glass import render
+        glass = []
+        render(toolbar.surfaces, effect.language, glass)
+        if len(glass) != len(toolbar.surfaces):
+            raise RuntimeError('Incomplete UIKit channel recording')
+        effect.data['glassExposures'] = len(glass)
+        # Keep the unresampled post above the shadow of the controls.
+        alpha = ease((np.arange(218,dtype='f')-47.)/26.)[:,None]
+        alpha = np.broadcast_to(alpha,(218,780)).copy()
+        for image, k in toolbar.pending:
+            result = image.copy()
+            result[952:] = cv.blendLinear(glass[k], toolbar.surfaces[k], alpha, 1.-alpha)
+            yield result
     effect.data['pollStart'] = first_row(home)-1
-    effect.data['underGlass'] = 'registered-list-6' if effect.ios else 'registered-list-5-clock'
+    effect.data['underGlass'] = 'native-channel-glass-7' if effect.ios else 'registered-list-5-clock'

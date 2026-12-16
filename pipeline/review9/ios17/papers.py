@@ -121,7 +121,7 @@ def clean_corners(e,f,i):
             t=(sel*fade)[...,None]
             area[:]=np.rint(area*(1.-t)+before*t).astype('u1')
 
-def polish(e,i,f):
+def polish(e,i,f,*,vignette=True):
     if 156<=i<=160:
         if i==157:f=profile_rows(e,f)
         return leave_profile(e,i,f)
@@ -150,7 +150,7 @@ def polish(e,i,f):
     clean_corners(e,f,i)
     wipe(e,i,f,652,21,666)
     wipe(e,i,f,838,18,845)
-    correct_bottom(i,f)
+    if vignette:correct_bottom(i,f)
     return f
 
 def color_choice(i,f):

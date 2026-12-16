@@ -10,8 +10,9 @@ def prepare(e):
     if e.key=='todo':
         e.taps[1]['y']-=5./S
     elif e.key=='infinite_reactions':
-        # The second press is applied after its picker has been moved
-        # clear of the camera. Keep its centre on the selected cell.
+        # At both selections the picker is already clear of the camera.
+        # Keep the press on its cell as the foreground emoji takes off.
+        e.taps[2]['y']+=48./S
         e.taps[-1]['y']+=48./S
     elif e.key=='wallpapers':
         import wallpaper_presets
@@ -27,7 +28,8 @@ def prepare(e):
         payment14.prepare(e)
     elif e.key=='gifts':
         e.taps.insert(3,dict(t=464./60.,x=201.,y=567.,kind='tap'))
-        for frame,x in ((737,498),(826,664)):
+        import gift14
+        for frame,x in zip((737,826),gift14.prepare_collections(e)):
             e.taps.append(dict(t=frame/60.,x=x/S,y=476/S,kind='tap'))
 
 def apply(e,i,f):

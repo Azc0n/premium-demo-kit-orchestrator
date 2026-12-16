@@ -25,6 +25,8 @@ SCROLLS = ((145, 328), (651, 709))
 OPEN = (123, 144)
 RECENT = (611, 651)
 LIFT = (710, 828)
+DUCK = (335, 385)
+ENTRIES = ((35, 153), (495, 651))
 PLACED = (913, 959)
 CLOSING = (783, 808)
 # Content coordinates relative to the first line of Rabbit Emoji. Keep
@@ -122,14 +124,17 @@ def picker(frame, previous, index_in_video):
         if not 196 <= y <= 616:
             continue
         mask = frame[y-5:y+20, 220:442].min(2) < 168
-        if name=='rabbit' and mask.sum()<ink:
-            # The title settles a few pixels before its animated rabbit
+        if mask.sum()<ink:
+            # The title settles a few pixels before its animated pack
             # icons. Locate the full glyph band, including near the tab row,
             # independently while preserving both ink and span thresholds.
             search=frame[y-16:y+24,220:442].min(2)<168
             rows=np.flatnonzero(search.sum(1)>6)
-            runs=np.split(rows,np.flatnonzero(np.diff(rows)>1)+1)
-            lines=[run for run in runs if 18<=len(run)<=26]
+            # Ascenders and descenders can have only a few dark
+            # pixels per scan line. Join adjacent glyph bands but
+            # count only real source pixels in the resulting span.
+            runs=np.split(rows,np.flatnonzero(np.diff(rows)>4)+1)
+            lines=[run for run in runs if len(run) and 18<=run[-1]-run[0]+1<=26]
             if len(lines)==1:
                 line=lines[0]
                 mask=search[line[0]:line[-1]+1]
@@ -192,6 +197,38 @@ def chosen(frame, i):
                 and eyes[v:v+h,u:u+w].sum()>.029*n),default=(0,0,0))
 
 
+def duck_flight(frame, i):
+    # Follow the short arc independently of the time taken by the native
+    # reaction decoder. The selected duck must be bright over the dimmer,
+    # on the way across the text and on its final blue seat.
+    t = min(1., max(0., (i-336)/16.))
+    u = t*t*(3.-2.*t)
+    x = round(294.-128.*u-20.*np.sin(np.pi*u))
+    y = round(278.+250.*u)
+    b,g,r = cv.split(frame[y-28:y+28, x-28:x+28].astype('i2'))
+    yy,xx = np.where((r>188) & (r-b>102) & (g>100))
+    return len(xx), (abs(float(xx.mean())-28.) if len(xx) else 28.), (
+        abs(float(yy.mean())-28.) if len(yy) else 28.)
+
+
+def avatar_repetition(image):
+    # A fixed avatar at the end of the viewport can be cut into two
+    # copies at a horizontal splice. Search for repeated textured bands
+    # without assuming a face, a hat colour, or the heights of the messages.
+    stripe=image[785:,24:80,1].astype('f')
+    mask=cv.boxFilter(stripe,cv.CV_32F,(56,16))[:,28]
+    var=cv.boxFilter(stripe**2,cv.CV_32F,(56,16))[:,28]-mask**2
+    peak=0.
+    for shift in range(17,110):
+        v=var[:-shift]*var[shift:]
+        ix=np.flatnonzero((v>900**2) & (var[:-shift]>600)&(var[shift:]>600))
+        ix=ix[(ix>=8)&(ix<len(v)-8)]
+        if not ix.size: continue
+        dot=cv.boxFilter(stripe[:-shift]*stripe[shift:],cv.CV_32F,(56,16))[:,28]
+        peak=max(peak,float(np.max((dot[ix]-mask[ix]*mask[ix+shift])/np.sqrt(v[ix]))))
+    return peak
+
+
 def inspect(path):
     count = frames(SCENE, 'Android')
     cap = cv.VideoCapture(str(path), cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 1])
@@ -210,6 +247,25 @@ def inspect(path):
 
         first = next(section(0, 0))[1]
         last = next(section(count-1, count-1))[1]
+        from reaction_first_check import FirstCheck
+        entry = FirstCheck()
+        for window in ENTRIES:
+            for i, image in section(*window):
+                entry.update(i, image)
+        entry_report = entry.report()
+        avatars = []
+        for window in ((441,480),(960,1018)):
+            for i, image in section(*window):
+                peak = avatar_repetition(image)
+                avatars.append(peak)
+                if peak > .96:
+                    problems.setdefault(i, []).append('repeated band in avatar')
+        duck = []
+        for i, image in section(*DUCK):
+            area, dx, dy = duck_flight(image, i)
+            duck.append(area)
+            if area<320 or dx>11. or dy>12.:
+                problems.setdefault(i, []).append('duck missing along flight or on chip')
         # The menu starts earlier on some local captures. Detect the
         # title and wait until the paper reaches the fourth gesture.
         # A fixed first frame would miss a row that briefly shows only
@@ -279,6 +335,8 @@ def inspect(path):
                 _, px, py = motion[-1]
                 if y < py-6 or y-py > 51 or x > px+8 or px-x > 28:
                     problems.setdefault(i, []).append('flight discontinuity')
+            if 808 <= i <= 828 and (not 382 <= x <= 410 or not 586 <= y <= 672):
+                problems.setdefault(i, []).append('robot not on chip after flight')
             motion.append((ink, x, y))
             if CLOSING[0] <= i <= CLOSING[1]:
                 samples.append(fade(image))
@@ -352,9 +410,11 @@ def inspect(path):
 
     pts = timeline(path, count)
     loop = np.array_equal(first, last)
-    ok = loop and pts and not problems
-    intervals = (OPEN, SCROLLS[0], RECENT, (652, SCROLLS[1][1]), LIFT, PLACED)
+    ok = loop and pts and not problems and entry_report['status']=='ok'
+    intervals = (ENTRIES[0], (154, SCROLLS[0][1]), DUCK, ENTRIES[1],
+                 (652, SCROLLS[1][1]), LIFT, PLACED)
     return dict(status='ok' if ok else 'inspect', frames=count, loop=loop, pts=pts,
+                first=entry_report, avatar_peak=max(avatars), duck_ink_min=min(duck), robot_landing=motion[808-LIFT[0]][1:],
                 intervals=intervals, examined=sum(hi-lo+1 for lo, hi in intervals),
                 chip_origin=placement[0] if placement else None, particle_frames=sorted(covered),
                 min_seated_ink=min(seated_ink, default=0),

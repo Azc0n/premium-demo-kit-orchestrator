@@ -111,6 +111,11 @@ def profile_edges(frame,reference):
             ink=base-np.median(base[:,412:590],axis=1,keepdims=True)
             field=np.clip(field.astype('f')+ink,0,255).astype('u1')
     else:
+        # Once the native backdrop has taken over, retain its shadow.
+        # Only the exposed chat has a green or yellow cast in the corners.
+        corners=roi[-15:,[*range(12),*range(768,780)]].astype('i2')
+        if (corners[...,1]-corners.min(2)).max() < 7:
+            return
         paper=np.median(reference[-20:,256:526],axis=(0,1))
         field=np.broadcast_to(paper.astype('u1'),roi.shape).copy()
         # The inset cell has round corners of its own. Only restore the
@@ -159,23 +164,21 @@ def gallery(stream,root):
     under=cv.resize(themes.hold,(1206,1809),interpolation=cv.INTER_CUBIC)
     controls_cache=None
     photo_start, photo_tap = CUES[232], CUES[266]
+    # The current simulator supplies the finished input material. The
+    # older camera correction would clip the strip below it to white.
     for tick in range(OUTPUT_FRAMES):
         if tick > CUES[674]:
             # From the completed application all the way back to the
             # initial chat, use consecutive real exposures. The incoming
             # emoji and its particle trails never share a donor layer.
             raw=tick-(CUES[677]-677)
-            sample=max(675,raw)
             if 838<=raw<=856:
-                frame=papers.polish(tail,raw,tail.still(raw).copy())
+                frame=papers.polish(tail,raw,tail.still(raw).copy(),vignette=False)
                 indicators.harmonize(tail,raw,frame)
                 f=down(frame)
             else:
                 f=live[raw].copy()
-                base=tail.still(raw).copy()
-                papers.correct_bottom(sample,base)
-                f[1074:]=down(base,1074)
-                if raw<=852:f=status(tail,f,sample)
+                if raw<=852:f=status(tail,f,max(675,raw))
             yield f
             continue
 
@@ -184,12 +187,10 @@ def gallery(stream,root):
             if i<=157:
                 index=i if i<148 else i+shift
                 f=seq[index].copy()
-                if opening-2<=i<=min(103,opening+38):
+                # Keep the profile full bleed until the native menu covers
+                # the corners. The popover time varies between languages.
+                if opening-2<=i<149:
                     profile_edges(f,seq[88])
-                if i<79 and i<=opening-2:
-                    base=still(i).copy()
-                    papers.correct_bottom(i,base)
-                    f[1074:]=down(base,1074)
                 if i>=60:f=status(edit,f,i)
             else:
                 f=status(edit,themes.render(tick,i),min(231,i))
@@ -217,7 +218,7 @@ def gallery(stream,root):
             indicators.harmonize(edit,j,frame)
             f=down(frame)
         elif 605<=i<=631 or 651<=i<=674:
-            frame=papers.polish(edit,i,still(i).copy())
+            frame=papers.polish(edit,i,still(i).copy(),vignette=False)
             indicators.harmonize(edit,i,frame)
             f=down(frame)
         elif i<=604:
@@ -232,9 +233,6 @@ def gallery(stream,root):
             if i>=603:f=status(edit,f,i)
         else:
             f=seq[i].copy()
-            base=still(i).copy()
-            papers.correct_bottom(i,base)
-            f[1074:]=down(base,1074)
             f=status(edit,f,i)
         yield f
 

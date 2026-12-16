@@ -45,11 +45,11 @@ def ff(*args):
 from layout import Cube,Reactions
 import persian_hint
 from effect_ime import Composer
-from search_inset import ChannelSearch
-PASSES={('iOS','no_ads'):(ChannelSearch,'search-28pt-1'),('Android','infinite_reactions'):(Reactions,'camera-4'),
+PASSES={('Android','infinite_reactions'):(Reactions,'camera-4'),
         ('Android','message_privacy'):(Cube,'cube-1'),
         ('iOS','message_privacy'):(Cube,'cube-row-1')}
 def revision(platform,key,lang=None):
+    if (platform,key)==('iOS','no_ads'):return 'native-glass-28pt-1'
     if (platform,key)==('Android','effects'):
         return 'ime-1-persian-hint-5' if lang=='fa' else 'ime-1'
     if persian_hint.needed(lang,platform,key):

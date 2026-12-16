@@ -40,6 +40,24 @@ python "$P/android/rebuild.py" stop --port 5582
 
 Review `.local/output/Review-16/index.html` beside the English take. If checks flag a pair, compare both captures at the specified frames. Use [the review guide](pipeline/localize14/README.md) to record an inspected difference or repeat a capture. Verify the full set with `python "$P/rebuild.py" check --decode`. Timing depends on the local simulator and encoder. A new capture can have a different file hash. Each verification file is tied to the files from its own run.
 
+## Refreshing an existing checkout
+
+For the iOS channel demo, keep the iPhone simulator running during the finish step. It needs an iOS 26 or newer SDK and runtime. The helper uses UIKit to render both controls over each distinct registered chat background. Search is inset 28 points. The render uses the simulator slot selected with `--device`. Dedicate a device to each parallel capture. For a standalone test after recording the English master and preparing the strings, run the following from the checkout root.
+
+```sh
+PREMIUM_DEVICE=1 python "$P/art/run.py" iOS en no_ads --test
+```
+
+The worker builds and installs an ad hoc simulator app, then stops it and removes transient frames. To remove the helper app too, run `xcrun simctl uninstall "$(cat .local/locale14/ios/dev/1)" org.premiumdemo.ChannelGlass` after all jobs finish.
+
+For an older Android checkout with cached takes, prepare and rebuild the client before recording again. The effects scene needs a fresh conversation profile so all messages use the same date. After the prepare, build and start steps above, refresh each previously recorded locale. The example uses French.
+
+```sh
+python "$P/android/rebuild.py" record --port 5582 --lang fr --scene effects --retake
+python "$P/rebuild.py" finish --platform android --lang fr --scene effects
+python "$P/rebuild.py" export --platform android --lang fr --scene effects
+```
+
 ## Delivery
 
 ```sh

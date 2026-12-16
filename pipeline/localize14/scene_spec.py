@@ -12,7 +12,7 @@ BOTTOM={k for k,v in SCENE.items() if v['crop']=='Bottom'}
 ART={k for k,v in SCENE.items() if v['finisher']=='art'}
 POLISH={k for k,v in SCENE.items() if v['finisher']=='polish'}
 # The iOS duck caption is registered to the list from the first frame.
-CHANNEL_REGISTRATION={'iOS':'registered-list-6','Android':'registered-list-5-clock'}
+CHANNEL_REGISTRATION={'iOS':'native-channel-glass-7','Android':'registered-list-5-clock'}
 SCENES={k:s['tracks'] for k,s in SCENE.items()}
 def frames(name,platform):
     return SCENES[name][platform]['new']['frames']
@@ -22,10 +22,26 @@ TOTAL_FRAMES = sum(frames(n, p) for n in SCENES for p in SCENES[n]) * len(DIRS)
 def android_scale(name,code):
     s=SCENE[name]
     return s['android_scale_by_language'].get(code,s['android_scale'])
+# Only invalidate edits for the device that received the new finish.
+# The capture, the paired take and other scenes keep their provenance.
+FINISH_REVISION={
+    ('Android','infinite_reactions'):'registered-picker-portraits-1',
+    ('iOS','no_ads'):'live-glass-1',
+    ('Android','effects'):'stationary-preview-1',
+    ('Android','gifts'):'native-width-tabs-1',
+    ('iOS','gifts'):'loaded-collection-icons-1',
+    ('iOS','wallpapers'):'full-profile-1',
+    ('iOS','emoji_status'):'smooth-status-entry-1',
+    ('Android','peer_colors'):'lifted-message-1',
+    ('iOS','peer_colors'):'lifted-message-1',
+}
+
 def recipe(name,platform):
     s=SCENE[name]
     data={'scene':name,'platform':platform,'revision':s['revision'],'geometry':GEOMETRY,
           'crop':s['crop'],'finisher':s['finisher'],'frames':frames(name,platform)}
+    if (platform,name) in FINISH_REVISION:
+        data["finish"]=FINISH_REVISION[platform,name]
     return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 
 if len(SCENE)!=32 or any(frames(n,'iOS')!=frames(n,'Android') for n in SCENE):
@@ -60,7 +76,7 @@ def current_effects(meta, platform):
             'iOS':'Native full-resolution hands sampled from the original VFR time map.'}
     notes=str(meta.get('notes'))
     return (marker[platform] in notes and
-            (platform!='Android' or 'Draft follows native grid. Frosted service date, progressive status glass and round video controls.' in notes
+            (platform!='Android' or 'Draft anchored below both picker states. Same-day messages, progressive status glass and round video controls.' in notes
              and 'Fully populated palette with the iOS scroll curve and native TGS registration.' in notes))
 
 

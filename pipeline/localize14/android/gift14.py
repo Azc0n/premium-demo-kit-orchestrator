@@ -15,6 +15,62 @@ def assets():
     g.r12.TAKE=support.ROOT_SUPPORT/'aligned/gifts'
     return g
 
+
+def prepare_collections(e):
+    # The selected All Gifts tab in the profile is the same label as the
+    # collection rail. Keep its native glyphs and measure them before the
+    # tap track is emitted so both passes use exactly the same centres.
+    v=cv.VideoCapture(str(e.render),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,1])
+    try:
+        v.set(cv.CAP_PROP_POS_FRAMES,156)
+        ok,grid=v.read()
+    finally:
+        v.release()
+    if not ok:raise ValueError(('Gift collection anchor',e.code))
+    field=grid[327:410,19:515].mean(2)
+    regions=cv.connectedComponentsWithStats(np.uint8(field<233))[2][1:]
+    tabs=[(x,y,w,h) for x,y,w,h,a in regions if w>94 and 20<h<62]
+    if len(tabs)!=1:raise ValueError(('Gift collection title',e.code,tabs))
+    x,y,w,h=tabs[0]
+    tile=field[y+5:y+h-5,x+14:x+w-14]
+    cols=np.flatnonzero((tile<177).any(axis=0))
+    if not len(cols):raise ValueError(('Empty gift title',e.code))
+    alpha=np.clip((219.-tile[:,cols[0]-2:cols[-1]+3])/192.,0.,1.)
+    # Allow the native rail to use the gaps on either side of its
+    # icons. Translate each icon and label as a single rigid unit.
+    extra=max(0,alpha.shape[1]+34-174)
+    if extra>78:raise ValueError(('Gift rail width',e.code,w))
+    first,pepe,indigo=[round(extra*f) for f in (.8,.55,.3)]
+    src=np.array([174,200,398,439,558,598,752])
+    dst=src+[extra,first,first,pepe,pepe,indigo,indigo]
+    xs=np.interp(np.arange(dst[0],dst[-1]),dst,src)
+    xx,yy=np.meshgrid(xs.astype('f'),np.arange(54,dtype='f'))
+    e.collection_rail=(alpha[...,None],dst[0],dst[-1],xx,yy)
+    return 498+pepe,664+indigo
+
+def rail_corners(row,rail,xx,yy):
+    """Carry the moving AVD selection across the gaps at its original radius."""
+    # Immediately inside the top edge, the 50px pill starts 16px from
+    # its tangent. This scan line is clear of animated icons and text.
+    samples=row[3,159:].mean(axis=1)
+    active=np.flatnonzero(samples<232)
+    if active.size<100 or active[-1]-active[0]+1!=active.size:return
+    edges=np.array([active[0]-16,active[-1]+16])+159
+    left,right=np.interp(edges,xx[0],np.arange(xx.shape[1]))
+    x=np.arange(xx.shape[1],dtype='f')
+    dx=np.maximum(0.,np.maximum(left+25.-x,x-right+25.))
+    cover=np.clip(25.5-np.hypot(dx,yy-26.5),0.,1.)
+    base=row[0,0].astype('f')
+    fill=np.median(row[4,edges[0]+25:edges[1]-25],axis=0)
+    # Preserve the actual native artwork, including the fade and scale
+    # of each title. Only the neutral backing changes in the two caps.
+    weight=np.clip((rail.min(axis=2).astype('f')-190.)/16.,0.,1.)
+    weight*=np.clip((14.-np.ptp(rail,axis=2))/8.,0.,1.)
+    weight*=((np.abs(x-left)<26.)|(np.abs(x-right)<26.))
+    weight*=np.clip((252.-rail.max(axis=2))/8.,0.,1.)
+    back=base+(fill-base)*cover[...,None]
+    rail[:]=np.uint8(.5+rail+(back-rail)*weight[...,None])
+
 class Gift:
     def __init__(self,e):
         self.e=e
@@ -36,15 +92,9 @@ class Gift:
         self.face=e.still(645).copy()
         self.grid=e.still(156).copy()
         self.tip=e.still(541).copy()
-        # Measure the real native collection label (shared text in the
-        # intro and collections screen). Use its own alpha, never a font.
-        field=self.grid[327:410,19:515]
-        foreground=np.uint8(field.mean(2)<233)
-        strips=[(x,y,w,h)for x,y,w,h,a in cv.connectedComponentsWithStats(foreground)[2][1:] if w>94 and 20<h<62]
-        self.all=None
-        if strips:
-            x,y,w,h=strips[0]
-            self.all=field[y+4:y+h-4,x+8:x+w-8].copy()
+        # Pepe and Indigo are still loading on the AVD's first
+        # exposure. Hold the first complete thumbnail until playback.
+        self.loaded=self.pages.frame(e.geo.crop,110)[449:503,426:].copy()
         self.intro_x=self.title_right(self.initial,409,'light')+38
         self.bar_x=self.title_right(self.grid,136,'dark')+34
         self.owner_x=self.owner_center(e.still(321),e.rtl)
@@ -194,15 +244,18 @@ class Gift:
         # panels below it are genuine AVD collection switches.
         sheet[:436]=self.personal[:436]
         sheet[:77]=self.clock
-        sheet[449:501,5:155]=sheet[498:499,2:3]
-        if self.all is not None:
-            h,w=self.all.shape[:2]
-            scale=min(1.,134./w,34./h)
-            a=cv.resize(self.all,(round(w*scale),round(h*scale)),interpolation=cv.INTER_AREA)
-            h,w=a.shape[:2]
-            dest=sheet[476-h//2:476-h//2+h,80-w//2:80-w//2+w]
-            color=np.clip((214.-a.mean(2))/190.,0.,1.)
-            dest[:]=np.uint8(.5+dest+(118.-dest.astype('f'))*color[...,None])
+        row=sheet[449:503]
+        if i<727:row[:,426:]=self.loaded
+        alpha,start,end,xx,yy=e.collection_rail
+        rail=cv.remap(row,xx,yy,cv.INTER_LINEAR)
+        if start>174:rail_corners(row,rail,xx,yy)
+        row[:]=row[0,0]
+        row[:,start:end]=rail
+        h,w=alpha.shape[:2]
+        y=(len(row)-h)//2
+        x=(start-w)//2
+        dest=row[y:y+h,x:x+w]
+        dest[:]=np.uint8(.5+dest+(128.-dest.astype('f'))*alpha)
         return sheet
 
     def slide(self,ground,top,u):

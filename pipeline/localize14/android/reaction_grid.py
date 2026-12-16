@@ -110,13 +110,14 @@ def loaded_rows(e):
             valid.append((tick,block))
         print('PICKER TGS',e.code,sorted(clips),flush=True)
     if not valid:raise ValueError(('No complete Hand/Rabbit Emoji rows',e.code))
-    e.bunnies=[block for _,block in valid]
+    e.bunnies=[without_scanlines(block) for block in intact_rows([b for _,b in valid])]
     print('LOADED PACKS',e.code,[t for t,_ in valid],flush=True)
     return original
 
 
 def prepare_first(e):
     original=loaded_rows(e)
+    e.first_paper=glass(original, True)
     # Missing pack icons can persist until the picker closes. The same
     # tabs appear at rest in the second opening before its own scroll.
     e.grid_tabs=[]
@@ -245,7 +246,7 @@ def first(e,i,f):
             cv.drawContours(m,contours,-1,1,-1)
             keep=m>0
             dst[keep]=np.uint8(.5+dst[keep]+(z[keep].astype('f')-dst[keep])*alpha)
-    return f
+    return first_glass(e, i, f)
 
 def first_scroll(e,i,f):
     """Move the localized search, recent reactions and loaded packs together.
@@ -281,12 +282,124 @@ def prepare_second(e,pages):
     e.frogs=[pages[n-145][11:210].copy() for n in range(227,247)]
     e.ducks=[pages[n-145][11:421].copy() for n in range(300,326)]
 
-def neutral(band,glass):
-    # Both pickers have a different tint behind the same title and emoji.
-    # Match the empty paper, keeping the native ink, outlines and highlights.
-    bright=band.min(2).astype('f')
-    alpha=np.clip((bright-200.)/24.,0.,1.)[...,None]
-    return np.uint8(.5+band+(glass.astype('f')-band)*alpha)
+def glass(frame, search):
+    """Read the low-frequency glass in screen coordinates for one opening."""
+    plane = page(frame)
+    # Sample the exposed material around the localized text and emoji.
+    # Reject both opaque highlights inside icons and warm loading shapes.
+    ink = cv.inRange(plane, (235, 211, 213), (255, 255, 255))
+    margin = cv.erode(ink, np.ones((9, 9), 'u1')).astype('f') / 255.
+    if search:
+        margin[13:91] = 0.
+    margin[499:] = 0.
+    packed = np.dstack((plane * margin[..., None], margin))
+    low = cv.resize(packed, (58, 51), interpolation=cv.INTER_AREA)
+    blur = cv.GaussianBlur(low, (0, 0), 3.6)
+    color = blur[:, :, :3] / np.maximum(.0001, blur[:, :, 3:])
+    return np.uint8(.5 + cv.resize(color, (580, 511)))
+
+
+def neutral(band, glass):
+    """Repaint the exposed glass without changing whites inside sticker art."""
+    # The restored packs can come from the other opening. Only the ink
+    # and its antialiased contour belong to the scrolling layer.
+    outline = cv.bitwise_not(cv.inRange(band, (204, 204, 204), (255, 255, 255)))
+    curves, _ = cv.findContours(outline, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
+    cv.drawContours(outline, curves, -1, 255, cv.FILLED)
+    matte = cv.GaussianBlur(outline, (3, 3), .62)
+    ink = matte.astype('f')
+    return cv.blendLinear(band, glass, ink, 255.-ink)
+
+
+def clean_open(e, frame):
+    # The second picker reuses the first one's localized search field.
+    # Transfer just its ink and shade, preserving the new glass behind it.
+    e.paper = glass(e.still(698), False)
+    pane = page(frame)
+    diff = e.paper[:93].astype('i2') - e.first_paper[:93]
+    pane[:93] = np.clip(pane[:93] + diff, 0, 255)
+    pane[93:] = neutral(pane[93:], e.paper[93:])
+    return frame
+
+
+def without_scanlines(block):
+    # The native recycler occasionally leaves one bright scanline across
+    # the whole row, even inside the loaded rabbits. Repair only full-width
+    # interruptions across multiple icons, never their natural highlights.
+    gray = cv.cvtColor(block, cv.COLOR_RGB2GRAY).astype('i2')
+    jump = np.minimum(gray[1:-1]-gray[:-2], gray[1:-1]-gray[2:])
+    for y in np.flatnonzero((jump > 30).sum(1) > 96) + 1:
+        block[y] = cv.addWeighted(block[y-1], .5, block[y+1], .5, 0)
+    return block
+
+
+def intact_rows(blocks):
+    """Use the nearest intact pose of the same native row for wider tears."""
+    # A second kind of recycler tear occupies two or three adjacent lines.
+    # Detect it across several cells at once. Do not stretch artwork through
+    # that gap, or change the timing of the other row, the title or hands.
+    for start in (174, 244):
+        rows = [block[start:start+70] for block in blocks]
+        masks = []
+        for row in rows:
+            gray = cv.cvtColor(row, cv.COLOR_RGB2GRAY).astype('i2')
+            damaged = np.zeros(len(row), bool)
+            for distance in (1, 2, 3):
+                center = gray[distance:-distance]
+                jump = np.minimum(center-gray[:-2*distance], center-gray[2*distance:])
+                damaged[distance:-distance] |= (jump > 30).sum(1) > 96
+            masks.append(damaged)
+        clean = [i for i, mask in enumerate(masks) if not mask.any()]
+        if not clean:
+            raise ValueError(('No intact Rabbit Emoji row', start))
+        for i, mask in enumerate(masks):
+            if not mask.any():
+                continue
+            keep = ~(mask | np.roll(mask, 1) | np.roll(mask, -1))
+            source = rows[i][keep]
+            def error(j):
+                return cv.norm(source, rows[j][keep], cv.NORM_L1), abs(i-j)
+            rows[i][:] = rows[min(clean, key=error)]
+    return blocks
+
+
+def first_glass(e, i, f):
+    if not 126 <= i <= 329:
+        return f
+    plane = page(f)
+    if i < 203:
+        # Only the scrolling grid belongs to the glass. Preserve the native
+        # search capsule until the swipe takes it underneath the pack tabs.
+        offset = 0
+        if i >= 145 and e.loop is not None:
+            if e.cold_picker:
+                offset = -round(250.*(1.-np.cos(np.pi*max(0.,i-160.)/66.)))
+            else:
+                offset = round(e.loop[2][i-145])
+        start = max(0, 93 + offset)
+    else:
+        start = 0
+    end = min(511, rim(f)-133)
+    if end <= start:
+        return f
+    if i < 140 and end >= 507:
+        return f
+    body = plane[start:end]
+    paper = e.first_paper[start:end]
+    layer = neutral(body, paper)
+    # During a swipe Android compresses the last visible strip into its
+    # curved glass rim. Attenuate that strip in place, with the same paper.
+    if 158 <= i <= 304 and e.loop is not None and len(layer) >= 11:
+        speed = abs(e.loop[2][i-145] - e.loop[2][i-146])
+        if e.cold_picker and i <= 226:
+            speed = 12.*max(0., np.sin(np.pi*(i-160.)/66.))
+        width = min(1.,speed/5.)
+        fade = np.broadcast_to(np.linspace(0.,width,11,dtype='f')[:,None],(11,580))
+        layer[-11:] = cv.blendLinear(layer[-11:], paper[-11:], 1.-fade, fade)
+    mask = rounded(end+133)[start:end]
+    body[:] = cv.blendLinear(body, layer, 1.-mask[:,:,0], mask[:,:,0])
+    return f
+
 
 def second(e,i,f):
     if i==651:
@@ -295,21 +408,12 @@ def second(e,i,f):
         from reaction_lift import loaded_sheet
         settled=page(e.still(loaded_sheet(e)[0]))
         e.last_grid=settled[11:].copy()
-        # Sample the uncovered glass between rows. Leave this plate in
-        # screen space so the tint remains continuous across pack edges.
-        marks=[7,54,131,208,255,329,401,470]
-        colors=np.stack([np.median(settled[y-2:y+3],axis=0) for y in marks])
-        colors=cv.GaussianBlur(colors.astype('f'),(61,1),12)
-        glass=np.empty_like(settled)
-        for y in range(511):
-            at=np.clip(np.searchsorted(marks,y),1,len(marks)-1)
-            t=np.clip((y-marks[at-1])/(marks[at]-marks[at-1]),0.,1.)
-            glass[y]=np.uint8(.5+colors[at-1]*(1.-t)+colors[at]*t)
-        e.paper=glass
+        if not hasattr(e, 'paper'):
+            e.paper = glass(e.still(698), False)
     if i<652:return f
     if i<698:
         f=e.still(698).copy()
-    if i>=659:f[130:133,X]=e.still(710)[130:133,X]
+    f[130:133,X]=e.still(710)[130:133,X]
     # The original scroll view temporarily blanked horizontal strips during
     # layout (also in English). Scroll whole native rows on a single clock.
     progress=min(1.,(i-651.)/53.)
@@ -322,7 +426,7 @@ def second(e,i,f):
     body[710:1120]=e.ducks[min(max(i-665,0),len(e.ducks)-1)]
     body[1120:]=e.last_grid
     area=body[h:h+511].copy()
-    lo=max(0,99-h)
+    lo=max(0,93-h)
     hi=min(511,1620-h)
     if hi>lo:area[lo:hi]=neutral(area[lo:hi],e.paper[lo:hi])
     if abs(top-h)>.01:

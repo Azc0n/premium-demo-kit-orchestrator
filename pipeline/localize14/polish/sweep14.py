@@ -333,6 +333,8 @@ def android_anchors(t,shots):
 class Edit:
     def __init__(self,t):
         shots={n:t.frame(n) for n in (56,91,141,188,241,285,325,371)}
+        from peer_lift import Lift
+        self.lift=Lift(t,shots[56])
         self.material=None
         if not t.ios:
             android_anchors(t,shots)
@@ -369,14 +371,18 @@ class Edit:
         if t.ios:
             from page15 import Pages
             self.pages=Pages(t,self,shots)
+            opening,closing=self.pages.still
+            self.pages.still=(self.lift.stable(opening),closing)
         if not t.ios:
             from slide15 import Slide
             self.slide=Slide(t,self,shots)
+            self.slide.name=self.lift.stable(self.slide.name)
         self.notes='Manual 7+7 palette timing (420 frames), 6 name changes at 64/85/107/129/152/173, 6 profile changes at 244/268/294/318/343/366. Preserved local text and native motion. Exit hold +%d frames.'%self.delay
         if self.slide:
             self.notes=self.notes.split('Exit hold')[0]+'Profile page registered at all 28 incoming and all 28 outgoing positions from the English take.'
         if self.pages:
             self.notes=self.notes.split('Exit hold')[0]+'Foreground and parallax aligned at all 31 incoming and 24 outgoing positions. Retained status glyphs and native palette fade.'
+        self.notes+=' Single lifted message and avatar over the cleared native wallpaper.'
     def __call__(self,i,f):
         if self.pages and (209<=i<=239 or 390<=i<=413):return self.pages.apply(i,f)
         if self.slide:
@@ -389,4 +395,5 @@ class Edit:
             f=self.tail[0].copy()
         self.name.apply(f,i)
         self.profile.apply(f,i)
+        if i<=208:return self.lift.apply(i,f)
         return f

@@ -177,10 +177,10 @@ class Reactions:
         finally:cap.release()
     def apply(self,data,i):
         slot=0 if i<480 else 1
-        # After the second scroll reaction_lift registers the glass, ring
+        # Before each selection reaction_lift registers the glass, ring
         # and preview separately. Moving the flattened flight again would
         # project a second copy across the chat header during dismissal.
-        if slot and i>=693:return
+        if i >= (693 if slot else 309):return
         x0,x1,top=self.tracks[slot]
         if top>=108:return
         t0,end=(116,341) if not slot else (625,791)

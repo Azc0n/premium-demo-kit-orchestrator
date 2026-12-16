@@ -142,7 +142,7 @@ class GlassTest(unittest.TestCase):
         opening = source.copy()
         cv.putText(opening, 'Playing Cyberduck', (50, 986),
                    cv.FONT_HERSHEY_SIMPLEX, 1., (0, 0, 0), 3)
-        for fault in ('none', 'card', 'label', 'leak', 'caption', 'return'):
+        for fault in ('none', 'card', 'label', 'leak', 'caption', 'return', 'baseline'):
             bad = source.copy()
             early = opening.copy()
             late = opening.copy()
@@ -156,10 +156,12 @@ class GlassTest(unittest.TestCase):
                 bad[877:950, 552:631] = 0
             if fault == 'label':
                 bad[1045:1100, 265:305] = 225
+            if fault == 'baseline':
+                bad[1035:1117] = np.roll(source[1035:1117], 1, axis=0)
             if fault == 'leak':
                 bad[1060:1075, 135:160] = 0
             with patch('text_checks.read_frames', side_effect=[
-                    iter([(122, master)]), iter([(0, opening)]),
+                    iter([(122, master)]), iter([(122, source)]), iter([(0, opening)]),
                     iter([(16, early), (108, source), (109, bad), (271, late)])]):
                 self.assertEqual(channel(None, None, True)['status'],
                                  'ok' if fault == 'none' else 'inspect')

@@ -231,12 +231,24 @@ def channel(file, master, ios):
         target = next(r for r in runs if r.size and r[0] <= 285 <= r[-1])
         label[:, :target[0]] = False
         label[:, target[-1] + 1:] = False
-        lo, hi = max(0, target[0] - 4), target[-1] + 5
+        # UIKit centers the label again inside its glass capsule. Register
+        # the entire original ink mask once, against a clean exposure. Never
+        # resize or re-align individual letters or individual video frames.
+        hold = next(read_frames(file, 122, 123))[1]
+        ink = np.uint8(hold[window].max(2) < 96)
+        search = cv.copyMakeBorder(ink, 5, 5, 5, 5, cv.BORDER_CONSTANT)
+        scores = cv.matchTemplate(search, np.uint8(label), cv.TM_CCOEFF_NORMED)
+        _, fit, _, (x, y) = cv.minMaxLoc(scores)
+        dx, baseline = x - 5, y - 5
+        label = np.roll(label, (baseline, dx), axis=(0, 1))
+        lo, hi = max(0, target[0] + dx - 4), target[-1] + dx + 5
+        fixed = np.uint8(hold[1050:1107, 105+lo:105+hi].max(2) < 112)
+        drift = 0
         # Where a post passes either side of the control, only check
         # stray ink inside the material of the button. Its center stays
         # at 390 with at least 156 pixels on either side. During the
         # empty hold the entire region must be free of foreign ink.
-        radius = max(146, int(target[-1]) - 285 + 8)
+        radius = max(146, int(target[-1]) + dx - 285 + 8)
         stray = 0
         # The native first line crosses the continuation under the toolbar.
         # Check the letters independently of the moving movie above them.
@@ -248,6 +260,9 @@ def channel(file, master, ios):
         if ios:
             seen = image[window].max(2) < 143
             coverage.append(retention(label, seen))
+            lane = np.uint8(image[1047:1110, 105+lo:105+hi].max(2) < 112)
+            vertical = cv.matchTemplate(lane, fixed, cv.TM_CCOEFF_NORMED)
+            drift = max(drift, abs(int(vertical.argmax()) - 3))
             left, right = (0, seen.shape[1]) if 105 <= tick <= 224 else (285-radius, 285+radius)
             stray = max(stray, int(seen[:, max(0, left):lo].sum() + seen[:, hi:right].sum()))
             if tick < 37 or tick >= count-12:
@@ -268,10 +283,12 @@ def channel(file, master, ios):
                  status='ok' if min(worst) >= .95 and max(offsets) <= 3 else 'inspect')
     if ios:
         stats.update(muteInterval=[0, count - 1], minimumCoverage=worst.round(4).tolist(),
-                     maxStrayPixels=stray)
+                     muteOffset=[dx, baseline], muteFit=round(fit, 4),
+                     muteVerticalDrift=drift, maxStrayPixels=stray)
         stats.update(captionMinScore=round(min(scores), 4),
                      captionDrift=max(shifts), captionReturn=returning)
-        if (stray > 8 or min(scores) < .94 or max(shifts) > 1
+        if (abs(dx) > 3 or abs(baseline) > 1 or fit < .78 or drift
+                or stray > 8 or min(scores) < .94 or max(shifts) > 1
                 or any(a < b for a, b in zip(returning, returning[1:]))):
             stats['status'] = 'inspect'
     return stats

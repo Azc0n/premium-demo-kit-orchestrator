@@ -27,6 +27,9 @@ class Surfaces(unittest.TestCase):
         def read():
             nonlocal step
             step += 1
+            if step==478:
+                # A second regression moved the message with the closing tray.
+                return True, np.roll(frame, 7, axis=0)
             if step==104:
                 # Leave a narrow strip of bubble visible beside an overlapping grid.
                 occluded = frame.copy()
@@ -37,10 +40,11 @@ class Surfaces(unittest.TestCase):
         errors = {}
         out = check_preview(SimpleNamespace(set=lambda *_:None, read=read),
                             lambda i,message: errors.update({i:message}))
-        self.assertEqual(step,213)
-        self.assertEqual(list(errors),[435])
+        self.assertEqual(step,519)
+        self.assertEqual(list(errors),[184,558])
         self.assertEqual(out['min_gap'],22)
-        self.assertEqual(out['count'],212)
+        self.assertEqual(out['max_gap'],29)
+        self.assertEqual(out['count'],518)
 
     def test_glass_keeps_glyphs_and_surroundings(self):
         canvas = np.full((1170,780,3), 224, np.uint8)

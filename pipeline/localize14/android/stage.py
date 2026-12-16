@@ -198,6 +198,12 @@ def stage(folder,code,name,scale=2):
             label=item.get('title') or (item.get('firstName','')+' '+item.get('lastName','')).strip()
             if label in tr:peers[label]=tr[label]
         pf=loc.translate_profile_obj(orig,tr,name,code,peers)
+        if name=='effects':
+            # A weekday always resolves to a previous day in the Android
+            # fixture loader. Keep the invitation, replies and live birthday
+            # message on one day, so no date separator enters the send.
+            for message in pf['contacts'][0]['messages']:
+                message.pop('weekday',None)
         if name=='ai_compose':loc.fix_ai_compose_profile(pf,tr)
         pf.update(appLanguage=meta['androidLocale'],languageFile='lang.xml')
         if name=='ai_compose':

@@ -30,6 +30,105 @@ def tile(frame, x, y):
     return frame[y-35:y+35, x-34:x+34].copy()
 
 
+class FirstCell:
+    """Keep the Duck Emoji from the first selection in the next menu.
+
+    The AVD rebuilds the recent list before loading its first image. Even
+    the first nonempty frame is a tiny thumbnail. Use the very same TGS
+    at 60 fps across the reveal, horizontal swipe and picker expansion.
+    """
+    def __init__(self, e):
+        from rlottie_python import LottieAnimation
+        path = e.path/'assets/packsnight/DuckEmoji/04-duck.tgs'
+        self.duck = LottieAnimation.from_tgs(str(path))
+        self.start = max(496, round(60*e.taps[3]['t']) + 1)
+        e.prefetch([514, 518, 522, 526, 531, 625])
+        x, y = anchor(e.still(531))
+        self.x = 70 if x < 288 else 85
+        self.y = 263 if y < 280 else 300
+        # The AVD can coalesce several of the original entrance ticks.
+        # Hand back to the live row as soon as both sides have settled.
+        self.ready = 526
+        for tick in (514, 518, 522):
+            strip = e.still(tick)[self.y-14:self.y+14, self.x-43:self.x-35]
+            if np.min(strip) > 218:
+                self.ready = tick
+                break
+        # Unoccupied glass of this exact cell before its receiver fires.
+        self.glass = tile(e.still(531), self.x, self.y)
+
+    def draw(self, frame, i, x, y, clear=False):
+        if clear:
+            yy,xx = np.ogrid[-35:35,-34:34]
+            weight = np.clip(34.-np.hypot(xx,yy),0.,1.).astype('f')
+            cell = frame[y-35:y+35,x-34:x+34]
+            cv.blendLinear(self.glass,cell,weight,1.-weight,cell)
+        art = np.asarray(self.duck.render_pillow_frame(i-self.start,width=64,height=64))
+        target = frame[y-32:y+32, x-32:x+32]
+        alpha = art[:, :, 3:].astype('f')/255.
+        target[:] = np.uint8(.5 + art[:, :, :3]*alpha + target*(1.-alpha))
+
+
+def enter(e, i, frame):
+    # Android can scale the glyphs around a different pivot than the
+    # bubble, leaving them floating over the message. Scale a complete
+    # native compact row as a single layer from the touch side instead.
+    second = i >= 496
+    if second:
+        if not hasattr(e,'first_cell'):
+            e.first_cell = FirstCell(e)
+        cell = e.first_cell
+        age = i-cell.start
+        if age < 0:
+            return frame
+        cy = cell.y
+        if age >= 16 and i >= cell.ready:
+            cell.draw(frame, i, cell.x, cy, clear=True)
+            return frame
+        plate = e.still(cell.ready).copy()
+        cell.draw(plate, i, cell.x, cy)
+    else:
+        cy = 252
+        age = i-36
+        plate = e.still(53)
+    x0 = 20 if e.rtl else 35
+    p = 1.-max(0., 1.-(age+1)/14.)**3
+    left = x0*p if e.rtl else x0 + 508.*(1.-p)
+    right = left + 590.*p
+    y0 = cy-54
+    center = 54.+17.*(1.-p)
+    # Follow the small spring overshoot of the original capsule.
+    bloom = smooth(1.-abs(age-11.)/5.)
+    left -= 10.*bloom
+    right += 10.*bloom
+    radius = 46.*p + 2.*bloom
+    y,x = np.ogrid[:108,:644]
+    edge = np.hypot(np.maximum(0.,np.maximum(left-x,x-right)+radius),y-center)
+    mask = np.clip(radius+.5-edge,0.,1.).astype('f')
+    sx = (right-left)/590.
+    sy = radius/46.
+    transform = np.float32([[sx,0.,left-sx*x0],[0.,sy,center-sy*54.]])
+    # Keep the captured bevel outside the transformed edge, including
+    # when a subpixel shift could otherwise reveal it as a second line.
+    src = plate[y0:y0+108,:644].copy()
+    corners = np.clip(x,x0+46,x0+544)
+    length = np.hypot(x-corners,y-54.)
+    row_y,row_x = np.where((length>41.) & (length<51.))
+    cx = corners[0,row_x]
+    src[row_y,row_x] = src[54+np.rint((row_y-54)*.8).astype(int),
+                           cx+np.rint((row_x-cx)*.8).astype(int)]
+    row = cv.warpAffine(src,transform,(644,108),flags=cv.INTER_CUBIC)
+    region = frame[y0:y0+108,:644]
+    if e.rtl:
+        # The native RTL view clips glyphs at x=12 while expanding around
+        # the opposite edge. Restore only the exposed wallpaper gutter.
+        empty = e.still(495 if second else 35)[y0:y0+108,:40]
+        gain = np.median(region[:, :8]/np.maximum(1,empty[:, :8]))
+        region[17:93,:40] = np.uint8(np.clip(.5+gain*empty[17:93],0,255))
+    cv.blendLinear(row, region, mask, 1.-mask, region)
+    return frame
+
+
 def present(frame, im, x, y, scale):
     # Preserve opaque inner whites and dark neutral gesture strokes.
     low = im.min(axis=2)
@@ -47,6 +146,7 @@ def present(frame, im, x, y, scale):
 
 class Recents:
     def __init__(self, e):
+        self.first_cell = e.first_cell
         marks = list(range(554,582))
         e.prefetch([*marks, 625, 660])
         self.pairs = []
@@ -75,7 +175,7 @@ class Recents:
             self.small = self.draw(625, e.still(625).copy())
             self.open = e.still(698).copy()
             self.cy = anchor(e.still(625))[1]
-            self.cells = [tile(e.still(625), self.left+k*70, self.cy) for k in range(5)]
+            self.cells = [tile(e.still(625), self.left+k*70, self.cy) for k in range(1,5)]
             # The settled first tray supplies the search localized in
             # this recording. Keep the native unselected tabs on entry.
             self.open[132:226,40:620] = e.still(154)[132:226,40:620]
@@ -84,6 +184,8 @@ class Recents:
             paper = e.still(154)[228:233,40:620].mean(0)
             self.open[226:316,40:620] = np.uint8(paper+.5)
             self.open[316:644,40:620] = e.bunnies[0]
+            from reaction_grid import clean_open
+            clean_open(e, self.open)
         s = smooth((i-625)/26.)
         cy = round(self.cy+(272-self.cy)*s)
         width = 60.+10.*s
@@ -102,8 +204,9 @@ class Recents:
         # The selected cell is already static during the press. The other
         # two animated poses are sampled from this very menu on each tick.
         cells = [*self.cells,*self.pairs[abs((i-596)%54-27)],self.grin]
-        for k,cell in enumerate(cells):
-            present(surface,cell,x0+k*width,cy,1. if k==0 else width/70.)
+        self.first_cell.draw(surface, i, round(x0), cy)
+        for k,cell in enumerate(cells, 1):
+            present(surface,cell,x0+k*width,cy,width/70.)
         if i == 651:
             return surface
         y,x = np.ogrid[:652,:630]
@@ -174,6 +277,7 @@ class Recents:
         if travel > .001:
             present(frame, self.grin, first+7*step-41.*(1.-travel),
                     y, travel*size)
+        self.first_cell.draw(frame, i, self.first_cell.x, self.first_cell.y, clear=True)
         return frame
 
 

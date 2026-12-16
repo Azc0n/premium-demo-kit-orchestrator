@@ -27,7 +27,7 @@ WINDOWS = ((76, 112), (165, 191), (259, 372))
 
 def components(image, ios):
     x0, x1, y0 = (55, 234, 170) if ios else (94, 319, 108)
-    b, g, r = cv.split(image[y0:890 if ios else 489, x0:x1].astype('i2'))
+    b, g, r = cv.split(image[y0:890 if ios else 649, x0:x1].astype('i2'))
     gold = np.uint8((r-b > 74) & (g-b > 30) & (r > 150) & (g > 80))
     _, labels, stats, _ = cv.connectedComponentsWithStats(gold)
     result = []
@@ -58,7 +58,7 @@ def check_preview(cap, reject):
     Count the green fill across the body as well, so a sliver visible beside
     an overlapping white sheet cannot pass as a visible preview.
     """
-    first, last = 332, 544
+    first, last = 81, 599
     cap.set(cv.CAP_PROP_POS_FRAMES, first)
     tops, support = [], []
     for i in range(first, last+1):
@@ -68,7 +68,9 @@ def check_preview(cap, reject):
         b, g, r = cv.split(frame[276:866, 58:642].astype('i2'))
         bubble = (g > 232) & (r > 191) & (r-b > 8) & (g-b > 24) & (b < 231)
         # The native bottom edge is at y=652 for this 780 px viewport.
-        band = np.flatnonzero(bubble[:, :78].sum(axis=1) > 20)
+        # Require support on the same row beyond the left margin. A
+        # yellow hand crosses the margin during the compact transition.
+        band = np.flatnonzero((bubble[:, :78].sum(axis=1)>20) & (bubble.sum(axis=1)>180))
         pixels = int(bubble[652-276:, 100:].sum())
         support.append(pixels)
         if pixels < 9400 or not len(band):
@@ -76,10 +78,10 @@ def check_preview(cap, reject):
             continue
         top = int(band[0])+276
         tops.append(top)
-        if top < 661 or top > 689:
+        if abs(top-673) > 2:
             reject(i, f'Draft top at {top}, expected below the expanded picker')
     return dict(first=first, last=last, count=len(tops), min_gap=min(tops,default=0)-652,
-                min_visible_pixels=min(support))
+                max_gap=max(tops,default=0)-652, min_visible_pixels=min(support))
 
 
 def picker_ink(frame):
@@ -131,6 +133,12 @@ def inspect(path, platform):
                 ok, frame = cap.read()
                 if not ok:
                     raise ValueError(f'Missing frame {i}')
+                if not ios and 81 <= i <= 112:
+                    # AVD loading can yield a blank heart even when both
+                    # thumbs have already reached their full-size pose.
+                    b, g, r = cv.split(frame[569:633,261:325])
+                    if np.count_nonzero((g<145)&(r>142)&(b<145)) < 950:
+                        reject(i, 'Missing heart in compact picker')
                 if not ios and 310 <= i < 320:
                     ink = picker_ink(frame)
                     picker[i] = int(ink.min())

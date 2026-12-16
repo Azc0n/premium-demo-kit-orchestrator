@@ -54,13 +54,19 @@ class Edit(Hands):
             self.grid=Palette(t,self.picker)
             from android.effect_glass import StatusGlass
             self.status=StatusGlass(t.frame(0))
+            from android.effect_anchor import Anchor
+            # Prepare both hands once, before the first compact exposure.
+            self.active=139.,279.+offset,77.,1.,0
+            ready=super().__call__(None,None,110,self.preview.menu.copy())
+            apply_android(110,ready,self.active)
+            self.anchor=Anchor(t,self.grid,self.preview,offset,ready)
             self.a,self.b=(offset,0.),(0.,0.)
         self.notes='Review 13 thumb-up/down optical scale, native picker and TGS timing. Measured picker offsets (y,x) %s / %s.'%(self.a,self.b)
         self.notes+=self.reprise.notes
         self.notes+=(" Native full-resolution hands sampled from the original VFR time map." if self.ios else " Original TGS at the recorded optical size.")
         if not self.ios:self.notes+=' '+self.picker.report+' Native press F56, progressive blur before the preview, localized spring and the same AVD keyboard behind live particles.'
         if not self.ios:
-            self.notes+=' Draft follows native grid. Frosted service date, progressive status glass and round video controls. Fully populated palette with the iOS scroll curve and native TGS registration.'
+            self.notes+=' Draft anchored below both picker states. Same-day messages, progressive status glass and round video controls. Fully populated palette with the iOS scroll curve and native TGS registration.'
         if not self.ios and self.preview.lift:
             self.notes+=' Continuous composer expansion on native typing frames '+str(sorted(self.preview.lift))+'.'
     def track(self,i):
@@ -87,6 +93,7 @@ class Edit(Hands):
             out=apply_frame(i,self.picker(i,out),self.lang)
             out=self.grid.apply(i,out)
             self.status.apply(i,out)
+            out=self.anchor.apply(i,out)
             self.motion.add(i,out)
         return out
     def check(self):

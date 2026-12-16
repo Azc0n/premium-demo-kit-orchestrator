@@ -46,8 +46,9 @@ class Picker:
         self.strip=data.pop('strip')
         self.poses={int(i):p for i,p in data.items() if i!='pill'}
         self.tpl=t.frame(157)[self.center-23:self.center+23,116:162].copy()
-        if np.ptp(self.tpl)<108:
-            # The Android document loader can still be filling this cell.
+        if np.ptp(self.tpl)<108 or (self.tpl[:,:,2]<175).sum()<400:
+            # A tiny loading glyph can already have full contrast.
+            # Require a substantial gold area before using it as a template.
             # Preview uses the fully loaded native thumbs at frame 169.
             self.tpl=t.frame(169)[self.center-23:self.center+23,116:162].copy()
         if np.ptp(self.tpl)<108:raise ValueError('No first thumb in localized capsule')

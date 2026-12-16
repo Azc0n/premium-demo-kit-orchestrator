@@ -51,6 +51,75 @@ def clear_camera(frame, top):
     frame[110:697, 36:624] = pane
 
 
+class Duck:
+    """Keep the selected duck opaque until the chat decoder catches up."""
+    def __init__(self, e):
+        self.art = LottieAnimation.from_tgs(str(e.path/'assets/packsnight/DuckEmoji/04-duck.tgs'))
+        # Takes differ by more than twenty ticks between the press and
+        # the first usable pose. Do not use that delay as flight time.
+        for tick in range(355, 387):
+            pose = e.still(tick)
+            r, g, b = cv.split(pose[468:557, 114:195])
+            ys, xs = np.where((r>200) & (g>94) & (b<95))
+            if len(xs)>420 and np.median(ys)>58:
+                self.ready = tick
+                self.rear = pose[:649].copy()
+                break
+        else:
+            raise ValueError(('No seated Duck Emoji',e.code))
+        # Restore the chip's blue seat only. The localized count, its
+        # antialiased border and the message all come from this exposure.
+        strip = np.median(self.rear[497:556, 192:195], axis=1, keepdims=True)
+        x,y = np.meshgrid(np.arange(144,192),np.arange(497,556))
+        inside = (x>=157) | (np.hypot(x-157.,y-528.)<24.)
+        seat = self.rear[497:556, 144:192]
+        seat[:] = np.where(inside[...,None],strip,seat)
+        self.seat = pose[497:556,137:192].copy()
+        self.top = e.still(116)[:110].copy()
+        print('DUCK_LIFT',e.code,self.ready,flush=True)
+
+    def frame(self, i, f):
+        if i < 336:
+            clear_camera(f,self.top)
+            if i == 335:
+                self.menu=f[:697].copy()
+                spot=self.menu[244:313,260:329]
+                spot[:]=np.median(spot[:2],axis=0)
+            return f
+        if i >= self.ready:
+            return f
+        # The rocket below the pane continues to play in the simulator.
+        # Keep it live while dismissing the menu independently of the duck.
+        f[:649]=self.rear
+        if i<348:
+            a=smooth((i-338)/10.)
+            cv.addWeighted(self.menu,1.-a,f[:697],a,0.,f[:697])
+        t=min(1.,(i-336)/16.)
+        p=smooth(t)
+        x=294.+(166.-294.)*p-20.*np.sin(np.pi*p)
+        y=278.+(528.-278.)*p
+        side=64.-12.*p+14.*np.sin(np.pi*p)
+        art=np.asarray(self.art.render_pillow_frame(i-336,width=128,height=128))
+        a=art[:,:,3:].astype('f')/255.
+        scale=side/128.
+        lo, top=round(x)-45,round(y)-45
+        transform=np.float32([[scale,0.,x-lo-.5*side],[0.,scale,y-top-.5*side]])
+        layer=cv.warpAffine(np.dstack((art[:,:,:3]*a,a)),transform,(90,90),flags=cv.INTER_CUBIC)
+        dest=f[top:top+90,lo:lo+90]
+        dest[:]=np.uint8(np.clip(.5+layer[:,:,:3]+dest*(1.-layer[:,:,3:]),0.,255.))
+        if i > self.ready-6:
+            blend=smooth((i-self.ready+6)/6.)
+            seat=f[497:556,137:192]
+            cv.addWeighted(seat,1.-blend,self.seat,blend,0.,seat)
+        return f
+
+
+def duck(e,i,f):
+    if not hasattr(e,'duck_lift'):
+        e.duck_lift=Duck(e)
+    return e.duck_lift.frame(i,f)
+
+
 def flight_pose(frame):
     """First fully opaque native emoji on the way to the reaction count."""
     n,x,y,w,h=robot_face(frame[220:764,300:703])
@@ -81,7 +150,7 @@ class Lift:
         e.prefetch([482,625,*range(801,844)])
         self.chip=None
         self.arrival=None
-        for i in range(801,842):
+        for i in range(801,866):
             f=e.still(i)
             if self.chip is None:
                 r,g,b=cv.split(f[515:775,349:483])
@@ -91,19 +160,27 @@ class Lift:
                        if 79<=w<=110 and 36<=h<=52 and n>2600]
                 if len(boxes)==1:
                     self.chip=boxes[0],i
-            pose=flight_pose(f)
-            if pose and self.chip is not None:
+            # A fully decoded robot can still be halfway across the
+            # message. Wait for the native copy to actually reach the chip.
+            n,u,v,w,h=robot_face(f[260:765,260:701])
+            if (self.chip is not None and n>4200 and 389<=u+260<=403 and
+                    v+260>self.chip[0][1]-20 and w>85 and h>75):
                 self.arrival=i
-                self.tx,self.ty,self.tw,self.th=pose
+                self.tx,self.ty,self.tw,self.th=pose=(u+260,v+260,w,h)
                 break
         if self.arrival is None:
             raise ValueError(('Missing native robot landing',e.code,self.chip))
         # Registration uses the original face panel. Do not anchor to the
         # center of the .tgs canvas, which shifts as the body turns.
         self.final=self.match(e.still(self.arrival))
-        self.initial=0
         self.rear=e.still(482).copy()
         (x,y,w,h),self.chip_tick=self.chip
+        self.target=y+h*.5-9.
+        # reaction14 stabilizes the message row during the native burst.
+        # Register the final face in those same output coordinates.
+        if self.arrival>=829:
+            import anchor8
+            self.ty+=float(anchor8.EXPAND[0]-anchor8.EXPAND[self.arrival-829])
         region=np.s_[y-5:y+h+5,x-5:x+w+5]
         stable=e.still(self.chip_tick)
         self.rear[region]=stable[region]
@@ -125,7 +202,7 @@ class Lift:
     def match(self,frame):
         region=frame[int(self.ty)-105:int(self.ty)+105,int(self.tx)-120:int(self.tx)+120]
         best=None
-        for tick in range(9,37):
+        for tick in range(0,52):
             img,(x,y,w,h)=self.sprite(tick)
             scale=(self.tw+self.th)/(w+h)
             transform=np.float32([[scale,0.,120-x*scale],[0.,scale,105-y*scale]])
@@ -144,6 +221,36 @@ class Lift:
         layer=cv.warpAffine(img,transform,(side,side),flags=cv.INTER_CUBIC)
         target=frame[top:top+side,left:left+side]
         target[:]=np.uint8(np.clip(.5+layer[:,:,:3]+target*(1.-layer[:,:,3:]),0.,255.))
+
+    def restore(self,frame,box):
+        # Register the clean plate to the message itself. During the
+        # second count insertion RecyclerView moves the entire row.
+        z=int(self.target)-220
+        stamp=self.rear[z:z+166,121:252,1]
+        scores=cv.matchTemplate(frame[z-44:z+210,121:252,1],stamp,cv.TM_CCOEFF_NORMED).ravel()
+        pos=int(scores.argmax())
+        shift=pos-44.
+        if 0<pos<len(scores)-1:
+            left,mid,right=scores[pos-1:pos+2]
+            shift+=float(.5*(right-left)/max(1e-5,2.*mid-left-right))
+        n,x,y,w,h=box
+        if n<4200 or w<86 or h<74:
+            a,b,lo,hi=254,721,185,int(self.target)-20
+            weight=None
+        else:
+            x,y=int(x+259),int(y+252)
+            a,b=max(228,x-168),min(735,x+168)
+            lo,hi=max(185,y-153),min(int(self.target)+56,y+153)
+            yy,xx=np.ogrid[lo:hi,a:b]
+            dist=np.hypot(np.maximum(0.,abs(xx-x)-.485*w),np.maximum(0.,abs(yy-y)-.44*h))
+            weight=np.clip((.32*w+28.-dist)/28.,0.,1.).astype('f')
+        matrix=np.float32([[1.,0.,-a],[0.,1.,shift-lo]])
+        donor=cv.warpAffine(self.rear,matrix,(b-a,hi-lo),flags=cv.INTER_CUBIC)
+        area=frame[lo:hi,a:b]
+        if weight is None:
+            area[:]=donor
+        else:
+            cv.blendLinear(donor,area,weight,1.-weight,area)
 
     def draw(self,i,frame):
         if i<710:
@@ -173,24 +280,28 @@ class Lift:
         elif i<=self.chip_tick:
             frame=self.rear.copy()
         else:
-            # Use the localized pane before the robot came into view to
-            # cover only its fading duplicate. Other chips keep animating.
-            (_,y,_,_),_=self.chip
-            frame[185:y-4,324:709]=self.rear[185:y-4,324:709]
+            # Restore just the incoming copy's lane. Once the robot is
+            # opaque, follow it with a smaller matte so the native particle
+            # burst and neighboring reaction counts stay live.
+            self.restore(frame,robot_face(frame[252:777,259:720]))
         if i<720:
             return frame
         if i<=789:
             t=(i-719)/70.
             growth=smooth(t)
-            self.paint(frame,i-720,575.+growth,349.-72.*growth,(64.+161.*growth)/260.)
+            self.paint(frame,(self.final[1]+i-self.arrival)%180,575.+growth,349.-72.*growth,(64.+161.*growth)/260.)
         else:
-            # Match speed and size at the first bright AVD exposure. The
-            # flight ends on that exact tick, with no extra held frames.
-            t=(i-789)/(self.arrival-789)
+            # Nineteen ticks for the gesture, independent of the AVD's
+            # asynchronous preview. Continue the real TGS on the message
+            # until the first matching native display, without reversing.
+            end=min(808,self.arrival)
+            t=smooth((i-789)/(end-789))
+            settle=smooth((i-max(789,self.arrival-12))/min(12,self.arrival-789))
             _,tick,scale=self.final
-            px=576.+(self.tx-576.)*(t*t*(1.45-.45*t))
-            py=277.+(self.ty-277.)*(t*t*(1.5-.5*t))
-            self.paint(frame,round(69+(tick-69)*t),px,py,225./260.+(scale-225./260.)*smooth(t))
+            px=576.+(397.-576.)*t+16.*np.sin(np.pi*t)+(self.tx-397.)*settle
+            py=277.+(self.target-277.)*t+(self.ty-self.target)*settle
+            size=225./260.+(1.05-225./260.)*t+(scale-1.05)*settle
+            self.paint(frame,(tick+i-self.arrival)%180,px,py,size)
         return frame
 
 

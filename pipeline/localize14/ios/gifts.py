@@ -120,8 +120,40 @@ def result_sheet(frame,n):
     sheet[seam:]=footer
     return sheet,top
 
+def collection_thumbnails(stream,root):
+    """Keep UIKit's collection rail and drive the three native models at 60 Hz."""
+    from rlottie_python import LottieAnimation
+    # The last two hit points are recorded by PeerInfoGiftsPaneNode. Their
+    # original centres follow the localized All Gifts label, even when the
+    # delivery pulse is restricted to just the visible part of Indigo.
+    hits=read(root/'taps.json')['taps'][-2:]
+    pepe,indigo=[round(e['x']*780./402.) for e in hits]
+    inventory=read(I/'prep'/root.parent.name/'gifts/ios/qr/qr-studio.json')['gifts']
+    # Match OfflineDemoQrStudio's collection entries by slug. The first
+    # model of each group is its thumbnail in the native client.
+    models={entry['slug']:entry['model']['file'] for entry in inventory}
+    positions=(('SnoopDogg-525',pepe-281),('PlushPepe-1230',pepe-35),
+               ('RecordPlayer-271',indigo-42))
+    art=[(LottieAnimation.from_tgs(models[key]),x) for key,x in positions]
+    for n,f in enumerate(stream):
+        if 728<=n<=895:
+            for clip,x in art:
+                # Pick up the selected-tab backing at this exposure. Only
+                # the 36px icon slot is affected, never the title or tap.
+                back=np.median(f[361:365,x-9:x+9],axis=(0,1))
+                tick=int((n-728)*clip.lottie_animation_get_framerate()/60.)
+                image=np.asarray(clip.render_pillow_frame(
+                    tick % clip.lottie_animation_get_totalframe(),width=64,height=64))
+                rgba=cv.resize(image,(32,32),interpolation=cv.INTER_AREA)
+                dest=f[365:401,x-18:x+18]
+                dest[:]=back
+                dest[2:-2,2:-2]=np.uint8(np.clip(.5+rgba[:,:,:3]+back*(
+                    1.-rgba[:,:,3:].astype('f')/255.),0.,255.))
+        yield f
+
+
 def native(stream,root):
-    incoming=iter(stream)
+    incoming=collection_thumbnails(stream,root)
     typeset=labels(root.parent.name)
     material=script('review9/studio/gift8.py')
     # Until the user's first gift press the upper edge is the real viewport.

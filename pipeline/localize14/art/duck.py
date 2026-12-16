@@ -28,6 +28,7 @@ class LocalDuck(Bite):
         super().__init__(platform)
         ios=self.ios
         from gameplay import Movie
+        self.language=lang
         self.game=Movie(ios)
         self.game.register(src,platform)
         self.movies={}

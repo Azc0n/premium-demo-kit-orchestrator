@@ -1,4 +1,4 @@
-"""Frost the service date and round-video controls in Android Effects.
+"""Frost the round-video controls in Android Effects.
 
 Input is RGB at the final 780 × 1170 crop, before the device bezel. The
 native wallpaper pattern is baked into the fixed-opacity service fills.
@@ -29,27 +29,12 @@ def _glass(crop, tint, opacity, interior=1.):
     weights = matte[:, :, None]
     packed = np.concatenate((a * weights, weights), axis=2)
     # The small normalized surface is also stable when a sticker hides
-    # most of the date for a few frames. Attenuate unsupported pixels.
+    # most of a control for a few frames. Attenuate unsupported pixels.
     filtered = cv.GaussianBlur(packed, (49, 49), 9.)
     support = filtered[:, :, 3:]
     material = filtered[:, :, :3] / np.maximum(support, .01)
     alpha = weights * _ease(support / .28) * opacity
     crop[:] = np.rint(a + alpha * (material - a)).clip(0, 255).astype('u1')
-
-
-def _service(frame, amount):
-    # Date height is fixed. Its localized width and scroll trajectory are
-    # not. Infer the moving band from native service-coloured pixels, even
-    # with varying line wrapping or a partially overlapping effect.
-    red, green, blue = frame[192:756, 295:485].astype('i2').transpose(2, 0, 1)
-    valid = ((green > 84) & (green < 148) & (green - red > 26) &
-             (green - blue > 6) & (blue - red > -6))
-    counts = np.convolve(valid.sum(1), np.ones(43), mode='same')
-    center = int(np.argmax(counts))
-    if counts[center] < 130:
-        return
-    y = 192 + center
-    _glass(frame[max(192, y - 27):y + 28, 295:485], (76, 124, 94), amount)
 
 
 def _rounded(w, h, radius):
@@ -90,8 +75,6 @@ def _round_video(frame, i):
 
 def apply_frame(i, frame, lang):
     """Update one RGB frame in place at its original 60 fps timestamp."""
-    if 605 <= i <= 903:
-        _service(frame, float(_ease((i - 604) / 9.)))
     if 900 <= i <= 1026:
         _round_video(frame, i)
     return frame

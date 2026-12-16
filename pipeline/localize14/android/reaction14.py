@@ -140,14 +140,37 @@ def registered(e,i,f,start,end,picker):
             strips=anchor8.move(anchor8.on_wall(e,pages[q],delta),delta)
             n=2-round(dy)
             result[-n:]=strips[-n:]
+    # RecyclerView pins the last avatar against the bottom of its visible
+    # region. A later pose can have the same portrait twice across the join
+    # even though both message bodies match. Sample the lower avatar lane
+    # from one earlier, fully visible exposure at the registered list Y.
+    # Keep at least one portrait's height clear of the pinned region.
+    if abs(dy)>.5:
+        q=int(np.argmin(abs(track-(desired-126.))))
+        delta=float(desired-track[q])
+        y=max(240,1030+min(0,round(dy)))
+        band=pages[q][:,:100]
+        base=e.beach[:,:100]
+        matte=cv.absdiff(band,base).max(axis=2)
+        matte=ease((cv.dilate(matte,np.ones((3,3),'u1')).astype('f')-3.)/10.)
+        warp=np.float32([[1.,0.,0.],[0.,1.,delta-y]])
+        size=(100,1170-y)
+        # Keep the wallpaper still, including the spaces around a portrait.
+        foreground=cv.warpAffine(band,warp,size,flags=cv.INTER_CUBIC)
+        weight=cv.warpAffine(matte,warp,size,flags=cv.INTER_LINEAR)[...,None]
+        area=base[y:]
+        result[y:,:100]=np.rint(area+(foreground.astype('f')-area)*weight).astype('u1')
     return result
 
 def draw(e,i,f):
+    if 36 <= i <= 52 or 496 <= i <= 595:
+        import reaction_recent
+        return reaction_recent.enter(e, i, f)
     if i<123 or i>=1019:return f
     # For matched retakes use only the lost sticker phases, never the
     # surrounding UI. Both boundary frames are identical in the AVD cuts.
     if not hasattr(e,'poses'):
-        e.prefetch([*range(128,162),482,*range(175,189),*range(554,582),625,*range(631,652),660,*range(661,674),698,*range(704,729),*range(801,845)])
+        e.prefetch([116,*range(128,162),*range(355,387),482,*range(175,189),*range(554,582),625,*range(631,652),660,*range(661,674),698,*range(704,729),*range(801,866)])
         e.poses={}
         for lane in e.out.glob('poses-*.npz'):
             with np.load(lane,allow_pickle=False) as data:
@@ -160,14 +183,16 @@ def draw(e,i,f):
     if i in e.poses:
         y,tile=e.poses[i]
         f[y:y+len(tile),106:106+tile.shape[1]]=tile
-    if 123<=i<=348:
+    if 123<=i<=335:
         if 145<=i<=328:f=registered(e,i,f,145,328,True)
-        return grid.first(e,i,f)
+        f=grid.first(e,i,f)
+        if i<309:return f
+    if 309<=i<=387:return reaction_lift.duck(e,i,f)
     if 596<=i<=651:
         import reaction_recent
         f=reaction_recent.draw(e,i,f)
     if 651<=i<710:f=grid.second(e,i,f)
-    if 693<=i<=828 or (829<=i<=841 and i<e.reaction_lift.arrival):return reaction_lift.draw(e,i,f)
+    if 693<=i<=828:return reaction_lift.draw(e,i,f)
     for a,b in ((441,480),(960,1018)):
         if a<=i<=b:return registered(e,i,f,a,b,False)
     if 829<=i<960:
@@ -178,5 +203,6 @@ def draw(e,i,f):
             result=anchor8.move(anchor8.on_wall(e,f,amount),amount)
             result[:277]=e.head
             live_sticker(result,f)
-            return result
+            f=result
+        if i<e.reaction_lift.arrival:return reaction_lift.draw(e,i,f)
     return f
