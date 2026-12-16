@@ -20,7 +20,7 @@ WINDOWS = {
     'business_location': (64, 120),
     'ai_compose': (830, 878),
     'gifts': (498, 507),
-    'wallpapers': (480, 524),
+    'wallpapers': (616, 660),
     'emoji_status': (645, 730),
 }
 CASES = [(lang, scene) for scene in WINDOWS for lang in RTL

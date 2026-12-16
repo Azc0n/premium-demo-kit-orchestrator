@@ -101,8 +101,8 @@
     "notes": "Localized tab shape, spring pulse at 27-frame intervals, native pill registration and fixed title."
   },
   "gifts": {
-    "v": 11,
-    "notes": "The localized upgrade result retains its full native header and both round buttons. The profile visibility link is collapsed above the stationary action. Each moving attribute column settles on its selected label and percentage. Reserve the entire tab strip and extend the profile header into both status corners.",
+    "v": 12,
+    "notes": "The localized upgrade result retains its full native header and both round buttons. The profile visibility link is collapsed above the stationary action. Each moving attribute column settles on its selected label and percentage. Reserve the entire tab strip and extend the profile header into both status corners. Track the native table end and sheet lip on arrival. Use a two-dimensional sample of the paper between spinning values.",
     "resample": 1
   },
   "infinite_reactions": {
@@ -129,8 +129,8 @@
     "resample": 1
   },
   "wallpapers": {
-    "v": 10,
-    "notes": "Two native wallpaper previews. The Photos gallery opens after returning to the home theme. The glass preserves the entire localized caption. The foreground sticker animation, message, hearts, new wallpaper and matching status contrast are aligned to the Review 13 closing card. Motion cadence fitted to original simulator exposures.",
+    "v": 11,
+    "notes": "Two native wallpaper previews. The two theme taps, Photos and the Paris image are one second apart. The localized closing card precedes the incoming heart. Its entire animation and the continuous sticker come from this simulator take.",
     "resample": 1
   }
 }

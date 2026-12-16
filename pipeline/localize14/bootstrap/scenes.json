@@ -274,17 +274,17 @@
    "tracks": {
     "iOS": {
      "new": {
-      "frames": 870,
+      "frames": 1050,
       "fps": "60/1",
-      "seconds": 14.5,
+      "seconds": 17.5,
       "sha256": "32f5b653b149493c06b2a3c5ccb4d8a18f7115ae3a09eedb87c3da176104a6f0"
      }
     },
     "Android": {
      "new": {
-      "frames": 870,
+      "frames": 1050,
       "fps": "60/1",
-      "seconds": 14.5,
+      "seconds": 17.5,
       "sha256": "61e5ffeca0c098854f3ae6a386f2c0f0c1d8d20bd978cc2192d8f44b1a2bcc63"
      }
     }
@@ -295,7 +295,7 @@
    "android_scale_by_language": {
     "fr": 8.5
    },
-   "revision": 1
+   "revision": 2
   },
   {
    "id": "saved_tags",

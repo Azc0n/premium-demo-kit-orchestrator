@@ -295,7 +295,11 @@ class Face:
             blit(self.obj.endplate,neutral,soft((31.-np.hypot(x,y))/6.))
         self.src=src
         self.data=dict(origin=[self.obj.cx,self.obj.cy],ticks=[self.obj.start,self.obj.end])
-        if not self.ios:
+        if self.ios:
+            from ios_keyboard import Keyboard
+            self.keyboard=Keyboard(src)
+            self.data['keyboard']=self.keyboard.revision
+        else:
             from emoji_reveal import Picker
             self.picker=Picker(ROOT/'.local/locale14/android/takes'/code/'animated_emoji/out')
             self.data['picker']='loaded-ime-2'
@@ -303,7 +307,9 @@ class Face:
             self.data['flights']=self.picker.flights.paths
     def __call__(self,i,f):
         g=self.obj(self.src,self.src,i,f)
-        if not self.ios:
+        if self.ios:
+            self.keyboard.paint(i,g)
+        else:
             self.picker.paint(i,g)
             self.picker.flights.paint(i,g)
         if not self.ios and 123<=i<=140:

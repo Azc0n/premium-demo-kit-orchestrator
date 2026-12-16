@@ -12,10 +12,13 @@ BOTTOM={k for k,v in SCENE.items() if v['crop']=='Bottom'}
 ART={k for k,v in SCENE.items() if v['finisher']=='art'}
 POLISH={k for k,v in SCENE.items() if v['finisher']=='polish'}
 # The iOS duck caption is registered to the list from the first frame.
-CHANNEL_REGISTRATION={'iOS':'registered-list-5','Android':'registered-list-5-clock'}
+CHANNEL_REGISTRATION={'iOS':'registered-list-6','Android':'registered-list-5-clock'}
 SCENES={k:s['tracks'] for k,s in SCENE.items()}
 def frames(name,platform):
     return SCENES[name][platform]['new']['frames']
+
+TOTAL_FRAMES = sum(frames(n, p) for n in SCENES for p in SCENES[n]) * len(DIRS)
+
 def android_scale(name,code):
     s=SCENE[name]
     return s['android_scale_by_language'].get(code,s['android_scale'])
@@ -59,3 +62,8 @@ def current_effects(meta, platform):
     return (marker[platform] in notes and
             (platform!='Android' or 'Draft follows native grid. Frosted service date, progressive status glass and round video controls.' in notes
              and 'Fully populated palette with the iOS scroll curve and native TGS registration.' in notes))
+
+
+def current_link_date(meta, platform):
+    return (platform != 'Android' or 'Localized date glass with paired wallpaper tint.'
+            in str(meta.get('notes', '')))

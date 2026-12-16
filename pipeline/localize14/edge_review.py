@@ -11,6 +11,7 @@ import numpy as np
 from names import names
 from scene_spec import SCENE
 from text_checks import read_frames
+from wall_clock import at, OUTPUT_FRAMES
 
 # Exact 60 Hz frames, zero-based. Only the vertical crop varies.
 POINTS = [
@@ -80,15 +81,28 @@ def build(before, review, out, workers):
     out.mkdir(exist_ok=True, parents=True)
     dest = out / 'frames'
     dest.mkdir(exist_ok=True)
+    def frame_for(point, entry):
+        platform, scene, tick, *_ = point
+        if scene == 'wallpapers' and entry['frames'] == OUTPUT_FRAMES:
+            return at(platform, tick)
+        return tick
+
+    # The player links to the delivered exposure. The old comparison
+    # follows the same event even when the cut has grown in length.
+    points = []
+    for point in POINTS:
+        platform, scene, _, y, caption = point
+        tick = frame_for(point, second[f'en/{platform}/{scene}'])
+        points.append([platform, scene, tick, y, caption, SCENE[scene]['title']])
     data = {'languages': names, 'edition': json.loads(new)['edition'],
             'previous': digest(old), 'current': digest(new),
-            'points': [list(point) + [SCENE[point[1]]['title']] for point in POINTS],
+            'points': points,
             'films': {}}
     groups = {}
-    for i, (platform, scene, tick, y, _) in enumerate(POINTS):
+    for i, (platform, scene, _, y, _) in enumerate(POINTS):
         for code in names:
             key = f'{code}/{platform}/{scene}'
-            groups.setdefault(key, []).append((i, tick, y))
+            groups.setdefault(key, []).append((i, y))
 
     def generate(key):
         code = key.split('/')[0]
@@ -98,7 +112,8 @@ def build(before, review, out, workers):
             path = base / entry['file']
             if digest(path.read_bytes()) != entry['sha256']:
                 raise ValueError(f'Changed take {path}')
-            for i, t, y in groups[key]:
+            for i, y in groups[key]:
+                t = frame_for(POINTS[i], entry)
                 frames = [frame[y:min(1170, y+530)].copy()
                           for _, frame in read_frames(path, t-1, t+2)]
                 if not cv.imwrite(str(dest / f'{code}-{i}-{phase}.jpg'), np.vstack(frames),

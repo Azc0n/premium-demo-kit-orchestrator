@@ -205,8 +205,14 @@ def prepare(lang,key,destination=None):
                 beat.pop('by')
                 beat['params']={'toMessage':6,'topOffset':359.+1./3.}
     if scene=='wallpapers':
+        # The unlocked Apply button is at rest. Move that idle interval
+        # into the live conversation so the sticker keeps playing while
+        # the viewer reads the new wallpaper message, before the reply.
+        from wallpaper_clock import READING
         for beat in script['beats']:
-            if beat.get('name')=='deliver':beat['params']['now']=False
+            if 564<=round(60*beat['t'])<=672:
+                beat['t']=round(beat['t']-READING/60.,6)
+            if beat.get('name')=='deliver':beat['params']['now']=True
     if scene=='quick_replies':
         localize_quick_replies(profile,script,lang)
         for beat in script['beats']:

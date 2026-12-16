@@ -105,7 +105,9 @@ private func generatePeerMediaMessage(network: Network, accountPeerId: EnginePee
     var randomId: Int64 = 0
     arc4random_buf(&randomId, 8)
 
-    var timestamp = Int32(network.context.globalTime())
+    // In a scripted offline conversation, use the same advancing clock as
+    // the subsequent reply. The normal client continues to use network time.
+    var timestamp = TelegramOfflineDemo.nextFixedSendTimestamp() ?? Int32(network.context.globalTime())
     switch peerId.namespace {
         case Namespaces.Peer.CloudChannel, Namespaces.Peer.CloudGroup, Namespaces.Peer.CloudUser:
             if let topIndex = transaction.getTopPeerMessageIndex(peerId: peerId, namespace: Namespaces.Message.Cloud) {

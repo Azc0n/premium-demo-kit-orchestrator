@@ -63,6 +63,9 @@ def taps(e):
                    for (i,_),(x,y) in zip(PRESETS,positions)]
     # The custom compact gallery shows the exact shot 40 px higher.
     e.taps[5].update(x=390./scale, y=673./scale)
+    from wall_clock import CLOCK
+    for tap in e.taps:
+        tap['t'] = CLOCK['Android'][round(60*tap['t'])]/60.
     e.note += ' Carousel centres '+str(positions)+'.'
 
 

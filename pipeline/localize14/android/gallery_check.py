@@ -11,8 +11,13 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import sys
 import cv2 as cv
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from wall_clock import CLOCK
+from text_checks import wallpaper_order
 
 TAKES = Path(__file__).resolve().parents[3] / '.local/locale14/android/takes'
 SCENES = ('wallpapers', 'translations', 'faster_download')
@@ -46,18 +51,19 @@ def wallpaper_colours(a,b,c):
 
 def gallery(path, raw):
     if __package__:
-        from .wallpaper_presets import PRESETS, GALLERY, SETTLED, PHOTO, centres
+        from .wallpaper_presets import PRESETS, GALLERY, PHOTO, centres
     else:
-        from wallpaper_presets import PRESETS, GALLERY, SETTLED, PHOTO, centres
-    times = [PRESETS[0][0]-6, PRESETS[1][0]-6, GALLERY-6]
+        from wallpaper_presets import PRESETS, GALLERY, PHOTO, centres
+    clock = CLOCK['Android']
+    times = [clock[i]-6 for i in (PRESETS[0][0], PRESETS[1][0], GALLERY)]
     shots = dict(read_bands(path, [(i,i) for i in times], np.s_[:,:]))
     a, b, c = [shots[t] for t in times]
     # A moved highlight without the corresponding change of wallpaper
     # isn't a preview. Compare both independent holds to the original.
     shifts = wallpaper_colours(a,b,c)
     # Use unobscured holds to locate the same two cards used by the renderer.
-    pre = dict(read_bands(path, [(165,165),(204,204)], np.s_[:,:]))
-    points = centres(pre[204],pre[165])
+    pre = dict(read_bands(path, [(264,264),(328,328)], np.s_[:,:]))
+    points = centres(pre[328],pre[264])
     if min(shifts[:2])<16. or shifts[2]>14.:
         raise ValueError(('Wallpaper colours',path,shifts))
     # All photos and the device mask are outside this native action bar.
@@ -78,13 +84,14 @@ def gallery(path, raw):
             for t in [(xs >= left) & (xs < right)]]
     before = np.array([blue[s].mean() for s in sets])
     failed, samples = [], []
-    for i, image in read_bands(path, [(SETTLED, PHOTO)], roi):
+    intervals = [(380, clock[PHOTO])]
+    for i, image in read_bands(path, intervals, roi):
         ink = cv.subtract(image[..., 0], image[..., 2])
         ratio = np.array([ink[s].mean() for s in sets]) / before
         samples.append([*ratio[:3], min(ratio)])
         if ratio[2] < .52 or min(ratio) < max(.42, ratio[2]*.70):
             failed.append(i)
-    return dict(frames=len(samples), intervals=[[SETTLED, PHOTO]], native=[276],
+    return dict(frames=len(samples), intervals=intervals, native=[276],
                 preview_positions=points, preview_frames=times, preview_colours=shifts,
                 bounds=[lo, hi], min_visibility=dict(zip(
                     ['left', 'right', 'overall', 'window'],
@@ -193,7 +200,10 @@ def inspect(path, code, scene='wallpapers', *, raw=None):
     source = Path(raw) if raw else TAKES/code/scene/'out'/f'{scene}.android.en.cut.mov'
     check = {'wallpapers': gallery, 'translations': translations, 'faster_download': download}[scene]
     info = check(Path(path), source)
-    return dict(status='inspect' if info['failed'] else 'ok', scene=scene, code=code,
+    if scene == 'wallpapers':
+        info['order'] = wallpaper_order(path, 'Android')
+    valid = not info['failed'] and (scene != 'wallpapers' or info['order']['status'] == 'ok')
+    return dict(status='ok' if valid else 'inspect', scene=scene, code=code,
                 sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), **info)
 
 

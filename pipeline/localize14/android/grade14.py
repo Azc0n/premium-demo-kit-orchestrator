@@ -18,10 +18,10 @@ def smooth(t):
 def pt(values):return tuple(round(c*S) for c in values)
 
 class Bake:
-    def __init__(self,code,key):
+    def __init__(self,code,key,capture=None):
         self.key=key
         self.code=code
-        self.srcpath=master(code,'android',key)
+        self.srcpath=capture if capture is not None else master(code,'android',key)
         self.sourcehash=sha(self.srcpath)
         self.path=WORK/'takes'/code/key
         self.out=self.path/'out'
@@ -186,8 +186,11 @@ class Bake:
     def reviewed(self,i,f):
         import scenes
         return scenes.apply(self,i,f)
-    def finish(self):
+    def finish(self,render_only=None):
         key=self.key
+        if key=='wallpapers' and render_only is None:
+            from wallpaper_motion import publish_master
+            return publish_master(self, process, publish)
         self.effect=getattr(self,PROFILES[key][0])
         self.note=PROFILES[key][1]
         if key=='ai_compose':
@@ -221,13 +224,17 @@ class Bake:
             import scenes
             scenes.prepare(self)
         if hasattr(self,'prepare_'+key):getattr(self,'prepare_'+key)()
-        path=self.out/'graded.mp4'
+        path=render_only or self.out/'graded.mp4'
         taps=self.out/'graded.taps.json'
         save(taps,self.touches)
         n=len(read(PIPE/'review13/review/touches.json')['Android/'+key+'.mp4']['taps'])
         if key=='wallpapers':n=8  # two theme taps plus Choose from Gallery
         if n!=len(self.taps):raise ValueError(f'{len(self.taps)} touches instead of {n}')
         args=film.build_parser().parse_args(['finish','--in',str(self.render),'--out',str(path),'--region','top','--taps',str(taps),'--frames',str(self.n),'--preset','veryfast','--crf','12','--seam','force','--allow-seam','--dissolve-to-start',str(RECIPE[self.key].get('dissolve',0))])
+        if key=='wallpapers':
+            from wallpaper_motion import encode
+            encode(film,args,self)
+            return
         args.edit_frame=self
         film.cmd_finish(args)
         publish(self.code,'Android',key,path,self.note,expected=self.sourcehash)
@@ -244,7 +251,7 @@ PROFILES=dict(
  emoji_status=('reviewed','Clean timer surface. Native timer popup, emoji assets preloaded, R13 call status ink'),
  rich_formatting=('reviewed','Native localized article. R13 curved reveal measured from photo and table blocks'),
  todo=("reviewed","Localized native checklist title, typed items, thumbnail and service blur"),
- wallpapers=('reviewed','Two native wallpaper previews. Native gallery at f216, localized sheet, f281 photo, no dimming indicators'),
+ wallpapers=('reviewed','Two native wallpaper previews. Localized sheet and gallery, two native previews, action-aligned clock, no dimming indicators.'),
  ai_compose=("native","Review 9 sheet and glint, original localized button and text reflow"),
  away_message=("native","Review 9 status continuity, localized two-message exit and night emoji"),
  greeting_message=("native","Review 9 status continuity, localized two-message exit and cake emoji"),
@@ -255,7 +262,7 @@ PROFILES=dict(
  business_intro=('native','Review 9 native restaurant intro card transitions and theme continuity'),
  quick_replies=('native','Review 9 command sheet glass, status glyphs and reply transition'),
  business_bots=('native','Review 9 scrolling, chat header and search result'),
- business_links=('native','Review 9 transition, browser chrome and status layer'),
+ business_links=('native','Review 9 transition, browser chrome and status layer. Localized date glass with paired wallpaper tint.'),
  business_hours=('hours','Review 9 hours8 v4 spring, disclosure and address from the localized AVD profile'),
  business_location=('location','Review 9 location8 flight registered to the measured localized map pin'),
  folder_tags=('tags','Review 10 neutral tab header and spring on native localized glyphs'),

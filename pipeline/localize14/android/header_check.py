@@ -31,7 +31,7 @@ WINDOWS = {
     'todo': ((266, 540),),
     'translations': ((0, 191), (304, 515)),
     'voice_to_text': ((0, 655),),
-    'wallpapers': ((0, 94), (618, 848)),
+    'wallpapers': ((0, 139), (775, 1028)),
 }
 
 

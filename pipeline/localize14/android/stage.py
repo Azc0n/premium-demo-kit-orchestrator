@@ -36,6 +36,15 @@ RECIPE={**read(CUR/'recipes.json'),**read(PIPE/'review7/android/recipes.json'),*
 for name,row in V9.items():
     RECIPE[name].update(frames=row['frames'],and_frames=row['frames'],dissolve=row.get('dissolve',0))
 
+# The AVD always records the 14.5 s native script. Only the presentation
+# has the extra holds, matching the paired iOS delivery.
+sys.path.insert(0,str(PIPE/'localize14'))
+try:
+    from wall_clock import OUTPUT_FRAMES, RAW_FRAMES
+finally:
+    sys.path.pop(0)
+RECIPE['wallpapers'].update(and_frames=OUTPUT_FRAMES, frames=OUTPUT_FRAMES)
+
 def inputs(name):
     if name=='gifts':
         base=ROOT/'.local/review10/Android/gifts'
@@ -326,7 +335,8 @@ def stage(folder,code,name,scale=2):
                     start=3.80 if event.get('params',{}).get('js')=='promoStart()' else event['t']
                     event['t']=round(start+1.6,5)
         if name=='wallpapers':
-            # Keep native previews inside the original 870-frame clip.
+            if round(sc['duration']*60)!=RAW_FRAMES:
+                raise ValueError('Wallpaper capture clock does not match the script')
             # Returning to the initial theme restores the gallery action.
             sc['beats']=[b for b in sc['beats'] if b.get('name')!='selectTheme']
             if __package__:

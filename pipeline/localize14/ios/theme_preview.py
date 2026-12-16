@@ -101,7 +101,8 @@ class Preview:
         # Use the common green header and apply the palette difference.
         # The additional recording can have an earlier timestamp. Never
         # cross-fade two different sets of text or minute digits.
-        self.base = seq[192]
+        from gallery_frames import selector_timing
+        self.base = seq[selector_timing(seq)]
         # The glass may complete the last 1–2 px of its entrance while
         # the theme changes. Register the new foreground to the original
         # letter baselines instead of fading two baselines together.
@@ -150,42 +151,17 @@ class Preview:
 
         put(self.hold, menu(self.base, self.pink, 1., 0., self.poses, 0.), 674)
 
-    def render(self, i):
-        if i < 165:
-            return self.seq[i+self.shift].copy()
-        if i >= 222:
+    def render(self, tick, source):
+        from wallpaper_clock import CUES
+        if source < 165:
+            return self.seq[source+self.shift].copy()
+        pink, home = CUES[180], CUES[206]
+        if tick >= home+26:
             return self.hold.copy()
-        entrance = 1.-(max(0., (175-i)/11.))**2
-        active = ease((i-180)/14.)*ease((222-i)/16.)
-        phase = ease((i-179)/10.)*ease((216-i)/10.)
+        entrance = 1.-(max(0., (175-source)/11.))**2
+        active = ease((tick-pink)/26.)*ease((home+26-tick)/26.)
+        phase = ease((tick-pink)/18.)*ease((home+18-tick)/18.)
         f = cv.addWeighted(self.chat, 1.-active, self.changed, active, 0.)
         put(f, menu(self.base, self.pink, entrance, active, self.poses, phase),
-            674+round(self.remain*max(0., (175-i)/11.)**self.power))
+            674+round(self.remain*max(0., (175-source)/11.)**self.power))
         return f
-
-
-def register_taps(overlay):
-    # Maintain a single finger. On the two fast consecutive touches the
-    # long default approach would start over the previous, still moving
-    # controller. Sample the same approach and release at a shorter pace.
-    taps = (180, 206, 232, 266)
-    centers = {tap.frame: (tap.x_pt*(780/402), tap.y_pt*(780/402))
-               for tap in overlay.taps if tap.frame in taps}
-    source = overlay.states
-    updated = {}
-    for i, rings in source.items():
-        for state in rings:
-            if state[:2] in centers.values():
-                continue
-            updated.setdefault(i, []).append(state)
-    for t in taps:
-        before, after = (15, 10) if t != 266 else (23, 16)
-        x, y = centers[t]
-        for k in range(-before, after+1):
-            u = k*27/before if k < 0 else k*16/after
-            l, r = int(np.floor(u)), int(np.ceil(u))
-            def sample(step):
-                return next(s for s in source[t+step] if s[:2] == (x, y))
-            state = tuple(a+(b-a)*(u-l) for a, b in zip(sample(l), sample(r)))
-            updated.setdefault(t+k, []).append(state)
-    overlay.states = updated

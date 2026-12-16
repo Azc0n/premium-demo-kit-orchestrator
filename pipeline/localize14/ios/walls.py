@@ -122,12 +122,20 @@ def profile_edges(frame,reference):
 def gallery(stream,root):
     papers,indicators,rail=original()
     slide=script('review13/motion/gallery.py')
-    seq=list(stream)
-    dimmer(seq)
+    from wallpaper_clock import CUES, RAW_FRAMES, OUTPUT_FRAMES, READING, lead, preview
     sys.path.insert(0,str(R/'pipeline/localize14/polish'))
-    from wallfinish import Finish
-    tail=Finish(seq)
+    from wallfinish import check_reply
+    check_reply(root)
+    live=list(stream)
+    if len(live)!=RAW_FRAMES:
+        raise ValueError(('Unexpected wallpaper take length',len(live)))
+    # The native upload starts earlier in this recording. Restore the
+    # idle button samples here, keeping the original preview coordinates
+    # for the live dimmer, bottom glass, upload and wallpaper transitions.
+    seq=live[:537]+[live[537]]*READING+live[537:]
+    dimmer(seq)
     edit=Edit(seq,'wallpapers')
+    tail=Edit(live,'wallpapers')
     still=edit.still
     # Register the arrival and return of the purple sheet independently.
     # The localized context menu is wider in some languages and takes a
@@ -141,7 +149,7 @@ def gallery(stream,root):
     shift=max(-4,min(5,dismissal-155))
     print('wallpaper timeline',opening,closing,dismissal,flush=True)
     from gallery_frames import gallery_timing
-    held_index, preview_delay = gallery_timing(seq)
+    held_index, _ = gallery_timing(seq)
     sheet=still(held_index).copy()
     papers.color_choice(276,sheet)
     rail.align(edit,276,sheet)
@@ -149,60 +157,86 @@ def gallery(stream,root):
     from theme_preview import Preview
     themes=Preview(root,seq,shift)
     under=cv.resize(themes.hold,(1206,1809),interpolation=cv.INTER_CUBIC)
-    previous=None
     controls_cache=None
-    for i in range(870):
-        if i<=157:
-            # Advance into the real dismissal as the photograph sheet
-            # arrives. Keep all nearby native text on its raster baseline.
-            index=i if i<148 else i+shift
-            f=seq[index].copy()
-            if opening-2<=i<=min(103,opening+38):
-                profile_edges(f,seq[88])
-            if i<79 and i<=opening-2:
-                base=still(i).copy();papers.correct_bottom(i,base)
-                f[1074:]=down(base,1074)
-            if i>=60:f=status(edit,f,i)
-        elif i<232:
-            f=status(edit,themes.render(i),i)
-        elif i<252:
-            f=down(slide.lift_photos(under,sheet,i-74))
-        elif i<=266:
-            if i==252:held=down(sheet)
-            f=held.copy()
-        elif i<310:
-            if i<298+preview_delay:
-                j=i+12-preview_delay
-                frame=still(j).copy()
-                if j>=287:papers.correct_preview(j,frame)
-                indicators.harmonize(edit,j,frame)
-                previous=down(frame)
-            f=previous.copy()
-        else:
-            if 605<=i<=631 or 651<=i<=674 or 838<=i<=856:
-                frame=papers.polish(edit,i,still(i).copy())
-                indicators.harmonize(edit,i,frame)
+    photo_start, photo_tap = CUES[232], CUES[266]
+    for tick in range(OUTPUT_FRAMES):
+        if tick > CUES[674]:
+            # From the completed application all the way back to the
+            # initial chat, use consecutive real exposures. The incoming
+            # emoji and its particle trails never share a donor layer.
+            raw=tick-(CUES[677]-677)
+            sample=max(675,raw)
+            if 838<=raw<=856:
+                frame=papers.polish(tail,raw,tail.still(raw).copy())
+                indicators.harmonize(tail,raw,frame)
                 f=down(frame)
-            elif i<=604:
-                # Reconstruct only the original two frosted controls. The
-                # surrounding sky and flowers keep their recorded sharpness.
-                f=seq[i].copy()
-                # In the long stationary phases, compare every contributing
-                # input pixel before reusing the same native control raster.
-                stable=310<=i<349 or 362<=i<=600
-                if not stable or controls_cache is None or not np.array_equal(seq[i][727:],seq[i-1][727:]):
-                    frame=cv.resize(seq[i],(1206,1809),interpolation=cv.INTER_CUBIC)
-                    papers.correct_preview(i,frame)
-                    controls_cache=down(frame,733) if stable else None
-                    f[733:]=controls_cache if stable else down(frame,733)
-                else:f[733:]=controls_cache
-                if i>=603:f=status(edit,f,i)
             else:
-                f=seq[i].copy()
-                base=cv.resize(seq[i],(1206,1809),interpolation=cv.INTER_CUBIC);papers.correct_bottom(i,base)
+                f=live[raw].copy()
+                base=tail.still(raw).copy()
+                papers.correct_bottom(sample,base)
                 f[1074:]=down(base,1074)
-                if i<=852:f=status(edit,f,i)
-        yield tail(i,f)
+                if raw<=852:f=status(tail,f,sample)
+            yield f
+            continue
+
+        if tick < photo_start:
+            i=lead(tick)
+            if i<=157:
+                index=i if i<148 else i+shift
+                f=seq[index].copy()
+                if opening-2<=i<=min(103,opening+38):
+                    profile_edges(f,seq[88])
+                if i<79 and i<=opening-2:
+                    base=still(i).copy()
+                    papers.correct_bottom(i,base)
+                    f[1074:]=down(base,1074)
+                if i>=60:f=status(edit,f,i)
+            else:
+                f=status(edit,themes.render(tick,i),min(231,i))
+            yield f
+            continue
+
+        if tick<=photo_tap:
+            # The lift function takes continuous time. Sample all 35
+            # positions directly rather than duplicating a 21-frame slide.
+            progress=min(1., (tick-photo_start+1)/35.)
+            if progress<1.:
+                yield down(slide.lift_photos(under,sheet,157.+21.*progress))
+            else:
+                if tick==photo_start+34:held=down(sheet)
+                yield held.copy()
+            continue
+
+        i=preview(tick)
+        if i<310:
+            # Start on the very next live exposure after the held gallery
+            # and wait only once the photo has settled at full size.
+            j=min(309,held_index+(tick-photo_tap))
+            frame=still(j).copy()
+            if j>=287:papers.correct_preview(j,frame)
+            indicators.harmonize(edit,j,frame)
+            f=down(frame)
+        elif 605<=i<=631 or 651<=i<=674:
+            frame=papers.polish(edit,i,still(i).copy())
+            indicators.harmonize(edit,i,frame)
+            f=down(frame)
+        elif i<=604:
+            f=seq[i].copy()
+            stable=310<=i<349 or 362<=i<=600
+            if not stable or controls_cache is None or not np.array_equal(seq[i][727:],seq[i-1][727:]):
+                frame=cv.resize(seq[i],(1206,1809),interpolation=cv.INTER_CUBIC)
+                papers.correct_preview(i,frame)
+                controls_cache=down(frame,733) if stable else None
+                f[733:]=controls_cache if stable else down(frame,733)
+            else:f[733:]=controls_cache
+            if i>=603:f=status(edit,f,i)
+        else:
+            f=seq[i].copy()
+            base=still(i).copy()
+            papers.correct_bottom(i,base)
+            f[1074:]=down(base,1074)
+            f=status(edit,f,i)
+        yield f
 
 def controls(stream,name):
     papers,indicators,rail=original()

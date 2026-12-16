@@ -110,7 +110,7 @@ class Placeholder:
         # At rest the composer has a fixed baseline. Stickers moving
         # in front of it can conceal the word or just one of the marks.
         if (self.scene=='effects' and 655<=index<=1060) or (
-                self.scene=='wallpapers' and 580<=index<=850):
+                self.scene=='wallpapers' and 726<=index<=1030):
             y=831 if self.scene=='effects' else 1095
             if self.occluded(yplane,y):
                 self.last=(113,y)

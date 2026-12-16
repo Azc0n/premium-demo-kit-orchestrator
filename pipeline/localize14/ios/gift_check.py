@@ -1,4 +1,4 @@
-"""Measure clearance below My Gifts and inspect both profile status corners."""
+"""Check sheet arrival, attribute rolls, My Gifts spacing and profile corners."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -13,6 +13,23 @@ from transition_check import DIRS, frames, timeline, window
 
 
 def inspect(movie):
+    # Guard the disappearing action at the foot of the sheet throughout
+    # arrival, not just after the sheet stops. A dark edge spanning the
+    # centre of the screen cannot be part of either native action.
+    black = []
+    for _, frame in window(movie, 145, 251):
+        # Localized table text can cross this area during the lift.
+        # Measure uninterrupted runs, never the sum of unrelated glyphs.
+        dark = frame[-38:, 64:716].max(2) < 32
+        edges = np.diff(np.pad(dark.view('i1'), ((0, 0), (1, 1))), axis=1)
+        lengths = np.where(edges == -1)[1] - np.where(edges == 1)[1]
+        black.append(int(lengths.max(initial=0)))
+    # Narrow coloured details, such as real confetti, are expected.
+    # A band covering most of the value column is never intentional.
+    streak = []
+    for _, frame in window(movie, 282, 475):
+        table = frame[660:930, 262:714]
+        streak.append(int((np.ptp(table, axis=2) > 58).sum(1).max()))
     heights, gaps, tops = [], [], []
     for i, frame in window(movie, 557, 699):
         # The label and the tile grid move vertically together across
@@ -37,11 +54,12 @@ def inspect(movie):
     # Rounded tile tops change by up to 6 px with the moving selection.
     # The left capsule is 28 pt tall in the 402 pt reference viewport.
     passed = (min(heights) >= 51 and min(gaps) >= 26 and np.ptp(tops) <= 9
-              and max(whites) < 32)
+              and max(whites) < 32 and max(black) < 120 and max(streak) < 225)
     return dict(status='ok' if passed else 'inspect', tabSamples=len(heights),
                 minTabHeightPx=min(heights), minTabGapPx=min(gaps),
                 gridTravelPx=int(np.ptp(tops)), cornerSamples=len(whites),
-                maxWhitePixels=max(whites))
+                maxWhitePixels=max(whites), maxBlackFooterRun=max(black),
+                maxColourBandPx=max(streak), sheetFrames=len(black)+len(streak))
 
 
 def main():

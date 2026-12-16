@@ -123,9 +123,21 @@ def render(code,name):
             sched[k-1]=tuple(x*.43+y*.57 for x,y in zip(sched[k-2],sched[k]))
         return sched
     film.tap_schedule=smooth
-    film.cmd_finish(args)
+    try:
+        if name=='wallpapers':
+            from grade14 import Bake
+            # A single playback of the native stream supplies both the checked
+            # master and the export. Avoid baking touches into the source twice.
+            edit=Bake(code,name,capture=vid)
+            edit.finish(render_only=tmp)
+        else:
+            film.cmd_finish(args)
+    finally:
+        film.tap_schedule=old
     verify(tmp,n)
     meta={'lang':code,'name':name,'frames':n,'sha256':hashlib.sha256(tmp.read_bytes()).hexdigest(),'seconds':round(time.monotonic()-ts,2),'taps':read(taps)['taps']}
+    if name=='wallpapers':
+        meta.update(notes=edit.note,taps=edit.taps)
     save(out/'master.json',meta)
     tmp.replace(target)
     for ext in ('*.cut.mov','*.mkv'):

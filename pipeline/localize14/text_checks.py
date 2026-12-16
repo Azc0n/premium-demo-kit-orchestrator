@@ -13,9 +13,11 @@ import cv2 as cv
 import numpy as np
 
 from scene_spec import DIRS, frames
+from wall_clock import CLOCK
 
 WORK = Path(__file__).resolve().parents[2] / '.local/locale14'
 cv.setNumThreads(1)
+IOS_TAPS = CLOCK['iOS']
 
 
 def read_frames(file, start, end):
@@ -60,14 +62,14 @@ def gallery_reference(code, with_selector=False):
     source = raw / 'samples.json'
     if not source.exists():
         source = raw / 'slots.json'
-    from ios.gallery_frames import gallery_timing
+    from ios.gallery_frames import SELECTOR_FRAMES, gallery_timing, selector_timing
     mapping = json.loads(source.read_text())['mapping']
-    slots = [192, *range(271, 277)] if with_selector else list(range(271, 277))
+    slots = [*SELECTOR_FRAMES, *range(271, 277)] if with_selector else list(range(271, 277))
     plan = [mapping[t] for t in slots]
     exposures = dict(zip(slots, decode(raw / 'take.raw.mp4', plan, 'top')))
     index, _ = gallery_timing(exposures)
     result = exposures[index][..., ::-1], index
-    return (*result, exposures[192][..., ::-1]) if with_selector else result
+    return (*result, exposures[selector_timing(exposures)][..., ::-1]) if with_selector else result
 
 
 def edge_ellipsis(mask):
@@ -94,12 +96,13 @@ def selector(file, source):
     # message. The tint changes with the wallpaper but the lettering stays.
     native = blue(source[1046:1108, 63:717]) > 135
     coverage = []
-    anchors = {177: 390, 198: 565, 226: 390}
+    pink, green, photos = (IOS_TAPS[t] for t in (180, 206, 232))
+    anchors = {pink-15: 390, green-21: 565, photos-17: 390}
     readings = {}
     warmth = {}
     ellipsis = edge_ellipsis(native)
     valid = not ellipsis
-    for tick, image in read_frames(file, 175, 232):
+    for tick, image in read_frames(file, 194, photos):
         shown = blue(image[1060:1122, 63:717]) > 49
         coverage.append(retention(native, shown))
         _, g, r = image[320:400, 697:758].mean((0, 1))
@@ -117,11 +120,11 @@ def selector(file, source):
     # A single swapped frame can still look correct at every anchor.
     # Require gradual travel in both directions at the actual press times.
     steps = [sign * (warmth[t+1] - warmth[t])
-             for start, end, sign in ((180, 194, 1), (206, 222, -1))
+             for start, end, sign in ((pink, pink+26, 1), (green, green+26, -1))
              for t in range(start, end)]
     valid &= min(steps) >= -1.5 and max(steps) < 15
     worst = np.min(coverage, axis=0)
-    return dict(interval=[175, 231], stepRange=[round(min(steps), 2), round(max(steps), 2)], minimumCoverage=worst.round(4).tolist(),
+    return dict(interval=[194, photos-1], stepRange=[round(min(steps), 2), round(max(steps), 2)], minimumCoverage=worst.round(4).tolist(),
                 themes=readings, nativeEllipsis=ellipsis, status='ok' if valid and len(readings)==3
                 and min(worst) >= .94 else 'inspect')
 
@@ -133,12 +136,19 @@ def gallery(file, native, native_frame=276):
     x0, x1 = span(ref)
     scores = []
     footer_error = []
-    for tick, image in read_frames(file, 245, 267):
-        shift = {171: 75, 172: 54, 173: 41, 174: 32, 175: 28, 176: 26}.get(tick-74, 25)
+    start, tap = IOS_TAPS[232], IOS_TAPS[266]
+    settled = start + 34
+    first_visible = start + 23
+    for tick, image in read_frames(file, first_visible, tap+1):
+        # The native gallery is 1,206 px wide. Its baseline sits 39 px
+        # above the delivered one. Follow the lip during the entire lift.
+        u = min(1., (tick-start+1)/35.)
+        offset = round(1595 * (1.-u)**3.7 * (1.+2.7*u))
+        shift = round((39 + offset)*130/201)
         ink = blue(image[1050 + shift:1110 + shift, 65:715]) > 56
         # The bottom of the button enters the viewport on the first tick.
         scores.append(retention(ref[:len(ink)], ink))
-        if tick >= 252:
+        if tick >= settled:
             # A held preview lip can leave the lettering complete but
             # obscure the centre thumbnail below the capsule for a second.
             expected = native[1134:1141, 342:479]
@@ -147,10 +157,52 @@ def gallery(file, native, native_frame=276):
     worst = np.min(scores, axis=0)
     footer = max(footer_error)
     ellipsis = edge_ellipsis(ref)
-    return dict(nativeEllipsis=ellipsis, interval=[245, 266], nativeFrame=native_frame, inkBounds=[x0 + 65, x1 + 65],
+    return dict(nativeEllipsis=ellipsis, interval=[first_visible, tap], nativeFrame=native_frame, inkBounds=[x0 + 65, x1 + 65],
                 minimumCoverage=worst.round(4).tolist(), maxFooterError=round(footer, 2),
-                worstFooterFrame=252 + footer_error.index(footer),
+                worstFooterFrame=settled + footer_error.index(footer),
                 status='ok' if not ellipsis and min(worst) >= .94 and footer < 45 else 'inspect')
+
+
+def wallpaper_items(tile, image, platform):
+    # Find the chosen gallery photograph inside its circular confirmation.
+    # At these two client scales the central 92 px exclude rounded corners
+    # and the tap ring. No English captions or fixed card heights are needed.
+    size = 236 if platform == 'iOS' else 152
+    center = size//2
+    photo = cv.resize(tile, (size, size), interpolation=cv.INTER_AREA)
+    tower = photo[center-46:center+46, center-46:center+46, 1]
+    match = cv.matchTemplate(image[180:1040, 340:440, 1], tower, cv.TM_CCOEFF_NORMED)
+    _, confidence, _, (_, top) = cv.minMaxLoc(match)
+
+    # The sticker has a fuchsia L on the right. The incoming red heart
+    # is on the left. Look for a dense region so sparks don't count.
+    def position(mask, minimum):
+        counts = np.convolve(mask[180:1020].sum(axis=1), np.ones(42), mode='valid')
+        return int(counts.argmax())+201 if counts.max() >= minimum else None
+
+    b, g, r = image.transpose(2, 0, 1)
+    heart = position(((r > 184) & (g < 90) & (b < 95))[:, 12:255], 1600)
+    sticker = position(((r > 179) & (b > 180) & (g < 113))[:, 425:], 350)
+    return dict(photoScore=round(confidence, 3), photoY=top+226, lolY=sticker, heartY=heart)
+
+
+def wallpaper_order(file, platform):
+    gallery_frame = next(read_frames(file, 385, 386))[1]
+    y = 531 if platform == 'iOS' else 543
+    tile = gallery_frame[y:y+258, 261:519].copy()
+    # Both clients pause after the wallpaper change, before the reply.
+    # The reply then pushes both the confirmation and the sticker up.
+    samples = {tick:wallpaper_items(tile, image, platform)
+               for tick, image in read_frames(file, 843, 906) if tick in (843, 899, 902, 905)}
+    first = samples[843]
+    def in_order(row):
+        return (row['photoScore'] > .76 and row['lolY'] is not None and row['heartY'] is not None
+                and row['lolY']+80 < row['photoY'] < row['heartY']-140
+                and first['photoY']-row['photoY'] > 180)
+    valid = (first['photoScore'] > .76 and first['heartY'] is None and first['lolY'] is not None
+             and first['lolY']+80 < first['photoY']
+             and sum(in_order(samples[i]) for i in (899, 902, 905)) >= 2)
+    return dict(samples=samples, status='ok' if valid else 'inspect')
 
 
 def right_edge(view):
@@ -186,6 +238,10 @@ def channel(file, master, ios):
         # empty hold the entire region must be free of foreign ink.
         radius = max(146, int(target[-1]) - 285 + 8)
         stray = 0
+        # The native first line crosses the continuation under the toolbar.
+        # Check the letters independently of the moving movie above them.
+        caption = next(read_frames(master, 0, 1))[1][961:1001, 36:650, 1].copy()
+        scores, shifts, returning = [], [], []
     offsets, coverage = [], []
     count = frames('no_ads', 'iOS' if ios else 'Android')
     for tick, image in read_frames(file, 0 if ios else 105, count if ios else 124):
@@ -194,6 +250,15 @@ def channel(file, master, ios):
             coverage.append(retention(label, seen))
             left, right = (0, seen.shape[1]) if 105 <= tick <= 224 else (285-radius, 285+radius)
             stray = max(stray, int(seen[:, max(0, left):lo].sum() + seen[:, hi:right].sum()))
+            if tick < 37 or tick >= count-12:
+                match = cv.matchTemplate(image[951:1030, 36:650, 1], caption,
+                                         cv.TM_CCOEFF_NORMED)
+                scores.append(float(match.max()))
+                dy = int(match.argmax()) - 10
+                if tick >= count-12:
+                    returning.append(dy)
+                if tick < 37 or tick >= count-6:
+                    shifts.append(abs(dy))
         if 105 <= tick <= 123:
             # Below the close controls, a short rectangular matte can
             # remove the right side while the upper edge still looks fine.
@@ -204,7 +269,10 @@ def channel(file, master, ios):
     if ios:
         stats.update(muteInterval=[0, count - 1], minimumCoverage=worst.round(4).tolist(),
                      maxStrayPixels=stray)
-        if stray > 8:
+        stats.update(captionMinScore=round(min(scores), 4),
+                     captionDrift=max(shifts), captionReturn=returning)
+        if (stray > 8 or min(scores) < .94 or max(shifts) > 1
+                or any(a < b for a, b in zip(returning, returning[1:]))):
             stats['status'] = 'inspect'
     return stats
 
@@ -227,7 +295,8 @@ def main():
                 native, tick, sheet = gallery_reference(code, with_selector=True)
                 row = gallery(file, native, tick)
                 row['selector'] = selector(file, sheet)
-                if row['selector']['status'] != 'ok':
+                row['order'] = wallpaper_order(file, platform)
+                if row['selector']['status'] != 'ok' or row['order']['status'] != 'ok':
                     row['status'] = 'inspect'
             else:
                 master = WORK / platform.lower() / 'masters' / code / file.name

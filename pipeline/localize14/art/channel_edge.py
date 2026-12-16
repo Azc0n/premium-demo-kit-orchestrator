@@ -13,7 +13,7 @@ def ease(x):
     return x * x * (3. - 2. * x)
 
 
-def continuation(images, path, i, wall, anchor=None):
+def continuation(images, path, i, wall, anchor=None, *, caption=False):
     # The exposed list ends just before the baked-in toolbar. Near the
     # sponsored hold, only the ad remains and there is no following item.
     top = 952
@@ -32,18 +32,28 @@ def continuation(images, path, i, wall, anchor=None):
     future = images[j]
     # Match the shared, visible rows. Two anti-aliased scroll steps can
     # differ by a fraction of a pixel even when both timestamps are exact.
-    lo = max(0, 721 - shift - 18)
-    hi = min(998, 953 - shift + 18)
-    roi = np.s_[:, 30:610:3, 1]
-    scores = cv.matchTemplate(future[lo:hi][roi], images[ref][721:953][roi],
-                              cv.TM_CCOEFF_NORMED)
-    peak = int(scores.argmax())
-    measured = 721 - lo - peak
-    if float(scores.max()) > .65 and abs(measured - shift) < 12:
-        shift = measured
+    if caption:
+        # The iOS movie ends just above this join. Its independent clock
+        # gives a convincing but false match, splicing two baselines into
+        # the first line. Register only the exposed ink of the caption.
+        shift -= int(path[i] - path[ref])
+        line = shot[top:995, 32:634, 1]
+        band = future[top-shift-8:995-shift+8, 32:634, 1]
+        scores = cv.matchTemplate(band, line, cv.TM_CCOEFF_NORMED)
+        correction = 8 - int(scores.argmax())
+        if float(scores.max()) > .90 and abs(correction) < 8:
+            shift += correction
     else:
-        shift = max(0, shift)
-    shift -= int(path[i] - path[ref])
+        lo = max(0, 721 - shift - 18)
+        hi = min(998, 953 - shift + 18)
+        roi = np.s_[:, 30:610:3, 1]
+        scores = cv.matchTemplate(future[lo:hi][roi], images[ref][721:953][roi],
+                                  cv.TM_CCOEFF_NORMED)
+        peak = int(scores.argmax())
+        measured = 721 - lo - peak
+        if float(scores.max()) > .65 and abs(measured - shift) < 12:
+            shift = measured
+        shift -= int(path[i] - path[ref])
     # A fixed seam can cross a moving glyph. Put the join where both
     # observations agree, retaining one uninterrupted copy of each line.
     height = min(1170, 1013 + shift) - top
@@ -228,7 +238,7 @@ def through_glass(frames, effect):
                 break
             shot[:top-2] = effect.wall[:top-2]
     home = shots[0].copy()
-    home[952:] = continuation(sweep, path, start, effect.wall)
+    home[952:] = continuation(sweep, path, start, effect.wall, caption=effect.ios)
     clock = None if effect.ios else VideoClock(home)
     change = cv.absdiff(home, effect.wall).max(2)
     mask = cv.dilate(np.uint8(change > 27), np.ones((5, 5), 'u1'))
@@ -244,8 +254,10 @@ def through_glass(frames, effect):
     for tick, shot in enumerate(shots):
         out = shot.copy()
         if tick < 114:
-            anchor = start if effect.ios and path[start+tick] - path[start] < 58 else None
-            out[952:] = continuation(sweep, path, start+tick, effect.wall, anchor)
+            travel = path[start+tick] - path[start]
+            anchor = start if effect.ios and travel < 58 else None
+            out[952:] = continuation(sweep, path, start+tick, effect.wall, anchor,
+                                     caption=effect.ios and travel < 145)
             incoming(out, tick, int(arrival[tick]), effect)
             if tick >= 96:
                 effect.ring.apply(tick, out)
@@ -273,4 +285,4 @@ def through_glass(frames, effect):
             clock.frost(out)
         yield toolbar.compose(out, out[952:])
     effect.data['pollStart'] = first_row(home)-1
-    effect.data['underGlass'] = 'registered-list-5' if effect.ios else 'registered-list-5-clock'
+    effect.data['underGlass'] = 'registered-list-6' if effect.ios else 'registered-list-5-clock'

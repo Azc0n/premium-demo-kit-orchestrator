@@ -54,10 +54,14 @@ def ready(code,p,name):
     dest=WORK/'english'/PLATFORMS[p]/src.name if code=='en' else WORK/'graded'/p/code/src.name
     if not src.is_file() or not dest.is_file() or not dest.with_suffix('.json').is_file():return False
     data=read(dest.with_suffix('.json'))
-    from scene_spec import recipe,CHANNEL_REGISTRATION,valid_flights,current_effects
+    from scene_spec import recipe,CHANNEL_REGISTRATION,valid_flights,current_effects,current_link_date
     if name=='effects' and not current_effects(data,PLATFORMS[p]):return False
+    if name=='business_links' and not current_link_date(data,PLATFORMS[p]):return False
     if name=='wallpapers' and 'Two native wallpaper previews.' not in str(data.get('notes')):return False
     if name=='animated_emoji' and p=='android' and not valid_flights(data, WORK/'android/takes'/code/name/'assets'):return False
+    if name=='animated_emoji' and p=='ios':
+        from art.ios_keyboard import current_keyboard
+        if not current_keyboard(data):return False
     if name=='saved_tags' and p=='android' and 'TGS checkmark synchronized' not in str(data.get('notes')):return False
     if name in ('no_ads','voice_to_text'):
         field, revision = ('underGlass',CHANNEL_REGISTRATION[PLATFORMS[p]]) if name=='no_ads' else ('reaction','thumb-mask-v1')

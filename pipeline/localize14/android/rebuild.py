@@ -89,6 +89,13 @@ def record(port,code,key,scale,retry,force):
         done=folder/'out/done.json'
         if force:archive(folder,target)
         if target.exists() and done.is_file():
+            if name=='wallpapers':
+                # The Pixel timeline is still 870 ticks. An old take is
+                # reusable even when its previous master has that length.
+                from wallpaper_motion import current
+                info=folder/'out/master.json'
+                if not current(json.loads(info.read_bytes()) if info.is_file() else {}):
+                    subprocess.run([sys.executable,HERE/'process.py',lang,name],check=True)
             process.verify(target,process.RECIPE[name]['and_frames'])
             return target
         for attempt in range(retry+1):

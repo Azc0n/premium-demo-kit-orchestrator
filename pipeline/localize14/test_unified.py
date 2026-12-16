@@ -4,7 +4,7 @@ import numpy as np
 import cv2 as cv
 from unittest.mock import patch
 import subprocess
-from scene_spec import DIRS,SCENE,frames,recipe
+from scene_spec import DIRS,SCENE,TOTAL_FRAMES,frames,recipe
 import rebuild,provenance
 import search_inset as search
 
@@ -12,9 +12,17 @@ class UnifiedSource(unittest.TestCase):
     def test_full_plan(self):
         jobs=list(rebuild.plan(rebuild.PLATFORMS,list(DIRS),SCENE))
         self.assertEqual(len(set(jobs)),1280)
-        self.assertEqual(sum(frames(n,rebuild.PLATFORMS[p]) for _,p,n in jobs),777480)
+        self.assertEqual(sum(frames(n,rebuild.PLATFORMS[p]) for _,p,n in jobs),TOTAL_FRAMES)
         self.assertEqual(list(rebuild.plan(['ios'],['de'],['no_ads'])),
                          [('en','ios','no_ads'),('de','ios','no_ads')])
+
+    def test_wallpaper_clocks(self):
+        from wall_clock import at, RAW_FRAMES, OUTPUT_FRAMES
+        for platform, taps in [('iOS', (180,206,232,266)), ('Android', (140,178,216,281))]:
+            self.assertEqual([at(platform,tick) for tick in taps], [225,285,345,405])
+            self.assertEqual(at(platform,RAW_FRAMES),OUTPUT_FRAMES)
+            self.assertEqual(frames('wallpapers',platform),OUTPUT_FRAMES)
+            self.assertEqual(at(platform,RAW_FRAMES-1),OUTPUT_FRAMES-1)
 
     def test_search_from_both_edges(self):
         self.assertEqual((search.CX,search.CY),(687,1077))

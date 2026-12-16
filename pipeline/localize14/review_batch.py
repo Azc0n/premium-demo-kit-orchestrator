@@ -12,6 +12,7 @@ import audit
 import panel_motion as panels
 import scene_checks
 import railcheck
+from scene_spec import TOTAL_FRAMES, frames as planned_frames
 import numpy as np
 from PIL import Image
 import os,time,json
@@ -36,7 +37,7 @@ def validate(job,clip,force,registry):
     assert tag==record['sha256']==r.digest(dest), 'file digest'
     assert clip['recipe']==r.recipe(n,p), 'scene definition'
     assert clip['reference']==ref['sha256'], 'stale reference'
-    assert record['frames']==clip['frames']==ref['frames'], 'frame count'
+    assert record['frames']==clip['frames']==ref['frames']==planned_frames(n,p), 'frame count'
     assert clip['size']==[780,1170] and clip['fps']==60, 'format'
     assert record['mask']==clip['bezel'] and r.digest(r.mask(p,n))==record['alpha'], 'mask'
     assert clip['loop'] and record['loop'] and record['blackPeak']<=38, 'corners or seam'
@@ -161,7 +162,7 @@ def review(strict,force,pool):
     print('Reviewed',len(rows),'frames',total,'errors',len(errors),'flagged',len(flags),flush=True)
     if strict:
         if force:assert summary['railsChecked']==summary['boundaryScans']==1280, 'missing edge or indicator scans'
-        assert not errors and len(rows)==1280 and total==777480
+        assert not errors and len(rows)==1280 and total==TOTAL_FRAMES
         assert all(counts.get(code)==64 for code in r.DIRS)
         assert r.read(r.PACK/'clips.json')['clips']==items,'delivery changed during verification'
         assert not [k for k,v in flags.items() if not v['reviewed']], 'inspect flagged motions'

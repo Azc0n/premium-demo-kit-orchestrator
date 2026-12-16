@@ -1,17 +1,20 @@
 """Audit time sampling in active motion ranges rather than in intentional holds."""
 from pathlib import Path
+import sys
 import json
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from wall_clock import at
 BASE=Path(__file__).resolve().parents[3]/'.local/locale14'
 WORK=BASE/'polish'
 WINDOWS={
- 'wallpapers':[(56,80),(157,178),(238,258),(598,626),(654,681),(687,829),(839,857)],
+ 'wallpapers':[(56,80),(157,178),(180,194),(206,222),(238,258),(598,626),(654,674),(677,705),(705,829),(839,857)],
  'faster_download':[(50,242),(260,281),(308,475),(480,498)],
  'peer_colors':[(28,54),(60,182),(204,243),(240,376),(378,414)],
  'effects':[(63,107),(274,357),(386,412),(415,565),(582,625)],
  'pm_noforwards':[(175,207),(305,346),(609,649)]}
 DROID={
- 'wallpapers':[(96,123),(218,235),(603,625),(667,708),(708,810),(833,861)],
+ 'wallpapers':[(96,123),(140,154),(178,192),(218,235),(603,625),(667,681),(691,708),(708,810),(833,861)],
  'faster_download':[(44,243),(261,288),(307,475),(478,499)]}
 def spans(mask,start):
     runs=np.flatnonzero(np.diff(np.r_[False,mask,False])).reshape((-1,2))
@@ -52,6 +55,12 @@ def run():
                         z['repeats']=int(np.sum(a))
                         z['holds']=spans(a,start)[:3]
                     if d is not None:
+                        # Raw selections remain on the native clock. Only
+                        # the delivery motion windows follow the new cut.
+                        if scene == 'wallpapers':
+                            start,stop=at(platform,start),at(platform,stop)
+                            reg=slice(start-1,stop)
+                            z['delivery_range']=[start,stop]
                         q=d[reg]
                         if not len(q):continue
                         z['weak']=int(np.sum(q<.03))

@@ -97,11 +97,43 @@ def keyboard(file):
     # space key or overlay the first row of the emerging emoji sheet.
     hits = []
     for tick, f in read_frames(file, 0, 123):
+        if tick == 0:
+            first = f
         dark = f[1108:1166, 278:502].max(2) < 120
         if (dark.sum(1) >= 212).sum() >= 4:
             hits.append(tick)
-    return dict(frames=[0, 122], indicatorFrames=hits,
-                status='inspect' if hits else 'ok')
+
+    # On the return, follow the paperclip to locate the narrow wallpaper
+    # gap below the input. Colourful or dark glyphs there mean the old
+    # picker stayed at its initial height while the input descended.
+    dock = 570 + int(np.diff(first[570:594, 230:565].mean((1, 2))).argmax())
+    edges, gaps, positions, scores, drift = [], [], [], [], []
+    for tick, f in read_frames(file, 405, 445):
+        clip = cv.matchTemplate(f[402:577, 24:76, 1], first[495:565, 24:76, 1],
+                                cv.TM_CCOEFF_NORMED)
+        scores.append(float(clip.max()))
+        edge = dock + 402 + int(clip.argmax()) - 495
+        edges.append(edge)
+        gap = f[edge-10:edge-2, 30:750]
+        gaps.append(int(((np.ptp(gap, 2) > 87) | (gap.min(2) < 115)).sum()))
+        if tick >= 420:
+            # Register the moving key labels against this locale's own
+            # resting deck, then check the glass *between* the keys too.
+            deck = cv.matchTemplate(f[629:, 230:565, 1], first[647:712, 230:565, 1],
+                                    cv.TM_CCOEFF_NORMED)
+            scores.append(float(deck.max()))
+            y = 629 + int(deck.argmax())
+            positions.append(y)
+            crop = f[y:y+224, 90:680]
+            drift.append(float(cv.absdiff(first[647:647+len(crop), 90:680], crop).mean()))
+    ok = (not hits and max(gaps) < 18 and min(scores) > .90 and max(drift) < 2.5
+          and min(np.diff(edges)) >= -1 and max(np.diff(edges)) <= 15
+          and 52 <= edges[-1]-edges[0] <= 69 and abs(edges[-1]-dock) <= 1
+          and max(np.diff(positions)) <= 1 and abs(positions[-1]-647) <= 1)
+    return dict(frames=[0, 122], indicatorFrames=hits, closing=[405, 444],
+                inputTravel=edges[-1]-edges[0], gapInk=max(gaps),
+                keyDrift=round(max(drift), 3), leastMatch=round(min(scores), 4),
+                status='ok' if ok else 'inspect')
 
 
 def upload_controls(images):

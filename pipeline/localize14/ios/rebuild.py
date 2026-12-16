@@ -104,14 +104,15 @@ def device_id(device):
 def install_verified(udid,bundle):
     # Reproducible Bazel archives have fixed timestamps. CoreSimulator
     # sometimes reuses the installed framework if the new binary also
-    # has the same byte length. Verify the actual loaded UI executable.
-    relative=Path('Frameworks/TelegramUIFramework.framework/TelegramUIFramework')
-    source=Path(bundle)/relative
-    expected=hashlib.sha256(source.read_bytes()).hexdigest()
+    # has the same byte length. Both UI and Core determine event order.
+    def fingerprints(app):
+        return {name:hashlib.sha256((app/'Frameworks'/(name+'.framework')/name).read_bytes()).hexdigest()
+                for name in ('TelegramUIFramework','TelegramCoreFramework')}
+    expected=fingerprints(Path(bundle))
     def install(path):
         sim('install',udid,path)
         app=Path(sim('get_app_container',udid,BUNDLE,'app'))
-        return hashlib.sha256((app/relative).read_bytes()).hexdigest()==expected
+        return fingerprints(app)==expected
     if not install(bundle):
         # Give the staged files fresh modification times. Never modify
         # an app bundle provided by the caller or erase simulator data.
@@ -119,8 +120,8 @@ def install_verified(udid,bundle):
             copy=Path(temp)/'Telegram.app'
             shutil.copytree(bundle,copy,symlinks=True,copy_function=shutil.copy)
             if not install(copy):
-                raise RuntimeError('Installed TelegramUIFramework differs from '+str(source))
-    print('Verified TelegramUIFramework',udid,expected,flush=True)
+                raise RuntimeError('Installed UI or Core framework differs from '+str(bundle))
+    print('Verified TelegramUIFramework and TelegramCoreFramework',udid,expected,flush=True)
 
 def device(args):
     path=I/'dev'/str(args.device)

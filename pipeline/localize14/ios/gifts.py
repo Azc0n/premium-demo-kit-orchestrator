@@ -80,7 +80,12 @@ def reels(frame,n):
         above=sm((offset+36.-18.6*settled)/(8.-7.*settled))
         below=sm((36.-14.*settled-offset)/(8.-5.*settled))
         band=above*below
-        paper=np.median(frame[y-36:y+36,698:731],axis=1).astype('f')[:,None,:]
+        # A single confetti disc can occupy most of a short scanline.
+        # Estimate the sheet material in two dimensions, excluding the
+        # separator, instead of extending a coloured sample across the row.
+        paper=np.median(frame[y-28:y+28,651:734],axis=(0,1)).astype('f')
+        if paper.min()<234 or np.ptp(paper)>8:
+            paper=np.median(frame[y-27:y+27,x0:734],axis=(0,1)).astype('f')
         patch[:]=np.rint(paper+(blur-paper)*band[:,None,None]).astype('u1')
 
 def result_top(n):
@@ -127,37 +132,52 @@ def native(stream,root):
         yield f
     # Capture the nominal sheet and incoming media, not the transient
     # white gap present during the first native layout transaction.
-    section=[next(incoming) for _ in range(156-125)]
-    lip=firstrow(section[-1])
-    # Follow the measured sheet's top tangent through the last short
-    # settle. Real labels and the supplied moving model share this offset.
-    motion=(1170,1170,1170,1170,1112,1052,998,934,842,736,632,530,442,365,317,277,247,226,
-            210,188,177,169,157,148,142,137,134,132,130,129,128,127,126,125,124,123,
-            122,121,120,119,117,115,114,112,110,108,106,105,104,103,102,101)
-    target=101
-    for n,frame in enumerate(section):
-        h=motion[min(n,len(motion)-1)]
-        y=h+(target-101)*sm((n-8.)/14.)
-        u=sm((n-2.)/20.)
-        backing=cv.convertScaleAbs(grid,alpha=1.-.38*u)
-        visible=frame[:1170]
-        # Recover true foreground content when it is already laid out.
-        head=firstrow(frame)
-        body=section[-1][lip:]
-        if n>=21 and abs(head-lip)<78 and len(frame)-head>=1170-round(y):body=frame[head:]
-        if n>=23:backing[:100]=visible[:100]
-        yield clip(backing,body,y)
-    block=[next(incoming) for _ in range(265-156)]
+    # Only the first 1599 rows of the tall device are actually exposed.
+    # During the lift the rest of the button is still offscreen. Bring in
+    # the whole native sheet from its first fully laid-out presentation.
+    section=[next(incoming) for _ in range(125,183)]
+    arrival=section[176-125]
+    lip=firstrow(arrival)
+    if not 450<=lip<=534:
+        raise ValueError(('Received gift layout',lip))
+    body=arrival[lip:lip+1069].copy()
+    # Keep the action and the glass close button at consistent insets.
+    # Extra lines in the description consume the space that the optional
+    # profile-visibility link would otherwise occupy.
+    panel=body[810:885,60:720].mean(2)
+    rules=np.flatnonzero((panel<238).mean(1)>.8)
+    if not len(rules):
+        raise ValueError('Missing end of the received gift table')
+    stop=810+int(rules[-1])+3
+    body[892:]=arrival[1422:1599]
+    body[stop:912]=np.median(arrival[1420:1430,20:90],axis=(0,1))
+    # A continuous ease into the final resting pose. Leave taps and the
+    # moving hat on their native clocks throughout the approach.
+    for n,frame in enumerate(section,125):
+        t=float(np.clip((n-128.)/34.,0.,1.))
+        p=1.-(1.-t)**3.2*(1.+3.2*t)
+        top=101+1069*(1.-p)
+        backing=cv.convertScaleAbs(grid,alpha=1.-.38*sm((n-127.)/22.))
+        if n>=152:
+            backing[:100]=frame[:100]
+        view=body.copy()
+        if n>=148:
+            band=np.median(frame[410:785,80:700:4],axis=(1,2))
+            head=411+int(np.argmax(np.diff(band)))
+            if lip-4<=head<728:
+                view[:312]=frame[head:head+312]
+        yield clip(backing,view,top)
+    block=[next(incoming) for _ in range(183,265)]
     # Set the translated confirmation page once. The controls remain fixed
     # while the actual model in the upper half keeps rotating.
-    corrected=block[206-156].copy()
+    corrected=block[206-183].copy()
     strings(corrected,typeset)
-    settled=block[259-156].copy()
+    settled=block[259-183].copy()
     dy=table_offset(settled)
     register_table(settled,259,dy)
     reels(settled,259)
     result,_=result_sheet(settled,259)
-    for n,frame in enumerate(block,156):
+    for n,frame in enumerate(block,183):
         if 186<=n<=197:
             phase=sm((n-185.)/10.)
             src=corrected[1032:1413]
@@ -188,19 +208,26 @@ def native(stream,root):
                 sheet[990-top:1038-top]=result[889:937]
             yield clip(frame[:1170].copy(),sheet,top)
             continue
-        if lip<530 and n<=196:
-            # Longer gift descriptions raise the real lip. It moves again
-            # during the handoff to the blue page, when searching for white
-            # would lose the close button. Follow the horizontal edge.
-            band=np.median(frame[440:610,70:710:3],axis=(1,2))
-            head=441+int(np.argmax(np.diff(band)))
-        elif n<=183:head=max(530,firstrow(frame))
-        elif n<=190:head=max(530,round(lip+(563-lip)*sm((n-183.)/7.)))
-        else:head=563
-        backing=frame[:1170].copy()
-        base_y=motion[n-125] if n<125+len(motion) else max(101,head-429)
-        sheet=frame[head:]
-        yield clip(backing,sheet,base_y)
+        if n<=195:
+            # Keep the two stable stages, including the white view behind
+            # the advancing header. Fade the old labels before the new
+            # rows appear. Do not expose an intermediate duplicate title.
+            t=sm((n-182.)/12.)
+            top=round(101+33*t)
+            head=411+int(np.argmax(np.diff(np.median(frame[410:685,80:700:4],axis=(1,2)))))
+            view=body[:1170-top].copy()
+            head=int(np.clip(head,lip,567))
+            # Keep the full colour bleed through the bottom of the header.
+            # Its native boundary lies 456–457 px from the moving lip.
+            cut=458
+            view[:cut]=frame[head:head+cut]
+            view[cut:]=cv.addWeighted(view[cut:],1.-sm((n-182.)/6.),
+                                    corrected[429+top+cut:1599],sm((n-188.)/7.),
+                                    251.*(sm((n-182.)/6.)-sm((n-188.)/7.)))
+            view[1020-top:]=frame[1449:1599]
+            yield clip(frame[:1170].copy(),view,top)
+        else:
+            yield clip(frame[:1170].copy(),frame[563:1599],134)
     for n in range(265,475):
         frame=next(incoming)
         register_table(frame,n,dy)
@@ -272,7 +299,7 @@ def apply(stream,root):
                 q=float(sm((i-251.)/5.))
                 head=round(563.-82.*sm((i-252.)/6.))
                 source_y=max(head,530)
-                top=max(101,head-429)
+                top=round(101+33*sm((i-182.)/12.))
                 stop=min(445,top+round(310.-32.*q))
                 if i>=249:
                     source_y=result_lip(tile,i)

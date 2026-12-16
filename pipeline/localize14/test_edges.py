@@ -95,7 +95,7 @@ class EdgeTests(unittest.TestCase):
         clips = {k: {'sha256': v['sha256']} for group in files.values() for k, v in group.items()}
         with patch('verification.read', side_effect=lambda p: files[p.name]):
             self.assertEqual(check_controls(Path('.'), clips, ['fa']),
-                             {'infinite_reactions': 1, 'business_bots': 1, 'quick_replies': 1, 'todo': 1})
+                             {'infinite_reactions': 1, 'business_bots': 1, 'quick_replies': 1, 'todo': 1, 'business_links': 1})
             with self.assertRaisesRegex(ValueError, 'Missing or unexpected'):
                 check_controls(Path('.'), clips, ['fa', 'en'])
             clips['fa/Android/business_bots']['sha256'] = 'old'

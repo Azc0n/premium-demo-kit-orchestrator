@@ -4,7 +4,7 @@ A file enters the viewing set after both the delivery receipt and the actual
 motion fingerprint match. No copies of a different locale can fill in for a take.
 """
 from deliver import *
-from scene_spec import CHANNEL_REGISTRATION,valid_flights,current_effects
+from scene_spec import CHANNEL_REGISTRATION,valid_flights,current_effects,current_link_date
 import continuity
 import provenance
 from names import names
@@ -71,6 +71,8 @@ def check(job,rec,base):
     meta=read(src.with_suffix('.json'))
     if meta.get('review')!=13 or meta['output']!=rec['input'] or meta['source']!=digest(master(*job)):
         return 'provenance'
+    if name=='business_links' and not current_link_date(meta,platform):
+        return 'waiting for localized service date'
     if name=='wallpapers' and 'Two native wallpaper previews.' not in str(meta['notes']):
         return 'waiting for two native wallpaper previews'
     if platform=='iOS' and name=='wallpapers' and 'closing card' not in str(meta['notes']):
@@ -99,6 +101,9 @@ def check(job,rec,base):
     if name=='animated_emoji' and platform=='Android':
         if not valid_flights(meta, WORK/'android/takes'/lang/name/'assets'):
             return 'picker registration'
+    if name=='animated_emoji' and platform=='iOS':
+        from art.ios_keyboard import current_keyboard
+        if not current_keyboard(meta):return 'keyboard registration'
     if name in ('voice_to_text','no_ads'):
         registration=meta['notes'].get('registration',{}) if isinstance(meta['notes'],dict) else {}
         if name=='voice_to_text' and (not registration.get('finger')

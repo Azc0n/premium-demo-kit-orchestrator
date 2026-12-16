@@ -181,11 +181,49 @@ def rocket(e,i,raw):
     area[:]=np.uint8(.5+layer*alpha+area*(1-alpha))
     return out
 
+def _link_date(f,i):
+    """Rebuild the date glass from its moving native silhouette, including counters."""
+    # Its vertical travel depends on each message's localized line count.
+    # On exit the entire chat translates, including the pattern under it.
+    x0,x1=(0,780) if i>=496 else (268,512)
+    strip=f[585:1004,x0:x1]
+    r,g,b=strip.astype('i2').transpose(2,0,1)
+    plate=((g>52)&(g<138)&(r>54)&(r<172)&(b>56)&(b<168)&(abs(b-r)<50))
+    _,labels,boxes,_=cv.connectedComponentsWithStats(plate.astype('u1'))
+    for label,(x,y,w,h,area) in enumerate(boxes[1:],1):
+        if w>190 or h>47 or h<=7 or area<157:continue
+        if i<496 and (abs(x+w/2+x0-390)>6 or w<45):continue
+        if i>=496 and (h<36 or (w<55 and x>0 and x+w<780)):continue
+        roi=strip[y:y+h,x:x+w]
+        mask=labels[y:y+h,x:x+w]==label
+        outline=np.zeros_like(mask,'u1')
+        curves,_=cv.findContours(mask.astype('u1'),cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+        cv.drawContours(outline,curves,-1,1,cv.FILLED)
+        # Invert the native white lettering against its local luminance.
+        # Use only date-coloured pixels. Letters, wallpaper and adjacent
+        # bubbles must never bleed into the estimate of the tinted glass.
+        pix=roi.astype('f')
+        fill=(outline & plate[y:y+h,x:x+w]).astype('f')
+        from effect_glass import _glass
+        _glass(roi,np.median(pix[mask],axis=0),1.,fill)
+        green=float(np.median(roi[:,:,1][mask]))
+        ink=np.clip((roi[:,:,1].astype('f')-green-4.)/(251.-green),0.,1.)
+        # Paired iOS tint in the two stops of this wallpaper. Interpolate
+        # by the card position so the gradient follows the moving chat.
+        t=np.clip((y+585.-666.)/186.,-.24,1.55)
+        tint=np.float32([185.-34.*t,126.,98.+42.*t])
+        target=tint+(255.-tint)*ink[:,:,None]
+        alpha=outline[:,:,None]*ease((h-7.)/14.)
+        roi[:]=np.uint8(pix+(target-pix)*alpha+.5)
+    return f
+
+
 def links(e,i,f):
     if i<122:return slide(e,i,f)
     if 211<=i<220:return e.still(211).copy()
-    if i<220 or i>=428:return f
-    if i>358:f=rocket(e,i,f)
+    if i<220 or i>=508:return f
+    if 358<i<428:f=rocket(e,i,f)
+    if i>=418:return _link_date(f,i)
     if i>377:return f
     if not hasattr(e,'firstSite'):
         for n in (220,225,230,235,240,250,260,270,285,295,305,315,325,337):

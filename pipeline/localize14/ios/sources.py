@@ -147,8 +147,10 @@ def pickup(previews,mapping):
 def setup():
     from finish import normalized,frames
     (I/'timer').mkdir(exist_ok=True)
+    from wallpaper_clock import RAW_FRAMES
     for name in ('emoji_status','infinite_reactions','gifts','wallpapers'):
-        list(normalized(source(name),'gift' if name=='gifts' else 'top',frames(name),index_only=True))
+        count=RAW_FRAMES if name=='wallpapers' else frames(name)
+        list(normalized(source(name),'gift' if name=='gifts' else 'top',count,index_only=True))
     pack_positions(157,147)
     pack_positions(630,83)
 

@@ -302,12 +302,13 @@ def scene(lang,name,N):
     region=cfg['region']
     n=round(cfg['duration']*60)
     oversampled=name=='animated_emoji' and n==486 and N==450
-    if n!=N and not oversampled:raise ValueError(('Different length',name,n,N))
+    if name=='wallpapers':
+        from wallpaper_clock import RAW_FRAMES,OUTPUT_FRAMES
+        if (n,N)!=(RAW_FRAMES,OUTPUT_FRAMES):
+            raise ValueError(('Unexpected wallpaper clocks',n,N))
+    elif n!=N and not oversampled:raise ValueError(('Different length',name,n,N))
     from review import pin,touches
     paint=overlay(root,region,touches(root,name))
-    if name=='wallpapers':
-        from theme_preview import register_taps
-        register_taps(paint)
     from locale_polish import edit
     stream=normalized(root,'gift' if name in ('gifts','business_location') else 'upload' if name=='more_upload' else region,n)
     if oversampled:stream=timed_reset(stream,root)

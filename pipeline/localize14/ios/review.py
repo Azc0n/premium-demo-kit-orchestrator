@@ -30,6 +30,8 @@ def touches(root,name):
         t[3:3]=[dict(kind='tap',t=180./60.,x=291.2,y=469.5),
                 dict(kind='tap',t=206./60.,x=201.,y=469.5)]
         t[:]=[e for e in t if e.get('kind')!='drag']
+        from wallpaper_clock import assign_taps
+        assign_taps(t)
     if name=='animated_userpics':
         t[0].update(x=126.,y=342.);t[1].update(x=357.,y=87.5)
     if name=='emoji_status':

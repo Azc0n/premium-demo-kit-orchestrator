@@ -1,5 +1,6 @@
 """Bind the results of the full batch and scene-specific audits to one playlist."""
 import json,hashlib
+from scene_spec import TOTAL_FRAMES
 
 EDGE_REPORTS = {
     'edge_checks.py': 'edges.json',
@@ -10,13 +11,14 @@ EDGE_REPORTS = {
 }
 
 
-# These controls appear in clips that also have header checks.
+# Some controls appear in clips that also have header checks.
 # Require their own reports without counting any film twice as a moving edge.
 CONTROL_REPORTS = {
     'android/reaction_check.py': ('android-reactions.json', 'infinite_reactions'),
     'android/bot_check.py': ('android-bots.json', 'business_bots'),
     'android/quick_check.py': ('android-quick.json', 'quick_replies'),
     'android/checklist_check.py': ('android-checklist.json', 'todo'),
+    'android/link_date_check.py': ('android-link-date.json', 'business_links'),
 }
 
 
@@ -141,6 +143,8 @@ def write(pack,reports):
     for k,row in checked.items():
         if row['status']!='ok' or row['sha256']!=clips[k]['sha256']:
             raise ValueError(('Inspect delivered text',k))
+        if k.endswith('/wallpapers') and row.get('order',{}).get('status') != 'ok':
+            raise ValueError(('Inspect wallpaper message order', k))
     for code in manifest['counts']:
         reading=ios[code+'/iOS/more_upload']['measured']
         if reading['draft_checked']!=139 or reading['draft_coverage']<.94:
@@ -149,7 +153,7 @@ def write(pack,reports):
     extra=read(reports/'horizontal.json')
     if summary.get('boundaryScans')!=1280:raise ValueError('Missing boundary scans')
     if not (manifest['complete'] and len(clips)==summary['railsChecked']==1280
-            and set(clips)==set(results) and summary['frames']==manifest['frames']==777480
+            and set(clips)==set(results) and summary['frames']==manifest['frames']==TOTAL_FRAMES
             and not summary['errors'] and all(r['reviewed'] for r in summary['flagged'].values())):
         raise ValueError('Batch has not cleared review')
     if ai['missing'] or ai['failed'] or len(ai['tracks'])!=40:

@@ -28,6 +28,7 @@ def watch():
                     dest=english(platform,scene) if code=='en' else result(code,platform,scene)
                     key='/'.join((code,platform,scene))
                     sig=[p.stat().st_size,p.stat().st_mtime_ns,layer]
+                    if platform=='iOS' and scene=='animated_emoji':sig.append(sha(HERE/'ios_keyboard.py'))
                     if scene=='no_ads':sig.append(master('en',platform,scene).stat().st_mtime_ns)
                     if platform=='Android' and scene=='voice_to_text':sig.extend(sha(HERE/x) for x in ('synchronise.py','plates.py','voice-glyphs.npz'))
                     record=state.get(key,{})

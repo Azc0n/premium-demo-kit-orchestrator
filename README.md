@@ -1,8 +1,10 @@
 # Telegram Premium demos
 
-Generate 32 offline demos in 20 languages for iOS Simulator and Android Emulator. The full run produces 1,280 H.264 clips at 780 × 1170 and 60 fps, with 777,480 frames in total. The source tree includes the client code, [capture plan](pipeline/localize14/bootstrap/scenes.json), language packs, scene inputs, device bezels and the [Android build dependencies](docs/ANDROID_VENDOR.md). Reference films, completed exports and signing credentials are excluded.
+Generate 32 offline demos in 20 languages for iOS Simulator and Android Emulator. The full run produces 1,280 H.264 clips at 780 × 1170 and 60 fps, with 784,680 frames in total. The source tree includes the client code, [capture plan](pipeline/localize14/bootstrap/scenes.json), language packs, scene inputs, device bezels and the [Android build dependencies](docs/ANDROID_VENDOR.md). Reference films, completed exports and signing credentials are excluded.
 
 [Инструкция на русском](pipeline/localize14/README.md) · [iOS](pipeline/localize14/ios/README.md) · [Android](pipeline/localize14/android/README.md)
+
+The wallpaper demo has a 17.5-second timeline on both platforms. The two theme previews, gallery and photo selection are spaced one second apart. Rebuild the iOS client after updating this version, since the offline history now uses the demo clock for the wallpaper confirmation. The final checks cover the order of the messages, the keyboard handoff, the gift sheet, channel captions and the Android date label across all languages.
 
 ## Prepare
 
