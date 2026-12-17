@@ -43,6 +43,19 @@ def inspect(movie):
         gaps.append(93-int(occupied[-1]))
         tops.append(top)
 
+    # The collection opened last is brought into view as a whole. Its
+    # capsule ends before the edge of the screen, on both sides.
+    margins, capsules = [], []
+    for i, frame in window(movie, 850, 894):
+        row = np.median(frame[356:361, :, 1], axis=0) < 246
+        runs = np.flatnonzero(np.diff(np.pad(row.view('i1'), (1, 1))))
+        spans = [(b-a, a, b) for a, b in runs.reshape(-1, 2)]
+        if not spans:
+            raise ValueError(f'Missing selected collection at {i}')
+        width, left, right = max(spans)
+        capsules.append(width)
+        margins.append(min(left, len(row)-right))
+
     whites = []
     for i, frame in window(movie, 1116, 1139):
         # Sample each side only once the returning profile reaches it.
@@ -54,10 +67,12 @@ def inspect(movie):
     # Rounded tile tops change by up to 6 px with the moving selection.
     # The left capsule is 28 pt tall in the 402 pt reference viewport.
     passed = (min(heights) >= 51 and min(gaps) >= 26 and np.ptp(tops) <= 9
-              and max(whites) < 32 and max(black) < 120 and max(streak) < 225)
+              and max(whites) < 32 and max(black) < 120 and max(streak) < 225
+              and min(margins) >= 8 and min(capsules) >= 90)
     return dict(status='ok' if passed else 'inspect', tabSamples=len(heights),
                 minTabHeightPx=min(heights), minTabGapPx=min(gaps),
                 gridTravelPx=int(np.ptp(tops)), cornerSamples=len(whites),
+                collectionMarginPx=int(min(margins)), collectionWidthPx=int(min(capsules)),
                 maxWhitePixels=max(whites), maxBlackFooterRun=max(black),
                 maxColourBandPx=max(streak), sheetFrames=len(black)+len(streak))
 

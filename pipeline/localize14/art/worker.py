@@ -2,7 +2,7 @@
 from run import *
 import fcntl
 def signature(scene):
-    if scene=='no_ads':return [sha(HERE/(q+'.py')) for q in ('duck','scroll','gameplay','poll_loop','channel_edge')]+[sha(ROOT/'pipeline/review12/duck/bite.py')]
+    if scene=='no_ads':return [sha(HERE/(q+'.py')) for q in ('channel_native','channel_pixel','background_check')]+[sha(ROOT/'pipeline/review12/duck/bite.py')]
     parts=(HERE/'icons.py').read_text().split('class Star:')
     star,tail=parts[1].split('class Face:')
     face,voice=tail.split('class Voice:')

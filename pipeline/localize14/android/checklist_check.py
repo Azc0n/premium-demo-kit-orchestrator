@@ -40,8 +40,10 @@ def first_confirmation(images):
 
 def bottom(image):
     # The title eventually moves under the toolbar. The lower edge stays
-    # visible above the service notices for the entire sequence.
-    width = (image[408:1046, ::3].min(2) > 219).sum(1)
+    # visible above the service notices for the entire sequence. Export
+    # noise moves the antialiased last row of the card across 219, so a
+    # resting card read 866/868 px in Persian. 212 keeps that row inside.
+    width = (image[408:1046, ::3].min(2) > 212).sum(1)
     span = np.flatnonzero((width[:-2] > 130) & (width[1:-1] > 130) & (width[2:] > 130))
     if not len(span):
         raise ValueError('Missing lower checklist edge')

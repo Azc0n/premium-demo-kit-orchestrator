@@ -89,8 +89,7 @@ class Edit(Hands):
             apply_android(i,out,self.active)
         if out is not f and not np.array_equal(f[:900,:320],out[:900,:320]):self.edited+=1
         if not self.ios:
-            from android.effect_glass import apply_frame
-            out=apply_frame(i,self.picker(i,out),self.lang)
+            out=self.picker(i,out)
             out=self.grid.apply(i,out)
             self.status.apply(i,out)
             out=self.anchor.apply(i,out)

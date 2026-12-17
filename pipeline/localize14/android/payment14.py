@@ -86,6 +86,22 @@ def prepare(e):
     print('CHECKOUT', e.code, e.sheet, flush=True)
 
 
+def receipts(e):
+    """Colour both charge labels in the exposures that carry them into the chat."""
+    if getattr(e, 'receipts_ready', False):
+        return
+    import r8pay
+    # The measurements read the native dark fills. Keep them cached first.
+    r8pay.receipt(e, True)
+    r8pay.receipt(e, False)
+    r8pay.back(e)
+    e.prefetch([686, 838, 839])
+    for i in (686, 838):
+        e.samples[i] = service_glass(e.still(i).copy(), i)
+    type(e).still.cache_clear()
+    e.receipts_ready = True
+
+
 def draw(e, i, frame):
     """Use the original transition clock with the complete native surfaces."""
     from r8pay import ease, draw as blend, panel, send, status_matte
@@ -94,6 +110,7 @@ def draw(e, i, frame):
     enter = ease((i-585)/9)
     leave = ease((i-675)/10)
     u = enter*(1-leave)
+    receipts(e)
     base = e.still(584).copy() if i <= 675 else send(e, i, frame, True)
     # Defocus the lock behind the sheet while keeping system chrome live.
     strength = ease((i-585)/2.5)*(1-ease((i-679)/4))
@@ -125,8 +142,6 @@ def draw(e, i, frame):
     scale = 1-(1-enter)*.085-leave*.045
     panel(rear, plate, x+w/2, center+23*(1-enter)+12*leave,
           scale, 38., ease((i-586)/7)*(1-leave))
-    if i >= 680:
-        service_glass(rear, i)
     if i >= 684:
         fly(rear, i-684, 81)
     return rear
@@ -158,26 +173,6 @@ def animate_lock(e, i, frame):
     yy, xx = np.ogrid[:128, :128]
     inside = (xx-63.5)**2+(yy-57.5)**2 < 55**2
     frame[y:y+128, x:x+128][inside] = np.uint8(.5+color+(255.-color)*alpha[inside, None])
-    return frame
-
-
-def price_star(frame):
-    # Some locales use a currency glyph in place of a spelled-out unit.
-    # Recolor only its gold coverage, preserving the native slider motion,
-    # subpixel antialiasing and the foreshortening during the cube turn.
-    band = frame[718:998, :494]
-    r, g, b = cv.split(band.astype('f'))
-    chroma = np.minimum(r-b, g-b)
-    mask = np.uint8((chroma > 13) & (r > 138) & (g > 130))
-    stats = cv.connectedComponentsWithStats(mask)[2][1:]
-    for x, y, w, h, n in stats:
-        if not (6 <= w <= 40 and 9 <= h <= 38 and 36 <= n <= 740):
-            continue
-        area = np.s_[max(0, y-2):y+h+2, max(0, x-2):x+w+2]
-        ink = band[area]
-        alpha = np.clip((chroma[area]-1.)/183., 0., 1.)[..., None]
-        rgb = ink.astype('f')+alpha*np.float32([-213., -79., 161.])
-        ink[:] = np.uint8(.5+np.clip(rgb, 0., 255.))
     return frame
 
 
@@ -229,8 +224,14 @@ def _chat_header(frame, amount):
     tile[:] = np.clip(rgb + mix*(tint-rgb)+.5, 0., 255.)
 
 
+# Opacity of the paired iOS service plate in each channel, as a share of the
+# wallpaper around it. The native Android plate dims all three to the second.
+PLATE = np.float32([.73, .885, .64])
+NATIVE = .605
+
+
 def _paid_material(roi, mask, amount):
-    """Keep native white glyphs over the paired scene's yellow-green glass."""
+    """Keep native white glyphs over the paired scene's darker green glass."""
     # Measure the actual local gradient. On a long scroll the green end
     # switches sides, so a fixed tint or a horizontal ramp would jump.
     pix = roi.astype('f')
@@ -260,8 +261,7 @@ def _paid_material(roi, mask, amount):
     # are overlaid. Their lettering and geometry stay in the source.
     level = float(np.median(green[mask]))
     normalized = surface * np.clip(117./max(level, 1.), 1., 1.73)
-    red = np.clip(2.*normalized[:, :, 0]-79., 91., 154.)
-    target = np.stack((red, 177.+(red-118.)*.24, 83.-(red-118.)*.08), axis=2)
+    target = np.clip(normalized/NATIVE*PLATE, 0., 255.)
     roi[:] = np.clip(pix+(target-surface)*(amount*coverage)[:, :, None]+.5, 0., 255.)
 
 
@@ -275,9 +275,17 @@ def service_glass(frame, i):
     strip = frame[160:1065]
     r, g, b = cv.split(strip.astype('i2'))
     service = ((g>53) & (g<158) & (g-r>-7) & (g-b>8) & (g-b<65) & (r>32) & (b>28))
+    # The notice about the payment is wider than any receipt. Keep its dark
+    # surface out, so the part of a receipt above or below it stands alone.
+    margins = np.concatenate((g[:, 40:58], g[:, 722:740]), axis=1)
+    notice = cv.dilate(np.uint8(np.median(margins, axis=1) < 110)[:, None], np.ones((5, 1), 'u1'))
+    service &= notice == 0
     _, labels, bounds, _ = cv.connectedComponentsWithStats(service.astype('u1'))
     for label, (x, y, w, h, area) in enumerate(bounds[1:], 1):
-        if area < 750 or w < 46 or h < 14 or h > 105 or abs(x+.5*w-390)>58:
+        if area < 750 or w < 46 or h < 6 or h > 105 or abs(x+.5*w-390)>58:
+            continue
+        if 824 < i < 838 and y+160 > 620:
+            # The second receipt rises as a translucent copy of its source.
             continue
         roi = strip[y:y+h, x:x+w]
         mask = labels[y:y+h,x:x+w]==label
@@ -289,9 +297,9 @@ def service_glass(frame, i):
         mask = (outline != 0) & service[y:y+h,x:x+w]
         tint = np.median(roi[::3,::3][mask[::3,::3]],axis=0)
         _glass(roi,tint,1.,mask)
-        if tint[1]-tint[2] >= 11 and 32 <= h <= 91:
-            enter = 830 if i > 825 and y+160 > 620 else 680
-            lift = np.clip((y+160-212.)/73., 0., 1.)
-            progress = np.clip((i-enter)/8., 0., 1.)
-            _paid_material(roi, mask, lift*progress*progress*(3.-2.*progress))
+        if tint[1]-tint[2] >= 11 and 6 <= h <= 91:
+            # The same colour until the receipt leaves under the header or
+            # the notice, which can hide all but its lower edge.
+            lift = np.clip((y+160-178.)/30., 0., 1.)
+            _paid_material(roi, mask, lift)
     return frame

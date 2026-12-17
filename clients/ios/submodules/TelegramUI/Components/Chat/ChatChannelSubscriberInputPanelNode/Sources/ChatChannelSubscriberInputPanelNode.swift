@@ -25,6 +25,17 @@ import NewsFeedSupport
 import NewsChannelIsland
 import ChatOverscrollIsland
 
+/// The system's search symbol on a canvas with an even margin, so the button centres it exactly.
+private let offlineDemoSearchIcon: UIImage? = {
+    guard let symbol = UIImage(systemName: "magnifyingglass", withConfiguration: UIImage.SymbolConfiguration(pointSize: 19.0, weight: .regular)) else {
+        return nil
+    }
+    let size = CGSize(width: 28.0, height: 28.0)
+    return UIGraphicsImageRenderer(size: size).image { _ in
+        symbol.withTintColor(.black).draw(at: CGPoint(x: (size.width - symbol.size.width) * 0.5, y: (size.height - symbol.size.height) * 0.5))
+    }.withRenderingMode(.alwaysTemplate)
+}()
+
 private enum SubscriberAction: Equatable, Hashable {
     case join
     case joinGroup
@@ -1051,6 +1062,11 @@ public final class ChatChannelSubscriberInputPanelNode: ChatInputPanelNode {
         let compactBottomSideInset = self.compactBottomSideInset(bottomInset: bottomInset, deviceMetrics: deviceMetrics)
         leftInset += compactBottomSideInset
         rightInset += compactBottomSideInset
+        if let searchInset = TelegramOfflineDemo.subscriberSearchInset {
+            // Both sides move in, so the action between them stays in the middle.
+            leftInset = max(leftInset, CGFloat(searchInset))
+            rightInset = max(rightInset, CGFloat(searchInset))
+        }
         
         var leftPanelItems: [GlassControlGroupComponent.Item] = []
         if displaySuggestPost {
@@ -1099,9 +1115,13 @@ public final class ChatChannelSubscriberInputPanelNode: ChatInputPanelNode {
         
         var rightPanelItems: [GlassControlGroupComponent.Item] = []
         if !canJoinInaccessibleCommunityChat(interfaceState) {
+            var searchContent: GlassControlGroupComponent.Item.Content = .icon("Chat List/SearchIcon")
+            if TelegramOfflineDemo.subscriberSearchInset != nil, let icon = offlineDemoSearchIcon {
+                searchContent = .customIcon(id: "search", component: AnyComponent(Image(image: icon, tintColor: interfaceState.theme.chat.inputPanel.panelControlColor, size: icon.size)), insets: UIEdgeInsets())
+            }
             rightPanelItems.append(GlassControlGroupComponent.Item(
                 id: "search",
-                content: .icon("Chat List/SearchIcon"),
+                content: searchContent,
                 action: { [weak self] in
                     guard let self else {
                         return

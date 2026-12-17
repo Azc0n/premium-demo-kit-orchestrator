@@ -24,6 +24,10 @@ ROLE={
 GUEST={'ru':'Гость','be':'Госць','uk':'Гість','kk':'Қонақ','ko':'게스트','fa':'مهمان','ar':'ضيف','he':'אורח'}
 MATCH={'target','burst','sourceTarget','destination','toTarget','fromTarget','from','to'}
 SKIP={'username','userName','phone','id','peerId','fileName','file','url','link','asset','assetName','path','avatarPath','wallpaperPath','image','emoji','emoticon','sticker','filename','languageFile','token','script','botUsername'}
+# The privacy owner keeps her original name in Russian.
+SCENE_NAMES={
+    ('ru','profile_badge'):{'Premium Пользователь':'Премиальный пользователь'},
+    ('ru','message_privacy_legacy'):{'Alice':'Алиса'}}
 @lru_cache(maxsize=None)
 def names(code):
     if code=='en':return {}
@@ -48,11 +52,12 @@ def names(code):
             out[key.split()[0]]=out[key]
     return out
 
+def scene_names(code,scene):
+    return {**names(code),**SCENE_NAMES.get((code,scene),{})}
+
 def rename_people(code,scene,profile,script):
     if code=='en':return 0
-    table=names(code)
-    if code=='ru' and scene=='profile_badge':
-        table={**table,'Premium Пользователь':'Премиальный пользователь'}
+    table=scene_names(code,scene)
     guest=GUEST[code] if code in GUEST else ROLE[code][3]
     def label(s):
         if s in table:return table[s]

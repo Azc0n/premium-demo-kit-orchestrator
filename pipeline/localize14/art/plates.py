@@ -1,16 +1,8 @@
-"""Build reference inputs from the current capture on a clean replay."""
+"""Recording timer and duration label for the Android voice message."""
 import json
 from pathlib import Path
 import cv2 as cv
 import numpy as np
-
-ROOT=Path(__file__).resolve().parents[3]
-WORK=ROOT/'.local/locale14'
-
-def channel_plate(platform):
-    src=WORK/platform.lower()/'masters/en/no_ads.mp4'
-    if not src.exists():raise FileNotFoundError('Capture en/no_ads on '+platform+' first')
-    return src
 
 def microphone(src):
     # Single glyph masks extracted from steady native Android UI. Only

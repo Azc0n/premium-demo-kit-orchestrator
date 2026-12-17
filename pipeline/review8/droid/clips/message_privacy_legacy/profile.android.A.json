@@ -18,15 +18,11 @@
   "liquidGlass": true,
   "startTab": "settings",
   "me": {
-    "firstName": "Stealth",
-    "lastName": "Duck",
+    "firstName": "Alice",
+    "lastName": "",
     "phone": "888 0600 6659",
-    "avatarPath": "assets/stealth-duck.jpg",
-    "premium": true,
-    "emojiStatus": "duck-graduate"
-  },
-  "customEmoji": {
-    "duck-graduate": "assets/duck-graduate.tgs"
+    "avatarPath": "assets/viewer-me.jpg",
+    "premium": true
   },
   "privacy": {
     "lastSeen": "nobody",

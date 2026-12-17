@@ -40,7 +40,7 @@ for name,row in V9.items():
 # has the extra holds, matching the paired iOS delivery.
 sys.path.insert(0,str(PIPE/'localize14'))
 try:
-    from wall_clock import OUTPUT_FRAMES, RAW_FRAMES
+    from wall_clock import OUTPUT_FRAMES, RAW_FRAMES, REST_AT, REST_FRAMES
 finally:
     sys.path.pop(0)
 RECIPE['wallpapers'].update(and_frames=OUTPUT_FRAMES, frames=OUTPUT_FRAMES)
@@ -343,6 +343,12 @@ def stage(folder,code,name,scale=2):
         if name=='wallpapers':
             if round(sc['duration']*60)!=RAW_FRAMES:
                 raise ValueError('Wallpaper capture clock does not match the script')
+            # The finished card rests on screen. Record that rest instead of
+            # holding a frame under a sticker that keeps playing.
+            for beat in sc['beats']:
+                if beat['t']>=REST_AT:beat['t']=round(beat['t']+REST_FRAMES/60.,5)
+                if beat.get('name')=='playSticker':beat['params']['rate']=900./(RAW_FRAMES+REST_FRAMES-1)
+            sc['duration']=round(sc['duration']+REST_FRAMES/60.,5)
             # Returning to the initial theme restores the gallery action.
             sc['beats']=[b for b in sc['beats'] if b.get('name')!='selectTheme']
             if __package__:
@@ -469,6 +475,10 @@ def stage(folder,code,name,scale=2):
         if name in ('business_bots', 'translations', 'voice_to_text', 'faster_download'):
             pf.get('visualClock', {}).pop('messageHeaderFade', None)
             sc.pop('listClipTop', None)
+        import chat_beats
+        chat_beats.apply(name,pf,sc)
+        import screen_beats
+        screen_beats.apply(folder,name,variant,pf,sc)
         save(folder/scfile,sc)
         save(folder/file,pf)
     return folder

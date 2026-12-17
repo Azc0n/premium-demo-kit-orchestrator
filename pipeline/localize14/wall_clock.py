@@ -7,6 +7,10 @@ from bisect import bisect_left
 
 RAW_FRAMES = 870
 OUTPUT_FRAMES = 1050
+# The Pixel take records the rest between the finished card and the reaction.
+REST_AT = 11.5
+REST_FRAMES = 33
+PIXEL_FRAMES = RAW_FRAMES + REST_FRAMES
 CLOCK = {
     'iOS': {
         0: 0, 50: 50, 92: 107, 149: 168,
@@ -18,7 +22,7 @@ CLOCK = {
         0: 0, 42: 65, 94: 139,
         140: 225, 178: 285, 216: 345, 281: 405,
         341: 477, 601: 740, 604: 751, 681: 828,
-        691: 871, 839: 1019, 869: 1049,
+        724: 871, 872: 1019, 902: 1049,
     },
 }
 
@@ -28,9 +32,10 @@ def at(platform, source_index):
     events = CLOCK[platform]
     if source_index in events:
         return events[source_index]
-    if source_index == RAW_FRAMES:
+    count = PIXEL_FRAMES if platform == 'Android' else RAW_FRAMES
+    if source_index == count:
         return OUTPUT_FRAMES
-    if not 0 <= source_index < RAW_FRAMES:
+    if not 0 <= source_index < count:
         raise ValueError(source_index)
     keys = list(events)
     i = bisect_left(keys, source_index)

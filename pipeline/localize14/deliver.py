@@ -42,11 +42,10 @@ def receipt(lang,platform,key):
     return WORK/'receipts'/lang/platform/(key+'.json')
 def ff(*args):
     return ['ffmpeg','-v','error','-nostdin','-xerror','-y','-threads','2',*map(str,args)]
-from layout import Cube,Reactions
+from layout import Cube
 import persian_hint
 from effect_ime import Composer
-PASSES={('Android','infinite_reactions'):(Reactions,'camera-4'),
-        ('Android','message_privacy'):(Cube,'cube-1'),
+PASSES={('Android','message_privacy'):(Cube,'cube-1'),
         ('iOS','message_privacy'):(Cube,'cube-row-1')}
 def revision(platform,key,lang=None):
     if (platform,key)==('iOS','no_ads'):return 'native-glass-28pt-1'

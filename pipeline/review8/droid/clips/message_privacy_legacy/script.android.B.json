@@ -11,7 +11,7 @@
   "stillBackground": true,
   "start": {
     "screen": "chat",
-    "peer": "Stealth Duck"
+    "peer": "Alice"
   },
   "beats": [
     {

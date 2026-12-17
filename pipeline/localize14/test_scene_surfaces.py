@@ -53,7 +53,7 @@ class Surfaces(unittest.TestCase):
         chip[:,::4]-=10
         chip[9:24,35:41]=255
         original=canvas.copy()
-        effect_glass.apply_frame(944,canvas,'ru')
+        effect_glass._glass(chip,(96,161,151),1.,effect_glass._rounded(100,34,17))
         self.assertTrue(np.array_equal(canvas[:735],original[:735]))
         self.assertTrue(np.array_equal(canvas[769:],original[769:]))
         self.assertTrue(np.array_equal(canvas[:,133:],original[:,133:]))

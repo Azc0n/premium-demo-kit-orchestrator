@@ -92,6 +92,18 @@ setprop persist.sys.timezone {zone}
 date {moment}
 for v in window_animation_scale transition_animation_scale animator_duration_scale; do settings put global $v {ts};done
 am broadcast -a com.android.systemui.demo -e command clock -e hhmm {dt.strftime('%H%M')}''')
+        self.hhmm=dt.strftime('%H%M')
+
+    def settle_status(self):
+        """Re-enter SystemUI's demo mode until the bar has one Wi-Fi icon."""
+        import status_icons
+        for attempt in range(4):
+            if not status_icons.on_screen(self.d.serial):return
+            print('duplicated status icon, demo mode restarted',attempt+1,flush=True)
+            rec.redo_status_bar(self.d,{'clock':{'time':'10:30 AM'}})
+            self.shell('am broadcast -a com.android.systemui.demo -e command clock -e hhmm '+self.hhmm)
+            time.sleep(1)
+        raise RuntimeError('duplicated status icon')
 
     def one(self,folder,code,name,variant,file,out):
         tstart=time.monotonic()
@@ -120,6 +132,7 @@ am broadcast -a com.android.systemui.demo -e command clock -e hhmm {dt.strftime(
         preparation=d.logcat()
         prep_errors=rec.errors_in(rec.script_lines(preparation))
         if prep_errors:raise RuntimeError(str(prep_errors))
+        self.settle_status()
         print('ready',name,variant,round(time.monotonic()-tstart,2),flush=True)
         stem=out/f'{name}.android.en{variant}'
         raw=str(stem)+'.raw.webm'
@@ -239,6 +252,14 @@ am broadcast -a com.android.systemui.demo -e command clock -e hhmm {dt.strftime(
         if name=='profile_badge':
             from inspect14 import verify_badge
             verify_badge(out)
+        import status_icons
+        status_icons.check(out)
+        import chat_beats
+        if name in chat_beats.GRID:
+            import scroll_grid
+            sc=read(folder/read(folder/next(iter(profiles(name).values())))['script'])
+            bad=scroll_grid.hitches(out/f'{name}.android.en.cut.mov',sc)
+            if bad:raise RuntimeError(f'uneven scroll at {bad}')
         import retakes,quality,importlib
         importlib.reload(quality)
         importlib.reload(retakes)

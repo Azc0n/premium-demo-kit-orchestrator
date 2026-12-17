@@ -72,14 +72,14 @@ def travel(e,i,f):
     field=out[:limit]
     field[:]=e.sky[:limit]
 
-    def layer(source,old,y,x,width):
+    def layer(source,old,y,x,width,opacity=1.):
         h=min(len(source),limit-y)
-        if h<=0:return
+        if h<=0 or opacity<=0.:return
         tile=source[:h,x:x+width]
         bg=e.sky[old:old+h,x:x+width]
         alpha=smooth((cv.absdiff(tile,bg).max(2).astype('f')-7.)/12.)
         alpha=cv.morphologyEx(alpha,cv.MORPH_CLOSE,np.ones((7,7),'u1'))
-        alpha=cv.dilate(alpha,np.ones((3,3),'u1'))
+        alpha=cv.dilate(alpha,np.ones((3,3),'u1'))*opacity
         target=field[y:y+h,x:x+width]
         target[:]=np.uint8(.5+target+(tile.astype('f')-target)*alpha[...,None])
 
@@ -87,7 +87,10 @@ def travel(e,i,f):
     # reply move. A quote may be wider than the video in this language.
     layer(lead[-dest:e.bottom],-dest,0,0,e.right+2)
     if e.nextrow is None:raise ValueError(('upload quote',e.code))
-    layer(e.nextrow[5:e.nextend],e.nextstart+5,line+5,101,626)
+    # The rows below the video end behind the input, and fade there with the
+    # recording. The resting frame has nothing under the rounded edge.
+    last=1.-smooth((i-377.)/7.)
+    layer(e.nextrow[5:e.nextend],e.nextstart+5,line+5,101,626,last)
     end=line+e.nextend
     # Keep the native whale in motion but leave the floating paperclip in
     # screen coordinates. Never scroll a second copy out of the composer.
@@ -95,14 +98,14 @@ def travel(e,i,f):
     if end<top and 0<=origin<top:
         # Never lift the bottom edge of a partially obscured sticker
         # above the input. There are no pixels beneath it in the take.
-        layer(f[origin:top],origin,max(end,origin),101,559)
+        layer(f[origin:top],origin,max(end,origin),101,559,last)
 
     def avatar(sprite,center):
         height=min(len(sprite),limit-center+42)
         if height<=0:return
         target=field[center-42:center-42+height,10:94]
         dy,dx=np.ogrid[-42:-42+height,-42:42]
-        weight=np.clip(42.-np.hypot(dy,dx),0.,1.)[...,None]
+        weight=np.clip(42.-np.hypot(dy,dx),0.,1.)[...,None]*last
         target[:]=np.uint8(.5+target+(sprite[:height].astype('f')-target)*weight)
 
     # Each group avatar sticks to the bottom of its own visible row until
@@ -129,17 +132,15 @@ DARK=(1.,1.,.985,.955,.930,.910,.890,.870,.858,.848,.833,.828,.818,.813,.808,.80
 
 def sheet(e,i,f):
     if not hasattr(e,'upload_pages'):
-        e.prefetch([0,20,*range(94,104),114,119,158,181,214,274,289,*range(297,308),342,364])
+        e.prefetch([0,20,*range(94,104),114,119,158,181,274,289,*range(297,308),342,364])
         original=e.still(181)
         rows=np.flatnonzero((original[:410].min(2)>221).sum(1)>620)
         if not rows.size:raise RuntimeError('missing gallery')
         y=int(rows[0])-3
         if not 170<y<258:raise RuntimeError(('gallery edge',y))
-        # The size pulse begins at f215. Keep the row at native size
-        # throughout the slide, then use every actual pulse exposure.
-        e.upload_pages=(y,original,e.still(214))
+        e.upload_pages=(y,original)
         e.light=e.still(119)[60:115,712:748].mean()
-    y,gallery,files=e.upload_pages
+    y,gallery=e.upload_pages
     if i<157:
         target=DARK[min(len(DARK)-1,max(0,i-120))]
         ratio=target*e.light/max(1.,f[60:115,712:748].mean())
@@ -156,17 +157,7 @@ def sheet(e,i,f):
             alpha=np.clip(edge+.8,0.,1.).astype('f')[...,None]
             out[start:]=np.uint8(.5+out[start:]+(page.astype('f')-out[start:])*alpha)
         return out
-    if i<181:return f
-    if i<=214:
-        from filepager import X
-        # Keep the gallery-to-file transition in the same fitted sheet.
-        top=y+40
-        distance=780.*X[min(29,i-181)]/395.
-        layers=np.concatenate((gallery[top:],files[top:]),1)
-        row=cv.warpAffine(layers,np.float32([[1.,0.,-distance],[0.,1.,0.]]),(780,1170-top),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
-        f[y:top]=gallery[y:top]
-        w=smooth((np.arange(top,1170,dtype='f')-977.)/20.)[:,None,None]
-        f[top:]=np.uint8(.5+row+(f[top:].astype('f')-row)*w)
+    # The client slides both pages side by side under its own tab bar.
     return f
 
 DISMISS=(0,33,119,243,390,546,698,835)

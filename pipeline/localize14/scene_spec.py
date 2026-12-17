@@ -3,6 +3,10 @@ from pathlib import Path
 import hashlib,json
 
 HERE=Path(__file__).resolve().parent
+# Review and delivery folders, work state and playlists share one edition.
+EDITION=17
+REVIEW=f'Review-{EDITION}'
+STATE_DIR=f'r{EDITION}'
 CATALOG=HERE/'bootstrap/scenes.json'
 DATA=json.loads(CATALOG.read_text())
 SCENE={s['id']:s for s in DATA['shows']}
@@ -11,8 +15,8 @@ DIRS=DATA['languages']
 BOTTOM={k for k,v in SCENE.items() if v['crop']=='Bottom'}
 ART={k for k,v in SCENE.items() if v['finisher']=='art'}
 POLISH={k for k,v in SCENE.items() if v['finisher']=='polish'}
-# The iOS duck caption is registered to the list from the first frame.
-CHANNEL_REGISTRATION={'iOS':'native-channel-glass-7','Android':'registered-list-5-clock'}
+# Both platforms keep the native list, wallpaper and controls. Only the bite is drawn.
+CHANNEL_REGISTRATION={'iOS':'native-list-bite-1','Android':'native-list-bite-1'}
 SCENES={k:s['tracks'] for k,s in SCENE.items()}
 def frames(name,platform):
     return SCENES[name][platform]['new']['frames']
@@ -25,15 +29,30 @@ def android_scale(name,code):
 # Only invalidate edits for the device that received the new finish.
 # The capture, the paired take and other scenes keep their provenance.
 FINISH_REVISION={
-    ('Android','infinite_reactions'):'registered-picker-portraits-1',
-    ('iOS','no_ads'):'live-glass-1',
-    ('Android','effects'):'stationary-preview-1',
-    ('Android','gifts'):'native-width-tabs-1',
-    ('iOS','gifts'):'loaded-collection-icons-1',
+    ('Android','infinite_reactions'):'still-backdrop-2',
+    ('iOS','no_ads'):'native-list-bite-search-28pt-2',
+    ('Android','no_ads'):'native-list-bite-1',
+    ('Android','effects'):'unfolding-preview-2',
+    ('Android','more_upload'):'native-pages-1',
+    ('Android','wallpapers'):'native-card-1',
+    ('Android','voice_to_text'):'record-flight-1',
+    ('Android','translations'):'clip-grid-2',
+    ('Android','gifts'):'first-card-1',
+    ('iOS','gifts'):'scrolled-collection-rail-2',
     ('iOS','wallpapers'):'full-profile-1',
     ('iOS','emoji_status'):'smooth-status-entry-1',
-    ('Android','peer_colors'):'profile-contrast-static-2',
-    ('iOS','peer_colors'):'profile-handle-2',
+    ('Android','peer_colors'):'still-reactions-1',
+    ('iOS','peer_colors'):'extended-status-blur-3',
+    ('iOS','pm_noforwards'):'device-corners-1',
+    ('Android','pm_noforwards'):'device-corners-1',
+    ('Android','message_privacy'):'ios-service-plate-2',
+    ('iOS','message_privacy_legacy'):'native-soft-edge-1',
+    ('Android','rich_formatting'):'single-scroll-1',
+    ('Android','emoji_status'):'native-picker-1',
+    ('Android','animated_emoji'):'blinking-caret-1',
+    ('Android','business_links'):'steady-card-1',
+    ('Android','message_privacy_legacy'):'live-lock-1',
+    ('Android','todo'):'native-sheet-1',
 }
 
 def recipe(name,platform):

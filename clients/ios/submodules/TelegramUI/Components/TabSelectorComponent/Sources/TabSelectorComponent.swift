@@ -612,6 +612,25 @@ public final class TabSelectorComponent: Component {
             self.setContentOffset(CGPoint(x: self.contentSize.width - self.bounds.width, y: 0.0), animated: true)
         }
         
+        /// Brings an item and the spacing next to it into view. Keeps the offset when the item is already visible.
+        public func scrollToItem(_ id: AnyHashable, transition: ComponentTransition) {
+            guard let item = self.visibleItems[id] else {
+                return
+            }
+            let rect = CGRect(origin: CGPoint(x: item.center.x - item.bounds.width * 0.5, y: 0.0), size: item.bounds.size).insetBy(dx: -8.0, dy: 0.0)
+            let visible = self.bounds
+            var x = visible.minX
+            if rect.maxX > visible.maxX {
+                x = rect.maxX - visible.width
+            } else if rect.minX < visible.minX {
+                x = rect.minX
+            }
+            x = max(0.0, min(x, self.contentSize.width - visible.width))
+            if abs(x - visible.minX) > 0.1 {
+                transition.setBounds(view: self, bounds: CGRect(origin: CGPoint(x: x, y: visible.minY), size: visible.size))
+            }
+        }
+        
         public func frameForItem(_ id: AnyHashable) -> CGRect? {
             if let item = self.visibleItems[id] {
                 return item.convert(item.bounds, to: self)

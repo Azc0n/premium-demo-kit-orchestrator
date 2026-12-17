@@ -9,7 +9,7 @@
     "v": 1
   },
   "no_ads": {
-    "v": 3
+    "v": 5
   },
   "faster_download": {
     "v": 2,
@@ -73,8 +73,8 @@
     "resample": 1
   },
   "message_privacy_legacy": {
-    "v": 4,
-    "notes": "Restored the 635 pt Settings scroll from registered list rows on the original 69-interval Review 13 cosine curve and the original hinge settling. Motion cadence fitted to original simulator exposures.",
+    "v": 5,
+    "notes": "Native 635 pt Settings scroll at 60 Hz under the live soft edge of the navigation bar, on the original 69-interval cosine curve, with the original hinge settling. Motion cadence fitted to original simulator exposures.",
     "resample": 1
   },
   "advanced_chat_management": {
@@ -101,8 +101,8 @@
     "notes": "Localized tab shape, spring pulse at 27-frame intervals, native pill registration and fixed title."
   },
   "gifts": {
-    "v": 12,
-    "notes": "The localized upgrade result retains its full native header and both round buttons. The profile visibility link is collapsed above the stationary action. Each moving attribute column settles on its selected label and percentage. Reserve the entire tab strip and extend the profile header into both status corners. Track the native table end and sheet lip on arrival. Use a two-dimensional sample of the paper between spinning values.",
+    "v": 13,
+    "notes": "The localized upgrade result retains its full native header and both round buttons. The profile visibility link is collapsed above the stationary action. Each moving attribute column settles on its selected label and percentage. Reserve the entire tab strip and extend the profile header into both status corners. Track the native table end and sheet lip on arrival. Use a two-dimensional sample of the paper between spinning values. The collection rail brings the pressed tab into view and its icons follow the native scroll.",
     "resample": 1
   },
   "infinite_reactions": {

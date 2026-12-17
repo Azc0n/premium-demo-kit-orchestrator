@@ -57,14 +57,6 @@ LABELS = {
         'GroupInfo.InviteLink.CopyLink': 'Копіювати',
         'GroupInfo.InviteLink.ShareLink': 'Поділитися',
     },
-    ('de', 'message_privacy_legacy/B'): {
-        'Chat.EmptyStateMessagingRestrictedToPremium.Text':
-            'Abonniere **Premium**,\num **%@** anzuschreiben.',
-    },
-    ('ru', 'message_privacy_legacy/B'): {
-        'Chat.EmptyStateMessagingRestrictedToPremium.Text':
-            'Написать в чат «**%@**»\nможно только с **Premium**.',
-    },
     ('ru', 'message_privacy/C'): {
         'Chat.EmptyStatePaidMessaging.Text':
             '**%1$@** просит **%2$@**\nза каждое сообщение.',

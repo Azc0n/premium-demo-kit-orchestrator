@@ -1,4 +1,4 @@
-"""Independent final review of the actual files in Review-16.
+"""Independent final review of the actual files in the current review.
 
 Verify paths, content digests, simulator provenance, masks and timing. Compare
 the displayed clips against their English partners, and inspect the measured

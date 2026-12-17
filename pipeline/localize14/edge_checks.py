@@ -55,6 +55,9 @@ def channel(file, platform):
     # also where the previous flat wallpaper matte started.
     ios = platform == 'iOS'
     start, stop = (1014, 1035) if ios else (1005, 1017)
+    # The next poll rests under the iOS controls while the duck eats. Use the
+    # column right of it. Video posts cross that column in both directions.
+    left, right = (606, 652) if ios else (52, 495)
     traces = []
     heights = []
     timers = {}
@@ -68,9 +71,15 @@ def channel(file, platform):
         # within one shot must remain stable as the tap animation starts.
         if 95 <= tick <= 115:
             card = image[619:stop, 45:185]
-            white = np.flatnonzero((card.min(2) > 197).mean(1) > .825)
+            light = (card.min(2) > 197).mean(1)
+            white = np.flatnonzero(light > .825)
+            if ios and white.size:
+                # The next post begins below it, after a strip of paper.
+                paper = np.flatnonzero(light[white[0]+150:] < .1)
+                if paper.size:
+                    white = white[white < white[0]+150+paper[0]]
             heights.append(int(white[-1]-white[0]+1) if white.size else 0)
-        traces.append(image[start:stop, 52:495].copy())
+        traces.append(image[start:stop, left:right].copy())
     # During the hold the duck has already eaten the ad. Use the actual
     # exposed wallpaper of this take, including its colour conversion.
     wall = traces[180]

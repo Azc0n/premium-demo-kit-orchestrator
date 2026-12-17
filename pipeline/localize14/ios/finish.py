@@ -30,6 +30,13 @@ def sampled(root,file,info,region):
     name=root.parent.name if root.name in ('A','B','S','C') else root.name
     settings=read(P/'passes.json').get(name,{})
     selection=settings.get('resample',0)
+    if name=='no_ads':
+        path=root/'samples.json'
+        if path.exists() and path.stat().st_mtime>Path(file).stat().st_mtime:
+            saved=read(path)
+            if (saved.get('revision'),saved.get('frames'))==('native-list-1',info['frames']):return saved['mapping']
+        from channel_scroll import select
+        return record_samples(path,info,region,'native-list-1',select(file,info['mapping']))
     if name in ('saved_tags','business_links','more_upload','todo'):
         from adjacent import open_contact,upload,checklist_exit,opening
         if name in ('business_links','saved_tags'):

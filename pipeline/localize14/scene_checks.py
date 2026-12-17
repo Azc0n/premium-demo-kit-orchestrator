@@ -22,7 +22,9 @@ def inspect(job,path):
     spans={('iOS','emoji_status'):(483,504),('Android','more_upload'):(292,302),
            ('Android','last_seen'):(683,710),('Android','translations'):(247,266),
            ('Android','gifts'):(435,464)}
-    if name=='rich_formatting':spans[scene]=(405,708)
+    # Android follows one scroll from the photograph to the last line.
+    whole=platform=='Android'
+    if name=='rich_formatting':spans[scene]=(306 if whole else 405,708)
     if scene not in spans:return {}
     first,last=spans[scene]
     movie=cv.VideoCapture(str(path),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,1])
@@ -41,8 +43,12 @@ def inspect(job,path):
                     fit=cv.matchTemplate(gray[280:974],previous[380:913],cv.TM_CCOEFF_NORMED)
                     _,score,_,(_,row)=cv.minMaxLoc(fit)
                     step=100-row
-                    if score<.80 or not 0<=step<=30 or (step==0 and n<655):
+                    # The lens over the new table covers part of the text.
+                    least=.55 if whole and n<405 else .80
+                    if score<least or not 0<=step<=30 or (step==0 and (320 if whole else 0)<n<655):
                         raise ValueError(('article scroll',n,step,score))
+                    if whole and len(values)>1 and abs(step-(values[-1]-values[-2]))>2:
+                        raise ValueError(('article scroll speed',n,step))
                     distance=values[-1]+step
                 values.append(distance)
                 previous=gray

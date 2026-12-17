@@ -39,14 +39,13 @@ def task_sticker(e,i,f):
     # A burst of gallery I/O can repeat the last native Lottie frame.
     # Reuse just the sticker changes from the clean Android capture after
     # confirming the same pose at f24. Nothing here touches the caption.
-    if not 24<=i<=55:return f
+    if not 24<=i<=30:return f
     if not hasattr(e,'horn'):
         e.horn={}
-        e.task_header=float(f[147:171,152:452,0].mean())
         film=cv.VideoCapture(str(reference('todo')),cv.CAP_FFMPEG,[cv.CAP_PROP_N_THREADS,1])
         film.set(1,24)
         try:
-            for k in range(24,36):
+            for k in range(24,31):
                 ok,p=film.read()
                 if not ok:break
                 img=p[:,:,::-1].copy()
@@ -59,20 +58,9 @@ def task_sticker(e,i,f):
                     if result.max()<.92 or abs(dx)>6 or abs(dy)>80:break
                     continue
                 top=567
-                # Original gallery enters at y916,754,626; do not copy
-                # any of its material into a translated UI.
-                low=(915,753,625)[k-33] if k>=33 else 938
+                low=938
                 e.horn[k]=(slice(top+dy,low+dy),slice(118+dx,520+dx),img[top:low,118:520].copy())
         finally:film.release()
-    # The live dimmer starts when the gallery thumbnails finish
-    # preloading. Tie it to the original sheet curve in r8todo, using
-    # the luminosity of this translated header as the exposure meter.
-    if i>=30:
-        ratio=(223,217,211,207,200,197,193,191,187,186,184,182,181,180)[min(i-30,13)]/225.
-        actual=float(f[147:171,152:452,0].mean())
-        goal=e.task_header*ratio
-        if actual>150 and abs(actual-goal)>1.5:
-            cv.convertScaleAbs(f,dst=f,alpha=goal/actual)
     if i not in e.horn:return f
     rows,cols,sample=e.horn[i]
     patch=f[rows,cols]
@@ -131,10 +119,7 @@ def today_bounds(frame):
 
 
 def todo(e,i,f):
-    import panels,r8todo,services
-    if not hasattr(e,'checklist'):
-        panels.install_checklist()
-        e.checklist=True
+    import services,todo14
     frame=task_footer(e,i,task_sticker(e,i,f))
     if i<=38 or i>=562:
         if not hasattr(e,'today'):
@@ -142,13 +127,13 @@ def todo(e,i,f):
         y,w=e.today
         # Tint the divider before laying the gallery over it. At f38 the
         # gallery edge already intersects some of the translated labels.
-        gain=float(np.percentile(frame[y:y+43,390-w//2:390+w//2,1],98)/255.) if 30<=i<=38 else 1.
+        gain=float(np.percentile(frame[y:y+43,390-w//2:390+w//2,1],98)/255.) if 27<=i<=38 else 1.
         strength=1. if i<=38 else services.smooth((i-562.)/22.)
         services.chip(frame,y,w,gain=gain,strength=strength,particles=562<=i<=586)
-    frame=r8todo.fix(e,i,frame)
-    if i>=266:
+    frame=todo14.draw(e,i,frame)
+    if i>=244:
         from android_ink import protect
-        protect(frame, light=False)
+        protect(frame, light=False, strength=float(services.smooth((i-243.)/12.)))
     from service14 import checklist, finish_particles
     return finish_particles(e,checklist(frame,i),i)
 
@@ -180,11 +165,11 @@ def message_privacy(e,i,f):
         r8stars.sticker=lambda *a:None
     import payment14
     if 91<=i<=130:f=payment14.animate_lock(e,i,f)
-    if 239<=i<415:f=payment14.price_star(f)
     if 838<=i<=989:f=payment14.empty_composer(e,i,f)
     if 586<=i<=685:
         e.prefetch([530,584,600,674,686,825])
         return payment14.draw(e,i,f)
+    if i>685:payment14.receipts(e)
     return r8stars.fix(e,i,f, service=payment14.service_glass)
 
 def message_privacy_legacy(e,i,f):
@@ -194,7 +179,7 @@ def message_privacy_legacy(e,i,f):
     if not hasattr(e,'legacy_source'):
         @lru_cache(maxsize=4)
         def legacy_source(idx):
-            return cv.copyMakeBorder(e.still((379,436,436,0)[idx]),0,570,0,0,cv.BORDER_REPLICATE)
+            return cv.copyMakeBorder(e.still((379,436,564,0)[idx]),0,570,0,0,cv.BORDER_REPLICATE)
         e.legacy_source=legacy_source
     if i<380:
         if not hasattr(e,'legacy_clock'):e.legacy_clock=e.still(0)[:73].copy()
@@ -266,6 +251,11 @@ def infinite_reactions(e,i,f):
     import reaction14
     from android_ink import protect
     f=reaction14.draw(e,i,f)
+    if 117<=i<309 or 626<=i<693:
+        # The later frames of both pickers are lowered by reaction_lift.
+        import reaction_pane
+        shape=reaction_pane.opening(f) if i<155 else e.pane_shape if 626<=i<651 else reaction_pane.REST
+        if shape:f=reaction_pane.lower(e,i,f,shape)
     import reaction_glass
     f=reaction_glass.draw(e,i,f)
     if not (118<=i<=353 or 621<=i<=810):
@@ -273,13 +263,13 @@ def infinite_reactions(e,i,f):
     return f
 
 def translations(e,i,f):
-    # The stock header already renders the moving history underneath. Only
-    # register the localized label between languages and keep the same chips.
+    # The stock header already renders the moving history underneath, and the
+    # client scrolls it on the clip grid. Only register the localized label
+    # between languages and keep the same chips.
     import translate_title
     from channel_push import apply as register_push
-    from glide14 import register
-    f=register(e,i,f,[(0,96),(164,213),(263,288)])
     f=register_push(e,i,f)
     translate_title.title(e,i,f)
+    translate_title.returned(e,i,f)
     from android_ink import protect
     return protect(f, light=True)

@@ -1,6 +1,6 @@
 """Carry Review 13's status moves over the localized Android recordings."""
 import numpy as np,cv2 as cv
-import status8, timer8, glass8
+import status8, timer8
 from edits import ease,mix
 from rlottie_python import LottieAnimation
 
@@ -17,69 +17,13 @@ def panel_position(frame):
     return int(np.clip(x-4,0,193)),int(np.clip(y,0,586))
 
 def preload(e):
-    e.prefetch([0,52,75,96,100,105,116,218,247,439,440,479,513,530,608,633])
-    e.loc1=panel_position(e.still(96))
+    """The picker opens and closes natively. Only its list below is registered."""
+    e.prefetch([247,439,440,479,513,530,608,633])
     e.loc2=panel_position(e.still(247))
-    x,y=e.loc2
-    # Reuse the same live, populated picker after the user's second tap.
-    # Preserve the first tap's own selected recent cells below.
-    e.filled=[f[y:y+584,x:x+587].copy()for f in e.src.frames(e.geo.crop,247,25)]
-    x,y=e.loc1
-    e.leading=e.still(100)[y+196:y+347,x+11:x+153].copy()
-    print('PICKER',e.code,e.loc1,e.loc2,flush=True)
-
-def open_panel(e,i,f):
-    if not hasattr(e,'filled'):preload(e)
-    first=i<200
-    start=53 if first else 219
-    x,y=e.loc1 if first else e.loc2
-    cx,cy=(e.taps[0 if first else 2][k]*780./402. for k in ('x','y'))
-    t=i-start
-    close=first and i>=106
-    if close:
-        p=ease((i-105.)/11.)
-        top=e.still(116)
-        scale=1.-.108*p
-        alpha=1.-p
-        base=cv.convertScaleAbs(top,alpha=.4+.6*p)
-        base[:76]=mix(e.still(105)[:76],top[:76],p)
-        tile=e.still(105)[y:y+584,x:x+587]
-        tile=status8.defocus(tile,4.5*ease(((i-105.)/11.-.21)/.55))
-    else:
-        phase=min(1.,t/20.)
-        v=1.+(phase-1.)**2*(2.1*(phase-1.)+1.1)
-        scale=.47+.53*v
-        alpha=ease(t/6.)
-        a=ease(t/10.)
-        orig=e.still(start-1)
-        base=cv.convertScaleAbs(orig,alpha=1.-a*.599)
-        base[:82]=mix(orig[:82],e.still(75 if first else 247)[:82],a)
-        tile=e.filled[max(0,min(24,t-22)) if first else 0].copy()
-        if first:tile[196:347,11:153]=e.leading
-    # The two small bubbles above the sheet share its parent transform.
-    yy,xx=np.ogrid[:584,:587]
-    edge=np.hypot(np.maximum(abs(xx-294.)-267.,0.),np.maximum(abs(yy-304.)-252.,0.))
-    shape=np.clip(23.5-edge,0.,1.)
-    for radius,oy in ((6.85,9.6),(13.4,27.5)):
-        bands=tile[int(oy)-3:int(oy)+3].min(2).mean(0)
-        choices=np.flatnonzero(bands>219.)
-        if len(choices)<52 and len(choices):
-            dot=float(np.median(choices))
-            shape=np.maximum(shape,np.clip(radius-np.hypot(xx-dot,yy-oy),0.,1.))
-    mat=np.float32([[scale,0.,x+(cx-x)*(1.-scale)],[0.,scale,y+(cy-y)*(1.-scale)]])
-    sprite=cv.warpAffine(tile,mat,(780,1170),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
-    mask=cv.warpAffine(shape.astype('f'),mat,(780,1170),flags=cv.INTER_LINEAR)
-    if t<6 or close:
-        frost=status8.defocus(base,18.*(alpha if close else 1.))
-        weight=(mask*(ease(t/2.) if not close else alpha))[:,:,None]
-        base=np.uint8(.5+base+(frost.astype('f')-base)*weight)
-    out=np.uint8(.5+base+(sprite.astype('f')-base)*(mask*alpha)[:,:,None])
-    if not close:
-        if first and i>=99:out=mix(out,f,ease((i-98.)/4.))
-        elif not first and t>=23:out=mix(out,f,ease((t-23.)/5.))
-    return out
+    print('PICKER',e.code,e.loc2,flush=True)
 
 def scroll(e,i,f):
+    if not hasattr(e,'loc2'):preload(e)
     x,y=e.loc2
     if not hasattr(e,'travel'):
         values=[0.]
@@ -251,11 +195,9 @@ def call(e,i,f):
     return out
 
 def apply(e,i,f):
-    if 53<=i<=101 or 106<=i<=115 or 219<=i<=246:
-        f=open_panel(e,i,f)
-    elif 263<=i<=409:f=scroll(e,i,f)
+    if 263<=i<=409:f=scroll(e,i,f)
     elif 441<=i<=525:f=timer(e,i,f)
     elif 607<=i<634:f=status8.show_list(e,i,f)
     if 884<=i<=923:f=call(e,i,f)
     if 899<i<1165:f=status8.call_bar(e,i,f)
-    return glass8.change_ink(e,i,f)
+    return f

@@ -13,7 +13,7 @@ class Batches(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(delivery, 'SCENES', ['no_ads']):
             root = Path(tmp).resolve()
             dest = root / 'packs'
-            playlist = {'edition':16, 'complete':True, 'counts':{}, 'clips':{}}
+            playlist = {'edition':delivery.EDITION, 'complete':True, 'counts':{}, 'clips':{}}
             for code, language in delivery.DIRS.items():
                 playlist['counts'][code] = 2
                 for platform, folder in delivery.PLATFORMS.items():

@@ -186,7 +186,8 @@ class Recents:
             self.open[316:644,40:620] = e.bunnies[0]
             from reaction_grid import clean_open
             clean_open(e, self.open)
-        s = smooth((i-625)/26.)
+        # Slightly ahead of the recorded sheet, which must not show around it.
+        s = smooth((i-625)/20.)
         cy = round(self.cy+(272-self.cy)*s)
         width = 60.+10.*s
         x0 = self.left+(83.-self.left)*s
@@ -197,35 +198,33 @@ class Recents:
         left = self.left-50+(90.-self.left)*s
         right = left+590.-10.*s
         radius = 45.-29.*s
+        e.pane_shape = left, right, top, bottom, radius
         if cy != 272:
             surface[140:639,40:620] = self.open[412-cy:911-cy,40:620]
         if left < 39:
-            surface[164:444,19:40] = surface[164:444,40:41]
+            # The tray starts beyond the edge of the finished pane.
+            paper = surface[np.clip(np.arange(61,645),80,626),41:42]
+            surface[61:645,19:41] = paper
         # The selected cell is already static during the press. The other
         # two animated poses are sampled from this very menu on each tick.
         cells = [*self.cells,*self.pairs[abs((i-596)%54-27)],self.grin]
         self.first_cell.draw(surface, i, round(x0), cy)
         for k,cell in enumerate(cells, 1):
             present(surface,cell,x0+k*width,cy,width/70.)
-        if i == 651:
-            return surface
         y,x = np.ogrid[:652,:630]
         d = np.hypot(np.maximum(np.maximum(left-x,x-right)+radius,0),
                      np.maximum(np.maximum(top-y,y-bottom)+radius,0))
         mask = np.clip(radius+.5-d,0.,1.).astype('f')
-        # Keep the compact menu until enough room has opened for the
-        # eighth column. Fade the old actions outside the tray only.
+        # Everything around the tray stays live: the old actions fade on
+        # their own and the sticker below plays on.
         out = self.small.copy() if i<631 else e.still(i).copy()
-        t = smooth((i-643)/8.)
-        out[645:] = cv.addWeighted(out[645:],1.-t,surface[645:],t,0)
-        mask[:,622:] = np.maximum(mask[:,622:],t)
-        mask[:,:38] = np.maximum(mask[:,:38],t)
+        if i<631:
+            out[645:] = e.still(i)[645:]
         mask[645:] = 0.
         mask *= smooth((i-625)/6.)
         m = mask[...,None]
         target = out[:652,:630]
         target[:] = np.uint8(.5+target+(surface[:652,:630].astype('f')-target)*m)
-        out[:,630:] = cv.addWeighted(out[:,630:],1.-t,surface[:,630:],t,0)
         return out
 
     def draw(self, i, frame):

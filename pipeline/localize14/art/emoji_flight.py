@@ -21,6 +21,16 @@ def caret(rgb):
     return float(xs.mean()+105.5)
 
 
+def resting_caret(capture, last):
+    """Position of the blinking caret before a tap, from its latest visible phase."""
+    for i in range(last,last-45,-1):
+        try:
+            return caret(capture.frame(None,i))
+        except ValueError as error:
+            missing=error
+    raise missing
+
+
 def vector_frames(asset, native):
     """Register the original sticker to the poses recorded on the Android keyboard."""
     anim = LottieAnimation.from_tgs(str(asset))
@@ -77,7 +87,7 @@ class Flights:
             tap=info['taps'][which]
             start=round(tap['t']*60)
             sx,sy=(round(tap[k]*scale) for k in ('x','y'))
-            old=caret(capture.frame(None,start-4))
+            old=resting_caret(capture,start-4)
             new=caret(capture.frame(None,start+20))
             if not 43<=abs(new-old)<=53:
                 raise ValueError(('Unexpected insertion width',old,new))

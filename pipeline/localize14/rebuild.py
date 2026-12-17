@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Review 16 matrix in a standalone checkout. Each job starts with a simulator take."""
+"""Build the review matrix in a standalone checkout. Each job starts with a simulator take."""
 import argparse
 import hashlib
 import json
@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from scene_spec import SCENES,ART,POLISH,android_scale,DIRS
+from scene_spec import SCENES,ART,POLISH,android_scale,DIRS,REVIEW,STATE_DIR
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -156,8 +156,8 @@ def check(strict,decode):
     run('layout_parity.py')
     run('review_batch.py',*([] if strict else ['--partial']),*(['--decode'] if decode else []))
     if strict:
-        reports=WORK/'r16/review'
-        media=PROJECT/'Review-16/premium'
+        reports=WORK/STATE_DIR/'review'
+        media=PROJECT/REVIEW/'premium'
         run('polish/check_ai.py','--root',media,'--json',reports/'editor.json')
         run('ios/checkpoints.py','--pack',media,'--report',reports/'ios.json')
         run('text_checks.py','--review',media.parent,'--report',reports/'labels.json')
@@ -166,12 +166,12 @@ def check(strict,decode):
             run(script,'--review',media.parent,'--report',reports/report)
         for script, report in {**verification.EDGE_REPORTS, **verification.REVISION_REPORTS}.items():
             run(script,'--review',media.parent,'--report',reports/report)
-    result=read(WORK/'r16/review/summary.json')
+    result=read(WORK/STATE_DIR/'review/summary.json')
     unverified={k:v for k,v in result['flagged'].items() if not v['reviewed']}
-    if result['errors'] or unverified:raise RuntimeError(WORK/'r16/review/summary.json')
+    if result['errors'] or unverified:raise RuntimeError(WORK/STATE_DIR/'review/summary.json')
     if strict and decode:
-        verification.write(PROJECT/'Review-16',reports)
-    return set(read(PROJECT/'Review-16/clips.json')['clips'])
+        verification.write(PROJECT/REVIEW,reports)
+    return set(read(PROJECT/REVIEW/'clips.json')['clips'])
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
@@ -208,6 +208,6 @@ def main():
         published=check(len(ops)==1280,a.decode)
         missing={f'{c}/{PLATFORMS[p]}/{n}' for c,p,n in ops}-published
         if missing:raise RuntimeError(f'Withheld for review: {sorted(missing)}')
-        print(PROJECT/'Review-16/index.html')
+        print(PROJECT/REVIEW/'index.html')
 
 if __name__=='__main__':main()

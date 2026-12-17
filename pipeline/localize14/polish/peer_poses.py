@@ -47,8 +47,18 @@ class Poses:
 
         # On frame 188 the original tap crosses the link and fire reaction.
         # At 207 it has contracted back inside the avatar. Take only the
-        # cleared article and title from this final exposure.
-        name.surfaces[name.path[-1]] = take.frame(207)[name.span].copy()
+        # cleared article and title from this final exposure. Some takes
+        # already show the edge of the profile there, so step back to the
+        # last frame with an unobstructed chat at the right of the card.
+        edge = np.s_[rows, 560:780]
+        before = shots[188][edge].astype('f')
+        for index in range(207, 197, -1):
+            last = take.frame(index)
+            if np.abs(last[edge]-before).mean((0, 2)).max() < 12.:
+                break
+        else:
+            raise ValueError('The profile covers the last name colour')
+        name.surfaces[name.path[-1]] = last[name.span].copy()
         self.name = name
         self.finger = edit.slide.finger
         edit.lift.last = entry

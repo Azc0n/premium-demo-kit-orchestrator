@@ -18,4 +18,4 @@ For iOS effects, keep the simulator running so the [main pipeline](../rebuild.py
 
 ## Check AI editor controls
 
-Run `python pipeline/localize14/polish/check_ai.py --root .local/output/Review-16/premium` to inspect all 40 exports for misplaced style labels, tap alignment and horizontal scrollbars. Use `--partial` during export or filter with `--code ru --platform android`. Review short flashes and text changes in the player.
+Run `python pipeline/localize14/polish/check_ai.py --root .local/output/Review-17/premium` to inspect all 40 exports for misplaced style labels, tap alignment and horizontal scrollbars. Use `--partial` during export or filter with `--code ru --platform android`. Review short flashes and text changes in the player.

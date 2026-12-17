@@ -5712,15 +5712,18 @@ public class ChatTextInputPanelNode: ChatInputPanelNode, ASEditableTextNodeDeleg
             ComponentTransition(transition).setScale(view: self.mediaActionButtons.micButtonTintMaskView, scale: 1.0)
             
             let micAlpha: CGFloat = self.mediaActionButtons.micButton.fadeDisabled ? 0.5 : 1.0
+            // An offline capture sends the recording while its blob still covers the corner. The button stands there
+            // complete before the blob uncovers it.
+            let micTransition: ContainedViewLayoutTransition = TelegramOfflineDemo.isEnabled && self.mediaActionButtons.micButton.contentContainer != nil ? .immediate : alphaTransition
             if !self.mediaActionButtons.micButton.alpha.isEqual(to: micAlpha) {
-                alphaTransition.updateAlpha(layer: self.mediaActionButtons.micButton.layer, alpha: micAlpha)
-                alphaTransition.updateAlpha(layer: self.mediaActionButtons.micButtonTintMaskView.layer, alpha: micAlpha)
+                micTransition.updateAlpha(layer: self.mediaActionButtons.micButton.layer, alpha: micAlpha)
+                micTransition.updateAlpha(layer: self.mediaActionButtons.micButtonTintMaskView.layer, alpha: micAlpha)
             }
             
             if hideMicButtonBackground {
-                alphaTransition.updateAlpha(layer: self.mediaActionButtons.micButtonBackgroundView.layer, alpha: 0.0)
+                micTransition.updateAlpha(layer: self.mediaActionButtons.micButtonBackgroundView.layer, alpha: 0.0)
             } else {
-                alphaTransition.updateAlpha(layer: self.mediaActionButtons.micButtonBackgroundView.layer, alpha: 1.0)
+                micTransition.updateAlpha(layer: self.mediaActionButtons.micButtonBackgroundView.layer, alpha: 1.0)
             }
         }
         

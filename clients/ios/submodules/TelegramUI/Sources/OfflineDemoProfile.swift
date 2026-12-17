@@ -502,6 +502,10 @@ private struct OfflineDemoProfileFile: Decodable {
     /// pm_noforwards: see `TelegramOfflineDemo.keepCopyProtectionSheet`, `hideSendMoney`, `recordProtectedChats`.
     var keepCopyProtectionSheet: Bool?
     var hideSendMoney: Bool?
+    /// See `TelegramOfflineDemo.hidePremiumBadge`, `hideStickerShare`, `subscriberSearchInset`.
+    var hidePremiumBadge: Bool?
+    var hideStickerShare: Bool?
+    var subscriberSearchInset: Double?
     /// wallpapers: the server's chat themes (`SharedDataKeys.chatThemes`), in carousel order: {emoticon, title, accent,
     /// messageColors [hex], colors [hex] (the pattern wallpaper's gradient), intensity, rotation, night {…same…}}.
     struct ChatTheme: Decodable {
@@ -1255,6 +1259,9 @@ private func offlineDemoProfile(fromFile path: String) -> OfflineDemoProfile? {
     TelegramOfflineDemo.privacySettingsStub = file.privacyStub ?? false
     TelegramOfflineDemo.keepCopyProtectionSheet = file.keepCopyProtectionSheet ?? false
     TelegramOfflineDemo.hideSendMoney = file.hideSendMoney ?? false
+    TelegramOfflineDemo.hidePremiumBadge = file.hidePremiumBadge ?? false
+    TelegramOfflineDemo.hideStickerShare = file.hideStickerShare ?? false
+    TelegramOfflineDemo.subscriberSearchInset = file.subscriberSearchInset
     profile.fullPeerColors = file.fullPeerColors ?? false
     TelegramOfflineDemo.premiumReactionsPerMessage = file.premiumReactionsPerMessage
     TelegramOfflineDemo.topReactionCount = file.topReactionCount

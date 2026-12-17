@@ -1,6 +1,6 @@
 """Check Android gallery, translation labels and PDF counters against the same locale's AVD.
 
-    python pipeline/localize14/android/gallery_check.py --review Review-16 --report result.json
+    python pipeline/localize14/android/gallery_check.py --review Review-17 --report result.json
 
 Covers the entire stationary gallery toolbar interval and both translation
 label changes, including the tail of Android's animated text spans. Check
@@ -134,8 +134,21 @@ def translations(path, raw):
             peak_lost = max(lost, peak_lost)
         if extra > .045 or lost > .035:
             failed.append(frame)
+    # On the way back to the channel only its own label may show. The chat
+    # leaving on top still covers the right part of the control at first.
+    back = (519, 533)
+    settled = glyph(dict(read_bands(path, [(537, 537)], roi))[537])
+    remains = 0.
+    for frame, image in read_bands(path, [back], roi):
+        area = np.s_[:, :500]
+        extra = float((glyph(image)[area] > cv.dilate(settled, kernel)[area]).sum() / settled.sum())
+        remains = max(extra, remains)
+        if extra > .045:
+            failed.append(frame)
+    intervals.append(back)
     return dict(frames=sum(b-a+1 for a, b in intervals), intervals=intervals, native=markers,
-                max_extra=round(peak_extra, 4), max_missing=round(peak_lost, 4), failed=failed)
+                max_extra=round(peak_extra, 4), max_missing=round(peak_lost, 4),
+                returning_extra=round(remains, 4), failed=failed)
 
 
 def download(path, raw):

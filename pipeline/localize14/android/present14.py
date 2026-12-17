@@ -7,8 +7,10 @@ over only where another real one fits this time window. Preserve source order.
 import numpy as np
 
 class Picker:
-    def __init__(self,y,height,name=None):
+    def __init__(self,y,height,name=None,grid=()):
         self.name=name
+        # Slots of scripted scrolls that keep one position per clip frame.
+        self.grid={slot for start,end in grid for slot in range(start,end+1)}
         self.top=y
         self.view=slice(y+12,y+height-5,6)
         self.samples=[]
@@ -63,6 +65,11 @@ class Picker:
             prev=cand
         first=min(prev.values(),key=lambda x:x[0])[2]
         if first is None:first=self.samples[-1]
+        if slot in self.grid:
+            # The list moves on just past the middle of a slot. Whatever is
+            # displayed at its centre shows exactly this slot's position.
+            shown=[s for s in self.samples if s[0]<=slot+.31 and s[2][0]>=self.position]
+            first=shown[-1] if shown else first
         if self.name=="effects" and 391<=slot<=404:
             from effect_sampling import nearest
             first=nearest(self,slot,first)

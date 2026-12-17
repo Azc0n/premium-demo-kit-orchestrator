@@ -1,4 +1,4 @@
-"""Publish independent four-language batches from a verified Review 16 playlist."""
+"""Publish independent four-language batches from the verified playlist of the current edition."""
 import argparse
 import ctypes
 import hashlib
@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from scene_spec import DIRS, SCENES
+from scene_spec import DIRS, EDITION, SCENES
 
 GROUPS = (('ar', 'be', 'nl', 'en'), ('fa', 'de', 'es', 'it'),
           ('pt-br', 'ko', 'ms', 'ru'), ('fr', 'id', 'uk', 'uz'), ('pl', 'tr', 'he', 'kk'))
@@ -41,10 +41,10 @@ def distribute(review, output, verify=False):
     per_lang = len(PLATFORMS) * len(SCENES)
     if len(groups) != sum(map(len, GROUPS)) or groups.keys() != DIRS.keys():
         raise ValueError('Language groups must cover the catalog exactly once')
-    if (manifest['edition'] != 16 or not manifest['complete'] or seal['playlistSHA256'] != sha
+    if (manifest['edition'] != EDITION or not manifest['complete'] or seal['playlistSHA256'] != sha
             or manifest['counts'] != dict.fromkeys(groups, per_lang)
             or len(manifest['clips']) != len(groups) * per_lang):
-        raise ValueError('Full verified Review 16 required')
+        raise ValueError(f'Full verified Review {EDITION} required')
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         root = output if verify else Path(temp) / 'batches'

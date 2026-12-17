@@ -311,6 +311,46 @@ def links(movie, raw):
     raise ValueError('Teleport page did not cross the editor')
 
 
+def recording(movie, raw):
+    """Follow the record button into the sent message, next to the returning microphone."""
+    disc, mic = [], []
+    for image in clip(movie, 379, 430):
+        b, g, r = image[850:1170, 250:780].astype('i2').transpose(2, 0, 1)
+        fill = ((b - g > 52) & (r - g > 22) & (g < 132)).astype('u1')
+        # The round button is the largest solid purple shape in every frame.
+        # Close the thin white glyph that can cut it in half as it changes.
+        solid = cv.erode(cv.morphologyEx(fill, cv.MORPH_CLOSE, np.ones((9, 9), 'u1')), np.ones((5, 5), 'u1'))
+        disc.append(int(cv.connectedComponentsWithStats(solid)[2][1:, 4].max(initial=0)))
+        # White on the button while recording, black in its own glass later.
+        area = image[1092:1140, 708:745].astype('i2')
+        mic.append(int(((area.max(2) < 125) | (area.min(2) > 226)).sum()))
+    # The rim of the departing button covers the microphone for a moment.
+    hidden = longest = 0
+    for ink in mic:
+        hidden = hidden+1 if ink < 60 else 0
+        longest = max(longest, hidden)
+    return {'record_button_px': min(disc), 'microphone_gap': longest, **scroll(movie, 600, 660)}
+
+
+def soft_edge(movie, raw):
+    """Rows fade out gradually under the privacy title, on the native 69-step scroll."""
+    steps, above = [], []
+    previous = None
+    for image in clip(movie, 148, 222):
+        strip = image[:, 620:736, 1]
+        rows = cv.resize(image[260:1000, 60:400, 1], (85, 740), interpolation=cv.INTER_AREA)
+        if previous is not None:
+            match = cv.matchTemplate(previous, rows[60:-160], cv.TM_CCOEFF_NORMED)[:, 0]
+            steps.append(int(match.argmax()) - 60)
+        previous = rows
+        # Values and arrows of the rows stay readable as soft shapes above
+        # the title. A painted header leaves this band perfectly flat.
+        above.append(float(np.ptp(strip[104:136].astype('f'), axis=1).mean()))
+    moving = [x for x in steps if x > 0]
+    return {'scroll_steps': len(moving), 'scroll_reverse': sum(x < 0 for x in steps),
+            'peak_step': max(steps), 'rows_above_title': round(float(np.quantile(above[25:], .8)), 1)}
+
+
 # Intervals where the moving history crosses the stationary native glass.
 EDGE_SWEEPS = {
     'infinite_reactions': (444, 478),
@@ -379,8 +419,10 @@ CHECKS = {
                      {'arrival_motion': (20., 255.), 'arrival_detail': (30, 255)}),
     'todo': (checklist, {'arrival_motion': (8., 255.), 'arrival_detail': (14, 255),
                          'separate_checks': 5}),
-    'voice_to_text': (lambda movie, _: scroll(movie, 600, 660),
-                      {'scroll_start': 612, 'scroll_end': 638, 'steps': 27,
+    'message_privacy_legacy': (soft_edge, {'scroll_steps': (58, 70), 'scroll_reverse': 0,
+                                           'peak_step': (24, 38), 'rows_above_title': (2., 255.)}),
+    'voice_to_text': (recording,
+                      {'record_button_px': (1500, 60000), 'microphone_gap': (0, 2), 'scroll_start': 612, 'scroll_end': 638, 'steps': 27,
                        'lost_steps': 0, 'peak_step': (71., 78.)}),
     'animated_userpics': (userpics, {'profile_start': 242, 'sheet_frames': (5, 10),
                                   'peak_change': (0., 20.), 'empty_socket_contrast': (0., 7.),

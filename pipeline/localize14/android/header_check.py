@@ -1,6 +1,6 @@
 """Check the moving history beneath Android's floating header against AVD masters.
 
-Run with --review Review-16 --report headers.json after installing takes.
+Run with --review Review-17 --report headers.json after installing takes.
 Comparisons use zero-based, inclusive frame intervals. The test checks the
 actual phone crop, both between system glyphs and just under the toolbar.
 Full-screen menus, page changes and the time spent outside a chat are omitted.

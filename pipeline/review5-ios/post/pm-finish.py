@@ -1875,7 +1875,15 @@ def cmd_scene(args) -> int:
     final_s = args.mock_scale * 0.974
     final_y = (args.mock_top + 6.0) * k
 
+    corner = None
+    if getattr(args, "device_mask", None):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+        import device_corners
+        corner = device_corners.load(args.device_mask, w)
+
     def card_mask(cw: int, ch: int, radius: float) -> Image.Image:
+        if corner is not None:
+            return device_corners.card(corner, cw, ch, w)
         ss = 4
         m = Image.new("L", (cw * ss, ch * ss), 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, cw * ss - 1, ch * ss - 1), radius=radius * ss, fill=255)
@@ -1884,6 +1892,8 @@ def cmd_scene(args) -> int:
     def outline(cw: int, ch: int):
         """Crisp 4x supersampled glass-bezel phone frame around a card of cw x ch, at the mock's scale."""
         pad = int(34 * k)
+        if corner is not None:
+            return device_corners.viewfinder(card_mask(cw, ch, 0), pad, k, int(0.40 * h * final_s)), pad
         ss = 4
         o = int(13 * k) * ss
         W, H = (cw + 2 * pad) * ss, (ch + 2 * pad) * ss
@@ -2665,6 +2675,7 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--mock-top", type=float, default=262.0, help="the card's top, px of the 780-wide clip")
     e.add_argument("--region", default="top")
     e.add_argument("--screen-width-pt", type=float, default=DEFAULT_SCREEN_W_PT)
+    e.add_argument("--device-mask", help="the delivery's bezel PNG: the card and its viewfinder take the device's corners")
     e.set_defaults(func=cmd_scene)
 
     t = sub.add_parser("taps", help="preview a taps.json over one still frame")

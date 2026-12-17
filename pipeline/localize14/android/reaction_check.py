@@ -255,11 +255,15 @@ def inspect(path):
         entry_report = entry.report()
         avatars = []
         for window in ((441,480),(960,1018)):
+            previous = 0.
             for i, image in section(*window):
                 peak = avatar_repetition(image)
                 avatars.append(peak)
-                if peak > .96:
+                # A copied portrait travels with the list for several frames.
+                # Two different people can match by chance on a single one.
+                if min(peak, previous) > .96:
                     problems.setdefault(i, []).append('repeated band in avatar')
+                previous = peak
         duck = []
         for i, image in section(*DUCK):
             area, dx, dy = duck_flight(image, i)

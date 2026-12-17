@@ -10,4 +10,4 @@ Clone into a path without spaces. Run from the repository root.
 ./render.sh
 ```
 
-[Review](pipeline/localize14/README.md) at `.local/output/Review-16/index.html`. Verified exports go to `.local/output/Final-16/`.
+[Review](pipeline/localize14/README.md) at `.local/output/Review-17/index.html`. Verified exports go to `.local/output/Final-17/`.

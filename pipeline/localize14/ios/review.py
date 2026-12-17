@@ -21,6 +21,9 @@ def touches(root,name):
         for event in t[6:]:
             if event.get('y')==197:
                 event['x']=min(event['x'],383.)
+    if name=='no_ads':
+        # The press belongs above the card that leaves with the duck.
+        t.clear()
     if name=='more_upload':
         t[0]['x']=48.;t[1]['x']=127.;t[2]['x']=123.
     if name=='wallpapers':

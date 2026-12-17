@@ -1,4 +1,4 @@
-"""Measure clearance between the Settings status emoji and Search in iOS exports."""
+"""Measure clearance between the Settings title, with or without a status emoji, and Search in iOS exports."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -16,6 +16,8 @@ from continuity import timeline
 
 # Fully docked titles, before the next page starts fading the toolbar.
 WINDOWS = {'last_seen': (43, 94), 'message_privacy_legacy': (49, 101)}
+# This account shows its plain name, without a status emoji or a Premium star.
+PLAIN = {'message_privacy_legacy'}
 
 
 def samples(path, start, stop):
@@ -33,7 +35,7 @@ def samples(path, start, stop):
         movie.release()
 
 
-def measure(frame, reference):
+def measure(frame, reference, plain=False):
     # The length of Edit pushes Search left by a language-specific amount.
     # The recorded Search glyph identifies the centre of its 44 pt glass.
     score_map = cv.matchTemplate(frame[115:219, 302:719, 1], reference, cv.TM_CCOEFF_NORMED)
@@ -45,9 +47,16 @@ def measure(frame, reference):
     # the blurred list icons behind the QR control on the far left.
     b, g, r = frame[136:197, 138:edge].astype('i2').transpose(2, 0, 1)
     yellow = (r-b > 82) & (g-b > 29) & (r > 137)
-    cols = np.flatnonzero(yellow.sum(0) >= 2)
+    blue = (b-r > 90) & (b > 150)
+    ink = np.maximum(np.maximum(r, g), b) < 118 if plain else yellow
+    cols = np.flatnonzero(ink.sum(0) >= 2)
     gap = int(edge-138-cols[-1]) if len(cols) else -1
-    return gap, int(yellow.sum()), edge, float(score)
+    badge = 0
+    if plain and len(cols):
+        # A badge would stand right after the last letter of the name.
+        after = np.s_[:, max(0, cols[-1]-40):]
+        badge = int(np.count_nonzero((yellow | blue)[after]))
+    return gap, int(ink.sum()), edge, float(score), badge
 
 
 def main():
@@ -84,15 +93,15 @@ def main():
                 raise ValueError(reference_error)
             if not timeline(path, frames(scene, 'iOS')):
                 raise ValueError('Invalid frame count or timestamps')
-            rows = [measure(f, reference) for _, f in samples(path, start, stop)]
-            gaps, area, edges, scores = zip(*rows)
+            rows = [measure(f, reference, scene in PLAIN) for _, f in samples(path, start, stop)]
+            gaps, area, edges, scores, badges = zip(*rows)
             result.update(minGapPx=min(gaps), minStatusInkPx=min(area),
                           closestFrame=start+gaps.index(min(gaps)),
                           searchLeftPx=round(float(np.median(edges))),
-                          searchMatch=round(min(scores), 4))
+                          searchMatch=round(min(scores), 4), maxBadgePx=max(badges))
             # The design inset is 8 pt (15.5 px). Allow for glyph
             # overhang, colour bleed and rounding after export.
-            if min(gaps) >= 12 and min(area) >= 90:
+            if min(gaps) >= 12 and min(area) >= 90 and max(badges) < 30:
                 result['status'] = 'ok'
         except (OSError, KeyError, ValueError, cv.error) as exc:
             result['error'] = str(exc)

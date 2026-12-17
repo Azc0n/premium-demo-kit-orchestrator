@@ -94,6 +94,9 @@ def prepare(lang,key,destination=None):
                 title,_,intro=beat['text'].partition('\n')
                 title=title.replace(' 🇦🇪','\u00a0🇦🇪')
                 beat['text']=title+'\n\n'+intro.lstrip('\n')
+    if scene=='no_ads':
+        from channel_scroll import lengthen,offsets
+        lengthen(script,offsets(I,lang))
     if scene=='voice_to_text' and lang=='fr':
         # Keep the French question and its punctuation together in the
         # outgoing iOS transcription, including the reaction transition.
@@ -363,6 +366,17 @@ def prepare(lang,key,destination=None):
     write(dst/'profile.json',profile);write(dst/'script.json',script)
     return dst,strings,options
 def capture(lang,key,n):
+    out=record(lang,key,n)
+    if key=='no_ads':
+        # Captions wrap to a different number of lines. Film once more with
+        # the measured travel, so the native loop closes without a montage.
+        from channel_scroll import calibrate
+        for attempt in range(3):
+            if calibrate(I,lang,(out/'autopilot.log').read_text()):break
+            out=record(lang,key,n)
+        else:raise ValueError('Channel scroll did not return to the first post')
+    return out
+def record(lang,key,n):
     from load import pace
     if key=="ai_compose" and (I/"hold-ai").exists():raise RuntimeError("AI retake deferred pending shorter copy")
     # Permit a clean checkout to borrow one idle simulator after the

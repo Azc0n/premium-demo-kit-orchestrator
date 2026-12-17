@@ -3,6 +3,8 @@ import cv2 as cv
 import numpy as np
 from rlottie_python import LottieAnimation
 
+from reaction_pane import lower
+
 
 def smooth(u):
     u = min(1., max(0., u))
@@ -45,28 +47,32 @@ def loaded_sheet(e):
     return viable
 
 
-def clear_camera(frame, top):
-    pane = frame[62:649, 36:624].copy()
-    frame[:110] = top
-    frame[110:697, 36:624] = pane
-
-
 class Duck:
     """Keep the selected duck opaque until the chat decoder catches up."""
     def __init__(self, e):
+        self.e = e
         self.art = LottieAnimation.from_tgs(str(e.path/'assets/packsnight/DuckEmoji/04-duck.tgs'))
-        # Takes differ by more than twenty ticks between the press and
+        # Takes differ by more than thirty ticks between the press and
         # the first usable pose. Do not use that delay as flight time.
-        for tick in range(355, 387):
+        self.ready = None
+        for tick in range(349, 387):
             pose = e.still(tick)
             r, g, b = cv.split(pose[468:557, 114:195])
             ys, xs = np.where((r>200) & (g>94) & (b<95))
             if len(xs)>420 and np.median(ys)>58:
+                # This exposure is the rest behind the whole flight. The
+                # pale disc of the burst must not be frozen into it.
+                r, g, b = cv.split(pose[470:592, 96:236].astype('i2'))
+                if np.count_nonzero((r>238) & (g>200) & (g<246) & (b<g-4)) > 1500:
+                    break
                 self.ready = tick
                 self.rear = pose[:649].copy()
-                break
-        else:
-            raise ValueError(('No seated Duck Emoji',e.code))
+                self.seat = pose[497:556,137:192].copy()
+                if tick >= 355:
+                    break
+        if self.ready is None:
+            raise ValueError(('retake, no seated Duck Emoji before the burst',e.code))
+        self.span = min(16, self.ready-336)
         # Restore the chip's blue seat only. The localized count, its
         # antialiased border and the message all come from this exposure.
         strip = np.median(self.rear[497:556, 192:195], axis=1, keepdims=True)
@@ -74,13 +80,11 @@ class Duck:
         inside = (x>=157) | (np.hypot(x-157.,y-528.)<24.)
         seat = self.rear[497:556, 144:192]
         seat[:] = np.where(inside[...,None],strip,seat)
-        self.seat = pose[497:556,137:192].copy()
-        self.top = e.still(116)[:110].copy()
         print('DUCK_LIFT',e.code,self.ready,flush=True)
 
     def frame(self, i, f):
         if i < 336:
-            clear_camera(f,self.top)
+            lower(self.e,i,f)
             if i == 335:
                 self.menu=f[:697].copy()
                 spot=self.menu[244:313,260:329]
@@ -94,7 +98,7 @@ class Duck:
         if i<348:
             a=smooth((i-338)/10.)
             cv.addWeighted(self.menu,1.-a,f[:697],a,0.,f[:697])
-        t=min(1.,(i-336)/16.)
+        t=min(1.,(i-336)/self.span)
         p=smooth(t)
         x=294.+(166.-294.)*p-20.*np.sin(np.pi*p)
         y=278.+(528.-278.)*p
@@ -107,8 +111,9 @@ class Duck:
         layer=cv.warpAffine(np.dstack((art[:,:,:3]*a,a)),transform,(90,90),flags=cv.INTER_CUBIC)
         dest=f[top:top+90,lo:lo+90]
         dest[:]=np.uint8(np.clip(.5+layer[:,:,:3]+dest*(1.-layer[:,:,3:]),0.,255.))
-        if i > self.ready-6:
-            blend=smooth((i-self.ready+6)/6.)
+        fade=min(6,self.ready-336-self.span)
+        if i > self.ready-fade:
+            blend=smooth((i-self.ready+fade)/fade)
             seat=f[497:556,137:192]
             cv.addWeighted(seat,1.-blend,self.seat,blend,0.,seat)
         return f
@@ -147,10 +152,11 @@ class Lift:
         self.art=LottieAnimation.from_tgs(str(e.path/'assets/picker/RoboEmoji/16_🤖.tgs'))
         self.mattes={}
         self.sheet=loaded_sheet(e)
-        e.prefetch([482,625,*range(801,844)])
+        e.prefetch([482,625,*range(797,844)])
         self.chip=None
         self.arrival=None
-        for i in range(801,866):
+        # A quick take lands a few ticks after the picker has faded.
+        for i in range(797,866):
             f=e.still(i)
             if self.chip is None:
                 r,g,b=cv.split(f[515:775,349:483])
@@ -176,17 +182,11 @@ class Lift:
         self.rear=e.still(482).copy()
         (x,y,w,h),self.chip_tick=self.chip
         self.target=y+h*.5-9.
-        # reaction14 stabilizes the message row during the native burst.
-        # Register the final face in those same output coordinates.
-        if self.arrival>=829:
-            import anchor8
-            self.ty+=float(anchor8.EXPAND[0]-anchor8.EXPAND[self.arrival-829])
         region=np.s_[y-5:y+h+5,x-5:x+w+5]
         stable=e.still(self.chip_tick)
         self.rear[region]=stable[region]
         self.rear[:,:320]=stable[:,:320]
         self.rear[y-4:]=stable[y-4:]
-        self.top=e.still(625)[:110].copy()
         print('ROBO_LIFT',e.code,self.sheet,self.arrival,pose,self.final,self.chip,flush=True)
 
     def sprite(self,tick):
@@ -254,8 +254,7 @@ class Lift:
 
     def draw(self,i,frame):
         if i<710:
-            clear_camera(frame,self.top)
-            return frame
+            return lower(self.e,i,frame)
         if i>=self.arrival:
             return frame
         if i<=788:
@@ -271,7 +270,7 @@ class Lift:
                 frame[134:338,400:730]=plate[134:338,400:730]
                 blank=frame[261:337,540:613]
                 blank[:]=np.median(frame[258:261,540:613],axis=0)
-            clear_camera(frame,self.top)
+            lower(self.e,i,frame)
             if i==788:
                 self.picker=frame.copy()
         elif i<=797:

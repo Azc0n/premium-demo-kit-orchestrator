@@ -5,6 +5,8 @@ import numpy as np
 # The AVD's animated spans finish at different times depending on the
 # common substring of each pair. Sample both runs away from that interval.
 ROLLS = ((90, 88, 120), (297, 296, 327))
+# The chat slides away from the channel in these frames, settled at the last one.
+BACK = (513, 534)
 # Interior of the native control up to the options button. The incoming
 # and outgoing labels both use this space, including the translated icon.
 BAND = np.s_[218:277, 70:683]
@@ -23,6 +25,34 @@ def separate(control):
     core = cv.dilate(glyph.astype('uint8'), np.ones((5, 5), 'uint8'))
     ink = (p - paper) * core[..., None]
     return paper, ink
+
+
+def returned(edit, i, frame):
+    """Show one label on the channel page while it comes back.
+
+    The client switches the label to the original language during the slide.
+    Where both phrases share letters, the tail of the longer one lingers over
+    the shorter one. The page itself stays in place under the leaving chat.
+    """
+    from channel_push import wall
+    if not BACK[0] <= i < BACK[1]:
+        return
+    edge = min(BAND[1].stop, wall(frame)-2) - BAND[1].start
+    if edge < 24:
+        return
+    _, settled = separate(edit.still(BACK[1])[BAND])
+    current = frame[BAND][:, :edge].astype('f')
+    paper, mixed = separate(current)
+    settled = settled[:, :edge]
+    used = np.flatnonzero(((settled[..., 0] < -13) | (mixed[..., 0] < -13)).any(0))
+    if not len(used):
+        return
+    col = np.arange(edge)
+    side = np.clip(np.minimum(col-used[0]+12, used[-1]+12-col)/8., 0., 1.)
+    row = np.arange(len(current))
+    side = side*np.clip(np.minimum(row-4, len(current)-2-row)/2., 0., 1.)[:, None]
+    current += (paper+settled-current)*side[..., None]
+    frame[BAND][:, :edge] = np.uint8(np.clip(current+.5, 0., 255.))
 
 
 def title(edit, i, frame):

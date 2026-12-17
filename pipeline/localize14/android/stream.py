@@ -94,7 +94,7 @@ class Take:
         self.origin=0
         self.exposures=[]
         self.head=sc.get("idleFrames",0)
-        self.rewind=32 if name=='more_upload' else 0
+        self.rewind={'more_upload':32,'no_ads':40}.get(name,0)
         self.rewind_frames=[]
         self.count+=self.head
         self.skip=sc.get('skipFrames',[0,0])
@@ -104,7 +104,8 @@ class Take:
         crop=1748 if self.total_height!=1170 else 1206
         import importlib,present14
         importlib.reload(present14)
-        self.sampler=present14.Picker(self.y,crop,name)
+        from scroll_grid import windows
+        self.sampler=present14.Picker(self.y,crop,name,windows(sc))
         self.dest=Path(str(stem)+'.cut.mov')
         if self.dest.exists():raise RuntimeError('would replace an existing recording')
         self.tmp=self.dest.with_suffix('.part.mov')

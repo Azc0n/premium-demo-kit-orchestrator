@@ -24,21 +24,3 @@ def matte(f,wall):
     fg.fill(0)
     cv.drawContours(fg,[k for k in shapes if cv.contourArea(k)>80],-1,1,cv.FILLED)
     return cv.GaussianBlur(fg.astype('f'),(5,5),.68)
-
-def hide_share(f,wall):
-    # Different locales move the native channel controls vertically. Determine
-    # the forward button from its colour and centre, not the message height.
-    region=f[:1052,416:485]
-    delta=cv.absdiff(region,wall[:1052,416:485])
-    blue=(region[...,2].astype('f')-region[...,0]>73)&(delta[...,0]>29)
-    cnt=cv.findContours(blue.astype('u1'),cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)[0]
-    for contour in cnt:
-        x,y,w,h=cv.boundingRect(contour)
-        if not (48<=w<=67 and 43<=h<=69 and abs(x+.5*w-34)<6):continue
-        a,b=max(0,y-14),min(1040,y+h+14)
-        if b<=a:continue
-        patch=f[a:b,400:500]
-        crop=wall[a:b,400:500]
-        yy,xx=np.ogrid[a:b,400:500]
-        fall=np.clip((39.-np.hypot(yy-(y+h*.5),xx-(416+x+w*.5)))/5.,0.,1.).astype('f')
-        patch[:]=cv.blendLinear(crop,patch,fall,1.-fall)

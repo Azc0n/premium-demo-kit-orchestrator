@@ -9,7 +9,7 @@ def fingerprint(file):
     return CACHE[key]
 
 def collect():
-    held=read(WORK.parent/'r16/report.json')['held']
+    held=read(WORK.parent/'r17/report.json')['held']
     motion=read(WORK.parent/'panel-motion/review.json')
     result={};totals=collections.Counter()
     for code in LANGS:

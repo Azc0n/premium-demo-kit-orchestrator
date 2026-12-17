@@ -36,9 +36,9 @@ class EdgeTests(unittest.TestCase):
 
     def test_both_directions_and_final_scanline(self):
         wall = np.full((1170, 780, 3), (226, 151, 124), 'u1')
-        card = wall.copy()
-        card[800:1040, 24:539] = 253
         for platform, stop in [('iOS', 1035), ('Android', 1017)]:
+            card = wall.copy()
+            card[800:1040, 24:662 if platform == 'iOS' else 539] = 253
             failures = [None, 'opening', 'return', 'last line', 'tap']
             if platform == 'Android':
                 failures.extend(('missing clock', 'sharp clock', 'frozen clock'))
@@ -95,7 +95,8 @@ class EdgeTests(unittest.TestCase):
         clips = {k: {'sha256': v['sha256']} for group in files.values() for k, v in group.items()}
         with patch('verification.read', side_effect=lambda p: files[p.name]):
             self.assertEqual(check_controls(Path('.'), clips, ['fa']),
-                             {'infinite_reactions': 1, 'business_bots': 1, 'quick_replies': 1, 'todo': 1, 'business_links': 1})
+                             {'infinite_reactions': 1, 'business_bots': 1, 'quick_replies': 1, 'todo': 1, 'business_links': 1,
+                              'voice_to_text': 1})
             with self.assertRaisesRegex(ValueError, 'Missing or unexpected'):
                 check_controls(Path('.'), clips, ['fa', 'en'])
             clips['fa/Android/business_bots']['sha256'] = 'old'

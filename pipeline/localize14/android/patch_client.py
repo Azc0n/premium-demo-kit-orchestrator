@@ -38,7 +38,9 @@ patch(gift,'final int centerPatternColor = patternColors[patternColors.length / 
 for t,key in [('ALERT_EMOJI_STATUS','documentId'),('ALERT_PREVIEW_LARGE','emoji_id'),('ALERT_PREVIEW_LARGE','tone.emoji_id')]:
     patch(editor,'new AnimatedEmojiDrawable(AnimatedEmojiDrawable.CACHE_TYPE_'+t+', currentAccount, '+key+')','AnimatedEmojiDrawable.make(currentAccount, AnimatedEmojiDrawable.CACHE_TYPE_'+t+', '+key+')')
 seeder=base/'messenger/promodemo/PromoDemoSeeder.java'
-patch(seeder,'    private final Map<String, TLRPC.Document> customEmoji = new HashMap<>();','''    private final Map<String, TLRPC.Document> customEmoji = new HashMap<>();
+# A later module edits this block. Its name marks it as present.
+if 'void warmCustomEmoji()' not in seeder.read_text():
+    patch(seeder,'    private final Map<String, TLRPC.Document> customEmoji = new HashMap<>();','''    private final Map<String, TLRPC.Document> customEmoji = new HashMap<>();
     private final java.util.ArrayList<AnimatedEmojiDrawable> warmDrawables = new java.util.ArrayList<>();
     private android.view.View warmView;
     void warmCustomEmoji() {
@@ -574,3 +576,8 @@ patch(preview, anchor, '''            public void setCustomEmojiEnterProgress(fl
 
             @Override
             protected void onShownCustomEmojiReactionDialog() {''')
+
+# Review 17 additions. Each module receives the same idempotent patch().
+import importlib
+for name in ('client_chat','client_screens','client_settings'):
+    importlib.import_module(name).apply(base,patch)

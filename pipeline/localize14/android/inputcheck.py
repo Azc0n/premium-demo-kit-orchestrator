@@ -22,6 +22,13 @@ def differences(a,b,prefix=''):
     else:
         yield dict(path=prefix,before=a,after=b)
 
+def neutral(data):
+    # VisualClock.option() falls back to the default for a missing object and
+    # for a missing key alike, so an empty visualClock changes nothing.
+    if isinstance(data,dict) and data.get('visualClock')=={}:
+        data={k:v for k,v in data.items() if k!='visualClock'}
+    return data
+
 def strings(path):
     return {x.get('name'):x.text for x in ET.parse(path).getroot() if x.tag=='string'}
 
@@ -38,7 +45,7 @@ def inspect(code,name):
             if not theirs.is_file():
                 keys.append(dict(path=ref.name,missing=True))
                 continue
-            for entry in differences(read(theirs),read(ref),ref.name):
+            for entry in differences(neutral(read(theirs)),neutral(read(ref)),ref.name):
                 if not entry['path'].endswith('.capture.timeScale'):keys.append(entry)
         for ref in [folder/'website/teleport-night.html',folder/'article.md',folder/'markdown/workout.md',folder/'assets/gifts.android.json',
                     folder/'assets/emoji/doneAnimatedSticker.tgs']:

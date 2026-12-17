@@ -24,20 +24,16 @@
     "phone": "14155550199",
     "premium": false
   },
-  "customEmoji": {
-    "duck-graduate": "assets/duck-graduate.tgs"
-  },
   "contacts": [
     {
       "kind": "user",
-      "firstName": "Stealth Duck",
+      "firstName": "Alice",
       "lastName": "",
-      "username": "stealthduck",
+      "username": "alice",
       "contact": false,
-      "premium": true,
+      "premium": false,
       "isOnline": true,
-      "avatarPath": "assets/stealth-duck.jpg",
-      "emojiStatus": "duck-graduate",
+      "avatarPath": "assets/viewer-me.jpg",
       "requiresPremium": true,
       "chargesStars": 0,
       "messages": [],
@@ -47,7 +43,7 @@
     }
   ],
   "dialogOrder": [
-    "Stealth Duck"
+    "Alice"
   ],
   "starsPaidMessagesAvailable": false,
   "traceVisualClock": true,

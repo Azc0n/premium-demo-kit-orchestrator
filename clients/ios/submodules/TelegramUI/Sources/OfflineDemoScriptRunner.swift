@@ -205,6 +205,23 @@ final class OfflineDemoScriptRunner: NSObject {
             var insets = list.insets
             insets.bottom += extra
             list.transaction(deleteIndices: [], insertIndicesAndItems: [], updateIndicesAndItems: [], options: [.Synchronous], updateSizeAndInsets: ListViewUpdateSizeAndInsets(size: list.bounds.size, insets: insets, duration: 0.0, curve: .Default(duration: nil)), updateOpaqueState: nil)
+            if let by = params["by"]?.doubleValue, let duration = params["duration"]?.doubleValue, let listView = list as? ListViewImpl {
+                // message_privacy_legacy: `by` pt towards the end on every display tick, a cosine with a little more
+                // speed in the middle, so the navigation bar's edge effect samples the live rows all the way
+                let start = runner.now
+                var applied = 0.0
+                runner.animations.append((end: start + duration, update: { now in
+                    let t = min(1.0, max(0.0, (now - start) / duration))
+                    let progress = 0.5 * (1.0 - cos(t * Double.pi)) + 0.062 * pow(sin(t * Double.pi), 3.0)
+                    let target = by * progress
+                    if target > applied {
+                        let _ = listView.scrollWithDirection(.down, distance: CGFloat(target - applied))
+                        applied = target
+                    }
+                }))
+                runner.log("command itemListScroll: by \(by) over \(duration) s at \(runner.round3(start))")
+                return
+            }
             // params.offset < 0: only the inset (a list applies it with its next transaction, ~1 s later in last_seen A)
             let offset = CGFloat(params["offset"]?.doubleValue ?? 140.0)
             let ok = offset >= 0.0 ? list.scrollToOffsetFromTop(offset, animated: true) : false
@@ -260,13 +277,34 @@ final class OfflineDemoScriptRunner: NSObject {
             runner.noForwardsDissolve(params)
         },
         // no_ads: the ad's ✕ action (Premium: the app's dust + collapse) — the ring is the beat's touch-less tap.
-        "openNoAdsDemo": { runner, _ in
+        "openNoAdsDemo": { runner, params in
             guard let chat = runner.targets.currentChat, let interaction = chat.controllerInteraction else {
                 runner.log("command openNoAdsDemo: no chat")
                 return
             }
+            // card false: the ad leaves the list without its flying copy
+            TelegramOfflineDemo.liftsRemovedAd = params["card"]?.boolValue ?? true
             interaction.openNoAdsDemo()
             runner.log("command openNoAdsDemo")
+        },
+        // no_ads: message params.message (from the newest) leaves the picture for params.duration s. Its row stays.
+        "blinkMessage": { runner, params in
+            let n = Int(params["message"]?.doubleValue ?? 0)
+            guard let node = runner.demoHistoryMessage(n)?.node else {
+                runner.fail("blinkMessage: message \(n) is not on screen")
+                return
+            }
+            let duration = params["duration"]?.doubleValue ?? 1.0
+            let start = runner.now
+            node.alpha = 0.0
+            runner.log("command blinkMessage \(n): hidden at \(runner.round3(start))")
+            runner.animations.append((end: start + duration, update: { [weak runner, weak node] now in
+                guard let runner, let node, now - start >= duration, node.alpha == 0.0 else {
+                    return
+                }
+                node.alpha = 1.0
+                runner.log("command blinkMessage \(n): back at \(runner.round3(now))")
+            }))
         },
         // last_seen: the contact's status becomes "last seen today at <time>" (params: peer, time "9:41").
         "revealLastSeen": { runner, params in

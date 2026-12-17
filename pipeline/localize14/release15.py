@@ -1,21 +1,21 @@
-"""Build Review 16 from verified, current English or translated simulator masters.
+"""Build the current review edition from verified, current English or translated simulator masters.
 
 A file enters the viewing set after both the delivery receipt and the actual
 motion fingerprint match. No copies of a different locale can fill in for a take.
 """
 from deliver import *
-from scene_spec import CHANNEL_REGISTRATION,valid_flights,current_effects,current_link_date
+from scene_spec import EDITION,REVIEW,STATE_DIR,CHANNEL_REGISTRATION,valid_flights,current_effects,current_link_date
 import continuity
 import provenance
 from names import names
 from approved import master
 import fcntl,shutil,collections
 from datetime import datetime
-PACK=HOME/'Review-16'
+PACK=HOME/REVIEW
 MEDIA=PACK/'premium'
-STATE=WORK/'r16'
+STATE=WORK/STATE_DIR
 STATE.mkdir(parents=True,exist_ok=True)
-TEMPLATE=HERE/'review15.html'
+TEMPLATE=HERE/'review.html'
 CLIPS=json.loads(CATALOG.read_text())['shows']
 TITLES=[(s['id'],s['title'],s['tracks']['iOS']['new']['frames']) for s in CLIPS]
 JOBS=[(c,p,k) for c in DIRS for k in SCENES for p in PLAT]
@@ -110,9 +110,11 @@ def check(job,rec,base):
                 or registration.get('clock')!='mic-and-bubble-4'
                 or registration.get('reaction')!='thumb-mask-v1'):
             return 'check voice anchor'
-        if name=='no_ads' and (registration.get('gameplay')!='registered-60-v5' or registration.get('underGlass')!=CHANNEL_REGISTRATION[platform] or set(registration.get('scroll',{}))!={'32','225'}):
-            return 'check movie clock'
-        if name=='no_ads' and platform=='Android' and not registration.get('poll'):
+        if name=='no_ads' and registration.get('underGlass')!=CHANNEL_REGISTRATION[platform]:
+            return 'check channel registration'
+        if name=='no_ads' and registration.get('background',{}).get('status')!='ok':
+            return 'check channel background'
+        if name=='no_ads' and platform=='Android' and not registration.get('counter'):
             return 'check localized poll return'
     if lang!='en' and (rec['sha256']==base['sha256'] or rec['input']==base['input']):return 'duplicate English'
     if platform=='Android' and name=='profile_badge':
@@ -139,11 +141,11 @@ def player(entries,complete):
     counts=dict(collections.Counter(k.split('/')[0] for k in entries))
     reference_available=all((PREV/p/(n+'.mp4')).is_file() for n in SCENES for p in PLAT)
     # A standalone checkout only needs the new takes. Enable before/after
-    # comparison when a complete, adjacent Review 15 is available.
-    prior=HOME/'Review-15'
+    # comparison when the complete, adjacent previous edition is available.
+    prior=HOME/f'Review-{EDITION-1}'
     old=read(prior/'clips.json',{})
     previous={}
-    if old.get('edition')==15 and old.get('complete') and set(old['clips'])==set(map(pathkey,JOBS)):
+    if old.get('edition')==EDITION-1 and old.get('complete') and set(old['clips'])==set(map(pathkey,JOBS)):
         for q,v in old['clips'].items():
             c,p,k=q.split('/')
             if not (prior/'premium'/DIRS[c]/PLAT[p]/(k+'.mp4')).is_file():
@@ -152,13 +154,14 @@ def player(entries,complete):
             previous[c+'/'+PLAT[p]+'/'+k]=v['sha256'][:12]
     data=dict(names=names,dirs=DIRS,features=TITLES,live=live,versions=versions,count=len(entries),
               referenceAvailable=reference_available,previous=previous,
-              complete=complete,stamp=datetime.now().strftime('%d.%m · %H:%M'))
+              complete=complete,edition=EDITION,stamp=datetime.now().strftime('%d.%m · %H:%M'))
     jsondata=json.dumps(data,ensure_ascii=False)
     write(PACK/'.premium-review-live.js','window.premiumUpdate('+jsondata+');')
     import review_changes
     write(PACK/'changes.html',review_changes.generate(data))
-    write(PACK/'index.html',TEMPLATE.read_text().replace('__STATE__',jsondata))
-    write(PACK/'clips.json',dict(edition=16,baseline=13,counts=counts,complete=complete,
+    page=TEMPLATE.read_text().replace('__EDITION__',str(EDITION)).replace('__PREVIOUS__',str(EDITION-1))
+    write(PACK/'index.html',page.replace('__STATE__',jsondata))
+    write(PACK/'clips.json',dict(edition=EDITION,baseline=13,counts=counts,complete=complete,
           frames=sum(v['frames'] for v in entries.values()),clips=entries))
     proof=PACK/'verification.json'
     if proof.exists() and read(proof,{}).get('playlistSHA256')!=digest(PACK/'clips.json'):

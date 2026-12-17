@@ -36,7 +36,8 @@ def closing(t):
     # Localized strings are values passed through argv, never source code.
     exec(compile(body,str(path),'exec'),module.__dict__)
     args=module.build_parser().parse_args(['scene','--in',str(t.input),'--out',str(t.dir/'unused.mkv'),
-        '--label',t.strings['Screenshot Blocked'],'--still','645','--status-frame','253'])
+        '--label',t.strings['Screenshot Blocked'],'--still','645','--status-frame','253',
+        '--device-mask',str(Path(__file__).resolve().parents[1]/'bootstrap/bezels/iOS Top.png')])
     keyboard=np.asarray(module.Image.open(path.with_name('pm-keyboard.png')).convert('RGB'))
     keyboard=cv.resize(keyboard,(780,round(len(keyboard)*780/keyboard.shape[1])),interpolation=cv.INTER_AREA)
     # Validate that the native device has actually hidden the chat contents.

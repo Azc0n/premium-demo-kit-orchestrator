@@ -76,8 +76,6 @@ def scene(lang,name,N,normalized,overlay,clip):
         from adjacent import sticker_phases
         passes['C']=enumerate(sticker_phases(f for i,f in passes['C']))
     if legacy:
-        from scroller import privacy
-        passes['A']=enumerate(privacy((f for i,f in passes['A'])))
         from review import script
         class Projection:effect=module_fx
         script('review9/ios17/settings8.py').settle_flip(Projection())

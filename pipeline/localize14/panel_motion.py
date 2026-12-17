@@ -10,8 +10,9 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 from deliver import WORK, HOME, digest, ff, sp
+from scene_spec import REVIEW
 
-PACK=HOME/'Review-16'
+PACK=HOME/REVIEW
 ROOT=WORK/'panel-motion'
 ROOT.mkdir(parents=True,exist_ok=True)
 cv.setNumThreads(1)

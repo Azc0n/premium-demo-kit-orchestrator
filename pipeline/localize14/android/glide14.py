@@ -55,8 +55,7 @@ class Scroll:
                 strength=cv.erode(quality.reshape(1,-1),np.ones((1,5),'u1'))[0]
                 correction*=ramp((strength-.65)/.20)
                 correction*=ramp(np.minimum(np.arange(len(axis)),np.arange(len(axis))[::-1])/4.)
-                limit=15. if self.name=='translations' else 9.
-                for slot,value in enumerate(np.clip(correction,-limit,limit)):
+                for slot,value in enumerate(np.clip(correction,-9.,9.)):
                     self.shift[slot+start]=float(value)
         finally:
             cap.release()
@@ -66,16 +65,7 @@ class Scroll:
         delta=self.shift.get(i,0.)
         if abs(delta)<.085:return f
         y,x=np.ogrid[:1170,:780]
-        if self.name=='translations':
-            # Keep the patterned paper and floating toolbar stationary.
-            # Register only the white chat bubbles and their ink. Grow a
-            # mask from the white field to include text and photo borders.
-            top=316 if 198<=i<=237 else 281
-            light=np.uint8(f.min(2)>236)
-            field=cv.morphologyEx(light,cv.MORPH_CLOSE,cv.getStructuringElement(cv.MORPH_ELLIPSE,(23,23)))
-            spread=cv.GaussianBlur(cv.dilate(field,np.ones((9,9),'u1')).astype('f'),(13,13),3.)
-            zone=ramp((y-top)/24.)*ramp((1061-y)/23.)*spread
-        elif self.name=='gifts' and 501<=i<=541:
+        if self.name=='gifts' and 501<=i<=541:
             zone=np.broadcast_to(ramp((y-497.)/51.)*ramp((1170-y)/26.),(1170,780))
         elif self.name=='gifts' and i>900:
             zone=np.broadcast_to(ramp((y-247.)/66.)*ramp((1170-y)/26.),(1170,780))

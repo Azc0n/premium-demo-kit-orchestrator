@@ -1,6 +1,6 @@
 """Check the Android business_links date in the exported phone crop.
 
-Run with --review Review-16 --report links.json. The test uses the delivered
+Run with --review Review-17 --report links.json. The test uses the delivered
 video alone, without the AVD take or any external colour reference.
 """
 import argparse

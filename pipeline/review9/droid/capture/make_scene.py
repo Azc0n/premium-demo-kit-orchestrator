@@ -7,12 +7,25 @@ def prepare(project,folder):
  original=project/'pipeline/review5-android/finish.py'
  assert hashlib.sha256(original.read_bytes()).hexdigest()=='b2b9d0bd25bd53d579433af8ab7edb1e3de784eab39f40a0ebddd8ca7f15576e'
  s=original.read_text()
- # ImageDraw draws arcs inside the bounds, but centres vertical strokes.
- # Align both left segments with the inside of the supersampled arc.
- for offset in ('R','side'):
-  old=f'd.line((l, t + {offset}, l, t + {offset} +'
-  assert s.count(old)==1
-  s=s.replace(old,old.replace('l, t','l + lw // 2 - 1, t'))
+ # The reduced screen and the viewfinder follow the corners of the phone
+ # in the delivery mask. At full scale they coincide with that mask.
+ tools=project/'pipeline/tools'
+ bezel=project/'pipeline/localize14/bootstrap/bezels/Android Top.png'
+ start=s.index('    def card_mask(cw: int, ch: int, radius: float)')
+ stop=s.index('    # the label: crossed camera + text',start)
+ s=s[:start]+f'''    sys.path.insert(0, {str(tools)!r})
+    import device_corners
+    corner = device_corners.load({str(bezel)!r}, w)
+
+    def card_mask(cw: int, ch: int, radius: float) -> Image.Image:
+        return device_corners.card(corner, cw, ch, w)
+
+    def outline(cw: int, ch: int):
+        pad = int(34 * k)
+        side = int(0.40 * h * final_s)
+        return device_corners.viewfinder(card_mask(cw, ch, 0), pad, k, side, 5., 14., 38.), pad
+
+'''+s[stop:]
  # The status clock is outside the phone for the vignette, inside for the
  # full-screen chat. Fade the caption earlier to clear the returning title.
  src='fade = 1.0 if f < args.zoom else max(0.0, 1.0 - (f - args.zoom) / 10.0)'

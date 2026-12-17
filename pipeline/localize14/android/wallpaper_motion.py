@@ -11,10 +11,10 @@ import json
 import cv2 as cv
 import numpy as np
 
-from wall_clock import CLOCK, OUTPUT_FRAMES, RAW_FRAMES
+from wall_clock import CLOCK, OUTPUT_FRAMES, PIXEL_FRAMES, REST_FRAMES
 
 T = CLOCK['Android']
-VERSION = 'Pixel wallpaper clock 4.'
+VERSION = 'Pixel wallpaper clock 6.'
 
 
 def position(j):
@@ -38,18 +38,15 @@ def position(j):
         return min(341+j-T[341], max(570,601+j-T[601]))
     if j < T[604]:
         return min(601+j-T[601], 603)
-    if j < T[681]:
-        return 681+j-T[681]
-    if j < T[691]:
-        return max(681,691+j-T[691])
-    return 691+j-T[691]
+    # The card, the new wallpaper and the reaction play as recorded.
+    return 604+j-T[604]
 
 
 class TimedSource:
     """Stream through the source once. Stills still use camera frame numbers."""
     def __init__(self, native):
         self.native = native
-        if native.count < RAW_FRAMES:
+        if native.count < PIXEL_FRAMES:
             raise ValueError(('Pixel wallpaper capture length', native.count))
         self.count = OUTPUT_FRAMES
 
@@ -279,24 +276,12 @@ class Presentation:
         return src
 
     def confirmation(self, j, i, f):
-        g, e = self.gallery,self.edit
-        # The first eight captures are hidden by the foreground page.
-        # Reveal the scrolling conversation behind a slower native slide.
-        if i<616:f=e.still(616).copy()
-        g.live_header(e,i,f)
-        g.card(e,i,f)
-        if i>=616:
-            y = e.post_top-423
-            if i<624:
-                y += (105,84,57,39,24,15,9,3)[i-616]
-            box = np.s_[y:y+390,357:747]
-            mix = g.glass.amount(i)
-            paper = self.paper[box]
-            if mix:paper = paper + mix*(g.glass.photo()[box]-paper)
-            tick = j-(T[691]-691)
-            f[box]=np.uint8(np.clip(self.pose(tick,paper)+.5,0,255))
+        # The app dissolves the two screens into each other. Slide the preview
+        # away instead, over the first exposure of the chat without it.
+        if i<616:f=self.edit.still(616).copy()
+        self.gallery.live_header(self.edit,min(i,691),f)
         if j<T[604]+24:
-            return self.native.leave(e,603+15*(j-T[604])/24.,f)
+            return self.native.leave(self.edit,603+15*(j-T[604])/24.,f)
         return f
 
     def __call__(self, src, geo, j, f):
@@ -304,7 +289,7 @@ class Presentation:
         g, e, native = self.gallery,self.edit,self.native
         if not self.prepared:
             e.src,e.geo,e.crop = src.native,geo,geo.crop
-            e.prefetch([0,98,175,213,276,298,316,319,339,376,421,600,616,632,643,681,716])
+            e.prefetch([0,98,175,213,276,298,316,319,339,376,421,600,616])
             native.preview=g.preview
             self.prepared=True
         if j<T[94]:return self.initial(j,f)
@@ -317,5 +302,5 @@ class Presentation:
         if T[341]-9<=j<T[341]+29:return self.night(j)
         if 376<=i<=470:return self.dimmer(i)
         if j<T[604]:return g.preview(e,i,f)
-        if j<T[691]:return self.confirmation(j,i,f)
+        if i<700:return self.confirmation(j,i,f)
         return g.finish(e,i,f)

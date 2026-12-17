@@ -96,6 +96,9 @@ class Bite:
         self.track=np.pad(np.float32(LOWER[platform]),(4,80),mode='edge')
         z=smooth(self.track,1.18)
         self.glide=self.track+(z-self.track)*soft((np.arange(len(z))-4)/4.)
+        # Sticker phase at frame 0, size, and offset from the post above it.
+        self.clock,self.side,self.left,self.drop=(19,350.,36.5,21.8) if self.ios else (24,390.,25.,11.)
+        self.tone=None
     def setup(self,src,geo):
         initial=src.frame(geo.crop,123)
         after=src.frame(geo.crop,196)
@@ -104,16 +107,16 @@ class Bite:
         self.share=after[914:997,407:493].copy()
     def actor(self,f,i,bottom,*,full=False):
         ios=self.ios
-        phase=(i+(19 if ios else 24))%180
+        phase=(i+self.clock)%180
         k=soft((i-130.)/8.)*soft((182.-i)/12.)
         # The duck leans into the incoming sheet then pops upright on
         # the final snap. Keep the native sheet baseline during the move.
         tug=math.exp(-((i-148.)/3.7)**2)
         gulp=math.exp(-((i-161.)/3.7)**2)
         nod=math.exp(-((i-157.)/3.8)**2)
-        side=(350. if ios else 390.)
-        ox=(36.5 if ios else 25.)+6*k-9*tug+6*gulp
-        oy=bottom+(21.8 if ios else 11.)+6*nod-14*gulp-4*tug
+        side=self.side
+        ox=self.left+6*k-9*tug+6*gulp
+        oy=bottom+self.drop+6*nod-14*gulp-4*tug
         sx=side*(1.+.035*nod-.035*gulp)
         sy=side*(1.-.037*nod+.039*gulp)
         oy+=side-sy
@@ -122,6 +125,7 @@ class Bite:
         if 124<=i<=168:
             img,x,y,cover=jaw(img,i)
         else:x,y=234,365
+        if self.tone is not None:img=self.tone(img)
         point=(x*sx/512+ox,y*sy/512+oy)
         mat=np.float32([[sx/512,0,ox],[0,sy/512,oy]])
         y0,y1=round(oy)-4,min(round(oy+sy)+4,len(f) if full else 1006)

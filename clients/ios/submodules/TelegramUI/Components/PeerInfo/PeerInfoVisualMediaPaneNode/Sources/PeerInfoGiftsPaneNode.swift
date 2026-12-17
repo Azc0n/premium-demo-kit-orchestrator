@@ -226,6 +226,7 @@ public final class PeerInfoGiftsPaneNode: ASDisplayNode, PeerInfoPaneNode, PeerI
                     hit(view.convert(CGPoint(x: rect.midX, y: rect.midY), to: nil))
                 }
                 self.setCurrentCollection(collection: .collection(id))
+                (self.tabSelector.view as? TabSelectorComponent.View)?.scrollToItem(AnyHashable(id), transition: .easeInOut(duration: 0.3))
             }
         }
         self.collectionsDisposable = (profileGiftsCollections.state

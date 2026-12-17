@@ -81,6 +81,13 @@ class Lift:
         portrait=ease(((35. if self.ios else 45.)+.8-np.hypot(xx-ax,yy-ay))/1.5)
         self.body=np.maximum(self.body,portrait.astype('f'))
         self.blend=ease((yy-status)/25.).astype('f')
+        self.glyphs=None
+        if self.ios:
+            # The blurred chat continues to the top of the screen. Put only
+            # the clock, island and indicators over it. A strip of the native
+            # backdrop would end in a horizontal line below the status bar.
+            from page15 import status as status_glyphs
+            self.glyphs=status_glyphs(settled)[0]
         self.share=ease((33.-np.hypot(xx-self.a[2]-(47 if self.ios else 51),
                                      yy-bottom+(26 if self.ios else 42)))/2.).astype('f')
         self.back=self.background(1.)
@@ -101,9 +108,11 @@ class Lift:
         # Keep every live frame inside the card and palette. Preserve the
         # native status glyphs as well as tap ripples outside the avatar.
         m=self.mask.copy()
-        m[:195]=np.maximum(m[:195],1.-self.blend[:195])
+        if not self.ios:m[:195]=np.maximum(m[:195],1.-self.blend[:195])
         result=cv.blendLinear(frame,self.under,m,1.-m)
-        if not self.ios:
+        if self.ios:
+            self.status(result)
+        else:
             # Transfer only the touch contribution. Copying the full
             # pixels from the original ring restores the hidden message
             # wherever the expanding touch crosses its old silhouette.
@@ -113,6 +122,10 @@ class Lift:
             weight=cv.GaussianBlur(ring,(7,7),1.5)*(1.-m[q])
             result[q]=np.clip(.5+result[q]+delta*weight[...,None],0.,255.).astype('u1')
         return result
+
+    def status(self,f,strength=1.):
+        area=f[:len(self.glyphs)]
+        area[:]=np.rint(area*(1.-self.glyphs*strength))
 
     @staticmethod
     def progress(i):
@@ -145,8 +158,16 @@ class Lift:
             return cv.blendLinear(layer,out,m,1.-m)
         blur=ease((i-31.)/22.)
         bg=self.background(blur)
-        m=np.broadcast_to(self.blend,(1170,780)).copy()
-        bg=put(f,bg,m)
+        if self.ios:
+            # Hand the native top edge over while the blur is still small.
+            self.status(bg)
+            q=float(ease((i-31.)/6.))
+            if q<1.:
+                m=np.broadcast_to(np.maximum(self.blend,q),(1170,780)).astype('f')
+                bg=put(f,bg,m)
+        else:
+            m=np.broadcast_to(self.blend,(1170,780)).copy()
+            bg=put(f,bg,m)
         if i<37:
             bg=put(bg,self.first,self.share*(1.-float(ease((i-31.)/6.))))
         # Both palettes settle before the first accent change. Carry the

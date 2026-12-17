@@ -5,64 +5,6 @@ from pathlib import Path
 def sm(t):q=np.clip(t,0,1);return q*q*(3.-2.*q)
 def slide(im,dy):
     return cv.warpAffine(im,np.float32([[1,0,0],[0,1,dy]]),(780,1170),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
-def scroll_end(tail,first,wall):
-    """Register the final native scroll to the opening poll, independent of language line count."""
-    def mono(f):return cv.cvtColor(f[:960,56:560],cv.COLOR_RGB2GRAY)
-    g=[mono(f) for f in tail]
-    def step(a,b):
-        scores=cv.matchTemplate(a,b,cv.TM_CCOEFF_NORMED)
-        return scores.argmax(),float(scores.max())
-    shifts=[0]
-    for a,b in zip(g,g[1:]):
-        y,score=step(a,b[:352])
-        if score<.72:
-            y2,w=step(a[175:],b[175:492])
-            if w>score:y,score=y2,w
-        if score<.3 or y>520:y=0
-        shifts.append(shifts[-1]+y)
-    anchor=mono(first)[:305]
-    missing=[]
-    for k,v in enumerate(g):
-        if shifts[k]>235:
-            y,score=step(v,anchor)
-            if score>.87:missing.append(y+shifts[k])
-    if not missing:raise ValueError('Could not locate the repeated poll')
-    length=round(float(np.median(missing)))
-    if length<710 or length>1410:raise ValueError(('Unexpected scroll',length))
-    # Preserve static toolbar and background. Sample each moving section only
-    # where the original glass has not clipped the source first.
-    canvas=np.empty((length+1170,780,3),'uint8')
-    from channel import matte
-    mask=np.zeros(canvas.shape[:2],'f')
-    canvas[:1170]=tail[0]
-    mask[:1170]=matte(tail[0],wall)
-    last=0
-    for n,dy in enumerate(shifts):
-        if dy<=last or dy>length-130:continue
-        join=min(745,920-dy+last)
-        canvas[dy+join:dy+1080]=tail[n][join:1080]
-        mask[dy+join:dy+1080]=matte(tail[n],wall)[join:1080]
-        last=dy
-    canvas[length:]=first
-    mask[length:]=matte(first,wall)
-    y=np.arange(1170,dtype='f')[:,None]
-    for j,f in enumerate(tail):
-        t=max(0.,min(1.,(j-5.)/(len(tail)-10.)))
-        q=4*t**3 if t<.5 else 1.-4*(1.-t)**3
-        pos=length*q
-        if pos<=.1:yield f;continue
-        if length-pos<=.1:yield first.copy();continue
-        top=int(pos);a=pos-top
-        layer=cv.addWeighted(canvas[top:top+1170],1.-a,canvas[top+1:top+1171],a,0.)
-        weights=cv.addWeighted(mask[top:top+1170],1.-a,mask[top+1:top+1171],a,0.)
-        layer=cv.blendLinear(layer,wall,weights,1.-weights)
-        # Keep a single registered exposure across the visible list.
-        # The frozen opening title must never blend with its moving copy.
-        blend=sm((1071-y)/35.)
-        base=cv.addWeighted(tail[0],1.-q,first,q,0.)
-        result=cv.blendLinear(layer,base,np.broadcast_to(blend,(1170,780)).copy(),np.broadcast_to(1.-blend,(1170,780)).copy())
-        yield result
-
 def disclosure(stream,root):
     # Geometry of the native row changes with bio length. Match the map thumbnail
     # between the two end states and move the address with the expanding card.
@@ -97,7 +39,7 @@ def smoothloop(seq,N,name):
     for j,f in enumerate(seq):
         if j==0:first=f.copy()
         fade=13 if name in ('todo','ai_compose','animated_emoji','saved_tags') else 7
-        if j>N-1-fade and name not in ('no_ads',):
+        if j>N-1-fade:
             a=sm((j-N+1+fade)/fade)
             f=cv.addWeighted(f,1.-a,first,a,0.)
         yield f
@@ -190,21 +132,4 @@ def edit(seq,name,N,root):
         from location import atlas
         yield from atlas(seq);return
     if name=='business_hours':yield from disclosure(seq,root);return
-    if name=='no_ads':
-        from channel import hide_share,wallpaper
-        tail=[];buffer=[]
-        for i,f in enumerate(seq):
-            if i==0:first=f.copy()
-            if i<75:yield f
-            elif i<100:buffer.append(f)
-            else:
-                if i==100:
-                    wall=wallpaper(first,f)
-                    for z in buffer:hide_share(z,wall);yield z
-                    buffer.clear()
-                hide_share(f,wall)
-                if i<225:yield f
-                else:tail.append(f)
-        yield from scroll_end(tail,first,wall)
-        return
     yield from seq

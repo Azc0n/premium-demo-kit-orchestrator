@@ -1419,6 +1419,10 @@ public class ChatMessageBubbleItemNode: ChatMessageItemView, ChatMessagePreviewI
                 if sourceSize.width > 0.0, statusContainerNode.contentRect.width > 0.0 {
                     transition.vertical.animateTransformScale(node: statusContainerNode.contentNode, from: sourceSize.width / statusContainerNode.contentRect.width)
                 }
+                if TelegramOfflineDemo.isEnabled {
+                    // The button's first picture belongs to the commit that starts the flight.
+                    statusContainerNode.contentNode.recursivelyEnsureDisplaySynchronously(true)
+                }
                 statusContainerNode.contentNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.06)
                 
                 contentNode.interactiveFileNode.animateSent()

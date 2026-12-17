@@ -17,12 +17,13 @@ class UnifiedSource(unittest.TestCase):
                          [('en','ios','no_ads'),('de','ios','no_ads')])
 
     def test_wallpaper_clocks(self):
-        from wall_clock import at, RAW_FRAMES, OUTPUT_FRAMES
-        for platform, taps in [('iOS', (180,206,232,266)), ('Android', (140,178,216,281))]:
+        from wall_clock import at, RAW_FRAMES, PIXEL_FRAMES, OUTPUT_FRAMES
+        for platform, taps, count in [('iOS', (180,206,232,266), RAW_FRAMES),
+                                      ('Android', (140,178,216,281), PIXEL_FRAMES)]:
             self.assertEqual([at(platform,tick) for tick in taps], [225,285,345,405])
-            self.assertEqual(at(platform,RAW_FRAMES),OUTPUT_FRAMES)
+            self.assertEqual(at(platform,count),OUTPUT_FRAMES)
             self.assertEqual(frames('wallpapers',platform),OUTPUT_FRAMES)
-            self.assertEqual(at(platform,RAW_FRAMES-1),OUTPUT_FRAMES-1)
+            self.assertEqual(at(platform,count-1),OUTPUT_FRAMES-1)
 
     def test_search_from_both_edges(self):
         self.assertEqual((search.CX,search.CY),(687,1077))

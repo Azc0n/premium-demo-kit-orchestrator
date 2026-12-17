@@ -1,8 +1,6 @@
-"""Frost the round-video controls in Android Effects.
+"""Glass for the status bar in Android Effects and for small time plates.
 
-Input is RGB at the final 780 × 1170 crop, before the device bezel. The
-native wallpaper pattern is baked into the fixed-opacity service fills.
-Reconstruct the low-frequency colour only from pixels on the same plate.
+Input is RGB at the final 780 × 1170 crop, before the device bezel.
 """
 import cv2 as cv
 import numpy as np
@@ -42,48 +40,6 @@ def _rounded(w, h, radius):
     dx = np.maximum(abs(x - w / 2) - (w / 2 - radius), 0.)
     dy = np.maximum(abs(y - h / 2) - (h / 2 - radius), 0.)
     return _ease((radius - np.hypot(dx, dy)) / 1.4)
-
-
-_CHIPS = (
-    (33, 735, _rounded(100, 34, 9), (96, 161, 151)),
-    (375, 735, _rounded(108, 34, 9), (105, 160, 115)),
-    (516, 716, _rounded(62, 62, 31), (87, 130, 80)),
-)
-
-
-def _round_video(frame, i):
-    offset = 0
-    if i <= 914:
-        # The video rises above the composer at slightly different speeds.
-        # Track the first visible row of the circular transcript button.
-        red, green, blue = frame[711:800, 516:579].astype('i2').transpose(2, 0, 1)
-        active = ((green > 90) & (green < 160) & (green - red > 28) &
-                  (green - blue > 29))
-        rows = np.flatnonzero(active.sum(1) >= 5)
-        if not len(rows) or active.sum() < 90:
-            return
-        offset = max(0, 711 + int(rows[0]) - 716)
-    # Retire the effect with the native disintegration animation.
-    amount = float(_ease((1027 - i) / 12.))
-    for x, top, mask, tint in _CHIPS:
-        y = top + offset
-        bottom = min(y + len(mask), 800)
-        if bottom <= y:
-            continue
-        _glass(frame[y:bottom, x:x + mask.shape[1]], tint, amount, mask[:bottom - y])
-
-
-def apply_frame(i, frame, lang):
-    """Update one RGB frame in place at its original 60 fps timestamp."""
-    if 900 <= i <= 1026:
-        _round_video(frame, i)
-    return frame
-
-
-def apply(seq, lang):
-    """Reuse one registration for every locale. Keep all native timestamps."""
-    for i, frame in enumerate(seq):
-        yield apply_frame(i, frame, lang)
 
 
 class StatusGlass:

@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 WORK = ROOT / '.local/locale14'
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / 'ios'), str(HERE.parent / 'android')]
 from ai_labels import short_labels
-from personas import names
+from personas import scene_names
 from scene_spec import POLISH, SCENE, android_scale
 from native import prepare, BASE
 import stage
@@ -96,7 +96,7 @@ def inspect(catalog, code, key, profile, script, counter, mismatches, scratch):
         original, expected, source = catalog[key]
         if key[1] in POLISH and expected!=timer:
             mismatches.append((key, code, 'timeline'))
-        table = names(code)
+        table = scene_names(code, key[1])
         tr = dictionary(code)
         for loc, text in source.items():
             if tr.get(text,text)==text or loc not in lines:

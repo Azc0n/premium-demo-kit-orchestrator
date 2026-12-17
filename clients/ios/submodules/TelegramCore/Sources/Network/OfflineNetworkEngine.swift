@@ -139,6 +139,16 @@ public enum TelegramOfflineDemo {
     public static var privacySettingsStub = false
     public static var outboxReadDates: [MessageId: Int32] = [:]
     public static var hideSendMoney = false
+    /// message_privacy_legacy: Settings shows a Premium account's name without the star (profile `hidePremiumBadge`).
+    public static var hidePremiumBadge = false
+    /// no_ads: a channel's stickers have no side share button (profile `hideStickerShare`).
+    public static var hideStickerShare = false
+    /// no_ads: the channel's search button keeps this distance, pt, from the side of the screen, as it does from its
+    /// bottom, clear of the display's round corner (profile `subscriberSearchInset`). Nil = the app's own layout.
+    public static var subscriberSearchInset: Double?
+    /// no_ads: the removed ad flies to the sticker as a lifted card. The script turns it off with
+    /// `openNoAdsDemo {"card": false}` when the bite is drawn over the recording.
+    public static var liftsRemovedAd = true
     public static var recordProtectedChats = false
     /// The todo clip (script `"sheetTopInset"`, pt): the attachment card's resting top inset (the app's: a quarter of the
     /// screen height), so the checklist composer shows all its rows above the tab bar. Nil = the app's.

@@ -5,7 +5,10 @@ import numpy as np
 # These sections are regenerated later with registered native layers.
 POST={'business_hours':[(0,210)],'business_location':[(0,210)],
 'business_links':[(60,103),(220,230),(359,390)],'business_bots':[(103,130)],
-'advanced_chat_management':[(102,163),(215,280)]}
+'advanced_chat_management':[(102,163),(215,280)],
+# One page of stills, the settled photo grid and the blurred timer stage.
+'rich_formatting':[(119,138),(300,709)],'todo':[(31,81)],
+'emoji_status':[(441,526),(607,634),(884,924)]}
 def assess(folder,label,window):
     p=read(folder)
     ids=p['picks']

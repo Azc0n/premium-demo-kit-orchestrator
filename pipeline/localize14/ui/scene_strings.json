@@ -130,7 +130,8 @@
           "Chat.PaidMessage.Confirm.PayForMessage_3_10": "Заплаціць",
           "Chat.PaidMessage.Confirm.PayForMessage_any": "Заплаціць",
           "Chat.PaidMessage.Confirm.PayForMessage_many": "Заплаціць",
-          "Privacy.Messages.MessagePriceInfo": "Вы атрымаеце %1$@% ад выбранай платы (%2$@) за кожнае ўваходнае паведамленне."
+          "Privacy.Messages.MessagePriceInfo": "Вы атрымаеце %1$@% ад выбранай платы (%2$@) за кожнае ўваходнае паведамленне.",
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Падпішыцеся на **Premium**,\nкаб перапісвацца з **Ганнай**."
         }
       },
       "de": {
@@ -152,6 +153,92 @@
       "uz": {
         "labels": {
           "Chat.MessagingRestrictedPlaceholder": "Bu chatga faqat Premium bilan yozish mumkin."
+        }
+      },
+      "ru": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Написать **Ане** можно\nтолько с **Premium**.",
+          "Chat.MessagingRestrictedPlaceholder": "Только Premium-пользователи могут писать Ане."
+        }
+      },
+      "uk": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Підпишіться на **Premium**,\nщоб написати **Ганні**.",
+          "Chat.MessagingRestrictedPlaceholder": "Ганні можуть писати лише підписники Premium."
+        }
+      },
+      "kk": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "**Айшаға** хат жазу үшін,\n**Premium**-ге жазылыңыз.",
+          "Chat.MessagingRestrictedPlaceholder": "Тек Premium қолданушысы Айшаға хат жаза алады.",
+          "Chat.EmptyStatePaidMessaging.Text": "**Айшаға** хат жіберу\nқұны **%2$@**.",
+          "Chat.PaidMessage.Confirm.Single.Text": "**Айшаға** хат жіберу құны **%2$@**. %4$@ хатқа **%3$@** төлейсіз бе?"
+        }
+      },
+      "pl": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Subskrybuj **Premium**,\naby napisać do **Alicji**.",
+          "Chat.MessagingRestrictedPlaceholder": "Tylko użytkownicy Premium mogą tu pisać."
+        }
+      },
+      "fr": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Seuls les abonnés Premium peuvent écrire ici."
+        }
+      },
+      "nl": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Alleen Premium-gebruikers kunnen hier schrijven."
+        }
+      },
+      "tr": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Buraya yalnızca Premium kullanıcılar yazabilir."
+        }
+      }
+    },
+    "android": {
+      "ru": {
+        "labels": {
+          "MessageLockedPremium": "Написать **Ане** можно только с **Premium**.",
+          "OnlyPremiumCanMessage": "Только Premium-пользователи могут писать Ане.\\n**Подробнее...**",
+          "MessageLockedStars": "Каждое сообщение для **Ани** стоит **⭐️%2$s**.",
+          "MessageLockedStarsConfirmMessage1_few": "Каждое сообщение для **Ани** стоит **%1$d** звезды.",
+          "MessageLockedStarsConfirmMessage1_many": "Каждое сообщение для **Ани** стоит **%1$d** звёзд.",
+          "MessageLockedStarsConfirmMessage1_other": "Каждое сообщение для **Ани** стоит **%1$d** звезды."
+        }
+      },
+      "uk": {
+        "labels": {
+          "MessageLockedPremium": "Підпишіться на **Premium**, щоб написати **Ганні**."
+        }
+      },
+      "be": {
+        "labels": {
+          "MessageLockedPremium": "Падпішыцеся на **Premium**, каб перапісвацца з **Ганнай**."
+        }
+      },
+      "kk": {
+        "labels": {
+          "MessageLockedPremium": "**Айшаға** хат жазу үшін, **Premium**-ге жазылыңыз.",
+          "OnlyPremiumCanMessage": "Тек Premium қолданушысы Айшаға хат жаза алады.\\n**Толығырақ...**",
+          "MessageLockedStars": "**Айшаға** хат жіберу құны **%2$s ⭐️**."
+        }
+      },
+      "pl": {
+        "labels": {
+          "MessageLockedPremium": "Subskrybuj **Premium**, aby napisać do **Alicji**."
+        }
+      },
+      "ar": {
+        "labels": {
+          "OnlyPremiumCanMessage": "تقبل %s فقط الرسائل من المستخدمين المشتركين في المميز.\\n**معرفة المزيد...**",
+          "MessageLockedStarsConfirmMessage1_other": "**%2$s** تتقاضى **%1$d** نجمة لكل رسالة."
+        }
+      },
+      "he": {
+        "labels": {
+          "OnlyPremiumCanMessage": "%s מקבלת רק הודעות ממשתמשי Premium.\\n**למד עוד...**"
         }
       }
     }
@@ -309,56 +396,289 @@
   },
   "todo": {
     "android": {
-      "be": {
-        "chat": {
-          "John's Surprise Party": "Сюрпрыз для Джона"
-        }
-      },
-      "kk": {
-        "chat": {
-          "John's Surprise Party": "Джонға тосынсый"
-        }
-      },
-      "pl": {
-        "chat": {
-          "John's Surprise Party": "Niespodzianka dla Johna"
-        }
-      },
       "ru": {
         "chat": {
-          "John's Surprise Party": "Сюрприз для Джона"
+          "John's Surprise Party": "Сюрприз для Димы"
         }
       },
       "uk": {
         "chat": {
-          "John's Surprise Party": "Сюрприз для Джона"
+          "John's Surprise Party": "Сюрприз для Дмитра"
+        }
+      },
+      "be": {
+        "chat": {
+          "John's Surprise Party": "Сюрпрыз для Зміцера"
+        }
+      },
+      "kk": {
+        "chat": {
+          "John's Surprise Party": "Арманға тосынсый"
+        }
+      },
+      "de": {
+        "chat": {
+          "John's Surprise Party": "Jans Überraschungsparty"
+        }
+      },
+      "nl": {
+        "chat": {
+          "John's Surprise Party": "Verrassingsfeest voor Thijs"
+        }
+      },
+      "es": {
+        "chat": {
+          "John's Surprise Party": "Fiesta sorpresa de Javier"
+        }
+      },
+      "it": {
+        "chat": {
+          "John's Surprise Party": "Sorpresa per Giacomo"
+        }
+      },
+      "pt-br": {
+        "chat": {
+          "John's Surprise Party": "Festa surpresa do João"
+        }
+      },
+      "fr": {
+        "chat": {
+          "John's Surprise Party": "Fête surprise de Louis"
+        }
+      },
+      "pl": {
+        "chat": {
+          "John's Surprise Party": "Niespodzianka dla Jana"
+        }
+      },
+      "ar": {
+        "chat": {
+          "John's Surprise Party": "حفلة يوسف المفاجئة"
+        }
+      },
+      "fa": {
+        "chat": {
+          "John's Surprise Party": "جشن غافلگیری رضا"
+        }
+      },
+      "ko": {
+        "chat": {
+          "John's Surprise Party": "민준의 서프라이즈 파티"
+        }
+      },
+      "he": {
+        "chat": {
+          "John's Surprise Party": "מסיבת ההפתעה של אורי"
+        }
+      },
+      "ms": {
+        "chat": {
+          "John's Surprise Party": "Parti Kejutan Aiman"
+        }
+      },
+      "id": {
+        "chat": {
+          "John's Surprise Party": "Pesta Kejutan Adi"
+        }
+      },
+      "tr": {
+        "chat": {
+          "John's Surprise Party": "Can’ın Sürpriz Partisi"
+        }
+      },
+      "uz": {
+        "chat": {
+          "John's Surprise Party": "Bekzod uchun syurpriz bazm"
         }
       }
     },
     "ios": {
-      "be": {
-        "chat": {
-          "John's Surprise Party": "Сюрпрыз для Джона"
-        }
-      },
-      "kk": {
-        "chat": {
-          "John's Surprise Party": "Джонға тосынсый"
-        }
-      },
-      "pl": {
-        "chat": {
-          "John's Surprise Party": "Niespodzianka dla Johna"
-        }
-      },
       "ru": {
         "chat": {
-          "John's Surprise Party": "Сюрприз для Джона"
+          "John's Surprise Party": "Сюрприз для Димы"
         }
       },
       "uk": {
         "chat": {
-          "John's Surprise Party": "Сюрприз для Джона"
+          "John's Surprise Party": "Сюрприз для Дмитра"
+        }
+      },
+      "be": {
+        "chat": {
+          "John's Surprise Party": "Сюрпрыз для Зміцера"
+        }
+      },
+      "kk": {
+        "chat": {
+          "John's Surprise Party": "Арманға тосынсый"
+        }
+      },
+      "de": {
+        "chat": {
+          "John's Surprise Party": "Jans Überraschungsparty"
+        }
+      },
+      "nl": {
+        "chat": {
+          "John's Surprise Party": "Verrassingsfeest voor Thijs"
+        }
+      },
+      "es": {
+        "chat": {
+          "John's Surprise Party": "Fiesta sorpresa de Javier"
+        }
+      },
+      "it": {
+        "chat": {
+          "John's Surprise Party": "Sorpresa per Giacomo"
+        }
+      },
+      "pt-br": {
+        "chat": {
+          "John's Surprise Party": "Festa surpresa do João"
+        }
+      },
+      "fr": {
+        "chat": {
+          "John's Surprise Party": "Fête surprise de Louis"
+        }
+      },
+      "pl": {
+        "chat": {
+          "John's Surprise Party": "Niespodzianka dla Jana"
+        }
+      },
+      "ar": {
+        "chat": {
+          "John's Surprise Party": "حفلة يوسف المفاجئة"
+        }
+      },
+      "fa": {
+        "chat": {
+          "John's Surprise Party": "جشن غافلگیری رضا"
+        }
+      },
+      "ko": {
+        "chat": {
+          "John's Surprise Party": "민준의 서프라이즈 파티"
+        }
+      },
+      "he": {
+        "chat": {
+          "John's Surprise Party": "מסיבת ההפתעה של אורי"
+        }
+      },
+      "ms": {
+        "chat": {
+          "John's Surprise Party": "Parti Kejutan Aiman"
+        }
+      },
+      "id": {
+        "chat": {
+          "John's Surprise Party": "Pesta Kejutan Adi"
+        }
+      },
+      "tr": {
+        "chat": {
+          "John's Surprise Party": "Can’ın Sürpriz Partisi"
+        }
+      },
+      "uz": {
+        "chat": {
+          "John's Surprise Party": "Bekzod uchun syurpriz bazm"
+        }
+      }
+    }
+  },
+  "message_privacy_legacy": {
+    "ios": {
+      "ru": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Написать **Алисе** можно\nтолько с **Premium**.",
+          "Chat.MessagingRestrictedPlaceholder": "Только Premium-пользователи могут писать Алисе."
+        }
+      },
+      "uk": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Підпишіться на **Premium**,\nщоб написати **Ганні**.",
+          "Chat.MessagingRestrictedPlaceholder": "Ганні можуть писати лише підписники Premium."
+        }
+      },
+      "be": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Падпішыцеся на **Premium**,\nкаб перапісвацца з **Ганнай**.",
+          "Chat.MessagingRestrictedPlaceholder": "Пісаць Ганне могуць толькі падпісчыкі Premium."
+        }
+      },
+      "kk": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "**Айшаға** хат жазу үшін,\n**Premium**-ге жазылыңыз.",
+          "Chat.MessagingRestrictedPlaceholder": "Тек Premium қолданушысы Айшаға хат жаза алады."
+        }
+      },
+      "pl": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Subskrybuj **Premium**,\naby napisać do **Alicji**."
+        }
+      },
+      "de": {
+        "labels": {
+          "Chat.EmptyStateMessagingRestrictedToPremium.Text": "Abonniere **Premium**,\num **%@** anzuschreiben.",
+          "Chat.MessagingRestrictedPlaceholder": "Nur Premium-Nutzer können hier schreiben."
+        }
+      },
+      "ar": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "الرسائل إلى %@ متاحة لمشتركي المميز فقط."
+        }
+      },
+      "he": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "%@ מקבלת רק הודעות ממשתמשי Premium."
+        }
+      },
+      "uz": {
+        "labels": {
+          "Chat.MessagingRestrictedPlaceholder": "Bu chatga faqat Premium bilan yozish mumkin."
+        }
+      }
+    },
+    "android": {
+      "ru": {
+        "labels": {
+          "MessageLockedPremium": "Написать **Алисе** можно только с **Premium**.",
+          "OnlyPremiumCanMessage": "Только Premium-пользователи могут писать Алисе.\\n**Подробнее...**"
+        }
+      },
+      "uk": {
+        "labels": {
+          "MessageLockedPremium": "Підпишіться на **Premium**, щоб написати **Ганні**."
+        }
+      },
+      "be": {
+        "labels": {
+          "MessageLockedPremium": "Падпішыцеся на **Premium**, каб перапісвацца з **Ганнай**."
+        }
+      },
+      "kk": {
+        "labels": {
+          "MessageLockedPremium": "**Айшаға** хат жазу үшін, **Premium**-ге жазылыңыз.",
+          "OnlyPremiumCanMessage": "Тек Premium қолданушысы Айшаға хат жаза алады.\\n**Толығырақ...**"
+        }
+      },
+      "pl": {
+        "labels": {
+          "MessageLockedPremium": "Subskrybuj **Premium**, aby napisać do **Alicji**."
+        }
+      },
+      "ar": {
+        "labels": {
+          "OnlyPremiumCanMessage": "تقبل %s فقط الرسائل من المستخدمين المشتركين في المميز.\\n**معرفة المزيد...**"
+        }
+      },
+      "he": {
+        "labels": {
+          "OnlyPremiumCanMessage": "%s מקבלת רק הודעות ממשתמשי Premium.\\n**למד עוד...**"
         }
       }
     }

@@ -20,3 +20,7 @@ python "$P/android/rebuild.py" stop
 The default port is 5582. If occupied, pass the same free even `--port` from 5554 through 5598 to start, run and stop.
 
 To replace a take while the emulator is running, use `python "$P/android/rebuild.py" record --lang de --scene business_hours --retake`, then repeat the run step. The old take is archived. For stale profiles or translations, run `python "$P/android/inputcheck.py"` and inspect `.local/locale14/android/inputs.json`. See [review and verification](../README.md).
+
+## Client changes
+
+`patch_client.py` applies the promo changes to the client checkout, including `client_chat.py`, `client_screens.py` and `client_settings.py`. After editing any of them, rebuild the APK with `python "$P/android/rebuild.py" build`. Scroll indicators stay hidden in demo mode. Before each take, `status_icons.py` restarts SystemUI demo mode if the status bar shows a duplicated or missing icon.

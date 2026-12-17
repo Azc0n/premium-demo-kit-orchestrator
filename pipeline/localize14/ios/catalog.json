@@ -4653,7 +4653,10 @@
           "t": 9.916667,
           "action": "command",
           "name": "confirmSentMessages",
-          "hidden": true
+          "hidden": true,
+          "params": {
+            "read": true
+          }
         },
         {
           "t": 12.333333,
@@ -15573,17 +15576,13 @@
   },
   "message_privacy_legacy/A": {
     "profile": {
-      "firstName": "Stealth",
-      "lastName": "Duck",
+      "firstName": "Alice",
+      "lastName": "",
       "phone": "888 0600 6659",
       "premium": true,
       "walletDemo": false,
       "qrStudio": false,
-      "avatarPath": "assets/review/duck-green.jpg",
-      "emojiStatus": "duck-graduate",
-      "customEmoji": {
-        "duck-graduate": "@root/pipeline/review5-ios/clips/infinite_reactions/qr5/T772.tgs"
-      },
+      "avatarPath": "assets/alice.jpg",
       "privacyStub": true,
       "privacy": {
         "phoneNumber": "nobody",
@@ -15604,7 +15603,8 @@
         "twoStep": false
       },
       "contacts": [],
-      "wallpaperPath": "assets/bg4/Animals.png"
+      "wallpaperPath": "assets/bg4/Animals.png",
+      "hidePremiumBadge": true
     },
     "script": {
       "feature": "message_privacy_legacy",
@@ -15644,7 +15644,7 @@
           "target": "settings.row:Privacy and Security"
         },
         {
-          "t": 2.5,
+          "t": 2.35,
           "action": "command",
           "name": "itemListScroll",
           "params": {
@@ -15654,12 +15654,12 @@
           "hidden": true
         },
         {
-          "t": 2.8,
+          "t": 2.5,
           "action": "command",
           "name": "itemListScroll",
           "params": {
-            "bottomInset": 0,
-            "offset": 635
+            "by": 635,
+            "duration": 1.15
           },
           "hidden": true
         },
@@ -15690,7 +15690,7 @@
       ]
     },
     "links": {
-      "assets/review/duck-green.jpg": "pipeline/clips/message_privacy_legacy/assets/review/duck-green.jpg",
+      "assets/alice.jpg": "pipeline/clips/wallpapers/assets/alicia.jpg",
       "assets/bg4/Animals.png": "pipeline/clips/last_seen/assets/bg4/Animals.png"
     }
   },
@@ -15703,22 +15703,17 @@
       "premium": false,
       "walletDemo": false,
       "qrStudio": false,
-      "avatarPath": "assets/viewer-me.jpg",
-      "customEmoji": {
-        "duck-graduate": "@root/pipeline/review5-ios/clips/infinite_reactions/qr5/T772.tgs"
-      },
       "contacts": [
         {
-          "firstName": "Stealth Duck",
+          "firstName": "Alice",
           "lastName": "",
           "phone": "",
-          "username": "stealthduck",
+          "username": "alice",
           "contact": false,
-          "premium": true,
-          "emojiStatus": "duck-graduate",
+          "premium": false,
           "isOnline": true,
           "lastSeen": "online",
-          "avatarPath": "assets/review/duck-green.jpg",
+          "avatarPath": "assets/alice.jpg",
           "requiresPremium": true,
           "chargesStars": 0,
           "pinned": true,
@@ -15741,7 +15736,7 @@
       "maxFrameRate": 60,
       "start": {
         "screen": "chat",
-        "peer": "Stealth Duck"
+        "peer": "Alice"
       },
       "beats": [
         {
@@ -15769,8 +15764,7 @@
       ]
     },
     "links": {
-      "assets/viewer-me.jpg": "pipeline/clips/message_privacy_legacy/assets/viewer-me.jpg",
-      "assets/review/duck-green.jpg": "pipeline/clips/message_privacy_legacy/assets/review/duck-green.jpg",
+      "assets/alice.jpg": "pipeline/clips/wallpapers/assets/alicia.jpg",
       "assets/bg4/Animals.png": "pipeline/clips/last_seen/assets/bg4/Animals.png"
     }
   },
@@ -16473,7 +16467,9 @@
         ]
       },
       "markdownText": true,
-      "wallpaperPath": "@root/pipeline/clips/no_ads/assets/bg4/Gaming.png"
+      "wallpaperPath": "@root/pipeline/clips/no_ads/assets/bg4/Gaming.png",
+      "hideStickerShare": true,
+      "subscriberSearchInset": 28
     },
     "script": {
       "feature": "no_ads",
@@ -16539,6 +16535,20 @@
           "t": 2.025,
           "action": "command",
           "name": "openNoAdsDemo",
+          "warmup": false,
+          "hidden": true,
+          "params": {
+            "card": false
+          }
+        },
+        {
+          "t": 2.025,
+          "action": "command",
+          "name": "blinkMessage",
+          "params": {
+            "message": 5,
+            "duration": 1.04
+          },
           "warmup": false,
           "hidden": true
         },

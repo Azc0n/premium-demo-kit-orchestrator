@@ -215,7 +215,9 @@ def right_edge(view):
 
 
 def channel(file, master, ios):
-    _, original = next(read_frames(master, 122, 123))
+    # The iOS master hides the card when the press ends, for the drawn bite.
+    rest = 118 if ios else 122
+    _, original = next(read_frames(master, rest, rest+1))
     # The original can be higher or lower depending on the poll above it.
     expected = right_edge(original[540:985])
     if ios:
@@ -234,7 +236,7 @@ def channel(file, master, ios):
         # UIKit centers the label again inside its glass capsule. Register
         # the entire original ink mask once, against a clean exposure. Never
         # resize or re-align individual letters or individual video frames.
-        hold = next(read_frames(file, 122, 123))[1]
+        hold = next(read_frames(file, rest, rest+1))[1]
         ink = np.uint8(hold[window].max(2) < 96)
         search = cv.copyMakeBorder(ink, 5, 5, 5, 5, cv.BORDER_CONSTANT)
         scores = cv.matchTemplate(search, np.uint8(label), cv.TM_CCOEFF_NORMED)
@@ -244,10 +246,10 @@ def channel(file, master, ios):
         lo, hi = max(0, target[0] + dx - 4), target[-1] + dx + 5
         fixed = np.uint8(hold[1050:1107, 105+lo:105+hi].max(2) < 112)
         drift = 0
-        # Where a post passes either side of the control, only check
-        # stray ink inside the material of the button. Its center stays
-        # at 390 with at least 156 pixels on either side. During the
-        # empty hold the entire region must be free of foreign ink.
+        # Posts pass either side of the control, and the poll waits there
+        # during the bite. Only check for stray ink inside the material of
+        # the button. Its center stays at 390 with at least 156 pixels on
+        # either side.
         radius = max(146, int(target[-1]) + dx - 285 + 8)
         stray = 0
         # The native first line crosses the continuation under the toolbar.
@@ -263,7 +265,7 @@ def channel(file, master, ios):
             lane = np.uint8(image[1047:1110, 105+lo:105+hi].max(2) < 112)
             vertical = cv.matchTemplate(lane, fixed, cv.TM_CCOEFF_NORMED)
             drift = max(drift, abs(int(vertical.argmax()) - 3))
-            left, right = (0, seen.shape[1]) if 105 <= tick <= 224 else (285-radius, 285+radius)
+            left, right = 285-radius, 285+radius
             stray = max(stray, int(seen[:, max(0, left):lo].sum() + seen[:, hi:right].sum()))
             if tick < 37 or tick >= count-12:
                 match = cv.matchTemplate(image[951:1030, 36:650, 1], caption,

@@ -4,6 +4,11 @@ export JOBS="${JOBS:-2}"
 R="$(cd "$(dirname "$0")/../../.." && pwd)"
 P="$R/pipeline/localize14/android"
 D="$R/.local/locale14/android"
+mkdir -p "$D"
+# One client tree serves every capture worker. Serialize patching and Gradle.
+if [[ -z "${PROMO_BUILD_LOCKED:-}" ]]; then
+    PROMO_BUILD_LOCKED=1 exec /usr/bin/lockf -k "$D/build.lock" /bin/bash "$0" "$@"
+fi
 PY="${PROMO_PYTHON:-python3}"
 if [ ! -d "$D/client" ]; then "$PY" "$P/rebuild.py" prepare; fi
 "$PY" "$P/patch_client.py"

@@ -412,7 +412,12 @@ def second(e,i,f):
             e.paper = glass(e.still(698), False)
     if i<652:return f
     if i<698:
-        f=e.still(698).copy()
+        # The tray is complete at 698. The chat around it keeps its own time.
+        from reaction_pane import REST, outside
+        if not hasattr(e,'tray_cover'):
+            e.tray_cover=np.clip(.5-outside(REST,700),0.,1.)[...,None]
+        area=f[:700]
+        area[:]=np.uint8(.5+area+(e.still(698)[:700].astype('f')-area)*e.tray_cover)
     f[130:133,X]=e.still(710)[130:133,X]
     # The original scroll view temporarily blanked horizontal strips during
     # layout (also in English). Scroll whole native rows on a single clock.

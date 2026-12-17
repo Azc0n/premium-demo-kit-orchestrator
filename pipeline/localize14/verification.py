@@ -1,6 +1,6 @@
 """Bind the results of the full batch and scene-specific audits to one playlist."""
 import json,hashlib
-from scene_spec import TOTAL_FRAMES
+from scene_spec import SCENES,TOTAL_FRAMES
 
 EDGE_REPORTS = {
     'edge_checks.py': 'edges.json',
@@ -19,6 +19,7 @@ CONTROL_REPORTS = {
     'android/quick_check.py': ('android-quick.json', 'quick_replies'),
     'android/checklist_check.py': ('android-checklist.json', 'todo'),
     'android/link_date_check.py': ('android-link-date.json', 'business_links'),
+    'android/voice_timer_check.py': ('android-voice-timer.json', 'voice_to_text'),
 }
 
 
@@ -37,6 +38,10 @@ REVISION_REPORTS = {
     'art/badge_check.py': 'badge.json',
     'review16_checks.py': 'localized-motion.json',
     'polish/thumb_check.py': 'thumbs.json',
+    'android/screens_check.py': 'android-screens.json',
+    'art/background_check.py': 'channel-background.json',
+    'android/backdrop_check.py': 'chat-backdrop.json',
+    'android/scrollbar_check.py': 'scrollbars.json',
 }
 
 
@@ -47,7 +52,7 @@ def check_revision(reports, clips, languages):
         'ios-upload-integrity.json': all_languages('iOS', ('more_upload',)),
         'ios-gift-layout.json': all_languages('iOS', ('gifts',)),
         'paid-labels.json': all_languages('Android', ('message_privacy',)),
-        'system-seams.json': (all_languages('iOS', ('business_links','emoji_status','business_bots','business_location','animated_userpics')) |
+        'system-seams.json': (all_languages('iOS', ('business_links','emoji_status','business_bots','business_location','animated_userpics','pm_noforwards')) |
                               all_languages('Android', ('pm_noforwards',))),
         'ios-transitions.json': all_languages('iOS', ('emoji_status','translations')),
         'profile-titles.json': all_languages('iOS', ('last_seen','message_privacy_legacy')),
@@ -58,7 +63,13 @@ def check_revision(reports, clips, languages):
                      for scene in ('message_privacy','business_location','ai_compose','gifts','wallpapers','emoji_status')
                      if (code,scene) != ('fa','emoji_status')},
         'badge.json': {f'ru/{platform}/profile_badge' for platform in ('iOS','Android')},
+        'android-screens.json': all_languages('Android', (
+            'rich_formatting', 'peer_colors', 'gifts', 'emoji_status', 'animated_emoji',
+            'business_links', 'message_privacy_legacy', 'todo')),
         'thumbs.json': all_languages('iOS', ('effects',)) | all_languages('Android', ('effects',)),
+        'channel-background.json': all_languages('iOS', ('no_ads',)) | all_languages('Android', ('no_ads',)),
+        'chat-backdrop.json': all_languages('Android', ('infinite_reactions',)),
+        'scrollbars.json': all_languages('Android', SCENES),
         'localized-motion.json': (all_languages('Android', ('animated_emoji','saved_tags','peer_colors')) |
                                   all_languages('iOS', ('saved_tags','peer_colors'))),
     }

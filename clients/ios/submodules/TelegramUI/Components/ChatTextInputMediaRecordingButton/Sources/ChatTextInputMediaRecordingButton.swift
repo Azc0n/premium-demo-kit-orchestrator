@@ -896,12 +896,22 @@ public final class ChatTextInputMediaRecordingButton: TGModernConversationInputM
         decoration.transform = CGAffineTransform(scaleX: toScale, y: toScale)
         decoration.layer.animateScale(from: fromScale, to: toScale, duration: duration, timingFunction: verticalCurve.timingFunction, mediaTimingFunction: verticalCurve.mediaTimingFunction)
         
-        let fadeDuration = min(0.06, duration)
+        // In an offline capture the commit that inserts the message holds the main thread. Keep the blob opaque
+        // until the play button below it has appeared, so the recorded flight always shows one of them.
+        let fadeDelay = TelegramOfflineDemo.isEnabled ? min(0.06, duration * 0.25) : 0.0
+        let fadeDuration = min(TelegramOfflineDemo.isEnabled ? 0.08 : 0.06, duration - fadeDelay)
+        if TelegramOfflineDemo.isEnabled {
+            // The small microphone is back in its place as soon as the blob leaves it.
+            for layer in [self.animationView.view?.layer, self.animationOutput?.layer].compactMap({ $0 }) {
+                ContainedViewLayoutTransition.immediate.updateAlpha(layer: layer, alpha: 1.0)
+                ContainedViewLayoutTransition.immediate.updateTransformScale(layer: layer, scale: 1.0)
+            }
+        }
         // The blob's look is a backdrop refracted by a displacement map under multiply and additive layers. Opacity
         // passed down to each of them separately does not fade that (the map's values are scaled with it), so the
         // blob fades as one group.
         decoration.layer.allowsGroupOpacity = true
-        decoration.layer.animateAlpha(from: 1.0, to: 0.0, duration: fadeDuration, removeOnCompletion: false, completion: { [weak self] _ in
+        decoration.layer.animateAlpha(from: 1.0, to: 0.0, duration: fadeDuration, delay: fadeDelay, removeOnCompletion: false, completion: { [weak self] _ in
             self?.finishDecorationFlight(flightId: flightId)
         })
         return true

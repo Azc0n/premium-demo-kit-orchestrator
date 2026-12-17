@@ -1,9 +1,11 @@
 """Check the modal edge, protected-screen corner and iOS status bar in Review MP4s."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import cv2 as cv
 import numpy as np
@@ -27,15 +29,35 @@ def links(image, tick):
         depth > 26 or reversal > 8 or background.mean() < 100)
 
 
-def corner(image, tick):
-    # Follow the light stroke where the arc becomes vertical. Weight
-    # antialiased boundary pixels, avoiding the pink card at x >= 97.
-    ink = np.clip((image[234:257, 74:97, 1].astype('f')-60.)/118., 0., 1.)
-    width = ink.sum(1)
-    center = (ink*np.arange(74, 97)).sum(1)/np.maximum(width, .01)
-    jump = float(np.abs(np.diff(center)).max())
-    thickness = float(np.max(np.abs(width-5.)))
-    return {'stepPx': jump, 'strokeErrorPx': thickness}, jump > .85 or thickness > 2.
+@lru_cache(None)
+def viewfinder(platform, width):
+    """The upper left corner of the frame around a picture of this phone's screen."""
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root/'tools'))
+    try:
+        import device_corners
+    finally:
+        sys.path.pop(0)
+    edge = device_corners.load(root/f'localize14/bootstrap/bezels/{platform} Top.png', 780)
+    strokes = dict(weight=3., reach=51.) if platform == 'iOS' else dict(weight=5., reach=14.)
+    frame = device_corners.viewfinder(device_corners.card(edge, width, 900, 780), 34, 1., 340, **strokes)
+    return np.asarray(frame)[12:150, 12:150].astype('f')
+
+
+def corner(platform):
+    def measure(image, tick):
+        # The card starts where the dark ground and its shadow end.
+        row = image[700:720, 60:160].mean((0, 2))
+        left = 60 + int(np.argmax(np.diff(row))) + 1
+        pattern = viewfinder(platform, 780-2*left)
+        area = cv.cvtColor(image[150:420, left-34:left+140], cv.COLOR_BGR2GRAY)
+        # The bright card lies inside the curve. Compare the strokes alone.
+        ink = cv.morphologyEx(area, cv.MORPH_TOPHAT, np.ones((15, 15), 'u1')).astype('f')
+        score = cv.matchTemplate(ink, pattern, cv.TM_CCORR_NORMED)
+        _, best, _, (x, y) = cv.minMaxLoc(score)
+        away = abs(x-12)
+        return {'outlineMismatch': round(1.-float(best), 3), 'outlineOffset': away}, best < .8 or away > 1
+    return measure
 
 
 def status_bar(image, tick):
@@ -76,7 +98,8 @@ def portrait_bar(image, tick):
 
 CHECKS = {
     ('iOS', 'business_links'): (98, 206, links),
-    ('Android', 'pm_noforwards'): (668, 746, corner),
+    ('Android', 'pm_noforwards'): (668, 746, corner('Android')),
+    ('iOS', 'pm_noforwards'): (668, 746, corner('iOS')),
     ('iOS', 'emoji_status'): (0, 1169, status_bar),
     ('iOS', 'business_bots'): (415, 446, business_bar),
     ('iOS', 'business_location'): (32, 169, business_bar),

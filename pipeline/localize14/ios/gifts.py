@@ -120,6 +120,30 @@ def result_sheet(frame,n):
     sheet[seam:]=footer
     return sheet,top
 
+class Rail:
+    """Offset of UIKit's collection rail while it brings the pressed tab into view."""
+    def __init__(self,left,right):
+        # The label between the first two icons never carries the selection
+        # during this scroll.
+        self.left,self.right=left+22,right-30
+        self.ink=None
+        self.offset=0.
+    def locate(self,frame):
+        row=frame[365:401,:,1].astype('f')
+        if self.ink is None:
+            self.ink=row[:,self.left:self.right].copy()
+            return 0.
+        lo=max(0,self.left-320)
+        match=cv.matchTemplate(row[:,lo:self.right+8],self.ink,cv.TM_CCOEFF_NORMED).ravel()
+        k=int(match.argmax())
+        if match[k]<.8:raise ValueError(('Collection rail lost',round(float(match[k]),2)))
+        part=0.
+        if 0<k<len(match)-1:
+            a,b,c=map(float,match[k-1:k+2])
+            part=.5*(a-c)/min(a-2*b+c,-1e-6)
+        self.offset=min(self.offset,lo+k+part-self.left)
+        return self.offset
+
 def collection_thumbnails(stream,root):
     """Keep UIKit's collection rail and drive the three native models at 60 Hz."""
     from rlottie_python import LottieAnimation
@@ -135,9 +159,13 @@ def collection_thumbnails(stream,root):
     positions=(('SnoopDogg-525',pepe-281),('PlushPepe-1230',pepe-35),
                ('RecordPlayer-271',indigo-42))
     art=[(LottieAnimation.from_tgs(models[key]),x) for key,x in positions]
+    rail=Rail(pepe-281,pepe-35)
     for n,f in enumerate(stream):
         if 728<=n<=895:
-            for clip,x in art:
+            shift=rail.locate(f) if n>=800 else 0.
+            for clip,home in art:
+                x=round(home+shift)
+                if x<18 or x>762:continue
                 # Pick up the selected-tab backing at this exposure. Only
                 # the 36px icon slot is affected, never the title or tap.
                 back=np.median(f[361:365,x-9:x+9],axis=(0,1))

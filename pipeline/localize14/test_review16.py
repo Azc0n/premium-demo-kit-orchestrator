@@ -108,11 +108,13 @@ class LocalizedCapture(unittest.TestCase):
             self.assertFalse(valid_flights(meta,assets))
 
     def test_jump_list_covers_review(self):
-        self.assertEqual(len(review_changes.CUES), 21)
-        for scene, (language, _, marks) in review_changes.CUES.items():
-            self.assertIn(scene, SCENES)
-            self.assertIn(language, DIRS)
-            self.assertTrue(all(0 < t <= frames(scene, 'iOS') for t in marks))
+        platforms = {'ios', 'android', 'both'}
+        for row in review_changes.NOTES:
+            self.assertIn(row['scene'], SCENES)
+            self.assertIn(row['lang'], DIRS)
+            self.assertIn(row['os'], platforms)
+            self.assertTrue(row['note'].strip())
+            self.assertTrue(row['frames'] and all(0 < t <= frames(row['scene'], 'iOS') for t in row['frames']))
 
     def test_empty_regression_report_cannot_sign_release(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -90,7 +90,7 @@ def record(port,code,key,scale,retry,force):
         if force:archive(folder,target)
         if target.exists() and done.is_file():
             if name=='wallpapers':
-                # The Pixel timeline is still 870 ticks. An old take is
+                # The master keeps its length between versions. An old take is
                 # reusable even when its previous master has that length.
                 from wallpaper_motion import current
                 info=folder/'out/master.json'
@@ -104,8 +104,9 @@ def record(port,code,key,scale,retry,force):
                 try:
                     retry_scale=scale if not attempt or name=='gifts' else max(scale,8.5)+attempt
                     dev.capture(folder,lang,name,retry_scale)
-                except (RuntimeError,TimeoutError,subprocess.CalledProcessError):
+                except (RuntimeError,TimeoutError,subprocess.CalledProcessError) as exc:
                     if attempt==retry:raise
+                    print('RETRY',lang,name,exc,flush=True)
                     continue
             quality=folder/'out/native-cadence.json'
             if quality.is_file() and json.loads(quality.read_text()).get('reject'):
@@ -117,8 +118,9 @@ def record(port,code,key,scale,retry,force):
                 import reaction_timing
                 try:
                     reaction_timing.check(dev,folder,lang,process.normalize)
-                except (RuntimeError,TimeoutError,subprocess.CalledProcessError):
+                except (RuntimeError,TimeoutError,subprocess.CalledProcessError) as exc:
                     if attempt==retry:raise
+                    print('RETRY',lang,name,exc,flush=True)
                     archive(folder)
                     continue
             subprocess.run([sys.executable,HERE/'process.py',lang,name],check=True)

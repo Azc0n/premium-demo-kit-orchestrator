@@ -745,7 +745,7 @@ final class PeerInfoHeaderNode: ASDisplayNode {
             } else if let emojiStatus = peer.emojiStatus {
                 statusIcon = .emojiStatus(emojiStatus)
             } else if peer.isPremium && !premiumConfiguration.isPremiumDisabled && (peer.id != self.context.account.peerId || self.isSettings || self.isMyProfile) {
-                credibilityIcon = .premium
+                credibilityIcon = self.isSettings && TelegramOfflineDemo.hidePremiumBadge ? .none : .premium
             } else {
                 credibilityIcon = .none
             }

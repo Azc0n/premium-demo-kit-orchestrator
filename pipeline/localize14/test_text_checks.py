@@ -159,7 +159,7 @@ class GlassTest(unittest.TestCase):
             if fault == 'baseline':
                 bad[1035:1117] = np.roll(source[1035:1117], 1, axis=0)
             if fault == 'leak':
-                bad[1060:1075, 135:160] = 0
+                bad[1060:1075, 248:262] = 0
             with patch('text_checks.read_frames', side_effect=[
                     iter([(122, master)]), iter([(122, source)]), iter([(0, opening)]),
                     iter([(16, early), (108, source), (109, bad), (271, late)])]):

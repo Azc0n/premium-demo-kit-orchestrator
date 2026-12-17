@@ -45,6 +45,9 @@ def inputs_for(folder,name,code):
         timeline=r['timeline']
         if name=='last_seen':
             timeline='A:0-448,swap:A@448>B:449-481:up,B:482-950,swap:B@950>A@0:951-981:down,A@0:982-989'
+        if name=='message_privacy_legacy':
+            # The second account's chat plays live, with the stock lock animation.
+            timeline='A:0-379,flip:A@379>B@436:380-435:left,B:436-564,flip:B@564>A@0:565-612:right,A@0:613-629'
         if name=='message_privacy':
             timeline='S:0-59,cube:S>B:60-90:left,B:91-179,cube:B>S:180-210:right,S:211-389,cube:S@389>C:390-419:left,C:420-959,cube:C@960>S@0:960-989:right'
         vid,taps=out/'composed.mkv',out/'composed.taps.json'

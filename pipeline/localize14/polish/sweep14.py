@@ -380,8 +380,7 @@ class Edit:
         if t.ios:
             from page15 import Pages
             self.pages=Pages(t,self,shots)
-            opening,closing=self.pages.still
-            self.pages.still=(self.lift.stable(opening),closing)
+            self.pages.start(self.lift.stable(self.pages.still[0]))
         if not t.ios:
             from slide15 import Slide
             from peer_status import restore_status

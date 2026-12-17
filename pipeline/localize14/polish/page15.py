@@ -48,8 +48,8 @@ class Pages:
     def __init__(self,t,edit,shots):
         self.edit=edit
         self.still=(t.frame(208),t.frame(414))
-        self.opacity,a=status(self.still[0])
-        self.sky=(a,status(self.still[1])[1])
+        self.sky=(None,status(self.still[1])[1])
+        self.start(self.still[0])
         first=shots[241].copy()
         last=t.frame(378).copy()
         edit.profile.exit(last)
@@ -62,6 +62,12 @@ class Pages:
         self.light=np.full((105,780,1),255.,'f')
         self.light[:,240:517]=0.
         self.rows,self.cols=np.ogrid[:126,:780]
+    def start(self,opening):
+        # The glyphs and the sky behind them come from the same finished
+        # preview, including its extended blur.
+        self.still=(opening,self.still[1])
+        self.opacity,sky=status(opening)
+        self.sky=(sky,self.sky[1])
     def apply(self,i,f):
         close=i>=390
         x=(OUT[i-390] if close else IN[i-209])

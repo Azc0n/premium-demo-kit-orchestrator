@@ -18,7 +18,7 @@ public extension ChatControllerImpl {
             }
         }
         if let foundItemNode, let message = foundItemNode.item?.message {
-            if TelegramOfflineDemo.isEnabled, TelegramOfflineDemo.adAfterMessage != nil, self.liftSponsoredCard(foundItemNode) {
+            if TelegramOfflineDemo.isEnabled, TelegramOfflineDemo.adAfterMessage != nil, !TelegramOfflineDemo.liftsRemovedAd || self.liftSponsoredCard(foundItemNode) {
                 // The history still removes the real message and closes its gap. The lifted
                 // card replaces the normal deletion particles while the duck catches it.
                 foundItemNode.view.isHidden = true

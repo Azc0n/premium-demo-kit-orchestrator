@@ -40,8 +40,8 @@ fi
 python "$P/rebuild.py" run --port 5582 --decode
 
 base="${PREMIUM_PROJECT:-.local/output}"
-if [[ -e "$base/Final-16" ]]; then
-    python "$P/group_delivery.py" "$base/Review-16" "$base/Final-16" --verify
+if [[ -e "$base/Final-17" ]]; then
+    python "$P/group_delivery.py" "$base/Review-17" "$base/Final-17" --verify
 else
-    python "$P/group_delivery.py" "$base/Review-16" "$base/Final-16"
+    python "$P/group_delivery.py" "$base/Review-17" "$base/Final-17"
 fi

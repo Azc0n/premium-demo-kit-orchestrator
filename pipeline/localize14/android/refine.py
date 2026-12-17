@@ -26,7 +26,7 @@ def upload(e,i,f):
     # The shot now starts at the actual bottom of the AVD; register the
     # Review 9 wheel using its little white stop square rather than fixed Y.
     import r9progress
-    if 120<=i<=218:
+    if 120<=i<157:
         import upload14
         return upload14.sheet(e,i,f)
     if 275<=i<307:

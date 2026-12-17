@@ -27,8 +27,9 @@ SHARING = 'pm_noforwards'
 INTERVALS = {
     PAY: ((91, 130), (250, 389), (530, 530), (597, 674), (838, 960)),
     AVATAR: ((126, 225),),
-    TODO: ((0, 29), (478, 492), (594, 599)),
-    SHARING: ((313, 319), (376, 390), (611, 620)),
+    # The native sheet starts to dim the chat on frames 28 to 31.
+    TODO: ((0, 27), (478, 492), (594, 599)),
+    SHARING: ((313, 319), (376, 390), (611, 620), (470, 559)),
     ARCHIVE: ((92, 92), (148, 166), (180, 180), (214, 219), (262, 279)),
 }
 
@@ -238,7 +239,7 @@ def service_rows(frame, count):
 
 def service_test(cap, scene):
     expected = 5 if scene == TODO else 1
-    intervals = INTERVALS[scene][1:2] if scene == TODO else INTERVALS[scene]
+    intervals = INTERVALS[scene][1:2] if scene == TODO else INTERVALS[scene][:3]
     worst = 0.
     failed = []
     for start, stop in intervals:
@@ -248,6 +249,18 @@ def service_test(cap, scene):
                 failed.append(i)
             worst = max(worst, fraction)
     return dict(failed=failed, service_rows=expected, worst_native_fraction=round(worst, 4))
+
+
+def menu_edges(cap):
+    """Right edge of the message menu while two of its rows turn to dust."""
+    edges = []
+    for i in range(470, 560):
+        area = read_frame(cap, i)[126:196, :, 1].astype('f')
+        # The white menu meets the dimmed header in one steep step on most
+        # rows. The header itself ends in another one at x=663.
+        step = np.diff(np.median(area, axis=0))[250:640]
+        edges.append(int(step.argmin())+250)
+    return edges
 
 
 def archive(cap):
@@ -317,6 +330,10 @@ def inspect(path, code, scene, reference):
             result = archive(cap)
         elif scene == SHARING:
             result = service_test(cap, scene)
+            edges = menu_edges(cap)
+            result['menu_right_px'] = [min(edges), max(edges)]
+            if max(edges)-min(edges) > 1:
+                result['failed'].extend(470+i for i, x in enumerate(edges) if abs(x-edges[0]) > 1)
         else:
             result = today(cap)
             service = service_test(cap, scene)
