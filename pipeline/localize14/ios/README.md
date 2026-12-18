@@ -60,7 +60,20 @@ The [compiler](sticker_flight.py) sets the sticker phase after gesture retiming.
 
 New captures record `sticker_flight` and leave `artwork` null. Export checks the warm-up, phase, release and finish in the client log. The [legacy artwork renderer](capture_art.py) still serves earlier takes whose scripts explicitly hid the sticker. Record a fresh take with the rebuilt client to see the new animation. Batch rendering and Android remain separate.
 
-If translation changes the height of a post, the existing channel calibration adjusts both scrolls and records the entire take again with the same settings. The close button and final post must both reach their reference rows within three attempts. Re-exporting with `--reuse` never triggers a recording.
+If translation changes the height of a post, channel calibration adjusts both scrolls and records the entire take again with the same settings. The close button and final post must both reach their reference rows. Uncalibrated recordings stay in the archive and cannot win. Calibration and judder share one attempt limit in continuous mode.
+
+### Detecting judder and selecting a take
+
+The continuous exporter checks the encoded 60 fps MP4 on every pass. A likely visible discontinuity triggers another complete recording with the same scenario, language, motion settings, capture codec and warm-up policy. The default is three **additional** attempts, four recordings in total. Set `--retakes 0` for one recording. `--reuse` always analyzes the existing take without launching the client.
+
+The [motion check](judder.py) follows local groups of corners through two moving steps before and after a discontinuity. It looks for a sudden extra displacement or a short freeze of up to four frames with a compensating jump. It checks direction, nearby speed and acceleration so that a normal ease or reading pause can pass. Only the small areas covered by touch indicators use samples from immediately before the rings were drawn. The check never writes to the video.
+
+- `judder.events` reports the jump frame (zero-based), time, affected range and a representative rectangle in input pixels `[x,y,width,height]`. Displacements are normalized to 720 × 1080. Each event includes nearby clock evidence when available.
+- `judder.status` is `clear`, `review` for weaker evidence or no measurable motion, or `retry` for a likely discontinuity. Clock gaps alone never trigger retakes. Four equally spaced freezes confined to the same small area can indicate an embedded animation. Without matching clock evidence these stay visible for review with `cadence_frames`. The first pass without a retry request stops recording.
+- `selection` identifies the winner and every attempt. Lower counts of likely discontinuities win, followed by lower total excess displacement, fewer suspicious events and fewer loop warnings. Ties keep the earlier pass. Remaining warnings set `selection.needs_review`. A failed capture cannot replace a completed take.
+- Each run lives in `<workspace>/takes/<language>/<scene>/run-*/`. See `selection.json` and the numbered folders with the prepared script, raw recording, logs, MP4 and report. The chosen MP4 is copied byte for byte. The winning raw files also populate the normal workspace for `--reuse`.
+
+For a standalone check, run `python "$P/judder.py" path/to/movie.mp4` with `P=pipeline/localize14/ios`. This sees the rendered rings and has no access to the client or capture clocks. A clear result only covers measurable motion. Very short gestures, low contrast, occlusion and long stops can escape detection. A lower frame rate inside a sticker or video can also look like a local freeze.
 
 ### Reading the clock report
 

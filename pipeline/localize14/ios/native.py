@@ -365,17 +365,17 @@ def prepare(lang,key,destination=None):
     print('Localized display names',lang,key,renamed,flush=True)
     write(dst/'profile.json',profile);write(dst/'script.json',script)
     return dst,strings,options
+def calibrated(lang,key,out):
+    # Captions can wrap to a different number of lines. Save the measured
+    # travel for the next recording, leaving the attempt budget to the caller.
+    if key!='no_ads':return True
+    from channel_scroll import calibrate
+    return calibrate(I,lang,(out/'autopilot.log').read_text())
 def capture(lang,key,n,**options):
-    out=record(lang,key,n,**options)
-    if key=='no_ads':
-        # Captions wrap to a different number of lines. Film once more with
-        # the measured travel, so the native loop closes without a montage.
-        from channel_scroll import calibrate
-        for attempt in range(3):
-            if calibrate(I,lang,(out/'autopilot.log').read_text()):break
-            if attempt == 2:raise ValueError('Channel scroll did not return to the first post')
-            out=record(lang,key,n,**options)
-    return out
+    for attempt in range(3):
+        out=record(lang,key,n,**options)
+        if calibrated(lang,key,out):return out
+    raise ValueError('Channel scroll did not return to the first post')
 def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264'):
     if capture_codec not in ('h264', 'hevc'):
         raise ValueError('Unsupported simulator capture codec')

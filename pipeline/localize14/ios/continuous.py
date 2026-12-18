@@ -4,14 +4,16 @@ import json
 from itertools import chain
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
 import av
 import numpy as np
 
-from native import I, P, R, capture, read, write
+from native import I, P, R, calibrated, record, read, write
 import finish_clip as clip
+import judder
 from capture_art import artwork, RENDERERS
 from capture_clock import select_frames, slots, sync_phase
 from loop_check import inspect_loop
@@ -137,7 +139,7 @@ def touches(root, report, geo, size, enabled):
         return clip.Overlay(taps, clip.RING, scale, geo.window_y0_pt, width, height)
 
 
-def frames(root, report, *, rings=True, temp=None):
+def frames(root, report, *, rings=True, temp=None, under_rings=None):
     path = str(root / 'take.raw.mp4')
     width = read(root / 'taps.json')['screen_width_pt']
     with av.open(path) as movie:
@@ -163,6 +165,8 @@ def frames(root, report, *, rings=True, temp=None):
             images = draw(images, report, temp)
         for n, rgb in enumerate(images):
             if overlay:
+                if under_rings is not None:
+                    under_rings.save(n, rgb, overlay.states.get(n, ()))
                 overlay.apply(n, rgb)
             yield rgb
 
@@ -192,7 +196,8 @@ def render(root, dest, *, rings=True, loop_preview=False):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         output = Path(temp) / 'take.mp4'
-        images = frames(root, report, rings=rings, temp=temp)
+        clean = judder.UnderRings()
+        images = frames(root, report, rings=rings, temp=temp, under_rings=clean)
         first = next(images)
         height, width = first.shape[:2]
         cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}',
@@ -207,6 +212,7 @@ def render(root, dest, *, rings=True, loop_preview=False):
         if encoder.returncode:
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
         verify_export(output, report['frames'])
+        report['judder'] = judder.inspect(output, report, clean)
         if loop_preview or report['loop_geometry_matches'] is not None or 'loop_regions' in report:
             report['loop_visual'] = inspect_loop(output, report['frames'], report.get('loop_regions'))
             print('Loop regions to inspect:', report['loop_visual']['inspect'])
@@ -223,8 +229,91 @@ def render(root, dest, *, rings=True, loop_preview=False):
         output.replace(dest)
         metadata.replace(dest.with_suffix('.json'))
     print(dest, 'stalls', report['stalls'], 'repeated source slots', len(report['repeated_source_slots']),
-          'capture gaps over 25 ms', len(report['clock']['capture_gaps']))
+          'capture gaps over 25 ms', len(report['clock']['capture_gaps']),
+          'judder', report['judder']['status'], report['judder']['flagged'])
     return report
+
+
+def take_rank(report):
+    motion = report['judder']
+    return (motion['flagged'], motion['excess_px'], len(motion['events']),
+            len(report.get('loop_visual', {}).get('inspect', [])))
+
+
+def publish_take(take, base, dest, report, loop_preview):
+    # Keep the original raw + prep layout for --reuse and existing tools.
+    # Never point writable paths at archived takes, even for the winner.
+    for folder in ('prep', 'raw'):
+        for src in (take / folder).rglob('*'):
+            if src.is_dir() and not src.is_symlink():
+                continue
+            target = base / src.relative_to(take)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+                copy = Path(temp) / src.name
+                shutil.copy2(src, copy, follow_symlinks=False)
+                copy.replace(target)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
+        for suffix in ('.mp4', '.loop.mp4') if loop_preview else ('.mp4',):
+            output = Path(temp) / ('take' + suffix)
+            shutil.copyfile(take / output.name, output)
+            output.replace(dest if suffix == '.mp4' else dest.with_suffix(suffix))
+        metadata = Path(temp) / 'take.json'
+        write(metadata, report)
+        metadata.replace(dest.with_suffix('.json'))
+
+
+def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_preview=False, **options):
+    """Keep complete passes. Neither calibration nor a missed frame nests another retry loop."""
+    scene_path(scene)
+    if retakes not in range(4) or not re.fullmatch(r'[\w-]+', lang):
+        raise ValueError('Invalid retake count or language')
+    parent = base / 'takes' / lang / scene
+    parent.mkdir(parents=True, exist_ok=True)
+    run = Path(tempfile.mkdtemp(dir=parent, prefix='run-'))
+    selection = dict(run=str(run), retakes=retakes, attempts=[])
+    manifest = run / 'selection.json'
+    best = None
+    for number in range(1, retakes + 2):
+        take = run / f'{number:02d}'
+        take.mkdir()
+        entry = dict(number=number, status='recording')
+        selection['attempts'].append(entry)
+        write(manifest, selection)
+        print('Recording', number, 'of', retakes+1, take, flush=True)
+        try:
+            root = record(lang, scene, device, timeline=take, **options)
+            if not calibrated(lang, scene, root):
+                entry.update(status='calibration')
+                write(manifest, selection)
+                continue
+            report = render(root, take / 'take.mp4', rings=rings, loop_preview=loop_preview)
+        except (ValueError, subprocess.SubprocessError, OSError) as exc:
+            entry.update(status='failed', error=str(exc))
+            write(manifest, selection)
+            if best is None:
+                raise
+            print('Retake failed, keeping the best completed pass:', exc)
+            break
+        rank = take_rank(report)
+        motion = report['judder']
+        entry.update(status=motion['status'], flagged=motion['flagged'], excess_px=motion['excess_px'],
+                     review=len(motion['events'])-motion['flagged'], loop_regions=rank[3],
+                     stalls=len(report['stalls']), gaps=len(report['clock']['capture_gaps']),
+                     repeats=len(report['repeated_source_slots']))
+        if best is None or rank < take_rank(best):
+            best, winner = report, take
+            selection.update(winner=number, needs_review=motion['status'] != 'clear' or bool(rank[3]))
+        write(manifest, selection)
+        if not motion['retry']:
+            break
+    if best is None:
+        raise ValueError(f'No calibrated recording in {run}')
+    best['selection'] = selection
+    publish_take(winner, base, dest, best, loop_preview)
+    print(dest, 'selected take', selection['winner'], 'needs review', selection['needs_review'])
+    return best
 
 
 if __name__ == '__main__':
@@ -232,6 +321,8 @@ if __name__ == '__main__':
     parser.add_argument('--scene', default=FEATURE, help='Catalog key including any take suffix')
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
+    parser.add_argument('--retakes', type=int, choices=range(4),
+                        help='Maximum additional full passes for visible judder or calibration (default 3)')
     parser.add_argument('--motion-profile', help='Shared motion profile, for example expressive')
     parser.add_argument('--capture-codec', choices=('h264', 'hevc'), help='Raw simulator capture only. Default h264')
     parser.add_argument('--workspace', type=Path, default=I / 'timeline',
@@ -243,18 +334,20 @@ if __name__ == '__main__':
     parser.add_argument('--loop-preview', action='store_true', help='Check the seam and save a separate .loop.mp4 with three cycles')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.reuse and (args.capture_codec or args.motion_profile):
-        parser.error('Codec and profile changes require a new recording')
+    if args.reuse and (args.capture_codec or args.motion_profile or args.retakes is not None):
+        parser.error('Codec, profile and retake options require a new recording')
     base = args.workspace.resolve()
     scene_path(args.scene)
     if args.scene not in read(P / 'catalog.json'):
         parser.error('unknown catalog scene')
-    root = base / 'raw' / args.lang / args.scene
-    if not args.reuse:
+    dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
+    if args.reuse:
+        render(base / 'raw' / args.lang / args.scene, dest, rings=not args.no_rings, loop_preview=args.loop_preview)
+    else:
         motion = read(args.motion) if args.motion else None
         if args.motion and not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
-        capture(args.lang, args.scene, args.device, timeline=base, motion=motion,
-                motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264')
-    dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
-    render(root, dest, rings=not args.no_rings, loop_preview=args.loop_preview)
+        record_best(base, dest, args.lang, args.scene, args.device, motion=motion,
+                    motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264',
+                    retakes=3 if args.retakes is None else args.retakes,
+                    rings=not args.no_rings, loop_preview=args.loop_preview)

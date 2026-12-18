@@ -40,6 +40,9 @@ class CaptureExportTests(unittest.TestCase):
             self.assertEqual(a['source_frames'], list(range(21, 29)))
             self.assertEqual(a['source_frames'], b['source_frames'])
             self.assertEqual(a['loop_visual']['inspect'], ['full'])
+            self.assertGreater(a['judder']['clean_tap_frames'], 0)
+            self.assertEqual(b['judder']['clean_tap_frames'], 0)
+            self.assertFalse(a['judder']['retry'])
 
             def pictures(name):
                 with av.open(str(root / name)) as movie:
