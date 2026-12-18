@@ -23,18 +23,20 @@ DROP = 372
 
 
 class NativeBite(Bite):
-    def __init__(self, code, src, count):
+    def __init__(self, code, src, count, *, continuous=False, phase_offset=0):
         super().__init__('iOS')
         # Measured on the native sticker on both sides of the bite.
-        self.clock, self.side, self.left, self.drop = 20, 349., 37., 22.
+        self.clock, self.side, self.left, self.drop = 20 + phase_offset, 349., 37., 22.
         self.count = count
         base = src.frame(None, 117)
-        self.base = base
+        # A continuous source can return a view into its RGB buffer. Keep
+        # the reference clean when the exporter later draws the approach ring.
+        self.base = base.copy()
         self.bottom, self.caption = self.post(base)
         self.card(base)
-        self.ring = self.touch(code)
+        self.ring = None if continuous else self.touch(code)
         self.path, self.hidden = self.measure(src)
-        self.tone = self.colour(src)
+        self.tone = self.colour(src, interiors_only=continuous)
         self.ramp = self.fade(src)
         self.check(src)
         self.data = dict(underGlass=REVISION, card=list(self.rect), post=self.bottom,
@@ -102,13 +104,18 @@ class NativeBite(Bite):
             raise ValueError(('sticker interval', absent[0], absent[-1]))
         return path, [absent[0], absent[-1]]
 
-    def colour(self, src):
+    def colour(self, src, *, interiors_only=False):
         """Map the sticker's own colours to the recording of the same poses."""
         size, x, y = int(self.side), int(self.left), int(self.bottom + self.drop)
         art, seen = [], []
         for i in (112, 115, 118):
             pose = np.asarray(self.duck.render_pillow_frame((i + self.clock) % 180, width=size, height=size))
             solid = cv.erode(np.uint8(pose[:, :, 3] > 250), np.ones((5, 5), 'u1')) > 0
+            # At a resampled colour edge the native HEVC chroma blends two
+            # paints. Fit the transfer on solid interiors with unambiguous colour.
+            if interiors_only:
+                gradient = cv.morphologyEx(pose[:, :, :3], cv.MORPH_GRADIENT, np.ones((5, 5), 'u1'))
+                solid &= gradient.max(2) < 64
             live = src.frame(None, i)[y:y + size, x:x + size]
             art.append(pose[solid][:, :3])
             seen.append(live[solid])
@@ -117,7 +124,7 @@ class NativeBite(Bite):
         keep = np.ones(len(art), bool)
         for limit in (40., 18., 10.):
             matrix = np.linalg.lstsq(base[keep], seen[keep], rcond=None)[0]
-            error = np.abs(base @ matrix - seen).max(1)
+            error = np.abs(np.einsum('ij,jk->ik', base, matrix) - seen).max(1)
             keep = error < limit
         if keep.mean() < .7:
             raise ValueError(('sticker exposures', 'colour', round(float(keep.mean()), 3)))
@@ -144,7 +151,8 @@ class NativeBite(Bite):
         return ramp[:, None, None]
 
     def check(self, src):
-        strip = np.stack([src.frame(None, i)[STRIPS['iOS']][:, :, 1] for i in range(self.count - 1)])
+        strip = np.stack([src.frame(None, i)[STRIPS['iOS']][:, :, 1]
+                          for i in range(getattr(src, 'first_frame', 0), self.count - 1)])
         self.background = measure(strip)
         if self.background['status'] != 'ok':
             raise ValueError(('moving channel background', self.background))
@@ -159,5 +167,6 @@ class NativeBite(Bite):
             if i < 130:
                 blit(f[self.actions], self.base[self.actions], float(soft((130. - i) / 6.)))
             self.eat(f, i, point, cover)
-        self.ring.apply(i, f)
+        if self.ring is not None:
+            self.ring.apply(i, f)
         return f

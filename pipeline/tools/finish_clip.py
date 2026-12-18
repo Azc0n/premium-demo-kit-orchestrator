@@ -186,6 +186,7 @@ class Tap:
     to_pt: Optional[Tuple[float, float]] = None   # drag
     duration_s: float = 0.0   # drag
     easing: str = "easeInOut" # drag easing matching OfflineDemoFinger.Easing
+    progress: Optional[List[float]] = None  # Client samples, including rests at both ends.
 
     def describe(self) -> str:
         s = f"#{self.index} {self.kind} T=frame {self.frame} ({self.frame / FPS:.3f} s) at ({self.x_pt:g}, {self.y_pt:g}) pt"
@@ -222,6 +223,12 @@ def load_taps(path: str, screen_w_pt: float) -> List[Tap]:
             tap.to_pt = (float(item["to"][0]), float(item["to"][1]))
             tap.duration_s = float(item.get("duration", 0.4))
             tap.easing = str(item.get("easing", "easeInOut"))
+            if "progress" in item:
+                values = item["progress"]
+                if (not isinstance(values, list) or len(values) < 2 or values[0] != 0 or values[-1] != 1
+                        or any(type(v) not in (int, float) or not math.isfinite(v) for v in values)):
+                    raise ValueError(f"Invalid drag progress for tap #{i}")
+                tap.progress = values
         taps.append(tap)
     return taps
 
@@ -280,11 +287,11 @@ def tap_schedule(tap: Tap, style: RingStyle, px_per_pt: float, window_y0_pt: flo
         release_start = T + n
         end_pos = (cx, cy)
     else:  # drag: moves from T to T+n (ease in-out), releases after arriving
-        n = max(1, int(round(tap.duration_s * FPS)))
+        n = len(tap.progress) - 1 if tap.progress is not None else max(1, int(round(tap.duration_s * FPS)))
         tx, ty = to_px(*tap.to_pt)
         hold_frames = []
         for j in range(0, n + 1):
-            u = apply_drag_easing(j / n, tap.easing)
+            u = tap.progress[j] if tap.progress is not None else apply_drag_easing(j / n, tap.easing)
             sched[T + j] = (cx + (tx - cx) * u, cy + (ty - cy) * u, hri * px_per_pt, hro * px_per_pt, ha)
         release_start = T + n + 1
         end_pos = (tx, ty)

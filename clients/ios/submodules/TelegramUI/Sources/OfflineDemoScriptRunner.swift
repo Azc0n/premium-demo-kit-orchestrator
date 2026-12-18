@@ -2708,6 +2708,21 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let duration = beat.duration ?? 0.4
         let easing = OfflineDemoFinger.Easing(rawValue: beat.easing ?? "easeInOut") ?? .easeInOut
+        func logDrag(at time: Double, endX: CGFloat, finger: Bool) {
+            guard !(beat.hidden ?? false), !self.isWarmUp else { return }
+            var tap: [String: Any] = [
+                "t": self.round3(time), "x": self.round1(from.center.x), "y": self.round1(from.center.y),
+                "kind": "drag", "to": [self.round1(endX), self.round1(to.center.y)],
+                "duration": duration, "easing": easing.rawValue
+            ]
+            if beat.cue != nil {
+                tap["progress"] = OfflineDemoMotion.dragProgress(
+                    duration: duration, settle: finger ? (beat.motion?.settle ?? 0.05) : 0.0,
+                    release: finger ? (beat.motion?.release ?? 0.05) : 0.0
+                ) { beat.motion?.move?.value($0) ?? easing.apply($0) }
+            }
+            self.taps.append(tap)
+        }
         if case let .target(fromName) = fromPoint, fromName == "settings.slider", case let .target(toName)? = beat.to, let stars = toName.split(separator: ":").last.flatMap({ Int($0) }), let top = self.navigationController?.topViewController as? ViewController, top.isNodeLoaded, let slider = self.targets.demoSlider(in: top.displayNode.view) {
             // message_privacy: the price slider driven along the finger's eased path (its pan recogniser would swallow
             // the first ~10 pt of a synthetic drag, so the knob would stop short); the item answers every value change
@@ -2732,9 +2747,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }))
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": "slider \(Int(fromValue)) -> \(Int(toValue)) (\(stars) Stars)"])
-            if !(beat.hidden ?? false) && !self.isWarmUp {
-                self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
-            }
+            logDrag(at: actual, endX: to.center.x, finger: false)
             return
         }
         if beat.params?["scrollHorizontal"]?.boolValue == true {
@@ -2773,9 +2786,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     sv.setContentOffset(CGPoint(x: x, y: sv.contentOffset.y), animated: false)
                 }))
                 self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(effectiveToX), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": "scrollHorizontal \(self.round1(startX)) -> \(self.round1(targetX))"])
-                if !(beat.hidden ?? false) && !self.isWarmUp {
-                    self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(effectiveToX), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
-                }
+                logDrag(at: actual, endX: effectiveToX, finger: false)
                 return
             }
         }
@@ -2784,9 +2795,7 @@ final class OfflineDemoScriptRunner: NSObject {
         touch.begin()
         self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing, move: beat.motion?.move, settle: beat.motion?.settle ?? 0.05, release: beat.motion?.release ?? 0.05))
         self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": from.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none"])
-        if !(beat.hidden ?? false) && !self.isWarmUp {
-            self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
-        }
+        logDrag(at: actual, endX: to.center.x, finger: true)
     }
 
     /// A programmatic scroll of a list by `by` points (+ down) over `duration`, eased: a list's own scroll view

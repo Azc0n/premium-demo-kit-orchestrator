@@ -1,6 +1,7 @@
 """Opt-in single-pass iOS capture. The localized client owns all UI motion."""
 import argparse
 import json
+from itertools import chain
 from pathlib import Path
 import re
 import subprocess
@@ -11,6 +12,9 @@ import numpy as np
 
 from native import I, P, R, read, record, write
 import finish_clip as clip
+from capture_art import artwork, RENDERERS
+from capture_clock import select_frames, slots, sync_phase
+from loop_check import inspect_loop
 from motion import verify_motion
 from scenario import FPS, apply_timeline, scene_path, verify_pass, verify_touches
 
@@ -89,103 +93,134 @@ def events(root):
                 settled=settled, sheet=sheet, taps=taps, stalls=stalls)
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
+    report['artwork'] = artwork(actions, beats)
+    if 'loopRegions' in plan['checks']:
+        report['loop_regions'] = plan['checks']['loopRegions']
     return report
 
 
-def slots(times, count):
-    """Keep the last presented sample in each half-open 60 Hz frame interval."""
-    pts = np.asarray(times)
-    if len(pts) == 0 or not np.isfinite(pts).all() or np.any(np.diff(pts) < 0):
-        raise ValueError('Invalid source clock')
-    grid = pts[0] + np.arange(count) / FPS
-    if pts[-1] < grid[-1]:
-        raise ValueError('Recording ended early')
-    # simctl captures partial updates between display ticks, sometimes with
-    # identical timestamps. A nearest sample can still show the previous
-    # scroll position. Take the final sample strictly before each midpoint.
-    # The epsilon only protects exact half-tick ties from floating error.
-    ends = grid + 0.5 / FPS
-    return pts.searchsorted(ends - 1e-9, side='left') - 1
-
-
 def sync_frame(frame, region):
-    # Same off-crop magenta/cyan signal as finish.normalized, without
-    # per-scene resampling, overlays, patch frames or a reconstructed seam.
-    if frame.time < .33:
-        return False
-    if frame.format.name != 'yuv420p':
-        raise ValueError('Expected yuv420p simulator frames')
-    # The client places its 64 x 12 pt signal at x=8, 4 pt from the
-    # edge opposite the crop. Chroma planes have half the resolution.
-    scale = frame.width / clip.DEFAULT_SCREEN_W_PT / 2
-    y = 0 if region == 'bottom' else frame.height // 2 - round(20 * scale)
-    u, v = [np.frombuffer(p, dtype=np.uint8).reshape((-1, p.line_size))[
-        y + round(6 * scale):y + round(14 * scale), round(16 * scale):round(64 * scale)].mean()
-        for p in frame.planes[1:]]
-    return (u > 172 and v > 179) or (145 < u < 165 and v < 26)
+    return sync_phase(frame, region, clip.DEFAULT_SCREEN_W_PT) is not None
 
 
-def frames(root, report):
+def geometry(track, region, screen_width):
+    if not np.isfinite(screen_width) or screen_width <= 0 or region not in ('top', 'bottom'):
+        raise ValueError('Invalid screen geometry')
+    geo = clip.resolve_geometry(track, region, screen_width)
+    # Reject recordings where the off-crop sync stripe could touch the export.
+    if track.height - geo.crop[3] < 16 * geo.px_per_pt:
+        raise ValueError('Sync stripe overlaps exported window')
+    return geo
+
+
+def touches(root, report, geo, size, enabled):
+    width, height = size
+    scale = geo.px_per_pt * width / geo.crop[2]
+    taps = clip.load_taps(str(root / 'taps.json'), geo.crop[2] / geo.px_per_pt)
+    markers = []
+    for tap in taps:
+        if not np.isfinite([tap.x_pt, tap.y_pt]).all():
+            raise ValueError('Invalid touch coordinates')
+        schedule = clip.tap_schedule(tap, clip.RING, scale, geo.window_y0_pt, width, height)
+        visible = [n for n in schedule if 0 <= n < report['frames']]
+        if not visible:
+            raise ValueError(f'Touch #{tap.index} outside exported window or duration')
+        markers.append(dict(frame=tap.frame, kind=tap.kind, first=min(visible), last=max(visible),
+                            x=round(tap.x_pt * scale * 720 / width, 3),
+                            y=round((tap.y_pt - geo.window_y0_pt) * scale * 720 / width, 3)))
+    report.update(rings_enabled=enabled, contacts=markers)
+    if enabled:
+        return clip.Overlay(taps, clip.RING, scale, geo.window_y0_pt, width, height)
+
+
+def frames(root, report, *, rings=True, temp=None):
     path = str(root / 'take.raw.mp4')
+    width = read(root / 'taps.json')['screen_width_pt']
     with av.open(path) as movie:
         track = movie.streams.video[0]
-        pts = sorted(float(p.pts * track.time_base) for p in movie.demux(track) if p.pts is not None)
-        width = read(root / 'taps.json')['screen_width_pt']
-        geo = clip.resolve_geometry(track, report['region'], width)
+        pts = sorted(p.pts for p in movie.demux(track) if p.pts is not None)
+        geo = geometry(track, report['region'], width)
     x, y, w, h = geo.crop
-    rings = clip.Overlay(clip.load_taps(str(root / 'taps.json'), width), clip.RING,
-                         geo.px_per_pt, geo.window_y0_pt, w, h)
+    report['crop'] = list(geo.crop)
+    effect = report.get('artwork')
+    draw = None
+    if effect:
+        w_out, h_out, draw = RENDERERS[effect['name']]
+    else:
+        w_out, h_out = w, h
+    report['working_size'] = [w_out, h_out]
+    overlay = touches(root, report, geo, (w_out, h_out), rings)
     with av.open(path) as movie:
         track = movie.streams.video[0]
         track.thread_count = 3
-        stream = movie.decode(track)
-        for zero, frame in enumerate(stream):
-            if sync_frame(frame, report['region']):
-                break
-        else:
-            raise ValueError('No sync stripe')
-        mapping = slots(pts[zero:], report['frames']) + zero
-        report.update(zero=zero, start=pts[zero], fps=FPS, source_frames=mapping.tolist(),
-                      repeated_source_slots=(np.flatnonzero(np.diff(mapping) == 0) + 1).tolist())
-        index = zero
-        for n, wanted in enumerate(mapping):
-            while index < wanted:
-                frame = next(stream)
-                index += 1
-            if abs(frame.time - pts[index]) > 1e-6:
-                raise ValueError('Decoder and presentation clock disagree')
-            rgb = frame.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w]
-            rings.apply(n, rgb)
+        decoded = select_frames(movie.decode(track), pts, track.time_base, width, report)
+        images = (f.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w] for f in decoded)
+        if draw:
+            images = draw(images, report, temp)
+        for n, rgb in enumerate(images):
+            if overlay:
+                overlay.apply(n, rgb)
             yield rgb
 
 
-def render(root, dest):
+def verify_export(path, count):
+    with av.open(str(path)) as movie:
+        track = movie.streams.video[0]
+        if (len(movie.streams) != 1 or track.codec_context.name != 'h264'
+                or (track.width, track.height, track.average_rate, track.frames) != (720, 1080, FPS, count)):
+            raise ValueError('Unexpected output codec, clock or geometry')
+        seen = 0
+        for packet in movie.demux(track):
+            if not packet.size:
+                continue
+            if (packet.pts is None or packet.pts * track.time_base * FPS != seen
+                    or packet.duration * track.time_base * FPS != 1):
+                raise ValueError(f'Irregular output timestamp at frame {seen}')
+            seen += 1
+        if seen != count:
+            raise ValueError('Incomplete output')
+
+
+def render(root, dest, *, rings=True, loop_preview=False):
     report = events(root)
     with av.open(str(root / 'take.raw.mp4')) as movie:
-        track = movie.streams.video[0]
-        width = track.width
-        report['capture_codec'] = track.codec_context.name
+        report['capture_codec'] = movie.streams.video[0].codec_context.name
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         output = Path(temp) / 'take.mp4'
-        cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{width * 3 // 2}',
+        images = frames(root, report, rings=rings, temp=temp)
+        first = next(images)
+        height, width = first.shape[:2]
+        cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}',
                '-r', str(FPS), '-i', 'pipe:0', '-vf',
                'scale=720:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p',
                '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-threads', '4',
                '-bf', '0', '-video_track_timescale', '60000', '-colorspace', 'bt709',
                '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', str(output)]
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-            for image in frames(root, report):
+            for image in chain((first,), images):
                 encoder.stdin.write(image.tobytes())
         if encoder.returncode:
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
-        with av.open(str(output)) as movie:
-            track = movie.streams.video[0]
-            if (track.width, track.height, track.average_rate, track.frames) != (720, 1080, FPS, report['frames']):
-                raise ValueError('Unexpected output clock or geometry')
+        verify_export(output, report['frames'])
+        if loop_preview or report['loop_geometry_matches'] is not None or 'loop_regions' in report:
+            report['loop_visual'] = inspect_loop(output, report['frames'], report.get('loop_regions'))
+            print('Loop regions to inspect:', report['loop_visual']['inspect'])
+        if loop_preview:
+            # Repeat only the review copy. Preserve the encoded pictures, including
+            # the last frame of each pass, so a discontinuity stays visible.
+            preview = Path(temp) / 'preview.mp4'
+            subprocess.run(['ffmpeg', '-v', 'error', '-stream_loop', '2', '-i', str(output),
+                            '-c', 'copy', '-movflags', '+faststart', str(preview)], check=True)
+            verify_export(preview, 3 * report['frames'])
+            preview.replace(dest.with_suffix('.loop.mp4'))
+        metadata = output.with_suffix('.json')
+        write(metadata, report)
         output.replace(dest)
-    write(dest.with_suffix('.json'), report)
-    print(dest, 'stalls', report['stalls'], 'repeated source slots', report['repeated_source_slots'])
+        metadata.replace(dest.with_suffix('.json'))
+    print(dest, 'stalls', report['stalls'], 'repeated source slots', len(report['repeated_source_slots']),
+          'capture gaps over 25 ms', len(report['clock']['capture_gaps']))
+    return report
 
 
 if __name__ == '__main__':
@@ -200,6 +235,8 @@ if __name__ == '__main__':
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--motion', type=Path, help='JSON overrides keyed by cue ID, applied before warm-up')
     source.add_argument('--reuse', action='store_true', help='Re-export the last continuous take')
+    parser.add_argument('--no-rings', action='store_true', help='Keep scene artwork, omit touch indicators')
+    parser.add_argument('--loop-preview', action='store_true', help='Check the seam and save a separate .loop.mp4 with three cycles')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.reuse and (args.capture_codec or args.motion_profile):
@@ -216,4 +253,4 @@ if __name__ == '__main__':
         record(args.lang, args.scene, args.device, timeline=base, motion=motion,
                motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264')
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
-    render(root, dest)
+    render(root, dest, rings=not args.no_rings, loop_preview=args.loop_preview)

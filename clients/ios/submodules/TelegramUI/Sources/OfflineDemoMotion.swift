@@ -58,6 +58,17 @@ struct OfflineDemoMotion: Decodable {
         return (0 ... count).map { evaluate(duration * Double($0) / Double(count)) }
     }
 
+    // Sample the same motion the client uses. A slider starts immediately,
+    // while a synthetic touch rests at each end of its path.
+    static func dragProgress(duration: Double, settle: Double, release: Double, curve: (Double) -> Double) -> [Double] {
+        let travel = max(duration, 1.0 / 60.0)
+        let last = Int(((settle + travel + release) * 60.0).rounded())
+        return (0 ... last).map { frame in
+            let t = (Double(frame) / 60.0 - settle) / travel
+            return frame == last ? 1.0 : curve(max(0.0, min(1.0, t)))
+        }
+    }
+
     struct Track: Decodable {
         let duration: Double
         let bezier: [Double]?

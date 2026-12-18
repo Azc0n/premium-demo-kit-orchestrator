@@ -1,0 +1,130 @@
+"""One source clock for a continuous simulator take and its touch track."""
+from collections import defaultdict, deque
+
+import numpy as np
+
+from scenario import FPS
+
+
+def ordered_frames(decoded, pts, clock):
+    """Match decoded pictures to presentation order, keeping equal timestamps stable."""
+    pending = defaultdict(deque)
+    index = buffered = 0
+    for frame in decoded:
+        if frame.pts is None or index >= len(pts):
+            raise ValueError('Missing or unexpected decoded timestamp')
+        if frame.pts != pts[index] and not buffered:
+            clock['reordered_at'].append(index)
+        pending[frame.pts].append(frame)
+        buffered += 1
+        while index < len(pts) and pts[index] in pending:
+            queue = pending[pts[index]]
+            yield queue.popleft()
+            if not queue:
+                del pending[pts[index]]
+            index += 1
+            buffered -= 1
+        if buffered > 8:
+            raise ValueError(f'Cannot match decoded frame to source timestamp {pts[index]}')
+    if buffered or index != len(pts):
+        raise ValueError('Truncated or inconsistent source clock')
+
+
+def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
+    """Prefer the final complete update before the midpoint of each pair of ticks."""
+    pts = np.asarray(times)
+    if (count < 1 or not 0 <= marker < len(pts) or not np.isfinite(pts).all()
+            or np.any(np.diff(pts) < 0) or phase not in (0, 1)):
+        raise ValueError('Invalid source clock')
+    # Compare in integer ticks so exact half-frame ties never drift. The
+    # seconds-based interface is also used by callers with no container timebase.
+    if time_base is None:
+        unit = 10**9
+        ticks = np.rint((pts - pts[marker]) * FPS * unit).astype(np.int64)
+    else:
+        unit = time_base.denominator
+        ticks = (pts - pts[marker]) * time_base.numerator * FPS
+    ticks += phase * unit
+    if ticks[-1] < (count - 1) * unit:
+        raise ValueError('Recording ended early')
+    ends = (2 * np.arange(count) + 1) * unit
+    selected = (2 * ticks).searchsorted(ends, side='left') - 1
+    if selected[0] < 0 or 2 * ticks[selected[0]] < -unit:
+        raise ValueError('Recording missed the first frame')
+    # Sometimes two separate 60 Hz updates straddle a bin edge by a few
+    # milliseconds (e.g. t=315.6, 316.4, 317.7). Keep both actual pictures
+    # rather than jumping over the first and holding the second twice. Never
+    # promote identical timestamps, closely spaced sub-updates or older bins.
+    recovered = []
+    for n in np.flatnonzero(np.diff(selected) == 0):
+        i = selected[n]
+        if (n > 0 and i - 1 > selected[n - 1] and 2 * ticks[i - 1] >= (2 * n - 1) * unit
+                and 3 * (ticks[i] - ticks[i - 1]) >= 2 * unit):
+            selected[n] -= 1
+            recovered.append(int(n))
+    if clock is not None:
+        clock['retained_updates'] = recovered
+    return selected
+
+
+def sync_phase(frame, region, screen_width):
+    """The off-crop strip is magenta at t=0 and cyan one tick later."""
+    if frame.time < .33:
+        return None
+    if frame.format.name != 'yuv420p':
+        raise ValueError('Expected yuv420p simulator frames')
+    scale = frame.width / screen_width / 2
+    y = 0 if region == 'bottom' else frame.height // 2 - round(20 * scale)
+    u, v = [np.frombuffer(p, dtype=np.uint8).reshape((-1, p.line_size))[
+        y + round(6 * scale):y + round(14 * scale), round(16 * scale):round(64 * scale)].mean()
+        for p in frame.planes[1:]]
+    if u > 172 and v > 179:
+        return 0
+    if 145 < u < 165 and v < 26:
+        return 1
+    return None
+
+
+def select_frames(decoded, pts, time_base, width, report):
+    clock = report['clock'] = dict(time_base=str(time_base), reordered_at=[])
+    stream = enumerate(ordered_frames(decoded, pts, clock))
+    # Keep one tick of pre-roll in case the first visible marker is cyan.
+    recent = deque(maxlen=16)
+    for index, frame in stream:
+        recent.append((index, frame))
+        phase = sync_phase(frame, report['region'], width)
+        if phase is not None:
+            break
+    else:
+        raise ValueError('No sync stripe')
+    count = report['frames']
+    mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock)
+    start = float(pts[index] * time_base) - phase / FPS
+    chosen = np.asarray(pts)[mapping]
+    offsets = (chosen * float(time_base) - start - np.arange(count) / FPS) * 1000
+    intervals = np.diff(chosen) * float(time_base) * 1000
+    raw = np.asarray(pts[mapping[0]:mapping[-1] + 1])
+    gaps = np.diff(raw) * float(time_base) * 1000
+    clock.update(marker=index, phase=phase, source_pts=chosen.tolist(),
+                 capture_gaps=[dict(at=round(float(raw[n] * time_base) - start, 4), ms=round(float(gaps[n]), 3))
+                               for n in np.flatnonzero(gaps > 25 + 1e-6)],
+                 offset_ms=np.round(offsets, 4).tolist(),
+                 long_intervals=[dict(frame=int(n + 1), ms=round(float(intervals[n]), 3))
+                                 for n in np.flatnonzero(intervals > 25 + 1e-6)])
+    report.update(zero=int(mapping[0]) if phase else index, start=start, fps=FPS,
+                  source_frames=mapping.tolist(),
+                  repeated_source_slots=(np.flatnonzero(np.diff(mapping) == 0) + 1).tolist())
+    for wanted in mapping:
+        if recent and wanted > index:
+            recent.clear()
+        while index < wanted:
+            row = next(stream, None)
+            if row is None:
+                raise ValueError('Missing decoded picture')
+            index, frame = row
+        if wanted == index:
+            yield frame
+        elif recent and wanted >= recent[0][0]:
+            yield recent[wanted - recent[0][0]][1]
+        else:
+            raise ValueError('Sync pre-roll not available')

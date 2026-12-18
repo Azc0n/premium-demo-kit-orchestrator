@@ -33,7 +33,41 @@ The catalog supplies the base duration, crop, actions and warm-up policy. The cl
 
 The optional `--capture-codec` selects H.264 (default) or HEVC for the raw simulator recording. Output remains H.264. Compare `repeated_source_slots` in the reports for the same action before choosing a codec. Gaps in the client display clock are measured separately in `stalls`.
 
-The compiled `timeline.json`, `motion.json`, source video and client logs live in `<workspace>/raw/<language>/<scene>/`. The workspace defaults to `.local/locale14/ios/timeline`. Use `--reuse` to re-export from that directory. The exporter reads the saved settings and selects whole frames by timestamp relative to the sync stripe outside the selected crop. It draws touch rings and scales to 720 × 1080 at 60 fps. The adjacent JSON lists cue timings, native message events, display gaps over 25 ms and repeated source indices. A unique source index does not guarantee a distinct visual frame.
+The compiled `timeline.json`, `motion.json`, source video and client logs live in `<workspace>/raw/<language>/<scene>/`. The workspace defaults to `.local/locale14/ios/timeline`. Use `--reuse` to re-export from that directory. The exporter selects whole pictures by presentation time, draws touch rings and scales to 720 × 1080. It verifies the H.264 stream and every output timestamp at 60 fps.
+
+### Reviewing one take
+
+Keep the same workspace, scene and language for both exports.
+
+```sh
+P=pipeline/localize14/ios
+W=.local/locale14/ios/upload-review
+python "$P/continuous.py" --scene more_upload --lang en --workspace "$W" --capture-codec hevc \
+    --loop-preview --output outputs/Review/more_upload.mp4
+python "$P/continuous.py" --scene more_upload --lang en --workspace "$W" --reuse \
+    --no-rings --output outputs/Review/clean/more_upload.mp4
+```
+
+`--loop-preview` creates a separate `.loop.mp4` with three copies of the original encoded stream. It keeps both sides of each boundary. Scenes with `checks.loop`, `checks.loopRegions` or a requested preview get a visual check of the actual MP4. Define regions as `[x, y, width, height]` in output pixels. The report compares changed area and tracked motion at the boundary with nearby steps. `loop_visual.inspect` lists regions worth watching. These are review hints and can miss subtle changes. The export never blends or replaces the last frame.
+
+`--no-rings` keeps the same capture and artwork. A continuous drag can supply samples from the client's motion curve, including its initial and final holds. Old captures fall back to their named easing. `contacts` reports contact frames and positions after cropping. The timeline controls all interface animation. The [artwork renderer](capture_art.py) handles the separate duck bite when the client explicitly hides the sticker during ad dismissal. It aligns the original artwork to that action and to the actual hidden frames, using a temporary 780 × 1170 RGB buffer for registration. It reads no other take and draws no extra rings. Other legacy art passes and the batch renderer remain separate.
+
+### Reading the clock report
+
+The off-screen stripe is magenta at frame zero and cyan one tick later. The [capture clock](capture_clock.py) accounts for that phase and pairs decoded images with integer presentation timestamps. It preserves equal-time updates in decode order. When two separate updates land in one interval followed by an empty interval, both pictures can be retained. No frame interpolation is applied.
+
+The adjacent JSON keeps these measurements separate.
+
+| Field | Meaning |
+| --- | --- |
+| `stalls` | Gaps over 25 ms in the client's display callbacks |
+| `clock.capture_gaps` | Gaps over 25 ms between consecutive updates in the raw capture, including static holds |
+| `clock.source_pts`, `clock.time_base`, `clock.offset_ms` | Selected source timestamps, their unit and deviation from the 60 Hz grid |
+| `clock.long_intervals` | More than 25 ms between selected pictures, even when intermediate updates exist |
+| `clock.reordered_at`, `clock.retained_updates` | Reordered source indices and output indices where a separate update was kept |
+| `repeated_source_slots` | Output frames that reused the previous source index |
+
+A unique source index does not guarantee a distinct visual frame. None of these measurements alone estimates perceptual judder.
 
 ### Adding a scenario
 
