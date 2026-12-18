@@ -11,95 +11,73 @@ import numpy as np
 
 from native import I, P, R, read, record, write
 import finish_clip as clip
-from motion import apply_motion, verify_motion
+from motion import verify_motion
+from scenario import FPS, apply_timeline, scene_path, verify_pass, verify_touches
 
+# Backward-compatible CLI default. No timing or verification depends on it.
 FEATURE = 'more_upload'
-FPS = 60
-COUNT = 390
 
 
-def apply_timeline(script, profile, motion=None):
-    """Attach dependencies after localization. Leave the shared catalog untouched."""
-    if (script['feature'], script['region'], script['duration'], script['maxFrameRate']) != (
-            FEATURE, 'bottom', COUNT / FPS, FPS):
-        raise ValueError('Unexpected more_upload timing or crop')
-    cues = read(P / 'timelines' / 'more_upload.json')
-    beats = script['beats']
-    if len(cues) != len(beats):
-        raise ValueError('Timeline and localized catalog have different lengths')
-    by_id = {cue['id']: beat for cue, beat in zip(cues, beats)}
-    name = by_id['size']['params']['title']
-    if (by_id['attach']['target'] != 'composer.attach'
-            or not by_id['files']['target'].startswith('sheet.button:')
-            or by_id['send']['target'] != 'sheet.button:' + name
-            or not script.get('draftAsCaption') or not by_id['draft']['text']
-            or by_id['draft']['text'] != by_id['restore']['text']):
-        raise ValueError('Unexpected attachment, caption or file targets')
-    # The attachment belongs in Recents. Only the live tap may send it.
-    group = next(group for group in profile['groups'] if group['title'] == script['start']['peer'])
-    if any(message.get('from') in (None, 'me', 'self') or message.get('outgoing')
-           or name in str(message) for message in group['messages']):
-        raise ValueError('Unexpected outgoing message or attachment in initial chat')
-    for cue, beat in zip(cues, beats):
-        if cue.pop('match') != beat.get('name', beat['action']):
-            raise ValueError('Unexpected action for ' + cue['id'])
-        if 'settled' in cue:
-            cue['settled'] = by_id[cue['settled']]['target']
-        del beat['t']
-        beat['cue'] = cue
-    if motion is not None:
-        apply_motion(by_id, motion)
-    script['warmup'] = True
+def capture_plan(root):
+    path = root / 'timeline.json'
+    if path.exists():
+        return read(path)
+    # Archives from before per-take metadata have only the prepared script.
+    # Require the old client log and never treat a failed new take as legacy.
+    script = read(root.parents[2] / 'prep' / root.parent.name / root.name / 'ios' / 'script.json')
+    if any('when' in beat['cue'] or beat['cue'].get('sends') for beat in script['beats']):
+        raise ValueError('Incomplete capture. Record the scene again.')
+    return dict(scene=script['feature'], frames=round(script['duration'] * FPS), region=script['region'],
+                warmup=script.get('warmup', False), checks={}, beats=script['beats'], legacy=True)
 
 
 def events(root):
-    """Check the client actually ran the full timeline, including the reset."""
+    """Check the client actually ran the compiled timeline, including the reset."""
+    plan = capture_plan(root)
     log = (root / 'autopilot.log').read_text()
+
     def rows(prefix):
         return [json.loads(line[len(prefix):]) for line in log.splitlines() if line.startswith(prefix)]
 
-    beats = rows('beat ')
-    cues = read(P / 'timelines' / 'more_upload.json')
-    expected = [cue['id'] for cue in cues]
-    if (re.search(r'^(?:warmup )?error:', log, re.M) or 'warmup warm-up done\n' not in log
-            or [e.get('cue') for e in rows('warmup beat ')] != expected
-            or [e.get('cue') for e in beats] != expected
+    if (re.search(r'^(?:warmup )?error:', log, re.M)
             or [e['aborted'] for e in rows('done ')] != [False]
             or [e['source'] for e in rows('go ')] != ['notification']):
         raise ValueError(f'Incomplete timeline, check {root}/autopilot.log and the installed build')
-    if not re.search(r'^command confirmSentMessages: \[\d+\] read=true', log, re.M):
-        raise ValueError('Expected exactly one newly sent file')
-    if not re.search(r'^command deleteSent: deleted at ', log, re.M):
-        raise ValueError('Outgoing message was not removed')
+    if plan['warmup']:
+        if 'warmup warm-up done\n' not in log:
+            raise ValueError('Warm-up did not finish')
+        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True)
+    beats, receipts = rows('beat '), rows('message ')
+    actions = verify_pass(plan, beats, receipts)
     motion_path = root / 'motion.json'
     motion = read(motion_path) if motion_path.is_file() else {}
     transitions = rows('motion ')
-    verify_motion(motion, beats, transitions)
-    start = re.findall(r'^geometry t0: (.*)$', log, re.M)
-    end = re.findall(r'^geometry end: (.*)$', log, re.M)
-    loop_geometry_matches = len(start) == 1 and bool(end) and all(g == start[0] for g in end)
+    verify_motion({k: v for k, v in motion.items() if k in actions}, beats, transitions, actions)
+    loop_geometry_matches = None
+    if 'loop' in plan['checks']:
+        first, last = plan['checks']['loop']
+        start = re.findall(r'^geometry ' + re.escape(first) + r': (.*)$', log, re.M)
+        end = re.findall(r'^geometry ' + re.escape(last) + r': (.*)$', log, re.M)
+        loop_geometry_matches = len(start) == 1 and bool(end) and all(g == start[0] for g in end)
+        if not loop_geometry_matches:
+            raise ValueError(f'Chat did not return to its initial geometry: {start}, {end}')
     landing = re.findall(r'^file landing: (\w+) at ', log, re.M)
-    if 'flight' in motion.get('send', {}) and landing != ['aligned']:
+    if plan['checks'].get('attachments') and landing != ['aligned'] * len(plan['checks']['attachments']):
         raise ValueError(f'Native file transition did not align with the message cell: {landing}')
-    if motion and not loop_geometry_matches:
-        raise ValueError(f'Chat did not return to its initial geometry: {start}, {end}')
     taps = read(root / 'taps.json')['taps']
-    actual = [b for b in beats if b['action'] == 'tap']
-    if len(taps) != 3 or len(actual) != 3 or any(
-            (tap['t'], tap['x'], tap['y']) != (beat['actual'], beat['x'], beat['y'])
-            for tap, beat in zip(taps, actual)):
-        raise ValueError('Touch log and client clock disagree')
+    verify_touches(actions, beats, taps)
     stalls = [{'before': float(t), 'ms': float(ms)}
               for ms, t in re.findall(r'^stall: ([\d.]+) ms before (-?[\d.]+)', log, re.M)
-              if 0 <= float(t) < COUNT / FPS]
-    return dict(beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
+              if 0 <= float(t) < plan['frames'] / FPS]
+    return dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
+                beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
                         if k in beat} for beat in beats],
-                motion=motion, transitions=transitions,
+                messages=receipts, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
                 settled=rows('settled '), taps=taps, stalls=stalls)
 
 
-def slots(times, count=COUNT):
+def slots(times, count):
     """Keep the last presented sample in each half-open 60 Hz frame interval."""
     pts = np.asarray(times)
     if len(pts) == 0 or not np.isfinite(pts).all() or np.any(np.diff(pts) < 0):
@@ -115,15 +93,20 @@ def slots(times, count=COUNT):
     return pts.searchsorted(ends - 1e-9, side='left') - 1
 
 
-def sync_frame(frame):
+def sync_frame(frame, region):
     # Same off-crop magenta/cyan signal as finish.normalized, without
     # per-scene resampling, overlays, patch frames or a reconstructed seam.
     if frame.time < .33:
         return False
-    if (frame.width, frame.height, frame.format.name) != (1206, 2622, 'yuv420p'):
-        raise ValueError('Expected the 402 × 874 pt simulator at 3x')
-    u, v = [np.frombuffer(p, dtype=np.uint8).reshape((-1, p.line_size))[9:21, 24:96].mean()
-            for p in frame.planes[1:]]
+    if frame.format.name != 'yuv420p':
+        raise ValueError('Expected yuv420p simulator frames')
+    # The client places its 64 x 12 pt signal at x=8, 4 pt from the
+    # edge opposite the crop. Chroma planes have half the resolution.
+    scale = frame.width / clip.DEFAULT_SCREEN_W_PT / 2
+    y = 0 if region == 'bottom' else frame.height // 2 - round(20 * scale)
+    u, v = [np.frombuffer(p, dtype=np.uint8).reshape((-1, p.line_size))[
+        y + round(6 * scale):y + round(14 * scale), round(16 * scale):round(64 * scale)].mean()
+        for p in frame.planes[1:]]
     return (u > 172 and v > 179) or (145 < u < 165 and v < 26)
 
 
@@ -132,18 +115,22 @@ def frames(root, report):
     with av.open(path) as movie:
         track = movie.streams.video[0]
         pts = sorted(float(p.pts * track.time_base) for p in movie.demux(track) if p.pts is not None)
-    rings = clip.Overlay(clip.load_taps(str(root / 'taps.json'), 402), clip.RING, 3, 271, 1206, 1809)
+        width = read(root / 'taps.json')['screen_width_pt']
+        geo = clip.resolve_geometry(track, report['region'], width)
+    x, y, w, h = geo.crop
+    rings = clip.Overlay(clip.load_taps(str(root / 'taps.json'), width), clip.RING,
+                         geo.px_per_pt, geo.window_y0_pt, w, h)
     with av.open(path) as movie:
         track = movie.streams.video[0]
         track.thread_count = 3
         stream = movie.decode(track)
         for zero, frame in enumerate(stream):
-            if sync_frame(frame):
+            if sync_frame(frame, report['region']):
                 break
         else:
             raise ValueError('No sync stripe')
-        mapping = slots(pts[zero:]) + zero
-        report.update(zero=zero, start=pts[zero], frames=COUNT, fps=FPS, source_frames=mapping.tolist(),
+        mapping = slots(pts[zero:], report['frames']) + zero
+        report.update(zero=zero, start=pts[zero], fps=FPS, source_frames=mapping.tolist(),
                       repeated_source_slots=(np.flatnonzero(np.diff(mapping) == 0) + 1).tolist())
         index = zero
         for n, wanted in enumerate(mapping):
@@ -152,17 +139,19 @@ def frames(root, report):
                 index += 1
             if abs(frame.time - pts[index]) > 1e-6:
                 raise ValueError('Decoder and presentation clock disagree')
-            rgb = frame.to_ndarray(format='rgb24', src_colorspace='ITU709')[-1809:]
+            rgb = frame.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w]
             rings.apply(n, rgb)
             yield rgb
 
 
 def render(root, dest):
     report = events(root)
+    with av.open(str(root / 'take.raw.mp4')) as movie:
+        width = movie.streams.video[0].width
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         output = Path(temp) / 'take.mp4'
-        cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1206x1809',
+        cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{width * 3 // 2}',
                '-r', str(FPS), '-i', 'pipe:0', '-vf',
                'scale=720:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p',
                '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-threads', '4',
@@ -175,7 +164,7 @@ def render(root, dest):
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
         with av.open(str(output)) as movie:
             track = movie.streams.video[0]
-            if (track.width, track.height, track.average_rate, track.frames) != (720, 1080, FPS, COUNT):
+            if (track.width, track.height, track.average_rate, track.frames) != (720, 1080, FPS, report['frames']):
                 raise ValueError('Unexpected output clock or geometry')
         output.replace(dest)
     write(dest.with_suffix('.json'), report)
@@ -184,6 +173,7 @@ def render(root, dest):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scene', default=FEATURE, help='Catalog key including any take suffix')
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
     parser.add_argument('--workspace', type=Path, default=I / 'timeline',
@@ -194,11 +184,14 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     base = args.workspace.resolve()
-    root = base / 'raw' / args.lang / FEATURE
+    scene_path(args.scene)
+    if args.scene not in read(P / 'catalog.json'):
+        parser.error('unknown catalog scene')
+    root = base / 'raw' / args.lang / args.scene
     if not args.reuse:
         motion = read(args.motion) if args.motion else {}
         if not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
-        record(args.lang, FEATURE, args.device, timeline=base, motion=motion)
-    dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (FEATURE + '.mp4')
+        record(args.lang, args.scene, args.device, timeline=base, motion=motion)
+    dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     render(root, dest)

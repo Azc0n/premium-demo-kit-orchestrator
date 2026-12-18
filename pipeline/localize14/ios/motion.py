@@ -41,7 +41,8 @@ def validate(cue, beat, config):
         'drag': ('move', 'settle', 'release'), 'swipe': ('move', 'settle', 'release'),
     }.get(beat.get('name', beat['action']), ())
     if beat['action'] == 'tap':
-        allowed += {'attach': ('sheet',), 'files': ('bounce',), 'send': ('sheet', 'flight')}.get(cue, ())
+        native = beat.get('cue', {}).get('native', [])
+        allowed += tuple('sheet' if part in ('sheetIn', 'sheetOut') else part for part in native)
     fields(config, cue, allowed)
     for key, value in config.items():
         path = f'{cue}.{key}'
@@ -83,7 +84,7 @@ def apply_motion(beats, config):
         beats[cue]['motion'] = values
 
 
-def verify_motion(config, beats, events):
+def verify_motion(config, beats, events, actions=None):
     active = {b['cue'] for b in beats if 'motionDuration' in b}
     if active != config.keys():
         raise ValueError(f'Client motion mismatch on cues {sorted(active ^ config.keys())}')
@@ -91,16 +92,22 @@ def verify_motion(config, beats, events):
     parts = {(e.get('id'), e['part']): e['duration'] for e in events if 'duration' in e}
     for cue, values in config.items():
         expected = None
-        if cue in ('attach', 'files', 'send'):
-            expected = values.get('hold', .033)
-        elif cue == 'return':
+        action = (actions or {}).get(cue, {})
+        if action.get('action') == 'tap':
+            expected = values.get('hold', action.get('hold', .033))
+        elif action.get('action') == 'scroll':
             expected = values['move']['duration']
         elif {'zoomIn', 'zoomOut', 'hold'} <= values.keys():
             expected = values['zoomIn']['duration'] + values['hold'] + values['zoomOut']['duration']
         if expected is not None and abs(durations[cue] - expected) > .00051:
             raise ValueError(f'Client timing mismatch for {cue}')
         for key in values.keys() & {'sheet', 'flight', 'bounce'}:
-            part = {'attach': 'sheetIn', 'send': 'sheetOut'}[cue] if key == 'sheet' else key
+            part = key
+            if key == 'sheet':
+                declared = action.get('cue', {}).get('native', ())
+                part = next((p for p in declared if p in ('sheetIn', 'sheetOut')), None)
+                if part is None:
+                    part = next((p for i, p in parts if i == cue and p in ('sheetIn', 'sheetOut')), 'sheet')
             if (cue, part) not in parts:
                 raise ValueError(f'Client did not start {cue}.{part}')
             spec = values[key]

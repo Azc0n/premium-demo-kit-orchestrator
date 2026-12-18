@@ -40,11 +40,11 @@ class TimelineTests(unittest.TestCase):
 
     def test_clock_gaps_are_visible(self):
         self.assertEqual(c.slots([0, .0167, .049, .0667], 5).tolist(), [0, 1, 1, 2, 3])
-        self.assertEqual(c.slots([1 + i/120 for i in range(781)]).tolist(), list(range(0, 780, 2)))
+        self.assertEqual(c.slots([1 + i/120 for i in range(781)], 390).tolist(), list(range(0, 780, 2)))
         with self.assertRaises(ValueError):
-            c.slots([0, .0167])
+            c.slots([0, .0167], 3)
         with self.assertRaises(ValueError):
-            c.slots([0, .4, .1, 7])
+            c.slots([0, .4, .1, 7], 4)
 
 
 if __name__ == '__main__':

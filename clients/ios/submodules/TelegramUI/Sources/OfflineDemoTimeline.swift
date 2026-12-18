@@ -7,6 +7,10 @@ final class OfflineDemoTimeline {
         let id: String
         let at: Double?
         let after: String?
+        /// Wait for a native callback. A declared duration alone cannot
+        /// complete an enqueue, acknowledgement or history deletion.
+        let when: String?
+        let sends: Bool?
         let overlap: String?
         let delay: Double?
         let settled: String?
@@ -27,6 +31,7 @@ final class OfflineDemoTimeline {
 
     private var waiting: [Entry]
     private var started: [String: (start: Double, end: Double)] = [:]
+    private var completed: [String: Double] = [:]
     private var stableSince: [Int: Double] = [:]
     private let deadline: Double
 
@@ -36,10 +41,10 @@ final class OfflineDemoTimeline {
         var known = Set<String>()
         for entry in entries {
             let cue = entry.cue
-            let reference = cue.after ?? cue.overlap
+            let reference = cue.after ?? cue.overlap ?? cue.when
             // References point backwards in script order, ruling out cycles.
             guard !cue.id.isEmpty, !known.contains(cue.id),
-                  [cue.at != nil, cue.after != nil, cue.overlap != nil].filter({ $0 }).count == 1,
+                  [cue.at != nil, cue.after != nil, cue.overlap != nil, cue.when != nil].filter({ $0 }).count == 1,
                   reference.map({ known.contains($0) }) ?? true,
                   entry.duration >= 0, (cue.delay ?? 0) >= 0,
                   (cue.earliest ?? -.infinity) <= (cue.latest ?? deadline),
@@ -54,6 +59,13 @@ final class OfflineDemoTimeline {
         self.started[entry.cue.id] = (now, now + entry.duration)
     }
 
+    func didComplete(_ id: String, at now: Double) {
+        guard let action = self.started[id], now >= action.start, self.completed[id] == nil else { return }
+        self.completed[id] = now
+    }
+
+    var hasWaitingCues: Bool { !self.waiting.isEmpty }
+
     /// Hand a beat to the existing runner once, early enough for its touch
     /// pre-resolution and composer fades. UI probes run only after the parent.
     func release(now: Double, isSettled: (String) -> Bool) throws -> [(time: Double, index: Int)] {
@@ -64,7 +76,8 @@ final class OfflineDemoTimeline {
             if now > limit + 0.020 { throw Failure.missedDeadline(cue.id) }
             let end = cue.after.flatMap { self.started[$0]?.end }
             let start = cue.overlap.flatMap { self.started[$0]?.start }
-            guard var base = cue.at ?? end ?? start else { continue }
+            let completion = cue.when.flatMap { self.completed[$0] }
+            guard var base = cue.at ?? end ?? start ?? completion else { continue }
             if let target = cue.settled {
                 guard now >= base else { continue }
                 guard isSettled(target) else {

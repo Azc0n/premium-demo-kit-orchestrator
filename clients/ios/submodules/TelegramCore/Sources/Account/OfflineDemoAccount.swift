@@ -1527,6 +1527,55 @@ public func offlineDemoConfirmSentMessages(account: Account, ids: [MessageId], t
     }
 }
 
+/// Confirm exactly the ids returned by one native enqueue. The ordered result
+/// contains the cloud ids to use for this pass's later cleanup. Never claim
+/// another pending message, even when sends overlap in the same conversation.
+public func offlineDemoConfirmEnqueuedMessages(account: Account, ids: [MessageId], markRead: Bool, newest: Bool) -> Signal<[MessageId], NoError> {
+    return account.postbox.transaction { transaction -> [MessageId] in
+        guard TelegramOfflineDemo.isEnabled, let peerId = ids.first?.peerId, Set(ids).count == ids.count,
+              ids.allSatisfy({ $0.peerId == peerId && $0.namespace == Namespaces.Message.Local && transaction.getMessage($0) != nil }) else {
+            return []
+        }
+        var topId: Int32 = 0
+        if newest {
+            transaction.withAllMessages(peerId: peerId, namespace: Namespaces.Message.Cloud, { message in
+                topId = max(topId, message.id.id)
+                return true
+            })
+        }
+        var confirmed: [MessageId] = []
+        for id in ids {
+            let base = 1_000_000 + id.id % 1_000_000
+            guard !newest || topId < Int32.max else { return [] }
+            var value = newest ? max(topId + 1, base) : base
+            var target = MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: value)
+            while transaction.getMessage(target) != nil || confirmed.contains(target) {
+                guard value < Int32.max else { return [] }
+                value += 1
+                target = MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: value)
+            }
+            topId = value
+            confirmed.append(target)
+        }
+        for (local, cloud) in zip(ids, confirmed) {
+            offlineDemoConfirmSentMessage(transaction: transaction, id: local, cloudIdValue: cloud.id, timestamp: nil, markRead: markRead)
+        }
+        return confirmed.allSatisfy({ transaction.getMessage($0) != nil }) ? confirmed : []
+    }
+}
+
+/// Scoped counterpart of the legacy session-wide reset. Deletion goes
+/// through the same history transaction as the original offline client.
+public func offlineDemoRemoveMessages(account: Account, ids: [MessageId]) -> Signal<Bool, NoError> {
+    return account.postbox.transaction { transaction -> Bool in
+        guard TelegramOfflineDemo.isEnabled else { return false }
+        if !ids.isEmpty {
+            transaction.deleteMessages(ids, forEachMedia: nil)
+        }
+        return ids.allSatisfy { transaction.getMessage($0) == nil }
+    }
+}
+
 /// Every pending (`Local`) message of `peerId` confirmed as above, whether or not its bubble is on screen yet: the
 /// script autopilot's `confirmSentMessages` runs a frame or two after the send button's touch-up, before the item node
 /// exists. Returns the ids it confirmed (none: nothing was pending yet, so the caller retries).

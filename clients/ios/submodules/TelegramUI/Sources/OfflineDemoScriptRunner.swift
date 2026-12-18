@@ -837,7 +837,7 @@ final class OfflineDemoScriptRunner: NSObject {
             let now = Int32(Date().timeIntervalSince1970)
             let account = runner.context.account
             let _ = (offlineDemoSetChatWallpaper(account: account, peerId: peerId, wallpaper: nil)
-            |> then(offlineDemoDeleteSessionMessages(account: account, peerIds: [peerId]))
+            |> then(runner.removePassMessages(peerIds: [peerId]))
             |> then(offlineDemoSetPresence(account: account, peerId: peerId, until: now - 30))).start()
             runner.log("command resetWallpaperChat \(name)")
         },
@@ -2122,6 +2122,7 @@ final class OfflineDemoScriptRunner: NSObject {
         self.passCompletion = completion
         let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
         self.timeline = nil
+        self.messagePass = MessagePass()
         self.tapBeat = nil
         self.stickerMotion = nil
         self.pendingBeats = []
@@ -2138,6 +2139,7 @@ final class OfflineDemoScriptRunner: NSObject {
         } else {
             do {
                 self.timeline = try OfflineDemoTimeline(entries: entries, deadline: self.script.duration + self.script.tail)
+                self.installMessageReceipts()
                 self.log("timeline: \(entries.count) cues")
             } catch {
                 self.fail("timeline: \(error)")
@@ -2333,6 +2335,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }
         }
+        if !self.isAborted && now >= self.passEnd && self.timeline?.hasWaitingCues == true {
+            self.fail("timeline: missing native callback at the end of the pass")
+        }
         if self.isAborted || (now >= self.passEnd && self.pendingBeats.isEmpty && self.fingers.isEmpty && self.animations.isEmpty) {
             self.finishPass()
         }
@@ -2374,6 +2379,14 @@ final class OfflineDemoScriptRunner: NSObject {
     private func finishPass() {
         guard !self.didFinishPass else {
             return
+        }
+        if self.timeline != nil {
+            TelegramOfflineDemo.captureEnqueue = nil
+            TelegramOfflineDemo.captureShortcut = nil
+            if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty) {
+                self.log("error: incomplete timeline or native message callback")
+                self.isAborted = true
+            }
         }
         self.didFinishPass = true
         self.greetingDriverNode = nil
@@ -2443,6 +2456,14 @@ final class OfflineDemoScriptRunner: NSObject {
 
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
+        if let cue = beat.cue, cue.sends == true {
+            guard self.messagePass.armed == nil, let peer = self.targets.currentChat?.chatLocation.peerId else {
+                self.fail("overlapping or unbound send for " + cue.id)
+                return
+            }
+            self.messagePass.armed = (cue.id, peer)
+            self.messagePass.inFlight.insert(cue.id)
+        }
         switch beat.action {
         case "tap":
             self.tapBeat = beat
@@ -2487,7 +2508,13 @@ final class OfflineDemoScriptRunner: NSObject {
             if name == "playSticker" {
                 self.stickerMotion = beat.motion?.stickers
             }
-            command(self, beat.params ?? [:])
+            if let cue = beat.cue, name == "confirmSentMessages" {
+                self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, name == "deleteSent" {
+                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id)
+            } else {
+                command(self, beat.params ?? [:])
+            }
         default:
             self.fail("beat \(index): unknown action \"\(beat.action)\"")
         }
@@ -3089,7 +3116,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     panel.offlineDemoTypingLines = nil
                     panel.updateHeight(true)
                 }
-                if self.script.feature == "more_upload", let panel {
+                if self.script.draftAsCaption == true, let panel {
                     // The inline party emoji is a live attachment, outside
                     // TextKit's captured glyph strips. Soften its first four
                     // frames without changing the sticker's playhead.
@@ -3266,8 +3293,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             let timestamp = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
+            let pass = self.messagePass
             let _ = (offlineDemoRemoteTodoCompletion(account: self.context.account, peerId: peerId, taskId: taskId, authorId: authorId, timestamp: timestamp)
-            |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
+            |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+                if let id { pass?.owned.insert(id) }
                 guard let self else {
                     return
                 }
@@ -3554,7 +3583,7 @@ final class OfflineDemoScriptRunner: NSObject {
         historyView.transform = original.concatenating(CGAffineTransform(translationX: 0.0, y: distance))
         let start = self.now
         let visibleBefore = self.targets.visibleMessages().map { $0.id }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId])
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 historyView.isHidden = false
@@ -3690,8 +3719,10 @@ final class OfflineDemoScriptRunner: NSObject {
             interaction.seenOneTimeAnimatedMedia = interaction.seenOneTimeAnimatedMedia.filter { !($0.peerId == peerId && $0.namespace == Namespaces.Message.Cloud && $0.id >= 1_900_000) }
         }
         let start = self.now
+        let pass = self.messagePass
         let _ = (offlineDemoAddArrival(account: self.context.account, peerId: peerId, arrival: arrival, botId: botId, customEmojiIds: TelegramOfflineDemo.customEmojiFileIds, timestamp: timestamp)
-        |> deliverOnMainQueue).startStandalone(next: { [weak self] ids in
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] ids in
+            pass?.owned.formUnion(ids)
             guard let self else {
                 return
             }
@@ -4434,6 +4465,112 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: - Commands
 
+    // Each run owns its own native enqueue receipts. Neither pending messages
+    // left by a different action nor callbacks from the warm-up can satisfy a cue.
+    private final class MessagePass {
+        var armed: (cue: String, peer: EnginePeer.Id)?
+        var pending: [String: [EngineMessage.Id]] = [:]
+        var owned = Set<EngineMessage.Id>()
+        var sent = Set<EngineMessage.Id>()
+        var inFlight = Set<String>()
+    }
+
+    private var messagePass = MessagePass()
+
+    private func installMessageReceipts() {
+        let pass = self.messagePass
+        guard let timeline = self.timeline else { return }
+        TelegramOfflineDemo.captureShortcut = { [weak pass] ids in
+            pass?.owned.formUnion(ids)
+        }
+        TelegramOfflineDemo.captureEnqueue = { [weak self, weak pass, weak timeline] peer in
+            guard let self, let pass, let timeline, self.messagePass === pass else { return nil }
+            guard let action = pass.armed, action.peer == peer else {
+                self.fail("unexpected native enqueue without a matching send cue")
+                return nil
+            }
+            pass.armed = nil
+            return { [weak self, weak pass, weak timeline] result in
+                guard let self, let pass, let timeline, self.messagePass === pass,
+                      !self.didFinishPass, !self.isAborted else { return }
+                let ids = result.compactMap { $0 }
+                guard !ids.isEmpty, ids.count == result.count, Set(ids).count == ids.count,
+                      ids.allSatisfy({ $0.peerId == peer && $0.namespace == Namespaces.Message.Local }) else {
+                    self.fail("invalid native enqueue for \(action.cue)")
+                    return
+                }
+                pass.pending[action.cue] = ids
+                pass.inFlight.remove(action.cue)
+                self.messageEvent("enqueued", cue: action.cue, ids: ids)
+                timeline.didComplete(action.cue, at: self.now)
+            }
+        }
+    }
+
+    private func messageEvent(_ event: String, cue: String, ids: [EngineMessage.Id]) {
+        self.log("message " + self.jsonLine([
+            "event": event, "cue": cue, "at": self.round3(self.now),
+            "ids": ids.map { "\($0.peerId.toInt64()):\($0.namespace):\($0.id)" }
+        ]))
+    }
+
+    private func confirmEnqueued(_ cue: OfflineDemoTimeline.Cue, read: Bool, newest: Bool) {
+        let pass = self.messagePass
+        guard let source = cue.when, let ids = pass.pending.removeValue(forKey: source),
+              let peer = self.targets.currentChat?.chatLocation.peerId, ids.first?.peerId == peer else {
+            self.fail("no native receipt for \(cue.id)")
+            return
+        }
+        pass.inFlight.insert(cue.id)
+        let _ = (offlineDemoConfirmEnqueuedMessages(account: self.context.account, ids: ids, markRead: read, newest: newest)
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] confirmed in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass else { return }
+            guard confirmed.count == ids.count, pass.owned.isDisjoint(with: confirmed) else {
+                self.fail("confirmation failed for \(source)")
+                return
+            }
+            pass.owned.formUnion(confirmed)
+            pass.sent.formUnion(confirmed)
+            pass.inFlight.remove(cue.id)
+            self.log("command confirmSentMessages: \(ids.map { $0.id }) read=\(read) at \(self.round3(self.now))")
+            self.messageEvent("confirmed", cue: cue.id, ids: confirmed)
+            self.timeline?.didComplete(cue.id, at: self.now)
+        })
+    }
+
+    func ownsDemoMessage(_ id: EngineMessage.Id, includeLegacyHistory: Bool = false) -> Bool {
+        if self.timeline == nil { return includeLegacyHistory || Self.isSessionMessage(id) }
+        return self.messagePass.owned.contains(id)
+    }
+
+    func removePassMessages(peerIds: [EnginePeer.Id], cue: String? = nil) -> Signal<Void, NoError> {
+        guard let timeline = self.timeline else {
+            return offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: peerIds)
+        }
+        let pass = self.messagePass
+        // deleteSent leaves replies and service messages alone. A full chat
+        // reset also clears arrivals explicitly produced in this pass.
+        let scope = cue == nil ? pass.owned : pass.sent
+        let ids = scope.filter { peerIds.contains($0.peerId) }
+        if let cue { pass.inFlight.insert(cue) }
+        return offlineDemoRemoveMessages(account: self.context.account, ids: Array(ids))
+        |> deliverOnMainQueue
+        |> map { [weak self, weak pass, weak timeline] removed -> Void in
+            guard let self, let pass, let timeline, self.messagePass === pass else { return }
+            guard removed else {
+                self.fail("could not restore the message history")
+                return
+            }
+            pass.owned.subtract(ids)
+            pass.sent.subtract(ids)
+            if let cue {
+                pass.inFlight.remove(cue)
+                self.messageEvent("removed", cue: cue, ids: Array(ids))
+                timeline.didComplete(cue, at: self.now)
+            }
+        }
+    }
+
     /// Offline a send is never answered: every pending outgoing message of the chat on screen becomes a sent one
     /// (clock to check), in place; `params.read` also marks it read (check-check). The Postbox holds the pending
     /// message a frame or two after the send button's touch-up, so the command retries every frame for up to half a
@@ -4472,8 +4609,10 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let (text, entities) = OfflineDemoScriptRunner.parseBoldMarkdown(markdown)
         let base = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
+        let pass = self.messagePass
         let _ = (offlineDemoAddIncomingMessage(account: self.context.account, peerId: peerId, text: text, entities: entities, timestamp: base + timestampOffset)
-        |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+            pass?.owned.insert(id)
             guard let self else {
                 return
             }
@@ -4683,7 +4822,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 for (message, _) in item.content {
-                    if message.id.namespace == Namespaces.Message.Local || (message.id.namespace == Namespaces.Message.Cloud && message.id.id >= 1_000_000) {
+                    if self.ownsDemoMessage(message.id) {
                         stableIds.insert(message.stableId)
                     }
                 }
@@ -4691,7 +4830,7 @@ final class OfflineDemoScriptRunner: NSObject {
             chat.chatDisplayNode.historyNode.setCurrentDeleteAnimationCorrelationIds(stableIds)
             self.log("command clearChat: dust for \(stableIds.count) messages")
         }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId])
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return
@@ -4871,8 +5010,10 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 let timestamp = Int32(Date().timeIntervalSince1970)
+                let pass = self.messagePass
                 let _ = (offlineDemoDeliverIncomingMessage(account: account, peerId: peer.id, authorId: author.id, text: text, translations: translations, timestamp: timestamp)
-                |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
+                |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+                    pass?.owned.insert(id)
                     self?.log("command deliverIncomingMessage: id=\(id.id) in \(peerName) at \(self.map { "\($0.round3($0.now))" } ?? "?")")
                 })
             }
@@ -4931,7 +5072,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// The file flight finishes while the history is still easing into place.
     /// Keep the same live bubble until its chat cell takes over at the same origin.
     func settleDemoFile(_ flight: UIView, into cell: UIView, completion: @escaping () -> Void) {
-        guard self.timeline != nil, self.script.feature == "more_upload", self.displayLink != nil,
+        guard self.timeline != nil, self.script.draftAsCaption == true, self.displayLink != nil,
               let parent = flight.superview, let window = parent.window, cell.window === window else {
             completion()
             return
@@ -5073,12 +5214,12 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command restartDownload message \(n) at \(at) video \(seeked ? "\(videoAt ?? at)" : "not laid out") at \(self.round3(self.now))")
     }
 
-    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat) {
+    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("deleteSent: no chat on screen")
             return
         }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId], cue: cue)
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return
@@ -5913,7 +6054,8 @@ final class OfflineDemoScriptRunner: NSObject {
         self.dismissOverlays()
         let peerIds = Array(self.touchedPeerIds)
         self.log("warm-up reset: \(peerIds.count) chats to clean")
-        var cleanup: Signal<Void, NoError> = offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: peerIds)
+        let resetPeers = Set(peerIds).union(self.messagePass.owned.map { $0.peerId })
+        var cleanup: Signal<Void, NoError> = self.removePassMessages(peerIds: Array(resetPeers))
         // animated_emoji: the warm-up's picks and sends must not leave a "Recently used" group in the emoji keyboard
         cleanup = cleanup |> then(self.context.engine.stickers.clearRecentlyUsedEmoji() |> map { _ -> Void in } |> then(.single(Void())))
         if TelegramOfflineDemo.translationsEnabled {

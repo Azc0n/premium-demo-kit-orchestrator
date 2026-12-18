@@ -439,12 +439,14 @@ def record(lang,key,n,*,timeline=None,motion=None):
     elif timeline is not None:
         dst,strings,options=prepare(lang,key,timeline/'prep')
         script=read(dst/'script.json')
-        from continuous import apply_timeline
-        apply_timeline(script,read(dst/'profile.json'),motion)
+        from scenario import apply_timeline
+        plan=apply_timeline(script,read(dst/'profile.json'),motion,scene=key)
         write(dst/'script.json',script)
     else:
         dst,strings,options=prepare(lang,key)
     out=(timeline or I)/'raw'/lang/key;out.mkdir(exist_ok=True,parents=True)
+    if timeline is not None:
+        (out/'timeline.json').unlink(missing_ok=True)
     device=(I/'dev'/str(n)).read_text().strip()
     if lang=='en' and (I/'timer/TimerProbe.app').exists() and not (I/'timer/en/ok.json').is_file():
         import fcntl
@@ -490,6 +492,7 @@ rm -f "$OUT/keyboard-screen.png"
         subprocess.run(cmd,env={**os.environ,'T':str(C/'telegram-ios-master'),'PREMIUM_CAPTURE_PYTHON':sys.executable},cwd=C,stdout=file,stderr=subprocess.STDOUT,check=True,timeout=150)
     if timeline is not None:
         write(out/'motion.json',motion or {})
+        write(out/'timeline.json',plan)
     if key=='animated_emoji' and lang!='en':
         log=(out/'autopilot.log').read_text()
         if not re.search(r'^command keyboardSlide .*keyboard \(0\.0, 573\.0, 402\.0, 301\.0\).*source=keyboard-light\.png',log,re.M):

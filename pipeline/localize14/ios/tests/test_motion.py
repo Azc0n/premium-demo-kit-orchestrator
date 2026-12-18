@@ -55,11 +55,12 @@ class MotionTests(unittest.TestCase):
         beats = [{'cue': 'send', 'motionDuration': .033}]
         parts = [{'id': 'send', 'part': 'flight', 'duration': .333333},
                  {'id': 'send', 'part': 'sheetOut', 'duration': .316667}]
-        verify_motion(config, beats, parts)
+        actions = {'send': {'action': 'tap', 'cue': {'native': ['sheetOut', 'flight']}}}
+        verify_motion(config, beats, parts, actions)
         with self.assertRaisesRegex(ValueError, 'timing mismatch'):
             verify_motion(config, beats, [parts[0], dict(parts[1], duration=.7)])
         with self.assertRaisesRegex(ValueError, 'sheetOut'):
-            verify_motion(config, beats, parts[:1])
+            verify_motion(config, beats, parts[:1], actions)
         with self.assertRaisesRegex(ValueError, 'mismatch'):
             verify_motion(config, [{'cue': 'send'}], parts)
 

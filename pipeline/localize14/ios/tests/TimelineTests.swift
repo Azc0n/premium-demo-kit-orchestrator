@@ -35,9 +35,57 @@ struct TimelineTests {
         let twice = try timeline.release(now: 1.25) { _ in true }
         precondition(twice.isEmpty)
 
+        let messages = try entries("""
+        [
+          {"id":"send","at":0.0,"sends":true},
+          {"id":"ack","when":"send","latest":0.8},
+          {"id":"rewind","when":"ack","delay":0.1},
+          {"id":"delete","after":"rewind"},
+          {"id":"end","when":"delete","latest":1.95}
+        ]
+        """)
+        let pass = try Timeline(entries: messages, deadline: 2)
+        func released(_ t: Double) throws -> [Int] {
+            try pass.release(now: t) { _ in true }.map { $0.index }
+        }
+        // A callback from before the trigger must not unlock an action.
+        pass.didComplete("send", at: -1)
+        let trigger = try released(0)
+        precondition(trigger == [0])
+        pass.didStart(messages[0], at: 0)
+        let noReceipt = try released(0.55)
+        precondition(noReceipt.isEmpty)
+        pass.didComplete("send", at: 0.6)
+        let ack = try released(0.6)
+        precondition(ack == [1])
+        pass.didStart(messages[1], at: 0.6)
+        let pending = try released(1.05)
+        precondition(pending.isEmpty)
+        pass.didComplete("ack", at: 1.1)
+        pass.didComplete("ack", at: 1.2)
+        let rewind = try pass.release(now: 1.2) { _ in true }
+        precondition(rewind.count == 1 && abs(rewind[0].time - 1.2) < 0.0001)
+        pass.didStart(messages[2], at: 1.2)
+        let deletion = try released(1.6)
+        precondition(deletion == [3])
+        pass.didStart(messages[3], at: 1.6)
+        pass.didComplete("delete", at: 1.8)
+        let end = try released(1.8)
+        precondition(end == [4] && !pass.hasWaitingCues)
+        // The next pass cannot inherit the first pass's completion events.
+        let fresh = try Timeline(entries: messages, deadline: 2)
+        _ = try fresh.release(now: 0) { _ in true }
+        fresh.didStart(messages[0], at: 0)
+        do {
+            _ = try fresh.release(now: 0.85) { _ in true }
+            fatalError("missing enqueue was ignored")
+        } catch Timeline.Failure.missedDeadline("ack") { }
+
         for json in [
             #"[{"id":"a","at":0},{"id":"a","at":1}]"#,
             #"[{"id":"a","after":"a"}]"#,
+            #"[{"id":"a","when":"missing"}]"#,
+            #"[{"id":"a","at":0},{"id":"b","when":"a","after":"a"}]"#,
             #"[{"id":"a","after":"b"},{"id":"b","after":"a"}]"#,
             #"[{"id":"a","at":0,"delay":-1}]"#,
             #"[{"id":"a","at":0,"after":"a"}]"#

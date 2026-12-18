@@ -1,0 +1,66 @@
+import Foundation
+@main struct PassCatalog {
+    struct Plan: Decodable {
+        let scene: String
+        let lead, deadline: Double
+        let warmup: Bool
+        let beats: [Beat]
+        let motion: [String: OfflineDemoMotion]
+    }
+    struct Beat: Decodable {
+        let action: String
+        let name: String?
+        let cue: OfflineDemoTimeline.Cue
+        let warmup, warmupOnly: Bool?
+        let hold: Double?
+    }
+    static func main() throws {
+        let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+        let fixtures = try JSONDecoder().decode([Plan].self, from: data)
+        var passes = 0, actions = 0, callbacks = 0, failed = 0
+        for plan in fixtures {
+            for warmup in (plan.warmup ? [true, false] : [false]) {
+                let active = plan.beats.enumerated().filter { warmup ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
+                let entries = active.map { i,b -> OfflineDemoTimeline.Entry in
+                    let m = plan.motion[b.cue.id]
+                    var duration = m?.move?.duration ?? 0
+                    if b.action == "tap" { duration = m?.hold ?? b.hold ?? 0.033 }
+                    if b.action == "effect", let m { duration = (m.zoomIn?.duration ?? 0) + (m.hold ?? 0) + (m.zoomOut?.duration ?? 0) }
+                    return .init(index: i, cue: b.cue, duration: duration)
+                }
+                do {
+                    let clock = try OfflineDemoTimeline(entries: entries, deadline: plan.deadline)
+                    var queue: [(time: Double, index: Int)] = []
+                    var executed = Set<String>()
+                    var results: [(Double, String)] = []
+                    let byIndex = Dictionary(uniqueKeysWithValues: entries.map { ($0.index, $0) })
+                    for frame in Int(floor(-plan.lead * 60)) ... Int(ceil(plan.deadline * 60)) + 1 {
+                        let time = Double(frame)/60
+                        for event in results where event.0 <= time { clock.didComplete(event.1, at: time) }
+                        results.removeAll { $0.0 <= time }
+                        if clock.hasWaitingCues { queue += try clock.release(now: time) { _ in true } }
+                        while let i = queue.firstIndex(where: { $0.time <= time + 0.002 }) {
+                            let next = queue.remove(at: i)
+                            let entry = byIndex[next.index]!
+                            precondition(executed.insert(entry.cue.id).inserted)
+                            clock.didStart(entry, at: time)
+                            if entry.cue.sends == true || ["confirmSentMessages", "deleteSent"].contains(plan.beats[entry.index].name ?? "") {
+                                results.append((time + 0.03, entry.cue.id))
+                                callbacks += 1
+                            }
+                            if clock.hasWaitingCues { queue += try clock.release(now: time) { _ in true } }
+                        }
+                    }
+                    guard executed.count == entries.count else { failed += 1; print(plan.scene, "missing actions", entries.count-executed.count); continue }
+                    actions += executed.count
+                    passes += 1
+                } catch {
+                    print(plan.scene, warmup, error)
+                    failed += 1
+                }
+            }
+        }
+        print("Fixtures",fixtures.count,"passes",passes,"actions",actions,"simulated callbacks",callbacks,"errors",failed)
+        if failed != 0 { exit(1) }
+    }
+}

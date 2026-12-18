@@ -19,26 +19,49 @@ Use `--jobs 2` on the build step to reduce memory pressure. Keep the Bazel outpu
 
 Keep the simulator running through finishing. If the pipeline reports missed presentations, reduce system load and retry. Check `.local/locale14/ios/input-report.json` for stale inputs and follow the [review procedure](../README.md) for flagged clips.
 
-## Continuous more_upload pilot
+## Continuous iOS captures
 
-Use the simulator setup above with a client built from this checkout. From the repository root, run
+Use the simulator setup above with a client built from this checkout. `--scene` takes the localized catalog key, including any take suffix. It defaults to `more_upload` for compatibility. From the repository root, run
 
 ```sh
 P=pipeline/localize14/ios
-python "$P/continuous.py" --lang en --device 1 --output outputs/Timeline/more_upload.mp4
+python "$P/continuous.py" --scene more_upload --lang en --device 1 \
+    --motion "$P/timelines/more_upload.motion.json" --output outputs/Timeline/more_upload.mp4
 ```
 
-The command runs a full warm-up, resets the chat and records one take. Add `--reuse` to re-export the last continuous take for the same language. Raw files and localized scripts live under `.local/locale14/ios/timeline/`. Conventional batch renders still use the original catalog and finishing path.
+The catalog supplies the duration, crop, actions and warm-up policy. The client runs one timeline for the entire recording. When warm-up is enabled it runs separately before capture. Warm-up-only actions and recording-only actions have separate dependency graphs. The normal batch entry point and Android pipeline are unchanged.
 
-Edit [the timing file](timelines/more_upload.json) to adjust the scene. The script keeps the localized actions, attachment and caption. Each row matches the corresponding catalog action and replaces its absolute time with a cue. Times are seconds.
+The compiled `timeline.json`, `motion.json`, source video and client logs live in `<workspace>/raw/<language>/<scene>/`. The workspace defaults to `.local/locale14/ios/timeline`. Use `--reuse` to re-export from that directory. The exporter reads the saved settings and selects whole frames by timestamp relative to the sync stripe outside the selected crop. It draws touch rings and scales to 720 × 1080 at 60 fps. The adjacent JSON lists cue timings, native message events, display gaps over 25 ms and repeated source indices. A unique source index does not guarantee a distinct visual frame.
+
+### Adding a scenario
+
+Without an override the compiler keeps the localized catalog times as anchors. For a catalog confirmation immediately following a send gesture it waits for the enqueue receipt, using the original confirmation time as the earliest possible start. Other send patterns need explicit cues. A scene without messages needs no message checks.
+
+For custom dependencies, add `timelines/<scene>.json` with a `cues` array matching the localized actions in catalog order. Use the same subdirectory for a take suffix. Give each cue a unique `id` and use `match` to assert the command, effect or action name. Use exactly one scheduling rule per cue. Times are seconds.
 
 - `at` anchors an action to clip time. Negative times run before frame zero.
-- `after` counts from the previous action's actual start plus its declared duration. For this pilot that includes tap holds, the three phases of each size effect and the scroll duration.
-- `overlap` counts from another action's actual start. The return scroll starts a frame after the composer begins filling.
-- `settled` names a tap whose localized target must be within 0.75 pt of its destination for 30 ms before the delay begins. This checks presentation geometry, not completion of every UIKit animation.
-- `delay` adds breathing room. `earliest` preserves a minimum hold. `latest` bounds the start time so a delayed sheet cannot silently shorten the return.
+- `after` counts from the previous action's actual start plus its declared duration, including a gesture hold, zoom phases or scroll.
+- `overlap` counts from another action's actual start.
+- `when` waits for the referenced native operation to finish. Supported events are the enqueue receipt of a gesture marked `sends`, confirmation of the resulting messages and completion of `deleteSent`.
 
-The exporter selects whole frames by timestamp relative to the sync stripe. It crops the bottom of the screen, draws the recorded touch rings and scales to 720 × 1080 at 60 fps. The last frame comes from the same clock as all the others. The adjacent JSON lists timings, measured display gaps over 25 ms and repeated source indices. A unique source index does not guarantee a distinct visual frame.
+Add `delay` for breathing room, `earliest` for a minimum start time and `latest` for a deadline. An unresolved dependency fails the pass at its deadline. `settled` names a gesture whose localized target must be within 0.75 pt of its destination for 30 ms before the delay begins. This checks presentation geometry. A moving target crossing that position for a single frame cannot release the cue.
+
+A minimal explicit send sequence looks like this.
+
+```json
+{
+  "cues": [
+    {"id":"submit", "match":"tap", "at":1.2, "sends":true},
+    {"id":"ack", "match":"confirmSentMessages", "when":"submit", "latest":2.0},
+    {"id":"remove", "match":"deleteSent", "when":"ack", "delay":1.0},
+    {"id":"finish", "match":"end", "when":"remove"}
+  ]
+}
+```
+
+The native gesture produces the message. The offline client records the local IDs returned by that enqueue and confirms only those IDs. Each confirmation binds to one gesture, even if it sent several items. Set `messageCount` on the sending gesture to require a specific number. A subsequent `deleteSent` removes the pass's confirmed messages in the current chat. A full chat reset also clears arrivals created by the pass. Stored history and unrelated pending messages stay in place. Warm-up receipts cannot release recording cues.
+
+[The upload example](timelines/more_upload.json) opts into additional checks for restored geometry, draft text, file selection and the absence of the future attachment in the initial history. Its `native` lists declare which picker transitions each tap can control. These checks do not apply to other scenes unless declared. Preparing a catalog entry validates its data. Each scene still needs a visual review of its live capture.
 
 ### Adjust movement without rebuilding
 
@@ -80,6 +103,12 @@ xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoMotion.swift \
 xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoTimeline.swift \
     "$P/tests/TimelineTests.swift" -o .local/timeline-tests
 .local/timeline-tests
+```
+
+After preparing the localization assets, run every localized take through the Swift scheduler with simulated native callbacks. This test assumes settled UI targets and checks cue delivery. It does not launch a device or render videos.
+
+```sh
+python pipeline/localize14/ios/tests/check_scenarios.py --lang all
 ```
 
 Check the file landing in a continuous export with its adjacent timing JSON.

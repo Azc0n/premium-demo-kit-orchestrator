@@ -11,6 +11,11 @@ import Postbox
 /// request, and `Account.networkState` is pinned to `.online`. Everything the demo shows is seeded
 /// locally into the account's Postbox. Nothing here is reachable in a normal launch.
 public enum TelegramOfflineDemo {
+    /// Main-queue hooks installed only during an offline timeline pass.
+    /// Capture the action before asynchronous media preparation begins.
+    public static var captureEnqueue: ((PeerId) -> (([MessageId?]) -> Void)?)?
+    public static var captureShortcut: (([MessageId]) -> Void)?
+
     /// wallpapers: how long applying a chat wallpaper takes offline ("Setting new wallpaper… N%"), seconds.
     public static var wallpaperUploadDuration: Double = 0.6
     /// infinite_reactions: the menu's "N Reactions" row per message (total, the reactors shown).

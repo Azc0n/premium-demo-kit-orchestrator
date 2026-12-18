@@ -810,6 +810,7 @@ private func opportunisticallyTransformOutgoingMedia(network: Network, postbox: 
 }
 
 public func enqueueMessages(account: Account, peerId: PeerId, messages: [EnqueueMessage]) -> Signal<[MessageId?], NoError> {
+    let receipt = TelegramOfflineDemo.isEnabled && Thread.isMainThread ? TelegramOfflineDemo.captureEnqueue?(peerId) : nil
     let scheduledBatch = messages.allSatisfy { message in
         message.attributes.contains { attribute in
             guard let schedule = attribute as? OutgoingScheduleInfoMessageAttribute else { return false }
@@ -857,6 +858,9 @@ public func enqueueMessages(account: Account, peerId: PeerId, messages: [Enqueue
         |> map { resultIds, ephemeralMessageIds -> [MessageId?] in
             for messageId in ephemeralMessageIds {
                 let _ = _internal_sendEphemeralOutgoingMessage(account: account, messageId: messageId).startStandalone()
+            }
+            if let receipt {
+                Queue.mainQueue().async { receipt(resultIds) }
             }
             return resultIds
         }
