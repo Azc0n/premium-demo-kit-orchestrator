@@ -91,6 +91,7 @@ extension ChatControllerImpl {
             let input = ChatMessageTransitionNodeImpl.Source.MediaInput(extractSnapshot: {
                 return snapshot
             })
+            input.demoFlight = OfflineDemoScriptRunner.shared?.fileMotion()
             self.chatDisplayNode.messageTransitionNode.add(correlationId: id, source: .mediaInput(input), initiated: {})
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak cover, weak snapshot] in
                 cover?.removeFromSuperview()
@@ -533,6 +534,14 @@ extension ChatControllerImpl {
                 strongSelf.canReadHistory.set(false)
                 
                 let attachmentController = AttachmentController(context: strongSelf.context, updatedPresentationData: strongSelf.updatedPresentationData, style: .glass, chatLocation: strongSelf.chatLocation, isScheduledMessages: isScheduledMessages, isEditingMessage: isEditingMessage, buttons: buttons, initialButton: initialButton, customEmojiAvailable: strongSelf.presentationInterfaceState.customEmojiAvailable)
+                if OfflineDemoScript.sendsDraftAsCaption {
+                    attachmentController.demoSheetMotion = { entering in
+                        OfflineDemoScriptRunner.shared?.attachmentMotion(entering: entering)
+                    }
+                    attachmentController.demoTabMotion = {
+                        OfflineDemoScriptRunner.shared?.tabMotion()
+                    }
+                }
                 attachmentController.attachmentButton = strongSelf.chatDisplayNode.getAttachmentButton()
                 attachmentController.shouldMinimizeOnSwipe = { [weak attachmentController] button in
                     if case .app = button {

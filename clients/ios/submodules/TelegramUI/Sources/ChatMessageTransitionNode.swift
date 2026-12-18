@@ -568,6 +568,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
         }
 
         final class MediaInput {
+            var demoFlight: OfflineDemoMotion.Flight?
             let extractSnapshot: () -> UIView?
 
             init(extractSnapshot: @escaping () -> UIView?) {
@@ -1249,8 +1250,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
 
                             self.contextSourceNode.updateAbsoluteRect?(self.containerNode.frame, mainWindowScreenBounds.size)
 
-                            self.containerNode.layer.animatePosition(from: CGPoint(x: 0.0, y: sourceAbsoluteRect.midY - targetAbsoluteRect.midY), to: CGPoint(), duration: horizontalDuration, delay: delay, timingFunction: self.parameters.horizontalCurve.timingFunction, mediaTimingFunction: self.parameters.horizontalCurve.mediaTimingFunction, additive: true, force: true)
-                            self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: { [weak self] finished in
+                            let finishFlight: (Bool) -> Void = { [weak self] finished in
                                 guard let self else {
                                     return
                                 }
@@ -1261,7 +1261,20 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 } else {
                                     self.endAnimation()
                                 }
-                            })
+                            }
+                            if fromFileRow, let flight = mediaInput.demoFlight {
+                                let dx = sourceAbsoluteRect.midX - targetAbsoluteRect.midX
+                                let dy = sourceAbsoluteRect.midY - targetAbsoluteRect.midY
+                                let points: [AnyObject] = OfflineDemoMotion.samples(flight.duration) { time in
+                                    let x = dx * CGFloat(1.0 - flight.x.value(time / flight.x.duration))
+                                    let y = dy * CGFloat(1.0 - flight.y.value(time / flight.y.duration))
+                                    return NSValue(cgPoint: CGPoint(x: x, y: y))
+                                }
+                                self.containerNode.layer.animateKeyframes(values: points, duration: flight.duration, keyPath: "position", additive: true, completion: finishFlight)
+                            } else {
+                                self.containerNode.layer.animatePosition(from: CGPoint(x: 0.0, y: sourceAbsoluteRect.midY - targetAbsoluteRect.midY), to: CGPoint(), duration: horizontalDuration, delay: delay, timingFunction: self.parameters.horizontalCurve.timingFunction, mediaTimingFunction: self.parameters.horizontalCurve.mediaTimingFunction, additive: true, force: true)
+                                self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: finishFlight)
+                            }
 
                             if fromFileRow {
                                 // Expand the message from the selected file, keeping

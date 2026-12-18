@@ -40,11 +40,43 @@ Edit [the timing file](timelines/more_upload.json) to adjust the scene. The scri
 
 The exporter selects whole frames by timestamp relative to the sync stripe. It crops the bottom of the screen, draws the recorded touch rings and scales to 720 × 1080 at 60 fps. The last frame comes from the same clock as all the others. The adjacent JSON lists timings, measured display gaps over 25 ms and repeated source indices. A unique source index does not guarantee a distinct visual frame.
 
+### Adjust movement without rebuilding
+
+Install the simulator client once after updating its Swift sources. Capture both variants with the same client. Each command runs its own warm-up and records the entire scene, including the return. Separate workspaces keep the raw captures available for comparison.
+
+```sh
+P=pipeline/localize14/ios
+I=.local/locale14/ios
+python "$P/continuous.py" --lang en --device 1 --workspace "$I/motion-default" \
+    --output outputs/Motion/default/more_upload.mp4
+python "$P/continuous.py" --lang en --device 1 --workspace "$I/motion-tuned" \
+    --motion "$P/timelines/more_upload.motion.json" --output outputs/Motion/tuned/more_upload.mp4
+```
+
+[The example profile](timelines/more_upload.motion.json) uses the IDs from the timeline. Omit any cue or parameter to keep the catalog behavior. Changing the profile requires a fresh capture. For another export from the same raw video, use `--reuse` with its `--workspace` and omit `--motion`. The output JSON includes the captured settings, cue times and the client events for the running take. A missing transition or sticker clock fails verification.
+
+A track specifies a duration in seconds and one easing function. For example, `{"duration": 0.5, "bezier": [0.26, 0, 0.16, 1]}` is a cubic Bézier with two control points. Both x coordinates must lie between 0 and 1. For a spring, replace `bezier` with `"spring": {"mass": 1, "stiffness": 260, "damping": 23, "velocity": 0}`. Initial velocity is optional and measured in units of travel per second. Springs ease out any remaining displacement in the final quarter of the track.
+
+| Cue | Controls |
+| --- | --- |
+| `badge`, `size` | `zoomIn` and `zoomOut` tracks, peak `scale` and seconds to `hold`. The next dependent cue waits for all three phases. |
+| `attach`, `send` | `sheet` track for opening or closing the attachment picker. |
+| `files` | `bounce` with `distance` in points and separate `down` and `up` tracks for the tab switch. |
+| `send` | `flight.x` and `flight.y` tracks start together. The shorter axis stops while the longer one finishes. The sheet can move concurrently. |
+| All three taps | `hold` in seconds from finger down to finger up. |
+| `return` | A single `move` track overrides the sampled scroll curve, keeping the localized action and total travel. |
+| `stickers` | `stickers` maps emoji to a `phase` in [0, 1) at exported frame zero and a `rate` in source frames per 60 Hz tick. Use `*` as a fallback. |
+
+Direct client scripts can also set `motion.move`, `motion.settle` and `motion.release` for a drag or swipe. The latter two are seconds before and after the movement. This scene uses taps and a programmatic return scroll. Keep the last movement within the timeline's cleanup deadline. Check display gaps, video playback and message stability separately from the frame rate.
+
 Run the scheduler and export checks locally with
 
 ```sh
 P=pipeline/localize14/ios
-python "$P/tests/test_continuous.py"
+python -m unittest discover -s "$P/tests"
+xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoMotion.swift \
+    "$P/tests/MotionTests.swift" -o .local/motion-tests
+.local/motion-tests "$P/timelines/more_upload.motion.json"
 xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoTimeline.swift \
     "$P/tests/TimelineTests.swift" -o .local/timeline-tests
 .local/timeline-tests

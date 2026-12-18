@@ -376,7 +376,7 @@ def capture(lang,key,n):
             out=record(lang,key,n)
         else:raise ValueError('Channel scroll did not return to the first post')
     return out
-def record(lang,key,n,*,timeline=None):
+def record(lang,key,n,*,timeline=None,motion=None):
     from load import pace
     if key=="ai_compose" and (I/"hold-ai").exists():raise RuntimeError("AI retake deferred pending shorter copy")
     # Permit a clean checkout to borrow one idle simulator after the
@@ -440,7 +440,7 @@ def record(lang,key,n,*,timeline=None):
         dst,strings,options=prepare(lang,key,timeline/'prep')
         script=read(dst/'script.json')
         from continuous import apply_timeline
-        apply_timeline(script,read(dst/'profile.json'))
+        apply_timeline(script,read(dst/'profile.json'),motion)
         write(dst/'script.json',script)
     else:
         dst,strings,options=prepare(lang,key)
@@ -488,6 +488,8 @@ rm -f "$OUT/keyboard-screen.png"
     (out/'ui.sha256').write_text(hashlib.sha256(strings.read_bytes()).hexdigest()+'\n')
     with (out/'capture.log').open('w') as file:
         subprocess.run(cmd,env={**os.environ,'T':str(C/'telegram-ios-master'),'PREMIUM_CAPTURE_PYTHON':sys.executable},cwd=C,stdout=file,stderr=subprocess.STDOUT,check=True,timeout=150)
+    if timeline is not None:
+        write(out/'motion.json',motion or {})
     if key=='animated_emoji' and lang!='en':
         log=(out/'autopilot.log').read_text()
         if not re.search(r'^command keyboardSlide .*keyboard \(0\.0, 573\.0, 402\.0, 301\.0\).*source=keyboard-light\.png',log,re.M):

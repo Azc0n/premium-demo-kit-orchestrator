@@ -937,6 +937,9 @@ final class OfflineDemoScriptRunner: NSObject {
     private var syncFrameState: Int = 0
     /// The clock's origin: the clip's first frame (`go` + `lead`), in `CACurrentMediaTime()`.
     private var passStart: CFTimeInterval = 0.0
+    private var effectMotion: OfflineDemoMotion?
+    private var stickerMotion: [String: OfflineDemoMotion.Sticker]?
+    private var tapBeat: OfflineDemoScript.Beat?
     private var timeline: OfflineDemoTimeline?
     private var pendingBeats: [(time: Double, index: Int, beat: OfflineDemoScript.Beat)] = []
     /// `type` beats whose placeholder fade has started (per pass).
@@ -2119,6 +2122,8 @@ final class OfflineDemoScriptRunner: NSObject {
         self.passCompletion = completion
         let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
         self.timeline = nil
+        self.tapBeat = nil
+        self.stickerMotion = nil
         self.pendingBeats = []
         let entries = active.compactMap { index, beat in
             beat.cue.map { OfflineDemoTimeline.Entry(index: index, cue: $0, duration: beat.timelineDuration) }
@@ -2412,10 +2417,35 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: - Beats
 
+    // A native controller may start its transition asynchronously after
+    // touch-up. Commands like confirmSentMessages must not reset that tap.
+    func attachmentMotion(entering: Bool) -> (duration: Double, progress: [Double])? {
+        guard let track = self.tapBeat?.motion?.sheet else { return nil }
+        self.logMotion(entering ? "sheetIn" : "sheetOut", duration: track.duration)
+        return (track.duration, track.values)
+    }
+
+    func tabMotion() -> (duration: Double, offsets: [Double])? {
+        guard let bounce = self.tapBeat?.motion?.bounce else { return nil }
+        self.logMotion("bounce", duration: bounce.duration)
+        return (bounce.duration, bounce.offsets)
+    }
+
+    func fileMotion() -> OfflineDemoMotion.Flight? {
+        guard let flight = self.tapBeat?.motion?.flight else { return nil }
+        self.logMotion("flight", duration: flight.duration)
+        return flight
+    }
+
+    private func logMotion(_ part: String, duration: Double) {
+        self.log("motion " + self.jsonLine(["id": self.tapBeat?.cue?.id ?? "", "part": part, "duration": duration, "at": self.round3(self.now)]))
+    }
+
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
         switch beat.action {
         case "tap":
+            self.tapBeat = beat
             self.finger(beat, index: index, scheduled: scheduled, kind: "tap", hold: beat.hold ?? 0.033)
         case "longPress", "press", "hold":
             self.finger(beat, index: index, scheduled: scheduled, kind: "press", hold: beat.hold ?? 0.6)
@@ -2441,7 +2471,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["name": name])
+            self.effectMotion = beat.motion
             effect(self, beat.params ?? [:], beat.until)
+            self.effectMotion = nil
         case "command":
             guard let name = beat.name else {
                 self.fail("beat \(index): a command needs a name")
@@ -2452,6 +2484,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["name": name])
+            if name == "playSticker" {
+                self.stickerMotion = beat.motion?.stickers
+            }
             command(self, beat.params ?? [:])
         default:
             self.fail("beat \(index): unknown action \"\(beat.action)\"")
@@ -2464,6 +2499,7 @@ final class OfflineDemoScriptRunner: NSObject {
             line[key] = value
         }
         if let cue = beat.cue { line["cue"] = cue.id }
+        if beat.motion != nil { line["motionDuration"] = self.round3(beat.timelineDuration) }
         if let note = beat.note {
             line["note"] = note
         }
@@ -2594,7 +2630,7 @@ final class OfflineDemoScriptRunner: NSObject {
             var ended = false
             self.animations.append((end: actual + duration, update: { now in
                 let progress = min(1.0, max(0.0, (now - actual) / duration))
-                let value = fromValue + (toValue - fromValue) * CGFloat(easing.apply(progress))
+                let value = fromValue + (toValue - fromValue) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                 slider.value = value
                 slider.setNeedsLayout()
                 if Int(value) != lastSent || progress >= 1.0 {
@@ -2644,7 +2680,7 @@ final class OfflineDemoScriptRunner: NSObject {
                         return
                     }
                     let progress = min(1.0, max(0.0, (now - actual) / dur))
-                    let x = startX + (targetX - startX) * CGFloat(easing.apply(progress))
+                    let x = startX + (targetX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                     sv.setContentOffset(CGPoint(x: x, y: sv.contentOffset.y), animated: false)
                 }))
                 self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(effectiveToX), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": "scrollHorizontal \(self.round1(startX)) -> \(self.round1(targetX))"])
@@ -2657,7 +2693,7 @@ final class OfflineDemoScriptRunner: NSObject {
         let touch = OfflineDemoSyntheticTouch(at: from.center, in: from.window)
         let actual = self.now
         touch.begin()
-        self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing))
+        self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing, move: beat.motion?.move, settle: beat.motion?.settle ?? 0.05, release: beat.motion?.release ?? 0.05))
         self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": from.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none"])
         if !(beat.hidden ?? false) && !self.isWarmUp {
             self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
@@ -2679,12 +2715,12 @@ final class OfflineDemoScriptRunner: NSObject {
             let startX = scrollView.contentOffset.x
             let maxX = max(0.0, scrollView.contentSize.width - scrollView.bounds.width)
             let endX = min(maxX, max(0.0, chip.frame.minX - 8.0))
-            let duration = max(beat.params?["duration"]?.doubleValue ?? beat.duration ?? 0.5, 1.0 / 60.0)
+            let duration = max(beat.motion?.move?.duration ?? beat.params?["duration"]?.doubleValue ?? beat.duration ?? 0.5, 1.0 / 60.0)
             let easing = OfflineDemoFinger.Easing(rawValue: beat.params?["easing"]?.stringValue ?? beat.easing ?? "easeOut") ?? .easeOut
             let startTime = self.now
             self.animations.append((end: startTime + duration, update: { now in
                 let progress = min(1.0, max(0.0, (now - startTime) / duration))
-                scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(easing.apply(progress)), y: 0.0), animated: false)
+                scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress)), y: 0.0), animated: false)
             }))
             self.logBeat(beat, index: index, scheduled: scheduled, actual: startTime, fields: ["toItem": item, "from": Double(startX), "to": Double(endX), "duration": duration])
             return
@@ -2717,7 +2753,7 @@ final class OfflineDemoScriptRunner: NSObject {
             let startTop = y + distance
             self.animations.append((end: startTime + duration, update: { [weak self] now in
                 let progress = min(1.0, max(0.0, (now - startTime) / duration))
-                let target = distance * CGFloat(easing.apply(progress))
+                let target = distance * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                 if track, let self, let live = self.demoLiveTop(targetId) {
                     // more_upload: the message's live top follows the eased path, absorbing what moves the list meanwhile
                     // (the sent file deleted below, the composer growing with the retyped draft)
@@ -2748,7 +2784,9 @@ final class OfflineDemoScriptRunner: NSObject {
             self.animations.append((end: startTime + duration, update: { [weak self] now in
                 let progress = min(1.0, max(0.0, (now - startTime) / duration))
                 let fraction: Double
-                if travel.count > 1 {
+                if let move = beat.motion?.move {
+                    fraction = move.value(progress)
+                } else if travel.count > 1 {
                     let index = progress * Double(travel.count - 1)
                     let i = min(Int(index), travel.count - 2)
                     fraction = travel[i] + (travel[i + 1] - travel[i]) * (index - Double(i))
@@ -2832,7 +2870,9 @@ final class OfflineDemoScriptRunner: NSObject {
         self.animations.append((end: startTime + duration, update: { now in
             let elapsed = min(1.0, max(0.0, (now - startTime) / duration))
             var progress = easing.apply(elapsed)
-            if profileCurve || marketCurve {
+            if let move = beat.motion?.move {
+                progress = move.value(elapsed)
+            } else if profileCurve || marketCurve {
                 // Integrate a smooth velocity profile. The profile has a broad
                 // middle and a soft finish. The catalog is a short flick,
                 // where the finger leaves early and the list coasts to rest.
@@ -5053,6 +5093,43 @@ final class OfflineDemoScriptRunner: NSObject {
         })
     }
 
+    private func zoomAnimation(_ zoomed: CATransform3D, inDuration: Double, hold: Double, outDuration: Double) -> CAKeyframeAnimation {
+        let total = inDuration + hold + outDuration
+        let animation = CAKeyframeAnimation(keyPath: "transform")
+        var values = [NSValue(caTransform3D: CATransform3DIdentity)]
+        var times: [NSNumber] = [0]
+        var curves: [CAMediaTimingFunction] = []
+        func phase(_ track: OfflineDemoMotion.Track?, start: Double, length: Double, expanding: Bool) {
+            let samples = track?.values ?? [0, 1]
+            let fallback: CAMediaTimingFunctionName = expanding ? .easeOut : .easeInEaseOut
+            for index in 1 ..< samples.count {
+                let progress = CGFloat(expanding ? samples[index] : 1 - samples[index])
+                // Interpolate both translation and scale to keep the pivot fixed.
+                var transform = CATransform3DIdentity
+                transform.m11 += (zoomed.m11 - 1) * progress
+                transform.m22 += (zoomed.m22 - 1) * progress
+                transform.m41 = zoomed.m41 * progress
+                transform.m42 = zoomed.m42 * progress
+                values.append(NSValue(caTransform3D: transform))
+                let time = start + length * (Double(index) / Double(samples.count - 1))
+                times.append(NSNumber(value: time / total))
+                curves.append(CAMediaTimingFunction(name: track == nil ? fallback : .linear))
+            }
+        }
+        phase(self.effectMotion?.zoomIn, start: 0, length: inDuration, expanding: true)
+        if hold > 0 {
+            values.append(NSValue(caTransform3D: zoomed))
+            times.append(NSNumber(value: (inDuration + hold) / total))
+            curves.append(CAMediaTimingFunction(name: .linear))
+        }
+        phase(self.effectMotion?.zoomOut, start: inDuration + hold, length: outDuration, expanding: false)
+        animation.values = values
+        animation.keyTimes = times
+        animation.timingFunctions = curves
+        animation.duration = total
+        return animation
+    }
+
     fileprivate func demoPillZoom(message n: Int, scale: Double, inDuration: Double, hold: Double, outDuration: Double) {
         guard let found = self.demoHistoryMessage(n), let node = found.node as? ChatMessageBubbleItemNode, let badge = node.contentNodes.compactMap({ ($0 as? ChatMessageMediaBubbleContentNode)?.demoBadgeNode }).first else {
             self.fail("pillZoom: message \(n) has no pill on screen")
@@ -5074,11 +5151,7 @@ final class OfflineDemoScriptRunner: NSObject {
         zoomed = CATransform3DScale(zoomed, CGFloat(scale), CGFloat(scale), 1.0)
         zoomed = CATransform3DTranslate(zoomed, -dx, -dy, 0.0)
         let total = inDuration + hold + outDuration
-        let animation = CAKeyframeAnimation(keyPath: "transform")
-        animation.values = [CATransform3DIdentity, zoomed, zoomed, CATransform3DIdentity].map { NSValue(caTransform3D: $0) }
-        animation.keyTimes = [0.0, inDuration / total, (inDuration + hold) / total, 1.0].map { NSNumber(value: $0) }
-        animation.timingFunctions = [CAMediaTimingFunction(name: .easeOut), CAMediaTimingFunction(name: .linear), CAMediaTimingFunction(name: .easeInEaseOut)]
-        animation.duration = total
+        let animation = self.zoomAnimation(zoomed, inDuration: inDuration, hold: hold, outDuration: outDuration)
         layer.zPosition = 10.0
         layer.add(animation, forKey: "demoPillZoom")
         Queue.mainQueue().after(total) {
@@ -5111,11 +5184,7 @@ final class OfflineDemoScriptRunner: NSObject {
         zoomed = CATransform3DScale(zoomed, CGFloat(scale), CGFloat(scale), 1.0)
         zoomed = CATransform3DTranslate(zoomed, -dx, -dy, 0.0)
         let total = inDuration + hold + outDuration
-        let animation = CAKeyframeAnimation(keyPath: "transform")
-        animation.values = [CATransform3DIdentity, zoomed, zoomed, CATransform3DIdentity].map { NSValue(caTransform3D: $0) }
-        animation.keyTimes = [0.0, inDuration / total, (inDuration + hold) / total, 1.0].map { NSNumber(value: $0) }
-        animation.timingFunctions = [CAMediaTimingFunction(name: .easeOut), CAMediaTimingFunction(name: .linear), CAMediaTimingFunction(name: .easeInEaseOut)]
-        animation.duration = total
+        let animation = self.zoomAnimation(zoomed, inDuration: inDuration, hold: hold, outDuration: outDuration)
         layer.zPosition = 10.0
         layer.add(animation, forKey: "demoSizePulse")
         // the text drawn purple: a purple layer masked by the text's own rendering
@@ -5243,7 +5312,18 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             let count = impl.currentFrameCount
-            let target = ((clock.frame + elapsed) % count + count) % count
+            var target = ((clock.frame + elapsed) % count + count) % count
+            if let styles = self.stickerMotion, let file = item.message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile {
+                for attribute in file.attributes {
+                    if case let .Sticker(emoji, _, _) = attribute, let style = styles[emoji] ?? styles["*"] {
+                        target = style.frame(at: self.tickClipTime, count: count)
+                        if !self.allStickersNodes.contains(impl) {
+                            self.log("motion " + self.jsonLine(["part": "sticker", "emoji": emoji, "rate": style.rate, "phase": style.phase, "frames": count, "at": self.round3(self.now)]))
+                        }
+                        break
+                    }
+                }
+            }
             if !self.allStickersNodes.contains(impl) {
                 impl.demoExternalClock = true
                 impl.play(firstFrame: false, fromIndex: target)

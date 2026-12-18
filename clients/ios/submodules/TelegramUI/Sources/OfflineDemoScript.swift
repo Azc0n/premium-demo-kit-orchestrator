@@ -186,9 +186,33 @@ struct OfflineDemoScript: Decodable {
     struct Beat: Decodable {
         var t: Double?
         var cue: OfflineDemoTimeline.Cue?
+        var motion: OfflineDemoMotion?
+
+        // Apply timing to both the runner and the dependency graph before
+        // either pass starts. With no override the catalog stays untouched.
+        mutating func applyMotion() {
+            guard let motion else { return }
+            if self.action == "effect" {
+                var params = self.params ?? [:]
+                if let value = motion.zoomIn { params["in"] = .number(value.duration) }
+                if let value = motion.zoomOut { params["out"] = .number(value.duration) }
+                if let value = motion.scale { params["scale"] = .number(value) }
+                if let value = motion.hold { params["hold"] = .number(value) }
+                self.params = params
+            } else if let hold = motion.hold {
+                self.hold = hold
+            }
+            if let move = motion.move {
+                self.duration = move.duration
+            }
+        }
 
         var timelineDuration: Double {
             if self.action == "tap" { return self.hold ?? 0.033 }
+            if ["longPress", "press", "hold"].contains(self.action) { return self.hold ?? 0.6 }
+            if self.action == "drag" || self.action == "swipe" {
+                return (self.motion?.settle ?? 0.05) + (self.duration ?? 0.4) + (self.motion?.release ?? 0.05)
+            }
             if self.action == "effect", let params = self.params {
                 return ["in", "hold", "out"].reduce(0.0) { $0 + (params[$1]?.doubleValue ?? 0.0) }
             }
@@ -364,6 +388,9 @@ struct OfflineDemoScript: Decodable {
         self.zoomTransition = try container.decodeIfPresent(ZoomTransition.self, forKey: .zoomTransition)
         self.maxFrameRate = try container.decodeIfPresent(Double.self, forKey: .maxFrameRate)
         self.beats = try container.decodeIfPresent([Beat].self, forKey: .beats) ?? []
+        for i in self.beats.indices {
+            self.beats[i].applyMotion()
+        }
     }
 
     /// The script named by `--demo-script`, decoded once; nil without the argument or on a decoding error (logged).

@@ -11,13 +11,14 @@ import numpy as np
 
 from native import I, P, R, read, record, write
 import finish_clip as clip
+from motion import apply_motion, verify_motion
 
 FEATURE = 'more_upload'
 FPS = 60
 COUNT = 390
 
 
-def apply_timeline(script, profile):
+def apply_timeline(script, profile, motion=None):
     """Attach dependencies after localization. Leave the shared catalog untouched."""
     if (script['feature'], script['region'], script['duration'], script['maxFrameRate']) != (
             FEATURE, 'bottom', COUNT / FPS, FPS):
@@ -46,6 +47,8 @@ def apply_timeline(script, profile):
             cue['settled'] = by_id[cue['settled']]['target']
         del beat['t']
         beat['cue'] = cue
+    if motion is not None:
+        apply_motion(by_id, motion)
     script['warmup'] = True
 
 
@@ -68,6 +71,18 @@ def events(root):
         raise ValueError('Expected exactly one newly sent file')
     if not re.search(r'^command deleteSent: deleted at ', log, re.M):
         raise ValueError('Outgoing message was not removed')
+    motion_path = root / 'motion.json'
+    motion = read(motion_path) if motion_path.is_file() else {}
+    transitions = rows('motion ')
+    verify_motion(motion, beats, transitions)
+    start = re.findall(r'^geometry t0: (.*)$', log, re.M)
+    end = re.findall(r'^geometry end: (.*)$', log, re.M)
+    loop_geometry_matches = len(start) == 1 and bool(end) and all(g == start[0] for g in end)
+    landing = re.findall(r'^file landing: (\w+) at ', log, re.M)
+    if 'flight' in motion.get('send', {}) and landing != ['aligned']:
+        raise ValueError(f'Native file transition did not align with the message cell: {landing}')
+    if motion and not loop_geometry_matches:
+        raise ValueError(f'Chat did not return to its initial geometry: {start}, {end}')
     taps = read(root / 'taps.json')['taps']
     actual = [b for b in beats if b['action'] == 'tap']
     if len(taps) != 3 or len(actual) != 3 or any(
@@ -77,7 +92,10 @@ def events(root):
     stalls = [{'before': float(t), 'ms': float(ms)}
               for ms, t in re.findall(r'^stall: ([\d.]+) ms before (-?[\d.]+)', log, re.M)
               if 0 <= float(t) < COUNT / FPS]
-    return dict(beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual')} for beat in beats],
+    return dict(beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
+                        if k in beat} for beat in beats],
+                motion=motion, transitions=transitions,
+                loop_geometry_matches=loop_geometry_matches, file_landing=landing,
                 settled=rows('settled '), taps=taps, stalls=stalls)
 
 
@@ -168,12 +186,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
-    parser.add_argument('--reuse', action='store_true', help='Re-export the last continuous take')
+    parser.add_argument('--workspace', type=Path, default=I / 'timeline',
+                        help='Independent directory for the raw take and localized script')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--motion', type=Path, help='JSON overrides keyed by cue ID, applied before warm-up')
+    source.add_argument('--reuse', action='store_true', help='Re-export the last continuous take')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    base = I / 'timeline'
+    base = args.workspace.resolve()
     root = base / 'raw' / args.lang / FEATURE
     if not args.reuse:
-        record(args.lang, FEATURE, args.device, timeline=base)
+        motion = read(args.motion) if args.motion else {}
+        if not isinstance(motion, dict):
+            parser.error('--motion must contain a JSON object')
+        record(args.lang, FEATURE, args.device, timeline=base, motion=motion)
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (FEATURE + '.mp4')
     render(root, dest)

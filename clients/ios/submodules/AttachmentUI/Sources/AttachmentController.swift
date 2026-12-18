@@ -453,6 +453,9 @@ public class AttachmentController: ViewController, MinimizableController {
     private let isFullSize: Bool
     private let roundsTopCornersInRegularLayout: Bool
     private let customEmojiAvailable: Bool
+    // Supplied only by an offline demo. Keep the scenario model in TelegramUI.
+    public var demoSheetMotion: ((Bool) -> (duration: Double, progress: [Double])?)?
+    public var demoTabMotion: (() -> (duration: Double, offsets: [Double])?)?
     public var animateAppearance: Bool = false
 
     public var willDismiss: () -> Void = {}
@@ -1116,6 +1119,7 @@ public class AttachmentController: ViewController, MinimizableController {
             snapshotView.frame = self.container.container.frame
             self.container.bottomClipNode.view.insertSubview(snapshotView, at: self.container.bottomClipNode.view.subviews.count)
 
+            let demoBounce = self.controller?.demoTabMotion?()
             let _ = (controller.ready.get()
             |> filter {
                 $0
@@ -1126,7 +1130,10 @@ public class AttachmentController: ViewController, MinimizableController {
                     return
                 }
                 let _ = layout
-                if case .compact = layout.metrics.widthClass {
+                if let demoBounce {
+                    let values: [AnyObject] = demoBounce.offsets.map { NSNumber(value: $0) }
+                    strongSelf.container.wrappingNode.layer.animateKeyframes(values: values, duration: demoBounce.duration, keyPath: "position.y", additive: true)
+                } else if case .compact = layout.metrics.widthClass {
                     let offset = 10.0
 
                     let initialPosition = strongSelf.container.wrappingNode.layer.position
@@ -1297,8 +1304,9 @@ public class AttachmentController: ViewController, MinimizableController {
                 samples = [531, 488, 409, 337, 276, 225, 183, 148, 118, 93, 72, 55, 40, 29, 19, 12, 7, 3, 1, 0]
             }
             let scale = distance / (entering ? samples[0] : samples[samples.count - 1])
-            let offsets = samples.map { $0 * scale }
-            let duration = Double(offsets.count - 1) / 60.0
+            let motion = isUpload ? self.controller?.demoSheetMotion?(entering) : nil
+            let offsets = motion?.progress.map { distance * (entering ? 1.0 - $0 : $0) } ?? samples.map { $0 * scale }
+            let duration = motion?.duration ?? (Double(offsets.count - 1) / 60.0)
             if !entering {
                 // The parent can detach a tick after the additive translation is
                 // removed. Keep the resting sheet hidden during that last tick.
