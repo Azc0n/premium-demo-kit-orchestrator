@@ -47,11 +47,13 @@ def events(root):
         if 'warmup warm-up done\n' not in log:
             raise ValueError('Warm-up did not finish')
         verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True,
-                    bottom=rows('warmup bottom '), dust=rows('warmup dust '))
+                    bottom=rows('warmup bottom '), dust=rows('warmup dust '),
+                    sheet=rows('warmup sheet '), settled=rows('warmup settled '))
     beats, receipts = rows('beat '), rows('message ')
     bottom = rows('bottom ')
     dust = rows('dust ')
-    actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust)
+    sheet, settled = rows('sheet '), rows('settled ')
+    actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust, sheet=sheet, settled=settled)
     motion_path = root / 'motion.json'
     motion = read(motion_path) if motion_path.is_file() else {}
     transitions = rows('motion ')
@@ -81,7 +83,7 @@ def events(root):
                         if k in beat} for beat in beats],
                 messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
-                settled=rows('settled '), taps=taps, stalls=stalls)
+                settled=settled, sheet=sheet, taps=taps, stalls=stalls)
 
 
 def slots(times, count):

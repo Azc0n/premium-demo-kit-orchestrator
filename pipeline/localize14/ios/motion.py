@@ -42,7 +42,8 @@ def validate(cue, beat, config):
     }.get(beat.get('name', beat['action']), ())
     if beat['action'] == 'tap':
         native = beat.get('cue', {}).get('native', [])
-        allowed += tuple('sheet' if part in ('sheetIn', 'sheetOut') else part for part in native)
+        allowed += tuple('sheet' if part in ('sheetIn', 'sheetOut') else part
+                         for part in native if part in ('sheetIn', 'sheetOut', 'bounce', 'flight'))
     fields(config, cue, allowed)
     for key, value in config.items():
         path = f'{cue}.{key}'

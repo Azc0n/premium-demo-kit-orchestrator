@@ -534,6 +534,7 @@ extension ChatControllerImpl {
                 strongSelf.canReadHistory.set(false)
                 
                 let attachmentController = AttachmentController(context: strongSelf.context, updatedPresentationData: strongSelf.updatedPresentationData, style: .glass, chatLocation: strongSelf.chatLocation, isScheduledMessages: isScheduledMessages, isEditingMessage: isEditingMessage, buttons: buttons, initialButton: initialButton, customEmojiAvailable: strongSelf.presentationInterfaceState.customEmojiAvailable)
+                attachmentController.demoGlassOpening = OfflineDemoScriptRunner.shared?.attachmentOpening()
                 if OfflineDemoScript.sendsDraftAsCaption {
                     attachmentController.demoSheetMotion = { entering in
                         OfflineDemoScriptRunner.shared?.attachmentMotion(entering: entering)

@@ -78,6 +78,9 @@ class ScenarioTests(unittest.TestCase):
                                                     'text': '4 ГБ?', 'replyToMessage': 0})
         self.assertEqual(by_id['reply']['cue']['after'], 'badge')
         self.assertEqual(by_id['attach']['cue']['when'], 'reply')
+        self.assertEqual(by_id['attach']['cue']['native'], ['glassIn'])
+        self.assertEqual(by_id['files']['cue']['when'], 'attach')
+        self.assertEqual(by_id['files']['cue']['settled'], by_id['files']['target'])
         self.assertTrue(script['draftAsCaption'])
         self.assertTrue(by_id['size']['params']['prepareCaption'])
         self.assertEqual(by_id['draft']['text'], draft)
@@ -87,6 +90,44 @@ class ScenarioTests(unittest.TestCase):
         self.assertTrue(by_id['cleanup']['params']['dust'])
         self.assertGreater(script['dustSpeed'], 0)
         self.assertTrue(by_id['cleanup']['params']['includeIncoming'])
+
+    def test_glass_requires_real_attachment_tap(self):
+        open_cue = dict(id='open', at=0, native=['glassIn'])
+        tap = dict(action='tap', target='composer.attach', cue=open_cue)
+        validate_dependencies([tap], 2)
+        for invalid in [dict(tap, target='sheet.button:File'), dict(tap, action='drag'),
+                        dict(tap, cue=dict(open_cue, native=['glassIn', 'sheetIn'])),
+                        dict(tap, cue=dict(open_cue, native=['sheetIn'], preloadTab='file')),
+                        dict(tap, cue=dict(open_cue, preloadTab='unknown'))]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                validate_dependencies([invalid], 2)
+
+    def test_glass_completion_and_tab_hold(self):
+        button = dict(id='open', at=0, native=['glassIn'])
+        tab = dict(id='tab', when='open', delay=.38, settled='sheet.button:Файл')
+        plan = dict(frames=120, beats=[dict(action='tap', cue=button, target='composer.attach'),
+                                      dict(action='tap', cue=tab)])
+        rows = [dict(action='tap', actual=0, cue='open'), dict(action='tap', actual=1, cue='tab')]
+        opening = dict(cue='open', event='opening', at=.06)
+        opened = dict(cue='open', event='opened', at=.55)
+        loaded = dict(cue='open', event='preloaded', at=.57)
+        def verify(events, stable=.61):
+            verify_pass(plan, rows, [], sheet=events, settled=[dict(id='tab', at=stable)])
+        verify([opening, opened])
+        for events in [[], [opening], [opened, opening], [opening, opened, opened],
+                       [opening, dict(opened, cue='other')], [opening, opened, loaded],
+                       [opening, dict(opened, at=.93)]]:
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                verify(events)
+        for stable in [.54, .56, .8]:
+            with self.subTest(stable=stable), self.assertRaises(ValueError):
+                verify([opening, opened], stable)
+        button['preloadTab'] = 'file'
+        validate_dependencies(plan['beats'], 2)
+        verify([opening, opened, loaded])
+        for tail in [[], [dict(loaded, at=.35)], [dict(loaded, at=1.1)]]:
+            with self.subTest(tail=tail), self.assertRaises(ValueError):
+                verify([opening, opened, *tail])
 
     def test_reject_stale_history_mapping(self):
         for index, change in [(4, {'media': {'type': 'file'}}), (5, {'replyTo': 3}),

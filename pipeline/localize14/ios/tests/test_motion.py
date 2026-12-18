@@ -30,7 +30,7 @@ class MotionTests(unittest.TestCase):
 
     def test_gesture_controls(self):
         drag = {'action': 'swipe'}
-        config = {'settle': .05, 'move': self.motion['attach']['sheet'], 'release': .1}
+        config = {'settle': .05, 'move': self.motion['send']['sheet'], 'release': .1}
         apply_motion({'drag': drag}, {'drag': config})
         self.assertEqual(drag['motion'], config)
         with self.assertRaises(ValueError):
@@ -41,10 +41,12 @@ class MotionTests(unittest.TestCase):
             {'typo': {}}, {'start': {'hold': 1}}, {'attach': {'flight': {}}},
             {'send': {'sheet': {'duration': .2}}}, {'files': {'bounce': {'distance': 2}}},
             {'size': {'scale': True}}, {'badge': {'hold': float('nan')}},
-            {'attach': {'sheet': {'duration': 0, 'bezier': [0, 0, 1, 1]}}},
-            {'attach': {'sheet': {'duration': 1, 'bezier': [-1, 0, 0, 1]}}},
-            {'attach': {'sheet': {'duration': 1, 'bezier': [0, 0, 1, 1], 'spring': {}}}},
-            {'attach': {'sheet': {'duration': 1, 'spring': {'mass': 1, 'stiffness': 0, 'damping': 10}}}},
+            {'attach': {'sheet': self.motion['send']['sheet']}},
+            {'attach': {'glassIn': True}},
+            {'send': {'sheet': {'duration': 0, 'bezier': [0, 0, 1, 1]}}},
+            {'send': {'sheet': {'duration': 1, 'bezier': [-1, 0, 0, 1]}}},
+            {'send': {'sheet': {'duration': 1, 'bezier': [0, 0, 1, 1], 'spring': {}}}},
+            {'send': {'sheet': {'duration': 1, 'spring': {'mass': 1, 'stiffness': 0, 'damping': 10}}}},
             {'stickers': {'stickers': {'🦆': {'phase': 1, 'rate': 1}}}},
         ]:
             with self.subTest(config=config), self.assertRaises(ValueError):

@@ -44,7 +44,7 @@ For custom dependencies, add `timelines/<scene>.json` with a `cues` array matchi
 - `at` anchors an action to clip time. Negative times run before frame zero.
 - `after` counts from the previous action's actual start plus its declared duration, including a gesture hold, zoom phases or scroll.
 - `overlap` counts from another action's actual start.
-- `when` waits for an incoming reply, the enqueue receipt of a gesture marked `sends`, confirmation of the resulting messages or completion of `deleteSent`.
+- `when` waits for an incoming reply, a `glassIn` opening, the enqueue receipt of a gesture marked `sends`, confirmation of the resulting messages or completion of `deleteSent`.
 
 Add `delay` for breathing room, `earliest` for a minimum start time and `latest` for a deadline. An unresolved dependency fails the pass at its deadline. `settled` names a gesture whose localized target must be within 0.75 pt of its destination for 30 ms before the delay begins. This checks presentation geometry. A moving target crossing that position for a single frame cannot release the cue.
 
@@ -64,6 +64,21 @@ A minimal explicit send sequence looks like this.
 The native gesture produces the message. The offline client records the local IDs returned by that enqueue and confirms only those IDs. Each confirmation binds to one gesture, even if it sent several items. Set `messageCount` on the sending gesture to require a specific number. A subsequent `deleteSent` removes the pass's confirmed messages in the current chat. A full chat reset also clears arrivals created by the pass. Stored history and unrelated pending messages stay in place. Warm-up receipts cannot release recording cues.
 
 [The upload example](timelines/more_upload.json) opts into additional checks for restored geometry, draft text, file selection and the absence of the future attachment in the initial history. Its `native` lists declare which picker transitions each tap can control. These checks do not apply to other scenes unless declared. Preparing a catalog entry validates its data. Each scene still needs a visual review of its live capture.
+
+### Opening the attachment picker
+
+On a `composer.attach` tap, use `"native":["glassIn"]` to open the picker from the actual paperclip with Telegram's glass transition. In the next cue, `when` names the opening tap and `settled` names the gesture whose localized button must be stable. For example, inside a longer timeline use
+
+```json
+[
+  {"id":"attach", "match":"tap", "at":1.966667, "native":["glassIn"]},
+  {"id":"files", "match":"tap", "when":"attach", "settled":"files", "delay":0.38, "earliest":2.95, "latest":3.15}
+]
+```
+
+The client reports `opening` once the glass transition exists and `opened` after restoring the live sheet. A cancelled transition cannot release the next cue. Both warm-up and capture must produce the callbacks in order. With `"preloadTab":"file"` on the opening tap the chat also lays out its cached file list offscreen during the hold. The export checks for `preloaded` before the next settled action. Compare the `sheet`, `settled` and `stalls` arrays across runs to check where the work lands.
+
+For the previous bottom-up transition in upload demos, keep `"native":["sheetIn"]` with an optional `sheet` track and use `after` instead of `when`. The two openings are mutually exclusive. Closing the sheet is configured separately.
 
 ### Start at the end of the chat and receive a reply
 
@@ -101,7 +116,7 @@ A track specifies a duration in seconds and one easing function. For example, `{
 | Cue | Controls |
 | --- | --- |
 | `badge`, `size` | `zoomIn` and `zoomOut` tracks, peak `scale` and seconds to `hold`. The next dependent cue waits for all three phases. |
-| `attach`, `send` | `sheet` track for opening or closing the attachment picker. |
+| `attach`, `send` | A `sheet` track is available for `sheetIn` and `sheetOut`. With `glassIn`, Telegram owns the opening curve. |
 | `files` | `bounce` with `distance` in points and separate `down` and `up` tracks for the tab switch. |
 | `send` | `flight.x` and `flight.y` tracks start together. The shorter axis stops while the longer one finishes. The sheet can move concurrently. |
 | All three taps | `hold` in seconds from finger down to finger up. |

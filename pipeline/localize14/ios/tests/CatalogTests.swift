@@ -45,7 +45,10 @@ import Foundation
                             precondition(executed.insert(entry.cue.id).inserted)
                             clock.didStart(entry, at: time)
                             let beat = plan.beats[entry.index]
-                            if entry.cue.sends == true || entry.cue.replyFromHistory != nil || ["confirmSentMessages", "deleteSent"].contains(beat.name ?? "") {
+                            if entry.cue.native?.contains("glassIn") == true {
+                                results.append((time + entry.duration + 0.4, entry.cue.id))
+                                callbacks += 1
+                            } else if entry.cue.sends == true || entry.cue.replyFromHistory != nil || ["confirmSentMessages", "deleteSent"].contains(beat.name ?? "") {
                                 results.append((time + 0.03, entry.cue.id))
                                 callbacks += 1
                             }

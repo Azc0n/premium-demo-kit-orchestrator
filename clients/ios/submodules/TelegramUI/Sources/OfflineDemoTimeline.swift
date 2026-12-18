@@ -8,8 +8,10 @@ final class OfflineDemoTimeline {
         let at: Double?
         let after: String?
         /// Wait for a native callback. A declared duration alone cannot
-        /// complete an enqueue, acknowledgement or history deletion.
+        /// complete a sheet opening, enqueue, acknowledgement or history deletion.
         let when: String?
+        let native: [String]?
+        let preloadTab: String?
         let sends: Bool?
         let replyFromHistory: Int?
         let checkBottom: Bool?

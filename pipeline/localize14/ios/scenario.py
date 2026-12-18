@@ -104,6 +104,15 @@ def validate_dependencies(beats, deadline):
         origin = origins[0]
         if origin != 'at' and cue[origin] not in known:
             raise ValueError(f'Unknown or forward reference in {name}')
+        native = cue.get('native', [])
+        if not isinstance(native, list) or any(part not in ('glassIn', 'sheetIn', 'sheetOut', 'flight', 'bounce')
+                                               for part in native):
+            raise ValueError(f'Invalid native transition for {name}')
+        if 'glassIn' in native and (native != ['glassIn'] or beat['action'] != 'tap'
+                                    or beat.get('target') != 'composer.attach' or cue.get('sends')):
+            raise ValueError(f'Glass opening requires a dedicated attachment button tap for {name}')
+        if 'preloadTab' in cue and ('glassIn' not in native or cue['preloadTab'] != 'file'):
+            raise ValueError(f'Invalid attachment preload for {name}')
         if 'replyFromHistory' in cue and beat.get('name') != 'deliverIncomingMessage':
             raise ValueError(f'Missing staged reply for {name}')
         loop_from = beat.get('params', {}).get('loopFrom')
@@ -113,6 +122,7 @@ def validate_dependencies(beats, deadline):
         if origin == 'when':
             source = known[cue['when']]
             if (not source['cue'].get('sends') and 'replyFromHistory' not in source['cue']
+                    and 'glassIn' not in source['cue'].get('native', [])
                     and source.get('name') not in ('confirmSentMessages', 'deleteSent')):
                 raise ValueError(f'No native completion event for {cue["when"]}')
         if cue.get('sends'):
@@ -213,7 +223,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
                 checks=checks, beats=manifest)
 
 
-def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=()):
+def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(), settled=()):
     """Match events by cue, including overlapping actions and multiple sends."""
     actions = {b['cue']['id']: b for b in pass_beats(plan['beats'], warmup)}
     actual = {b['cue']: b['actual'] for b in beats}
@@ -267,6 +277,26 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=()):
         raise ValueError(f'Missing message events: {expected.keys() - completed.keys()}')
     if 'removed' in expected.values() and owned:
         raise ValueError('Pass messages still present after cleanup')
+    openings = {key for key, action in actions.items() if 'glassIn' in action['cue'].get('native', [])}
+    if {e['cue'] for e in sheet} != openings:
+        raise ValueError('Missing or unexpected glass sheet callbacks')
+    for key in openings:
+        events = [e for e in sheet if e['cue'] == key]
+        phases = ['opening', 'opened']
+        if actions[key]['cue'].get('preloadTab'):
+            phases.append('preloaded')
+        if ([e['event'] for e in events] != phases or not actual[key] <= events[0]['at'] < events[1]['at']
+                or not events[1]['at'] <= events[-1]['at'] <= plan['frames'] / FPS):
+            raise ValueError(f'Invalid glass transition for {key}')
+        completed[key] = events[1]
+        for child, action in actions.items():
+            cue = action['cue']
+            if cue.get('when') != key or not cue.get('settled'):
+                continue
+            stable = [e['at'] for e in settled if e['id'] == child]
+            if (len(stable) != 1 or stable[0] < events[1]['at'] + .029
+                    or actual[child] + .003 < max(events[-1]['at'], stable[0] + cue.get('delay', 0))):
+                raise ValueError(f'{child} did not wait for a stable target and its hold after {key}')
     batches = {key for key, action in actions.items() if action.get('nativeDust')}
     if len(dust) != 2 * len(batches) or {e['cue'] for e in dust} != batches:
         raise ValueError('Missing or unexpected native dust callbacks')

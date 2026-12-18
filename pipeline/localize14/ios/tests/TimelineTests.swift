@@ -38,6 +38,33 @@ struct TimelineTests {
         let twice = try timeline.release(now: 1.25) { _ in true }
         precondition(twice.isEmpty)
 
+        let glass = try entries("""
+        [
+          {"id":"button","at":0.0,"native":["glassIn"],"preloadTab":"file"},
+          {"id":"tab","when":"button","settled":"files","delay":0.38,"earliest":0.95,"latest":1.4}
+        ]
+        """)
+        let picker = try Timeline(entries: glass, deadline: 2)
+        _ = try picker.release(now: 0) { _ in true }
+        picker.didStart(glass[0], at: 0)
+        let beforeOpening = try picker.release(now: 0.85) { _ in fatalError("Probed before opening") }
+        precondition(beforeOpening.isEmpty)
+        picker.didComplete("button", at: 0.86)
+        // Even after the callback, a transient spring crossing is not enough.
+        for t in [0.87, 0.89, 0.91, 0.93] {
+            let pending = try picker.release(now: t) { $0 == "files" && t != 0.89 }
+            precondition(pending.isEmpty)
+        }
+        let ready = try picker.release(now: 0.95) { $0 == "files" }
+        precondition(ready.count == 1 && abs(ready[0].time - 1.33) < 0.0001)
+        let interrupted = try Timeline(entries: glass, deadline: 2)
+        _ = try interrupted.release(now: 0) { _ in true }
+        interrupted.didStart(glass[0], at: 0)
+        do {
+            _ = try interrupted.release(now: 1.5) { _ in true }
+            fatalError("Missing sheet callback did not fail the pass")
+        } catch Timeline.Failure.missedDeadline("tab") {}
+
         let messages = try entries("""
         [
           {"id":"send","at":0.0,"sends":true},

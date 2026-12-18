@@ -2444,6 +2444,23 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // A native controller may start its transition asynchronously after
     // touch-up. Commands like confirmSentMessages must not reset that tap.
+    // Bind once at presentation. The current tap can change while the sheet
+    // animates, and a late warm-up callback must never release a capture cue.
+    func attachmentOpening() -> (preloadFiles: Bool, report: (String) -> Void)? {
+        guard let cue = self.tapBeat?.cue, cue.native?.contains("glassIn") == true,
+              let timeline = self.timeline else { return nil }
+        return (cue.preloadTab == "file", { [weak self, weak timeline] event in
+            guard let self, let timeline, self.timeline === timeline,
+                  !self.didFinishPass, !self.isAborted else { return }
+            // A completion can arrive between display ticks or after a stall.
+            let at = max(self.now, CACurrentMediaTime() - self.passStart)
+            self.log("sheet " + self.jsonLine(["cue": cue.id, "event": event, "at": self.round3(at)]))
+            if event == "opened" {
+                timeline.didComplete(cue.id, at: at)
+            }
+        })
+    }
+
     func attachmentMotion(entering: Bool) -> (duration: Double, progress: [Double])? {
         guard let track = self.tapBeat?.motion?.sheet else { return nil }
         self.logMotion(entering ? "sheetIn" : "sheetOut", duration: track.duration)

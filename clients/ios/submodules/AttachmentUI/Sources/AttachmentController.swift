@@ -454,6 +454,7 @@ public class AttachmentController: ViewController, MinimizableController {
     private let roundsTopCornersInRegularLayout: Bool
     private let customEmojiAvailable: Bool
     // Supplied only by an offline demo. Keep the scenario model in TelegramUI.
+    public var demoGlassOpening: (preloadFiles: Bool, report: (String) -> Void)?
     public var demoSheetMotion: ((Bool) -> (duration: Double, progress: [Double])?)?
     public var demoTabMotion: (() -> (duration: Double, offsets: [Double])?)?
     public var animateAppearance: Bool = false
@@ -1111,6 +1112,22 @@ public class AttachmentController: ViewController, MinimizableController {
             return shouldSwitch
         }
 
+        // The chat caches this same controller for the real tab tap. Lay out
+        // the list offscreen during the gallery hold, without switching tabs.
+        private func preloadDemoFiles() {
+            guard !self.isDismissing, self.currentType == .gallery,
+                  let controller = self.controller, let demo = controller.demoGlassOpening, demo.preloadFiles,
+                  let layout = self.currentControllers.last?.currentlyAppliedLayout else { return }
+            let _ = controller.requestController(.file, { [weak self] files, _ in
+                guard let self, !self.isDismissing, self.currentType == .gallery, let files else { return }
+                files._hasGlassStyle = true
+                files._presentedInModal = true
+                files.loadViewIfNeeded()
+                files.containerLayoutUpdated(layout, transition: .immediate)
+                demo.report("preloaded")
+            })
+        }
+
         private func animateSwitchTransition(_ controller: AttachmentContainable, previousController: AttachmentContainable?) {
             guard let snapshotView = self.container.container.view.snapshotView(afterScreenUpdates: false) else {
                 return
@@ -1279,7 +1296,7 @@ public class AttachmentController: ViewController, MinimizableController {
             }
         }
 
-        // Attachment sheets in these two demo clips open from the bottom edge.
+        // Legacy attachment sheets open from the bottom edge.
         // Keep live content, bar and backdrop. The measured curves use points
         // over 60 Hz ticks and are scaled to the current, cropped sheet height.
         private func animateDemoSheet(entering: Bool, completion: @escaping () -> Void) -> Bool {
@@ -1376,7 +1393,7 @@ public class AttachmentController: ViewController, MinimizableController {
             } else {
                 ContainedViewLayoutTransition.animated(duration: 0.3, curve: .linear).updateAlpha(node: self.dim, alpha: 1.0)
 
-                if self.animateDemoSheet(entering: true, completion: { [weak self] in
+                if controller.demoGlassOpening == nil && self.animateDemoSheet(entering: true, completion: { [weak self] in
                     self?.isAnimating = false
                 }) {
                     return
@@ -1430,17 +1447,27 @@ public class AttachmentController: ViewController, MinimizableController {
 
                         let appearanceTransition = GlassAppearanceTransition(containerView: containerView, localGlassView: localGlassView, buttonIcon: buttonIcon, sourceGlassView: sourceGlassView, targetFrame: targetFrame, initialContainerBounds: initialContainerBounds, initialContainerFrame: initialContainerFrame, startTime: CACurrentMediaTime())
                         self.glassAppearanceTransition = appearanceTransition
+                        let demo = controller.demoGlassOpening
+                        demo?.report("opening")
 
                         containerView.update(bounds: CGRect(origin: .zero, size: targetFrame.size), cornerRadii: self.container.sheetCornerRadii, boundsTransition: scaleTransition, cornersTransition: cornersTransition)
                         scaleTransition.animateBounds(layer: containerView.layer, from: CGRect(origin: .zero, size: CGSize(width: targetFrame.width, height: targetFrame.width)))
                         scaleTransition.animateTransformScale(view: containerView, from: sourceButtonScale)
-                        positionTransition.animatePosition(layer: containerView.layer, from: sourceButtonFrame.center, to: containerView.center, completion: { _ in
+                        positionTransition.animatePosition(layer: containerView.layer, from: sourceButtonFrame.center, to: containerView.center, completion: { finished in
                             guard self.glassAppearanceTransition === appearanceTransition else {
                                 // A dismiss took the morph over (see animateOut).
                                 return
                             }
                             self.glassAppearanceTransition = nil
                             self.restoreAfterGlassAppearance(appearanceTransition)
+                            if finished, let demo {
+                                demo.report("opened")
+                                if demo.preloadFiles {
+                                    DispatchQueue.main.async {
+                                        self.preloadDemoFiles()
+                                    }
+                                }
+                            }
                         })
                         sourceGlassView.isHidden = true
                     }
