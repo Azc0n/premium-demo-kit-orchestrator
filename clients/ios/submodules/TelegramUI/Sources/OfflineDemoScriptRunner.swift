@@ -4888,6 +4888,51 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: more_upload
 
+    /// The file flight finishes while the history is still easing into place.
+    /// Keep the same live bubble until its chat cell takes over at the same origin.
+    func settleDemoFile(_ flight: UIView, into cell: UIView, completion: @escaping () -> Void) {
+        guard self.timeline != nil, self.script.feature == "more_upload", self.displayLink != nil,
+              let parent = flight.superview, let window = parent.window, cell.window === window else {
+            completion()
+            return
+        }
+        let start = self.now
+        let easeDuration = 0.2
+        let deadline = start + 0.5
+        let tolerance = 0.5 / window.traitCollection.displayScale
+        let origin = flight.frame.origin
+        var finished = false
+        self.animations.append((end: deadline, update: { [weak self, weak flight, weak cell, weak parent] now in
+            guard !finished else { return }
+            guard let flight, let cell, let parent, flight.superview === parent, parent.window != nil, cell.window === parent.window else {
+                finished = true
+                completion()
+                return
+            }
+            // Follow the cell's model position as the caption clears.
+            let target = cell.convert(flight.bounds.origin, to: parent)
+            let t = CGFloat(min(1.0, max(0.0, (now - start) / easeDuration)))
+            let weight = t * t * (3.0 - 2.0 * t)
+            flight.frame.origin = CGPoint(x: origin.x + (target.x - origin.x) * weight,
+                                          y: origin.y + (target.y - origin.y) * weight)
+
+            // CoreList can still be scrolling even after the model reaches its
+            // destination. Hand off only when the rendered origins also match.
+            guard t >= 1.0 else { return }
+            var aligned = false
+            if let source = flight.layer.presentation(), let destination = cell.layer.presentation() {
+                let a = source.convert(source.bounds.origin, to: nil)
+                let b = destination.convert(source.bounds.origin, to: nil)
+                aligned = hypot(a.x - b.x, a.y - b.y) <= tolerance
+            }
+            if aligned || now >= deadline {
+                finished = true
+                self?.log("file landing: \(aligned ? "aligned" : "timeout") at \(now)")
+                completion()
+            }
+        }))
+    }
+
     fileprivate func demoRecordStartTops() {
         self.demoStartTops = [:]
         self.demoScrollAccum = 0.0

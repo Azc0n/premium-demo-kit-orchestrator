@@ -49,3 +49,11 @@ xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoTimeline.swift
     "$P/tests/TimelineTests.swift" -o .local/timeline-tests
 .local/timeline-tests
 ```
+
+Check the file landing in a continuous export with its adjacent timing JSON.
+
+```sh
+python pipeline/localize14/ios/tests/check_upload_landing.py outputs/Timeline/more_upload.mp4
+```
+
+This tracks the green document icon from 300 ms after the send tap until the draft starts returning. A vertical step over two pixels fails the check. The initial flight, horizontal easing and deliberate return scroll are outside this metric.

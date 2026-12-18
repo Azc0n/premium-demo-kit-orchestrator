@@ -1250,11 +1250,17 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                             self.contextSourceNode.updateAbsoluteRect?(self.containerNode.frame, mainWindowScreenBounds.size)
 
                             self.containerNode.layer.animatePosition(from: CGPoint(x: 0.0, y: sourceAbsoluteRect.midY - targetAbsoluteRect.midY), to: CGPoint(), duration: horizontalDuration, delay: delay, timingFunction: self.parameters.horizontalCurve.timingFunction, mediaTimingFunction: self.parameters.horizontalCurve.mediaTimingFunction, additive: true, force: true)
-                            self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: { [weak self] _ in
-                                guard let strongSelf = self else {
+                            self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: { [weak self] finished in
+                                guard let self else {
                                     return
                                 }
-                                strongSelf.endAnimation()
+                                if finished, fromFileRow, let runner = OfflineDemoScriptRunner.shared {
+                                    runner.settleDemoFile(self.containerNode.view, into: self.contextSourceNode.view) { [weak self] in
+                                        self?.endAnimation()
+                                    }
+                                } else {
+                                    self.endAnimation()
+                                }
                             })
 
                             if fromFileRow {
