@@ -10,7 +10,7 @@ import tempfile
 import av
 import numpy as np
 
-from native import I, P, R, read, record, write
+from native import I, P, R, capture, read, write
 import finish_clip as clip
 from capture_art import artwork, RENDERERS
 from capture_clock import select_frames, slots, sync_phase
@@ -29,7 +29,8 @@ def capture_plan(root):
     # Archives from before per-take metadata have only the prepared script.
     # Require the old client log and never treat a failed new take as legacy.
     script = read(root.parents[2] / 'prep' / root.parent.name / root.name / 'ios' / 'script.json')
-    if any('when' in beat['cue'] or beat['cue'].get('sends') for beat in script['beats']):
+    if any('when' in beat['cue'] or beat['cue'].get('sends') or 'stickerFlight' in beat.get('params', {})
+           for beat in script['beats']):
         raise ValueError('Incomplete capture. Record the scene again.')
     return dict(scene=script['feature'], frames=round(script['duration'] * FPS), region=script['region'],
                 warmup=script.get('warmup', False), checks={}, beats=script['beats'], legacy=True)
@@ -94,6 +95,9 @@ def events(root):
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     report['artwork'] = artwork(actions, beats)
+    if 'stickerFlight' in plan['checks']:
+        from sticker_flight import verify
+        report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
     if 'loopRegions' in plan['checks']:
         report['loop_regions'] = plan['checks']['loopRegions']
     return report
@@ -250,7 +254,7 @@ if __name__ == '__main__':
         motion = read(args.motion) if args.motion else None
         if args.motion and not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
-        record(args.lang, args.scene, args.device, timeline=base, motion=motion,
-               motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264')
+        capture(args.lang, args.scene, args.device, timeline=base, motion=motion,
+                motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264')
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     render(root, dest, rings=not args.no_rings, loop_preview=args.loop_preview)

@@ -27,7 +27,7 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(plan['frames'], round(script['duration'] * 60))
                 self.assertEqual(plan['scene'], key)
                 self.assertEqual(plan['region'], before['region'])
-                if key == 'more_upload':
+                if key in ('more_upload', 'no_ads'):
                     continue
                 self.assertEqual(len(before['beats']), len(script['beats']))
                 for old, new in zip(before['beats'], script['beats']):
@@ -42,16 +42,17 @@ class ScenarioTests(unittest.TestCase):
                 before = copy.deepcopy(script)
                 plan = apply_timeline(script, take['profile'], motion_profile='expressive')
                 self.assertGreater(plan['frames'], round(before['duration'] * 60))
+                by_id = {b['cue']['id']: b for b in script['beats']}
                 for i, original in enumerate(before['beats']):
                     if original['action'] not in ('drag', 'scroll') or original['t'] < 0:
                         continue
-                    moved = script['beats'][i]
+                    moved = by_id[f'step_{i}']
                     length = original.get('duration', original.get('params', {}).get('duration'))
                     self.assertAlmostEqual(moved['motion']['move']['duration'], 1.25 * length)
                     end = original['t'] + length + (.05 if original['action'] == 'drag' else 0)
                     for j, following in enumerate(before['beats'][i+1:], i+1):
                         if following['t'] >= end - .00001:
-                            next_cue = script['beats'][j]['cue']
+                            next_cue = by_id[f'step_{j}']['cue']
                             at = next_cue.get('at', next_cue.get('earliest'))
                             self.assertAlmostEqual(at - moved['cue']['at'] - length * .25,
                                                    following['t'] - original['t'], places=5)

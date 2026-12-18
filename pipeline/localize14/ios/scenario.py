@@ -214,6 +214,14 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     beats = script['beats']
     if len(cues) != len(beats):
         raise ValueError('Timeline and localized catalog have different lengths')
+    flight = data.get('stickerFlight')
+    if flight:
+        # The old blink cue identifies the sticker. Keep it visible throughout.
+        hidden = [i for i, beat in enumerate(beats) if beat.get('name') == 'blinkMessage']
+        if len(hidden) != 1:
+            raise ValueError('Expected one sticker for the card flight')
+        message = beats[hidden[0]]['params']['message']
+        cues[hidden[0]] = {'match': 'blinkMessage', 'omit': True}
     active = []
     for cue, beat in zip(cues, beats):
         action = beat.get('name', beat['action'])
@@ -254,6 +262,9 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
                 raise ValueError('Invalid timeline frame count')
             count = script['frames'] = boundary
             duration = script['duration'] = count / FPS
+    if flight:
+        from sticker_flight import bind
+        checks['stickerFlight'] = bind(flight, initial_history(script, profile), beats, message, FPS)
     for warmup in (False, True) if script.get('warmup') else (False,):
         validate_dependencies(pass_beats(beats, warmup), duration + script.get('tail', 0))
     validate_attachments(script, profile, by_id, checks)

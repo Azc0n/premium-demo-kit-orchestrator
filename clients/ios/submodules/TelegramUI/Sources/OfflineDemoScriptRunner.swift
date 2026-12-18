@@ -291,6 +291,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 runner.log("command openNoAdsDemo: no chat")
                 return
             }
+            if let flight = params["stickerFlight"] {
+                runner.flyAdToSticker(flight, params: params)
+                return
+            }
             // card false: the ad leaves the list without its flying copy
             TelegramOfflineDemo.liftsRemovedAd = params["card"]?.boolValue ?? true
             interaction.openNoAdsDemo()
@@ -5179,6 +5183,102 @@ final class OfflineDemoScriptRunner: NSObject {
                 self?.log("command pop: message \(Int(n)) re-pinned \(done ? "" : "NOT ")at \(y)")
             }
         }
+    }
+
+    private var preparedAd: (id: Data, card: UIImageView)?
+
+    // Keep the sticker on its own clock. Only the localized card leaves the list.
+    private func flyAdToSticker(_ flight: OfflineDemoScript.JSONValue, params: [String: OfflineDemoScript.JSONValue]) {
+        guard let chat = self.targets.currentChat, let interaction = chat.controllerInteraction,
+              let index = params["message"]?.doubleValue, let sticker = self.demoHistoryMessage(Int(index))?.node as? ChatMessageAnimatedStickerItemNode,
+              let window = sticker.view.window, case let .array(samples) = flight,
+              let release = params["releaseFrame"]?.doubleValue, release >= 1, release < Double(samples.count) else {
+            self.fail("sticker flight: missing sticker or clock")
+            return
+        }
+        var ad: ChatMessageItemView?
+        chat.chatDisplayNode.historyNode.forEachVisibleMessageItemNode { node in
+            if node.item?.message.adAttribute != nil {
+                ad = node
+            }
+        }
+        guard let ad, let id = ad.item?.message.adAttribute?.opaqueId else {
+            self.fail("sticker flight: no sponsored card")
+            return
+        }
+        let frame = ad.view.convert(ad.contentFrame(), to: window)
+        // Avoid drawing the bubble on the tap tick. Only reuse the same
+        // localized message at the same size, and take its live position.
+        let card: UIImageView
+        if !self.isWarmUp, let prepared = self.preparedAd, prepared.id == id, prepared.card.bounds.size == frame.size {
+            card = prepared.card
+            card.frame = frame
+        } else if let snapshot = chat.demoSponsoredCard(ad) {
+            card = snapshot
+            card.layer.minificationFilter = .trilinear
+        } else {
+            self.fail("sticker flight: cannot lift sponsored card")
+            return
+        }
+        if self.isWarmUp {
+            self.preparedAd = (id, card)
+            self.log("sticker flight: prepared")
+            return
+        }
+        self.preparedAd = nil
+        var poses: [[CGFloat]] = []
+        for sample in samples {
+            guard case let .array(values) = sample, values.count == 7 else {
+                self.fail("sticker flight: invalid sample")
+                return
+            }
+            let pose = values.compactMap { $0.doubleValue.map { CGFloat($0) } }
+            guard pose.count == 7, pose.allSatisfy({ $0.isFinite }) else {
+                self.fail("sticker flight: invalid transform")
+                return
+            }
+            poses.append(pose)
+        }
+        let initial = card.frame
+        let anchor = sticker.view.convert(sticker.contentFrame(), to: window)
+        let start = self.now
+        let end = start + Double(poses.count) / 60.0
+        window.addSubview(card)
+        ad.view.isHidden = true
+        self.log("sticker flight: lifted \(initial) to \(anchor)")
+        var released = false
+        self.animations.append((end: end, update: { [weak self, weak sticker, weak window] now in
+            // A rounded frame can reach the end just before the floating-point
+            // deadline. The runner may call us once more on the next tick.
+            guard card.superview != nil else { return }
+            let frame = max(0, Int(((now - start) * 60.0).rounded()))
+            if !released && frame >= Int(release) {
+                released = true
+                TelegramOfflineDemo.liftsRemovedAd = false
+                interaction.openNoAdsDemo()
+                self?.log("sticker flight: released \(frame)")
+            }
+            guard frame < poses.count, now < end else {
+                card.removeFromSuperview()
+                self?.log("sticker flight: finished \(frame)")
+                return
+            }
+            guard let window, let sticker, sticker.view.window === window else {
+                card.removeFromSuperview()
+                self?.fail("sticker flight: sticker left the list")
+                return
+            }
+            // Two independent weights: lift off the original bubble and follow
+            // the list to its new layout. Positions and sizes are sticker units.
+            let p = poses[frame]
+            let target = sticker.view.convert(sticker.contentFrame(), to: window)
+            let x = anchor.minX + p[2] * anchor.width
+            let y = anchor.minY + p[3] * anchor.height + p[1] * (target.minY - anchor.minY)
+            let sx = 1.0 + p[0] * (p[4] * anchor.width / initial.width - 1.0)
+            let sy = 1.0 + p[0] * (p[5] * anchor.height / initial.height - 1.0)
+            card.center = CGPoint(x: initial.midX + p[0] * (x - initial.midX), y: initial.midY + p[0] * (y - initial.midY))
+            card.transform = CGAffineTransform(rotationAngle: p[6] * .pi / 180.0).scaledBy(x: sx, y: sy)
+        }))
     }
 
     // MARK: more_upload

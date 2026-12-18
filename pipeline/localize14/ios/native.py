@@ -365,16 +365,16 @@ def prepare(lang,key,destination=None):
     print('Localized display names',lang,key,renamed,flush=True)
     write(dst/'profile.json',profile);write(dst/'script.json',script)
     return dst,strings,options
-def capture(lang,key,n):
-    out=record(lang,key,n)
+def capture(lang,key,n,**options):
+    out=record(lang,key,n,**options)
     if key=='no_ads':
         # Captions wrap to a different number of lines. Film once more with
         # the measured travel, so the native loop closes without a montage.
         from channel_scroll import calibrate
         for attempt in range(3):
             if calibrate(I,lang,(out/'autopilot.log').read_text()):break
-            out=record(lang,key,n)
-        else:raise ValueError('Channel scroll did not return to the first post')
+            if attempt == 2:raise ValueError('Channel scroll did not return to the first post')
+            out=record(lang,key,n,**options)
     return out
 def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264'):
     if capture_codec not in ('h264', 'hevc'):

@@ -50,7 +50,17 @@ python "$P/continuous.py" --scene more_upload --lang en --workspace "$W" --reuse
 
 `--loop-preview` creates a separate `.loop.mp4` with three copies of the original encoded stream. It keeps both sides of each boundary. Scenes with `checks.loop`, `checks.loopRegions` or a requested preview get a visual check of the actual MP4. Define regions as `[x, y, width, height]` in output pixels. The report compares changed area and tracked motion at the boundary with nearby steps. `loop_visual.inspect` lists regions worth watching. These are review hints and can miss subtle changes. The export never blends or replaces the last frame.
 
-`--no-rings` keeps the same capture and artwork. A continuous drag can supply samples from the client's motion curve, including its initial and final holds. Old captures fall back to their named easing. `contacts` reports contact frames and positions after cropping. The timeline controls all interface animation. The [artwork renderer](capture_art.py) handles the separate duck bite when the client explicitly hides the sticker during ad dismissal. It aligns the original artwork to that action and to the actual hidden frames, using a temporary 780 × 1170 RGB buffer for registration. It reads no other take and draws no extra rings. Other legacy art passes and the batch renderer remain separate.
+`--no-rings` keeps the same capture and artwork. A continuous drag can supply samples from the client's motion curve, including its initial and final holds. Old captures fall back to their named easing. `contacts` reports contact frames and positions after cropping.
+
+### A sticker catching a localized card
+
+The [No Ads timeline](timelines/no_ads.json) keeps the duck visible in Telegram throughout the shot. [Its sticker](../../clips/no_ads/assets/ducks/duck-premium.tgs) isolates the character from the supplied `_058_PREMIUM_MSG` animation. It keeps the original character shapes, keyframes and layer hierarchy inside a new framing transform. The phone, its shadow, the static messages and the flying `sponsored 4` illustration are omitted. The separate sparkles are white and sit behind the duck.
+
+The [compiler](sticker_flight.py) sets the sticker phase after gesture retiming. At the close tap the client lifts an image of the localized card from its own view. The list starts closing at `releaseFrame`. Both the sticker and card advance on the same display clock. Each pose contains the frame since the tap, lift weight, list travel weight, center x and y, width, height and clockwise rotation in degrees. Center and dimensions use the sticker's content rectangle as the unit. The last pose removes the card. Tune these keys once for all languages.
+
+New captures record `sticker_flight` and leave `artwork` null. Export checks the warm-up, phase, release and finish in the client log. The [legacy artwork renderer](capture_art.py) still serves earlier takes whose scripts explicitly hid the sticker. Record a fresh take with the rebuilt client to see the new animation. Batch rendering and Android remain separate.
+
+If translation changes the height of a post, the existing channel calibration adjusts both scrolls and records the entire take again with the same settings. The close button and final post must both reach their reference rows within three attempts. Re-exporting with `--reuse` never triggers a recording.
 
 ### Reading the clock report
 

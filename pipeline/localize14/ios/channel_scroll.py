@@ -41,6 +41,17 @@ def calibrate(root, lang, log):
     second = float(home[-1]) - HOME - first
     if max(abs(first), abs(first + second)) < .6:
         return True
+    # A missed display tick during a gesture can shorten the list travel.
+    # Retry that take unchanged instead of persisting the error for this language.
+    stalls = [float(t) for t in re.findall(r'^stall: [\d.]+ ms before ([\d.]+)', log, re.M)]
+    for row in re.findall(r'^beat (.+)$', log, re.M):
+        event = json.loads(row)
+        if event.get('action') == 'scroll':
+            start = event['actual']
+            end = start + event.get('motionDuration', event.get('duration', 0))
+            if any(start <= t <= end + 1 / 60 for t in stalls):
+                print('Channel scroll stalled, keeping the previous travel', lang, flush=True)
+                return False
     path = root/'channel-travel.json'
     saved = json.loads(path.read_text()) if path.is_file() else {}
     old = saved.get(lang, [0., 0.])
