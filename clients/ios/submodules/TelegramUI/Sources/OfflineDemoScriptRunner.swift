@@ -937,6 +937,7 @@ final class OfflineDemoScriptRunner: NSObject {
     private var syncFrameState: Int = 0
     /// The clock's origin: the clip's first frame (`go` + `lead`), in `CACurrentMediaTime()`.
     private var passStart: CFTimeInterval = 0.0
+    private var timeline: OfflineDemoTimeline?
     private var pendingBeats: [(time: Double, index: Int, beat: OfflineDemoScript.Beat)] = []
     /// `type` beats whose placeholder fade has started (per pass).
     private var hintFadedBeats = Set<Int>()
@@ -2078,6 +2079,35 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: - Passes
 
+    private func timelineTargetSettled(_ name: String) -> Bool {
+        guard let target = try? self.targets.resolve(name), let window = target.window,
+              window.bounds.contains(target.center),
+              let layer = target.view.layer.presentation(), let root = window.layer.presentation() else {
+            return false
+        }
+        let local = target.view.layer.convert(target.center, from: window.layer)
+        let visible = layer.convert(local, to: root)
+        return layer.opacity > 0.95 && hypot(visible.x - target.center.x, visible.y - target.center.y) < 0.75
+    }
+
+    private func scheduleReadyBeats(at now: Double) {
+        guard let timeline = self.timeline else { return }
+        do {
+            let ready = try timeline.release(now: now, isSettled: self.timelineTargetSettled)
+            guard !ready.isEmpty else { return }
+            for item in ready {
+                let beat = self.script.beats[item.index]
+                self.pendingBeats.append((item.time, item.index, beat))
+                if let cue = beat.cue, cue.settled != nil {
+                    self.log("settled " + self.jsonLine(["id": cue.id, "at": self.round3(now)]))
+                }
+            }
+            self.pendingBeats.sort { a, b in a.time == b.time ? a.index < b.index : a.time < b.time }
+        } catch {
+            self.fail("timeline: \(error)")
+        }
+    }
+
     private func runPass(warmUp: Bool, completion: @escaping () -> Void) {
         self.isWarmUp = warmUp
         self.isAborted = false
@@ -2087,7 +2117,28 @@ final class OfflineDemoScriptRunner: NSObject {
         self.animations = []
         self.resolvedPoints = [:]
         self.passCompletion = completion
-        self.pendingBeats = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }.map { (time: $0.element.t, index: $0.offset, beat: $0.element) }.sorted(by: { $0.time < $1.time })
+        let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
+        self.timeline = nil
+        self.pendingBeats = []
+        let entries = active.compactMap { index, beat in
+            beat.cue.map { OfflineDemoTimeline.Entry(index: index, cue: $0, duration: beat.timelineDuration) }
+        }
+        guard active.allSatisfy({ ($0.element.cue == nil) != ($0.element.t == nil) }),
+              entries.isEmpty || entries.count == active.count else {
+            self.fail("expected either a list of timed beats or a list of timeline cues")
+            return
+        }
+        if entries.isEmpty {
+            self.pendingBeats = active.map { (time: $0.element.t ?? 0, index: $0.offset, beat: $0.element) }.sorted(by: { $0.time < $1.time })
+        } else {
+            do {
+                self.timeline = try OfflineDemoTimeline(entries: entries, deadline: self.script.duration + self.script.tail)
+                self.log("timeline: \(entries.count) cues")
+            } catch {
+                self.fail("timeline: \(error)")
+                return
+            }
+        }
         self.hintFadedBeats.removeAll()
         self.syncFrameState = 0
         if !warmUp {
@@ -2098,7 +2149,7 @@ final class OfflineDemoScriptRunner: NSObject {
         self.passEnd = max(self.script.duration + self.script.tail, (self.pendingBeats.last?.time ?? 0.0) + 0.5)
         if warmUp {
             self.log("warm-up: the \(self.script.beats.count) beats play once unrecorded")
-            self.startClock(lead: 0.5)
+            self.startClock(lead: self.timeline == nil ? 0.5 : self.script.lead)
         } else {
             self.logGeometry("start")
             self.log("positioned " + self.jsonLine(["wall": Date().timeIntervalSince1970, "lead": self.script.lead, "duration": self.script.duration, "tail": self.script.tail, "uptime": ProcessInfo.processInfo.systemUptime, "missingSelectors": OfflineDemoSyntheticTouch.missingSelectors]))
@@ -2145,6 +2196,7 @@ final class OfflineDemoScriptRunner: NSObject {
         // of 1/60) fires on the tick exactly t × 60 frames later, instead of 0–16 ms after it (the phase between
         // `go` and the next vsync is random; it showed as a +10 ms offset on every beat of a take).
         self.passStart = CACurrentMediaTime() + lead
+        self.tickClipTime = -lead
         self.pendingLead = lead
         let displayLink = CADisplayLink(target: self, selector: #selector(self.tick))
         if #available(iOS 15.0, *) {
@@ -2156,7 +2208,7 @@ final class OfflineDemoScriptRunner: NSObject {
 
     /// Clip seconds now.
     var now: Double {
-        return CACurrentMediaTime() - self.passStart
+        return self.timeline == nil ? CACurrentMediaTime() - self.passStart : self.tickClipTime
     }
 
     @objc private func tick() {
@@ -2164,13 +2216,14 @@ final class OfflineDemoScriptRunner: NSObject {
             self.tickLateness = max(0.0, CACurrentMediaTime() - displayLink.timestamp)
             // a main-thread stall shows as a long gap between ticks: logged in clip seconds (a dropped frame's cause)
             if self.lastTickTimestamp > 0.0, displayLink.timestamp - self.lastTickTimestamp > 0.025, self.pendingLead == nil {
-                self.log("stall: \(self.round3((displayLink.timestamp - self.lastTickTimestamp) * 1000.0)) ms before \(self.round3(self.now))\(self.isWarmUp ? " (warm-up)" : "")")
+                self.log("stall: \(self.round3((displayLink.timestamp - self.lastTickTimestamp) * 1000.0)) ms before \(self.round3(displayLink.timestamp - self.passStart))\(self.isWarmUp ? " (warm-up)" : "")")
             }
             self.lastTickTimestamp = displayLink.timestamp
         }
         if let lead = self.pendingLead {
             self.pendingLead = nil
-            self.passStart = CACurrentMediaTime() + lead
+            let origin = self.timeline == nil ? CACurrentMediaTime() : (self.displayLink?.timestamp ?? CACurrentMediaTime())
+            self.passStart = origin + lead
         }
         self.tickClipTime = (self.displayLink?.timestamp).map { $0 - self.passStart } ?? self.now
         let now = self.now
@@ -2188,9 +2241,18 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         // A beat at an exact frame time fires on that frame's tick (the clock is tick-aligned; the epsilon covers the
         // callback's sub-millisecond jitter).
+        self.scheduleReadyBeats(at: now)
         while !self.isAborted, let first = self.pendingBeats.first, first.time <= now + 0.002 {
             self.pendingBeats.removeFirst()
+            if let cue = first.beat.cue, now > (cue.latest ?? self.passEnd) + 0.020 {
+                self.fail("timeline: missed deadline for \(cue.id)")
+                break
+            }
             self.perform(first.beat, index: first.index, scheduled: first.time)
+            if let cue = first.beat.cue, !self.isAborted {
+                self.timeline?.didStart(.init(index: first.index, cue: cue, duration: first.beat.timelineDuration), at: now)
+                self.scheduleReadyBeats(at: now)
+            }
         }
         // The next beat's targets are resolved a frame early (their live centre barely moves in a frame).
         if !self.isAborted, let next = self.pendingBeats.first, next.time - now <= 1.0 / 60.0 + 0.004 {
@@ -2401,6 +2463,7 @@ final class OfflineDemoScriptRunner: NSObject {
         for (key, value) in fields {
             line[key] = value
         }
+        if let cue = beat.cue { line["cue"] = cue.id }
         if let note = beat.note {
             line["note"] = note
         }
@@ -2479,8 +2542,9 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let touch = OfflineDemoSyntheticTouch(at: resolved.center, in: resolved.window)
         let actual = self.now
+        let handlingStart = CACurrentMediaTime()
         touch.begin()
-        let handled = self.now - actual
+        let handled = CACurrentMediaTime() - handlingStart
         self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, hold: hold))
         var fields: [String: Any] = ["x": self.round1(resolved.center.x), "y": self.round1(resolved.center.y), "kind": resolved.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none", "handledMs": (handled * 10000.0).rounded() / 10.0]
         if kind == "press" {

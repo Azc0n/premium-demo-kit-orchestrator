@@ -184,7 +184,17 @@ struct OfflineDemoScript: Decodable {
     }
 
     struct Beat: Decodable {
-        var t: Double
+        var t: Double?
+        var cue: OfflineDemoTimeline.Cue?
+
+        var timelineDuration: Double {
+            if self.action == "tap" { return self.hold ?? 0.033 }
+            if self.action == "effect", let params = self.params {
+                return ["in", "hold", "out"].reduce(0.0) { $0 + (params[$1]?.doubleValue ?? 0.0) }
+            }
+            return self.duration ?? 0.0
+        }
+
         var action: String
         var target: Point?
         var x: Double?

@@ -1,0 +1,18 @@
+[
+  {"id":"download", "match":"startDownload", "at":-5.0},
+  {"id":"stickers", "match":"playSticker", "after":"download", "delay":0.1},
+  {"id":"draft", "match":"type", "at":-1.0},
+  {"id":"start", "match":"logGeometry", "at":0.0},
+  {"id":"badge", "match":"pillZoom", "at":0.1},
+  {"id":"attach", "match":"tap", "after":"badge", "delay":0.766667},
+  {"id":"files", "match":"tap", "after":"attach", "settled":"files", "delay":0.38, "earliest":2.95},
+  {"id":"size", "match":"sizePulse", "after":"files", "settled":"send", "delay":0.18, "earliest":3.58},
+  {"id":"send", "match":"tap", "after":"size", "delay":0.033333, "latest":4.75},
+  {"id":"confirm", "match":"confirmSentMessages", "after":"send", "delay":0.05},
+  {"id":"rewind", "match":"restartDownload", "after":"confirm", "delay":1.0, "earliest":5.9, "latest":5.92},
+  {"id":"restore", "match":"type", "after":"rewind", "delay":0.05},
+  {"id":"return", "match":"scroll", "overlap":"restore", "delay":0.016667, "latest":6.0},
+  {"id":"cleanup", "match":"deleteSent", "after":"return", "latest":6.5},
+  {"id":"finish", "match":"logGeometry", "after":"cleanup", "delay":0.066667},
+  {"id":"stop", "match":"end", "at":7.0}
+]

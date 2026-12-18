@@ -376,7 +376,7 @@ def capture(lang,key,n):
             out=record(lang,key,n)
         else:raise ValueError('Channel scroll did not return to the first post')
     return out
-def record(lang,key,n):
+def record(lang,key,n,*,timeline=None):
     from load import pace
     if key=="ai_compose" and (I/"hold-ai").exists():raise RuntimeError("AI retake deferred pending shorter copy")
     # Permit a clean checkout to borrow one idle simulator after the
@@ -436,9 +436,15 @@ def record(lang,key,n):
         script['duration']=round(script['duration']+extension,6)
         script['frames']=round(script['duration']*60)
         write(dst/'script.json',script)
+    elif timeline is not None:
+        dst,strings,options=prepare(lang,key,timeline/'prep')
+        script=read(dst/'script.json')
+        from continuous import apply_timeline
+        apply_timeline(script,read(dst/'profile.json'))
+        write(dst/'script.json',script)
     else:
         dst,strings,options=prepare(lang,key)
-    out=I/'raw'/lang/key;out.mkdir(exist_ok=True,parents=True)
+    out=(timeline or I)/'raw'/lang/key;out.mkdir(exist_ok=True,parents=True)
     device=(I/'dev'/str(n)).read_text().strip()
     if lang=='en' and (I/'timer/TimerProbe.app').exists() and not (I/'timer/en/ok.json').is_file():
         import fcntl
