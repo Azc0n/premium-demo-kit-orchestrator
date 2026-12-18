@@ -233,9 +233,18 @@ final class OfflineDemoScriptRunner: NSObject {
         "startDownload": { runner, params in
             runner.demoStartDownload(message: Int(params["message"]?.doubleValue ?? -1))
         },
-        // more_upload's rewind: message n's download clock (and its inline video) back to params.at seconds.
+        // A covered player can seek to the phase of a previous cue, even if the sheet opened late.
         "restartDownload": { runner, params in
-            runner.demoRestartDownload(message: Int(params["message"]?.doubleValue ?? -1), at: params["at"]?.doubleValue ?? 0.0, videoAt: params["videoAt"]?.doubleValue)
+            let n = Int(params["message"]?.doubleValue ?? -1)
+            if let source = params["loopFrom"]?.stringValue {
+                guard let phase = runner.timeline?.loopPhase(from: source, at: runner.now, duration: runner.script.duration) else {
+                    runner.fail("restartDownload: no loop phase for " + source)
+                    return
+                }
+                runner.demoRestartDownload(message: n, at: phase, videoAt: phase)
+            } else {
+                runner.demoRestartDownload(message: n, at: params["at"]?.doubleValue ?? 0.0, videoAt: params["videoAt"]?.doubleValue)
+            }
         },
         // more_upload's rewind: the session's sent messages deleted locally, message params.toMessage re-pinned at
         // params.topOffset (the list keeps its place).
@@ -402,6 +411,9 @@ final class OfflineDemoScriptRunner: NSObject {
             runner.armTagFilterCrossfade(params)
         },
         "logGeometry": { runner, params in
+            if params["rememberPosition"]?.boolValue == true {
+                runner.demoRecordStartTops()
+            }
             if params["label"]?.stringValue == "t0" {
                 // gifts: popToStart returns here
                 OfflineDemoScriptRunner.startController = runner.navigationController?.topViewController as? ViewController
@@ -2383,7 +2395,7 @@ final class OfflineDemoScriptRunner: NSObject {
         if self.timeline != nil {
             TelegramOfflineDemo.captureEnqueue = nil
             TelegramOfflineDemo.captureShortcut = nil
-            if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty) {
+            if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty || self.messagePass.caption != nil) {
                 self.log("error: incomplete timeline or native message callback")
                 self.isAborted = true
             }
@@ -2456,6 +2468,36 @@ final class OfflineDemoScriptRunner: NSObject {
 
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
+        // Once the picker covers the composer, move its attributed draft to the
+        // attachment. Let the input collapse before measuring the file flight.
+        if beat.cue != nil, beat.params?["prepareCaption"]?.boolValue == true {
+            guard self.script.draftAsCaption == true, self.messagePass.caption == nil,
+                  let chat = self.targets.currentChat, let peer = chat.chatLocation.peerId else {
+                self.fail("no chat for the attachment caption")
+                return
+            }
+            let draft = chat.presentationInterfaceState.interfaceState.effectiveInputState.inputText
+            guard draft.length > 0 else {
+                self.fail("empty attachment caption")
+                return
+            }
+            self.messagePass.caption = (peer, NSAttributedString(attributedString: draft))
+            chat.clearInputText()
+        }
+        if let cue = beat.cue, cue.checkBottom == true {
+            guard let newest = self.demoHistoryMessage(0), let node = newest.node, node.view.window != nil,
+                  let panel = self.targets.currentChat?.chatDisplayNode.textInputPanelNode?.view else {
+                self.fail("latest message not visible at \(cue.id)")
+                return
+            }
+            let gap = panel.convert(panel.bounds, to: nil).minY - node.view.convert(node.contentFrame(), to: nil).maxY
+            self.log("bottom " + self.jsonLine(["cue": cue.id, "gap": self.round1(gap),
+                "id": "\(newest.id.peerId.toInt64()):\(newest.id.namespace):\(newest.id.id)"]))
+            guard gap >= 0 else {
+                self.fail("latest message covered by the composer at \(cue.id)")
+                return
+            }
+        }
         if let cue = beat.cue, cue.sends == true {
             guard self.messagePass.armed == nil, let peer = self.targets.currentChat?.chatLocation.peerId else {
                 self.fail("overlapping or unbound send for " + cue.id)
@@ -2510,8 +2552,10 @@ final class OfflineDemoScriptRunner: NSObject {
             }
             if let cue = beat.cue, name == "confirmSentMessages" {
                 self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, cue.replyFromHistory != nil, name == "deliverIncomingMessage", let params = beat.params, let n = params["replyToMessage"]?.doubleValue {
+                self.deliverReply(cue: cue.id, params: params, message: Int(n))
             } else if let cue = beat.cue, name == "deleteSent" {
-                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id)
+                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false)
             } else {
                 command(self, beat.params ?? [:])
             }
@@ -2755,10 +2799,19 @@ final class OfflineDemoScriptRunner: NSObject {
         if let n = beat.params?["toMessage"]?.doubleValue {
             // faster_download: message n (from the newest) to params.topOffset pt of the screen over the beat's duration,
             // moved through the history backend's own scroll, eased
-            let y = CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0.0)
             guard let history = self.targets.currentChat?.chatDisplayNode.historyNode, let found = self.demoHistoryMessage(Int(n)) else {
                 self.fail("beat \(index): scroll toMessage \(Int(n)): the message is not loaded")
                 return
+            }
+            let y: CGFloat
+            if beat.params?["topAtStart"]?.boolValue == true {
+                guard let start = self.demoStartTops[found.id] else {
+                    self.fail("beat \(index): missing initial position for message \(found.id.id)")
+                    return
+                }
+                y = start
+            } else {
+                y = CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0.0)
             }
             let distance: CGFloat
             if let node = found.node, let top = self.demoBubbleTop(node) {
@@ -4468,6 +4521,7 @@ final class OfflineDemoScriptRunner: NSObject {
     // Each run owns its own native enqueue receipts. Neither pending messages
     // left by a different action nor callbacks from the warm-up can satisfy a cue.
     private final class MessagePass {
+        var caption: (peer: EnginePeer.Id, text: NSAttributedString)?
         var armed: (cue: String, peer: EnginePeer.Id)?
         var pending: [String: [EngineMessage.Id]] = [:]
         var owned = Set<EngineMessage.Id>()
@@ -4476,6 +4530,14 @@ final class OfflineDemoScriptRunner: NSObject {
     }
 
     private var messagePass = MessagePass()
+
+    func takeAttachmentCaption(for peer: EnginePeer.Id?) -> NSAttributedString? {
+        guard let peer, let caption = self.messagePass.caption, caption.peer == peer,
+              let action = self.messagePass.armed, action.peer == peer else { return nil }
+        self.messagePass.caption = nil
+        self.log("attachment caption handed to " + action.cue)
+        return caption.text
+    }
 
     private func installMessageReceipts() {
         let pass = self.messagePass
@@ -4514,6 +4576,31 @@ final class OfflineDemoScriptRunner: NSObject {
         ]))
     }
 
+    // A reply in the open chat participates in the same pass as an outgoing
+    // gesture. Its reference is resolved before inserting anything in history.
+    private func deliverReply(cue: String, params: [String: OfflineDemoScript.JSONValue], message: Int) {
+        guard let peer = self.targets.currentChat?.chatLocation.peerId,
+              let name = params["peer"]?.stringValue, TelegramOfflineDemo.peerIdsByName[name] == peer,
+              let from = params["from"]?.stringValue, let author = TelegramOfflineDemo.peerIdsByName[from],
+              let text = params["text"]?.stringValue, !text.isEmpty,
+              let target = self.demoHistoryMessage(message)?.id, target.peerId == peer else {
+            self.fail("invalid incoming reply for \(cue)")
+            return
+        }
+        let pass = self.messagePass
+        pass.inFlight.insert(cue)
+        let timestamp = (TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)) - 1
+        let _ = (offlineDemoDeliverIncomingMessage(account: self.context.account, peerId: peer, authorId: author,
+            text: text, translations: [:], timestamp: timestamp, replyTo: target, notify: false)
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            pass.owned.insert(id)
+            pass.inFlight.remove(cue)
+            self.messageEvent("received", cue: cue, ids: [id])
+            self.timeline?.didComplete(cue, at: self.now)
+        })
+    }
+
     private func confirmEnqueued(_ cue: OfflineDemoTimeline.Cue, read: Bool, newest: Bool) {
         let pass = self.messagePass
         guard let source = cue.when, let ids = pass.pending.removeValue(forKey: source),
@@ -4543,14 +4630,14 @@ final class OfflineDemoScriptRunner: NSObject {
         return self.messagePass.owned.contains(id)
     }
 
-    func removePassMessages(peerIds: [EnginePeer.Id], cue: String? = nil) -> Signal<Void, NoError> {
+    func removePassMessages(peerIds: [EnginePeer.Id], cue: String? = nil, includeIncoming: Bool = false) -> Signal<Void, NoError> {
         guard let timeline = self.timeline else {
             return offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: peerIds)
         }
         let pass = self.messagePass
-        // deleteSent leaves replies and service messages alone. A full chat
-        // reset also clears arrivals explicitly produced in this pass.
-        let scope = cue == nil ? pass.owned : pass.sent
+        // A loop may also remove arrivals from this pass. Earlier chat history
+        // is never in scope, even when it contains other outgoing messages.
+        let scope = cue == nil || includeIncoming ? pass.owned : pass.sent
         let ids = scope.filter { peerIds.contains($0.peerId) }
         if let cue { pass.inFlight.insert(cue) }
         return offlineDemoRemoveMessages(account: self.context.account, ids: Array(ids))
@@ -5214,12 +5301,12 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command restartDownload message \(n) at \(at) video \(seeked ? "\(videoAt ?? at)" : "not laid out") at \(self.round3(self.now))")
     }
 
-    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil) {
+    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("deleteSent: no chat on screen")
             return
         }
-        let _ = (self.removePassMessages(peerIds: [peerId], cue: cue)
+        let _ = (self.removePassMessages(peerIds: [peerId], cue: cue, includeIncoming: includeIncoming)
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return

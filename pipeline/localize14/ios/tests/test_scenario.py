@@ -17,7 +17,7 @@ class ScenarioTests(unittest.TestCase):
     def setUp(self):
         self.catalog = read(P / 'catalog.json')
 
-    def test_entire_catalog_compiles_without_changing_actions(self):
+    def test_unstaged_catalog_compiles_without_changing_actions(self):
         for key, take in self.catalog.items():
             with self.subTest(scene=key):
                 script = take['script']
@@ -26,6 +26,8 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(plan['frames'], round(script['duration'] * 60))
                 self.assertEqual(plan['scene'], key)
                 self.assertEqual(plan['region'], before['region'])
+                if key == 'more_upload':
+                    continue
                 self.assertEqual(len(before['beats']), len(script['beats']))
                 for old, new in zip(before['beats'], script['beats']):
                     old.pop('t')
@@ -51,10 +53,46 @@ class ScenarioTests(unittest.TestCase):
     def test_old_outgoing_history_is_preserved(self):
         take = self.catalog['more_upload']
         history = take['profile']['groups'][0]['messages']
-        history.append(dict(text='From an earlier trip', outgoing=True))
-        before = copy.deepcopy(history)
+        history[0] = dict(text='From an earlier trip', outgoing=True)
+        before = copy.deepcopy(history[:5])
         apply_timeline(take['script'], take['profile'])
         self.assertEqual(history, before)
+
+    def test_native_reply_uses_the_localized_video_and_caption(self):
+        take = self.catalog['more_upload']
+        script, profile = take['script'], take['profile']
+        history = profile['groups'][0]['messages']
+        next(c for c in profile['contacts'] if c['firstName'] == history[5]['from'])['firstName'] = 'Артур'
+        history[5].update({'from': 'Артур', 'text': '4 ГБ?'})
+        draft = script['beats'][2]['text']
+        original = [b.get('name', b['action']) for b in script['beats']]
+        apply_timeline(script, profile)
+        self.assertNotIn('scroll', script['start'])
+        self.assertEqual(len(history), 5)
+        self.assertEqual(history[-1]['media']['type'], 'video')
+        self.assertEqual([b.get('name', b['action']) for b in script['beats']],
+                         original[:5] + ['deliverIncomingMessage'] + original[5:])
+        by_id = {b['cue']['id']: b for b in script['beats']}
+        self.assertEqual(by_id['reply']['params'], {'peer': script['start']['peer'], 'from': 'Артур',
+                                                    'text': '4 ГБ?', 'replyToMessage': 0})
+        self.assertEqual(by_id['reply']['cue']['after'], 'badge')
+        self.assertEqual(by_id['attach']['cue']['when'], 'reply')
+        self.assertTrue(script['draftAsCaption'])
+        self.assertTrue(by_id['size']['params']['prepareCaption'])
+        self.assertEqual(by_id['draft']['text'], draft)
+        self.assertEqual(by_id['restore']['text'], draft)
+        self.assertEqual(by_id['rewind']['params']['message'], 1)
+        self.assertEqual(by_id['rewind']['params']['loopFrom'], 'download')
+        self.assertEqual(by_id['return']['params']['toMessage'], 2)
+        self.assertTrue(by_id['cleanup']['params']['includeIncoming'])
+
+    def test_reject_stale_history_mapping(self):
+        for index, change in [(4, {'media': {'type': 'file'}}), (5, {'replyTo': 3}),
+                              (5, {'from': 'me'}), (5, {'from': 'Missing contact'}), (5, {'text': ''})]:
+            take = copy.deepcopy(self.catalog['more_upload'])
+            take['profile']['groups'][0]['messages'][index].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                apply_timeline(take['script'], take['profile'])
 
     def test_motion_binding_does_not_depend_on_cue_names(self):
         from motion import apply_motion, verify_motion
@@ -120,6 +158,27 @@ class ReceiptTests(unittest.TestCase):
         validate_dependencies(self.plan['beats'], 3)
         verify_pass(self.plan, self.rows, self.events, warmup=True)
         verify_pass(self.plan, self.rows, self.events)
+
+    def test_reply_must_land_above_input_before_next_action_and_be_removed(self):
+        self.plan['beats'][:2] = [
+            dict(action='command', name='deliverIncomingMessage', cue=dict(id='reply', at=0, replyFromHistory=5)),
+            dict(action='tap', cue=dict(id='attach', when='reply', checkBottom=True, delay=.2))]
+        self.plan['beats'][2]['cue'] = dict(id='two', after='attach', sends=True)
+        self.rows[:2] = [dict(cue='reply', action='command', actual=0), dict(cue='attach', action='tap', actual=.5)]
+        self.events[:2] = [dict(cue='reply', at=.25, event='received', ids=['peer:c1'])]
+        validate_dependencies(self.plan['beats'], 3)
+        row = dict(cue='attach', gap=13, id='peer:c1')
+        verify_pass(self.plan, self.rows, self.events, bottom=[row])
+        for bottom in [[], [dict(row, gap=-1)], [dict(row, id='peer:other')]]:
+            with self.subTest(bottom=bottom), self.assertRaises(ValueError):
+                verify_pass(self.plan, self.rows, self.events, bottom=bottom)
+        self.events[-1]['ids'] = ['peer:c2']
+        with self.assertRaisesRegex(ValueError, 'after cleanup'):
+            verify_pass(self.plan, self.rows, self.events, bottom=[row])
+        self.events[-1]['ids'].append('peer:c1')
+        self.events[0]['at'] = .4
+        with self.assertRaisesRegex(ValueError, 'before native completion'):
+            verify_pass(self.plan, self.rows, self.events, bottom=[row])
 
     def test_wrong_order_missing_or_foreign_receipt(self):
         for n, change in [(0, {'at': -.1}), (1, {'at': 1.1}), (1, {'ids': []}), (2, {'ids': ['peer:l1']}),

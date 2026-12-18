@@ -1817,7 +1817,7 @@ public func offlineDemoSetPresence(account: Account, peerId: PeerId, until: Int3
     }
 }
 
-public func offlineDemoDeliverIncomingMessage(account: Account, peerId: PeerId, authorId: PeerId, text: String, translations: [String: String], timestamp: Int32) -> Signal<MessageId, NoError> {
+public func offlineDemoDeliverIncomingMessage(account: Account, peerId: PeerId, authorId: PeerId, text: String, translations: [String: String], timestamp: Int32, replyTo: MessageId? = nil, notify: Bool = true) -> Signal<MessageId, NoError> {
     return account.postbox.transaction { transaction -> (MessageId, Message?) in
         var nextId: Int32 = 1_900_000
         if let top = transaction.getTopPeerMessageIndex(peerId: peerId, namespace: Namespaces.Message.Cloud), top.id.id >= nextId {
@@ -1832,6 +1832,9 @@ public func offlineDemoDeliverIncomingMessage(account: Account, peerId: PeerId, 
         }
         let (plain, entities) = TelegramOfflineDemo.markdownText ? offlineDemoMarkdownLiteText(text, ids: TelegramOfflineDemo.customEmojiFileIds) : (text, [])
         var attributes: [MessageAttribute] = []
+        if let replyTo, replyTo.peerId == peerId, transaction.getMessage(replyTo) != nil {
+            attributes.append(ReplyMessageAttribute(messageId: replyTo, threadMessageId: nil, quote: nil, isQuote: false, innerSubject: nil))
+        }
         if !entities.isEmpty {
             attributes.append(TextEntitiesMessageAttribute(entities: entities))
         }
@@ -1849,7 +1852,7 @@ public func offlineDemoDeliverIncomingMessage(account: Account, peerId: PeerId, 
     }
     |> deliverOnMainQueue
     |> map { id, message -> MessageId in
-        if let message {
+        if notify, let message {
             TelegramOfflineDemo.demoNotificationMessagesPipe.putNext([([message], .root, true, nil)])
         }
         return id

@@ -376,7 +376,9 @@ def capture(lang,key,n):
             out=record(lang,key,n)
         else:raise ValueError('Channel scroll did not return to the first post')
     return out
-def record(lang,key,n,*,timeline=None,motion=None):
+def record(lang,key,n,*,timeline=None,motion=None,capture_codec='h264'):
+    if capture_codec not in ('h264', 'hevc'):
+        raise ValueError('Unsupported simulator capture codec')
     from load import pace
     if key=="ai_compose" and (I/"hold-ai").exists():raise RuntimeError("AI retake deferred pending shorter copy")
     # Permit a clean checkout to borrow one idle simulator after the
@@ -440,7 +442,9 @@ def record(lang,key,n,*,timeline=None,motion=None):
         dst,strings,options=prepare(lang,key,timeline/'prep')
         script=read(dst/'script.json')
         from scenario import apply_timeline
-        plan=apply_timeline(script,read(dst/'profile.json'),motion,scene=key)
+        profile=read(dst/'profile.json')
+        plan=apply_timeline(script,profile,motion,scene=key)
+        write(dst/'profile.json',profile)
         write(dst/'script.json',script)
     else:
         dst,strings,options=prepare(lang,key)
@@ -457,6 +461,10 @@ def record(lang,key,n,*,timeline=None,motion=None):
                 timer.take(device,['en'])
     cfg={q['code']:q for q in read(locate('languages.json'))['languages']}.get(lang,{'iosLocale':{'he':'he_IL','be':'be_BY'}.get(lang,lang),'iosLanguage':lang,'hour12':False})
     launch=(BASE/'record.sh').read_text()
+    if capture_codec != 'h264':
+        if launch.count('recordVideo --codec h264') != 1:
+            raise ValueError('Cannot identify the simulator capture command')
+        launch=launch.replace('recordVideo --codec h264','recordVideo --codec '+capture_codec)
     launch=launch.replace('"${EXTRA[@]}" > /dev/null','"${EXTRA[@]}" -AppleLocale '+cfg['iosLocale']+' -AppleLanguages "('+cfg['iosLanguage']+')" -AppleICUForce24HourTime '+('NO' if cfg['hour12'] else 'YES')+' -AppleICUForce12HourTime '+('YES' if cfg['hour12'] else 'NO')+' > /dev/null')
     launch=launch.replace('xcrun simctl boot "$U" 2>/dev/null || true','').replace('xcrun simctl bootstatus "$U" -b > /dev/null','')
     launch=launch.replace('sleep 1.5; fi','sleep 0.95; fi').replace('sleep 0.6','sleep 0.25')

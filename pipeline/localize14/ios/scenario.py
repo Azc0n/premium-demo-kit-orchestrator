@@ -23,6 +23,48 @@ def catalog_cues(beats):
     return cues
 
 
+def initial_history(script, profile):
+    peer = script['start']['peer']
+    chats = [chat for group in ('groups', 'contacts', 'channels') for chat in profile.get(group, [])
+             if isinstance(chat, dict) and (chat.get('title') or
+                 (chat.get('firstName', '') + ' ' + chat.get('lastName', '')).strip()) == peer]
+    if len(chats) != 1:
+        raise ValueError(f'Cannot identify the initial chat {peer}')
+    return chats[0].get('messages', [])
+
+
+def stage_history(script, profile, cues, spec):
+    """Keep the localized prefix in Postbox. Materialize selected replies at their cues."""
+    history = initial_history(script, profile)
+    last = spec['through']
+    if (type(last) is not int or not 0 <= last < len(history) or len(history) != last + 1 + spec['tailCount']
+            or history[last].get('media', {}).get('type') != spec['media']):
+        raise ValueError('The localized history no longer matches the scene')
+    delivered = set()
+    for pos, cue in enumerate(cues):
+        if 'replyFromHistory' not in cue:
+            continue
+        index = cue['replyFromHistory']
+        if type(index) is not int or not last < index < len(history) or index in delivered:
+            raise ValueError('Invalid or duplicate incoming reply')
+        reply = history[index]
+        if (reply.get('replyTo') != last or not reply.get('text') or reply.get('media')
+                or reply.get('outgoing') or reply.get('from') in (None, '', 'me', 'self')
+                or any(c.get('sends') for c in cues[:pos])):
+            raise ValueError('Expected an incoming text reply to the last initial message before sending')
+        # Match the first and full names registered by the native offline seeder.
+        authors = [c for c in profile.get('contacts', []) if reply['from'] in
+                   (c.get('firstName'), (c.get('firstName', '') + ' ' + c.get('lastName', '')).strip())]
+        if len(authors) != 1:
+            raise ValueError('Missing or ambiguous reply author')
+        params = {'peer': script['start']['peer'], 'text': reply['text'], 'from': reply['from'],
+                  'replyToMessage': len(delivered)}
+        script['beats'].insert(pos, dict(action='command', name='deliverIncomingMessage', hidden=True, params=params))
+        delivered.add(index)
+    del history[last + 1:]
+    script['start'].pop('scroll', None)
+
+
 def validate_attachments(script, profile, actions, checks):
     for spec in checks.get('attachments', []):
         selected = actions[spec['selection']]
@@ -33,15 +75,14 @@ def validate_attachments(script, profile, actions, checks):
                 or selected['target'] != 'sheet.button:' + title or not selected['cue'].get('sends')
                 or not script.get('draftAsCaption') or not draft or draft != actions[spec['restore']]['text']):
             raise ValueError('Unexpected attachment, caption or file targets')
+        if 'prepareCaptionAt' in spec:
+            prepare = actions[spec['prepareCaptionAt']]
+            if prepare['cue'].get('settled') != selected['target'] or selected['cue'].get('after') != spec['prepareCaptionAt']:
+                raise ValueError('Prepare the caption once the file row settles and before its selection')
+            prepare.setdefault('params', {})['prepareCaption'] = True
         # Prior outgoing history is valid. Only reject a future file which is
         # already in this chat. The picker may contain the same file in Recents.
-        peer = script['start']['peer']
-        chats = [chat for group in ('groups', 'contacts', 'channels') for chat in profile.get(group, [])
-                 if isinstance(chat, dict) and (chat.get('title') or
-                     (chat.get('firstName', '') + ' ' + chat.get('lastName', '')).strip()) == peer]
-        if len(chats) != 1:
-            raise ValueError(f'Cannot identify the initial chat {peer}')
-        for message in chats[0].get('messages', []):
+        for message in initial_history(script, profile):
             if (message.get('from') in (None, 'me', 'self') or message.get('outgoing')) and title in str(message):
                 raise ValueError(f'Future attachment already in initial history: {title}')
 
@@ -63,9 +104,16 @@ def validate_dependencies(beats, deadline):
         origin = origins[0]
         if origin != 'at' and cue[origin] not in known:
             raise ValueError(f'Unknown or forward reference in {name}')
+        if 'replyFromHistory' in cue and beat.get('name') != 'deliverIncomingMessage':
+            raise ValueError(f'Missing staged reply for {name}')
+        loop_from = beat.get('params', {}).get('loopFrom')
+        if loop_from is not None and (beat.get('name') != 'restartDownload'
+                                     or known.get(loop_from, {}).get('name') != 'startDownload'):
+            raise ValueError(f'Unknown download to loop for {name}')
         if origin == 'when':
             source = known[cue['when']]
-            if not source['cue'].get('sends') and source.get('name') not in ('confirmSentMessages', 'deleteSent'):
+            if (not source['cue'].get('sends') and 'replyFromHistory' not in source['cue']
+                    and source.get('name') not in ('confirmSentMessages', 'deleteSent')):
                 raise ValueError(f'No native completion event for {cue["when"]}')
         if cue.get('sends'):
             if beat['action'] not in FINGERS:
@@ -107,10 +155,12 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
     if count <= 0 or script.get('frames', count) != count:
         raise ValueError('Inconsistent duration and frame count')
     script['maxFrameRate'] = FPS
-    beats = script['beats']
     data = read(path) if path.is_file() else {}
     checks = data.get('checks', {})
-    cues = data['cues'] if 'cues' in data else catalog_cues(beats)
+    cues = data['cues'] if 'cues' in data else catalog_cues(script['beats'])
+    if 'history' in data:
+        stage_history(script, profile, cues, data['history'])
+    beats = script['beats']
     if len(cues) != len(beats):
         raise ValueError('Timeline and localized catalog have different lengths')
     by_id = {cue['id']: beat for cue, beat in zip(cues, beats)}
@@ -120,7 +170,16 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
             raise ValueError(f'Unexpected action for {cue["id"]}')
         if 'settled' in cue:
             cue['settled'] = by_id[cue['settled']]['target']
-        del beat['t']
+        if 'params' in cue:
+            params = cue.pop('params')
+            if action == 'scroll' and 'toMessage' in params:
+                beat.pop('by', None)
+                beat.get('params', {}).pop('historyTravel', None)
+            if action == 'restartDownload' and 'loopFrom' in params:
+                for field in ('at', 'videoAt'):
+                    beat.get('params', {}).pop(field, None)
+            beat.setdefault('params', {}).update(params)
+        beat.pop('t', None)
         beat['cue'] = cue
     for warmup in (False, True) if script.get('warmup') else (False,):
         validate_dependencies(pass_beats(beats, warmup), duration + script.get('tail', 0))
@@ -138,7 +197,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
                 checks=checks, beats=manifest)
 
 
-def verify_pass(plan, beats, receipts, warmup=False):
+def verify_pass(plan, beats, receipts, warmup=False, bottom=()):
     """Match events by cue, including overlapping actions and multiple sends."""
     actions = {b['cue']['id']: b for b in pass_beats(plan['beats'], warmup)}
     actual = {b['cue']: b['actual'] for b in beats}
@@ -153,6 +212,8 @@ def verify_pass(plan, beats, receipts, warmup=False):
     for key, action in actions.items():
         if action['cue'].get('sends'):
             expected[key] = 'enqueued'
+        if 'replyFromHistory' in action['cue']:
+            expected[key] = 'received'
         if action.get('name') == 'confirmSentMessages':
             expected[key] = 'confirmed'
         if action.get('name') == 'deleteSent':
@@ -168,12 +229,16 @@ def verify_pass(plan, beats, receipts, warmup=False):
             raise ValueError(f'Unexpected message count for {key}')
         if event == 'removed':
             if not set(ids) <= owned:
-                raise ValueError('Removal includes messages outside the confirmed sends')
+                raise ValueError('Removal includes messages outside the current pass')
             owned.difference_update(ids)
         else:
             if not seen.isdisjoint(ids):
                 raise ValueError('Message reused by a different action')
             seen.update(ids)
+            if event == 'received':
+                if len(ids) != 1:
+                    raise ValueError(f'Expected a single incoming reply for {key}')
+                owned.update(ids)
             if event == 'confirmed':
                 source = actions[key]['cue']['when']
                 if (source not in completed or len(completed[source]['ids']) != len(ids)
@@ -185,7 +250,16 @@ def verify_pass(plan, beats, receipts, warmup=False):
     if expected.keys() != completed.keys():
         raise ValueError(f'Missing message events: {expected.keys() - completed.keys()}')
     if 'removed' in expected.values() and owned:
-        raise ValueError('Sent messages still present after cleanup')
+        raise ValueError('Pass messages still present after cleanup')
+    required = {key for key, action in actions.items() if action['cue'].get('checkBottom')}
+    if len(bottom) != len(required) or {row['cue'] for row in bottom} != required:
+        raise ValueError('Missing or unexpected chat position checks')
+    for row in bottom:
+        parent = completed.get(actions[row['cue']]['cue'].get('when'))
+        if not math.isfinite(row['gap']) or row['gap'] < 0:
+            raise ValueError('Latest message covered by the composer')
+        if parent and parent['event'] in ('received', 'confirmed') and row['id'] not in parent['ids']:
+            raise ValueError('Expected a different message at the bottom of the chat')
     for key, action in actions.items():
         cue = action['cue']
         if 'when' in cue and actual[key] + .003 < completed[cue['when']]['at'] + cue.get('delay', 0):

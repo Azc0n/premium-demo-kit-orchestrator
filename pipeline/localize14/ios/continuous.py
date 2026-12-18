@@ -46,9 +46,10 @@ def events(root):
     if plan['warmup']:
         if 'warmup warm-up done\n' not in log:
             raise ValueError('Warm-up did not finish')
-        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True)
+        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True, bottom=rows('warmup bottom '))
     beats, receipts = rows('beat '), rows('message ')
-    actions = verify_pass(plan, beats, receipts)
+    bottom = rows('bottom ')
+    actions = verify_pass(plan, beats, receipts, bottom=bottom)
     motion_path = root / 'motion.json'
     motion = read(motion_path) if motion_path.is_file() else {}
     transitions = rows('motion ')
@@ -64,6 +65,10 @@ def events(root):
     landing = re.findall(r'^file landing: (\w+) at ', log, re.M)
     if plan['checks'].get('attachments') and landing != ['aligned'] * len(plan['checks']['attachments']):
         raise ValueError(f'Native file transition did not align with the message cell: {landing}')
+    captions = [spec['selection'] for spec in plan['checks'].get('attachments', []) if 'prepareCaptionAt' in spec]
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        if re.findall('^' + prefix + r'attachment caption handed to (.+)$', log, re.M) != captions:
+            raise ValueError('The picker did not transfer the prepared caption to the expected send')
     taps = read(root / 'taps.json')['taps']
     verify_touches(actions, beats, taps)
     stalls = [{'before': float(t), 'ms': float(ms)}
@@ -72,7 +77,7 @@ def events(root):
     return dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
                 beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
                         if k in beat} for beat in beats],
-                messages=receipts, motion=motion, transitions=transitions,
+                messages=receipts, bottom=bottom, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
                 settled=rows('settled '), taps=taps, stalls=stalls)
 
@@ -147,7 +152,9 @@ def frames(root, report):
 def render(root, dest):
     report = events(root)
     with av.open(str(root / 'take.raw.mp4')) as movie:
-        width = movie.streams.video[0].width
+        track = movie.streams.video[0]
+        width = track.width
+        report['capture_codec'] = track.codec_context.name
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         output = Path(temp) / 'take.mp4'
@@ -176,6 +183,7 @@ if __name__ == '__main__':
     parser.add_argument('--scene', default=FEATURE, help='Catalog key including any take suffix')
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
+    parser.add_argument('--capture-codec', choices=('h264', 'hevc'), help='Raw simulator capture only. Default h264')
     parser.add_argument('--workspace', type=Path, default=I / 'timeline',
                         help='Independent directory for the raw take and localized script')
     source = parser.add_mutually_exclusive_group()
@@ -183,6 +191,8 @@ if __name__ == '__main__':
     source.add_argument('--reuse', action='store_true', help='Re-export the last continuous take')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if args.reuse and args.capture_codec:
+        parser.error('--capture-codec requires a new recording')
     base = args.workspace.resolve()
     scene_path(args.scene)
     if args.scene not in read(P / 'catalog.json'):
@@ -192,6 +202,6 @@ if __name__ == '__main__':
         motion = read(args.motion) if args.motion else {}
         if not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
-        record(args.lang, args.scene, args.device, timeline=base, motion=motion)
+        record(args.lang, args.scene, args.device, timeline=base, motion=motion, capture_codec=args.capture_codec or 'h264')
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     render(root, dest)

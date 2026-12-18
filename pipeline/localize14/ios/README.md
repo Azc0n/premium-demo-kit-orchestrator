@@ -26,10 +26,12 @@ Use the simulator setup above with a client built from this checkout. `--scene` 
 ```sh
 P=pipeline/localize14/ios
 python "$P/continuous.py" --scene more_upload --lang en --device 1 \
-    --motion "$P/timelines/more_upload.motion.json" --output outputs/Timeline/more_upload.mp4
+    --capture-codec hevc --motion "$P/timelines/more_upload.motion.json" --output outputs/Timeline/more_upload.mp4
 ```
 
 The catalog supplies the duration, crop, actions and warm-up policy. The client runs one timeline for the entire recording. When warm-up is enabled it runs separately before capture. Warm-up-only actions and recording-only actions have separate dependency graphs. The normal batch entry point and Android pipeline are unchanged.
+
+The optional `--capture-codec` selects H.264 (default) or HEVC for the raw simulator recording. Output remains H.264. Compare `repeated_source_slots` in the reports for the same action before choosing a codec. Gaps in the client display clock are measured separately in `stalls`.
 
 The compiled `timeline.json`, `motion.json`, source video and client logs live in `<workspace>/raw/<language>/<scene>/`. The workspace defaults to `.local/locale14/ios/timeline`. Use `--reuse` to re-export from that directory. The exporter reads the saved settings and selects whole frames by timestamp relative to the sync stripe outside the selected crop. It draws touch rings and scales to 720 × 1080 at 60 fps. The adjacent JSON lists cue timings, native message events, display gaps over 25 ms and repeated source indices. A unique source index does not guarantee a distinct visual frame.
 
@@ -42,7 +44,7 @@ For custom dependencies, add `timelines/<scene>.json` with a `cues` array matchi
 - `at` anchors an action to clip time. Negative times run before frame zero.
 - `after` counts from the previous action's actual start plus its declared duration, including a gesture hold, zoom phases or scroll.
 - `overlap` counts from another action's actual start.
-- `when` waits for the referenced native operation to finish. Supported events are the enqueue receipt of a gesture marked `sends`, confirmation of the resulting messages and completion of `deleteSent`.
+- `when` waits for an incoming reply, the enqueue receipt of a gesture marked `sends`, confirmation of the resulting messages or completion of `deleteSent`.
 
 Add `delay` for breathing room, `earliest` for a minimum start time and `latest` for a deadline. An unresolved dependency fails the pass at its deadline. `settled` names a gesture whose localized target must be within 0.75 pt of its destination for 30 ms before the delay begins. This checks presentation geometry. A moving target crossing that position for a single frame cannot release the cue.
 
@@ -62,6 +64,20 @@ A minimal explicit send sequence looks like this.
 The native gesture produces the message. The offline client records the local IDs returned by that enqueue and confirms only those IDs. Each confirmation binds to one gesture, even if it sent several items. Set `messageCount` on the sending gesture to require a specific number. A subsequent `deleteSent` removes the pass's confirmed messages in the current chat. A full chat reset also clears arrivals created by the pass. Stored history and unrelated pending messages stay in place. Warm-up receipts cannot release recording cues.
 
 [The upload example](timelines/more_upload.json) opts into additional checks for restored geometry, draft text, file selection and the absence of the future attachment in the initial history. Its `native` lists declare which picker transitions each tap can control. These checks do not apply to other scenes unless declared. Preparing a catalog entry validates its data. Each scene still needs a visual review of its live capture.
+
+### Start at the end of the chat and receive a reply
+
+The upload scene declares `"history": {"through":4, "media":"video", "tailCount":3}`. The compiler verifies the localized history and keeps entries 0 through 4 in the initial chat. It removes the initial scroll override. Only the prepared profile for this recording changes. The shared catalog and the file picker keep their original data.
+
+An extra cue with `"match":"deliverIncomingMessage", "replyFromHistory":5` takes the localized sender and text from entry 5. The client inserts the reply to the last initial message when the cue runs. This supports incoming text replies to that same message before the first send. Other entries beyond the initial cutoff stay out of the chat. The attachment gesture waits for the reply receipt. Its delay gives the new bubble time to settle.
+
+Use `checkBottom` on a cue to require the newest message to be visible above the input panel. The report's `bottom` rows contain the message ID and gap in points. For a cue triggered by receipt or confirmation, the ID must match that event. Both passes are verified.
+
+Cue `params` override the corresponding catalog parameters. In the upload scene, `logGeometry` with `rememberPosition` records the initial bubble positions. A scroll with `toMessage`, `topAtStart` and `track` follows the original video back to its measured position as the input grows. Message indices in client commands count from the newest message. The video's index changes from 0 to 1 after the reply and to 2 after the file arrives. Set `includeIncoming` on `deleteSent` to remove both arrivals and confirmed sends from this pass in the open chat.
+
+The file picker covers the video during `restartDownload`. Its `loopFrom` parameter references the original download cue. The client seeks to elapsed time since that cue minus the clip duration. This accounts for a late picker transition and keeps the seek out of the visible return scroll.
+
+An attachment with `prepareCaptionAt` uses the named cue once the file row settles. While the picker covers the chat, the client retains the attributed draft for the current peer and clears the input. This lets the panel shrink before Telegram measures the destination of the file animation. Only the matching native send can consume this caption. The export checks that both passes handed the caption to the selected file.
 
 ### Adjust movement without rebuilding
 
@@ -87,7 +103,7 @@ A track specifies a duration in seconds and one easing function. For example, `{
 | `files` | `bounce` with `distance` in points and separate `down` and `up` tracks for the tab switch. |
 | `send` | `flight.x` and `flight.y` tracks start together. The shorter axis stops while the longer one finishes. The sheet can move concurrently. |
 | All three taps | `hold` in seconds from finger down to finger up. |
-| `return` | A single `move` track overrides the sampled scroll curve, keeping the localized action and total travel. |
+| `return` | One `move` track controls the return to the measured starting position. |
 | `stickers` | `stickers` maps emoji to a `phase` in [0, 1) at exported frame zero and a `rate` in source frames per 60 Hz tick. Use `*` as a fallback. |
 
 Direct client scripts can also set `motion.move`, `motion.settle` and `motion.release` for a drag or swipe. The latter two are seconds before and after the movement. This scene uses taps and a programmatic return scroll. Keep the last movement within the timeline's cleanup deadline. Check display gaps, video playback and message stability separately from the frame rate.
@@ -111,7 +127,7 @@ After preparing the localization assets, run every localized take through the Sw
 python pipeline/localize14/ios/tests/check_scenarios.py --lang all
 ```
 
-Check the file landing in a continuous export with its adjacent timing JSON.
+Check the file landing in a continuous export with its adjacent timing JSON. For scenes with bottom checks this also compares the last three frames against the first in the 32-pixel strip below the input. A mean luma change above two levels flags a possible bubble remaining at the loop boundary. This image check assumes the stationary upload wallpaper and 720-pixel export width.
 
 ```sh
 python pipeline/localize14/ios/tests/check_upload_landing.py outputs/Timeline/more_upload.mp4

@@ -22,6 +22,9 @@ struct TimelineTests {
         let first = try timeline.release(now: -1) { _ in false }
         precondition(first.count == 1 && first[0].time == -0.1)
         timeline.didStart(items[0], at: 0.1)
+        precondition(timeline.loopPhase(from: "missing", at: 8, duration: 6.5) == nil)
+        precondition(timeline.loopPhase(from: "a", at: 6, duration: 6.5) == nil)
+        precondition(abs(timeline.loopPhase(from: "a", at: 8.6, duration: 6.5)! - 2) < 0.0001)
         let next = try timeline.release(now: 0.1) { _ in false }
         precondition(next.count == 2 && abs(next[0].time - 0.7) < 0.0001 && next[1].time == 0.2)
         timeline.didStart(items[2], at: 0.2)

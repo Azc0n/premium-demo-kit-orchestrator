@@ -11,6 +11,8 @@ final class OfflineDemoTimeline {
         /// complete an enqueue, acknowledgement or history deletion.
         let when: String?
         let sends: Bool?
+        let replyFromHistory: Int?
+        let checkBottom: Bool?
         let overlap: String?
         let delay: Double?
         let settled: String?
@@ -62,6 +64,12 @@ final class OfflineDemoTimeline {
     func didComplete(_ id: String, at now: Double) {
         guard let action = self.started[id], now >= action.start, self.completed[id] == nil else { return }
         self.completed[id] = now
+    }
+
+    /// Seek a covered player so that the last tick flows into frame zero.
+    func loopPhase(from id: String, at now: Double, duration: Double) -> Double? {
+        guard let origin = self.started[id]?.start, now - origin >= duration else { return nil }
+        return now - origin - duration
     }
 
     var hasWaitingCues: Bool { !self.waiting.isEmpty }

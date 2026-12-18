@@ -644,11 +644,13 @@ extension ChatControllerImpl {
                             }
                             var caption = caption
                             if caption == nil, !isEditingMessage, OfflineDemoScript.sendsDraftAsCaption {
-                                // demo (more_upload): the draft becomes the file's caption, the composer empties
-                                let draft = self.presentationInterfaceState.interfaceState.effectiveInputState.inputText
-                                if draft.length > 0 {
-                                    caption = draft
-                                    self.clearInputText()
+                                caption = OfflineDemoScriptRunner.shared?.takeAttachmentCaption(for: self.chatLocation.peerId)
+                                if caption == nil {
+                                    let draft = self.presentationInterfaceState.interfaceState.effectiveInputState.inputText
+                                    if draft.length > 0 {
+                                        caption = draft
+                                        self.clearInputText()
+                                    }
                                 }
                             }
                             var messages: [EnqueueMessage] = []

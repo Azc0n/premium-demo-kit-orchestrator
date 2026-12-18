@@ -17,11 +17,13 @@ class TimelineTests(unittest.TestCase):
         c.apply_timeline(self.script, self.profile)
         beats = self.script['beats']
         self.assertTrue(all('cue' in beat and 't' not in beat for beat in beats))
-        self.assertEqual(beats[6]['cue']['settled'], 'sheet.button:Файл')
-        self.assertEqual(beats[7]['cue']['settled'], beats[8]['target'])
-        self.assertEqual(beats[8]['cue']['after'], 'size')
-        self.assertEqual(beats[12]['cue']['overlap'], 'restore')
-        self.assertEqual(beats[13]['cue']['after'], 'return')
+        actions = {beat['cue']['id']: beat for beat in beats}
+        self.assertEqual(actions['files']['cue']['settled'], 'sheet.button:Файл')
+        self.assertEqual(actions['size']['cue']['settled'], actions['send']['target'])
+        self.assertEqual(actions['send']['cue']['after'], 'size')
+        self.assertEqual(actions['return']['cue']['overlap'], 'restore')
+        self.assertEqual(actions['cleanup']['cue']['overlap'], 'return')
+        self.assertLess(actions['cleanup']['cue']['delay'], actions['return']['duration'])
 
     def test_reject_preloaded_file(self):
         self.profile['groups'][0]['messages'].append({'from': 'me', 'text': 'Presets.zip'})

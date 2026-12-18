@@ -13,11 +13,9 @@ struct MotionTests {
         precondition(offsets.max()! > 13.9 && offsets.min()! < 0)
 
         let duck = motion["stickers"]!.stickers!["🦆"]!
-        let whale = motion["stickers"]!.stickers!["🐳"]!
         precondition(duck.frame(at: 0, count: 180) == 108)
         precondition(duck.frame(at: 6.5, count: 180) == 108)
-        precondition(whale.frame(at: 0, count: 180) == 54)
-        precondition(whale.frame(at: -1, count: 180) == 171)
+        precondition(duck.frame(at: -1, count: 180) == 53)
 
         let flight = motion["send"]!.flight!
         precondition(flight.duration == flight.x.duration && flight.y.duration < flight.duration)

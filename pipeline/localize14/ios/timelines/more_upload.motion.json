@@ -1,8 +1,7 @@
 {
   "stickers": {
     "stickers": {
-      "🦆": {"phase": 0.6, "rate": 0.9230769230769231},
-      "🐳": {"phase": 0.3, "rate": 1.05}
+      "🦆": {"phase": 0.6, "rate": 0.9230769230769231}
     }
   },
   "badge": {
@@ -37,6 +36,6 @@
     }
   },
   "return": {
-    "move": {"duration": 0.5, "bezier": [0.26, 0, 0.16, 1]}
+    "move": {"duration": 0.5, "bezier": [0.26, 0.13, 0.16, 1]}
   }
 }

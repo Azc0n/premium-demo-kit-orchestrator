@@ -25,7 +25,10 @@ class MotionTests(unittest.TestCase):
         beats = {b['cue']['id']: b for b in self.script['beats']}
         self.assertEqual(beats['files']['target'], 'sheet.button:Файл')
         self.assertEqual({k: v['motion'] for k, v in beats.items() if 'motion' in v}, self.motion)
-        self.assertIn('historyTravel', beats['return']['params'])
+        self.assertNotIn('by', beats['return'])
+        self.assertNotIn('historyTravel', beats['return']['params'])
+        self.assertTrue(beats['return']['params']['topAtStart'])
+        self.assertTrue(beats['return']['params']['track'])
 
     def test_gesture_controls(self):
         drag = {'action': 'swipe'}
@@ -70,7 +73,7 @@ class MotionTests(unittest.TestCase):
         clocks = [dict(part='sticker', emoji=k, **v) for k, v in config['stickers']['stickers'].items()]
         verify_motion(config, beats, clocks)
         with self.assertRaisesRegex(ValueError, 'sticker clock'):
-            verify_motion(config, beats, clocks[:1])
+            verify_motion(config, beats, clocks[:-1])
 
 
 if __name__ == '__main__':

@@ -44,7 +44,8 @@ import Foundation
                             let entry = byIndex[next.index]!
                             precondition(executed.insert(entry.cue.id).inserted)
                             clock.didStart(entry, at: time)
-                            if entry.cue.sends == true || ["confirmSentMessages", "deleteSent"].contains(plan.beats[entry.index].name ?? "") {
+                            let beat = plan.beats[entry.index]
+                            if entry.cue.sends == true || entry.cue.replyFromHistory != nil || ["confirmSentMessages", "deleteSent"].contains(beat.name ?? "") {
                                 results.append((time + 0.03, entry.cue.id))
                                 callbacks += 1
                             }
