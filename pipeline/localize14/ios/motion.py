@@ -1,4 +1,7 @@
 """Validate per-cue client motion before capture and check the recorded pass."""
+from copy import deepcopy
+import json
+from pathlib import Path
 
 
 def fields(obj, path, allowed, required=()):
@@ -12,11 +15,15 @@ def number(value, path, lo, hi):
 
 
 def track(value, path):
-    fields(value, path, ('duration', 'bezier', 'spring'), ('duration',))
+    fields(value, path, ('duration', 'bezier', 'spring', 'quint'), ('duration',))
     number(value['duration'], path + '.duration', 1 / 120, 30)
-    if ('spring' in value) == ('bezier' in value):
-        raise ValueError(f'{path}: specify exactly one of bezier or spring')
-    if 'bezier' in value:
+    if len(value.keys() & {'spring', 'bezier', 'quint'}) != 1:
+        raise ValueError(f'{path}: specify exactly one of bezier, spring or quint')
+    if 'quint' in value:
+        number(value['quint'], path + '.quint', 0, 1)
+        if not 0 < value['quint'] < 1:
+            raise ValueError(f'{path}: quint peak must lie strictly inside the duration')
+    elif 'bezier' in value:
         points = value['bezier']
         if not isinstance(points, list) or len(points) != 4:
             raise ValueError(f'{path}.bezier: expected [x1, y1, x2, y2]')
@@ -59,11 +66,17 @@ def validate(cue, beat, config):
         elif key in ('flight', 'bounce'):
             axes = ('x', 'y') if key == 'flight' else ('down', 'up')
             keys = axes if key == 'flight' else (*axes, 'distance')
-            fields(value, path, keys, keys)
+            extra = 'reveal' if key == 'flight' else 'rebound'
+            fields(value, path, (*keys, extra), keys)
             if key == 'bounce':
                 number(value['distance'], path + '.distance', 0, 100)
+                number(value.get('rebound', 0), path + '.rebound', 0, 1)
             for axis in axes:
                 track(value[axis], f'{path}.{axis}')
+            if key == 'flight' and 'reveal' in value:
+                track(value['reveal'], path + '.reveal')
+                if value['reveal']['duration'] > max(value[axis]['duration'] for axis in axes):
+                    raise ValueError(f'{path}: caption reveal exceeds flight')
         elif key == 'stickers':
             if not isinstance(value, dict) or not value:
                 raise ValueError(f'{path}: expected sticker emoji or *')
@@ -75,14 +88,74 @@ def validate(cue, beat, config):
                 number(style['rate'], f'{path}.{emoji}.rate', 0, 3)
 
 
-def apply_motion(beats, config):
+def load_profile(name):
+    profiles = json.loads(Path(__file__).with_name('motion_profiles.json').read_text())
+    if not isinstance(name, str) or name not in profiles:
+        raise ValueError(f'Unknown motion profile {name}')
+    profile = profiles[name]
+    number(profile['durationScale'], name + '.durationScale', .25, 4)
+    for role, curve in profile['curves'].items():
+        track(dict(duration=1, **curve), role)
+    return profile
+
+
+def resolved_motion(beats, config, profile):
+    """Resolve each role once, leaving the authored base times intact."""
+    result = deepcopy(config)
+    for cue, beat in beats.items():
+        params = beat.get('params', {})
+        values = result.get(cue, {})
+        if not isinstance(values, dict):
+            raise ValueError(f'Invalid motion for {cue}')
+        if beat['action'] in ('scroll', 'drag', 'swipe') and beat['cue'].get('at', 0) >= 0:
+            duration = beat.get('duration', params.get('duration'))
+            if duration is not None:
+                values.setdefault('move', dict(duration=duration))
+        if beat.get('name') in ('pillZoom', 'sizePulse'):
+            for key, param in [('zoomIn', 'in'), ('zoomOut', 'out')]:
+                if param in params:
+                    values.setdefault(key, dict(duration=params[param]))
+        if not values and cue not in result:
+            continue
+        result[cue] = values
+
+        def resolve(spec, part):
+            if not isinstance(spec, dict):
+                raise ValueError(f'Invalid track for {cue}.{part}')
+            number(spec.get('duration'), f'{cue}.{part}.duration', 1 / 120, 30)
+            spec['duration'] *= profile['durationScale']
+            if 'role' in spec or not spec.keys() & {'quint', 'bezier', 'spring'}:
+                role = spec.pop('role', profile['roles'][part])
+                if not isinstance(role, str) or role not in profile['curves'] or len(spec) != 1:
+                    raise ValueError(f'Invalid or conflicting motion role for {cue}.{part}')
+                spec.update(profile['curves'][role])
+
+        for key in values.keys() & {'zoomIn', 'zoomOut', 'sheet', 'move'}:
+            resolve(values[key], key)
+        for key, axes in [('bounce', ('down', 'up')), ('flight', ('x', 'y', 'reveal'))]:
+            if key in values:
+                if not isinstance(values[key], dict):
+                    raise ValueError(f'Invalid {key} for {cue}')
+                for axis in axes:
+                    if axis in values[key]:
+                        resolve(values[key][axis], 'reveal' if axis == 'reveal' else key)
+    return result
+
+
+def apply_motion(beats, config, profile=None):
     if not isinstance(config, dict):
         raise ValueError('Expected an object keyed by cue ID')
+    if profile is not None:
+        config = resolved_motion(beats, config, profile)
     for cue, values in config.items():
         if cue not in beats:
             raise ValueError(f'Unknown motion cue {cue}')
         validate(cue, beats[cue], values)
         beats[cue]['motion'] = values
+
+
+def compiled_motion(beats):
+    return {b['cue']['id']: b['motion'] for b in beats if 'motion' in b}
 
 
 def verify_motion(config, beats, events, actions=None):
@@ -98,6 +171,8 @@ def verify_motion(config, beats, events, actions=None):
             expected = values.get('hold', action.get('hold', .033))
         elif action.get('action') == 'scroll':
             expected = values['move']['duration']
+        elif action.get('action') in ('drag', 'swipe') and 'move' in values:
+            expected = values['move']['duration'] + values.get('settle', .05) + values.get('release', .05)
         elif {'zoomIn', 'zoomOut', 'hold'} <= values.keys():
             expected = values['zoomIn']['duration'] + values['hold'] + values['zoomOut']['duration']
         if expected is not None and abs(durations[cue] - expected) > .00051:
@@ -114,6 +189,8 @@ def verify_motion(config, beats, events, actions=None):
             spec = values[key]
             if key == 'flight':
                 expected = max(spec['x']['duration'], spec['y']['duration'])
+                if 'reveal' in spec and abs(parts.get((cue, 'reveal'), -1) - spec['reveal']['duration']) > .00051:
+                    raise ValueError(f'Client timing mismatch for {cue}.reveal')
             elif key == 'bounce':
                 expected = spec['down']['duration'] + spec['up']['duration']
             else:

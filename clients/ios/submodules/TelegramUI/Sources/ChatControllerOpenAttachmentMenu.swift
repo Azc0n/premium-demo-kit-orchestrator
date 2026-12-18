@@ -70,33 +70,25 @@ extension ChatControllerImpl {
             guard frame.height > 20.0, frame.intersects(window.bounds) else {
                 continue
             }
-            // Freeze only the selected row ink, before the list receives its
-            // empty cell. A deferred snapshot can include the white cover.
+            // The chat transition runs behind the dismissing sheet. Leave
+            // Recents intact while it moves away, including the slow start of
+            // the closing curve. Only the chat owns the transition snapshot.
             let bitmap = UIGraphicsImageRenderer(size: region.size).image { output in
                 output.cgContext.translateBy(x: -region.minX, y: -region.minY)
                 row.layer.render(in: output.cgContext)
             }
             let snapshot = UIImageView(image: bitmap)
-            let cover = UIView(frame: region)
-            cover.backgroundColor = .white
-            cover.isUserInteractionEnabled = false
-            row.addSubview(cover)
             snapshot.frame = frame
             snapshot.isUserInteractionEnabled = false
             snapshot.layer.cornerRadius = 9.0
             snapshot.layer.cornerCurve = .continuous
             snapshot.clipsToBounds = true
-            window.addSubview(snapshot)
             let id = Int64.random(in: 0 ..< Int64.max)
             let input = ChatMessageTransitionNodeImpl.Source.MediaInput(extractSnapshot: {
                 return snapshot
             })
             input.demoFlight = OfflineDemoScriptRunner.shared?.fileMotion()
             self.chatDisplayNode.messageTransitionNode.add(correlationId: id, source: .mediaInput(input), initiated: {})
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak cover, weak snapshot] in
-                cover?.removeFromSuperview()
-                snapshot?.removeFromSuperview()
-            }
             return id
         }
         return nil

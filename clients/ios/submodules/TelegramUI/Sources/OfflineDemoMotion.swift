@@ -29,6 +29,7 @@ struct OfflineDemoMotion: Decodable {
 
     struct Bounce: Decodable {
         let distance: Double
+        let rebound: Double?
         let down: Track
         let up: Track
 
@@ -37,7 +38,10 @@ struct OfflineDemoMotion: Decodable {
         var offsets: [Double] {
             OfflineDemoMotion.samples(duration) { time in
                 if time <= down.duration { return distance * down.value(time / down.duration) }
-                return distance * (1.0 - up.value((time - down.duration) / up.duration))
+                let t = (time - down.duration) / up.duration
+                // A short counter-movement with zero velocity at both ends.
+                let envelope = 4 * t * (1 - t)
+                return distance * (1.0 - up.value(t) - (rebound ?? 0) * envelope * envelope)
             }
         }
     }
@@ -45,6 +49,7 @@ struct OfflineDemoMotion: Decodable {
     struct Flight: Decodable {
         let x: Track
         let y: Track
+        let reveal: Track?
         var duration: Double { max(x.duration, y.duration) }
     }
 
@@ -57,25 +62,37 @@ struct OfflineDemoMotion: Decodable {
         let duration: Double
         let bezier: [Double]?
         let spring: Spring?
+        let quint: Double?
 
-        enum Keys: String, CodingKey { case duration, bezier, spring }
+        enum Keys: String, CodingKey { case duration, bezier, spring, quint }
 
         init(from decoder: Decoder) throws {
             let fields = try decoder.container(keyedBy: Keys.self)
             duration = try fields.decode(Double.self, forKey: .duration)
             bezier = try fields.decodeIfPresent([Double].self, forKey: .bezier)
             spring = try fields.decodeIfPresent(Spring.self, forKey: .spring)
+            quint = try fields.decodeIfPresent(Double.self, forKey: .quint)
             guard (1.0 / 120.0 ... 30.0).contains(duration),
-                  (bezier == nil) != (spring == nil),
+                  [bezier != nil, spring != nil, quint != nil].filter({ $0 }).count == 1,
+                  quint.map({ $0 > 0 && $0 < 1 }) ?? true,
                   bezier.map({ $0.count == 4 && (0 ... 1).contains($0[0]) && (0 ... 1).contains($0[2]) }) ?? true,
                   spring?.isValid ?? true else {
-                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Expected a duration and one valid cubic Bezier or damped spring"))
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Expected a duration and one valid Bezier, spring or asymmetric quintic"))
             }
         }
 
         func value(_ t: Double) -> Double {
             if t <= 0 { return 0 }
             if t >= 1 { return 1 }
+            if let peak = quint {
+                // Allocate distance in proportion to phase length. Both halves
+                // meet at (peak, peak) with slope 5, even for an early peak.
+                let rising = t < peak
+                let span = rising ? peak : 1 - peak
+                let u = (rising ? t : 1 - t) / span
+                let displacement = span * u * u * u * u * u
+                return rising ? displacement : 1 - displacement
+            }
             if let b = bezier {
                 // Invert the x coordinate. The curve parameter is not time.
                 func cubic(_ u: Double, _ a: Double, _ b: Double) -> Double {

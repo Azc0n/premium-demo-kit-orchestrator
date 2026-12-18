@@ -1,0 +1,19 @@
+{
+  "expressive": {
+    "durationScale": 1.25,
+    "curves": {
+      "large": {"quint": 0.34},
+      "text": {"quint": 0.26},
+      "accent": {"quint": 0.20}
+    },
+    "roles": {
+      "move": "large",
+      "sheet": "large",
+      "flight": "large",
+      "reveal": "text",
+      "zoomIn": "text",
+      "zoomOut": "text",
+      "bounce": "accent"
+    }
+  }
+}

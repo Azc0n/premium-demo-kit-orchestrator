@@ -1225,6 +1225,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                             let targetAbsoluteRect = self.contextSourceNode.view.convertAcrossWindows(self.contextSourceNode.contentRect, to: self.view)
                             let sourceBackgroundAbsoluteRect = snapshotView.frame
                             let fromFileRow = TelegramOfflineDemo.isEnabled && TelegramOfflineDemo.fileRowsSizeOnly
+                            let fileScale = fromFileRow ? (OfflineDemoScriptRunner.shared?.script.nativeDurationScale ?? 1.0) : 1.0
                             var sourceAbsoluteRect = CGRect(origin: CGPoint(x: sourceBackgroundAbsoluteRect.midX - self.contextSourceNode.contentRect.size.width / 2.0, y: sourceBackgroundAbsoluteRect.midY - self.contextSourceNode.contentRect.size.height / 2.0), size: self.contextSourceNode.contentRect.size)
 
                             let combinedTransition = CombinedTransition(horizontal: .animated(duration: horizontalDuration, curve: self.parameters.horizontalCurve), vertical: .animated(duration: verticalDuration, curve: self.parameters.verticalCurve))
@@ -1235,7 +1236,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 // Scaling a file row into the whole message would stretch
                                 // the title and overlap the second copy for seven frames.
                                 sourceAbsoluteRect.origin = sourceBackgroundAbsoluteRect.origin
-                                self.contextSourceNode.contentNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.048)
+                                self.contextSourceNode.contentNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.048 * fileScale)
                             } else if let itemNode = self.itemNode as? ChatMessageBubbleItemNode {
                                 itemNode.animateContentFromMediaInput(snapshotView: snapshotView, transition: combinedTransition)
                             }
@@ -1288,13 +1289,28 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 mask.position = visibleRect.origin
                                 mask.cornerRadius = 12.0
                                 content.layer.mask = mask
-                                let expand = CABasicAnimation(keyPath: "bounds.size")
-                                expand.fromValue = NSValue(cgSize: sourceBackgroundAbsoluteRect.size)
-                                expand.toValue = NSValue(cgSize: mask.bounds.size)
-                                expand.duration = 0.155
-                                expand.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                                let expand: CAPropertyAnimation
+                                if let reveal = mediaInput.demoFlight?.reveal {
+                                    let animation = CAKeyframeAnimation(keyPath: "bounds.size")
+                                    let start = sourceBackgroundAbsoluteRect.size
+                                    let end = mask.bounds.size
+                                    animation.values = reveal.values.map { progress in
+                                        let width = start.width + (end.width - start.width) * CGFloat(progress)
+                                        let height = start.height + (end.height - start.height) * CGFloat(progress)
+                                        return NSValue(cgSize: CGSize(width: width, height: height))
+                                    }
+                                    animation.duration = reveal.duration
+                                    expand = animation
+                                } else {
+                                    let animation = CABasicAnimation(keyPath: "bounds.size")
+                                    animation.fromValue = NSValue(cgSize: sourceBackgroundAbsoluteRect.size)
+                                    animation.toValue = NSValue(cgSize: mask.bounds.size)
+                                    animation.duration = 0.155 * fileScale
+                                    animation.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                                    expand = animation
+                                }
                                 mask.add(expand, forKey: "demo.fileCaptionReveal")
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.165) { [weak content, weak mask] in
+                                DispatchQueue.main.asyncAfter(deadline: .now() + expand.duration + 0.01) { [weak content, weak mask] in
                                     if let mask, content?.layer.mask === mask {
                                         content?.layer.mask = nil
                                     }
@@ -1304,7 +1320,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 combinedTransition.horizontal.updateTransformScale(layer: snapshotView.layer, scale: CGPoint(x: 1.0 / (sourceBackgroundAbsoluteRect.width / targetAbsoluteRect.width), y: 1.0 / (sourceBackgroundAbsoluteRect.height / targetAbsoluteRect.height)))
                             }
 
-                            snapshotView.layer.animateAlpha(from: 1.0, to: 0.0, duration: fromFileRow ? 0.046 : 0.12, removeOnCompletion: false, completion: { [weak snapshotView] _ in
+                            snapshotView.layer.animateAlpha(from: 1.0, to: 0.0, duration: fromFileRow ? 0.046 * fileScale : 0.12, removeOnCompletion: false, completion: { [weak snapshotView] _ in
                                 snapshotView?.removeFromSuperview()
                             })
 

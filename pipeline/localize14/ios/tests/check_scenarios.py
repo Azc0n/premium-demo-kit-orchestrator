@@ -9,23 +9,25 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from native import I, P, R, locate, prepare, read, write
-from scenario import apply_timeline, scene_path
+from motion import compiled_motion
+from scenario import apply_timeline
 
 
-def compile_fixture(language, scene, folder):
+def compile_fixture(language, scene, folder, motion_profile=None):
     with tempfile.TemporaryDirectory(dir=folder) as temp, contextlib.redirect_stdout(io.StringIO()):
         dst, _, _ = prepare(language, scene, Path(temp))
         script = read(dst / 'script.json')
-        path = scene_path(scene).with_suffix('.motion.json')
-        motion = read(path) if path.is_file() else {}
-        plan = apply_timeline(script, read(dst / 'profile.json'), motion, scene=scene)
+        plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile)
+        motion = compiled_motion(script['beats'])
         return dict(scene=language + '/' + scene, lead=script['lead'], deadline=script['duration'] + script['tail'],
+                    nativeDurationScale=script.get('nativeDurationScale', 1),
                     warmup=plan['warmup'], beats=plan['beats'], motion=motion)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lang', default='en', help='Language code or all')
+    parser.add_argument('--motion-profile', help='Apply a shared profile to the entire test catalog')
     args = parser.parse_args()
     languages = [r['code'] for r in read(locate('languages.json'))['languages']]
     if args.lang != 'all':
@@ -39,10 +41,13 @@ if __name__ == '__main__':
         for lang in languages:
             for scene in read(P / 'catalog.json'):
                 try:
-                    fixtures.append(compile_fixture(lang, scene, folder))
+                    fixtures.append(compile_fixture(lang, scene, folder, args.motion_profile))
                 except Exception as exc:
                     raise ValueError(f'Cannot prepare {lang}/{scene}') from exc
         write(folder / 'fixtures.json', fixtures)
+        subprocess.run(['xcrun', 'swiftc', sources / 'OfflineDemoMotion.swift',
+                        P / 'tests/MotionTests.swift', '-o', folder / 'motion'], check=True)
+        subprocess.run([folder / 'motion'], check=True)
         subprocess.run(['xcrun', 'swiftc', sources / 'OfflineDemoTimeline.swift',
                         sources / 'OfflineDemoMotion.swift', P / 'tests/CatalogTests.swift',
                         '-o', folder / 'runner'], check=True)

@@ -23,6 +23,54 @@ def bottom_delta(path, count):
         return round(max(errors), 3)
 
 
+def picker_row(path, send):
+    """Track the selected file against its neighbor as the sheet leaves."""
+    with av.open(str(path)) as movie:
+        track = movie.streams.video[0]
+        movie.seek(int(send / 60 / track.time_base), stream=track)
+        missing, observed = [], 0
+        for frame in movie.decode(track):
+            number = round(frame.time * 60)
+            if number < send:
+                continue
+            if number > send + 24:
+                break
+            rgb = frame.to_ndarray(format='rgb24')
+            gray = cv.cvtColor(rgb, cv.COLOR_RGB2GRAY)
+            if number == send:
+                # The first two document icons have different colors. Locate
+                # them without relying on title strings or left-to-right layout.
+                mask = np.uint8(np.ptp(rgb, axis=2) > 64)
+                stats = cv.connectedComponentsWithStats(mask)[2][1:]
+                icons = sorted((y, x, w, h) for x, y, w, h, area in stats
+                               if 55 <= w <= 90 and 55 <= h <= 90 and area >= 2300)
+                if len(icons) < 2 or abs(icons[0][1] - icons[1][1]) > 4:
+                    raise ValueError('Cannot identify adjacent picker rows')
+                y, x, w, h = icons[0]
+                other, left, width, height = icons[1]
+                selected = gray[y:y+h, x:x+w].copy()
+                neighbor = gray[other:other+height, left:left+width].copy()
+            elif observed == 0:
+                raise ValueError('Missing file selection frame')
+            # The next row provides an independent estimate of sheet travel.
+            # Stop when the toolbar covers it.
+            search = gray[other-3:, left:left+width]
+            _, score, _, (_, dy) = cv.minMaxLoc(cv.matchTemplate(search, neighbor, cv.TM_CCOEFF_NORMED))
+            if score < .8:
+                break
+            top = y + dy - 3
+            region = gray[top-3:top+h+3, x:x+w]
+            # Normalized correlation alone can match faint compression residue
+            # left by an icon even when the row has gone completely white.
+            if (np.ptp(region) < .35 * np.ptp(selected)
+                    or cv.matchTemplate(region, selected, cv.TM_CCOEFF_NORMED).max() < .75):
+                missing.append(number)
+            observed += 1
+    if observed < 4:
+        raise ValueError('Insufficient picker frames for a source row check')
+    return dict(observed=observed, missing=missing)
+
+
 def landing(path):
     report = json.loads(path.with_suffix('.json').read_text())
     cues = {beat['cue']: round(beat['actual'] * 60) for beat in report['beats']}
@@ -75,6 +123,8 @@ def landing(path):
                   range_px=int(np.ptp(tops)))
     if report.get('bottom'):
         result['bottom_luma_delta'] = bottom_delta(path, report['frames'])
+    if report.get('motionProfile'):
+        result['picker_row'] = picker_row(path, cues['send'])
     return result
 
 
@@ -88,3 +138,5 @@ if __name__ == '__main__':
         raise SystemExit('Vertical jump during the file handoff')
     if result.get('bottom_luma_delta', 0) > 2:
         raise SystemExit('Inspect the loop for content remaining below the input')
+    if result.get('picker_row', {}).get('missing'):
+        raise SystemExit('The selected file disappeared from the visible picker')

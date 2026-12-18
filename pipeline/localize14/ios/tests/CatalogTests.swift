@@ -2,7 +2,7 @@ import Foundation
 @main struct PassCatalog {
     struct Plan: Decodable {
         let scene: String
-        let lead, deadline: Double
+        let lead, deadline, nativeDurationScale: Double
         let warmup: Bool
         let beats: [Beat]
         let motion: [String: OfflineDemoMotion]
@@ -19,12 +19,25 @@ import Foundation
         let fixtures = try JSONDecoder().decode([Plan].self, from: data)
         var passes = 0, actions = 0, callbacks = 0, failed = 0
         for plan in fixtures {
+            for m in plan.motion.values {
+                for track in [m.zoomIn, m.zoomOut, m.sheet, m.move, m.flight?.x, m.flight?.y,
+                              m.flight?.reveal, m.bounce?.down, m.bounce?.up].compactMap({ $0 }) {
+                    let samples = track.values
+                    precondition(samples.first == 0 && abs(samples.last! - 1) < 1e-8, plan.scene)
+                    if track.quint != nil {
+                        precondition(zip(samples, samples.dropFirst()).allSatisfy { $0 <= $1 }, plan.scene)
+                    }
+                }
+            }
             for warmup in (plan.warmup ? [true, false] : [false]) {
                 let active = plan.beats.enumerated().filter { warmup ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
                 let entries = active.map { i,b -> OfflineDemoTimeline.Entry in
                     let m = plan.motion[b.cue.id]
                     var duration = m?.move?.duration ?? 0
                     if b.action == "tap" { duration = m?.hold ?? b.hold ?? 0.033 }
+                    if ["drag", "swipe"].contains(b.action) {
+                        duration += (m?.settle ?? 0.05) + (m?.release ?? 0.05)
+                    }
                     if b.action == "effect", let m { duration = (m.zoomIn?.duration ?? 0) + (m.hold ?? 0) + (m.zoomOut?.duration ?? 0) }
                     return .init(index: i, cue: b.cue, duration: duration)
                 }
@@ -46,7 +59,7 @@ import Foundation
                             clock.didStart(entry, at: time)
                             let beat = plan.beats[entry.index]
                             if entry.cue.native?.contains("glassIn") == true {
-                                results.append((time + entry.duration + 0.4, entry.cue.id))
+                                results.append((time + entry.duration + 0.4 * plan.nativeDurationScale, entry.cue.id))
                                 callbacks += 1
                             } else if entry.cue.sends == true || entry.cue.replyFromHistory != nil || ["confirmSentMessages", "deleteSent"].contains(beat.name ?? "") {
                                 results.append((time + 0.03, entry.cue.id))

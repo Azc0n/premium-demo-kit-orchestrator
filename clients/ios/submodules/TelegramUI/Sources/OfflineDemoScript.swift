@@ -314,6 +314,9 @@ struct OfflineDemoScript: Decodable {
     var dustServiceMessages: Bool?
     /// todo: the deletion dust runs this much faster (`DustEffectLayer.demoTimeScale`).
     var dustSpeed: Double?
+    // Sampled tracks are already scaled by the compiler. This factor only
+    // applies to transitions whose durations are owned by the native client.
+    let nativeDurationScale: Double
     /// todo: the attachment card's resting top inset, pt (`TelegramOfflineDemo.attachmentSheetTopInset`).
     var sheetTopInset: Double?
     /// saved_tags: a message's context menu ends above this line (pt from the top).
@@ -354,7 +357,7 @@ struct OfflineDemoScript: Decodable {
     var beats: [Beat]
 
     private enum CodingKeys: String, CodingKey {
-        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
+        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
     }
 
     init(from decoder: Decoder) throws {
@@ -376,6 +379,10 @@ struct OfflineDemoScript: Decodable {
         self.windowHeight = try container.decodeIfPresent(Double.self, forKey: .windowHeight)
         self.dustServiceMessages = try container.decodeIfPresent(Bool.self, forKey: .dustServiceMessages)
         self.dustSpeed = try container.decodeIfPresent(Double.self, forKey: .dustSpeed)
+        self.nativeDurationScale = try container.decodeIfPresent(Double.self, forKey: .nativeDurationScale) ?? 1
+        guard (0.25 ... 4.0).contains(self.nativeDurationScale) else {
+            throw DecodingError.dataCorruptedError(forKey: .nativeDurationScale, in: container, debugDescription: "Invalid native duration scale")
+        }
         self.sheetTopInset = try container.decodeIfPresent(Double.self, forKey: .sheetTopInset)
         self.menuBottom = try container.decodeIfPresent(Double.self, forKey: .menuBottom)
         self.tagSearchUnfocused = try container.decodeIfPresent(Bool.self, forKey: .tagSearchUnfocused)

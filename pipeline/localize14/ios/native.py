@@ -376,7 +376,7 @@ def capture(lang,key,n):
             out=record(lang,key,n)
         else:raise ValueError('Channel scroll did not return to the first post')
     return out
-def record(lang,key,n,*,timeline=None,motion=None,capture_codec='h264'):
+def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264'):
     if capture_codec not in ('h264', 'hevc'):
         raise ValueError('Unsupported simulator capture codec')
     from load import pace
@@ -443,7 +443,7 @@ def record(lang,key,n,*,timeline=None,motion=None,capture_codec='h264'):
         script=read(dst/'script.json')
         from scenario import apply_timeline
         profile=read(dst/'profile.json')
-        plan=apply_timeline(script,profile,motion,scene=key)
+        plan=apply_timeline(script,profile,motion,scene=key,motion_profile=motion_profile)
         write(dst/'profile.json',profile)
         write(dst/'script.json',script)
     else:
@@ -499,7 +499,8 @@ rm -f "$OUT/keyboard-screen.png"
     with (out/'capture.log').open('w') as file:
         subprocess.run(cmd,env={**os.environ,'T':str(C/'telegram-ios-master'),'PREMIUM_CAPTURE_PYTHON':sys.executable},cwd=C,stdout=file,stderr=subprocess.STDOUT,check=True,timeout=150)
     if timeline is not None:
-        write(out/'motion.json',motion or {})
+        from motion import compiled_motion
+        write(out/'motion.json',compiled_motion(script['beats']))
         write(out/'timeline.json',plan)
     if key=='animated_emoji' and lang!='en':
         log=(out/'autopilot.log').read_text()

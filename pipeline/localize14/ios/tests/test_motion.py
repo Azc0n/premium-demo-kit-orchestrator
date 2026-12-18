@@ -1,10 +1,11 @@
+import copy
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
-from motion import apply_motion, verify_motion
+from motion import apply_motion, compiled_motion, load_profile, verify_motion
 
 
 class MotionTests(unittest.TestCase):
@@ -15,8 +16,9 @@ class MotionTests(unittest.TestCase):
         self.motion = c.read(c.P / 'timelines' / 'more_upload.motion.json')
 
     def test_legacy_defaults(self):
-        c.apply_timeline(self.script, self.profile)
-        self.assertTrue(all('motion' not in beat for beat in self.script['beats']))
+        take = c.read(c.P / 'catalog.json')['no_ads']
+        c.apply_timeline(take['script'], take['profile'])
+        self.assertTrue(all('motion' not in beat for beat in take['script']['beats']))
         verify_motion({}, [{'cue': 'attach'}], [])
 
     def test_motion_by_cue_after_localization(self):
@@ -24,13 +26,17 @@ class MotionTests(unittest.TestCase):
         c.apply_timeline(self.script, self.profile, self.motion)
         beats = {b['cue']['id']: b for b in self.script['beats']}
         self.assertEqual(beats['files']['target'], 'sheet.button:Файл')
-        self.assertEqual({k: v['motion'] for k, v in beats.items() if 'motion' in v}, self.motion)
+        resolved = compiled_motion(self.script['beats'])
+        self.assertEqual(resolved.keys(), self.motion.keys())
+        self.assertEqual(resolved['send']['sheet']['quint'], .34)
+        self.assertEqual(resolved['send']['flight']['reveal']['quint'], .26)
+        self.assertEqual(resolved['files']['bounce']['up']['quint'], .2)
         self.assertFalse(any(b['action'] == 'scroll' for b in beats.values()))
         self.assertTrue(beats['cleanup']['params']['dust'])
 
     def test_gesture_controls(self):
         drag = {'action': 'swipe'}
-        config = {'settle': .05, 'move': self.motion['send']['sheet'], 'release': .1}
+        config = {'settle': .05, 'move': {'duration': .32, 'quint': .34}, 'release': .1}
         apply_motion({'drag': drag}, {'drag': config})
         self.assertEqual(drag['motion'], config)
         with self.assertRaises(ValueError):
@@ -39,7 +45,11 @@ class MotionTests(unittest.TestCase):
     def test_invalid_motion(self):
         for config in [
             {'typo': {}}, {'start': {'hold': 1}}, {'attach': {'flight': {}}},
-            {'send': {'sheet': {'duration': .2}}}, {'files': {'bounce': {'distance': 2}}},
+            {'send': {'sheet': {'duration': .2, 'quint': 0}}}, {'files': {'bounce': {'distance': 2}}},
+            {'size': {'zoomIn': {'duration': .2, 'role': 'other'}}},
+            {'size': {'zoomIn': {'duration': .2, 'role': 'large', 'quint': .25}}},
+            {'size': {'zoomOut': {'duration': .2, 'quint': 1}}},
+            {'size': {'zoomOut': {'duration': .2, 'quint': .2, 'bezier': [0, 0, 1, 1]}}},
             {'size': {'scale': True}}, {'badge': {'hold': float('nan')}},
             {'attach': {'sheet': self.motion['send']['sheet']}},
             {'attach': {'glassIn': True}},
@@ -53,17 +63,51 @@ class MotionTests(unittest.TestCase):
                 scene = c.read(c.P / 'catalog.json')[c.FEATURE]
                 c.apply_timeline(scene['script'], scene['profile'], config)
 
+    def test_profile_scales_only_animation_tracks_once(self):
+        source = copy.deepcopy(self.motion)
+        plan = c.apply_timeline(self.script, self.profile, self.motion)
+        self.assertEqual(plan['frames'], 438)
+        self.assertEqual(self.script['nativeDurationScale'], 1.25)
+        self.assertEqual(self.script['dustSpeed'], 3.6)
+        self.assertEqual(source, self.motion)
+        m = compiled_motion(self.script['beats'])
+        for key in ('badge', 'size', 'attach', 'files'):
+            self.assertEqual(m[key]['hold'], source[key]['hold'])
+        for key in ('badge', 'size'):
+            for part in ('zoomIn', 'zoomOut'):
+                self.assertEqual(m[key][part], dict(duration=source[key][part]['duration'] * 1.25, quint=.26))
+        self.assertEqual(m['stickers'], source['stickers'])
+        self.assertEqual(m['send']['flight']['x']['duration'], .333333 * 1.25)
+        self.assertEqual(m['files']['bounce']['up']['duration'], .316667 * 1.25)
+
+    def test_role_override_and_explicit_curve_are_independent(self):
+        with self.assertRaises(ValueError):
+            load_profile('missing')
+        style = load_profile('expressive')
+        beats = {'a': dict(action='scroll', cue={'id': 'a'}, duration=.4),
+                 'b': dict(action='drag', cue={'id': 'b'}, duration=.8),
+                 'c': dict(action='swipe', cue={'id': 'c'}, duration=.3)}
+        custom = {'a': {'move': {'role': 'accent', 'duration': .4}},
+                  'b': {'move': {'duration': .8, 'bezier': [0, 0, 1, 1]}}}
+        apply_motion(beats, custom, style)
+        self.assertEqual(beats['a']['motion']['move'], dict(duration=.5, quint=.2))
+        self.assertEqual(beats['b']['motion']['move'], dict(duration=1, bezier=[0, 0, 1, 1]))
+        self.assertEqual(beats['c']['motion']['move'], dict(duration=.375, quint=.34))
+
     def test_missing_native_events(self):
         config = {'send': self.motion['send']}
         beats = [{'cue': 'send', 'motionDuration': .033}]
         parts = [{'id': 'send', 'part': 'flight', 'duration': .333333},
-                 {'id': 'send', 'part': 'sheetOut', 'duration': .316667}]
+                 {'id': 'send', 'part': 'sheetOut', 'duration': .316667},
+                 {'id': 'send', 'part': 'reveal', 'duration': .155}]
         actions = {'send': {'action': 'tap', 'cue': {'native': ['sheetOut', 'flight']}}}
         verify_motion(config, beats, parts, actions)
         with self.assertRaisesRegex(ValueError, 'timing mismatch'):
-            verify_motion(config, beats, [parts[0], dict(parts[1], duration=.7)])
+            verify_motion(config, beats, [parts[0], dict(parts[1], duration=.7), parts[2]])
+        with self.assertRaisesRegex(ValueError, 'reveal'):
+            verify_motion(config, beats, parts[:2], actions)
         with self.assertRaisesRegex(ValueError, 'sheetOut'):
-            verify_motion(config, beats, parts[:1], actions)
+            verify_motion(config, beats, [parts[0], parts[2]], actions)
         with self.assertRaisesRegex(ValueError, 'mismatch'):
             verify_motion(config, [{'cue': 'send'}], parts)
 

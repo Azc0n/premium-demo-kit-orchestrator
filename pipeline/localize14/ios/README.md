@@ -29,7 +29,7 @@ python "$P/continuous.py" --scene more_upload --lang en --device 1 \
     --capture-codec hevc --motion "$P/timelines/more_upload.motion.json" --output outputs/Timeline/more_upload.mp4
 ```
 
-The catalog supplies the duration, crop, actions and warm-up policy. The client runs one timeline for the entire recording. When warm-up is enabled it runs separately before capture. Warm-up-only actions and recording-only actions have separate dependency graphs. The normal batch entry point and Android pipeline are unchanged.
+The catalog supplies the base duration, crop, actions and warm-up policy. The client runs one timeline for the entire recording. When warm-up is enabled it runs separately before capture. Warm-up-only actions and recording-only actions have separate dependency graphs. The normal batch entry point and Android pipeline are unchanged.
 
 The optional `--capture-codec` selects H.264 (default) or HEVC for the raw simulator recording. Output remains H.264. Compare `repeated_source_slots` in the reports for the same action before choosing a codec. Gaps in the client display clock are measured separately in `stalls`.
 
@@ -98,18 +98,32 @@ An attachment with `prepareCaptionAt` uses the named cue once the file row settl
 
 ### Adjust movement without rebuilding
 
-Install the simulator client once after updating its Swift sources. Capture both variants with the same client. Each command runs its own warm-up and records the entire scene, including the return. Separate workspaces keep the raw captures available for comparison.
+Install the simulator client once after updating its Swift sources. Capture both variants with the same client. Each command follows the scene's warm-up policy and records the entire scene, including the return. Separate workspaces keep the raw captures available for comparison.
 
 ```sh
 P=pipeline/localize14/ios
 I=.local/locale14/ios
-python "$P/continuous.py" --lang en --device 1 --workspace "$I/motion-default" \
-    --output outputs/Motion/default/more_upload.mp4
-python "$P/continuous.py" --lang en --device 1 --workspace "$I/motion-tuned" \
-    --motion "$P/timelines/more_upload.motion.json" --output outputs/Motion/tuned/more_upload.mp4
+python "$P/continuous.py" --scene no_ads --lang en --device 1 --workspace "$I/motion-default" \
+    --output outputs/Motion/default/no_ads.mp4
+python "$P/continuous.py" --scene no_ads --lang en --device 1 --workspace "$I/motion-tuned" \
+    --motion-profile expressive --output outputs/Motion/tuned/no_ads.mp4
 ```
 
-[The example profile](timelines/more_upload.motion.json) uses the IDs from the timeline. Omit any cue or parameter to keep the catalog behavior. Changing the profile requires a fresh capture. For another export from the same raw video, use `--reuse` with its `--workspace` and omit `--motion`. The output JSON includes the captured settings, cue times and the client events for the running take. A missing transition or sticker clock fails verification.
+[Shared profiles](motion_profiles.json) apply to the continuous iOS path. Select one with `--motion-profile expressive` or set `"motionProfile":"expressive"` in the scene timeline. The CLI takes precedence. [The upload timeline](timelines/more_upload.json) opts in. Other scenes keep their existing behavior by default.
+
+| Role | Default tracks | Time to peak speed | Deceleration |
+| --- | --- | ---: | ---: |
+| `large` | Scroll, swipe, drag, sheet translation, flight axes | 34% | 66% |
+| `text` | Badge and size zoom, caption reveal | 26% | 74% |
+| `accent` | Tab dip and return | 20% | 80% |
+
+These are asymmetric variants of `easeInOutQuint`. For normalized time `t` and peak time `p`, use `p * (t/p)^5` up to the peak and `1 - (1-p) * ((1-t)/(1-p))^5` afterwards. The two velocities agree at the join and are zero at the endpoints. With `p = 0.5` this gives the symmetric curve.
+
+In a profiled scene, [cue overrides](timelines/more_upload.motion.json) supply base times. `--motion path.json` replaces that file. A track such as `{"duration":0.32}` inherits its role and lasts 0.4 seconds under the 1.25 multiplier. Use `{"duration":0.32,"role":"accent"}` for another role, or specify an explicit `quint`, `bezier` or `spring` instead. Explicit curves keep their shape parameters. The compiler scales track durations once. Tap holds, reading holds, delays, sticker rates, and video playback use their own clocks. The native glass opening and deletion particles retain Telegram's curves with scaled durations.
+
+For catalog scenes, visible scroll, drag and swipe tracks inherit the base gesture duration. The compiler stretches those intervals, moves later anchors by the accumulated difference, and rounds the clip boundary up to a whole frame. Actions within a gesture retain their relative phase. Overlapping movements need an authored timeline. Before-frame-zero preparation is left alone. For authored graphs use `after`, `when` and `settled`, then set the loop boundary with `frames` and check deadlines. The upload example runs for 438 frames with two full sticker cycles. Review each newly enabled scene for embedded media, native interactions, and loop timing.
+
+Changing the profile requires a fresh capture. For another export from the same raw video, use `--reuse` with its `--workspace` and omit `--motion` and `--motion-profile`. The saved `motion.json` contains resolved durations and curves. The output JSON includes the captured profile, cue times and client events. A missing transition or sticker clock fails verification.
 
 A track specifies a duration in seconds and one easing function. For example, `{"duration": 0.5, "bezier": [0.26, 0, 0.16, 1]}` is a cubic Bézier with two control points. Both x coordinates must lie between 0 and 1. For a spring, replace `bezier` with `"spring": {"mass": 1, "stiffness": 260, "damping": 23, "velocity": 0}`. Initial velocity is optional and measured in units of travel per second. Springs ease out any remaining displacement in the final quarter of the track.
 
@@ -117,8 +131,8 @@ A track specifies a duration in seconds and one easing function. For example, `{
 | --- | --- |
 | `badge`, `size` | `zoomIn` and `zoomOut` tracks, peak `scale` and seconds to `hold`. The next dependent cue waits for all three phases. |
 | `attach`, `send` | A `sheet` track is available for `sheetIn` and `sheetOut`. With `glassIn`, Telegram owns the opening curve. |
-| `files` | `bounce` with `distance` in points and separate `down` and `up` tracks for the tab switch. |
-| `send` | `flight.x` and `flight.y` tracks start together. The shorter axis stops while the longer one finishes. The sheet can move concurrently. |
+| `files` | `bounce` with `distance` in points and separate `down` and `up` tracks. Optional `rebound` adds a counter-movement as a fraction of the distance. |
+| `send` | `flight.x` and `flight.y` start together. The shorter axis stops while the longer one finishes. Optional `flight.reveal` opens the caption mask within that flight. |
 | All three taps | `hold` in seconds from finger down to finger up. |
 | `stickers` | `stickers` maps emoji to a `phase` in [0, 1) at exported frame zero and a `rate` in source frames per 60 Hz tick. Use `*` as a fallback. |
 
@@ -129,21 +143,19 @@ Run the scheduler and export checks locally with
 ```sh
 P=pipeline/localize14/ios
 python -m unittest discover -s "$P/tests"
-xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoMotion.swift \
-    "$P/tests/MotionTests.swift" -o .local/motion-tests
-.local/motion-tests "$P/timelines/more_upload.motion.json"
 xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoTimeline.swift \
     "$P/tests/TimelineTests.swift" -o .local/timeline-tests
 .local/timeline-tests
 ```
 
-After preparing the localization assets, run every localized take through the Swift scheduler with simulated native callbacks. This test assumes settled UI targets and checks cue delivery. It does not launch a device or render videos.
+After preparing the localization assets, test the compiled Swift tracks and run every localized take through the scheduler with simulated native callbacks. The second command exercises the shared profile across the entire catalog. These checks assume settled UI targets and verify cue delivery without launching a device or rendering videos.
 
 ```sh
 python pipeline/localize14/ios/tests/check_scenarios.py --lang all
+python pipeline/localize14/ios/tests/check_scenarios.py --lang all --motion-profile expressive
 ```
 
-Check the file landing in a continuous export with its adjacent timing JSON. For scenes with bottom checks this also compares the last three frames against the first in the 32-pixel strip below the input. A mean luma change above two levels flags a possible bubble remaining at the loop boundary. This image check assumes the stationary upload wallpaper and 720-pixel export width.
+Check the file landing in a continuous export with its adjacent timing JSON. Profiled upload captures also track the first document icon against its neighbor while the picker dismisses. An empty row fails the check. For scenes with bottom checks this also compares the last three frames against the first in the 32-pixel strip below the input. A mean luma change above two levels flags a possible bubble remaining at the loop boundary. This image check assumes the upload fixture, its stationary wallpaper, and 720-pixel export width.
 
 ```sh
 python pipeline/localize14/ios/tests/check_upload_landing.py outputs/Timeline/more_upload.mp4

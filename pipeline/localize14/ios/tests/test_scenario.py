@@ -34,6 +34,44 @@ class ScenarioTests(unittest.TestCase):
                     old.pop('t')
                     self.assertEqual(old, {k: v for k, v in new.items() if k != 'cue'})
 
+    def test_shared_profile_preserves_gaps_in_catalog(self):
+        for key in ('gifts', 'no_ads', 'translations', 'wallpapers', 'saved_tags'):
+            with self.subTest(scene=key):
+                take = self.catalog[key]
+                script = take['script']
+                before = copy.deepcopy(script)
+                plan = apply_timeline(script, take['profile'], motion_profile='expressive')
+                self.assertGreater(plan['frames'], round(before['duration'] * 60))
+                for i, original in enumerate(before['beats']):
+                    if original['action'] not in ('drag', 'scroll') or original['t'] < 0:
+                        continue
+                    moved = script['beats'][i]
+                    length = original.get('duration', original.get('params', {}).get('duration'))
+                    self.assertAlmostEqual(moved['motion']['move']['duration'], 1.25 * length)
+                    end = original['t'] + length + (.05 if original['action'] == 'drag' else 0)
+                    for j, following in enumerate(before['beats'][i+1:], i+1):
+                        if following['t'] >= end - .00001:
+                            next_cue = script['beats'][j]['cue']
+                            at = next_cue.get('at', next_cue.get('earliest'))
+                            self.assertAlmostEqual(at - moved['cue']['at'] - length * .25,
+                                                   following['t'] - original['t'], places=5)
+                            break
+
+    def test_after_waits_for_scaled_motion_while_overlap_uses_start(self):
+        first = dict(id='move', at=0)
+        follow = dict(id='next', after='move', delay=.05)
+        plan = dict(motionProfile={'name': 'expressive'}, beats=[
+            dict(action='scroll', cue=first), dict(action='tap', cue=follow)])
+        rows = [dict(action='scroll', cue='move', actual=0, motionDuration=1.25),
+                dict(action='tap', cue='next', actual=1.05)]
+        with self.assertRaisesRegex(ValueError, 'dependency'):
+            verify_pass(plan, rows, [])
+        rows[1]['actual'] = 1.3
+        verify_pass(plan, rows, [])
+        follow['overlap'] = follow.pop('after')
+        rows[1]['actual'] = .05
+        verify_pass(plan, rows, [])
+
     def test_no_upload_controls(self):
         take = self.catalog['advanced_chat_management']
         plan = apply_timeline(take['script'], take['profile'])

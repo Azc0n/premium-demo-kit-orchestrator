@@ -454,7 +454,7 @@ public class AttachmentController: ViewController, MinimizableController {
     private let roundsTopCornersInRegularLayout: Bool
     private let customEmojiAvailable: Bool
     // Supplied only by an offline demo. Keep the scenario model in TelegramUI.
-    public var demoGlassOpening: (preloadFiles: Bool, report: (String) -> Void)?
+    public var demoGlassOpening: (preloadFiles: Bool, durationScale: Double, report: (String) -> Void)?
     public var demoSheetMotion: ((Bool) -> (duration: Double, progress: [Double])?)?
     public var demoTabMotion: (() -> (duration: Double, offsets: [Double])?)?
     public var animateAppearance: Bool = false
@@ -1171,7 +1171,8 @@ public class AttachmentController: ViewController, MinimizableController {
                     })
                 }
 
-                snapshotView?.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.23, removeOnCompletion: false, completion: { [weak snapshotView] _ in
+                let fadeDuration = 0.23 * (strongSelf.controller?.demoGlassOpening?.durationScale ?? 1)
+                snapshotView?.layer.animateAlpha(from: 1.0, to: 0.0, duration: fadeDuration, removeOnCompletion: false, completion: { [weak snapshotView] _ in
                     snapshotView?.removeFromSuperview()
                     previousController?.resetForReuse()
                 })
@@ -1391,7 +1392,8 @@ public class AttachmentController: ViewController, MinimizableController {
                 }
                 ContainedViewLayoutTransition.animated(duration: 0.3, curve: .linear).updateAlpha(node: self.dim, alpha: 0.1)
             } else {
-                ContainedViewLayoutTransition.animated(duration: 0.3, curve: .linear).updateAlpha(node: self.dim, alpha: 1.0)
+                let durationScale = controller.demoGlassOpening?.durationScale ?? 1
+                ContainedViewLayoutTransition.animated(duration: 0.3 * durationScale, curve: .linear).updateAlpha(node: self.dim, alpha: 1.0)
 
                 if controller.demoGlassOpening == nil && self.animateDemoSheet(entering: true, completion: { [weak self] in
                     self?.isAnimating = false
@@ -1399,11 +1401,11 @@ public class AttachmentController: ViewController, MinimizableController {
                     return
                 }
                 if case .glass = controller.style, let attachmentButton = controller.attachmentButton {
-                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearancePositionDuration, curve: Node.glassAppearancePositionCurve)
-                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceCornersDuration, curve: Node.glassAppearanceCornersCurve)
-                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceScaleDuration, curve: Node.glassAppearanceScaleCurve)
+                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearancePositionDuration * durationScale, curve: Node.glassAppearancePositionCurve)
+                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceCornersDuration * durationScale, curve: Node.glassAppearanceCornersCurve)
+                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceScaleDuration * durationScale, curve: Node.glassAppearanceScaleCurve)
 
-                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.15, curve: .easeInOut)
+                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.15 * durationScale, curve: .easeInOut)
 
                     let targetFrame = self.container.clipNode.view.convert(self.container.clipNode.view.bounds, to: self.view)
 
@@ -1433,7 +1435,7 @@ public class AttachmentController: ViewController, MinimizableController {
                         let clipInnerFrame = self.container.container.view.convert(self.container.container.view.bounds, to: self.container.view)
                         self.container.bounds = CGRect(origin: .zero, size: self.container.bounds.size)
                         self.container.frame = CGRect(origin: CGPoint(x: floorToScreenPixels((targetFrame.width - self.container.frame.width) / 2.0), y: -clipInnerFrame.minY), size: self.container.frame.size)
-                        self.container.view.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2)
+                        self.container.view.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2 * durationScale)
                         self.container.suppressesBottomCorners = true
                         self.isAppearing = true
                         self.updateCornersHeldRounded(transition: .immediate)

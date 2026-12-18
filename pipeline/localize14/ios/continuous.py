@@ -43,19 +43,22 @@ def events(root):
             or [e['aborted'] for e in rows('done ')] != [False]
             or [e['source'] for e in rows('go ')] != ['notification']):
         raise ValueError(f'Incomplete timeline, check {root}/autopilot.log and the installed build')
+    motion_path = root / 'motion.json'
+    motion = read(motion_path) if motion_path.is_file() else {}
     if plan['warmup']:
         if 'warmup warm-up done\n' not in log:
             raise ValueError('Warm-up did not finish')
-        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True,
-                    bottom=rows('warmup bottom '), dust=rows('warmup dust '),
-                    sheet=rows('warmup sheet '), settled=rows('warmup settled '))
+        warm = verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True,
+                           bottom=rows('warmup bottom '), dust=rows('warmup dust '),
+                           sheet=rows('warmup sheet '), settled=rows('warmup settled '))
+        if 'motionProfile' in plan:
+            verify_motion({k: v for k, v in motion.items() if k in warm}, rows('warmup beat '),
+                          rows('warmup motion '), warm)
     beats, receipts = rows('beat '), rows('message ')
     bottom = rows('bottom ')
     dust = rows('dust ')
     sheet, settled = rows('sheet '), rows('settled ')
     actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust, sheet=sheet, settled=settled)
-    motion_path = root / 'motion.json'
-    motion = read(motion_path) if motion_path.is_file() else {}
     transitions = rows('motion ')
     verify_motion({k: v for k, v in motion.items() if k in actions}, beats, transitions, actions)
     loop_geometry_matches = None
@@ -78,12 +81,15 @@ def events(root):
     stalls = [{'before': float(t), 'ms': float(ms)}
               for ms, t in re.findall(r'^stall: ([\d.]+) ms before (-?[\d.]+)', log, re.M)
               if 0 <= float(t) < plan['frames'] / FPS]
-    return dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
+    report = dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
                 beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
                         if k in beat} for beat in beats],
                 messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
                 settled=settled, sheet=sheet, taps=taps, stalls=stalls)
+    if 'motionProfile' in plan:
+        report['motionProfile'] = plan['motionProfile']
+    return report
 
 
 def slots(times, count):
@@ -187,6 +193,7 @@ if __name__ == '__main__':
     parser.add_argument('--scene', default=FEATURE, help='Catalog key including any take suffix')
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
+    parser.add_argument('--motion-profile', help='Shared motion profile, for example expressive')
     parser.add_argument('--capture-codec', choices=('h264', 'hevc'), help='Raw simulator capture only. Default h264')
     parser.add_argument('--workspace', type=Path, default=I / 'timeline',
                         help='Independent directory for the raw take and localized script')
@@ -195,17 +202,18 @@ if __name__ == '__main__':
     source.add_argument('--reuse', action='store_true', help='Re-export the last continuous take')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.reuse and args.capture_codec:
-        parser.error('--capture-codec requires a new recording')
+    if args.reuse and (args.capture_codec or args.motion_profile):
+        parser.error('Codec and profile changes require a new recording')
     base = args.workspace.resolve()
     scene_path(args.scene)
     if args.scene not in read(P / 'catalog.json'):
         parser.error('unknown catalog scene')
     root = base / 'raw' / args.lang / args.scene
     if not args.reuse:
-        motion = read(args.motion) if args.motion else {}
-        if not isinstance(motion, dict):
+        motion = read(args.motion) if args.motion else None
+        if args.motion and not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
-        record(args.lang, args.scene, args.device, timeline=base, motion=motion, capture_codec=args.capture_codec or 'h264')
+        record(args.lang, args.scene, args.device, timeline=base, motion=motion,
+               motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264')
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     render(root, dest)

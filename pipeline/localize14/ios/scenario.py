@@ -3,7 +3,7 @@ import math
 from pathlib import Path
 
 from native import P, read
-from motion import apply_motion
+from motion import apply_motion, load_profile
 
 FPS = 60
 FINGERS = {'tap', 'press', 'hold', 'longPress', 'drag', 'swipe'}
@@ -152,7 +152,38 @@ def scene_path(key):
     return P / 'timelines' / (key + '.json')
 
 
-def apply_timeline(script, profile, motion=None, *, scene=None):
+def retime_catalog(beats, duration):
+    """Stretch intervals occupied by catalog gestures, keeping idle gaps intact."""
+    intervals = []
+    for beat in beats:
+        cue, motion = beat['cue'], beat.get('motion', {})
+        if 'move' not in motion or cue.get('at', -1) < 0:
+            continue
+        original = beat.get('duration', beat.get('params', {}).get('duration'))
+        if original is None or original <= 0:
+            raise ValueError(f'No base duration for {cue["id"]}')
+        settle = motion.get('settle', .05) if beat['action'] in ('drag', 'swipe') else 0
+        start = cue['at'] + settle
+        intervals.append((start, original, motion['move']['duration'] - original))
+    if not intervals:
+        return None
+    intervals.sort()
+    for current, following in zip(intervals, intervals[1:]):
+        if current[0] + current[1] > following[0] + .002:
+            raise ValueError('Overlapping catalog gestures require an explicit timeline')
+
+    def mapped(t):
+        return t + sum(extra * min(1, max(0, (t - start) / length)) for start, length, extra in intervals)
+
+    for beat in beats:
+        cue = beat['cue']
+        for field in ('at', 'earliest'):
+            if field in cue:
+                cue[field] = mapped(cue[field])
+    return math.ceil(mapped(duration) * FPS - 1e-7)
+
+
+def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=None):
     """Preserve localization. Scene-specific rules live beside the scene's cues."""
     key = scene or script['feature']
     path = scene_path(key)
@@ -166,6 +197,11 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
         raise ValueError('Inconsistent duration and frame count')
     script['maxFrameRate'] = FPS
     data = read(path) if path.is_file() else {}
+    name = motion_profile if motion_profile is not None else data.get('motionProfile')
+    style = load_profile(name) if name is not None else None
+    if style and motion is None:
+        defaults = path.with_suffix('.motion.json')
+        motion = read(defaults) if defaults.is_file() else {}
     if 'dustSpeed' in data:
         speed = data['dustSpeed']
         if type(speed) not in (int, float) or not math.isfinite(speed) or speed <= 0:
@@ -205,10 +241,22 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
             beat.setdefault('params', {}).update(params)
         beat.pop('t', None)
         beat['cue'] = cue
+    apply_motion(by_id, motion if motion is not None else {}, style)
+    if style:
+        scale = script['nativeDurationScale'] = style['durationScale']
+        if 'dustSpeed' in script:
+            script['dustSpeed'] /= scale
+        # Hand-authored graphs use after/when and have an explicit loop boundary.
+        # Catalog anchors instead share a mapping for gestures and commands.
+        boundary = data.get('frames') if 'cues' in data else retime_catalog(beats, duration)
+        if boundary is not None:
+            if type(boundary) is not int or boundary < 1:
+                raise ValueError('Invalid timeline frame count')
+            count = script['frames'] = boundary
+            duration = script['duration'] = count / FPS
     for warmup in (False, True) if script.get('warmup') else (False,):
         validate_dependencies(pass_beats(beats, warmup), duration + script.get('tail', 0))
     validate_attachments(script, profile, by_id, checks)
-    apply_motion(by_id, motion if motion is not None else {})
     # Save the actual compiled input. Re-export never re-reads edited cue files.
     fields = ('action', 'name', 'cue', 'hidden', 'warmup', 'warmupOnly', 'hold')
     manifest = []
@@ -219,14 +267,18 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
         if beat.get('name') == 'deleteSent' and beat.get('params', {}).get('dust'):
             row['nativeDust'] = True
         manifest.append(row)
-    return dict(scene=key, frames=count, region=script['region'], warmup=script.get('warmup', False),
+    plan = dict(scene=key, frames=count, region=script['region'], warmup=script.get('warmup', False),
                 checks=checks, beats=manifest)
+    if style:
+        plan['motionProfile'] = dict(name=name, **style)
+    return plan
 
 
 def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(), settled=()):
     """Match events by cue, including overlapping actions and multiple sends."""
     actions = {b['cue']['id']: b for b in pass_beats(plan['beats'], warmup)}
     actual = {b['cue']: b['actual'] for b in beats}
+    durations = {b['cue']: b.get('motionDuration', 0) for b in beats}
     if (len(beats) != len(actions) or actual.keys() != actions.keys()
             or any(b['action'] != actions[b['cue']]['action'] for b in beats)
             or any(a['actual'] > b['actual'] for a, b in zip(beats, beats[1:]))):
@@ -288,6 +340,9 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
         if ([e['event'] for e in events] != phases or not actual[key] <= events[0]['at'] < events[1]['at']
                 or not events[1]['at'] <= events[-1]['at'] <= plan['frames'] / FPS):
             raise ValueError(f'Invalid glass transition for {key}')
+        if 'motionProfile' in plan and any(e.get('durationScale') != plan['motionProfile']['durationScale']
+                                           for e in events):
+            raise ValueError(f'Incorrect glass timing for {key}')
         completed[key] = events[1]
         for child, action in actions.items():
             cue = action['cue']
@@ -321,6 +376,8 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
             raise ValueError(f'{key} ran before native completion')
         parent = cue.get('after', cue.get('overlap'))
         base = actual[parent] if parent else cue.get('at', -math.inf)
+        if 'after' in cue and 'motionProfile' in plan:
+            base += durations[parent]
         if actual[key] + .003 < max(base + cue.get('delay', 0), cue.get('earliest', -math.inf)):
             raise ValueError(f'{key} ran before its declared dependency')
         if 'latest' in cue and actual[key] > cue['latest'] + .021:

@@ -1,14 +1,14 @@
 {
   "stickers": {
     "stickers": {
-      "🦆": {"phase": 0.6, "rate": 0.9230769230769231}
+      "🦆": {"phase": 0.6, "rate": 0.821917808219178}
     }
   },
   "badge": {
     "scale": 1.9,
-    "zoomIn": {"duration": 0.366667, "spring": {"mass": 1, "stiffness": 260, "damping": 23}},
+    "zoomIn": {"duration": 0.366667},
     "hold": 0.5,
-    "zoomOut": {"duration": 0.233333, "bezier": [0.4, 0, 0.25, 1]}
+    "zoomOut": {"duration": 0.233333}
   },
   "attach": {
     "hold": 0.05
@@ -17,21 +17,23 @@
     "hold": 0.033,
     "bounce": {
       "distance": 14,
-      "down": {"duration": 0.116667, "bezier": [0.32, 0, 0.5, 1]},
-      "up": {"duration": 0.316667, "spring": {"mass": 1, "stiffness": 390, "damping": 23}}
+      "rebound": 0.11,
+      "down": {"duration": 0.116667},
+      "up": {"duration": 0.316667}
     }
   },
   "size": {
     "scale": 1.95,
-    "zoomIn": {"duration": 0.25, "spring": {"mass": 1, "stiffness": 540, "damping": 34}},
+    "zoomIn": {"duration": 0.25},
     "hold": 0.35,
-    "zoomOut": {"duration": 0.212, "bezier": [0.4, 0, 0.2, 1]}
+    "zoomOut": {"duration": 0.212}
   },
   "send": {
-    "sheet": {"duration": 0.316667, "bezier": [0.32, 0, 0.36, 1]},
+    "sheet": {"duration": 0.316667},
     "flight": {
-      "x": {"duration": 0.333333, "bezier": [0.18, 0.01, 0.22, 1]},
-      "y": {"duration": 0.25, "bezier": [0.18, 0.64, 0.26, 1]}
+      "x": {"duration": 0.333333},
+      "y": {"duration": 0.25},
+      "reveal": {"duration": 0.155}
     }
   }
 }
