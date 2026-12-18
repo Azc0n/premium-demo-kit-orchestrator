@@ -20,7 +20,7 @@ struct MotionTests {
         let flight = motion["send"]!.flight!
         precondition(flight.duration == flight.x.duration && flight.y.duration < flight.duration)
         precondition(flight.y.value(flight.duration / flight.y.duration) == 1)
-        let curve = motion["return"]!.move!
+        let curve = try decode(#"{"duration":0.5,"bezier":[0.26,0,0.16,1]}"#)
         precondition(curve.values.count == 61)
         precondition(curve.value(-0.2) == 0 && curve.value(1.1) == 1)
         precondition(zip(curve.values, curve.values.dropFirst()).allSatisfy { $0 < $1 })

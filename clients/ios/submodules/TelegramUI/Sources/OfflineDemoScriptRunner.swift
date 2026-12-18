@@ -2555,7 +2555,7 @@ final class OfflineDemoScriptRunner: NSObject {
             } else if let cue = beat.cue, cue.replyFromHistory != nil, name == "deliverIncomingMessage", let params = beat.params, let n = params["replyToMessage"]?.doubleValue {
                 self.deliverReply(cue: cue.id, params: params, message: Int(n))
             } else if let cue = beat.cue, name == "deleteSent" {
-                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false)
+                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false, dust: beat.params?["dust"]?.boolValue ?? false)
             } else {
                 command(self, beat.params ?? [:])
             }
@@ -5301,10 +5301,41 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command restartDownload message \(n) at \(at) video \(seeked ? "\(videoAt ?? at)" : "not laid out") at \(self.round3(self.now))")
     }
 
-    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false) {
-        guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
+    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false, dust: Bool = false) {
+        guard let chat = self.targets.currentChat, let peerId = chat.chatLocation.peerId else {
             self.fail("deleteSent: no chat on screen")
             return
+        }
+        if dust, let cue {
+            let history = chat.chatDisplayNode.historyNode
+            let pass = self.messagePass
+            let ids = (includeIncoming ? pass.owned : pass.sent).filter { $0.peerId == peerId }
+            var stableIds = Set<UInt32>()
+            history.forEachVisibleMessageItemNode { node in
+                guard let item = node.item, node.view.window != nil, !node.isHidden else { return }
+                for (message, _) in item.content where ids.contains(message.id) {
+                    stableIds.insert(message.stableId)
+                }
+            }
+            guard !ids.isEmpty, stableIds.count == ids.count, history.demoDustEvent == nil else {
+                self.fail("deleteSent: expected one visible native deletion batch")
+                return
+            }
+            // Register every bubble before the single Postbox transaction. The
+            // list owns both the particle effect and the collapse of the gap.
+            history.demoDustEvent = { [weak self, weak pass] snapshots in
+                guard let self, let pass, self.messagePass === pass, !self.didFinishPass else { return }
+                if let snapshots, snapshots != ids {
+                    self.fail("deleteSent: incomplete native dust batch")
+                    return
+                }
+                self.log("dust " + self.jsonLine([
+                    "cue": cue, "event": snapshots == nil ? "finished" : "started",
+                    "at": self.round3(self.now),
+                    "ids": ids.map { "\($0.peerId.toInt64()):\($0.namespace):\($0.id)" }.sorted()
+                ]))
+            }
+            history.setCurrentDeleteAnimationCorrelationIds(stableIds)
         }
         let _ = (self.removePassMessages(peerIds: [peerId], cue: cue, includeIncoming: includeIncoming)
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in

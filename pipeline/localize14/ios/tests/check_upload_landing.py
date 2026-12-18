@@ -28,7 +28,8 @@ def landing(path):
     cues = {beat['cue']: round(beat['actual'] * 60) for beat in report['beats']}
     # The sheet has uncovered the icon by 300 ms. Stop before the deliberate
     # return scroll. Horizontal motion is still expected during the landing.
-    start, stop = cues['send'] + 18, min(cues['return'], cues['restore'])
+    start = cues['send'] + 18
+    stop = min(cues[key] for key in ('return', 'cleanup', 'restore') if key in cues)
     if stop - start < 24:
         raise ValueError('Too little time to observe the handoff')
     frames = []

@@ -156,6 +156,11 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
         raise ValueError('Inconsistent duration and frame count')
     script['maxFrameRate'] = FPS
     data = read(path) if path.is_file() else {}
+    if 'dustSpeed' in data:
+        speed = data['dustSpeed']
+        if type(speed) not in (int, float) or not math.isfinite(speed) or speed <= 0:
+            raise ValueError('Expected a positive native dust speed')
+        script['dustSpeed'] = speed
     checks = data.get('checks', {})
     cues = data['cues'] if 'cues' in data else catalog_cues(script['beats'])
     if 'history' in data:
@@ -163,11 +168,20 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
     beats = script['beats']
     if len(cues) != len(beats):
         raise ValueError('Timeline and localized catalog have different lengths')
-    by_id = {cue['id']: beat for cue, beat in zip(cues, beats)}
+    active = []
     for cue, beat in zip(cues, beats):
         action = beat.get('name', beat['action'])
+        if cue.get('omit') is True:
+            if cue != {'match': action, 'omit': True}:
+                raise ValueError(f'Invalid omitted action for {action}')
+            continue
         if cue.pop('match', action) != action:
             raise ValueError(f'Unexpected action for {cue["id"]}')
+        active.append((cue, beat))
+    beats = script['beats'] = [beat for cue, beat in active]
+    by_id = {cue['id']: beat for cue, beat in active}
+    for cue, beat in active:
+        action = beat.get('name', beat['action'])
         if 'settled' in cue:
             cue['settled'] = by_id[cue['settled']]['target']
         if 'params' in cue:
@@ -192,12 +206,14 @@ def apply_timeline(script, profile, motion=None, *, scene=None):
         row = {k: beat[k] for k in fields if k in beat}
         if beat.get('name') == 'dragTab':
             row['dragRing'] = beat.get('params', {}).get('ring', True)
+        if beat.get('name') == 'deleteSent' and beat.get('params', {}).get('dust'):
+            row['nativeDust'] = True
         manifest.append(row)
     return dict(scene=key, frames=count, region=script['region'], warmup=script.get('warmup', False),
                 checks=checks, beats=manifest)
 
 
-def verify_pass(plan, beats, receipts, warmup=False, bottom=()):
+def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=()):
     """Match events by cue, including overlapping actions and multiple sends."""
     actions = {b['cue']['id']: b for b in pass_beats(plan['beats'], warmup)}
     actual = {b['cue']: b['actual'] for b in beats}
@@ -251,6 +267,15 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=()):
         raise ValueError(f'Missing message events: {expected.keys() - completed.keys()}')
     if 'removed' in expected.values() and owned:
         raise ValueError('Pass messages still present after cleanup')
+    batches = {key for key, action in actions.items() if action.get('nativeDust')}
+    if len(dust) != 2 * len(batches) or {e['cue'] for e in dust} != batches:
+        raise ValueError('Missing or unexpected native dust callbacks')
+    for key in batches:
+        events = [e for e in dust if e['cue'] == key]
+        if ([e['event'] for e in events] != ['started', 'finished']
+                or any(sorted(e['ids']) != sorted(completed[key]['ids']) for e in events)
+                or not actual[key] <= events[0]['at'] < events[1]['at'] <= plan['frames'] / FPS):
+            raise ValueError('Native deletion must animate the whole batch together and finish inside the clip')
     required = {key for key, action in actions.items() if action['cue'].get('checkBottom')}
     if len(bottom) != len(required) or {row['cue'] for row in bottom} != required:
         raise ValueError('Missing or unexpected chat position checks')

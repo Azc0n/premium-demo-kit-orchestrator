@@ -25,14 +25,12 @@ class MotionTests(unittest.TestCase):
         beats = {b['cue']['id']: b for b in self.script['beats']}
         self.assertEqual(beats['files']['target'], 'sheet.button:Файл')
         self.assertEqual({k: v['motion'] for k, v in beats.items() if 'motion' in v}, self.motion)
-        self.assertNotIn('by', beats['return'])
-        self.assertNotIn('historyTravel', beats['return']['params'])
-        self.assertTrue(beats['return']['params']['topAtStart'])
-        self.assertTrue(beats['return']['params']['track'])
+        self.assertFalse(any(b['action'] == 'scroll' for b in beats.values()))
+        self.assertTrue(beats['cleanup']['params']['dust'])
 
     def test_gesture_controls(self):
         drag = {'action': 'swipe'}
-        config = {'settle': .05, 'move': self.motion['return']['move'], 'release': .1}
+        config = {'settle': .05, 'move': self.motion['attach']['sheet'], 'release': .1}
         apply_motion({'drag': drag}, {'drag': config})
         self.assertEqual(drag['motion'], config)
         with self.assertRaises(ValueError):
@@ -43,10 +41,10 @@ class MotionTests(unittest.TestCase):
             {'typo': {}}, {'start': {'hold': 1}}, {'attach': {'flight': {}}},
             {'send': {'sheet': {'duration': .2}}}, {'files': {'bounce': {'distance': 2}}},
             {'size': {'scale': True}}, {'badge': {'hold': float('nan')}},
-            {'return': {'move': {'duration': 0, 'bezier': [0, 0, 1, 1]}}},
-            {'return': {'move': {'duration': 1, 'bezier': [-1, 0, 0, 1]}}},
-            {'return': {'move': {'duration': 1, 'bezier': [0, 0, 1, 1], 'spring': {}}}},
-            {'return': {'move': {'duration': 1, 'spring': {'mass': 1, 'stiffness': 0, 'damping': 10}}}},
+            {'attach': {'sheet': {'duration': 0, 'bezier': [0, 0, 1, 1]}}},
+            {'attach': {'sheet': {'duration': 1, 'bezier': [-1, 0, 0, 1]}}},
+            {'attach': {'sheet': {'duration': 1, 'bezier': [0, 0, 1, 1], 'spring': {}}}},
+            {'attach': {'sheet': {'duration': 1, 'spring': {'mass': 1, 'stiffness': 0, 'damping': 10}}}},
             {'stickers': {'stickers': {'🦆': {'phase': 1, 'rate': 1}}}},
         ]:
             with self.subTest(config=config), self.assertRaises(ValueError):

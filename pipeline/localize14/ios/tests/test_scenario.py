@@ -3,6 +3,7 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 import av
 import numpy as np
@@ -71,7 +72,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(len(history), 5)
         self.assertEqual(history[-1]['media']['type'], 'video')
         self.assertEqual([b.get('name', b['action']) for b in script['beats']],
-                         original[:5] + ['deliverIncomingMessage'] + original[5:])
+                         original[:5] + ['deliverIncomingMessage'] + [name for name in original[5:] if name != 'scroll'])
         by_id = {b['cue']['id']: b for b in script['beats']}
         self.assertEqual(by_id['reply']['params'], {'peer': script['start']['peer'], 'from': 'Артур',
                                                     'text': '4 ГБ?', 'replyToMessage': 0})
@@ -83,7 +84,8 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(by_id['restore']['text'], draft)
         self.assertEqual(by_id['rewind']['params']['message'], 1)
         self.assertEqual(by_id['rewind']['params']['loopFrom'], 'download')
-        self.assertEqual(by_id['return']['params']['toMessage'], 2)
+        self.assertTrue(by_id['cleanup']['params']['dust'])
+        self.assertGreater(script['dustSpeed'], 0)
         self.assertTrue(by_id['cleanup']['params']['includeIncoming'])
 
     def test_reject_stale_history_mapping(self):
@@ -93,6 +95,18 @@ class ScenarioTests(unittest.TestCase):
             take['profile']['groups'][0]['messages'][index].update(change)
             with self.subTest(change=change), self.assertRaises(ValueError):
                 apply_timeline(take['script'], take['profile'])
+
+    def test_native_return_rejects_changed_catalog_and_invalid_clock(self):
+        timeline = read(P / 'timelines/more_upload.json')
+        for value in (0, -1, True, float('nan'), '2'):
+            take = copy.deepcopy(self.catalog['more_upload'])
+            with self.subTest(speed=value), patch('scenario.read', return_value=dict(timeline, dustSpeed=value)):
+                with self.assertRaisesRegex(ValueError, 'dust speed'):
+                    apply_timeline(take['script'], take['profile'])
+        take = self.catalog['more_upload']
+        next(b for b in take['script']['beats'] if b['action'] == 'scroll')['action'] = 'tap'
+        with self.assertRaisesRegex(ValueError, 'Invalid omitted action'):
+            apply_timeline(take['script'], take['profile'])
 
     def test_motion_binding_does_not_depend_on_cue_names(self):
         from motion import apply_motion, verify_motion
@@ -158,6 +172,18 @@ class ReceiptTests(unittest.TestCase):
         validate_dependencies(self.plan['beats'], 3)
         verify_pass(self.plan, self.rows, self.events, warmup=True)
         verify_pass(self.plan, self.rows, self.events)
+
+    def test_native_deletion_requires_one_visible_batch_and_its_completion(self):
+        self.plan['frames'] = 180
+        self.plan['beats'][4]['nativeDust'] = True
+        start = dict(cue='reset', at=2.27, event='started', ids=['peer:c1', 'peer:c2'])
+        finish = dict(start, at=2.95, event='finished')
+        verify_pass(self.plan, self.rows, self.events, dust=[start, finish])
+        for batch in ([], [start], [finish, start], [start, start, finish],
+                      [dict(start, ids=['peer:c2']), finish], [start, dict(finish, ids=['peer:c3'])],
+                      [dict(start, at=1.99), finish], [start, dict(finish, at=3.01)]):
+            with self.subTest(batch=batch), self.assertRaises(ValueError):
+                verify_pass(self.plan, self.rows, self.events, dust=batch)
 
     def test_reply_must_land_above_input_before_next_action_and_be_removed(self):
         self.plan['beats'][:2] = [

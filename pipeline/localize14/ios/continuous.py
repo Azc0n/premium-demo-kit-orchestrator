@@ -46,10 +46,12 @@ def events(root):
     if plan['warmup']:
         if 'warmup warm-up done\n' not in log:
             raise ValueError('Warm-up did not finish')
-        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True, bottom=rows('warmup bottom '))
+        verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True,
+                    bottom=rows('warmup bottom '), dust=rows('warmup dust '))
     beats, receipts = rows('beat '), rows('message ')
     bottom = rows('bottom ')
-    actions = verify_pass(plan, beats, receipts, bottom=bottom)
+    dust = rows('dust ')
+    actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust)
     motion_path = root / 'motion.json'
     motion = read(motion_path) if motion_path.is_file() else {}
     transitions = rows('motion ')
@@ -77,7 +79,7 @@ def events(root):
     return dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
                 beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
                         if k in beat} for beat in beats],
-                messages=receipts, bottom=bottom, motion=motion, transitions=transitions,
+                messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
                 settled=rows('settled '), taps=taps, stalls=stalls)
 

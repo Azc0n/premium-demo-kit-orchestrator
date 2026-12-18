@@ -21,9 +21,10 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(actions['files']['cue']['settled'], 'sheet.button:Файл')
         self.assertEqual(actions['size']['cue']['settled'], actions['send']['target'])
         self.assertEqual(actions['send']['cue']['after'], 'size')
-        self.assertEqual(actions['return']['cue']['overlap'], 'restore')
-        self.assertEqual(actions['cleanup']['cue']['overlap'], 'return')
-        self.assertLess(actions['cleanup']['cue']['delay'], actions['return']['duration'])
+        self.assertNotIn('return', actions)
+        self.assertEqual(actions['cleanup']['cue']['when'], 'confirm')
+        self.assertTrue(actions['cleanup']['cue']['checkBottom'])
+        self.assertLess(actions['cleanup']['cue']['latest'], actions['restore']['cue']['earliest'])
 
     def test_reject_preloaded_file(self):
         self.profile['groups'][0]['messages'].append({'from': 'me', 'text': 'Presets.zip'})

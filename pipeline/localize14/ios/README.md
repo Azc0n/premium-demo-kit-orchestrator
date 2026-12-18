@@ -73,9 +73,11 @@ An extra cue with `"match":"deliverIncomingMessage", "replyFromHistory":5` takes
 
 Use `checkBottom` on a cue to require the newest message to be visible above the input panel. The report's `bottom` rows contain the message ID and gap in points. For a cue triggered by receipt or confirmation, the ID must match that event. Both passes are verified.
 
-Cue `params` override the corresponding catalog parameters. In the upload scene, `logGeometry` with `rememberPosition` records the initial bubble positions. A scroll with `toMessage`, `topAtStart` and `track` follows the original video back to its measured position as the input grows. Message indices in client commands count from the newest message. The video's index changes from 0 to 1 after the reply and to 2 after the file arrives. Set `includeIncoming` on `deleteSent` to remove both arrivals and confirmed sends from this pass in the open chat.
+Cue `params` override the corresponding catalog parameters. A row such as `{"match":"scroll","omit":true}` consumes the matching catalog action without scheduling it. This keeps the original catalog intact when the native list already handles the return.
 
-The file picker covers the video during `restartDownload`. Its `loopFrom` parameter references the original download cue. The client seeks to elapsed time since that cue minus the clip duration. This accounts for a late picker transition and keeps the seek out of the visible return scroll.
+In the upload scene, `deleteSent` uses `includeIncoming` and `dust` together. The client registers both visible bubbles for Telegram's deletion animation and removes their IDs in one transaction. The native chat list closes the gap. The next draft starts returning after deletion begins. The scene's `dustSpeed` sets the demo client's particle clock for this loop. With `dust` enabled, verification requires one start and one finish for the exact set of removed IDs in each pass. The layer must finish by the end of the clip. See `dust` in the export report.
+
+The file picker covers the video during `restartDownload`. Its `loopFrom` parameter references the original download cue. The client seeks to elapsed time since that cue minus the clip duration. This accounts for a late picker transition and keeps the seek hidden.
 
 An attachment with `prepareCaptionAt` uses the named cue once the file row settles. While the picker covers the chat, the client retains the attributed draft for the current peer and clears the input. This lets the panel shrink before Telegram measures the destination of the file animation. Only the matching native send can consume this caption. The export checks that both passes handed the caption to the selected file.
 
@@ -103,10 +105,9 @@ A track specifies a duration in seconds and one easing function. For example, `{
 | `files` | `bounce` with `distance` in points and separate `down` and `up` tracks for the tab switch. |
 | `send` | `flight.x` and `flight.y` tracks start together. The shorter axis stops while the longer one finishes. The sheet can move concurrently. |
 | All three taps | `hold` in seconds from finger down to finger up. |
-| `return` | One `move` track controls the return to the measured starting position. |
 | `stickers` | `stickers` maps emoji to a `phase` in [0, 1) at exported frame zero and a `rate` in source frames per 60 Hz tick. Use `*` as a fallback. |
 
-Direct client scripts can also set `motion.move`, `motion.settle` and `motion.release` for a drag or swipe. The latter two are seconds before and after the movement. This scene uses taps and a programmatic return scroll. Keep the last movement within the timeline's cleanup deadline. Check display gaps, video playback and message stability separately from the frame rate.
+Direct client scripts can also set `motion.move`, `motion.settle` and `motion.release` for a drag or swipe. The latter two are seconds before and after the movement. For scenes using a return scroll, `logGeometry` with `rememberPosition` records the initial bubble positions. A scroll with `toMessage`, `topAtStart` and `track` follows the message back to its measured position as the input grows. Check display gaps, video playback and message stability separately from the frame rate.
 
 Run the scheduler and export checks locally with
 
@@ -133,4 +134,4 @@ Check the file landing in a continuous export with its adjacent timing JSON. For
 python pipeline/localize14/ios/tests/check_upload_landing.py outputs/Timeline/more_upload.mp4
 ```
 
-This tracks the green document icon from 300 ms after the send tap until the draft starts returning. A vertical step over two pixels fails the check. The initial flight, horizontal easing and deliberate return scroll are outside this metric.
+This tracks the green document icon from 300 ms after the send tap until deletion, return scrolling or draft restoration begins, whichever comes first. A vertical step over two pixels fails the check.

@@ -4735,11 +4735,15 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                         }
                         self.dustEffectLayer?.removeFromSuperlayer()
                         self.dustEffectLayer = nil
+                        let event = self.demoDustEvent
+                        self.demoDustEvent = nil
+                        event?(nil)
                     }
                 }
                 if let dustEffectLayer = self.dustEffectLayer {
                     let demoStart = CACurrentMediaTime()
                     var demoTimings: [String] = []
+                    var demoSnapshots = Set<MessageId>()
                     for itemNode in foundItemNodes {
                         let demoItemStart = CACurrentMediaTime()
                         defer {
@@ -4752,8 +4756,12 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                         }
                         let itemFrame = itemNode.layer.convert(subFrame, to: dustEffectLayer)
                         dustEffectLayer.addItem(frame: itemFrame, image: image)
+                        if self.demoDustEvent != nil, let item = itemNode.item {
+                            demoSnapshots.formUnion(item.content.map { $0.0.id })
+                        }
                         itemNode.isHidden = true
                     }
+                    self.demoDustEvent?(demoSnapshots)
                     if TelegramOfflineDemo.isEnabled {
                         // demo (todo clip): the dust's start cost, logged by the script runner after clearChat
                         TelegramOfflineDemo.lastDustTiming = "\(Int((CACurrentMediaTime() - demoStart) * 1000)) ms: " + demoTimings.joined(separator: ", ")
@@ -6034,6 +6042,8 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
     }
     
     private var currentDeleteAnimationCorrelationIds = Set<UInt32>()
+    // A timeline observes one native batch. nil marks the layer's becameEmpty callback.
+    var demoDustEvent: ((Set<MessageId>?) -> Void)?
     func setCurrentDeleteAnimationCorrelationIds(_ value: Set<UInt32>) {
         self.currentDeleteAnimationCorrelationIds = value
     }

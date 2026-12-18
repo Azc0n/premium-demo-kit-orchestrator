@@ -1,5 +1,6 @@
 {
   "history": {"through":4, "media":"video", "tailCount":3},
+  "dustSpeed": 4.5,
   "checks": {
     "loop": ["t0", "end"],
     "attachments": [
@@ -10,7 +11,7 @@
     {"id":"download", "match":"startDownload", "at":-5.0, "params":{"message":0}},
     {"id":"stickers", "match":"playSticker", "after":"download", "delay":0.1},
     {"id":"draft", "match":"type", "at":-1.0},
-    {"id":"start", "match":"logGeometry", "at":0.0, "checkBottom":true, "params":{"rememberPosition":true}},
+    {"id":"start", "match":"logGeometry", "at":0.0, "checkBottom":true},
     {"id":"badge", "match":"pillZoom", "at":0.1, "params":{"message":0}},
     {"id":"reply", "match":"deliverIncomingMessage", "replyFromHistory":5, "after":"badge", "delay":0.05, "latest":1.4},
     {"id":"attach", "match":"tap", "when":"reply", "delay":0.65, "earliest":1.966667, "checkBottom":true, "native":["sheetIn"]},
@@ -19,9 +20,9 @@
     {"id":"send", "match":"tap", "after":"size", "delay":0.033333, "latest":4.75, "sends":true, "messageCount":1, "native":["sheetOut","flight"]},
     {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.05, "latest":5.1, "params":{"newest":true}},
     {"id":"rewind", "match":"restartDownload", "after":"files", "settled":"send", "delay":0.06, "earliest":3.45, "latest":4.05, "params":{"message":1, "loopFrom":"download"}},
-    {"id":"restore", "match":"type", "when":"confirm", "delay":0.95, "earliest":5.816667, "latest":5.88, "checkBottom":true, "params":{"growLines":false}},
-    {"id":"return", "match":"scroll", "overlap":"restore", "delay":0.016667, "latest":5.88, "params":{"toMessage":2, "topAtStart":true, "track":true}},
-    {"id":"cleanup", "match":"deleteSent", "overlap":"return", "delay":0.316667, "latest":6.5, "params":{"includeIncoming":true}},
+    {"id":"restore", "match":"type", "when":"confirm", "delay":1.1, "earliest":5.90, "latest":5.98, "params":{"growLines":false}},
+    {"match":"scroll", "omit":true},
+    {"id":"cleanup", "match":"deleteSent", "when":"confirm", "delay":0.72, "earliest":5.45, "latest":5.55, "checkBottom":true, "params":{"includeIncoming":true, "dust":true}},
     {"id":"finish", "match":"logGeometry", "when":"cleanup", "delay":0.12, "earliest":6.49, "checkBottom":true},
     {"id":"stop", "match":"end", "at":7.0}
   ]
