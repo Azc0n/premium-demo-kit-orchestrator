@@ -183,7 +183,7 @@ def retime_catalog(beats, duration):
     return math.ceil(mapped(duration) * FPS - 1e-7)
 
 
-def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=None):
+def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=None, directed=False):
     """Preserve localization. Scene-specific rules live beside the scene's cues."""
     key = scene or script['feature']
     path = scene_path(key)
@@ -197,6 +197,23 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
         raise ValueError('Inconsistent duration and frame count')
     script['maxFrameRate'] = FPS
     data = read(path) if path.is_file() else {}
+    if directed:
+        from direction import compose
+        data = compose(key, script, data)
+        if key == 'faster_download':
+            # The return scroll lands on the repeated group of files. Keep
+            # their labels in the same display minute across the seam.
+            messages = initial_history(script, profile)
+            if len(messages) != 13:
+                raise ValueError('Unexpected download history')
+            for index, message in enumerate(messages):
+                message['time'] = f'9:41:{6 + 4 * index:02d} PM'
+    if 'windowHeight' in data:
+        # A full-height bottom sheet can otherwise place its native controls
+        # beneath the 402 × 603 pt delivery window.
+        if script['region'] != 'top' or data['windowHeight'] != 603:
+            raise ValueError('Expected a 603 pt top window')
+        script['windowHeight'] = data['windowHeight']
     name = motion_profile if motion_profile is not None else data.get('motionProfile')
     style = load_profile(name) if name is not None else None
     if style and motion is None:
@@ -236,7 +253,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     by_id = {cue['id']: beat for cue, beat in active}
     for cue, beat in active:
         action = beat.get('name', beat['action'])
-        if 'settled' in cue:
+        if 'settled' in cue and cue['settled'] not in ('@idle', '@chat'):
             cue['settled'] = by_id[cue['settled']]['target']
         if 'params' in cue:
             params = cue.pop('params')
@@ -275,6 +292,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
         row = {k: beat[k] for k in fields if k in beat}
         if beat.get('name') == 'dragTab':
             row['dragRing'] = beat.get('params', {}).get('ring', True)
+            if directed:
+                row['dragDuration'] = beat.get('params', {}).get('duration', .6)
         if beat.get('name') == 'deleteSent' and beat.get('params', {}).get('dust'):
             row['nativeDust'] = True
         manifest.append(row)
@@ -282,6 +301,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
                 checks=checks, beats=manifest)
     if style:
         plan['motionProfile'] = dict(name=name, **style)
+    if directed:
+        plan['directed'] = True
     return plan
 
 
@@ -398,10 +419,15 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
 
 def verify_touches(actions, beats, taps):
     fingers = []
+    collection_times = []
     for beat in beats:
         spec = actions[beat['cue']]
         if spec.get('hidden'):
             continue
+        if spec.get('name') == 'giftCollection':
+            # The tab reports its native center via a callback after the
+            # command beat. Only the tap receipt carries those coordinates.
+            collection_times.append(beat['actual'])
         if spec['action'] in FINGERS or (spec['action'] == 'back' and spec.get('hidden') is False and 'x' in beat):
             fingers.append((beat['actual'], beat['x'], beat['y']))
     actual = [(tap['t'], tap['x'], tap['y']) for tap in taps]
@@ -409,6 +435,11 @@ def verify_touches(actions, beats, taps):
         if finger not in actual:
             raise ValueError('Touch log and client clock disagree')
         actual.remove(finger)
+    for t in collection_times:
+        hits = [(t, tap['x'], tap['y']) for tap in taps if tap['t'] == t and tap.get('kind') == 'tap']
+        if len(hits) != 1 or hits[0] not in actual:
+            raise ValueError('Missing or ambiguous collection tap')
+        actual.remove(hits[0])
     # A programmatic drag has a ring but no finger beat.
     rings = [beat['actual'] for beat in beats if actions[beat['cue']].get('dragRing')]
     if sorted(rings) != sorted(t for t, _, _ in actual):

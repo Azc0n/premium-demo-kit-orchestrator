@@ -1,0 +1,20 @@
+{
+  "frames": 726,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "savedTagsDemo", "match": "savedTagsDemo", "after": "logGeometry0", "role": "large"},
+    {"id": "saved", "match": "tap", "after": "savedTagsDemo", "delay": 0.9, "settled": "saved", "role": "large"},
+    {"id": "longPress", "match": "longPress", "after": "saved", "delay": 0.766667, "settled": "longPress", "role": "large", "window": 1.05},
+    {"id": "tag", "match": "tap", "after": "longPress", "delay": 1.233333, "role": "large"},
+    {"id": "dismissOverlays", "match": "dismissOverlays", "after": "longPress", "delay": 1.233333, "role": "large"},
+    {"id": "tap6", "match": "tap", "after": "longPress", "delay": 2.05, "settled": "@idle", "role": "large"},
+    {"id": "scroll", "match": "scroll", "after": "tap6", "delay": 0.666667, "role": "large"},
+    {"id": "tagFilterCrossfade8", "match": "tagFilterCrossfade", "after": "scroll", "delay": 0.7, "role": "large"},
+    {"id": "firstFilter", "match": "tap", "after": "tagFilterCrossfade8", "delay": 0.316667, "role": "large"},
+    {"id": "tagFilterCrossfade10", "match": "tagFilterCrossfade", "after": "firstFilter", "delay": 1.316667, "role": "large"},
+    {"id": "secondFilter", "match": "tap", "after": "tagFilterCrossfade10", "delay": 0.3, "role": "large"},
+    {"id": "pop", "match": "pop", "after": "secondFilter", "delay": 1.05, "role": "large"},
+    {"id": "logGeometry13", "match": "logGeometry", "at": 12.033333},
+    {"id": "end", "match": "end", "at": 12.3}
+  ]
+}

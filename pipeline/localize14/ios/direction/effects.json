@@ -1,0 +1,26 @@
+{
+  "frames": 1167,
+  "cues": [
+    {"id": "keyboardInCrop", "match": "keyboardInCrop", "at": -1.65},
+    {"id": "type1", "match": "type", "at": -1.2},
+    {"id": "prerenderEffects", "match": "prerenderEffects", "at": -0.9},
+    {"id": "logGeometry3", "match": "logGeometry", "at": 0},
+    {"id": "options", "match": "longPress", "after": "logGeometry3", "delay": 0.633333, "settled": "options", "role": "large", "window": 1},
+    {"id": "logGeometry5", "match": "logGeometry", "after": "options", "delay": 0.75},
+    {"id": "tap6", "match": "tap", "after": "logGeometry5", "delay": 0.7, "settled": "tap6", "role": "large"},
+    {"id": "tap7", "match": "tap", "after": "tap6", "delay": 2.016667, "role": "large"},
+    {"id": "tap8", "match": "tap", "after": "tap7", "delay": 0.566667, "role": "large"},
+    {"id": "logGeometry9", "match": "logGeometry", "after": "tap8", "delay": 1.283333},
+    {"id": "browse", "match": "scroll", "after": "logGeometry9", "delay": 0.083333, "role": "large"},
+    {"id": "logGeometry11", "match": "logGeometry", "overlap": "browse", "delay": 0.883333},
+    {"id": "tap12", "match": "tap", "after": "browse", "delay": 0.266667, "role": "large"},
+    {"id": "send", "match": "tap", "after": "tap12", "delay": 2.5, "settled": "send", "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.066667},
+    {"id": "deliver15", "match": "deliver", "after": "confirmSentMessages", "delay": 2.366667, "role": "text"},
+    {"id": "deliver16", "match": "deliver", "after": "deliver15", "delay": 2.5, "role": "text"},
+    {"id": "return", "match": "clearChat", "after": "deliver16", "delay": 2.15, "role": "large"},
+    {"id": "type18", "match": "type", "overlap": "return", "delay": 0.416667, "role": "text"},
+    {"id": "logGeometry19", "match": "logGeometry", "at": 19.383333},
+    {"id": "end", "match": "end", "at": 19.65}
+  ]
+}

@@ -28,13 +28,19 @@ def measure(tail, head):
     def steps(sequence):
         return [transition(a, b) for a, b in zip(sequence, sequence[1:])]
 
-    adjacent = steps(tail) + steps(head)
+    outgoing, incoming = steps(tail), steps(head)
+    adjacent = outgoing + incoming
     changed, motion = transition(tail[-1], head[0])
     area_limit = max(value for value, _ in adjacent)
     motion_limit = max((value for _, value in adjacent if value is not None), default=0.)
     # Conservative review flags, not a resampling rule. Text rasterization
     # and a ping-pong animation at rest can cause small differences.
+    # A screen can still be leaving the frame at the cut. In that case the
+    # last few steps mask a large jump into a nearly stationary first shot.
+    # Keep ordinary movement through the seam, including embedded movies.
+    quiet_side = min(max(area for area, _ in side) for side in (outgoing, incoming))
     inspect = (changed > max(1., 2 * area_limit + .25)
+               or changed > max(7., 3 * quiet_side + .5)
                or (motion is not None and motion > max(1.5, 2 * motion_limit + .5)))
     return dict(changed_pct=round(changed, 3), nearby_max_pct=round(area_limit, 3),
                 motion_p90_px=None if motion is None else round(motion, 3),

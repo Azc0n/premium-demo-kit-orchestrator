@@ -6,6 +6,10 @@ import numpy as np
 from scenario import FPS
 
 
+class CaptureMiss(ValueError):
+    """The simulator dropped a required sample. Only a fresh take can recover it."""
+
+
 def ordered_frames(decoded, pts, clock):
     """Match decoded pictures to presentation order, keeping equal timestamps stable."""
     pending = defaultdict(deque)
@@ -30,6 +34,48 @@ def ordered_frames(decoded, pts, clock):
         raise ValueError('Truncated or inconsistent source clock')
 
 
+def retain_cadence(selected, ticks, unit):
+    """Keep contiguous 60 Hz runs that drift across a sample boundary.
+
+    A skip and a repeat can be separated by several ticks. Match only
+    complementary pairs with regular source spacing, in either order.
+    No pictures are synthesized, and the sync frame never moves.
+    """
+    retained = []
+    for n in np.flatnonzero(np.diff(selected) == 0):
+        i = selected[n]
+        if i != selected[n + 1]:
+            continue
+        # Inspect up to a third of a second each way. A timestamp must be
+        # within 0.7 ticks of its slot, including at the most distant end.
+        for distance in range(1, FPS // 3 + 1):
+            found = False
+            for step in (1, -1):
+                edge = n if step > 0 else n + 1
+                dest = edge + step * distance
+                limit = dest + step
+                if dest <= 0 or not 0 <= limit < len(selected):
+                    continue
+                candidate = i + step * distance
+                if (selected[dest] != candidate - step or
+                        (selected[limit] - candidate) * step < 1):
+                    continue
+                offsets = step * np.arange(1, distance + 1)
+                src, dst = i + offsets, edge + offsets
+                if (np.any(selected[dst] != src - step) or
+                        np.max(np.abs(ticks[src] - dst * unit)) * 10 > 7 * unit or
+                        np.any(np.abs((ticks[src] - ticks[src-step]) * step - unit) * 3 > unit) or
+                        abs(ticks[selected[limit]] - ticks[candidate]) * 3 < 2 * unit):
+                    continue
+                selected[dst] = src
+                retained.extend(dst.tolist())
+                found = True
+                break
+            if found:
+                break
+    return sorted(retained)
+
+
 def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     """Prefer the final complete update before the midpoint of each pair of ticks."""
     pts = np.asarray(times)
@@ -46,11 +92,11 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
         ticks = (pts - pts[marker]) * time_base.numerator * FPS
     ticks += phase * unit
     if ticks[-1] < (count - 1) * unit:
-        raise ValueError('Recording ended early')
+        raise CaptureMiss('Recording ended early')
     ends = (2 * np.arange(count) + 1) * unit
     selected = (2 * ticks).searchsorted(ends, side='left') - 1
     if selected[0] < 0 or 2 * ticks[selected[0]] < -unit:
-        raise ValueError('Recording missed the first frame')
+        raise CaptureMiss('Recording missed the first frame')
     # Sometimes two separate 60 Hz updates straddle a bin edge by a few
     # milliseconds (e.g. t=315.6, 316.4, 317.7). Keep both actual pictures
     # rather than jumping over the first and holding the second twice. Never
@@ -62,7 +108,9 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
                 and 3 * (ticks[i] - ticks[i - 1]) >= 2 * unit):
             selected[n] -= 1
             recovered.append(int(n))
+    runs = retain_cadence(selected, ticks, unit)
     if clock is not None:
+        clock['retained_cadence'] = runs
         clock['retained_updates'] = recovered
     return selected
 
@@ -96,7 +144,7 @@ def select_frames(decoded, pts, time_base, width, report):
         if phase is not None:
             break
     else:
-        raise ValueError('No sync stripe')
+        raise CaptureMiss('No sync stripe')
     count = report['frames']
     mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock)
     start = float(pts[index] * time_base) - phase / FPS
@@ -127,4 +175,4 @@ def select_frames(decoded, pts, time_base, width, report):
         elif recent and wanted >= recent[0][0]:
             yield recent[wanted - recent[0][0]][1]
         else:
-            raise ValueError('Sync pre-roll not available')
+            raise CaptureMiss('Sync pre-roll not available')

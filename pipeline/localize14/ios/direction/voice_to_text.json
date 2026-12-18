@@ -1,0 +1,21 @@
+{
+  "frames": 714,
+  "cues": [
+    {"id": "playSticker", "match": "playSticker", "at": -0.5, "params": {"frame": 150, "period": 714, "rate": 1.0084033613445378}},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "setActivity2", "match": "setActivity", "after": "logGeometry1", "delay": 0.05, "settled": "@chat", "role": "large"},
+    {"id": "deliver3", "match": "deliver", "after": "setActivity2", "delay": 0.9, "role": "text"},
+    {"id": "transcribe", "match": "tap", "after": "deliver3", "delay": 1.266667, "settled": "transcribe", "role": "large"},
+    {"id": "setActivity5", "match": "setActivity", "after": "transcribe", "delay": 0.4, "role": "large"},
+    {"id": "deliver6", "match": "deliver", "after": "setActivity5", "delay": 0.983333, "role": "text"},
+    {"id": "showVideoText", "match": "tap", "after": "deliver6", "delay": 0.8, "settled": "showVideoText", "role": "large"},
+    {"id": "record", "match": "longPress", "after": "showVideoText", "delay": 0.483333, "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "record", "delay": 0.133333},
+    {"id": "sendVoice", "match": "tap", "after": "confirmSentMessages", "delay": 0.7, "role": "large"},
+    {"id": "addReaction", "match": "addReaction", "after": "sendVoice", "delay": 1.85, "role": "accent"},
+    {"id": "fadeReactionEffects", "match": "fadeReactionEffects", "after": "addReaction", "delay": 0.7, "role": "large"},
+    {"id": "slideReset", "match": "slideReset", "after": "fadeReactionEffects", "delay": 0.2, "role": "large"},
+    {"id": "logGeometry14", "match": "logGeometry", "at": 11.833333},
+    {"id": "end", "match": "end", "at": 12.1}
+  ]
+}

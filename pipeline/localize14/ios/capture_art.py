@@ -15,6 +15,8 @@ def artwork(actions, beats):
     def frames(command):
         return [round(beat['actual'] * FPS) for beat in beats if actions[beat['cue']].get('name') == command]
 
+    if frames('folderTagsGeometry') and frames('playTitleEmojiStatus'):
+        return dict(name='folderTags', first=3, last=178)
     hide = frames('blinkMessage')
     if not hide or not frames('openNoAdsDemo'):
         return None
@@ -73,5 +75,13 @@ def duck_bite(images, report, temp):
             yield frame
 
 
+def folder_tags(images, report, temp):
+    """Pulse the matching tabs and tags in the same live list."""
+    from folders import highlight
+    scaled = (cv.resize(frame, (780, 1170), interpolation=cv.INTER_AREA) for frame in images)
+    yield from highlight(scaled, report['folder_tags'], live_tail=True)
+
+
 # Additional artwork should own only its explicit window and never draw taps.
-RENDERERS = {'duckBite': (BiteSource.width, BiteSource.height, duck_bite)}
+RENDERERS = {'duckBite': (BiteSource.width, BiteSource.height, duck_bite),
+             'folderTags': (780, 1170, folder_tags)}

@@ -1,0 +1,24 @@
+{
+  "frames": 528,
+  "cues": [
+    {"id": "parkHeaderLottie0", "match": "parkHeaderLottie", "at": -4.3},
+    {"id": "parkHeaderLottie1", "match": "parkHeaderLottie", "at": -0.6},
+    {"id": "logGeometry2", "match": "logGeometry", "at": 0},
+    {"id": "restartHeaderLottie", "match": "restartHeaderLottie", "after": "logGeometry2", "delay": 0.033333, "role": "large"},
+    {"id": "type4", "match": "type", "after": "restartHeaderLottie", "delay": 0.383333, "role": "text"},
+    {"id": "addBot", "match": "tap", "after": "type4", "delay": 1.083333, "settled": "addBot", "role": "large"},
+    {"id": "customerChat", "match": "open", "overlap": "addBot", "delay": 0.066667, "role": "large"},
+    {"id": "deliver7", "match": "deliver", "after": "customerChat", "delay": 0.366667, "settled": "@chat", "role": "text"},
+    {"id": "deliver8", "match": "deliver", "after": "deliver7", "delay": 0.883333, "role": "text"},
+    {"id": "deliver9", "match": "deliver", "after": "deliver8", "delay": 0.7, "role": "text"},
+    {"id": "deliver10", "match": "deliver", "after": "deliver9", "delay": 0.75, "role": "text"},
+    {"id": "pauseBot", "match": "tap", "after": "deliver10", "delay": 0.883333, "settled": "pauseBot", "role": "large"},
+    {"id": "type12", "match": "type", "after": "pauseBot", "delay": 0.416667, "role": "text"},
+    {"id": "reply", "match": "tap", "after": "type12", "delay": 0.666667, "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "reply", "delay": 0.066667},
+    {"id": "parkHeaderLottie15", "match": "parkHeaderLottie", "after": "confirmSentMessages", "delay": 0.45, "role": "large"},
+    {"id": "returnToStart", "match": "returnToStart", "overlap": "parkHeaderLottie15", "delay": 0.083333, "role": "large"},
+    {"id": "logGeometry17", "match": "logGeometry", "at": 8.733333},
+    {"id": "end", "match": "end", "at": 9.0}
+  ]
+}

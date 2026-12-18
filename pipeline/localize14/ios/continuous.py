@@ -1,5 +1,6 @@
 """Opt-in single-pass iOS capture. The localized client owns all UI motion."""
 import argparse
+import csv
 import json
 from itertools import chain
 from pathlib import Path
@@ -15,7 +16,7 @@ from native import I, P, R, calibrated, record, read, write
 import finish_clip as clip
 import judder
 from capture_art import artwork, RENDERERS
-from capture_clock import select_frames, slots, sync_phase
+from capture_clock import CaptureMiss, select_frames, slots, sync_phase
 from loop_check import inspect_loop
 from motion import verify_motion
 from scenario import FPS, apply_timeline, scene_path, verify_pass, verify_touches
@@ -38,13 +39,20 @@ def capture_plan(root):
                 warmup=script.get('warmup', False), checks={}, beats=script['beats'], legacy=True)
 
 
+def log_rows(log, prefix):
+    # The inline-media loader logs "message grid: ... frames ready" during
+    # warm-up. Keep rejecting malformed receipts in both passes.
+    return [json.loads(line[len(prefix):]) for line in log.splitlines()
+            if line.startswith(prefix) and not line.startswith(('message grid:', 'warmup message grid:'))]
+
+
 def events(root):
     """Check the client actually ran the compiled timeline, including the reset."""
     plan = capture_plan(root)
     log = (root / 'autopilot.log').read_text()
 
     def rows(prefix):
-        return [json.loads(line[len(prefix):]) for line in log.splitlines() if line.startswith(prefix)]
+        return log_rows(log, prefix)
 
     if (re.search(r'^(?:warmup )?error:', log, re.M)
             or [e['aborted'] for e in rows('done ')] != [False]
@@ -97,11 +105,17 @@ def events(root):
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     report['artwork'] = artwork(actions, beats)
+    if report['artwork'] and report['artwork']['name'] == 'folderTags':
+        geometry, = rows('folderTagsGeometry ')
+        report['folder_tags'] = geometry['folderTags']
     if 'stickerFlight' in plan['checks']:
         from sticker_flight import verify
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
     if 'loopRegions' in plan['checks']:
         report['loop_regions'] = plan['checks']['loopRegions']
+    if plan.get('directed'):
+        from direction import verify_direction
+        report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
     return report
 
 
@@ -213,7 +227,7 @@ def render(root, dest, *, rings=True, loop_preview=False):
             raise subprocess.CalledProcessError(encoder.returncode, cmd)
         verify_export(output, report['frames'])
         report['judder'] = judder.inspect(output, report, clean)
-        if loop_preview or report['loop_geometry_matches'] is not None or 'loop_regions' in report:
+        if loop_preview or report['loop_geometry_matches'] is not None or 'loop_regions' in report or 'direction' in report:
             report['loop_visual'] = inspect_loop(output, report['frames'], report.get('loop_regions'))
             print('Loop regions to inspect:', report['loop_visual']['inspect'])
         if loop_preview:
@@ -292,6 +306,9 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
         except (ValueError, subprocess.SubprocessError, OSError) as exc:
             entry.update(status='failed', error=str(exc))
             write(manifest, selection)
+            if isinstance(exc, CaptureMiss) and number <= retakes:
+                print('Retrying incomplete capture:', exc, flush=True)
+                continue
             if best is None:
                 raise
             print('Retake failed, keeping the best completed pass:', exc)
@@ -316,14 +333,39 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
     return best
 
 
+def record_set(base, folder, lang, device, **options):
+    """Run each feature once through the same whole-take recorder as a single scene."""
+    features = sorted({key.split('/')[0] for key in read(P / 'catalog.json')})
+    folder.mkdir(parents=True, exist_ok=True)
+    failures = []
+    with (folder / 'recordings.csv').open('w', encoding='utf-8', newline='') as f:
+        rows = csv.writer(f)
+        rows.writerow(['scene', 'frames', 'attempts', 'winner', 'judder', 'review', 'error'])
+        for i, key in enumerate(features, 1):
+            print(f'[{i}/{len(features)}] {key}', flush=True)
+            try:
+                report = record_best(base, folder / (key + '.mp4'), lang, key, device, directed=True, **options)
+            except (ValueError, subprocess.SubprocessError, OSError) as exc:
+                failures.append(key)
+                rows.writerow([key, '', '', '', '', '', str(exc)])
+            else:
+                choice = report['selection']
+                rows.writerow([key, report['frames'], len(choice['attempts']), choice['winner'],
+                               report['judder']['flagged'], choice['needs_review'], ''])
+            f.flush()
+    if failures:
+        raise RuntimeError('Recording failed for ' + ', '.join(failures))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scene', default=FEATURE, help='Catalog key including any take suffix')
+    parser.add_argument('--scene', default=FEATURE, help='Catalog key, directed feature name or all for the directed set')
     parser.add_argument('--lang', default='en')
     parser.add_argument('--device', type=int, default=1)
     parser.add_argument('--retakes', type=int, choices=range(4),
                         help='Maximum additional full passes for visible judder or calibration (default 3)')
     parser.add_argument('--motion-profile', help='Shared motion profile, for example expressive')
+    parser.add_argument('--directed', action='store_true', help='Require an authored whole-feature timeline and client motion receipts')
     parser.add_argument('--capture-codec', choices=('h264', 'hevc'), help='Raw simulator capture only. Default h264')
     parser.add_argument('--workspace', type=Path, default=I / 'timeline',
                         help='Independent directory for the raw take and localized script')
@@ -334,11 +376,20 @@ if __name__ == '__main__':
     parser.add_argument('--loop-preview', action='store_true', help='Check the seam and save a separate .loop.mp4 with three cycles')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.reuse and (args.capture_codec or args.motion_profile or args.retakes is not None):
+    if args.reuse and (args.directed or args.capture_codec or args.motion_profile or args.retakes is not None):
         parser.error('Codec, profile and retake options require a new recording')
     base = args.workspace.resolve()
+    if args.scene == 'all':
+        if not args.directed or args.lang != 'en' or args.motion or args.motion_profile:
+            parser.error('Use --scene all --directed --lang en with the shared motion profile')
+        folder = args.output or R / 'outputs' / 'Timeline' / args.lang
+        record_set(base, folder, args.lang, args.device, capture_codec=args.capture_codec or 'h264',
+                   retakes=3 if args.retakes is None else args.retakes,
+                   rings=not args.no_rings, loop_preview=args.loop_preview)
+        raise SystemExit(0)
     scene_path(args.scene)
-    if args.scene not in read(P / 'catalog.json'):
+    from direction import CROSS_SCREEN
+    if args.scene not in read(P / 'catalog.json') and not ((args.directed or args.reuse) and args.scene in CROSS_SCREEN):
         parser.error('unknown catalog scene')
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     if args.reuse:
@@ -348,6 +399,6 @@ if __name__ == '__main__':
         if args.motion and not isinstance(motion, dict):
             parser.error('--motion must contain a JSON object')
         record_best(base, dest, args.lang, args.scene, args.device, motion=motion,
-                    motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264',
+                    motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264', directed=args.directed,
                     retakes=3 if args.retakes is None else args.retakes,
                     rings=not args.no_rings, loop_preview=args.loop_preview)

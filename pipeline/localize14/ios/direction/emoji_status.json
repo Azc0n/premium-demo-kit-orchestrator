@@ -1,0 +1,27 @@
+{
+  "frames": 1320,
+  "cues": [
+    {"id": "logGeometry", "match": "logGeometry", "at": 0},
+    {"id": "rowPulse", "match": "rowPulse", "after": "logGeometry", "role": "accent"},
+    {"id": "status", "match": "tap", "after": "rowPulse", "delay": 1.0, "settled": "status", "role": "large"},
+    {"id": "expand", "match": "tap", "after": "status", "delay": 1.1, "settled": "expand", "role": "large"},
+    {"id": "tap4", "match": "tap", "after": "expand", "delay": 1.866667, "role": "large"},
+    {"id": "scrollReactionPanel", "match": "scrollReactionPanel", "after": "tap4", "delay": 0.9, "role": "large"},
+    {"id": "choose", "match": "press", "after": "scrollReactionPanel", "delay": 2.433333, "role": "large", "window": 1},
+    {"id": "timer", "match": "tap", "after": "choose", "delay": 0.866667, "settled": "timer", "role": "large"},
+    {"id": "chatList", "match": "open", "after": "timer", "delay": 1.816667, "role": "large"},
+    {"id": "setEmojiStatus9", "match": "setEmojiStatus", "after": "chatList", "delay": 1.0, "role": "accent"},
+    {"id": "setEmojiStatus10", "match": "setEmojiStatus", "after": "setEmojiStatus9", "delay": 0.533333, "role": "accent"},
+    {"id": "setEmojiStatus11", "match": "setEmojiStatus", "after": "setEmojiStatus10", "delay": 0.483333, "role": "accent"},
+    {"id": "videoChatSetup", "match": "videoChatSetup", "after": "setEmojiStatus11", "delay": 0.516667, "role": "large"},
+    {"id": "call", "match": "open", "after": "videoChatSetup", "delay": 0.15, "role": "large"},
+    {"id": "join", "match": "tap", "after": "call", "delay": 1.983333, "role": "large"},
+    {"id": "statusBurst15", "match": "statusBurst", "after": "join", "delay": 0.833333, "role": "accent"},
+    {"id": "statusBurst16", "match": "statusBurst", "after": "statusBurst15", "delay": 1.016667, "role": "accent"},
+    {"id": "statusBurst17", "match": "statusBurst", "after": "statusBurst16", "delay": 1.016667, "role": "accent"},
+    {"id": "videoChatEnd18", "match": "videoChatEnd", "after": "statusBurst17", "delay": 0.633333, "role": "large"},
+    {"id": "setEmojiStatus19", "match": "setEmojiStatus", "after": "videoChatEnd18", "delay": 0.05, "role": "accent"},
+    {"id": "videoChatEnd20", "match": "videoChatEnd", "after": "setEmojiStatus19", "delay": 0.5, "role": "large"},
+    {"id": "setEmojiStatus21", "match": "setEmojiStatus", "after": "videoChatEnd20", "delay": 0.8, "role": "accent"}
+  ]
+}

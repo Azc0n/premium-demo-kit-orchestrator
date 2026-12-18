@@ -302,7 +302,7 @@ public extension TelegramEngine {
         public func sendMessageShortcut(peerId: EnginePeer.Id, id: Int32) {
             if TelegramOfflineDemo.isEnabled {
                 // quick_replies: offline the server never sends the shortcut's messages: copy them into the chat
-                let receipt = TelegramOfflineDemo.captureShortcut
+                let receipt = TelegramOfflineDemo.captureGeneratedMessages
                 let _ = (offlineDemoSendShortcut(account: self.account, peerId: peerId, shortcutId: id, timestamp: TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970))
                 |> deliverOnMainQueue).startStandalone(next: { ids in receipt?(ids) })
                 return

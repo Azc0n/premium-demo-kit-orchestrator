@@ -1,0 +1,16 @@
+{
+  "frames": 293,
+  "cues": [
+    {"id": "seekInlineVideo", "match": "seekInlineVideo", "at": -0.285},
+    {"id": "playSticker", "match": "playSticker", "at": 0},
+    {"id": "logGeometry2", "match": "logGeometry", "at": 0},
+    {"id": "reveal", "match": "scroll", "after": "logGeometry2", "delay": 0.516667, "settled": "@idle", "role": "large"},
+    {"id": "close", "match": "tap", "at": 2.333333, "role": "large"},
+    {"id": "bite", "match": "openNoAdsDemo", "at": 2.333333, "role": "large"},
+    {"id": "blinkMessage", "match": "blinkMessage", "at": 2.333333},
+    {"id": "logGeometry7", "match": "logGeometry", "after": "bite", "delay": 1.283333},
+    {"id": "restore", "match": "scroll", "after": "logGeometry7", "delay": 0.25, "role": "large"},
+    {"id": "logGeometry9", "match": "logGeometry", "at": 4.816666},
+    {"id": "end", "match": "end", "at": 5.083333}
+  ]
+}

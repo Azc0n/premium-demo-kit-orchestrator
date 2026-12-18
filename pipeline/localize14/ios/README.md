@@ -21,6 +21,32 @@ Keep the simulator running through finishing. If the pipeline reports missed pre
 
 ## Continuous iOS captures
 
+### Directed English set
+
+Use the client built from this checkout. The English set has 32 feature names. Each name records a full story, including the screen changes in `last_seen`, `message_privacy` and `message_privacy_legacy`. Pass the base feature name to the recorder.
+
+```sh
+P=pipeline/localize14/ios
+W=.local/locale14/ios/studio
+python "$P/tests/check_scenarios.py" --lang en --directed
+python "$P/continuous.py" --directed --scene all --lang en --device 1 \
+    --workspace "$W" --capture-codec hevc --retakes 2 --output outputs/English-iOS
+```
+
+The full run uses one simulator sequentially. `recordings.csv` tracks completed takes, judder candidates and failures. The command exits with an error after the last feature if any recording failed. To retry one feature, give its name and an output file.
+
+```sh
+python "$P/continuous.py" --directed --scene message_privacy --lang en --device 1 \
+    --workspace "$W" --capture-codec hevc --retakes 2 \
+    --output outputs/English-iOS/message_privacy.mp4
+```
+
+The files under `direction/` specify the order, overlaps, interface readiness checks and reading holds. The file upload story uses its existing graph under `timelines/`. A missing graph stops the capture. In each graph, `after` follows a real start plus the duration of a gesture, `overlap` follows its start, and `when` waits for a client event. Fixed anchors keep the pre-roll, sticker phase and recording boundary aligned. The `settled` check waits for a stable target, a quiet transition window (`@idle`), or a ready chat (`@chat`).
+
+The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
+
+### Individual catalog takes
+
 Use the simulator setup above with a client built from this checkout. `--scene` takes the localized catalog key, including any take suffix. It defaults to `more_upload` for compatibility. From the repository root, run
 
 ```sh

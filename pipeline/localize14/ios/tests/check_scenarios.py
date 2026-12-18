@@ -11,13 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from native import I, P, R, locate, prepare, read, write
 from motion import compiled_motion
 from scenario import apply_timeline
+from direction import CROSS_SCREEN, prepare_story
 
 
-def compile_fixture(language, scene, folder, motion_profile=None):
+def compile_fixture(language, scene, folder, motion_profile=None, directed=False):
     with tempfile.TemporaryDirectory(dir=folder) as temp, contextlib.redirect_stdout(io.StringIO()):
-        dst, _, _ = prepare(language, scene, Path(temp))
+        if directed and scene in CROSS_SCREEN:
+            dst, _, _ = prepare_story(prepare, language, scene, Path(temp))
+        else:
+            dst, _, _ = prepare(language, scene, Path(temp))
         script = read(dst / 'script.json')
-        plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile)
+        plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile, directed=directed)
         motion = compiled_motion(script['beats'])
         return dict(scene=language + '/' + scene, lead=script['lead'], deadline=script['duration'] + script['tail'],
                     nativeDurationScale=script.get('nativeDurationScale', 1),
@@ -28,6 +32,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lang', default='en', help='Language code or all')
     parser.add_argument('--motion-profile', help='Apply a shared profile to the entire test catalog')
+    parser.add_argument('--directed', action='store_true')
     args = parser.parse_args()
     languages = [r['code'] for r in read(locate('languages.json'))['languages']]
     if args.lang != 'all':
@@ -39,9 +44,10 @@ if __name__ == '__main__':
         folder = Path(folder)
         fixtures = []
         for lang in languages:
-            for scene in read(P / 'catalog.json'):
+            scenes = read(P / 'catalog.json')
+            for scene in sorted({s.split('/')[0] for s in scenes} if args.directed else scenes):
                 try:
-                    fixtures.append(compile_fixture(lang, scene, folder, args.motion_profile))
+                    fixtures.append(compile_fixture(lang, scene, folder, args.motion_profile, args.directed))
                 except Exception as exc:
                     raise ValueError(f'Cannot prepare {lang}/{scene}') from exc
         write(folder / 'fixtures.json', fixtures)

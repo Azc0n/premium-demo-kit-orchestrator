@@ -1,0 +1,18 @@
+{
+  "frames": 654,
+  "cues": [
+    {"id": "playSticker0", "match": "playSticker", "at": -0.5},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "type2", "match": "type", "after": "logGeometry1", "delay": 0.45, "settled": "@chat", "role": "text"},
+    {"id": "browse", "match": "drag", "after": "type2", "delay": 1.216667, "role": "large"},
+    {"id": "type4", "match": "type", "after": "browse", "delay": 0.066667, "role": "text"},
+    {"id": "reservation", "match": "tap", "after": "type4", "delay": 2.266667, "settled": "reservation", "role": "large"},
+    {"id": "injectMessage", "match": "injectMessage", "after": "reservation", "delay": 0.85, "role": "text"},
+    {"id": "type7", "match": "type", "after": "injectMessage", "delay": 0.633333, "role": "text"},
+    {"id": "special", "match": "tap", "after": "type7", "delay": 1.1, "settled": "special", "role": "large"},
+    {"id": "playSticker9", "match": "playSticker", "at": 8.6, "params": {"frame": 32}},
+    {"id": "slideReset", "match": "slideReset", "after": "playSticker9", "delay": 1.133333, "role": "large"},
+    {"id": "logGeometry11", "match": "logGeometry", "at": 10.833333},
+    {"id": "end", "match": "end", "at": 11.1}
+  ]
+}

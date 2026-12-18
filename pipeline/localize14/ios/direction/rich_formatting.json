@@ -1,0 +1,29 @@
+{
+  "frames": 909,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "title", "match": "type", "after": "logGeometry0", "role": "text"},
+    {"id": "richEditorArmPhoto", "match": "richEditorArmPhoto", "after": "title", "delay": 0.1, "role": "large"},
+    {"id": "richEditorArmTable", "match": "richEditorArmTable", "after": "richEditorArmPhoto", "delay": 0.05, "role": "large"},
+    {"id": "article", "match": "type", "after": "richEditorArmTable", "delay": 0.5, "settled": "@chat", "role": "text"},
+    {"id": "effectBurst5", "match": "effectBurst", "after": "article", "delay": 0.283333, "role": "accent"},
+    {"id": "richEditorAnimate", "match": "richEditorAnimate", "after": "effectBurst5", "delay": 0.833333, "role": "large"},
+    {"id": "photo", "match": "tap", "after": "richEditorAnimate", "delay": 0.433333, "role": "large"},
+    {"id": "effectBurst8", "match": "effectBurst", "after": "photo", "delay": 0.466667, "role": "accent"},
+    {"id": "richEditorFocus9", "match": "richEditorFocus", "after": "effectBurst8", "delay": 0.083333, "role": "large"},
+    {"id": "table", "match": "tap", "after": "richEditorFocus9", "delay": 0.583333, "settled": "@idle", "role": "large"},
+    {"id": "tap11", "match": "tap", "after": "table", "delay": 0.966667, "role": "large"},
+    {"id": "richEditorFocus12", "match": "richEditorFocus", "after": "tap11", "delay": 1.1, "role": "large"},
+    {"id": "tap13", "match": "tap", "after": "richEditorFocus12", "delay": 0.033333, "role": "large"},
+    {"id": "richEditorScroll", "match": "richEditorScroll", "after": "tap13", "delay": 0.1, "role": "large"},
+    {"id": "richEditorReveal15", "match": "richEditorReveal", "after": "richEditorScroll", "delay": 0.45, "role": "text"},
+    {"id": "richEditorFocus16", "match": "richEditorFocus", "after": "richEditorReveal15", "delay": 0.516667, "role": "large"},
+    {"id": "tap17", "match": "tap", "after": "richEditorFocus16", "delay": 0.05, "role": "large"},
+    {"id": "richEditorReveal18", "match": "richEditorReveal", "after": "tap17", "delay": 0.65, "role": "text"},
+    {"id": "richEditorReveal19", "match": "richEditorReveal", "after": "richEditorReveal18", "delay": 0.4, "role": "text"},
+    {"id": "send", "match": "tap", "after": "richEditorReveal19", "delay": 5.166667, "settled": "@idle", "role": "large"},
+    {"id": "richEditorSend", "match": "richEditorSend", "overlap": "send", "role": "large"},
+    {"id": "logGeometry22", "match": "logGeometry", "at": 15.083333},
+    {"id": "end", "match": "end", "at": 15.35}
+  ]
+}

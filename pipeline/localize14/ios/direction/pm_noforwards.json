@@ -1,0 +1,19 @@
+{
+  "frames": 828,
+  "cues": [
+    {"id": "playSticker", "match": "playSticker", "at": -0.5, "params": {"frame": 131, "period": 828, "rate": 0.966183574879227}},
+    {"id": "profile", "match": "tap", "at": 0.333333, "settled": "profile", "role": "large"},
+    {"id": "restrict", "match": "tap", "after": "profile", "delay": 1.15, "settled": "restrict", "role": "large"},
+    {"id": "confirm", "match": "tap", "after": "restrict", "delay": 1.5, "settled": "confirm", "role": "large"},
+    {"id": "back", "match": "tap", "after": "confirm", "delay": 2.0, "role": "large"},
+    {"id": "contextMenuShowsRestrictedItemsOnce", "match": "contextMenuShowsRestrictedItemsOnce", "after": "back", "delay": 0.933333, "role": "large"},
+    {"id": "menu", "match": "longPress", "after": "contextMenuShowsRestrictedItemsOnce", "delay": 0.6, "settled": "@idle", "role": "large", "window": 1.04},
+    {"id": "redHighlight", "match": "redHighlight", "after": "menu", "delay": 0.533333, "role": "accent"},
+    {"id": "removeRestrictedItems", "match": "removeRestrictedItems", "after": "redHighlight", "delay": 0.9, "role": "large"},
+    {"id": "dismissOverlays", "match": "dismissOverlays", "after": "removeRestrictedItems", "delay": 1.633333, "role": "large"},
+    {"id": "hideMessages", "match": "hideMessages", "after": "dismissOverlays", "delay": 0.666667, "role": "large"},
+    {"id": "resetNoForwards", "match": "resetNoForwards", "after": "hideMessages", "delay": 0.5, "role": "large"},
+    {"id": "showMessages", "match": "showMessages", "after": "resetNoForwards", "delay": 0.25, "role": "large"},
+    {"id": "end", "match": "end", "at": 14.0}
+  ]
+}

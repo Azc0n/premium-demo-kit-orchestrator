@@ -953,6 +953,8 @@ final class OfflineDemoScriptRunner: NSObject {
     private var syncFrameState: Int = 0
     /// The clock's origin: the clip's first frame (`go` + `lead`), in `CACurrentMediaTime()`.
     private var passStart: CFTimeInterval = 0.0
+    private var stage = OfflineDemoStage()
+    private var restoreScreen: (() -> Void)?
     private var effectMotion: OfflineDemoMotion?
     private var stickerMotion: [String: OfflineDemoMotion.Sticker]?
     private var tapBeat: OfflineDemoScript.Beat?
@@ -1915,10 +1917,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
                 self.log("navigate: Chatbots pushed")
             })
-        case "messagePrivacy":
+        case "messagePrivacy", "freshMessagePrivacy":
             // message_privacy: Settings, then Privacy ▸ Messages pushed without animation, on Everybody, with the profile's
             // "Remove Fee" exceptions (the Privacy and Security list waits for privacy settings that never come offline)
-            navigationController.popToRoot(animated: false)
+            if screen == "messagePrivacy" { navigationController.popToRoot(animated: false) }
             guard self.selectTab(self.rootController?.accountSettingsController as? ViewController) else {
                 self.log("navigate: no settings tab")
                 completion(false)
@@ -1932,7 +1934,11 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 let controller = incomingMessagePrivacyScreen(context: self.context, value: .everybody, exceptions: .enableContacts(enableFor: exceptionPeers, disableFor: [:], enableForPremium: false, enableForBots: false), update: { _ in })
-                navigationController.pushViewController(controller, animated: false)
+                if screen == "freshMessagePrivacy", let root = navigationController.viewControllers.first {
+                    navigationController.setViewControllers([root, controller], animated: true)
+                } else {
+                    navigationController.pushViewController(controller, animated: false)
+                }
                 Queue.mainQueue().after(0.6) {
                     settled(true)
                 }
@@ -2099,6 +2105,8 @@ final class OfflineDemoScriptRunner: NSObject {
     // MARK: - Passes
 
     private func timelineTargetSettled(_ name: String) -> Bool {
+        if name == "@idle" { return self.stage.settled }
+        if name == "@chat" { return self.stage.settled && self.targets.currentChat != nil }
         guard let target = try? self.targets.resolve(name), let window = target.window,
               window.bounds.contains(target.center),
               let layer = target.view.layer.presentation(), let root = window.layer.presentation() else {
@@ -2128,6 +2136,8 @@ final class OfflineDemoScriptRunner: NSObject {
     }
 
     private func runPass(warmUp: Bool, completion: @escaping () -> Void) {
+        self.stage = OfflineDemoStage()
+        self.restoreScreen = nil
         self.isWarmUp = warmUp
         self.isAborted = false
         self.didFinishPass = false
@@ -2251,7 +2261,12 @@ final class OfflineDemoScriptRunner: NSObject {
         self.tickClipTime = (self.displayLink?.timestamp).map { $0 - self.passStart } ?? self.now
         let now = self.now
         if !self.isWarmUp, let bar = self.syncBarView {
-            if self.syncFrameState == 0 && now >= -0.004 {
+            if self.timeline != nil && self.syncFrameState == 0 && now >= -0.6 && now < -0.004 {
+                // simctl can coalesce the first updates after a static settings
+                // screen. Wake the encoder before the two sync colors. Only the
+                // off-crop strip changes, and neutral gray cannot trigger sync.
+                bar.backgroundColor = Int((now * 60.0).rounded()).isMultiple(of: 2) ? .darkGray : .black
+            } else if self.syncFrameState == 0 && now >= -0.004 {
                 bar.backgroundColor = UIColor(red: 1.0, green: 0.0, blue: 1.0, alpha: 1.0)
                 self.syncFrameState = 1
             } else if self.syncFrameState == 1 {
@@ -2398,7 +2413,9 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         if self.timeline != nil {
             TelegramOfflineDemo.captureEnqueue = nil
-            TelegramOfflineDemo.captureShortcut = nil
+            self.stage.finish { self.log("stage " + self.jsonLine($0)) }
+            self.restoreScreen = nil
+            TelegramOfflineDemo.captureGeneratedMessages = nil
             if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty || self.messagePass.caption != nil) {
                 self.log("error: incomplete timeline or native message callback")
                 self.isAborted = true
@@ -2490,6 +2507,12 @@ final class OfflineDemoScriptRunner: NSObject {
 
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
+        if let cue = beat.cue {
+            self.stage.start(cue, scale: self.script.nativeDurationScale)
+            if beat.name == "folderTagsGeometry", let tabs = self.chatListController?.demoFolderTabsView {
+                self.stage.accent(tabs.layer)
+            }
+        }
         // Once the picker covers the composer, move its attributed draft to the
         // attachment. Let the input collapse before measuring the file flight.
         if beat.cue != nil, beat.params?["prepareCaption"]?.boolValue == true {
@@ -4518,7 +4541,35 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let path = beat.params?["path"]?.arrayValue?.compactMap { $0.stringValue }
         self.logBeat(beat, index: index, scheduled: scheduled, actual: self.now, fields: ["screen": screen])
-        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: beat.params?["animated"]?.boolValue ?? true, settle: 0.0) { [weak self] ok in
+        if screen == "settings", beat.cue?.stage != nil, let scroll,
+           let profile = self.rootController?.accountSettingsController as? PeerInfoScreenImpl {
+            // Restore the underlying screen before it slides back into view.
+            self.applyProfileScroll(profile, scroll)
+        }
+        if screen == "resumeSettings" {
+            guard let restore = self.restoreScreen else {
+                self.fail("no saved settings controller")
+                return
+            }
+            self.restoreScreen = nil
+            restore()
+            self.log("navigation " + self.jsonLine(["id": beat.cue?.id ?? "", "screen": screen, "at": self.round3(self.now)]))
+            return
+        }
+        if beat.params?["remember"]?.boolValue == true, let navigation = self.navigationController {
+            let stack = navigation.viewControllers
+            self.restoreScreen = { [weak navigation] in
+                navigation?.setViewControllers(stack, animated: true)
+            }
+        }
+        let stage = self.stage
+        stage.navigatingScreen(true)
+        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: beat.params?["animated"]?.boolValue ?? true, settle: 0.0) { [weak self, weak stage] ok in
+            guard let stage, self?.stage === stage else { return }
+            stage.navigatingScreen(false)
+            if let self, ok, beat.cue?.stage != nil {
+                self.log("navigation " + self.jsonLine(["id": beat.cue?.id ?? "", "screen": screen, "at": self.round3(self.now)]))
+            }
             if !ok {
                 self?.fail("beat \(index): could not open \(screen)")
             }
@@ -4573,7 +4624,7 @@ final class OfflineDemoScriptRunner: NSObject {
     private func installMessageReceipts() {
         let pass = self.messagePass
         guard let timeline = self.timeline else { return }
-        TelegramOfflineDemo.captureShortcut = { [weak pass] ids in
+        TelegramOfflineDemo.captureGeneratedMessages = { [weak pass] ids in
             pass?.owned.formUnion(ids)
         }
         TelegramOfflineDemo.captureEnqueue = { [weak self, weak pass, weak timeline] peer in
@@ -5759,7 +5810,8 @@ final class OfflineDemoScriptRunner: NSObject {
         animation.duration = duration
         animation.timingFunction = CAMediaTimingFunction(name: up ? .easeOut : .easeInEaseOut)
         layer.transform = target
-        layer.add(animation, forKey: "demoBubbleZoom")
+        let zoom = self.stage.bubbleZoom(animation, from: from, to: target)
+        layer.add(zoom, forKey: "demoBubbleZoom")
         if self.script.feature == "faster_download", n == 11 || n == 7 {
             // Keep the visual gutters as the document grows. Apply a presentation offset
             // in the history's own axis, without fighting the scrolling list's layout.
@@ -5781,8 +5833,12 @@ final class OfflineDemoScriptRunner: NSObject {
                     movement.fillMode = .forwards
                     movement.isRemovedOnCompletion = false
                 } else {
-                    guard let previous = siblingLayer.animation(forKey: roomKey) as? CABasicAnimation else { continue }
-                    movement.fromValue = previous.toValue
+                    // The stage may have replaced the outward animation by
+                    // sampled keys. Read the final additive offset in both cases.
+                    let previous = siblingLayer.animation(forKey: roomKey)
+                    guard let offset = (previous as? CABasicAnimation)?.toValue
+                        ?? (previous as? CAKeyframeAnimation)?.values?.last else { continue }
+                    movement.fromValue = offset
                     movement.toValue = NSNumber(value: 0.0)
                 }
                 siblingLayer.add(movement, forKey: roomKey)
@@ -5791,12 +5847,12 @@ final class OfflineDemoScriptRunner: NSObject {
         let shadow = CABasicAnimation(keyPath: "shadowOpacity")
         shadow.fromValue = layer.presentation()?.shadowOpacity ?? layer.shadowOpacity
         shadow.toValue = up ? 0.22 : 0.0
-        shadow.duration = duration
+        shadow.duration = zoom.duration
         layer.shadowOpacity = up ? 0.22 : 0.0
         layer.add(shadow, forKey: "demoBubbleZoomShadow")
         if !up {
             self.zoomBaseTransforms[key] = nil
-            Queue.mainQueue().after(duration) {
+            Queue.mainQueue().after(zoom.duration) {
                 layer.zPosition = 0.0
             }
         }
@@ -6520,5 +6576,148 @@ final class OfflineDemoLottieStepper: NSObject {
             link.invalidate()
             self.link = nil
         }
+    }
+}
+
+// MARK: - Native cue motion
+
+
+// Only staged promo cues can opt into this adapter. Limit it to short,
+// non-repeating UI transitions. The renderers for stickers, video and the
+// display-link scroll tracks keep their own clocks.
+private final class OfflineDemoStage {
+    private static var installed = false
+    private static weak var current: OfflineDemoStage?
+    private var cue: String = ""
+    private var role: String = ""
+    private var peak: Double = 0.34
+    private var deadline: Double = 0
+    private var scale: Double = 1
+    private var busyUntil: Double = 0
+    private var navigating = 0
+    private var counts: [String: Int] = [:]
+    private var roles: [String: String] = [:]
+    private var longest: [String: Double] = [:]
+    private var layerKeys: [String: Set<String>] = [:]
+
+    func start(_ cue: OfflineDemoTimeline.Cue, scale: Double) {
+        guard let stage = cue.stage, TelegramOfflineDemo.isEnabled else { return }
+        Self.install()
+        Self.current = self
+        self.cue = cue.id
+        self.role = stage.role
+        self.peak = stage.peak
+        self.scale = scale
+        self.deadline = CACurrentMediaTime() + stage.window
+        self.roles[cue.id] = stage.role
+    }
+
+    var settled: Bool { self.navigating == 0 && CACurrentMediaTime() >= self.busyUntil }
+    func navigatingScreen(_ began: Bool) { self.navigating += began ? 1 : -1 }
+
+    func finish(_ report: ([String: Any]) -> Void) {
+        if Self.current === self { Self.current = nil }
+        for (key, role) in self.roles.sorted(by: { $0.key < $1.key }) {
+            report(["cue": key, "role": role, "layers": self.counts[key] ?? 0,
+                    "longest": self.longest[key] ?? 0, "properties": (self.layerKeys[key] ?? []).sorted()])
+        }
+    }
+
+    // Same hook mechanism as the demo-only frame-rate cap. Leave the caller's
+    // animation object untouched and submit exactly one animation per key.
+    private static func install() {
+        guard !self.installed else { return }
+        let selector = NSSelectorFromString("addAnimation:forKey:")
+        guard let method = class_getInstanceMethod(CALayer.self, selector) else { return }
+        typealias Add = @convention(c) (CALayer, Selector, CAAnimation, NSString?) -> Void
+        let add = unsafeBitCast(method_getImplementation(method), to: Add.self)
+        let block: @convention(block) (CALayer, CAAnimation, NSString?) -> Void = { layer, animation, key in
+            if Thread.isMainThread, let current = Self.current, let replacement = current.retime(animation, layer: layer) {
+                add(layer, selector, replacement, key)
+            } else {
+                add(layer, selector, animation, key)
+            }
+        }
+        method_setImplementation(method, imp_implementationWithBlock(block))
+        self.installed = true
+    }
+
+    private func register(_ key: String, _ duration: Double) {
+        self.counts[self.cue, default: 0] += 1
+        self.layerKeys[self.cue, default: []].insert(key)
+        self.longest[self.cue] = max(duration, self.longest[self.cue, default: 0])
+        self.busyUntil = max(self.busyUntil, CACurrentMediaTime() + duration)
+    }
+
+    func accent(_ layer: CALayer) {
+        guard Self.current === self else { return }
+        let track = OfflineDemoMotion.Track(duration: 0.32 * self.scale, peak: self.peak)
+        let pulse = CAKeyframeAnimation(keyPath: "transform.scale")
+        pulse.values = track.values.map { 1.0 + $0 * 0.035 } + track.values.dropFirst().map { 1.035 - $0 * 0.035 }
+        pulse.duration = 2 * track.duration
+        layer.add(pulse, forKey: "offlineDemo.tags")
+        self.register("transform.scale", pulse.duration)
+    }
+
+    func bubbleZoom(_ original: CABasicAnimation, from: CATransform3D, to: CATransform3D) -> CAAnimation {
+        guard Self.current === self, CACurrentMediaTime() <= self.deadline,
+              CATransform3DIsAffine(from), CATransform3DIsAffine(to) else { return original }
+        let a = CATransform3DGetAffineTransform(from)
+        let b = CATransform3DGetAffineTransform(to)
+        let track = OfflineDemoMotion.Track(duration: original.duration * self.scale, peak: self.peak)
+        let zoom = CAKeyframeAnimation(keyPath: "transform")
+        zoom.values = track.values.map { progress -> NSValue in
+            func mix(_ start: CGFloat, _ end: CGFloat) -> CGFloat {
+                return start + (end - start) * CGFloat(progress)
+            }
+            let value = CGAffineTransform(a: mix(a.a, b.a), b: mix(a.b, b.b), c: mix(a.c, b.c),
+                                          d: mix(a.d, b.d), tx: mix(a.tx, b.tx), ty: mix(a.ty, b.ty))
+            return NSValue(caTransform3D: CATransform3DMakeAffineTransform(value))
+        }
+        zoom.duration = track.duration
+        self.register("transform", zoom.duration)
+        return zoom
+    }
+
+    private func retime(_ animation: CAAnimation, layer: CALayer) -> CAAnimation? {
+        guard CACurrentMediaTime() <= self.deadline,
+              let basic = animation as? CABasicAnimation, let key = basic.keyPath,
+              !basic.isCumulative, !basic.autoreverses, basic.repeatCount == 0, basic.repeatDuration == 0,
+              basic.timeOffset == 0, basic.speed > 0, basic.byValue == nil,
+              (0.10 ... 0.72).contains(basic.duration / Double(basic.speed)) else { return nil }
+        let length = basic.duration * self.scale
+        let track = OfflineDemoMotion.Track(duration: length, peak: self.peak)
+        let result = CAKeyframeAnimation(keyPath: key)
+        switch key {
+        case "opacity", "cornerRadius", "transform.scale", "transform.scale.x", "transform.scale.y",
+             "position.x", "position.y", "bounds.origin.x", "bounds.origin.y", "bounds.size.height", "bounds.size.width",
+             "transform.translation.x", "transform.translation.y":
+            let from: Any? = basic.fromValue ?? (key == "opacity" && !basic.isAdditive ? layer.presentation()?.opacity : nil)
+            let to: Any? = basic.toValue ?? (key == "opacity" && !basic.isAdditive ? layer.opacity : nil)
+            guard let a = (from as? NSNumber)?.doubleValue, let b = (to as? NSNumber)?.doubleValue, abs(a-b) > 0.001 else { return nil }
+            result.values = track.values.map { a + (b-a) * $0 }
+        case "position", "bounds.origin":
+            guard let a = basic.fromValue as? CGPoint, let b = basic.toValue as? CGPoint, a != b else { return nil }
+            result.values = track.values.map { NSValue(cgPoint: CGPoint(x: a.x + (b.x-a.x) * CGFloat($0), y: a.y + (b.y-a.y) * CGFloat($0))) }
+        case "bounds":
+            guard let a = basic.fromValue as? CGRect, let b = basic.toValue as? CGRect, a != b else { return nil }
+            result.values = track.values.map { value -> NSValue in
+                let t = CGFloat(value)
+                let origin = CGPoint(x: a.origin.x + (b.origin.x - a.origin.x) * t, y: a.origin.y + (b.origin.y - a.origin.y) * t)
+                let size = CGSize(width: a.width + (b.width - a.width) * t, height: a.height + (b.height - a.height) * t)
+                return NSValue(cgRect: CGRect(origin: origin, size: size))
+            }
+        default: return nil
+        }
+        result.duration = length
+        result.beginTime = basic.beginTime
+        result.speed = basic.speed
+        result.isAdditive = basic.isAdditive
+        result.isRemovedOnCompletion = basic.isRemovedOnCompletion
+        result.fillMode = basic.fillMode
+        result.delegate = basic.delegate
+        result.timingFunction = CAMediaTimingFunction(name: .linear)
+        self.register(key, length / Double(result.speed))
+        return result
     }
 }

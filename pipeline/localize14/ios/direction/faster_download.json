@@ -1,0 +1,20 @@
+{
+  "frames": 591,
+  "cues": [
+    {"id": "playSticker", "match": "playSticker", "at": -0.5, "params": {"rate": 0.9137055837563451}},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "archive", "match": "tap", "after": "logGeometry1", "delay": 0.583333, "settled": "archive", "role": "large"},
+    {"id": "bubbleZoom3", "match": "bubbleZoom", "overlap": "archive", "delay": 0.05, "role": "accent"},
+    {"id": "bubbleZoom4", "match": "bubbleZoom", "after": "bubbleZoom3", "delay": 1.4, "role": "accent"},
+    {"id": "paper", "match": "tap", "after": "bubbleZoom4", "delay": 0.55, "settled": "@chat", "role": "large"},
+    {"id": "bubbleZoom6", "match": "bubbleZoom", "overlap": "paper", "delay": 0.083333, "role": "accent"},
+    {"id": "bubbleZoom7", "match": "bubbleZoom", "after": "bubbleZoom6", "delay": 1.3, "role": "accent"},
+    {"id": "scroll8", "match": "scroll", "after": "bubbleZoom7", "delay": 0.316667, "role": "large"},
+    {"id": "video", "match": "tap", "after": "scroll8", "delay": 0.25, "settled": "@chat", "role": "large"},
+    {"id": "bubbleZoom10", "match": "bubbleZoom", "overlap": "video", "delay": 0.016667, "role": "accent"},
+    {"id": "bubbleZoom11", "match": "bubbleZoom", "after": "bubbleZoom10", "delay": 2.733333, "role": "accent"},
+    {"id": "return", "match": "scroll", "after": "bubbleZoom11", "delay": 0.45, "role": "large"},
+    {"id": "logGeometry13", "match": "logGeometry", "at": 9.783333},
+    {"id": "end", "match": "end", "at": 10.05}
+  ]
+}

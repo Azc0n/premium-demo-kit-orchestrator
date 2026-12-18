@@ -1,0 +1,23 @@
+{
+  "frames": 609,
+  "cues": [
+    {"id": "parkHeaderLottie0", "match": "parkHeaderLottie", "at": -0.5},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "restartHeaderLottie", "match": "restartHeaderLottie", "after": "logGeometry1", "delay": 0.416667, "role": "large"},
+    {"id": "newLink", "match": "tap", "after": "restartHeaderLottie", "delay": 0.5, "settled": "newLink", "role": "large"},
+    {"id": "openWebsite", "match": "openWebsite", "after": "newLink", "delay": 0.733333, "role": "large"},
+    {"id": "type", "match": "type", "after": "openWebsite", "delay": 0.333333, "role": "text"},
+    {"id": "preview", "match": "tap", "after": "type", "delay": 1.65, "role": "large"},
+    {"id": "dismissEditor", "match": "dismissEditor", "overlap": "preview", "delay": 0.066667, "role": "large"},
+    {"id": "webEval", "match": "webEval", "overlap": "dismissEditor", "delay": 0.2, "role": "large"},
+    {"id": "visit", "match": "tap", "after": "webEval", "delay": 2.2, "role": "large"},
+    {"id": "webClick", "match": "webClick", "overlap": "visit", "delay": 0.016667, "role": "large"},
+    {"id": "send", "match": "tap", "after": "webClick", "delay": 0.933333, "settled": "send", "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.083333},
+    {"id": "injectMessage", "match": "injectMessage", "after": "confirmSentMessages", "delay": 0.533333, "role": "text"},
+    {"id": "parkHeaderLottie14", "match": "parkHeaderLottie", "after": "injectMessage", "delay": 0.633333, "role": "large"},
+    {"id": "backToLinks", "match": "backToLinks", "after": "parkHeaderLottie14", "delay": 0.266667, "role": "large"},
+    {"id": "logGeometry16", "match": "logGeometry", "at": 10.083333},
+    {"id": "end", "match": "end", "at": 10.35}
+  ]
+}

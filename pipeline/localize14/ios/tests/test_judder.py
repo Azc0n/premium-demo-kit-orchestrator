@@ -130,6 +130,8 @@ class RetakeTests(unittest.TestCase):
             result = results[int(number)-1]
             if result == 'error':
                 raise ValueError('incomplete timeline')
+            if result == 'miss':
+                raise c.CaptureMiss('No sync stripe')
             count, excess = result
             status = 'retry' if count else ('review' if excess else 'clear')
             motion = dict(flagged=count, excess_px=excess, events=[{}]*(count or int(bool(excess))),
@@ -169,6 +171,16 @@ class RetakeTests(unittest.TestCase):
         self.assertEqual(self.dest.read_text(), '02')
         self.assertTrue(self.run_passes([(1, 12)], retakes=0)['needs_review'])
         self.assertTrue(self.run_passes([(0, 1)])['needs_review'])
+
+    def test_capture_miss_needs_fresh_pass_in_same_budget(self):
+        selection = self.run_passes(['miss', (2, 4), 'miss'], retakes=2)
+        self.assertEqual(selection['winner'], 2)
+        self.assertEqual([a['status'] for a in selection['attempts']], ['failed', 'retry', 'failed'])
+        self.assertEqual(self.dest.read_text(), '02')
+        with self.assertRaises(c.CaptureMiss):
+            self.run_passes(['miss', 'miss'], retakes=1)
+        with self.assertRaisesRegex(ValueError, 'incomplete timeline'):
+            self.run_passes(['error'], retakes=2)
 
     def test_calibration_shares_budget_and_incomplete_passes_cannot_win(self):
         with patch.object(c, 'calibrated', side_effect=[False, True, True]):

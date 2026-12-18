@@ -376,7 +376,7 @@ def capture(lang,key,n,**options):
         out=record(lang,key,n,**options)
         if calibrated(lang,key,out):return out
     raise ValueError('Channel scroll did not return to the first post')
-def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264'):
+def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264',directed=False):
     if capture_codec not in ('h264', 'hevc'):
         raise ValueError('Unsupported simulator capture codec')
     from load import pace
@@ -439,11 +439,15 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
         script['frames']=round(script['duration']*60)
         write(dst/'script.json',script)
     elif timeline is not None:
-        dst,strings,options=prepare(lang,key,timeline/'prep')
+        from direction import CROSS_SCREEN, prepare_story
+        if directed and key in CROSS_SCREEN:
+            dst,strings,options=prepare_story(prepare,lang,key,timeline/'prep')
+        else:
+            dst,strings,options=prepare(lang,key,timeline/'prep')
         script=read(dst/'script.json')
         from scenario import apply_timeline
         profile=read(dst/'profile.json')
-        plan=apply_timeline(script,profile,motion,scene=key,motion_profile=motion_profile)
+        plan=apply_timeline(script,profile,motion,scene=key,motion_profile=motion_profile,directed=directed)
         write(dst/'profile.json',profile)
         write(dst/'script.json',script)
     else:

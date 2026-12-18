@@ -1,0 +1,14 @@
+{
+  "frames": 318,
+  "cues": [
+    {"id": "playSticker0", "match": "playSticker", "at": -0.5},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "backToChats", "match": "tap", "after": "logGeometry1", "delay": 0.383333, "settled": "backToChats", "role": "large"},
+    {"id": "wait3", "match": "wait", "after": "backToChats", "delay": 0.733333},
+    {"id": "premiumChat", "match": "tap", "after": "wait3", "delay": 1.1, "settled": "premiumChat", "role": "large"},
+    {"id": "playSticker5", "match": "playSticker", "at": 2.8, "params": {"frame": 120}},
+    {"id": "wait6", "match": "wait", "after": "playSticker5", "delay": 0.6},
+    {"id": "logGeometry7", "match": "logGeometry", "at": 5.233333},
+    {"id": "end", "match": "end", "at": 5.5}
+  ]
+}

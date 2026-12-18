@@ -87,6 +87,16 @@ class CaptureExportTests(unittest.TestCase):
                                 ([0, 14, 14, 27, 38, 50], [0, 2, 2, 3, 4])]:
             self.assertEqual(c.slots(times, 5, time_base=Fraction(1, 600)).tolist(), expected)
 
+    def test_recover_complete_60hz_runs_at_either_side_of_a_bin_edge(self):
+        for pts in ([0, 14, 24, 35, 44, 54, 64], [0, 6, 15, 24, 34, 45, 56, 70]):
+            clock = {}
+            indices = c.slots(pts, 7, time_base=Fraction(1, 600), clock=clock)
+            self.assertEqual(indices.tolist(), list(range(7)))
+            self.assertTrue(clock['retained_cadence'])
+        # A real hold followed by two sub-updates is not a continuous run.
+        pts = [0, 10, 29, 30, 40]
+        self.assertEqual(c.slots(pts, 5, time_base=Fraction(1, 600)).tolist(), [0, 1, 1, 3, 4])
+
     def test_drag_uses_sampled_client_path(self):
         track = SimpleNamespace(width=1206, height=2622)
         geo = c.geometry(track, 'bottom', 402)
@@ -108,6 +118,18 @@ class CaptureExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.geometry(SimpleNamespace(width=1206, height=1809), 'top', 402)
 
+    def test_folder_tags_keep_the_live_tail(self):
+        actions = {0: dict(name='folderTagsGeometry'), 1: dict(name='playTitleEmojiStatus')}
+        rows = [dict(cue=0, actual=.1), dict(cue=1, actual=0)]
+        self.assertIsNone(artwork(actions, rows[:1]))
+        self.assertEqual(artwork(actions, rows)['name'], 'folderTags')
+        # A late update in the client must survive the end of the pulse.
+        from folders import highlight
+        seq = (np.full((320, 780, 3), n, 'u1') for n in range(185))
+        info = dict(tabs=[], pills=[])
+        result = [int(f[0, 0, 0]) for f in highlight(seq, info, live_tail=True)]
+        self.assertEqual(result[-4:], [181, 182, 183, 184])
+
     def test_bite_requires_client_placeholder_and_matching_ad_cue(self):
         actions = {i: dict(name=name) for i, name in enumerate(
             ['playSticker', 'openNoAdsDemo', 'blinkMessage'])}
@@ -126,3 +148,12 @@ class CaptureExportTests(unittest.TestCase):
         black = np.zeros_like(base)
         self.assertFalse(measure([black] * 4, [black + 3] * 4)['inspect'])
         self.assertTrue(measure([black] * 4, [black + 100] * 4)['inspect'])
+
+    def test_loop_does_not_hide_unfinished_exit_behind_fast_tail(self):
+        screen = np.zeros((90, 140, 3), dtype=np.uint8)
+        exiting = []
+        for width in (72, 54, 36, 18):
+            image = screen.copy()
+            image[:, -width:] = 220
+            exiting.append(image)
+        self.assertTrue(measure(exiting, [screen] * 4)['inspect'])

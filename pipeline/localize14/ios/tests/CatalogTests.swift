@@ -35,6 +35,7 @@ import Foundation
                     let m = plan.motion[b.cue.id]
                     var duration = m?.move?.duration ?? 0
                     if b.action == "tap" { duration = m?.hold ?? b.hold ?? 0.033 }
+                    if ["hold", "longPress", "press"].contains(b.action) { duration = m?.hold ?? b.hold ?? 0.6 }
                     if ["drag", "swipe"].contains(b.action) {
                         duration += (m?.settle ?? 0.05) + (m?.release ?? 0.05)
                     }

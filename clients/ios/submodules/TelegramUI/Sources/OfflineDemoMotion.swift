@@ -75,6 +75,13 @@ struct OfflineDemoMotion: Decodable {
         let spring: Spring?
         let quint: Double?
 
+        init(duration: Double, peak: Double) {
+            self.duration = duration
+            self.quint = peak
+            self.bezier = nil
+            self.spring = nil
+        }
+
         enum Keys: String, CodingKey { case duration, bezier, spring, quint }
 
         init(from decoder: Decoder) throws {

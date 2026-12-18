@@ -1,12 +1,54 @@
+import csv
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
 
 
 class TimelineTests(unittest.TestCase):
+    def test_batch_uses_whole_directed_stories_and_reports_incomplete_runs(self):
+        complete = dict(frames=180, selection=dict(attempts=[{}], winner=1, needs_review=False),
+                        judder=dict(flagged=0))
+        with tempfile.TemporaryDirectory() as work, patch.object(c, 'record_best') as record:
+            record.side_effect = [ValueError('missing marker')] + [complete] * 31
+            with self.assertRaisesRegex(RuntimeError, 'Recording failed for'):
+                c.record_set(Path(work), Path(work), 'en', 3, retakes=2)
+            keys = [call.args[3] for call in record.call_args_list]
+            self.assertEqual(len(keys), 32)
+            self.assertEqual(set(keys), {key.split('/')[0] for key in c.read(c.P/'catalog.json')})
+            for call in record.call_args_list:
+                self.assertEqual(call.kwargs, dict(directed=True, retakes=2))
+                self.assertEqual(call.args[1].name, call.args[3] + '.mp4')
+            with (Path(work) / 'recordings.csv').open() as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(rows[0]['error'], 'missing marker')
+            self.assertEqual(rows[-1]['winner'], '1')
+
+    def test_grid_logging_does_not_hide_unparseable_message_receipts(self):
+        for prefix in ('message ', 'warmup message '):
+            text = prefix + 'grid: [90, 180] frames ready\n' + prefix + '{"event":"received"}'
+            self.assertEqual(c.log_rows(text, prefix), [{'event': 'received'}])
+            with self.assertRaises(ValueError):
+                c.log_rows(text + '\n' + prefix + '{', prefix)
+
+    def test_gift_sheet_and_collection_taps(self):
+        entry = c.read(c.P / 'catalog.json')['gifts']
+        script = entry['script']
+        plan = c.apply_timeline(script, entry['profile'], motion_profile='expressive')
+        self.assertEqual(script['windowHeight'], 603)
+        actions = {b['cue']['id']: b for b in plan['beats'] if b.get('name') == 'giftCollection'}
+        self.assertEqual(len(actions), 2)
+        beats = [dict(cue=k, actual=i) for i, k in enumerate(actions)]
+        taps = [dict(t=i, x=250+i*80, y=197, kind='tap') for i in range(2)]
+        c.verify_touches(actions, beats, taps)
+        for bad in (taps[:1], taps+taps[:1], [dict(taps[0], kind='drag'), taps[1]]):
+            with self.assertRaises(ValueError):
+                c.verify_touches(actions, beats, bad)
+
     def setUp(self):
         scene = c.read(c.P / 'catalog.json')[c.FEATURE]
         self.script = scene['script']

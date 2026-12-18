@@ -1,0 +1,27 @@
+{
+  "frames": 1170,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "premium", "match": "tap", "after": "logGeometry0", "delay": 0.45, "settled": "premium", "role": "large"},
+    {"id": "preview", "match": "open", "after": "premium", "delay": 0.85, "role": "large"},
+    {"id": "settings", "match": "open", "after": "preview", "delay": 1.04, "settled": "@chat", "role": "large"},
+    {"id": "charge", "match": "tap", "after": "settings", "delay": 0.58, "settled": "charge", "role": "large"},
+    {"id": "price", "match": "drag", "after": "charge", "delay": 1.066667, "role": "large"},
+    {"id": "setRequirement", "match": "setRequirement", "after": "price", "delay": 0.95, "role": "large"},
+    {"id": "visitor", "match": "open", "after": "setRequirement", "delay": 0.15, "role": "large"},
+    {"id": "type8", "match": "type", "after": "visitor", "delay": 0.66, "settled": "@chat", "role": "text"},
+    {"id": "send", "match": "tap", "after": "type8", "delay": 1.066667, "settled": "send", "role": "large"},
+    {"id": "remember", "match": "tap", "after": "send", "delay": 0.45, "settled": "remember", "role": "large"},
+    {"id": "pay", "match": "tap", "after": "remember", "delay": 0.58, "settled": "pay", "role": "large", "sends": true},
+    {"id": "confirmSentMessages12", "match": "confirmSentMessages", "when": "pay", "delay": 0.083333},
+    {"id": "deliver13", "match": "deliver", "after": "confirmSentMessages12", "delay": 0.4, "role": "text"},
+    {"id": "deliver14", "match": "deliver", "after": "deliver13", "delay": 0.15, "role": "text"},
+    {"id": "type15", "match": "type", "after": "deliver14", "delay": 1.133333, "role": "text"},
+    {"id": "sendAgain", "match": "tap", "after": "type15", "delay": 0.72, "settled": "sendAgain", "role": "large", "sends": true},
+    {"id": "confirmSentMessages17", "match": "confirmSentMessages", "when": "sendAgain", "delay": 0.116667},
+    {"id": "deliver18", "match": "deliver", "after": "confirmSentMessages17", "delay": 0.7, "role": "text"},
+    {"id": "return", "match": "open", "after": "deliver18", "delay": 1.7, "role": "large"},
+    {"id": "logGeometry20", "match": "logGeometry", "at": 19.433333},
+    {"id": "end", "match": "end", "at": 19.7}
+  ]
+}

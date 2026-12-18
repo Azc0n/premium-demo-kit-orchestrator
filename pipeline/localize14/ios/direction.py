@@ -1,0 +1,143 @@
+"""One authored cue graph per feature, independent of the catalog timecodes."""
+from copy import deepcopy
+from native import P, read, write
+from motion import load_profile
+
+CROSS_SCREEN = {'last_seen': ('A', 'B'), 'message_privacy': ('S', 'C'), 'message_privacy_legacy': ('A', 'B')}
+
+
+def prepare_story(prepare, lang, name, root):
+    """Seed both sides in one offline account. Native navigation changes the viewpoint."""
+    first, second = CROSS_SCREEN[name]
+    a, strings, options = prepare(lang, name + '/' + first, root)
+    b, _, extras = prepare(lang, name + '/' + second, root)
+    dst = a.parent
+    left, right = read(a/'script.json'), read(b/'script.json')
+    owner, visitor = read(a/'profile.json'), read(b/'profile.json')
+
+    def relocate(obj, side):
+        if isinstance(obj, dict):
+            return {k: relocate(v, side) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [relocate(v, side) for v in obj]
+        if isinstance(obj, str) and obj.startswith('assets/'):
+            return side + '/' + obj
+        return obj
+
+    owner = relocate(owner, first)
+    visitor = relocate(visitor, second)
+    lhs, rhs = left['beats'], right['beats']
+
+    def open_screen(screen, peer=None, **params):
+        beat = dict(action='open', screen=screen, params=dict(animated=True, **params))
+        if peer:
+            beat['peer'] = peer
+        return beat
+
+    for key in ('usefulHeight', 'stillBackground', 'menuBottom'):
+        if key in right:
+            left[key] = right[key]
+    left['tail'] = 1.0
+    if name == 'last_seen':
+        peer = right['start']['peer']
+        left['beats'] = (lhs[:9] + [open_screen('profile', peer)] + rhs[1:7]
+                         + [open_screen('settings', scroll=0)] + lhs[9:])
+        # Privacy mutations are intentionally skipped by the settings warm-up.
+        # Keep their dependent navigation together on the recording pass.
+        for beat in left['beats'][9:17]:
+            beat['warmup'] = False
+    else:
+        peer = right['start']['peer']
+        # Only the public contact is shown on the receiving side. Preserve
+        # the settings identity and avoid collisions in the peer name index.
+        for key in ('arrivals', 'starsBalance', 'sendTime', 'sendTimeAdvances', 'emoji'):
+            if key in visitor:
+                owner[key] = visitor[key]
+        owner['contacts'] = visitor['contacts'] + owner['contacts']
+        left['warmup'] = False  # keep the visitor's inbox empty until the send
+        if name == 'message_privacy':
+            left['beats'] = (lhs[:2] + [open_screen('chat', peer, remember=True),
+                              open_screen('resumeSettings')] + lhs[2:4] + [rhs[1], open_screen('chat', peer)]
+                              + rhs[3:14] + [open_screen('freshMessagePrivacy')] + lhs[4:])
+        else:
+            left['beats'] = lhs[:7] + [open_screen('chat', peer), open_screen('settings', scroll=0)] + lhs[7:]
+    write(dst/'script.json', left)
+    write(dst/'profile.json', owner)
+    return dst, strings, {**options, **extras}
+
+
+def compose(key, script, data):
+    if key == 'more_upload':
+        if not data.get('cues') or not data['checks'].get('attachments'):
+            raise ValueError('Missing approved file timeline')
+        return data
+    path = P/'direction'/(key+'.json')
+    if '/' in key or not path.is_file():
+        raise ValueError(f'No whole-feature direction for {key}')
+    spec = read(path)
+    if key == 'animated_emoji':
+        beats = script['beats']
+        if script.get('language') != 'en':
+            raise ValueError('Second animated emoji example requires localized copy')
+        compose, pick, send, confirm = (deepcopy(beats[i]) for i in (5, 12, 13, 14))
+        compose.update(text='We can get one at the mall ', stagger=.029)
+        pick['target'] = 'emoji.tile:FredThePug:8'
+        beats[15:15] = [compose, pick, send, confirm]
+    beats = script['beats']
+    if len(spec['cues']) != len(beats):
+        raise ValueError(f'{key}: changed action count')
+    profile = load_profile('expressive')
+    for cue, beat in zip(spec['cues'], beats):
+        if cue.pop('ring', False):
+            if beat['action'] != 'tap':
+                raise ValueError(f'{key}: expected a tap for {cue["id"]}')
+            # Ring visibility is independent of the client dispatch method.
+            beat['hidden'] = False
+        role = cue.pop('role', None)
+        if role:
+            window = cue.pop('window', .32)
+            cue['stage'] = dict(role=role, peak=profile['curves'][role]['quint'], window=window)
+        if cue.get('match') == 'type' and role == 'text':
+            params = beat.setdefault('params', {})
+            if 'glyph' in params:
+                params['glyph'] *= profile['durationScale']
+        if cue.get('match') in ('cardPop','dragTab','switchChat','scrollReactionPanel','slideReset'):
+            params = beat.setdefault('params', {})
+            for prop in ('duration', 'up', 'down', 'fade'):
+                if prop in params:
+                    params[prop] *= profile['durationScale']
+    if not any('settled' in c for c in spec['cues']) or not any('stage' in c for c in spec['cues']):
+        raise ValueError(f'{key}: missing an interface gate or native movement')
+    script['tail'] = max(.55, script.get('tail', 0))
+    return dict(data, motionProfile='expressive', frames=spec['frames'], cues=spec['cues'])
+
+
+def verify_direction(plan, report, stages, navigation):
+    """Require the installed client to acknowledge the graph it actually executed."""
+    live = {b['cue']['id']: b for b in plan['beats'] if not b.get('warmupOnly')}
+    expected = {i: b['cue']['stage']['role'] for i, b in live.items() if 'stage' in b['cue']}
+    if len(stages) != len(expected) or {e['cue']: e['role'] for e in stages} != expected:
+        raise ValueError('Missing native motion receipts. Check the installed demo build')
+    gates = {i for i, b in live.items() if 'settled' in b['cue']}
+    if not gates or {e['id'] for e in report['settled']} != gates:
+        raise ValueError('Incomplete interface readiness checks')
+    opens = {i for i,b in live.items() if b['action']=='open' and i in expected}
+    if {e['id'] for e in navigation} != opens:
+        raise ValueError('An on-screen navigation did not finish')
+    durations = [e['longest'] for e in stages if e['layers'] > 0]
+    gestures = [k for k, v in report['motion'].items() if 'move' in v]
+    if not durations and not gestures and not report['transitions']:
+        raise ValueError('No directed motion on this recording')
+    actions = [e for e in report['beats'] if live[e['cue']]['action'] != 'end' and
+               live[e['cue']].get('name') != 'logGeometry']
+    if any(e['actual'] >= report['frames']/60 for e in actions):
+        raise ValueError('A story action fell outside the visible recording')
+    for event in actions:
+        beat = live[event['cue']]
+        length = max(beat.get('dragDuration', 0), event.get('motionDuration', 0))
+        if event['actual'] + length > report['frames']/60 + .002:
+            raise ValueError(f'Gesture {event["cue"]} ended outside the visible recording')
+    return dict(continuous=True, stages=stages, navigation=navigation,
+                layers=sum(e['layers'] for e in stages), gestures=gestures,
+                dependencies=sum('at' not in b['cue'] for b in live.values()),
+                settled=len(gates))

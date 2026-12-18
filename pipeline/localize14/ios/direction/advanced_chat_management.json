@@ -1,0 +1,13 @@
+{
+  "frames": 369,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "archivePrepare", "match": "archivePrepare", "at": -0.35},
+    {"id": "archiveFly", "match": "archiveFly", "after": "logGeometry0", "delay": 0.466667, "settled": "@idle", "role": "accent", "window": 0.55},
+    {"id": "dragFamily", "match": "dragTab", "after": "archiveFly", "delay": 1.233333, "role": "large", "params": {"ring": true}},
+    {"id": "unarchiveFly", "match": "unarchiveFly", "after": "dragFamily", "delay": 0.95, "settled": "@idle", "role": "accent", "window": 0.5},
+    {"id": "restoreAll", "match": "dragTab", "overlap": "unarchiveFly", "delay": 0.633333, "role": "large", "params": {"ring": true}},
+    {"id": "logGeometry6", "match": "logGeometry", "at": 6.083333},
+    {"id": "end", "match": "end", "at": 6.35}
+  ]
+}

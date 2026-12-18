@@ -3,7 +3,13 @@ import Foundation
 /// One pass, driven only by display ticks. Children use the actual start of
 /// their predecessor, even if an earlier transition missed its planned tick.
 final class OfflineDemoTimeline {
+    struct Stage: Decodable {
+        let role: String
+        let peak: Double
+        let window: Double
+    }
     struct Cue: Decodable {
+        let stage: Stage?
         let id: String
         let at: Double?
         let after: String?

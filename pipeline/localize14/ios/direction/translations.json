@@ -1,0 +1,20 @@
+{
+  "frames": 606,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "scroll1", "match": "scroll", "after": "logGeometry0", "settled": "@idle", "role": "large"},
+    {"id": "english", "match": "tap", "overlap": "scroll1", "delay": 1.766667, "role": "large"},
+    {"id": "scroll3", "match": "scroll", "after": "scroll1", "delay": 0.766667, "role": "large"},
+    {"id": "deliverIncomingMessage", "match": "deliverIncomingMessage", "overlap": "scroll3", "delay": 0.733333, "role": "text"},
+    {"id": "nextChat", "match": "tap", "after": "deliverIncomingMessage", "delay": 0.6, "role": "large"},
+    {"id": "scroll6", "match": "scroll", "after": "nextChat", "delay": 0.416667, "role": "large"},
+    {"id": "translateChat", "match": "tap", "after": "scroll6", "delay": 0.216667, "role": "large"},
+    {"id": "options", "match": "tap", "after": "scroll6", "delay": 0.816667, "settled": "options", "role": "large"},
+    {"id": "language", "match": "tap", "after": "options", "delay": 0.7, "settled": "language", "role": "large"},
+    {"id": "arabic", "match": "tap", "after": "language", "delay": 0.8, "role": "large"},
+    {"id": "resetTranslation", "match": "resetTranslation", "after": "arabic", "delay": 0.883333, "role": "large"},
+    {"id": "pop", "match": "pop", "after": "resetTranslation", "delay": 0.133333, "role": "large"},
+    {"id": "logGeometry13", "match": "logGeometry", "at": 10.033333},
+    {"id": "end", "match": "end", "at": 10.3}
+  ]
+}

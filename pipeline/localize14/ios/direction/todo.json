@@ -1,0 +1,27 @@
+{
+  "frames": 654,
+  "cues": [
+    {"id": "playSticker0", "match": "playSticker", "at": -0.5},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "attach", "match": "tap", "after": "logGeometry1", "delay": 0.4, "settled": "@chat", "role": "large"},
+    {"id": "checklist", "match": "tap", "after": "attach", "delay": 0.566667, "settled": "checklist", "role": "accent"},
+    {"id": "type4", "match": "type", "after": "checklist", "delay": 0.583333, "role": "text"},
+    {"id": "type5", "match": "type", "after": "type4", "delay": 0.566667, "role": "text"},
+    {"id": "type6", "match": "type", "after": "type5", "delay": 0.216667, "role": "text"},
+    {"id": "type7", "match": "type", "after": "type6", "delay": 0.216667, "role": "text"},
+    {"id": "type8", "match": "type", "after": "type7", "delay": 0.233333, "role": "text"},
+    {"id": "type9", "match": "type", "after": "type8", "delay": 0.233333, "role": "text"},
+    {"id": "send", "match": "tap", "after": "type9", "delay": 1.0, "settled": "send", "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.083333},
+    {"id": "remoteTodoCompletion12", "match": "remoteTodoCompletion", "after": "confirmSentMessages", "delay": 1.316667, "role": "accent"},
+    {"id": "remoteTodoCompletion13", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion12", "delay": 0.516667, "role": "accent"},
+    {"id": "remoteTodoCompletion14", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion13", "delay": 0.516667, "role": "accent"},
+    {"id": "remoteTodoCompletion15", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion14", "delay": 0.516667, "role": "accent"},
+    {"id": "remoteTodoCompletion16", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion15", "delay": 0.516667, "role": "accent"},
+    {"id": "playSticker17", "match": "playSticker", "at": 8.7, "params": {"frame": 48}},
+    {"id": "freezeHistory", "match": "freezeHistory", "after": "playSticker17", "delay": 0.333333, "role": "large"},
+    {"id": "clearChat", "match": "clearChat", "after": "freezeHistory", "delay": 0.116667, "role": "large"},
+    {"id": "logGeometry20", "match": "logGeometry", "at": 10.833333},
+    {"id": "end", "match": "end", "at": 11.1}
+  ]
+}

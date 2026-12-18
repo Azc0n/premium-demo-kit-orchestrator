@@ -1,0 +1,16 @@
+{
+  "frames": 729,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "scroll", "match": "scroll", "after": "logGeometry0", "delay": 0.266667, "settled": "@idle", "role": "large"},
+    {"id": "privacy", "match": "tap", "after": "scroll", "delay": 0.383333, "settled": "privacy", "role": "large"},
+    {"id": "itemListScroll3", "match": "itemListScroll", "after": "privacy", "delay": 0.616667, "role": "large"},
+    {"id": "itemListScroll4", "match": "itemListScroll", "after": "itemListScroll3", "delay": 0.15, "role": "large"},
+    {"id": "messages", "match": "tap", "after": "itemListScroll4", "delay": 1.85, "settled": "messages", "role": "large"},
+    {"id": "premium", "match": "tap", "after": "messages", "delay": 1.34, "settled": "premium", "role": "large"},
+    {"id": "visitor", "match": "open", "after": "premium", "delay": 1.15, "role": "large"},
+    {"id": "return", "match": "open", "after": "visitor", "delay": 1.55, "settled": "@chat", "role": "large"},
+    {"id": "logGeometry9", "match": "logGeometry", "at": 12.083333},
+    {"id": "end", "match": "end", "at": 12.35}
+  ]
+}
