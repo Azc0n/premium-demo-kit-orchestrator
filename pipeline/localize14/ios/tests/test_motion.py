@@ -28,11 +28,23 @@ class MotionTests(unittest.TestCase):
         self.assertEqual(beats['files']['target'], 'sheet.button:Файл')
         resolved = compiled_motion(self.script['beats'])
         self.assertEqual(resolved.keys(), self.motion.keys())
-        self.assertEqual(resolved['send']['sheet']['quint'], .34)
+        self.assertEqual(resolved['send']['sheet'], dict(duration=.316667 * 1.25, bezier=[.34, 0, .25, 1]))
+        self.assertEqual(resolved['send']['flight']['x']['quint'], .34)
         self.assertEqual(resolved['send']['flight']['reveal']['quint'], .26)
         self.assertEqual(resolved['files']['bounce']['up']['quint'], .2)
         self.assertFalse(any(b['action'] == 'scroll' for b in beats.values()))
         self.assertTrue(beats['cleanup']['params']['dust'])
+
+    def test_sheet_exit_is_shared_and_overridable(self):
+        style = load_profile('expressive')
+        beats = {key: dict(action='tap', cue={'native': [part]}) for key, part in
+                 [('open', 'sheetIn'), ('close', 'sheetOut'), ('custom', 'sheetOut')]}
+        config = {key: {'sheet': {'duration': .32}} for key in beats}
+        config['custom']['sheet']['role'] = 'text'
+        apply_motion(beats, config, style)
+        self.assertEqual(beats['open']['motion']['sheet'], dict(duration=.4, quint=.34))
+        self.assertEqual(beats['close']['motion']['sheet'], dict(duration=.4, bezier=[.34, 0, .25, 1]))
+        self.assertEqual(beats['custom']['motion']['sheet'], dict(duration=.4, quint=.26))
 
     def test_gesture_controls(self):
         drag = {'action': 'swipe'}

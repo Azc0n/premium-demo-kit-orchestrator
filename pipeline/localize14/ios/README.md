@@ -113,11 +113,13 @@ python "$P/continuous.py" --scene no_ads --lang en --device 1 --workspace "$I/mo
 
 | Role | Default tracks | Time to peak speed | Deceleration |
 | --- | --- | ---: | ---: |
-| `large` | Scroll, swipe, drag, sheet translation, flight axes | 34% | 66% |
+| `large` | Scroll, swipe, drag, sheet entrance, flight axes | 34% | 66% |
 | `text` | Badge and size zoom, caption reveal | 26% | 74% |
 | `accent` | Tab dip and return | 20% | 80% |
 
 These are asymmetric variants of `easeInOutQuint`. For normalized time `t` and peak time `p`, use `p * (t/p)^5` up to the peak and `1 - (1-p) * ((1-t)/(1-p))^5` afterwards. The two velocities agree at the join and are zero at the endpoints. With `p = 0.5` this gives the symmetric curve.
+
+Full-height dismissals have a dedicated override. A `sheet` track on a `sheetOut` cue uses the shared `sheetExit` Bézier to spread the travel over more frames while keeping the same duration. The flight and caption tracks stay independent. Profiles without this override inherit the standard `sheet` role.
 
 In a profiled scene, [cue overrides](timelines/more_upload.motion.json) supply base times. `--motion path.json` replaces that file. A track such as `{"duration":0.32}` inherits its role and lasts 0.4 seconds under the 1.25 multiplier. Use `{"duration":0.32,"role":"accent"}` for another role, or specify an explicit `quint`, `bezier` or `spring` instead. Explicit curves keep their shape parameters. The compiler scales track durations once. Tap holds, reading holds, delays, sticker rates, and video playback use their own clocks. The native glass opening and deletion particles retain Telegram's curves with scaled durations.
 
@@ -161,4 +163,6 @@ Check the file landing in a continuous export with its adjacent timing JSON. Pro
 python pipeline/localize14/ios/tests/check_upload_landing.py outputs/Timeline/more_upload.mp4
 ```
 
-This tracks the green document icon from 300 ms after the send tap until deletion, return scrolling or draft restoration begins, whichever comes first. A vertical step over two pixels fails the check.
+Before the reply, the profiled upload check compares the height of both text lines to the white stop square in every frame. This catches a stale text bitmap during zoom even when the file size changes. The detector assumes the incoming video has a left-aligned two-line badge at 1× to 1.9× zoom.
+
+The check tracks the green document icon from 300 ms after the send tap until deletion, return scrolling or draft restoration begins, whichever comes first. A vertical step over two pixels fails the check.

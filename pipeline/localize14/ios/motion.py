@@ -125,7 +125,10 @@ def resolved_motion(beats, config, profile):
             number(spec.get('duration'), f'{cue}.{part}.duration', 1 / 120, 30)
             spec['duration'] *= profile['durationScale']
             if 'role' in spec or not spec.keys() & {'quint', 'bezier', 'spring'}:
-                role = spec.pop('role', profile['roles'][part])
+                default = profile['roles'][part]
+                if part == 'sheet' and 'sheetOut' in beat.get('cue', {}).get('native', ()):
+                    default = profile['roles'].get('sheetOut', default)
+                role = spec.pop('role', default)
                 if not isinstance(role, str) or role not in profile['curves'] or len(spec) != 1:
                     raise ValueError(f'Invalid or conflicting motion role for {cue}.{part}')
                 spec.update(profile['curves'][role])

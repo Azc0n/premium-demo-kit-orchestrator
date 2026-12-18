@@ -4,11 +4,13 @@
     "curves": {
       "large": {"quint": 0.34},
       "text": {"quint": 0.26},
-      "accent": {"quint": 0.20}
+      "accent": {"quint": 0.20},
+      "sheetExit": {"bezier": [0.34, 0, 0.25, 1]}
     },
     "roles": {
       "move": "large",
       "sheet": "large",
+      "sheetOut": "sheetExit",
       "flight": "large",
       "reveal": "text",
       "zoomIn": "text",

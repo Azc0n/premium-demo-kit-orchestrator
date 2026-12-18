@@ -1,4 +1,4 @@
-"""Check file landing and the area below the input in a continuous upload export."""
+"""Check badge text, file landing and the input area in a continuous upload export."""
 import argparse
 import json
 from pathlib import Path
@@ -71,6 +71,44 @@ def picker_row(path, send):
     return dict(observed=observed, missing=missing)
 
 
+def badge_text(path, stop):
+    """Compare both live labels to the stop square through the entire zoom."""
+    observed, unstable = 0, []
+    with av.open(str(path)) as movie:
+        for frame in movie.decode(video=0):
+            number = round(frame.time * 60)
+            if number >= stop:
+                break
+            if number != observed:
+                raise ValueError('Non-contiguous badge frames')
+            # The incoming video moves vertically with the localized caption.
+            # Track the white square, independent of digit shapes and zoom time.
+            white = np.uint8(frame.to_ndarray(format='gray')[190:530, 90:567] > 212)
+            stats = cv.connectedComponentsWithStats(white)[2][1:]
+            squares = [(x + w / 2, y + h / 2, (w + h) / 2) for x, y, w, h, area in stats
+                       if x < 105 and 12 <= w <= 31 and abs(w - h) <= 2 and area >= .8 * w * h]
+            if len(squares) != 1:
+                raise ValueError(f'Cannot identify the badge stop button at frame {number}')
+            x, y, side = squares[0]
+            # Measure only the leading digits, avoiding the ring and unit suffix.
+            digits = white[:, round(x + 2.4 * side):round(x + 7.1 * side)]
+
+            def height(top, bottom):
+                rows = np.flatnonzero(digits[round(top):round(bottom)].sum(axis=1) >= 2)
+                return int(np.ptp(rows) + 1) if rows.size else 0
+
+            timer = height(y - 1.4 * side, y)
+            size = height(y + 1, y + 1.5 * side)
+            observed += 1
+            # Allow for hinting, subpixel rounding and compression. A stale
+            # 1x bitmap drawn at the 1.9x content scale is about half height.
+            if not all(.72 * side <= h <= 1.32 * side for h in (timer, size)):
+                unstable.append(number)
+    if not observed or observed != stop:
+        raise ValueError('Incomplete badge zoom')
+    return dict(observed=observed, unstable=unstable)
+
+
 def landing(path):
     report = json.loads(path.with_suffix('.json').read_text())
     cues = {beat['cue']: round(beat['actual'] * 60) for beat in report['beats']}
@@ -125,6 +163,8 @@ def landing(path):
         result['bottom_luma_delta'] = bottom_delta(path, report['frames'])
     if report.get('motionProfile'):
         result['picker_row'] = picker_row(path, cues['send'])
+        if 'badge' in cues and 'reply' in cues:
+            result['badge_text'] = badge_text(path, cues['reply'])
     return result
 
 
@@ -140,3 +180,5 @@ if __name__ == '__main__':
         raise SystemExit('Inspect the loop for content remaining below the input')
     if result.get('picker_row', {}).get('missing'):
         raise SystemExit('The selected file disappeared from the visible picker')
+    if result.get('badge_text', {}).get('unstable'):
+        raise SystemExit('Text size changed relative to the download badge')

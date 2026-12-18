@@ -5413,15 +5413,10 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         let layer = badge.layer
-        let highScale = UIScreen.main.scale * max(1.0, CGFloat(scale))
-        func boostScale(_ l: CALayer) {
-            l.contentsScale = max(l.contentsScale, highScale)
-            l.rasterizationScale = max(l.rasterizationScale, highScale)
-            for sub in l.sublayers ?? [] {
-                boostScale(sub)
-            }
-        }
-        boostScale(layer)
+        // The size and duration labels redraw independently as playback and
+        // download progress advance. Changing their contentsScale mid-draw
+        // shrinks the pending bitmap until the next update. Zoom the parent
+        // only, keeping each text node's native rendering scale throughout.
         let size = layer.bounds.size
         let dx = -size.width * layer.anchorPoint.x, dy = -size.height * layer.anchorPoint.y
         var zoomed = CATransform3DMakeTranslation(dx, dy, 0.0)
