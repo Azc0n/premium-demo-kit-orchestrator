@@ -34,6 +34,30 @@ class TimelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.check_saved_tags(bad, plan)
 
+        plan['beats'] = [dict(cue=dict(id='apply'), reactionFlightFrames=30)] + [
+            dict(cue=dict(id='prepare' + suffix), tagReveal=dict(frames=32, hold=2, reverse=suffix == 'Off'))
+            for suffix in ('On', 'Off')]
+        stage = dict(cue='apply', properties=['reactionBarTravel', 'reactionFlight', 'reactionGlyph', 'position.y'],
+                     longest=.5)
+        for start, state in ((6.15, 'on'), (7.65, 'off')):
+            log = log.replace(f'tagFilterCrossfade at {start+.4} (attempt 0): grows from 0.885 over 21 frames, '
+                              '2 f after the fade’s start about (183.1, 142.0)',
+                              f'tagFilterReveal at {start+.4} {state} over 32 frames, hold 2 about (183.1, 142.0) pinned true')
+        log += '\nstage ' + json.dumps(stage) + '\ntagFilterPlaceholder\nwarmup tagFilterPlaceholder' * 2
+        # Rehearsal does not add the tag, so it has no common bottom message.
+        log = '\n'.join(line.replace('pinned true', 'pinned false') if line.startswith('warmup ') else line
+                        for line in log.splitlines())
+        result = c.check_saved_tags(log, plan)
+        self.assertEqual(result['flight_frames'], 30)
+        self.assertEqual(result['filters'][1]['frames'], 32)
+        self.assertAlmostEqual(result['filters'][0]['start'], 6.55 + 2 / 60)
+        for bad in (log.replace('reactionFlight', 'position'), log.replace('0.5}', '0.2}'),
+                    log.replace('reactionGlyph', 'opacity'), log.replace('tagFilterPlaceholder', ''),
+                    log.replace('off over', 'on over'), log.replace('32 frames', '20 frames'),
+                    log.replace('pinned true', 'pinned false'), log.replace('hold 2', 'hold 0')):
+            with self.assertRaises(ValueError):
+                c.check_saved_tags(bad, plan)
+
     def test_story_turn_detects_occlusion_but_allows_dark_corners(self):
         import numpy as np
         turn = dict(id='preview')

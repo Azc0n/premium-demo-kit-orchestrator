@@ -359,6 +359,22 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             if beat['action'] != 'open' or params['storyTurn'] not in ('next', 'previous'):
                 raise ValueError('Stories transitions require a direction and a destination')
             row['storyTurn'] = params['storyTurn']
+        if 'reactionFlightFrames' in params:
+            frames, menu = params['reactionFlightFrames'], params.get('menuFrames')
+            if (beat['action'] != 'tap' or not beat.get('target', '').startswith('reactions.item:')
+                    or 'stage' not in beat['cue'] or type(frames) is not int or type(menu) is not int
+                    or not 1 <= menu <= frames <= 120):
+                raise ValueError('Expected a directed reaction flight and menu duration in frames')
+            ratio = params.get('landingScale', 1)
+            if type(ratio) not in (float, int) or not .5 <= ratio <= 2:
+                raise ValueError('Expected a reaction landing scale between 0.5 and 2')
+            row['reactionFlightFrames'] = frames
+        if beat.get('name') == 'tagFilterCrossfade' and 'revealFrames' in params:
+            frames = params['revealFrames']
+            if (type(frames) is not int or not 2 <= frames <= 120 or type(params.get('reverse')) is not bool
+                    or type(params.get('hold')) is not int or not 1 <= params['hold'] <= 6):
+                raise ValueError('Invalid tag reveal or layout hold')
+            row['tagReveal'] = dict(frames=frames, reverse=params['reverse'], hold=params['hold'])
         if params.get('paymentStars'):
             if beat['action'] != 'tap' or beat.get('target') != 'composer.send':
                 raise ValueError('Payment stars need a live send button')

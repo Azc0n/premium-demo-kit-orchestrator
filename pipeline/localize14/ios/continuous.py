@@ -61,6 +61,14 @@ def check_saved_tags(log, plan):
     if not plan['warmup']:
         raise ValueError('Saved tags needs a rehearsal without tagging')
     chip = spec['chip']
+    graph = {b['cue']['id']: b for b in plan.get('beats', [])}
+    flight = graph.get('apply', {}).get('reactionFlightFrames')
+    if flight:
+        stage, = [r for r in log_rows(log, 'stage ') if r['cue'] == 'apply']
+        required = {'reactionFlight', 'reactionGlyph', 'reactionBarTravel', 'position.y'}
+        if (not required.issubset(stage['properties'])
+                or abs(stage['longest'] * FPS - flight) > .01):
+            raise ValueError('The live reaction did not fly with its directed dismissal')
     for warmup in (True, False):
         prefix = 'warmup ' if warmup else ''
         rows = log_rows(log, prefix + 'beat ')
@@ -74,8 +82,24 @@ def check_saved_tags(log, plan):
             raise ValueError('Tag strip did not settle before the first filter')
         prepared = re.findall('^' + prefix + r'command tagFilterCrossfade at [\d.]+: .*?, chip '
                               + re.escape(chip) + r' at x (-?\d+),', log, re.M)
-        swaps = re.findall('^' + prefix + r'tagFilterCrossfade at ([\d.]+) .*?grows from .*? over (\d+) frames, '
-                           r'.*? about \(([\d.]+),', log, re.M)
+        if flight:
+            if len(re.findall('^' + prefix + r'tagFilterPlaceholder$', log, re.M)) != 2:
+                raise ValueError('Expected two search label transitions')
+            reveals = re.findall('^' + prefix + r'tagFilterReveal at ([\d.]+) (on|off) over (\d+) frames, '
+                                 r'hold (\d+) about \(([\d.]+), [\d.]+\) pinned (true|false)$', log, re.M)
+            if [r[1] for r in reveals] != ['on', 'off']:
+                raise ValueError('Expected the saved tag reveal and its reverse')
+            swaps = []
+            for start, state, frames, hold, anchor, pinned in reveals:
+                wanted = graph['prepare' + state.title()].get('tagReveal')
+                if (wanted != dict(frames=int(frames), reverse=state == 'off', hold=int(hold))
+                        or not warmup and pinned != 'true'):
+                    raise ValueError('Saved filter timing or fixed message changed')
+                swaps.append((float(start) + int(hold) / FPS, frames, anchor))
+        else:
+            # Previously recorded timelines use the original zoom transition.
+            swaps = re.findall('^' + prefix + r'tagFilterCrossfade at ([\d.]+) .*?grows from .*? over (\d+) frames, '
+                               r'.*? about \(([\d.]+),', log, re.M)
         if len(prepared) != 2 or len(swaps) != 2:
             raise ValueError('Missing anchored saved tag filter transition')
         results = []
@@ -89,7 +113,10 @@ def check_saved_tags(log, plan):
                 raise ValueError('Saved tag filter transition out of sync with its chip')
             results.append(dict(selected=suffix == 'On', tap=tap['actual'], start=float(start),
                                 anchor_x=float(anchor), frames=int(frames)))
-    return dict(chip=chip, scroll_pt=strip['to'] - strip['from'], filters=results)
+    report = dict(chip=chip, scroll_pt=strip['to'] - strip['from'], filters=results)
+    if flight:
+        report.update(flight_frames=flight, pinned_last_message=True)
+    return report
 
 
 def check_article(log, plan):

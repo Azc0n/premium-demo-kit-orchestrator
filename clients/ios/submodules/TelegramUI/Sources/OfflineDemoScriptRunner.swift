@@ -2854,6 +2854,21 @@ final class OfflineDemoScriptRunner: NSObject {
             self.fail("beat \(index): \(error)")
             return
         }
+        if kind == "tap", let frames = beat.params?["reactionFlightFrames"]?.doubleValue {
+            guard case let .target(name) = point, name.hasPrefix("reactions.item:"),
+                  let item = try? self.targets.resolve(name), let menu = beat.params?["menuFrames"]?.doubleValue,
+                  (1 ... 120).contains(frames), (1 ... frames).contains(menu), beat.cue?.stage != nil else {
+                self.fail("beat \(index): invalid reaction flight")
+                return
+            }
+            let landingScale = beat.params?["landingScale"]?.doubleValue ?? 1.0
+            self.stage.directReaction(item.view.layer, center: resolved.center, window: resolved.window,
+                                      flight: frames / 60, menu: menu / 60, landingScale: landingScale)
+        }
+        if kind == "tap", case let .target(name) = point, name.hasPrefix("searchTags.item:"),
+           let pending = OfflineDemoSavedTags.pendingFilterSwap, pending.revealFrames > 0 {
+            self.easeTagPlaceholder(hold: hold)
+        }
         if kind == "tap", let lift = beat.params?["controlPressScale"]?.doubleValue {
             guard case let .target(name) = point, let control = try? self.targets.resolve(name),
                   let cue = beat.cue, self.pressControl(control, scale: CGFloat(lift), hold: hold) else {
@@ -7273,6 +7288,13 @@ private final class OfflineDemoStage {
     private var scale: Double = 1
     private var busyUntil: Double = 0
     private var dismissal: OfflineDemoMotion.Track?
+    private weak var reactionLayer: CALayer?
+    private weak var reactionWindow: UIWindow?
+    private var reactionSource = CGPoint.zero
+    private var barOffset = CGPoint.zero
+    private var reactionLandingScale = 1.0
+    private var visibleGlyphs = Set<ObjectIdentifier>()
+    private var reactionFlight: OfflineDemoMotion.Track?
     private var navigating = 0
     private var counts: [String: Int] = [:]
     private var roles: [String: String] = [:]
@@ -7288,6 +7310,10 @@ private final class OfflineDemoStage {
         self.peak = stage.peak
         self.scale = scale
         self.dismissal = dismissal
+        self.reactionLayer = nil
+        self.reactionWindow = nil
+        self.visibleGlyphs.removeAll()
+        self.reactionFlight = nil
         self.deadline = CACurrentMediaTime() + stage.window
         self.roles[cue.id] = stage.role
     }
@@ -7359,12 +7385,90 @@ private final class OfflineDemoStage {
         return zoom
     }
 
+    func directReaction(_ layer: CALayer, center: CGPoint, window: UIWindow, flight: Double, menu: Double, landingScale: Double) {
+        self.reactionLayer = layer
+        self.reactionLandingScale = landingScale
+        self.reactionWindow = window
+        self.reactionSource = center
+        self.barOffset = .zero
+        // Keep the original emoji renderer until the native inline handoff.
+        // The expanded reaction's animation can have empty frames mid-flight.
+        self.visibleGlyphs = Set((layer.sublayers ?? []).filter { !$0.isHidden && $0.opacity > 0.9 }.map { ObjectIdentifier($0) })
+        self.reactionFlight = OfflineDemoMotion.Track(duration: flight, bezier: [0.34, 0.0, 0.26, 1.0])
+        self.dismissal = OfflineDemoMotion.Track(duration: menu, bezier: [0.33, 0.0, 0.31, 1.0])
+    }
+
     private func retime(_ animation: CAAnimation, layer: CALayer) -> CAAnimation? {
-        guard CACurrentMediaTime() <= self.deadline,
-              let basic = animation as? CABasicAnimation, let key = basic.keyPath,
+        guard CACurrentMediaTime() <= self.deadline else { return nil }
+        // Keep the live item's native endpoints and completion (handoff to
+        // the inline icon). Only the picked reaction gets the longer arc.
+        if layer === self.reactionLayer, let track = self.reactionFlight,
+           let native = animation as? CAKeyframeAnimation, native.keyPath == "position",
+           !native.isAdditive, native.speed > 0, let points = native.values as? [NSValue],
+           let b = points.last?.cgPointValue, let parent = layer.superlayer,
+           let window = self.reactionWindow, let menu = self.dismissal,
+           let arc = native.copy() as? CAKeyframeAnimation {
+            // Adding the chip grows the message and relays out the menu.
+            // Start at the original touch in window space. Subtract the
+            // closing bar's additive travel from the child's local path.
+            let a = parent.convert(self.reactionSource, from: window.layer)
+            let offset = self.barOffset
+            let lift = min(52, abs(b.y - a.y) * 0.22)
+            arc.keyTimes = nil
+            arc.timingFunctions = nil
+            arc.timingFunction = CAMediaTimingFunction(name: .linear)
+            arc.calculationMode = .linear
+            arc.duration = track.duration * Double(native.speed)
+            arc.values = OfflineDemoMotion.samples(track.duration) { time -> NSValue in
+                let t = CGFloat(track.value(time / track.duration))
+                let remaining = CGFloat(1 - menu.value(time / menu.duration))
+                let x = a.x + (b.x - a.x) * t * (2 - t)
+                let y = a.y + (b.y - a.y) * t * t - 2 * lift * t * (1 - t)
+                return NSValue(cgPoint: CGPoint(x: x - offset.x * remaining, y: y - offset.y * remaining))
+            }
+            // The picker and the inline renderer use different optical
+            // insets. Match their ink as the item's bounds shrink, and
+            // keep the last sample until the native callback hides it.
+            if self.reactionLandingScale != 1.0 {
+                let fit = CAKeyframeAnimation(keyPath: "transform.scale")
+                let ratio = self.reactionLandingScale
+                fit.values = menu.values.map { 1.0 + (ratio - 1.0) * $0 }
+                fit.duration = menu.duration
+                fit.timingFunction = CAMediaTimingFunction(name: .linear)
+                fit.fillMode = .forwards
+                fit.isRemovedOnCompletion = false
+                layer.add(fit, forKey: "demoReactionLanding")
+            }
+            arc.delegate = native.delegate
+            self.reactionFlight = nil
+            self.register("reactionFlight", track.duration)
+            return arc
+        }
+        guard let basic = animation as? CABasicAnimation, let key = basic.keyPath,
               !basic.isCumulative, !basic.autoreverses, basic.repeatCount == 0, basic.repeatDuration == 0,
               basic.timeOffset == 0, basic.speed > 0, basic.byValue == nil,
               (0.10 ... 0.72).contains(basic.duration / Double(basic.speed)) else { return nil }
+        if let flight = self.reactionFlight {
+            if key == "position", basic.isAdditive,
+               (layer.delegate as? UIView)?.asyncdisplaykit_node is ReactionContextNode,
+               let offset = basic.fromValue as? CGPoint, (basic.toValue as? CGPoint) == .zero {
+                self.barOffset = offset
+                self.register("reactionBarTravel", flight.duration)
+            }
+            if key == "opacity", let item = self.reactionLayer, layer.superlayer === item,
+               !self.visibleGlyphs.isEmpty, let hold = basic.copy() as? CABasicAnimation {
+                hold.fromValue = self.visibleGlyphs.contains(ObjectIdentifier(layer)) ? 1.0 : 0.0
+                hold.toValue = hold.fromValue
+                // Completion runs on the next main-thread turn. The reaction
+                // node leaves the hierarchy as soon as the inline icon takes over.
+                hold.duration = (flight.duration + 3.0 / 60.0) * Double(basic.speed)
+                hold.fillMode = .forwards
+                hold.isRemovedOnCompletion = false
+                hold.delegate = basic.delegate
+                self.register("reactionGlyph", flight.duration)
+                return hold
+            }
+        }
         // A directed dismissal keeps the menu, dimming and extracted message
         // on the same curve. The track is already in scaled timeline seconds.
         let track = self.dismissal ?? OfflineDemoMotion.Track(duration: basic.duration * self.scale, peak: self.peak)

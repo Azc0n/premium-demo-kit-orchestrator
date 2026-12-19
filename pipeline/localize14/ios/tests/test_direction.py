@@ -25,11 +25,18 @@ class DirectedTests(unittest.TestCase):
         self.assertTrue(steps['rehearse']['warmupOnly'])
         self.assertEqual(steps['menu']['target'], 'chat.message[0]')
         self.assertEqual(steps['apply']['target'], 'reactions.item:t05✅')
+        graph = {b['cue']['id']: b for b in plan['beats']}
+        self.assertEqual(graph['apply']['reactionFlightFrames'], 30)
+        self.assertEqual(steps['apply']['params']['menuFrames'], 23)
+        self.assertEqual(steps['apply']['params']['landingScale'], 1.4)
         self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('nativeScroll')], ['browse'])
         self.assertAlmostEqual(steps['browse']['motion']['move']['duration'] * 60, 61, places=4)
         self.assertEqual(steps['browse']['params']['toItem'], 'searchTags.item:t03🔑')
         for state in ('On', 'Off'):
             tap = steps['filter' + state]
+            self.assertNotIn('stage', tap['cue'])
+            self.assertEqual(graph['prepare' + state]['tagReveal'],
+                             dict(frames=32, reverse=state == 'Off', hold=2))
             self.assertEqual(tap['target'], 'searchTags.item:t05✅')
             self.assertEqual(tap['cue']['after'], 'prepare' + state)
             self.assertGreaterEqual(tap['cue']['delay'], .20)

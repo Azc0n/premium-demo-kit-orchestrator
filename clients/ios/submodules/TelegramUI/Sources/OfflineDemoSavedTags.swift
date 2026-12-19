@@ -5,6 +5,7 @@ import AsyncDisplayKit
 import SwiftSignalKit
 import TelegramCore
 import ChatMessageItem
+import ChatSearchNavigationContentNode
 import ChatMessageItemView
 import ChatMessageBubbleItemNode
 import ReactionSelectionNode
@@ -58,6 +59,9 @@ final class OfflineDemoSavedTags {
         let springDuration: Double
         let groupOpacity: Bool
         var cover: UIImageView?
+        var revealFrames = 0
+        var reverse = false
+        var bottom: (id: EngineMessage.Id, y: CGFloat)?
 
         init(image: UIImage, anchor: CGPoint?, land: String?, inset: CGFloat, windowBottom: CGFloat, maxCut: CGFloat, fade: Double, hold: Double, scaleFrom: Double, scaleDelay: Double, springOmega: Double, springDamping: Double, springDuration: Double, groupOpacity: Bool) {
             self.image = image
@@ -146,6 +150,10 @@ final class OfflineDemoSavedTags {
         guard let cover = pending.cover else {
             return
         }
+        if pending.revealFrames > 0, let anchor = pending.anchor {
+            self.revealChanges(historyNode: historyNode, cover: cover, pending: pending, anchor: anchor)
+            return
+        }
         let layer = historyNode.layer
         let now = CACurrentMediaTime()
         let begin = layer.convertTime(now, from: nil) + pending.hold
@@ -222,6 +230,90 @@ final class OfflineDemoSavedTags {
 
         let at = OfflineDemoScriptRunner.shared.map { String(format: "%.3f", $0.now) } ?? "?"
         self.log("tagFilterCrossfade at \(at) (attempt \(attempt)): hold \(Int((pending.hold * 60.0).rounded())) f, fade \(fade) s, \(growth); \(landing.text)")
+    }
+
+    static func bottomMessage() -> (id: EngineMessage.Id, y: CGFloat)? {
+        guard let newest = OfflineDemoScriptRunner.shared?.targets.visibleMessages().first else { return nil }
+        return (newest.id, newest.node.view.convert(newest.node.contentFrame(), to: nil).minY)
+    }
+
+    /// Drive two soft, disjoint masks from a single clock. At each position
+    /// the old ink clears before the new ink appears. The unchanged last
+    /// bubble stays in place, including during the first list layout.
+    private static func revealChanges(historyNode: ChatHistoryListNodeImpl, cover: UIImageView, pending: Pending, anchor: CGPoint) {
+        let layer = historyNode.layer
+        let height = cover.bounds.height
+        let origin = cover.convert(cover.bounds, to: nil).minY
+        var cut = height
+        if let old = pending.bottom, let current = self.bottomMessage(), current.id == old.id,
+           abs(old.y - current.y) < 1, current.y > anchor.y + 4 {
+            cut = min(height, floor(current.y - origin - 2))
+        }
+        let start = max(0, anchor.y - origin - 20)
+        let end = min(cut, pending.windowBottom - origin)
+        let track = OfflineDemoMotion.Track(duration: Double(pending.revealFrames) / 60.0, bezier: [0.34, 0, 0.39, 1])
+        let soft = min(58, max(8, (end - start) * 0.16))
+        let clock = CACurrentMediaTime()
+        let oldMask = layer.mask
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        func mask(_ target: CALayer, incoming: Bool, flipped: Bool) -> CALayer {
+            let root = CALayer()
+            root.frame = target.bounds
+            // The history is rotated by 180 degrees, the outgoing view is upright.
+            if flipped { root.sublayerTransform = CATransform3DMakeScale(1, -1, 1) }
+            target.mask = root
+            let band = CALayer()
+            band.frame = CGRect(x: 0, y: 0, width: root.bounds.width, height: cut)
+            band.masksToBounds = true
+            root.addSublayer(band)
+            let black = UIColor.black.cgColor
+            let clear = UIColor.clear.cgColor
+            let gradient = CAGradientLayer()
+            gradient.bounds = CGRect(x: 0, y: 0, width: root.bounds.width, height: 3 * height)
+            let above = incoming != pending.reverse
+            gradient.colors = above ? [black, black, clear, clear] : [clear, clear, black, black]
+            let span = Double(soft / gradient.bounds.height)
+            gradient.locations = [0, NSNumber(value: 0.5 - span), NSNumber(value: 0.5 + span), 1]
+            band.addSublayer(gradient)
+            let positions = track.values.map { value -> CGFloat in
+                let t = CGFloat(pending.reverse ? 1 - value : value)
+                let edge = start - 2 * soft + (end - start + 4 * soft) * t
+                return edge + (above ? -soft : soft)
+            }
+            gradient.position = CGPoint(x: root.bounds.midX, y: positions.last!)
+            let sweep = CAKeyframeAnimation(keyPath: "position.y")
+            sweep.values = positions
+            sweep.duration = track.duration
+            sweep.beginTime = target.convertTime(clock, from: nil) + pending.hold
+            sweep.fillMode = .backwards
+            sweep.timingFunction = CAMediaTimingFunction(name: .linear)
+            gradient.add(sweep, forKey: "demoTagReveal")
+            if cut < height {
+                let bottom = CALayer()
+                bottom.frame = CGRect(x: 0, y: cut, width: root.bounds.width, height: height - cut)
+                bottom.backgroundColor = black
+                bottom.opacity = incoming ? 1 : 0
+                root.addSublayer(bottom)
+                let wait = CABasicAnimation(keyPath: "opacity")
+                wait.fromValue = incoming ? 0 : 1
+                wait.toValue = wait.fromValue
+                wait.duration = pending.hold
+                wait.beginTime = target.convertTime(clock, from: nil)
+                bottom.add(wait, forKey: "demoTagLayout")
+            }
+            return root
+        }
+        var liveMask: CALayer?
+        CATransaction.setCompletionBlock { [weak cover, weak layer] in
+            if layer?.mask === liveMask { layer?.mask = oldMask }
+            cover?.removeFromSuperview()
+        }
+        _ = mask(cover.layer, incoming: false, flipped: false)
+        liveMask = mask(layer, incoming: true, flipped: historyNode.rotated)
+        CATransaction.commit()
+        let at = OfflineDemoScriptRunner.shared.map { String(format: "%.3f", $0.now) } ?? "?"
+        self.log("tagFilterReveal at \(at) \(pending.reverse ? "off" : "on") over \(pending.revealFrames) frames, hold \(Int((pending.hold * 60).rounded())) about (\(self.r1(anchor.x)), \(self.r1(anchor.y))) pinned \(cut < height)")
     }
 
     /// Moves the list down at once until the `land` message's bubble top is `inset` pt below the tag strip. `found` is
@@ -315,6 +407,26 @@ extension OfflineDemoScriptRunner {
         self.log("command savedTagsDemo: singleTagEffect \(singleTagEffect), forwardAuthorOnMedia \(forwardAuthorOnMedia)")
     }
 
+    // SearchBarTextField repositions its placeholder in a single layout
+    // pass while the token is still animating. Fade just the native label
+    // through that pass, keeping the field, magnifier and chip live.
+    func easeTagPlaceholder(hold: Double) {
+        guard let root = self.targets.currentChat?.chatDisplayNode.searchNavigationNode?.view else { return }
+        let labels = OfflineDemoTargets.views(in: root, where: { view in
+            guard view.superview is UITextField, let text = view.asyncdisplaykit_node as? ImmediateTextNode else { return false }
+            return (text.attributedText?.length ?? 0) > 0
+        })
+        guard let label = labels.first else { return }
+        let duration = hold + 0.29
+        let fade = CAKeyframeAnimation(keyPath: "opacity")
+        fade.duration = duration
+        fade.keyTimes = [0, NSNumber(value: hold * 0.8 / duration), NSNumber(value: (hold + 0.09) / duration), 1]
+        fade.values = [1, 0, 0, 1]
+        fade.timingFunctions = Array(repeating: CAMediaTimingFunction(name: .easeInEaseOut), count: 3)
+        label.layer.add(fade, forKey: "demoTagPlaceholder")
+        self.log("tagFilterPlaceholder")
+    }
+
     func armTagFilterCrossfade(_ params: [String: OfflineDemoScript.JSONValue]) {
         guard let chat = self.targets.currentChat else {
             self.fail("tagFilterCrossfade: no chat on screen")
@@ -374,6 +486,11 @@ extension OfflineDemoScriptRunner {
             springDuration: params["springDuration"]?.doubleValue ?? 0.35,
             groupOpacity: params["groupOpacity"]?.boolValue ?? true
         )
+        if let frames = params["revealFrames"]?.doubleValue, (2 ... 120).contains(frames) {
+            pending.revealFrames = Int(frames)
+            pending.reverse = params["reverse"]?.boolValue ?? false
+            pending.bottom = OfflineDemoSavedTags.bottomMessage()
+        }
         if let previous = OfflineDemoSavedTags.pendingFilterSwap, previous.cover == nil {
             self.log("tagFilterCrossfade: the previous arming was never used (replaced)")
         }
