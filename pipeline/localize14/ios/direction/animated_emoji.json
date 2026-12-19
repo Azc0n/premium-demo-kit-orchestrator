@@ -9,7 +9,7 @@
   "checks": {
     "loop": ["emojiStart", "emojiRestored"],
     "keyboard": {
-      "maxComposerY":526, "top":573, "dismiss":"showEmoji", "return":"keyboard",
+      "maxComposerY":526, "top":573, "topByLanguage":{"kk":568}, "dismiss":"showEmoji", "return":"keyboard",
       "keyRow":[36,570,648,56], "pickerRow":[30,502,660,46], "composerIcon":[0,454,88,74]
     },
     "inlineEmoji": ["smile", "frog"],

@@ -50,6 +50,8 @@ class DirectedTests(unittest.TestCase):
                 self.assertTrue(beats['scroll']['params']['nativeScroll'])
                 self.assertAlmostEqual(beats['scroll']['motion']['move']['duration'], .194)
                 self.assertEqual(script['usefulHeight'], plan['checks']['keyboard']['top'])
+                self.assertEqual(script['usefulHeight'], 568 if code == 'kk' else 573)
+                self.assertNotIn('topByLanguage', plan['checks']['keyboard'])
                 self.assertEqual(script['textSend']['duration'], .4)
                 self.assertIn('composerPressGap', plan['checks'])
                 self.assertEqual(round(beats['send']['motion']['hold'] * 60), 7)
@@ -75,6 +77,15 @@ class DirectedTests(unittest.TestCase):
                 self.assertEqual(party['period'] * party['rate'], 180)
                 lead = -beats['party']['cue']['at'] * 60
                 self.assertEqual((party['frame'] + round(lead * party['rate'])) % 180, 0)
+
+    def test_kazakh_draft_keeps_room_for_two_inline_emoji(self):
+        source = read(P/'catalog.json')['animated_emoji']
+        script = source['script']
+        script['language'] = 'kk'
+        draft, = [b for b in script['beats'] if b['action'] == 'type' and not b.get('hidden')]
+        draft['text'] = 'Ұмытып кете жаздаппын '
+        apply_timeline(script, source['profile'], directed=True)
+        self.assertEqual(draft['text'], 'Ұмыта жаздаппын ')
 
     def test_emoji_rejects_pack_substitution_before_capture(self):
         source = read(P/'catalog.json')['animated_emoji']

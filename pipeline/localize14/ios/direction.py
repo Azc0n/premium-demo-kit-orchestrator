@@ -84,6 +84,11 @@ def compose(key, script, data):
                 'emoji.tab:FredThePug', 'emoji.tile:FredThePug:16', 'composer.send', 'composer.keyboard']:
             raise ValueError('Expected the catalog emoji keyboard, pack and send controls')
         for index, beat in reversed(list(enumerate(beats))):
+            # Keep both animated attachments on the original baseline. The
+            # longer Kazakh translation wraps the frog during its flight.
+            if (script.get('language') == 'kk' and beat['action'] == 'type'
+                    and beat.get('text', '').strip() == 'Ұмытып кете жаздаппын'):
+                beat['text'] = 'Ұмыта жаздаппын '
             if beat.get('name') == 'playSticker':
                 beats.insert(index + 1, dict(action='command', name='restartInlineEmoji', hidden=True))
     beats = script['beats']
@@ -141,6 +146,10 @@ def compose(key, script, data):
             raise ValueError(f'{key}: the keyboard must remain live')
         keyboard = spec['checks']['keyboard']
         if 'dismiss' in keyboard:
+            # UIKit's dock can differ between system keyboard layouts. Keep
+            # the same exact height for the inset and both capture checks.
+            tops = keyboard.pop('topByLanguage', {})
+            keyboard['top'] = tops.get(script.get('language'), keyboard['top'])
             # Keep the docked inset across the one layout between the picker
             # closing and UIKit reporting the returning software keyboard.
             script['usefulHeight'] = keyboard['top']

@@ -62,6 +62,12 @@ down and UIKit brings the keys back up. Both keyboard changes run without
 layer retiming or screenshots. For live keyboard switches, the chat's
 bottom wallpaper edge keeps its variable blur behind the two panels,
 including the gap during the switch. Check both directions at full size.
+If a localized system keyboard has a different height, use its measured
+top in points in `checks.keyboard.topByLanguage`. The Kazakh layout starts
+at 568 pt instead of 573 pt on this simulator. Its shorter draft keeps
+both emoji on the same line. The exporter checks both landing positions
+and the keyboard frame during each recording.
+
 The 540-frame take hides the search field
 with a short scroll, selects a smile, opens Froggo in Love from the pack
 bar, adds the frog, and sends the message once. The closing keyboard
