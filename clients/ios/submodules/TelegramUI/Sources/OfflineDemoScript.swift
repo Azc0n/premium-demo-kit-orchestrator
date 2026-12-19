@@ -521,9 +521,17 @@ struct OfflineDemoScript: Decodable {
     /// the quote clip's `OfflineDemoQuoteScript.layoutWithKeyboardSpace`. Nil when there is nothing to change, so
     /// applying it twice is harmless.
     static func layoutWithKeyboardSpace(_ layout: ContainerViewLayout) -> ContainerViewLayout? {
-        guard OfflineDemoScript.isEnabled, let usefulHeight = OfflineDemoScript.current?.usefulHeight, layout.size.height > CGFloat(usefulHeight) else {
+        guard OfflineDemoScript.isEnabled, let script = OfflineDemoScript.current, let usefulHeight = script.usefulHeight else {
             return nil
         }
+        // A continuous take can open a taller chat from a cropped settings
+        // window. Lay the chat out at its own catalog height before the push.
+        // The window still crops the bottom, as it did in the separate take.
+        if let windowHeight = script.windowHeight, usefulHeight > windowHeight,
+           abs(layout.size.height - CGFloat(windowHeight)) < 0.5 {
+            return layout.withUpdatedSize(CGSize(width: layout.size.width, height: CGFloat(usefulHeight)))
+        }
+        guard layout.size.height > CGFloat(usefulHeight) else { return nil }
         // a modal card (business_links' preset editor) is laid out shorter than the screen and starts that far down:
         // its useful area ends at the same screen line as a full-screen chat's
         let modalOffset = max(0.0, UIScreen.main.bounds.height - layout.size.height)

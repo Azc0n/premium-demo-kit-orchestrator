@@ -3618,6 +3618,63 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
     }
 
     private var validLayout: (calculatedWidth: CGFloat, maximumWidth: CGFloat?, size: CGSize)?
+    private var didEmphasizeDemoReadTime = false
+
+    override func didEnterHierarchy() {
+        super.didEnterHierarchy()
+        self.emphasizeDemoReadTimeIfReady()
+    }
+
+    private func emphasizeDemoReadTimeIfReady() {
+        // The menu can attach before the offline read date arrives, or vice versa.
+        // Only the timeline uses this effect. The old two-pass clip has its own sweep.
+        guard TelegramOfflineDemo.isEnabled, !self.didEmphasizeDemoReadTime, self.isInHierarchy,
+              let script = OfflineDemoScript.current, script.feature == "last_seen",
+              script.beats.first?.cue != nil, self.item.info == nil,
+              let date = TelegramOfflineDemo.outboxReadDates[self.item.message.id],
+              self.currentStats?.readTimestamps.first?.value == date,
+              let size = self.validLayout?.size, size.width > 0, size.height > 0 else {
+            return
+        }
+        self.didEmphasizeDemoReadTime = true
+
+        // Match the reference's single 70-frame diagonal sweep, in row-local coordinates.
+        let start = CACurrentMediaTime() + 0.52
+        let duration = 70.0 / 60.0
+        let band = CAGradientLayer()
+        let tint = UIColor(red: 0.03, green: 0.58, blue: 0.04, alpha: 0.20)
+        let clear = tint.withAlphaComponent(0.0).cgColor
+        band.colors = [clear, tint.cgColor, tint.cgColor, clear]
+        band.locations = [0, 0.19, 0.81, 1]
+        band.startPoint = CGPoint(x: 0.0, y: 0.5)
+        band.endPoint = CGPoint(x: 1.0, y: 0.5)
+        band.bounds = CGRect(x: 0.0, y: 0.0, width: 72.0, height: size.height * 2.0 + 64.0)
+        band.setAffineTransform(CGAffineTransform(rotationAngle: 0.516))
+        let margin = band.frame.width / 2.0
+        band.position = CGPoint(x: size.width + margin, y: size.height / 2.0)
+        self.backgroundNode.clipsToBounds = true
+        self.backgroundNode.layer.addSublayer(band)
+
+        let travel = CABasicAnimation(keyPath: "position.x")
+        travel.fromValue = -margin
+        travel.toValue = band.position.x
+        travel.beginTime = band.convertTime(start, from: nil)
+        travel.duration = duration
+        travel.timingFunction = CAMediaTimingFunction(controlPoints: 0.35, 0.12, 0.58, 0.95)
+        band.add(travel, forKey: "demoReadTimeSweep")
+
+        // A zero-offset shadow follows the actual localized glyphs without reflow.
+        let text = self.textNode.layer
+        text.shadowColor = self.presentationData.theme.contextMenu.primaryColor.cgColor
+        text.shadowOffset = .zero
+        text.shadowRadius = 0.55
+        let weight = CAKeyframeAnimation(keyPath: "shadowOpacity")
+        weight.values = [0.0, 0.88, 0.88, 0.0]
+        weight.keyTimes = [0.0, 0.15, 0.85, 1.0]
+        weight.beginTime = text.convertTime(start, from: nil)
+        weight.duration = duration
+        text.add(weight, forKey: "demoReadTimeWeight")
+    }
 
     private func timestampText(_ timestamp: Int32, today: @escaping (String) -> String, yesterday: @escaping (String) -> String, date: @escaping (String) -> String) -> String {
         return humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, allowYesterday: true, format: HumanReadableStringFormat(
@@ -3949,6 +4006,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
 
             transition.updateFrame(node: self.backgroundNode, frame: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: size.width, height: size.height)))
             transition.updateFrame(node: self.buttonNode, frame: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: size.width, height: size.height)))
+            self.emphasizeDemoReadTimeIfReady()
         })
     }
 

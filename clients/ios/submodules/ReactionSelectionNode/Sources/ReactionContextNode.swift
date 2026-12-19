@@ -1683,7 +1683,12 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
         }
         
         if let animateInFromAnchorRect = animateInFromAnchorRect, !self.reduceMotion {
-            let sourceBackgroundFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateInFromAnchorRect, contentSize: CGSize(width: visualBackgroundFrame.height, height: contentHeight), centerAligned: false).0
+            let sourceCircleFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateInFromAnchorRect, contentSize: CGSize(width: visualBackgroundFrame.height, height: contentHeight), centerAligned: false).0
+            // In the read receipt demo, UIKit's glass growth and the retimed clip
+            // can drift apart. Materialize both at the final bar frame, keeping
+            // the native drops and the icon stagger from the held message.
+            let isReadReceiptDemo = TelegramOfflineDemo.isEnabled && !TelegramOfflineDemo.outboxReadDates.isEmpty
+            let sourceBackgroundFrame = isReadReceiptDemo ? visualBackgroundFrame : sourceCircleFrame
             
             // The content opens on its own just after the bar's scheduled start, on the bar's spring, and restarts on the
             // bar's own animation if the bar starts before that. It never waits for the bar longer: a main queue busy past
@@ -1701,7 +1706,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
                 self.animateContentClipIn(from: sourceBackgroundFrame, to: visualBackgroundFrame, duration: barGrowth.duration, delay: 0.0, stiffness: barGrowth.stiffness, damping: barGrowth.damping)
             })
             
-            self.animateInInfo = (sourceBackgroundFrame.minX - visualBackgroundFrame.minX, visualBackgroundFrame.width)
+            self.animateInInfo = (sourceCircleFrame.minX - visualBackgroundFrame.minX, visualBackgroundFrame.width)
             self.animateContentClipIn(from: sourceBackgroundFrame, to: visualBackgroundFrame, duration: barGrowth.duration, delay: contentClipDelay, stiffness: barGrowth.stiffness, damping: barGrowth.damping)
         } else if let animateOutToAnchorRect = animateOutToAnchorRect {
             let targetBackgroundFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateOutToAnchorRect, contentSize: CGSize(width: visibleContentWidth, height: contentHeight), centerAligned: false).0

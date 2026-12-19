@@ -340,8 +340,20 @@ final class OfflineDemoScriptRunner: NSObject {
                     runner.log("command revealLastSeen \(name) hidden")
                     return
                 }
-                if let speed = params["dustSpeed"]?.doubleValue,
+                if params["transition"]?.stringValue == "blur" {
+                    guard let profile = runner.targets.topController as? ProfileScreen,
+                          let status = profile.offlineDemoTarget("profile.subtitle"),
+                          let badge = profile.offlineDemoTarget("profile.subtitleBadge"),
+                          status.window != nil, badge.window != nil else {
+                        runner.fail("revealLastSeen: missing profile status or when button")
+                        return
+                    }
+                    runner.revealProfileTime(status: status, badge: badge) {
+                        let _ = offlineDemoSetPresence(account: runner.context.account, peerId: peer.id, until: until).start()
+                    }
+                } else if let speed = params["dustSpeed"]?.doubleValue,
                    let badge = (runner.targets.topController as? ProfileScreen)?.offlineDemoTarget("profile.subtitleBadge") ?? (runner.targets.topController as? PeerInfoScreenImpl)?.demoSubtitleBadgeView,
+                   !(runner.targets.topController is ProfileScreen),
                    let subtitle = badge.superview, let window = badge.window {
                     // The subtitle is centered by an unbounded container. Render it
                     // on transparent pixels, preserving its sublayer transform.
@@ -1856,6 +1868,12 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }
         case "settings":
+            // Return to the same header the take began with. Restore the
+            // covered settings list before the navigation stack reveals it.
+            if self.script.feature == "last_seen", animated, let scroll,
+               let profile = self.rootController?.accountSettingsController as? PeerInfoScreenImpl {
+                self.applyProfileScroll(profile, scroll)
+            }
             navigationController.popToRoot(animated: animated)
             guard self.selectTab(self.rootController?.accountSettingsController as? ViewController) else {
                 self.log("navigate: no settings tab")
@@ -1963,6 +1981,46 @@ final class OfflineDemoScriptRunner: NSObject {
             self.log("navigate: unknown screen \"\(screen)\" (chatList, chat, profile, myProfile, settings, businessLinks, chatbots, messagePrivacy)")
             completion(false)
         }
+    }
+
+    // The title, avatar and action row share the badge's superview in Profile v2.
+    // Animate the two live controls, then wait for the real presence update
+    // to remove the badge before exposing the new localized status.
+    private func revealProfileTime(status: UIView, badge: UIView, updatePresence: @escaping () -> Void) {
+        let start = self.now
+        let exit = 0.18
+        let deadline = start + 0.75
+        badge.layer.animateScale(from: 1.0, to: 0.84, duration: exit, removeOnCompletion: false)
+        for view in [status, badge] {
+            ComponentTransition.animateTransientBlur(layer: view.layer, fromRadius: 0, toRadius: 3.5, duration: exit)
+            view.layer.animateAlpha(from: 1.0, to: 0.0, duration: exit, removeOnCompletion: false)
+        }
+        status.layer.animatePosition(from: .zero, to: CGPoint(x: 0, y: -4), duration: exit, additive: true)
+        var requested = false
+        var finished = false
+        self.animations.append((end: deadline, update: { [weak self] now in
+            guard let self, !finished, now >= start + exit else { return }
+            if !requested {
+                status.isHidden = true
+                requested = true
+                updatePresence()
+            }
+            guard badge.superview == nil || now >= deadline else { return }
+            finished = true
+            status.layer.removeAnimation(forKey: "opacity")
+            status.isHidden = false
+            guard badge.superview == nil else {
+                badge.layer.removeAnimation(forKey: "opacity")
+                badge.layer.removeAnimation(forKey: "transform.scale")
+                self.fail("revealLastSeen: presence did not change")
+                return
+            }
+            let ease = CAMediaTimingFunction(controlPoints: 0.19, 0.84, 0.23, 1.0)
+            status.layer.animatePosition(from: CGPoint(x: 0, y: 6), to: .zero, duration: 0.42, mediaTimingFunction: ease, additive: true)
+            status.layer.animateAlpha(from: 0, to: 1, duration: 0.27)
+            ComponentTransition.animateTransientBlur(layer: status.layer, fromRadius: 4.5, toRadius: 0, duration: 0.39)
+            self.log("revealLastSeen: native status changed at \(self.round3(now))")
+        }))
     }
 
     private func positionDemoProfile(_ profile: ProfileScreen, scroll: OfflineDemoScript.Scroll, attempts: Int) {
