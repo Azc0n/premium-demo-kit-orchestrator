@@ -129,6 +129,11 @@ def validate_dependencies(beats, deadline):
                     or (beat.get('name') == 'injectMessage' and cue['messageCount'] != 1)):
                 raise ValueError(f'Invalid direct message for {name}')
         target = cue.get('settled', '')
+        if target == '@articleEnd' and (beat.get('target') != 'editor.send' or
+                not any(b.get('name') == 'richEditorScroll' for b in known.values())):
+            raise ValueError(f'No article scroll before the editor send for {name}')
+        if target == '@articleClosed' and known.get(cue.get('after'), {}).get('name') != 'richEditorSend':
+            raise ValueError(f'No editor dismissal before {name}')
         if target.startswith('@effect:'):
             tracked = known.get(target[8:], {}).get('cue', {})
             parent = known.get(cue.get('when'), {})
@@ -222,6 +227,13 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     if directed:
         from direction import compose
         data = compose(key, script, data)
+        if article := data.get('checks', {}).get('article'):
+            # The seeder converts wall time to a whole-second age. At :00
+            # rounding can put a post one minute before the reference.
+            posts = initial_history(script, profile)
+            if len(posts) != 1 or not (posts[0].get('markdownPath') or posts[0].get('markdown')):
+                raise ValueError('Expected one article in the initial channel')
+            posts[0]['time'] = article['postTime']
         if key == 'faster_download':
             # The return scroll lands on the repeated group of files. Keep
             # their labels in the same display minute across the seam.
@@ -283,7 +295,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             if (shortcut[0] or not shortcut[1] or len(rows) != 1
                     or len(rows[0]['messages']) != cue.get('messageCount')):
                 raise ValueError(f'Invalid shortcut for {cue["id"]}')
-        if ('settled' in cue and cue['settled'] not in ('@idle', '@chat')
+        if ('settled' in cue and cue['settled'] not in ('@idle', '@chat', '@articleEnd', '@articleClosed')
                 and not cue['settled'].startswith(('@effect:', '@dust:'))):
             cue['settled'] = by_id[cue['settled']]['target']
         if 'params' in cue:

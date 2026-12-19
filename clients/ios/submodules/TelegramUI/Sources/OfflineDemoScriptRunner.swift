@@ -2212,6 +2212,15 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         if name == "@idle" { return self.stage.settled }
         if name == "@chat" { return self.stage.settled && self.targets.currentChat != nil }
+        if name == "@articleClosed" {
+            if let editor = RichTextAttachmentScreen.demoCurrent, editor.isNodeLoaded, editor.view.window != nil { return false }
+            guard let chat = self.targets.currentChat, self.targets.topController === chat else { return false }
+            return chat.presentationInterfaceState.interfaceState.effectiveInputState.inputText.length == 0
+        }
+        if name == "@articleEnd" {
+            guard OfflineDemoRichFormattingReveal.atDocumentEnd else { return false }
+            return self.timelineTargetSettled("editor.send")
+        }
         guard let target = try? self.targets.resolve(name), let window = target.window,
               window.bounds.contains(target.center),
               let layer = target.view.layer.presentation(), let root = window.layer.presentation() else {

@@ -1,4 +1,5 @@
 import copy
+import json
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -229,6 +230,55 @@ class ScenarioTests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_article_preserves_the_catalog_and_sends_only_when_settled(self):
+        source = read(P/'catalog.json')['rich_formatting']
+        original = copy.deepcopy(source)
+        plan = apply_timeline(source['script'], source['profile'], directed=True)
+        actions = source['script']['beats']
+        by_id = {b['cue']['id']: b for b in actions}
+        original['profile']['channels'][0]['messages'][0]['time'] = '9:41:30 PM'
+        self.assertEqual(source['profile'], original['profile'])
+        self.assertEqual(plan['frames'], 840)
+        # A missing type target in the old script meant the chat composer.
+        original['script']['beats'][4].setdefault('target', 'composer.input')
+        catalog_actions = [b for b in actions if b.get('name') != 'dismissOverlays']
+        for key in ('action', 'name', 'text', 'target', 'touch'):
+            self.assertEqual([b.get(key) for b in catalog_actions], [b.get(key) for b in original['script']['beats']])
+        self.assertTrue(by_id['intro']['rollIn'])
+        self.assertEqual(by_id['intro']['stagger'], .000885)
+        self.assertEqual(by_id['send']['cue']['settled'], '@articleEnd')
+        self.assertFalse(by_id['send']['touch'])
+        self.assertEqual(by_id['publish']['cue']['overlap'], 'send')
+        self.assertEqual(by_id['close']['cue']['settled'], '@articleClosed')
+        self.assertEqual(by_id['close']['name'], 'dismissOverlays')
+        self.assertEqual(by_id['finish']['cue']['after'], 'close')
+        self.assertTrue(by_id['scroll']['params']['renderServer'])
+        self.assertAlmostEqual(by_id['media']['params']['tableDuration'] * 60,
+                               plan['checks']['article']['tableFrames'], places=4)
+        for name in ('intro', 'photo', 'scroll', 'table', 'send'):
+            self.assertNotIn('stage', by_id[name]['cue'])
+
+    def test_article_requires_a_live_table_and_measured_scroll_before_send(self):
+        plan = dict(warmup=True, checks=dict(article=dict(tableFrames=35)))
+        times = dict(scroll=5.083, table=6, sights=6.61, send=11.983, publish=11.983)
+        rows = ['beat ' + json.dumps(dict(cue=k, actual=t)) for k, t in times.items()]
+        rows += ['bottom {"id":"post"}', 'command effectBurst at 0.817', 'command effectBurst: released',
+                 'command richEditorFocus titleEnd', 'command richEditorFocus end',
+                 'richEditor photo flight: from 270,540', 'richEditor photo landed',
+                 'command richEditorScroll 5.083333-11.933333: offset 0 -> 2334 (measured; document end now 0), curve [], render server true',
+                 'command richEditorFocus end', 'richEditor table reveal: 35 frames at 6.05',
+                 'command richEditorReveal [3, 4, 5]', 'command richEditorReveal [7, 8]', 'command richEditorReveal [9]',
+                 'richEditorScroll: done at 11.950, offset 2334, document end 2334',
+                 'command richEditorSend', 'bottom {"id":"post"}']
+        final = '\n'.join(rows)
+        warm = ''.join('warmup ' + row.replace('measured;', 'endOffset;') + '\n' for row in rows)
+        self.assertEqual(continuous.check_article(warm + final, plan)['table_frames'], 35)
+        for old, new in [('measured;', 'endOffset;'), ('35 frames', '20 frames'),
+                         ('document end 2334', 'document end 2300'), ('photo landed', 'photo failed'),
+                         ('11.950', '12.02'), ('command richEditorSend', 'command richEditorSend: no editor')]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                continuous.check_article(warm + final.replace(old, new), plan)
+
     def test_quick_replies_follow_the_catalog_and_keep_one_live_drag(self):
         source = read(P/'catalog.json')['quick_replies']
         original = copy.deepcopy(source)

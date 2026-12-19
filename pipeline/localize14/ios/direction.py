@@ -95,6 +95,13 @@ def compose(key, script, data):
     if spec.get('checks', {}).get('badgeFlights'):
         from badge_flight import arm
         arm(script)
+    if spec.get('checks', {}).get('article'):
+        # The editor can leave a global overlay controller registered after
+        # dismissal. Finish the same cleanup used between rehearsal and capture.
+        posts = [i for i, b in enumerate(script['beats']) if b.get('name') == 'richEditorSend']
+        if len(posts) != 1:
+            raise ValueError('Expected a single article send')
+        script['beats'].insert(posts[0] + 1, dict(action='command', name='dismissOverlays', hidden=True))
     if key == 'animated_emoji':
         beats = script['beats']
         # Keep the localized catalog's story, including the pack tab and

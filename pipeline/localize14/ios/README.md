@@ -284,6 +284,16 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Rich Formatting
+
+Run `./render.sh --ios rich_formatting --check` and then `./render.sh --ios rich_formatting` on the same simulator. The [14-second timeline](direction/rich_formatting.json) starts and ends on the same post in Traveling Devs. The demo uses that post as the source of the localized sections, two photos and prefilled tables. It types the introduction in the composer, selects the title in the editor and applies Heading.
+
+The attachment tap launches the Dubai photo. The editor measures the full document during rehearsal and uses that destination on one Core Animation scroll during capture. Keep `finalAt` after the last block insertion. On the table tap, `tableDuration` controls the expanding mask on the live cells. Its centre accounts for the running scroll. The studio video used refraction in post. This version animates scale and clipping in the editor.
+
+The `@articleEnd` check waits for the scroll to finish and the Send control to settle. The touch ring marks the button on the same tick that `richEditorSend` invokes the editor's Send action. In offline demo mode this clears the draft and dismisses the editor without posting a second copy. The `@articleClosed` check verifies the empty input and the return to the channel. The export checks the original post ID, final geometry and the photo and table animations in both passes. See `article` in the output report.
+
+To compare scroll timing, run `python pipeline/localize14/ios/tests/check_rich_formatting.py outputs/Directed-iOS/rich_formatting.mp4 /path/to/english/reference.mp4`. This measures relative travel in the finished videos, scales both to the same resolution for analysis and reports uncertain matches separately. Inspect the heading, table entrance and toolbar at full size.
+
 ### Quick Replies
 
 Run `./render.sh --ios quick_replies --check` and then `./render.sh --ios quick_replies` on the same simulator. The [ten-second timeline](direction/quick_replies.json) uses the catalog conversation, shortcut list and photo. The composer stays visible without a keyboard, as in the English reference. A single drag browses the list. Adjust its curve in `motion.browse` and the interval between letters in `filter.typingStagger`. The client filters the list once at the end of the word.

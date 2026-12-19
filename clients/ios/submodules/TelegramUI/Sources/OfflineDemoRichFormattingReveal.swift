@@ -26,6 +26,12 @@ enum OfflineDemoRichFormattingReveal {
     static var fadeDuration: Double = 0.3
     /// The document's end offset as the last scroll saw it after `finalAt` (the warm-up's; the take scrolls to it).
     static var measuredScrollEnd: CGFloat?
+    fileprivate static weak var finishedScroll: UIScrollView?
+    private static var finishedOffset: CGFloat = 0
+    static var atDocumentEnd: Bool {
+        guard let scroll = self.finishedScroll, scroll.window != nil else { return false }
+        return abs(scroll.contentOffset.y - self.finishedOffset) < 1.0
+    }
     /// The flight's layer space while it is up (the scroll animation is copied onto it).
     static weak var mirror: OfflineDemoRichContentMirror?
     fileprivate static var scrollPlan: OfflineDemoRichScrollPlan?
@@ -200,6 +206,8 @@ enum OfflineDemoRichFormattingReveal {
             scrollView.setContentOffset(CGPoint(x: scrollView.contentOffset.x, y: plan.endOffset), animated: false)
             scrollView.layer.removeAnimation(forKey: self.scrollKey)
             self.mirror?.layer.removeAnimation(forKey: self.scrollKey)
+            self.finishedScroll = scrollView
+            self.finishedOffset = plan.endOffset
             runner.log("richEditorScroll: done at \(String(format: "%.3f", clip)), offset \(Int(plan.endOffset.rounded())), document end \(Int(self.liveEnd(scrollView, margin: plan.margin).rounded()))")
             self.stopScroll()
             return
@@ -314,7 +322,7 @@ extension OfflineDemoScriptRunner {
             case "photo":
                 self.richPhotoFlight(insert)
             case "table":
-                self.richTablePop(insert)
+                self.richTablePop(insert, reveal: params["tableDuration"]?.doubleValue)
             default:
                 insert()
             }
@@ -339,8 +347,95 @@ extension OfflineDemoScriptRunner {
         self.log("richEditor reveal \(label): cover from \(Int(top.rounded())) fading \(fade) s")
     }
 
-    /// V5: Crisp spring pop-out reveal for inserted tables (expanding out of the table toolbar button like REF f0380).
-    func richTablePop(_ insert: () -> Void) {
+    // Reveal the real, localized cells. Keep the table in its document so
+    // its crop and the text above it share the same render-server scroll.
+    private func revealLiveTable(_ table: UIView, origin: CGPoint, duration: Double) {
+        let layer = table.layer
+        let bounds = layer.bounds
+        let mask = CALayer()
+        mask.backgroundColor = UIColor.black.cgColor
+        mask.frame = bounds
+        let steps = max(2, Int((duration * 60.0).rounded()))
+        var sizes: [NSValue] = []
+        var positions: [NSValue] = []
+        var radii: [NSNumber] = []
+        var scales: [NSNumber] = []
+        let plan = OfflineDemoRichFormattingReveal.scrollPlan
+        let start = self.now
+        func offset(_ time: Double) -> CGFloat {
+            guard let plan else { return 0 }
+            let u = (time - plan.from) / plan.duration
+            let p = OfflineDemoRichFormattingReveal.progress(u, plan.curve)
+            return plan.startOffset + (plan.endOffset - plan.startOffset) * CGFloat(p)
+        }
+        let base = offset(start)
+        for i in 0 ... steps {
+            let t = Double(i) / Double(steps)
+            let width = 1.0 - pow(1.0 - t, 2.7) * (1.0 + 1.52 * t)
+            let height = 1.0 - pow(1.0 - t, 3.15) * (1.0 + 1.31 * t)
+            let fade = min(1.0, max(0.0, (t - 0.30) / 0.70))
+            let lens = 1.0 - fade * fade * (3.0 - 2.0 * fade)
+            let scale = 1.0 + 0.18 * lens
+            let w = (17.0 + (bounds.width - 17.0) * CGFloat(width)) / CGFloat(scale)
+            let h = (17.0 + (bounds.height - 17.0) * CGFloat(height)) / CGFloat(scale)
+            sizes.append(NSValue(cgSize: CGSize(width: w, height: h)))
+            radii.append(NSNumber(value: min(Double(min(w, h)) / 2.0, 55.0 * lens)))
+            scales.append(NSNumber(value: scale))
+            let growth = CGFloat(1.0 - pow(1.0 - t, 3.8))
+            let lift = min(106.0, bounds.height * 0.55)
+            let y = origin.y + offset(start + t * duration) - base - lift * growth
+            let point = CGPoint(x: origin.x + (layer.position.x - origin.x) * growth,
+                                y: y + (layer.position.y - y) * CGFloat(pow(t, 3.2)))
+            positions.append(NSValue(cgPoint: point))
+        }
+        func animate(_ target: CALayer, _ key: String, _ values: [Any]) {
+            let track = CAKeyframeAnimation(keyPath: key)
+            track.values = values
+            track.duration = duration
+            target.add(track, forKey: "demo.table." + key)
+        }
+        // The editor paints cell text on a transparent table. Give the
+        // expanding mask its own paper until it reaches its block, otherwise
+        // two paragraphs show through the cells while the table is moving.
+        let depth = layer.zPosition
+        let paper = CALayer()
+        paper.backgroundColor = UIColor.systemBackground.resolvedColor(with: table.traitCollection).cgColor
+        paper.shadowColor = UIColor.black.cgColor
+        paper.shadowRadius = 9
+        paper.shadowOffset = CGSize(width: 0, height: 2)
+        paper.bounds = CGRect(origin: .zero, size: bounds.size)
+        paper.position = layer.position
+        paper.zPosition = depth + 1
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        layer.zPosition = depth + 2
+        layer.superlayer?.insertSublayer(paper, below: layer)
+        layer.mask = mask
+        CATransaction.setCompletionBlock { [weak layer, weak mask] in
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            paper.removeFromSuperlayer()
+            if let layer, let mask, layer.mask === mask {
+                layer.mask = nil
+                layer.zPosition = depth
+            }
+            CATransaction.commit()
+        }
+        for surface in [paper, mask] {
+            animate(surface, "bounds.size", sizes)
+            animate(surface, "cornerRadius", radii)
+        }
+        for surface in [paper, layer] {
+            animate(surface, "position", positions)
+            animate(surface, "transform.scale", scales)
+        }
+        animate(paper, "shadowOpacity", [0.0, 0.16, 0.16, 0.13, 0.0])
+        CATransaction.commit()
+        self.log("richEditor table reveal: \(steps) frames at \(String(format: "%.3f", start))")
+    }
+
+    /// Scripted reveal on the native table, with the original spring for older scripts.
+    func richTablePop(_ insert: () -> Void, reveal: Double? = nil) {
         RichTextAttachmentScreen.demoSuppressCaretReveal = true
         guard let screen = RichTextAttachmentScreen.demoCurrent,
               let views = OfflineDemoRichFormattingReveal.editorViews(),
@@ -352,6 +447,12 @@ extension OfflineDemoScriptRunner {
         insert()
         views.canvas.layoutIfNeeded()
         let added = views.canvas.subviews.filter { !beforeSet.contains(ObjectIdentifier($0)) && !$0.isHidden }
+        if let reveal, reveal > 0.0, let table = added.first(where: { String(describing: type(of: $0)).hasSuffix("TableBackingView") }),
+           let button = screen.demoView("table"), table.layer.mask == nil, !table.bounds.isEmpty {
+            let origin = button.convert(CGPoint(x: button.bounds.midX, y: button.bounds.midY), to: views.canvas)
+            self.revealLiveTable(table, origin: origin, duration: reveal)
+            return
+        }
         guard !added.isEmpty else {
             self.richRevealInsertion(fade: 0.24, label: "table-fallback") {}
             return
@@ -533,6 +634,7 @@ extension OfflineDemoScriptRunner {
         }
         let duration = max(1.0 / 60.0, until - from)
         OfflineDemoRichFormattingReveal.stopScroll()
+        OfflineDemoRichFormattingReveal.finishedScroll = nil
         if renderServer {
             let animation = CABasicAnimation(keyPath: "bounds.origin.y")
             animation.fromValue = NSNumber(value: Double(startOffset))

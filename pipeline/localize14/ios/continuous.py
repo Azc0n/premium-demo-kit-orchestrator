@@ -55,6 +55,48 @@ def list_scroll_intervals(log):
     return [(float(start), float(duration)) for duration, start in events]
 
 
+def check_article(log, plan):
+    """Verify what appeared in the editor, including the measured scroll destination."""
+    spec = plan['checks']['article']
+    if not plan['warmup']:
+        raise ValueError('Rehearse the editor to measure its document')
+    for prefix in ('warmup ', ''):
+        def find(pattern):
+            return re.findall('^' + prefix + pattern, log, re.M)
+
+        def one(pattern):
+            matches = find(pattern)
+            if len(matches) != 1:
+                raise ValueError(f'Expected one {prefix}{pattern} in the article')
+            return matches[0]
+
+        one(r'(?:command effectBurst at |effectBurst: direct TGS )')
+        one(r'command effectBurst: released')
+        one(r'richEditor photo flight: from ')
+        one(r'richEditor photo landed')
+        frames, reveal = one(r'richEditor table reveal: (\d+) frames at ([\d.]+)')
+        one(r'command richEditorSend$')
+        if find(r'command richEditorFocus (\w+)') != ['titleEnd', 'end', 'end']:
+            raise ValueError('Missing title or insertion point in article')
+        if len(find(r'command richEditorReveal \[')) != 3:
+            raise ValueError('Missing paragraphs in article')
+        start, stop, source = one(r'command richEditorScroll ([\d.]+)-([\d.]+): .+ \((\w+); .*render server true$')
+        done, offset, end = one(r'richEditorScroll: done at ([\d.]+), offset (-?\d+), document end (-?\d+)')
+        beats = {b['cue']: b['actual'] for b in log_rows(log, prefix + 'beat ')}
+        bottom = log_rows(log, prefix + 'bottom ')
+        if len(bottom) != 2 or bottom[0]['id'] != bottom[1]['id']:
+            raise ValueError('Did not return to the original channel post')
+        if int(frames) != spec['tableFrames'] or not beats['table'] <= float(reveal) < beats['sights']:
+            raise ValueError('Missing native table animation on toolbar tap')
+        if (abs(float(start) - beats['scroll']) > .08 or abs(float(stop) - float(done)) > .08
+                or float(done) > beats['send'] or abs(beats['publish'] - beats['send']) > .003):
+            raise ValueError('Editor scroll and Send are out of sync')
+        if not prefix and (source != 'measured' or abs(int(offset) - int(end)) > 1):
+            raise ValueError('Recording missed the measured end of the article')
+    return dict(scroll_start=float(start), scroll_end=float(done), offset_pt=int(offset),
+                table_start=float(reveal), table_frames=int(frames), returned_to_post=True)
+
+
 def check_keyboard_image(log, plan):
     image = plan['checks'].get('keyboardImage')
     if not image:
@@ -291,6 +333,12 @@ def events(root):
     if 'stickerFlight' in plan['checks']:
         from sticker_flight import verify
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
+    if 'article' in plan['checks']:
+        article = report['article'] = check_article(log, plan)
+        # Feed the editor's actual server animation into the same clock as
+        # native list scrolls. A command has no synthetic drag duration.
+        report['transitions'].append(dict(id='scroll', part='scroll', at=article['scroll_start'],
+                                           duration=article['scroll_end'] - article['scroll_start']))
     if 'loopRegions' in plan['checks']:
         report['loop_regions'] = plan['checks']['loopRegions']
     if 'lightKeyboardRegion' in plan['checks']:
