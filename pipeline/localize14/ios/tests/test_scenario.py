@@ -229,6 +229,33 @@ class ScenarioTests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_emoji_keeps_the_4gb_renderer_and_validates_each_phrases_pace(self):
+        catalog = read(P/'catalog.json')
+        upload = catalog['more_upload']
+        apply_timeline(upload['script'], upload['profile'], directed=True)
+        reference = next(b for b in upload['script']['beats'] if b['cue']['id'] == 'restore')
+        emoji = catalog['animated_emoji']
+        plan = apply_timeline(emoji['script'], emoji['profile'], directed=True)
+        drafts = {b['cue']['id']: b for b in emoji['script']['beats']}
+        receipts, beats = [], []
+        plan['beats'] = [b for b in plan['beats'] if 'typingTarget' in b]
+        for i, item in enumerate(plan['beats']):
+            key = item['cue']['id']
+            draft = drafts[key]
+            for param in ('target', 'rollIn', 'params'):
+                self.assertEqual(draft[param], reference[param])
+            self.assertEqual(draft['stagger'], item['typingStagger'])
+            item['cue'] = dict(id=key, at=i)
+            beats.append(dict(action='type', actual=i, cue=key))
+            receipts.append(dict(cue=key, target=draft['target'], strips=12,
+                                 stagger=draft['stagger'], glyph=.133, blur=False))
+        self.assertGreater(receipts[0]['stagger'], receipts[1]['stagger'])
+        for warmup in (False, True):
+            verify_pass(plan, beats, [], warmup=warmup, typing=receipts)
+            with self.assertRaisesRegex(ValueError, 'typing differs'):
+                verify_pass(plan, beats, [], warmup=warmup,
+                            typing=[dict(receipts[0], stagger=reference['stagger']), receipts[1]])
+
     def test_chat_drafts_use_file_upload_typing_in_both_passes(self):
         catalog = read(P/'catalog.json')
         settings = []
@@ -275,7 +302,7 @@ class ReceiptTests(unittest.TestCase):
                     self.assertEqual(beat['target'], item['typingTarget'])
                     self.assertTrue(beat['rollIn'])
                     self.assertNotIn('stage', beat['cue'])
-                    self.assertEqual(beat['stagger'], style['stagger'])
+                    self.assertEqual(beat['stagger'], item.get('typingStagger', style['stagger']))
                     for k, v in style['params'].items():
                         self.assertEqual(beat['params'][k], v)
                     if beat['params'].get('filterOnce'):

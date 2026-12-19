@@ -46,6 +46,22 @@ class MotionTests(unittest.TestCase):
         apply_typing(beat, profile)
         self.assertEqual(beat, before)
 
+    def test_only_the_requested_draft_changes_pace(self):
+        profile = load_profile('expressive')
+        beat = dict(action='type', cue=dict(id='greeting', after='select', typingStagger=.025),
+                    text='Hi!', stagger=.9, params=dict(glyph=.42, blur=True))
+        following = copy.deepcopy(beat)
+        del following['cue']['typingStagger']
+        apply_typing(beat, profile)
+        apply_typing(following, profile)
+        self.assertEqual(beat['stagger'], .025)
+        self.assertEqual(following['stagger'], .00353)
+        self.assertTrue(beat['rollIn'] and following['rollIn'])
+        self.assertEqual(beat['params'], following['params'])
+        for invalid in (-1, float('nan'), 'slow', True):
+            with self.assertRaises(ValueError):
+                apply_typing(dict(beat, cue=dict(typingStagger=invalid)), profile)
+
     def test_motion_by_cue_after_localization(self):
         self.script['beats'][6]['target'] = 'sheet.button:Файл'
         c.apply_timeline(self.script, self.profile, self.motion)

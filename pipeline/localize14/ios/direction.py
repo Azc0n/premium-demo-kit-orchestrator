@@ -79,9 +79,18 @@ def compose(key, script, data):
         beats = script['beats']
         if script.get('language') != 'en':
             raise ValueError('Second animated emoji example requires localized copy')
-        compose, pick, send, confirm = (deepcopy(beats[i]) for i in (5, 12, 13, 14))
-        compose.update(text='We can get one at the mall ')
-        pick['target'] = 'emoji.tile:FredThePug:8'
+        if [b.get('target') for b in beats[8:14]] != [
+                'composer.emoji', 'emoji', 'emoji.tile:Telemoji:1',
+                'emoji.tab:FredThePug', 'emoji.tile:FredThePug:16', 'composer.send']:
+            raise ValueError('Expected the catalog emoji keyboard, pack and send controls')
+        # The first draft gets two Telemoji. Only the second switches packs.
+        scroll, smile, pack, pick, send, confirm = beats[9:15]
+        scroll['by'] = 282
+        shock = dict(pick, target='emoji.tile:Telemoji:60')
+        pack['target'] = 'emoji.tab:RoboEmoji'
+        second = dict(deepcopy(beats[5]), text='We can get it at the mall ')
+        fox = dict(pick, target='emoji.tile:RoboEmoji:1')
+        party = dict(pick, target='emoji.tile:RoboEmoji:16')
         # Both bubbles are real sends. Let the same native batch dismissal as
         # effects own the return, with the original history still on screen.
         if [b.get('name') for b in beats[16:18]] != ['slideReset', 'playSticker']:
@@ -91,7 +100,8 @@ def compose(key, script, data):
         # during the native collapse, at the same offset as in the lead.
         inline = dict(action='command', name='restartInlineEmoji', hidden=True)
         beats[17] = deepcopy(inline)
-        beats[15:15] = [compose, pick, send, confirm]
+        beats[9:15] = [smile, scroll, shock, send, confirm, second, pack,
+                       fox, party, deepcopy(send), deepcopy(confirm)]
         beats.insert(3, inline)
     beats = script['beats']
     if len(spec['cues']) != len(beats):
@@ -136,9 +146,14 @@ def compose(key, script, data):
                 or script.get('usefulHeight') != image['top']):
             raise ValueError(f'{key}: expected one keyboard image at the chat boundary')
     if 'keyboard' in spec.get('checks', {}):
-        commands = [beat.get('name') for beat in beats]
+        commands = [beat.get('name') for beat, cue in zip(beats, spec['cues']) if not cue.get('omit')]
         if commands.count('openKeyboard') != 1 or {'keyboardInCrop', 'keyboardSlide'}.intersection(commands):
             raise ValueError(f'{key}: the keyboard must remain live')
+        keyboard = spec['checks']['keyboard']
+        if 'dismiss' in keyboard:
+            # Keep the docked inset across the one layout between the picker
+            # closing and UIKit reporting the returning software keyboard.
+            script['usefulHeight'] = keyboard['top']
     script['tail'] = max(.55, script.get('tail', 0))
     return {**data, 'motionProfile': 'expressive', **spec}
 

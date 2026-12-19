@@ -3505,8 +3505,10 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         self.demoKeyboardObserver = NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main, using: { [weak self] notification in
-            if let frame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
-                self?.demoKeyboardFrame = frame
+            if let self, let frame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+                self.demoKeyboardFrame = frame
+                let duration = (notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? NSNumber)?.doubleValue ?? 0
+                self.log("systemKeyboard " + self.jsonLine(["at": self.round3(self.now), "top": self.round1(frame.minY), "height": self.round1(frame.height), "duration": duration]))
             }
         })
     }
@@ -4501,51 +4503,49 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         let tileSize = item.convert(item.bounds, to: window.layer).size
+        // A tap inserts its attachment on touch-up. Let TextKit decide
+        // which line it occupies, then mirror that exact animation surface
+        // until it lands. A caret measured on touch-down predates wrapping.
+        func attachments(in root: UIView) -> [EmojiTextAttachmentView] {
+            if let emoji = root as? EmojiTextAttachmentView { return [emoji] }
+            return root.subviews.flatMap { attachments(in: $0) }
+        }
+        let existing = Set(attachments(in: inputView).map { ObjectIdentifier($0) })
+        let start = self.now
+        let travel = 0.30 * self.script.nativeDurationScale
+        let limit = start + travel * 0.55
+        var launched = false
+        self.animations.append((end: limit, update: { [weak self, weak inputView, weak window] now in
+            guard !launched, let self, let inputView, let window else { return }
+            let inserted = attachments(in: inputView).filter { !existing.contains(ObjectIdentifier($0)) }
+            guard let emoji = inserted.last, emoji.window === window, !emoji.bounds.isEmpty else {
+                if now >= limit {
+                    self.fail("emoji flight: no attachment after the tile tap")
+                }
+                return
+            }
+            launched = true
+            self.flyEmoji(emoji, from: sourceCenter, size: tileSize, in: window, duration: max(0.12, travel - (now - start)))
+        }))
+    }
+
+    private func flyEmoji(_ emoji: EmojiTextAttachmentView, from sourceCenter: CGPoint, size tileSize: CGSize, in window: UIWindow, duration: Double) {
+        let landing = emoji.convert(emoji.bounds, to: window)
+        let targetCenter = CGPoint(x: landing.midX, y: landing.midY)
         let snap = UIView(frame: CGRect(origin: .zero, size: tileSize))
         snap.center = sourceCenter
-        snap.layer.contents = item.contents
-        let previousRefresh = item.onContentsUpdate
-        item.onContentsUpdate = { [weak item, weak snap] in
-            previousRefresh()
-            guard let item, let snap else { return }
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            snap.layer.contents = item.contents
-            CATransaction.commit()
-        }
-        snap.layer.contentsScale = item.contentsScale
+        snap.layer.contentsScale = emoji.contentLayer.contentsScale
         snap.layer.contentsGravity = .resizeAspect
         snap.isUserInteractionEnabled = false
         snap.layer.zPosition = 500.0
         window.addSubview(snap)
-        // The input's insertion point includes the advance of the final space and
-        // any previous custom emoji. usedRect neglects trailing whitespace.
-        let caret = textView.caretRect(for: textView.endOfDocument)
-        let cursor = textView.convert(caret, to: window)
-        let textFrame = textView.convert(textView.bounds, to: window)
-        let start = textView.convert(textView.caretRect(for: textView.beginningOfDocument), to: window)
-        let rtl = cursor.minX < start.minX
-        let targetX = rtl ? max(textFrame.minX + 11.0, cursor.minX - 10.5) : min(textFrame.maxX - 11.0, max(textFrame.minX, cursor.minX) + 10.5)
-        let targetCenter = CGPoint(x: targetX, y: textFrame.midY)
-        // The edit is committed as soon as the keyboard recognizes the hit.
-        // Keep the insertion point clear until the flying tile reaches it.
-        if inputView.layer.mask == nil, cursor.minX > textFrame.minX + 1.0 {
-            let landing = inputView.convert(cursor, from: window)
-            let clip = CALayer()
-            clip.backgroundColor = UIColor.black.cgColor
-            let left = rtl ? landing.maxX : inputView.bounds.minX - 12.0
-            let right = rtl ? inputView.bounds.maxX + 12.0 : landing.minX
-            clip.frame = CGRect(x: left, y: inputView.bounds.minY - 12.0, width: max(1.0, right - left), height: inputView.bounds.height + 24.0)
-            inputView.layer.mask = clip
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.252) { [weak inputView] in
-                guard let inputView, inputView.layer.mask === clip else { return }
-                CATransaction.begin()
-                CATransaction.setDisableActions(true)
-                inputView.layer.mask = nil
-                CATransaction.commit()
-            }
-        }
-        self.log("emoji flight: transparent tile to \(targetCenter)")
+        let previousAlpha = emoji.alpha
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        emoji.alpha = 0
+        emoji.contentLayer.mirrorLayer = snap.layer
+        CATransaction.commit()
+        self.log("emoji flight: attachment at \(targetCenter)")
         let control = CGPoint(
             x: targetCenter.x + (sourceCenter.x - targetCenter.x) * 0.19,
             y: targetCenter.y + max(31.0, (sourceCenter.y - targetCenter.y) * 0.24)
@@ -4554,7 +4554,6 @@ final class OfflineDemoScriptRunner: NSObject {
         path.move(to: sourceCenter)
         path.addQuadCurve(to: targetCenter, controlPoint: control)
 
-        let duration: Double = 0.30
         let pos = CAKeyframeAnimation(keyPath: "position")
         pos.path = path.cgPath
         pos.duration = duration
@@ -4563,27 +4562,29 @@ final class OfflineDemoScriptRunner: NSObject {
         pos.isRemovedOnCompletion = false
 
         let scale = CAKeyframeAnimation(keyPath: "transform.scale")
-        scale.values = [1.0, 1.96, NSNumber(value: Double(21.0 / max(1.0, tileSize.width)))]
+        scale.values = [1.0, 1.96, NSNumber(value: Double(landing.width / max(1.0, tileSize.width)))]
         scale.keyTimes = [0.0, 0.48, 1.0]
         scale.duration = duration
         scale.timingFunction = CAMediaTimingFunction(name: .easeOut)
         scale.fillMode = .forwards
         scale.isRemovedOnCompletion = false
 
-        let opacity = CAKeyframeAnimation(keyPath: "opacity")
-        opacity.values = [1.0, 1.0, 0.0]
-        opacity.keyTimes = [0.0, 0.82, 1.0]
-        opacity.duration = duration
-        opacity.fillMode = .forwards
-        opacity.isRemovedOnCompletion = false
-
+        CATransaction.begin()
+        CATransaction.setCompletionBlock { [weak self, weak emoji, weak window] in
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            emoji?.contentLayer.mirrorLayer = nil
+            emoji?.alpha = previousAlpha
+            snap.removeFromSuperview()
+            CATransaction.commit()
+            guard let self, let emoji, let window, emoji.window === window else { return }
+            let final = emoji.convert(emoji.bounds, to: window)
+            let error = hypot(final.midX - targetCenter.x, final.midY - targetCenter.y)
+            self.log("emojiLanding " + self.jsonLine(["at": self.round3(self.now), "errorPt": self.round1(error), "x": self.round1(final.midX), "y": self.round1(final.midY)]))
+        }
         snap.layer.add(pos, forKey: "demoEmojiFlyPos")
         snap.layer.add(scale, forKey: "demoEmojiFlyScale")
-        snap.layer.add(opacity, forKey: "demoEmojiFlyAlpha")
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.03) { [weak item] in
-            item?.onContentsUpdate = previousRefresh
-            snap.removeFromSuperview()
-        }
+        CATransaction.commit()
     }
 
     private func installSyncBar() {

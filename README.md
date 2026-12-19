@@ -24,6 +24,12 @@ Use `./render.sh --ios effects --lang all` for the same feature in all
 catalog languages. The movies go to `outputs/Localized-iOS/effects/`.
 The sibling `effects.reports/` directory holds one JSON report per movie.
 
+Directed iOS recordings run in sequence on one simulator, including
+retakes. A second recording command waits for the current batch. The
+recorder prefers an already running project simulator and leaves it open.
+To pin a slot, use `./render.sh --ios effects --lang all --device 2`.
+Use `./render.sh --ios all` for the English set in `outputs/Directed-iOS/all/`.
+
 ## Full two-platform batch
 
 ```sh

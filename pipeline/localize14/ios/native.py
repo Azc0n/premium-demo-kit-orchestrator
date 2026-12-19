@@ -473,18 +473,16 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
     launch=launch.replace('xcrun simctl boot "$U" 2>/dev/null || true','').replace('xcrun simctl bootstatus "$U" -b > /dev/null','')
     launch=launch.replace('sleep 1.5; fi','sleep 0.95; fi').replace('sleep 0.6','sleep 0.25')
     launch=launch.replace('sleep 0.95; fi','sleep 1.45; fi')
-    capture_keys = key == 'animated_emoji' and (directed or lang != 'en')
+    # Only the historical catalog uses a screenshot to cover a keyboard swap.
+    capture_keys = key == 'animated_emoji' and not directed and lang != 'en'
     if capture_keys:
         # The system keyboard lives in a different process. UIKit cannot
         # snapshot it when the emoji panel opens. Get the matching keys
         # during this simulator's warm-up and let the native slide use them.
         wait='wait_for "^positioned" 240 || exit 1'
         assert launch.count(wait)==1
-        # Match shift state at the handoff. The first draft has settled,
-        # while the large emoji button is still turning above the keys.
-        keys_ready = ("""wait_for '^warmup typing .*"cue":"firstText"' 240 || exit 1
-sleep 0.30""" if directed else '''wait_for "^warmup command openKeyboard" 240 || exit 1
-sleep 1.05''')
+        keys_ready = '''wait_for "^warmup command openKeyboard" 240 || exit 1
+sleep 1.05'''
         launch=launch.replace(wait,keys_ready+'''
 xcrun simctl io "$U" screenshot "$OUT/keyboard-screen.png" || exit 1
 "$PREMIUM_CAPTURE_PYTHON" -c 'from PIL import Image

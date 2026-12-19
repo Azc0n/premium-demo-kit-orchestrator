@@ -10,11 +10,13 @@ import subprocess
 import tempfile
 
 import av
+import cv2 as cv
 import numpy as np
 
 from native import I, P, R, calibrated, locate, record, read, write
 import finish_clip as clip
 import judder
+from capture_queue import active_device, reserve
 from capture_art import artwork, RENDERERS
 from capture_clock import CaptureMiss, select_frames, slots, sync_phase
 from loop_check import inspect_loop
@@ -76,6 +78,24 @@ def check_previews(log, plan):
                 raise ValueError(f'Uncached or low-rate preview for {key}')
             event['id'] = key
     return events
+
+
+def check_emoji_landings(log, plan):
+    """Bind each handoff to the tap that inserted its live attachment."""
+    expected = plan['checks'].get('inlineEmoji')
+    if not expected:
+        return []
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        landings = log_rows(log, prefix + 'emojiLanding ')
+        taps = {b['cue']: b['actual'] for b in log_rows(log, prefix + 'beat ') if b['action'] == 'tap'}
+        if len(landings) != len(expected):
+            raise ValueError('Missing or duplicated inline emoji landing')
+        for key, event in zip(expected, landings):
+            if (key not in taps or not 0 < event['at'] - taps[key] <= .5
+                    or not 0 <= event['errorPt'] <= 1):
+                raise CaptureMiss(f'Inline emoji missed its attachment at {key}')
+            event['cue'] = key
+    return landings
 
 
 def events(root):
@@ -163,6 +183,22 @@ def events(root):
         report['loop_regions'] = plan['checks']['loopRegions']
     if 'lightKeyboardRegion' in plan['checks']:
         report['light_keyboard_region'] = plan['checks']['lightKeyboardRegion']
+    if keyboard and 'dismiss' in keyboard:
+        cue = keyboard['dismiss']
+        tap, = [b['actual'] for b in beats if b['cue'] == cue]
+        back, = [b['actual'] for b in beats if b['cue'] == keyboard['return']]
+        notices = rows('systemKeyboard ')
+        top = keyboard['top']
+        if not (any(e['at'] < 0 and e['top'] == top for e in notices)
+                and any(0 <= e['at'] - tap < .5 and e['top'] > top and e['duration'] > 0 for e in notices)
+                and any(0 <= e['at'] - back < .5 and e['top'] == top and e['duration'] > 0 for e in notices)):
+            raise ValueError('Missing iOS keyboard transitions. Check the simulator software keyboard.')
+        report['keyboard_motion'] = dict(cue=cue, frame=round(tap * FPS), row=keyboard['keyRow'],
+                                         notifications=notices, samples=[])
+        if 'composerIcon' in keyboard:
+            report['composer_return'] = dict(frame=round(back * FPS), icon=keyboard['composerIcon'], samples=[])
+    if 'inlineEmoji' in plan['checks']:
+        report['emoji_landings'] = check_emoji_landings(log, plan)
     if plan.get('directed'):
         from direction import verify_direction
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
@@ -220,6 +256,51 @@ def check_light_keyboard(rgb, report, frame):
     report['min_keyboard_ink_pct'] = min(report.get('min_keyboard_ink_pct', 100.), round(100 * ink, 3))
 
 
+def track_keyboard(rgb, check, frame, template):
+    """Track a real row of keys before rings. A still keyboard covered by
+    another panel can pass the background/contrast test without moving."""
+    dt = frame - check['frame']
+    if dt < 0 or dt > FPS // 2:
+        return template
+    x, y, w, h = check['row']
+    if min(x, y) < 0 or min(w, h) <= 0 or x + w > 720 or y + h > 1080:
+        raise ValueError('Invalid keyboard tracking rectangle')
+    small = cv.resize(rgb, (360, 540), interpolation=cv.INTER_AREA)
+    window = cv.cvtColor(small[y//2:, x//2:(x+w)//2], cv.COLOR_RGB2GRAY)
+    if dt == 0:
+        template = window[:h//2].copy()
+        if template.std() < 5:
+            raise CaptureMiss('Keyboard row has no visible keys')
+    _, score, _, (_, dy) = cv.minMaxLoc(cv.matchTemplate(window, template, cv.TM_CCOEFF_NORMED))
+    if score >= .65:
+        check['samples'].append(dict(frame=frame, dy=2*dy, score=round(score, 3)))
+    if dt == FPS // 2:
+        offsets = [s['dy'] for s in check['samples']]
+        # Two distinct intermediate positions, at least one key height of travel.
+        if len({v for v in offsets if v >= 6}) < 2 or max(offsets) < h:
+            raise CaptureMiss(f"Keyboard did not slide down after {check['cue']}")
+    return template
+
+
+def track_composer_return(rgb, check, frame, template):
+    """A missing inset for even one layout sends the input bar below its dock."""
+    if frame != 0 and frame < check['frame']:
+        return template
+    x, y, w, h = check['icon']
+    if min(x, y) < 0 or min(w, h) < 4 or x+w > 720 or y+h > 1080:
+        raise ValueError('Invalid composer icon rectangle')
+    small = cv.resize(rgb, (360, 540), interpolation=cv.INTER_AREA)
+    window = cv.cvtColor(small[:, x//2:(x+w)//2], cv.COLOR_RGB2GRAY)
+    if frame == 0:
+        return window[y//2:(y+h)//2].copy()
+    _, score, _, (_, top) = cv.minMaxLoc(cv.matchTemplate(window, template, cv.TM_CCOEFF_NORMED))
+    if score > .8:
+        check['samples'].append(dict(frame=frame, y=2*top))
+        if 2*top > y + 12:
+            raise CaptureMiss(f'Composer slid below the keyboard dock at frame {frame}')
+    return template
+
+
 def frames(root, report, *, rings=True, temp=None, under_rings=None):
     path = str(root / 'take.raw.mp4')
     width = read(root / 'taps.json')['screen_width_pt']
@@ -244,9 +325,14 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         images = (f.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w] for f in decoded)
         if draw:
             images = draw(images, report, temp)
+        key_template = icon_template = None
         for n, rgb in enumerate(images):
             if 'light_keyboard_region' in report:
                 check_light_keyboard(rgb, report, n)
+            if 'keyboard_motion' in report:
+                key_template = track_keyboard(rgb, report['keyboard_motion'], n, key_template)
+            if 'composer_return' in report:
+                icon_template = track_composer_return(rgb, report['composer_return'], n, icon_template)
             if overlay:
                 if under_rings is not None:
                     under_rings.save(n, rgb, overlay.states.get(n, ()))
@@ -460,11 +546,11 @@ def record_set(base, folder, lang, device, **options):
         raise RuntimeError('Recording failed for ' + ', '.join(failures))
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scene', default=FEATURE, help='Catalog key, directed feature name or all for the directed set')
     parser.add_argument('--lang', default='en', help='Language code or all for one directed feature')
-    parser.add_argument('--device', type=int, default=1)
+    parser.add_argument('--device', type=int, help='One simulator slot for the full run (default: booted project slot or 1)')
     parser.add_argument('--retakes', type=int, choices=range(4),
                         help='Maximum additional full passes for visible judder or calibration (default 3)')
     parser.add_argument('--motion-profile', help='Shared motion profile, for example expressive')
@@ -481,6 +567,18 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.reuse and (args.directed or args.capture_codec or args.motion_profile or args.retakes is not None):
         parser.error('Codec, profile and retake options require a new recording')
+    if args.device is not None and args.device < 1:
+        parser.error('Use a positive simulator slot number')
+    if args.reuse:
+        return run(args, parser)
+    with reserve():
+        if args.device is None:
+            args.device = active_device(I)
+        print('Recording on simulator slot', args.device, flush=True)
+        return run(args, parser)
+
+
+def run(args, parser):
     base = args.workspace.resolve()
     if args.scene == 'all':
         if not args.directed or args.lang != 'en' or args.motion or args.motion_profile:
@@ -489,7 +587,7 @@ if __name__ == '__main__':
         record_set(base, folder, args.lang, args.device, capture_codec=args.capture_codec or 'h264',
                    retakes=3 if args.retakes is None else args.retakes,
                    rings=not args.no_rings, loop_preview=args.loop_preview)
-        raise SystemExit(0)
+        return
     scene_path(args.scene)
     from direction import CROSS_SCREEN
     if args.scene not in read(P / 'catalog.json') and not ((args.directed or args.reuse) and args.scene in CROSS_SCREEN):
@@ -502,7 +600,7 @@ if __name__ == '__main__':
                          [r['code'] for r in read(locate('languages.json'))['languages']],
                          motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264',
                          retakes=3 if args.retakes is None else args.retakes, rings=not args.no_rings)
-        raise SystemExit(0)
+        return
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     if args.reuse:
         render(base / 'raw' / args.lang / args.scene, dest, rings=not args.no_rings, loop_preview=args.loop_preview)
@@ -514,3 +612,7 @@ if __name__ == '__main__':
                     motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264', directed=args.directed,
                     retakes=3 if args.retakes is None else args.retakes,
                     rings=not args.no_rings, loop_preview=args.loop_preview)
+
+
+if __name__ == '__main__':
+    main()

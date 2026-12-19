@@ -21,8 +21,23 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
                          script['duration'])
         self.assertTrue(beats['scroll']['params']['nativeScroll'])
-        self.assertEqual(beats['scroll']['cue']['settled'], beats['smile']['target'])
-        self.assertEqual(beats['scroll']['motion']['move']['duration'], .5)
+        self.assertEqual(script['frames'], 600)
+        self.assertEqual(beats['scroll']['cue']['after'], 'smile')
+        self.assertEqual(beats['shock']['cue']['settled'], beats['shock']['target'])
+        self.assertEqual(beats['scroll']['motion']['move']['duration'], .8)
+        self.assertEqual([b['target'] for b in beats.values() if b['action']=='tap'], [
+            'composer.emoji', 'emoji.tile:Telemoji:1', 'emoji.tile:Telemoji:60', 'composer.send',
+            'emoji.tab:RoboEmoji', 'emoji.tile:RoboEmoji:1', 'emoji.tile:RoboEmoji:16',
+            'composer.send', 'composer.keyboard'])
+        self.assertIn('keyboard', plan['checks'])
+        self.assertEqual(script['usefulHeight'], plan['checks']['keyboard']['top'])
+        self.assertEqual(plan['checks']['inlineEmoji'],
+                         [k for k, b in beats.items() if b.get('target', '').startswith('emoji.tile:')])
+        self.assertFalse(any(b.get('name') in ('keyboardInCrop', 'keyboardSlide') for b in beats.values()))
+        for key in ('keyboard', 'showEmoji'):
+            self.assertNotIn('stage', beats[key]['cue'])
+        self.assertEqual(script['textSend']['duration'], .4)
+        self.assertEqual(beats['pack']['cue']['overlap'], 'secondText')
         self.assertFalse(any(b.get('hidden') for b in beats.values() if b['action'] == 'tap'))
         self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')],
                          ['firstText', 'secondText'])
@@ -31,7 +46,7 @@ class DirectedTests(unittest.TestCase):
             self.assertNotIn('stage', beats[key]['cue'])
         self.assertEqual(beats['secondText']['cue']['when'], 'confirmFirst')
         self.assertEqual(beats['keyboard']['cue']['when'], 'confirmSecond')
-        self.assertEqual(beats['cleanup']['cue']['settled'], 'composer.emoji')
+        self.assertEqual(beats['cleanup']['cue']['overlap'], 'keyboard')
         self.assertEqual(beats['cleanup']['name'], 'deleteSent')
         self.assertTrue(beats['cleanup']['params']['dust'])
         self.assertEqual(beats['finish']['cue']['settled'], '@dust:cleanup')

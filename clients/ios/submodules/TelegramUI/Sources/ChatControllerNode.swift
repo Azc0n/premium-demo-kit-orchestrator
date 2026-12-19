@@ -3408,10 +3408,25 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
             let inputNodeFrame = CGRect(origin: CGPoint(x: 0.0, y: layout.size.height - inputNodeHeight), size: CGSize(width: layout.size.width, height: inputNodeHeight))
             if immediatelyLayoutInputNodeAndAnimateAppearance {
                 var adjustedForPreviousInputHeightFrame = inputNodeFrame
-                let heightDifference = inputNodeHeight
+                // In the simulator, reloading a zero-height input view drops
+                // the remote keyboard before the first picker layout. Size
+                // Telegram's live panel behind the keys, then let UIKit
+                // dismiss them. Both panels follow the native transition.
+                let keyboardSwap = TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true && self.textInputPanelNode?.isFocused == true
+                let heightDifference = keyboardSwap ? inputNodeHeight - previousInputHeight : inputNodeHeight
                 adjustedForPreviousInputHeightFrame.origin.y += heightDifference
                 inputNode.frame = adjustedForPreviousInputHeightFrame
                 transition.updateFrame(node: inputNode, frame: inputNodeFrame)
+                if keyboardSwap {
+                    DispatchQueue.main.async { [weak self, weak inputNode] in
+                        guard let self, let inputNode, self.inputNode === inputNode,
+                              case .media = self.chatPresentationInterfaceState.inputMode,
+                              let panel = self.textInputPanelNode, panel.isFocused else { return }
+                        panel.skipPresentationInterfaceStateUpdate = true
+                        panel.ensureUnfocused()
+                        panel.skipPresentationInterfaceStateUpdate = false
+                    }
+                }
                 
                 inputNode.updateAbsoluteRect(inputNodeFrame, within: layout.size, transition: transition)
                 
@@ -4448,7 +4463,8 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 } else {
                     if richTextInputNode.keyboardInputView !== updatedInputView {
                         richTextInputNode.keyboardInputView = updatedInputView
-                        if richTextInputNode.isInputFirstResponder {
+                        let dismissWithPicker = updatedInputView === self.emptyInputView && TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true
+                        if richTextInputNode.isInputFirstResponder && !dismissWithPicker {
                             if self.chatPresentationInterfaceStateRequiresInputFocus(chatPresentationInterfaceState), let validLayout = self.validLayout {
                                 if case .compact = validLayout.0.metrics.widthClass {
                                     waitForKeyboardLayout = true
@@ -4470,6 +4486,8 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 if self.chatPresentationInterfaceStateRequiresInputFocus(chatPresentationInterfaceState) {
                     if let customTextView {
                         customTextView.activateInput()
+                    } else if TelegramOfflineDemo.isEnabled, OfflineDemoScript.current?.switchesLiveKeyboard == true, case .text = chatPresentationInterfaceState.inputMode {
+                        self.textInputPanelNode?.ensureFocused()
                     } else {
                         self.ensureInputViewFocused()
                     }

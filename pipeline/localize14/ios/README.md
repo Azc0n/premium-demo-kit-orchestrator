@@ -15,7 +15,7 @@ python "$P/ios/rebuild.py" references
 python "$P/rebuild.py" run --platform ios --lang de --scene more_upload --decode
 ```
 
-Use `--jobs 2` on the build step to reduce memory pressure. Keep the Bazel outputs for native reference capture. The first device setup creates a dedicated simulator and records its UUID in `.local/locale14/ios/dev/1`. Pass `--udid` to select an existing disposable simulator on first setup. Use a separate `--device` number per parallel capture.
+Use `--jobs 2` on the build step to reduce memory pressure. Keep the Bazel outputs for native reference capture. The first device setup creates a dedicated simulator and records its UUID in `.local/locale14/ios/dev/1`. Pass `--udid` to select an existing disposable simulator on first setup. Keep one slot for the full recording batch.
 
 Keep the simulator running through finishing. If the pipeline reports missed presentations, reduce system load and retry. Check `.local/locale14/ios/input-report.json` for stale inputs and follow the [review procedure](../README.md) for flagged clips.
 
@@ -26,7 +26,7 @@ Keep the simulator running through finishing. If the pipeline reports missed pre
 From the root, run `./render.sh --ios effects --check` to validate the assets
 and simulate the English warm-up and recording in the Swift scheduler.
 Run `./render.sh --ios effects` for the same checks followed by a simulator
-build, verified installation on dedicated device 1, warm-up, capture and
+build, verified installation on a project simulator, warm-up, capture and
 720 × 1080 export at 60 fps. The recorder can repeat a take up to three
 times. The simulator stays open. Use the same runtime, device type and
 toolchain for comparisons. The plain `./render.sh` command still runs
@@ -39,20 +39,47 @@ the delivery folder in `effects.reports/` for the selection and diagnostics.
 Only scenes with localized scripts for the full catalog can use this mode.
 The effects recipe uses the same fixed keyboard image for every locale.
 
+The directed CLI chooses one running project simulator at startup
+(lowest active slot, default 1 if none are running). Add `--device 2`
+after the scene or language arguments to pin slot 2. `./render.sh --ios all`
+runs the English scenes in order under `outputs/Directed-iOS/all/` and
+records the results in `recordings.csv`. The iOS wrapper holds a per-user
+lock through setup, installation, every capture, retake and export.
+Direct recordings with `continuous.py` share that lock. A second recording
+waits. Dry runs and `--reuse` do not reserve a device.
+
 Run `./render.sh --ios animated_emoji` for the English emoji demo. On
 the 402 pt simulator, turn off **Device → Keyboard → Simulate Hardware
 Keyboard** in Device Hub. The composer uses the iOS software keyboard
-and Telegram's emoji picker. UIKit cannot snapshot the separate system
-keyboard process, so the client uses the keys from its own warm-up for
-the short handoff to the picker. The 12 second take spans four cycles
-of the large emoji. After two confirmed sends, the keyboard returns
-before both bubbles dissolve together. Check the end against the start
+and Telegram's emoji picker. A tap opens the real picker behind the
+system keys and UIKit dismisses them. Both keyboard changes run without
+layer retiming or screenshots. The ten-second take spans three cycles
+of the large emoji. The second draft starts with the switch to Fox Emoji.
+After both sends, the keyboard returns while the bubbles dissolve together.
+Check the end against the start
 in `loop_visual`, including the small emoji in the incoming messages.
 For a light keyboard over a pastel background, `checks.lightKeyboardRegion`
 can specify an interior rectangle in output pixels. Before taps, the
 exporter rejects a frame with less than 0.1% dark detail in that region.
-This catches empty wallpaper during the switch. It cannot verify
-individual key labels or the exact shape of the panel.
+This catches empty wallpaper during the switch. For a live keyboard,
+set `checks.keyboard.dismiss` to the opening tap's cue ID and `keyRow`
+to a rectangle around a row of keys in the output (x, y, width, height).
+Before drawing rings, the exporter tracks those keys for half a second.
+The row must reach two distinct lower positions and travel at least one
+row height. The `keyboard_motion` report lists the measured positions and
+the system's keyboard notices. Check the key labels and picker visually.
+Set `top` to the docked keyboard's top in screen points and `return` to the
+tap that restores it. The composer keeps that minimum inset until UIKit
+reports the new frame. A different keyboard height fails the check.
+With `composerIcon` set to the paperclip rectangle at rest, the exporter
+also rejects a return that carries the composer below the keyboard dock.
+
+For taps on inline emoji, list the cue IDs in order in `checks.inlineEmoji`.
+The client waits for the real attachment after insertion, then mirrors its
+animation during flight. Its landing is measured against the final layout,
+including any line wrap. Warm-up and capture require one landing per tap
+within half a second and one point of the attachment. See `emoji_landings`
+in the report. Also review the handoff visually for any duplicate glyphs.
 
 To reproduce the shot on another Mac, use the same checkout including
 the client changes. No files from a previous artist's workspace or review
@@ -127,6 +154,14 @@ Use [the effects recipe](direction/effects.json) as a worked example.
    replies and checklists. Set the text and target. The compiler resolves
    the 4 GB glyph duration, stagger, blur, hint and layout once, after
    localization. It preserves app behavior such as `append` and `filterOnce`.
+   To change the spacing between characters, add `"typingStagger":0.018`
+   to an individual visible typing cue (seconds per character). This keeps
+   the shared renderer and glyph animation. The report checks both passes
+   against the resolved interval. Keep changes to other scenes opt-in.
+   For native text sends use the scene's optional `textSend` track with
+   a base duration and cubic Bézier. The compiler scales the duration
+   once. The bubble and the history move on the same curve. Omit the
+   layer role on those taps so Telegram can calculate their source positions.
    To show an existing draft on frame zero, use a negative `at` with
    `rollIn=false`. Clearing a field also skips the animation.
    New field adapters must use `OfflineDemoRollInTextView` and report

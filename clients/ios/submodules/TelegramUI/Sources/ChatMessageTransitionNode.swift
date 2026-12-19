@@ -757,15 +757,21 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                 bridge.removeFromSuperview()
             }
             if let portalTargetView = self.portalTargetView {
+                let fadeScale: Double
+                if case .textInput = self.source, !fromEditor, TelegramOfflineDemo.isEnabled, OfflineDemoScript.current?.textSend != nil {
+                    fadeScale = self.parameters.duration / 0.3
+                } else {
+                    fadeScale = 1.0
+                }
                 portalTargetView.view.alpha = 0.0
                 portalTargetView.view.layer.allowsGroupOpacity = true
-                portalTargetView.view.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.14, delay: 0.14)
+                portalTargetView.view.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.14 * fadeScale, delay: 0.14 * fadeScale)
                 
                 // Media and round videos fade in above everything instead (below): under the panels' glass the message
                 // is shown from the first frame, as the portal above the input panel shows it.
                 if self.overlayController == nil || TelegramOfflineDemo.isEnabled {
                     self.portalSourceView.layer.allowsGroupOpacity = true
-                    self.portalSourceView.layer.animateAlpha(from: 0.01, to: 1.0, duration: 0.1, delay: 0.12)
+                    self.portalSourceView.layer.animateAlpha(from: 0.01, to: 1.0, duration: 0.1 * fadeScale, delay: 0.12 * fadeScale)
                 }
             }
             
@@ -1576,7 +1582,19 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
 
     init(listNode: ChatHistoryListNodeImpl, animationParameters: AnimationParameters, getContentAreaInScreenSpace: @escaping () -> CGRect, onTransitionEvent: @escaping (ContainedViewLayoutTransition) -> Void) {
         self.listNode = listNode
-        self.animationParameters = animationParameters
+        // Keep real CABasicAnimations. The source geometry calculation uses
+        // the list's pending displacement at the start of the transition.
+        if TelegramOfflineDemo.isEnabled, let track = OfflineDemoScript.current?.textSend, let p = track.bezier?.map({ Float($0) }) {
+            self.animationParameters = AnimationParameters(
+                duration: track.duration, textHorizontalDuration: track.duration,
+                verticalCurve: .custom(p[0], p[1], p[2], p[3]),
+                horizontalCurve: .custom(p[0], p[1], p[2], p[3]),
+                verticalListCurve: .Custom(duration: track.duration, p[0], p[1], p[2], p[3]),
+                textScaleDip: false
+            )
+        } else {
+            self.animationParameters = animationParameters
+        }
         self.getContentAreaInScreenSpace = getContentAreaInScreenSpace
         self.onTransitionEvent = onTransitionEvent
         self.overlayContainerNode = ASDisplayNode()

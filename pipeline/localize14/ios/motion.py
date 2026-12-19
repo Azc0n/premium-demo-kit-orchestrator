@@ -150,6 +150,11 @@ def resolved_motion(beats, config, profile):
 
 def apply_typing(beat, profile):
     """Resolve every visible insertion after localization and cue overrides."""
+    override = beat['cue'].pop('typingStagger', None)
+    if override is not None:
+        if beat['action'] != 'type' or not beat.get('text') or beat['cue'].get('at', 0) < 0:
+            raise ValueError('typingStagger requires a visible text insertion')
+        number(override, 'typingStagger', 0, 1)
     if beat['action'] != 'type' or not beat.get('text'):
         return
     if beat['cue'].get('at', 0) < 0 and beat.get('rollIn') is False:
@@ -158,7 +163,7 @@ def apply_typing(beat, profile):
         return
     typing = profile['typing']
     beat.setdefault('target', 'composer.input')
-    beat.update(rollIn=True, stagger=typing['stagger'])
+    beat.update(rollIn=True, stagger=typing['stagger'] if override is None else override)
     beat.setdefault('params', {}).update(typing['params'])
     # Retiming UIKit independently of its glyph strips displaced the first line.
     beat['cue'].pop('stage', None)

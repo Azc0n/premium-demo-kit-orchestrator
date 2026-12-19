@@ -19,6 +19,51 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_composer_return_does_not_pass_below_the_docked_height(self):
+        check = dict(frame=562, icon=[0,454,88,74], samples=[])
+        icon = np.random.default_rng(42).integers(0, 256, size=(74,88,3), dtype=np.uint8)
+        template = None
+        for frame, y in [(0,454), (562,392), (563,424), (564,454)]:
+            image = np.full((1080,720,3), 202, dtype=np.uint8)
+            image[y:y+74,:88] = icon
+            template = c.track_composer_return(image, check, frame, template)
+        self.assertEqual([s['y'] for s in check['samples']], [392,424,454])
+        with self.assertRaisesRegex(c.CaptureMiss, 'dock'):
+            c.track_composer_return(np.roll(image, 300, axis=0), check, 565, template)
+
+    def test_emoji_must_land_on_the_new_attachment_in_both_passes(self):
+        plan = dict(checks=dict(inlineEmoji=['fox', 'partyFox']), warmup=True)
+        lines = ['beat {"action":"tap","cue":"fox","actual":7}',
+                 'emojiLanding {"at":7.38,"errorPt":0}',
+                 'beat {"action":"tap","cue":"partyFox","actual":7.5}',
+                 'emojiLanding {"at":7.88,"errorPt":0}']
+        log = '\n'.join(['warmup ' + line for line in lines] + lines)
+        self.assertEqual([e['cue'] for e in c.check_emoji_landings(log, plan)], ['fox', 'partyFox'])
+        for prefix in ('warmup ', ''):
+            broken = log.replace(prefix + lines[-1], prefix + lines[-1].replace('Pt":0', 'Pt":220'))
+            with self.assertRaisesRegex(c.CaptureMiss, 'partyFox'):
+                c.check_emoji_landings(broken, plan)
+        with self.assertRaisesRegex(ValueError, 'landing'):
+            c.check_emoji_landings(log.rsplit('\n', 1)[0], plan)
+
+    def test_keyboard_must_move_before_the_picker_covers_it(self):
+        def replay(offsets):
+            check = dict(frame=130, row=[36,570,648,56], cue='showEmoji', samples=[])
+            row = np.random.default_rng(42).integers(0, 240, size=(56,648,3), dtype=np.uint8)
+            template = None
+            for i in range(31):
+                image = np.full((1080,720,3), 202, dtype=np.uint8)
+                if i < len(offsets):
+                    y = 570 + offsets[i]
+                    image[y:y+56,36:684] = row
+                template = c.track_keyboard(image, check, i+130, template)
+            return check['samples']
+        with self.assertRaisesRegex(c.CaptureMiss, 'slide down'):
+            replay([0]*20)
+        with self.assertRaisesRegex(c.CaptureMiss, 'slide down'):
+            replay([0,160])
+        self.assertEqual([s['dy'] for s in replay([0,0,8,24,52,84])], [0,0,8,24,52,84])
+
     def test_light_keyboard_handoff_rejects_wallpaper_only_frames(self):
         image = np.full((1080, 720, 3), (236, 190, 218), dtype=np.uint8)
         report = {'light_keyboard_region': [12, 628, 696, 338]}

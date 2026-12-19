@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from native import P, read
-from motion import apply_typing, apply_motion, load_profile
+from motion import apply_typing, apply_motion, load_profile, track
 
 FPS = 60
 FINGERS = {'tap', 'press', 'hold', 'longPress', 'drag', 'swipe'}
@@ -290,6 +290,15 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     apply_motion(by_id, motion if motion is not None else {}, style)
     if style:
         scale = script['nativeDurationScale'] = style['durationScale']
+        if 'textSend' in data:
+            send = data['textSend']
+            track(send, 'textSend')
+            if 'bezier' not in send or not any(b['cue'].get('sends') for b in beats):
+                raise ValueError('textSend requires a cubic Bezier and a send gesture')
+            if any('stage' in b['cue'] for b in beats if b['cue'].get('sends')):
+                raise ValueError('Native textSend and layer retiming conflict')
+            script['textSend'] = dict(send, duration=send['duration'] * scale)
+            track(script['textSend'], 'textSend')
         if 'dustSpeed' in script:
             script['dustSpeed'] /= scale
         # Hand-authored graphs use after/when and have an explicit loop boundary.
@@ -313,6 +322,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
         row = {k: beat[k] for k in fields if k in beat}
         if directed and beat['action'] == 'type' and beat.get('text') and beat.get('rollIn'):
             row['typingTarget'] = beat['target']
+            if beat['stagger'] != style['typing']['stagger']:
+                row['typingStagger'] = beat['stagger']
         if beat.get('params', {}).get('nativeScroll'):
             if beat['action'] != 'scroll' or 'move' not in beat.get('motion', {}):
                 raise ValueError('Native scrolling requires a directed scroll gesture')
@@ -358,7 +369,7 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
         for event in typing:
             if (event['strips'] < 1 or event['blur'] is not style['params']['blur']
                     or not math.isclose(event['glyph'], style['params']['glyph'])
-                    or not math.isclose(event['stagger'], style['stagger'])):
+                    or not math.isclose(event['stagger'], actions[event['cue']].get('typingStagger', style['stagger']))):
                 raise ValueError(f'Client typing differs from the shared profile for {event["cue"]}')
 
     expected = {}

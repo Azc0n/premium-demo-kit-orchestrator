@@ -317,6 +317,8 @@ struct OfflineDemoScript: Decodable {
     // Sampled tracks are already scaled by the compiler. This factor only
     // applies to transitions whose durations are owned by the native client.
     let nativeDurationScale: Double
+    // One timing function for the native bubble and its history displacement.
+    let textSend: OfflineDemoMotion.Track?
     /// todo: the attachment card's resting top inset, pt (`TelegramOfflineDemo.attachmentSheetTopInset`).
     var sheetTopInset: Double?
     /// saved_tags: a message's context menu ends above this line (pt from the top).
@@ -355,9 +357,15 @@ struct OfflineDemoScript: Decodable {
     }
     var zoomTransition: ZoomTransition?
     var beats: [Beat]
+    // Keep historical takes using the captured keyboard on their original path.
+    var switchesLiveKeyboard: Bool {
+        return self.beats.contains { $0.name == "openKeyboard" }
+            && self.beats.contains { $0.targetDescription == "composer.emoji" }
+            && !self.beats.contains { $0.name == "keyboardSlide" }
+    }
 
     private enum CodingKeys: String, CodingKey {
-        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
+        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, textSend, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
     }
 
     init(from decoder: Decoder) throws {
@@ -380,6 +388,10 @@ struct OfflineDemoScript: Decodable {
         self.dustServiceMessages = try container.decodeIfPresent(Bool.self, forKey: .dustServiceMessages)
         self.dustSpeed = try container.decodeIfPresent(Double.self, forKey: .dustSpeed)
         self.nativeDurationScale = try container.decodeIfPresent(Double.self, forKey: .nativeDurationScale) ?? 1
+        self.textSend = try container.decodeIfPresent(OfflineDemoMotion.Track.self, forKey: .textSend)
+        if let textSend = self.textSend, textSend.bezier == nil {
+            throw DecodingError.dataCorruptedError(forKey: .textSend, in: container, debugDescription: "Native text send requires a cubic Bezier")
+        }
         guard (0.25 ... 4.0).contains(self.nativeDurationScale) else {
             throw DecodingError.dataCorruptedError(forKey: .nativeDurationScale, in: container, debugDescription: "Invalid native duration scale")
         }
