@@ -2788,6 +2788,60 @@ final class OfflineDemoScriptRunner: NSObject {
         }
     }
 
+    /// Play the lift on the same live control as the touch, including a
+    /// command-backed button. A segmented bar shares its glass between
+    /// items, so lift only the pressed item and leave the bar at rest.
+    private func pressControl(_ control: OfflineDemoResolvedTarget, scale: CGFloat, hold: Double) -> Bool {
+        let view = control.view
+        guard view.window != nil, !view.bounds.isEmpty else { return false }
+        let name = control.name
+        if name == "composer.expand" || name == "editor.send" {
+            var surface: UIView? = view
+            if name == "composer.expand" {
+                while let current = surface, !(current is GlassBackgroundView) {
+                    surface = current.superview
+                }
+            } else {
+                surface = OfflineDemoTargets.views(in: view, where: { $0 is GlassBackgroundView }).first
+            }
+            guard let glass = surface as? GlassBackgroundView,
+                  let lift = glass.gestureRecognizers?.compactMap({ $0 as? GlassHighlightGestureRecognizer }).first else { return false }
+            let previous = lift.pressedScale
+            lift.pressedScale = scale
+            glass.simulatePress(at: glass.convert(control.center, from: control.window), hold: hold)
+            lift.pressedScale = previous
+            return true
+        }
+
+        let row = name.hasPrefix("contextMenu.item:")
+        let lift = GlassHighlightGestureRecognizer(target: nil, action: nil)
+        lift.isEnabled = false
+        lift.pressedScale = scale
+        view.addGestureRecognizer(lift)
+        lift.simulatePress(at: nil, hold: hold)
+        view.removeGestureRecognizer(lift)
+
+        // After a sustained touch the menu draws its own rounded highlight.
+        if row { return true }
+        // Toolbar items have no individual glass background.
+        let tint = CALayer()
+        tint.frame = view.bounds.insetBy(dx: 5, dy: 3)
+        tint.cornerRadius = tint.bounds.height / 2
+        tint.backgroundColor = UIColor.label.resolvedColor(with: view.traitCollection).cgColor
+        tint.opacity = 0
+        let pulse = CAKeyframeAnimation(keyPath: "opacity")
+        pulse.values = [0, 0.115, 0.115, 0]
+        pulse.duration = hold + 0.18
+        pulse.keyTimes = [0, NSNumber(value: hold * 0.65 / pulse.duration), NSNumber(value: hold / pulse.duration), 1]
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { tint.removeFromSuperlayer() }
+        view.layer.insertSublayer(tint, at: 0)
+        tint.add(pulse, forKey: "demo.press")
+        CATransaction.commit()
+        return true
+    }
+
     private func finger(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double, kind: String, hold: Double) {
         guard let point = beat.point else {
             self.fail("beat \(index): \(beat.action) needs a target or x,y")
@@ -2799,6 +2853,14 @@ final class OfflineDemoScriptRunner: NSObject {
         } catch {
             self.fail("beat \(index): \(error)")
             return
+        }
+        if kind == "tap", let lift = beat.params?["controlPressScale"]?.doubleValue {
+            guard case let .target(name) = point, let control = try? self.targets.resolve(name),
+                  let cue = beat.cue, self.pressControl(control, scale: CGFloat(lift), hold: hold) else {
+                self.fail("beat \(index): missing press target")
+                return
+            }
+            self.log("control press " + cue.id)
         }
         if kind == "tap", let lift = beat.params?["glassPressScale"]?.doubleValue {
             guard case let .target(name) = point, let profile = self.targets.topController as? ProfileScreen,

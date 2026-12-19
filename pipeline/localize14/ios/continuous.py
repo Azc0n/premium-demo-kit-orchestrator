@@ -60,6 +60,7 @@ def check_article(log, plan):
     spec = plan['checks']['article']
     if not plan['warmup']:
         raise ValueError('Rehearse the editor to measure its document')
+    details = {}
     for prefix in ('warmup ', ''):
         def find(pattern):
             return re.findall('^' + prefix + pattern, log, re.M)
@@ -82,19 +83,35 @@ def check_article(log, plan):
             raise ValueError('Missing paragraphs in article')
         start, stop, source = one(r'command richEditorScroll ([\d.]+)-([\d.]+): .+ \((\w+); .*render server true$')
         done, offset, end = one(r'richEditorScroll: done at ([\d.]+), offset (-?\d+), document end (-?\d+)')
-        beats = {b['cue']: b['actual'] for b in log_rows(log, prefix + 'beat ')}
+        rows = log_rows(log, prefix + 'beat ')
+        beats = {b['cue']: b['actual'] for b in rows}
+        send_hold = 0
+        if 'headingFrames' in spec:
+            holds = {b['cue']: b.get('motionDuration', 0) for b in rows if b['action'] == 'tap'}
+            pressed = find(r'control press (\w+)$')
+            if (pressed != ['expand', 'format', 'heading', 'photo', 'table', 'send']
+                    or pressed != list(holds) or min(holds.values()) < .09):
+                raise ValueError('Missing or too short article control press')
+            send_hold = holds['send']
+            count, runs, when = one(r'richEditor heading: (\d+) frames, (\d+) runs at ([\d.]+)$')
+            if (int(count) != spec['headingFrames'] or int(runs) < 1
+                    or float(when) < beats['heading'] + holds['heading'] - .01
+                    or float(when) + int(count) / FPS > beats['photo']):
+                raise ValueError('Missing or mistimed article heading transition')
+            details = dict(heading_start=float(when), heading_frames=int(count),
+                           heading_runs=int(runs), control_holds=holds)
         bottom = log_rows(log, prefix + 'bottom ')
         if len(bottom) != 2 or bottom[0]['id'] != bottom[1]['id']:
             raise ValueError('Did not return to the original channel post')
         if int(frames) != spec['tableFrames'] or not beats['table'] <= float(reveal) < beats['sights']:
             raise ValueError('Missing native table animation on toolbar tap')
         if (abs(float(start) - beats['scroll']) > .08 or abs(float(stop) - float(done)) > .08
-                or float(done) > beats['send'] or abs(beats['publish'] - beats['send']) > .003):
+                or float(done) > beats['send'] or abs(beats['publish'] - beats['send'] - send_hold) > (.04 if send_hold else .003)):
             raise ValueError('Editor scroll and Send are out of sync')
         if not prefix and (source != 'measured' or abs(int(offset) - int(end)) > 1):
             raise ValueError('Recording missed the measured end of the article')
     return dict(scroll_start=float(start), scroll_end=float(done), offset_pt=int(offset),
-                table_start=float(reveal), table_frames=int(frames), returned_to_post=True)
+                table_start=float(reveal), table_frames=int(frames), returned_to_post=True, **details)
 
 
 def check_keyboard_image(log, plan):
@@ -557,6 +574,30 @@ def track_composer_return(rgb, check, frame, template):
     return template
 
 
+def track_heading(rgb, article, frame, previous):
+    """Check the ink on the first line independently of gesture and CA receipts."""
+    first = round(article['heading_start'] * FPS)
+    # The receipt is timed at touch release. Allow UIKit to commit its layout.
+    last = first + article['heading_frames'] + 10
+    if not first <= frame <= last:
+        return None
+    h, w = rgb.shape[:2]
+    # The top editor line never leaves this band during reflow. Exclude
+    # the blue selection wash, the caret and the paragraph beneath it.
+    band = rgb[255*h//1080:325*h//1080, 20*w//720:700*w//720]
+    gray = cv.cvtColor(cv.resize(band, (340, 35), interpolation=cv.INTER_AREA), cv.COLOR_RGB2GRAY)
+    ink = cv.subtract(170, gray)
+    if np.count_nonzero(ink > 30) < 60:
+        raise ValueError(f'Article heading vanished at frame {frame}')
+    if previous is None:
+        article['heading_moving_frames'] = 0
+    elif np.count_nonzero(cv.absdiff(previous, ink) > 18) >= 70:
+        article['heading_moving_frames'] += 1
+    if frame == last and article['heading_moving_frames'] < article['heading_frames'] // 3:
+        raise ValueError('Article heading changed without a sustained transition')
+    return ink
+
+
 def check_story_turn(rgb, turn, frame):
     """The background may show in the corners, never across the centre of both pages."""
     h, w = rgb.shape[:2]
@@ -594,10 +635,12 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
             images = screen_flips(images, report)
         if draw:
             images = draw(images, report, temp)
-        key_frames = icon_template = None
+        key_frames = icon_template = heading = None
         turns = {frame: turn for turn in report.get('direction', {}).get('story_turns', [])
                  for frame in range(round(turn['at'] * FPS), round((turn['at'] + turn['duration']) * FPS) + 1)}
         for n, rgb in enumerate(images):
+            if 'heading_frames' in report.get('article', {}):
+                heading = track_heading(rgb, report['article'], n, heading)
             if n in turns:
                 check_story_turn(rgb, turns[n], n)
             if 'blocked_screenshot' in report:

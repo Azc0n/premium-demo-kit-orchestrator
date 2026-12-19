@@ -248,7 +248,12 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(by_id['intro']['stagger'], .000885)
         self.assertEqual(by_id['send']['cue']['settled'], '@articleEnd')
         self.assertFalse(by_id['send']['touch'])
-        self.assertEqual(by_id['publish']['cue']['overlap'], 'send')
+        self.assertEqual(by_id['publish']['cue']['after'], 'send')
+        for action in (b for b in actions if b['action'] == 'tap'):
+            self.assertIn('controlPressScale', action['params'])
+            self.assertGreaterEqual(action['motion']['hold'], .09)
+        self.assertAlmostEqual(by_id['media']['params']['headingDuration'] * 60,
+                               plan['checks']['article']['headingFrames'], places=4)
         self.assertEqual(by_id['close']['cue']['settled'], '@articleClosed')
         self.assertEqual(by_id['close']['name'], 'dismissOverlays')
         self.assertEqual(by_id['finish']['cue']['after'], 'close')
@@ -258,10 +263,33 @@ class ReceiptTests(unittest.TestCase):
         for name in ('intro', 'photo', 'scroll', 'table', 'send'):
             self.assertNotIn('stage', by_id[name]['cue'])
 
+    def test_article_heading_must_remain_visible_and_grow_over_multiple_frames(self):
+        def sample(width):
+            rgb = np.full((540, 360, 3), 250, np.uint8)
+            rgb[137:150, 15:15+width] = 15
+            return rgb
+
+        article = dict(heading_start=1, heading_frames=30)
+        previous = None
+        for n in range(60, 101):
+            previous = continuous.track_heading(sample(60 + min(30, n-60)*6), article, n, previous)
+        self.assertEqual(article['heading_moving_frames'], 30)
+        with self.assertRaisesRegex(ValueError, 'vanished'):
+            continuous.track_heading(sample(0), article, 75, previous)
+        with self.assertRaisesRegex(ValueError, 'sustained'):
+            previous = None
+            for n in range(60, 101):
+                previous = continuous.track_heading(sample(60 if n < 65 else 240), article, n, previous)
+
     def test_article_requires_a_live_table_and_measured_scroll_before_send(self):
-        plan = dict(warmup=True, checks=dict(article=dict(tableFrames=35)))
-        times = dict(scroll=5.083, table=6, sights=6.61, send=11.983, publish=11.983)
-        rows = ['beat ' + json.dumps(dict(cue=k, actual=t)) for k, t in times.items()]
+        plan = dict(warmup=True, checks=dict(article=dict(tableFrames=35, headingFrames=34)))
+        times = dict(expand=1.983, format=3.033, heading=3.983, photo=4.983, scroll=5.083,
+                     table=6, sights=6.61, send=11.983, publish=12.116)
+        taps = ['expand', 'format', 'heading', 'photo', 'table', 'send']
+        rows = ['beat ' + json.dumps(dict(cue=k, actual=t, action='tap' if k in taps else 'command',
+                                         motionDuration=.133)) for k, t in times.items()]
+        rows += ['control press ' + cue for cue in taps]
+        rows += ['richEditor heading: 34 frames, 2 runs at 4.150']
         rows += ['bottom {"id":"post"}', 'command effectBurst at 0.817', 'command effectBurst: released',
                  'command richEditorFocus titleEnd', 'command richEditorFocus end',
                  'richEditor photo flight: from 270,540', 'richEditor photo landed',
@@ -275,7 +303,9 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(continuous.check_article(warm + final, plan)['table_frames'], 35)
         for old, new in [('measured;', 'endOffset;'), ('35 frames', '20 frames'),
                          ('document end 2334', 'document end 2300'), ('photo landed', 'photo failed'),
-                         ('11.950', '12.02'), ('command richEditorSend', 'command richEditorSend: no editor')]:
+                         ('11.950', '12.02'), ('34 frames', '1 frames'), ('4.150', '4.500'),
+                         ('control press photo', ''), ('12.116', '11.983'),
+                         ('command richEditorSend', 'command richEditorSend: no editor')]:
             with self.subTest(old=old), self.assertRaises(ValueError):
                 continuous.check_article(warm + final.replace(old, new), plan)
 

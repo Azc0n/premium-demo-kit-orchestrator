@@ -313,6 +313,14 @@ extension OfflineDemoScriptRunner {
                 self?.log(text)
             })
         }
+        RichTextAttachmentScreen.demoWrapHeading = nil
+        if let duration = params["headingDuration"]?.doubleValue, duration >= 1.0 / 60.0,
+           let leadIndex = RichTextAttachmentScreen.demoItalicBlockOnHeading, leadIndex > 0 {
+            RichTextAttachmentScreen.demoWrapHeading = { [weak self] measure, apply in
+                guard let self else { apply(); return }
+                self.richHeading(duration: duration, leadIndex: leadIndex, measure: measure, apply: apply)
+            }
+        }
         RichTextAttachmentScreen.demoWrapInsert = { [weak self] kind, insert in
             guard let self else {
                 insert()
@@ -328,6 +336,125 @@ extension OfflineDemoScriptRunner {
             }
         }
         self.log("command richEditorAnimate italic \(RichTextAttachmentScreen.demoItalicBlockOnHeading.map { "\($0)" } ?? "-") photo \(params["photoImage"]?.stringValue ?? "-") \(OfflineDemoRichFormattingReveal.flightDuration) s fade \(OfflineDemoRichFormattingReveal.fadeDuration) s")
+    }
+
+    /// Match each run that stays on the same pair of lines across the edit.
+    /// Both sets of glyphs come from the editor's own paragraph renderer.
+    /// The new line drops clear before it travels back to the leading edge.
+    private func richHeading(duration: Double, leadIndex: Int, measure: () -> [CGRect], apply: () -> Void) {
+        guard let views = OfflineDemoRichFormattingReveal.editorViews() else { apply(); return }
+        let canvas = views.canvas
+        func paragraphs() -> [UIView] {
+            canvas.layoutIfNeeded()
+            return canvas.subviews.filter {
+                !$0.isHidden && !$0.bounds.isEmpty && String(describing: type(of: $0)) == "BlockBackingView"
+            }.sorted { $0.frame.minY < $1.frame.minY }
+        }
+        func glyphs(_ view: UIView) -> CGImage? {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = view.contentScaleFactor
+            return UIGraphicsImageRenderer(bounds: view.bounds, format: format).image { _ in
+                view.draw(view.bounds)
+            }.cgImage
+        }
+        func words() -> [CGRect] {
+            measure().map { canvas.convert($0, from: views.editor) }
+        }
+        let initial = paragraphs()
+        guard initial.indices.contains(leadIndex), let oldTitle = glyphs(initial[0]), let oldLead = glyphs(initial[leadIndex]) else {
+            apply()
+            return
+        }
+        let start = words()
+        let oldFrame = initial[0].frame
+        let leadFrame = initial[leadIndex].frame
+        apply()
+        let updated = paragraphs()
+        let end = words()
+        guard updated.indices.contains(leadIndex), start.count == end.count, !end.isEmpty,
+              let newTitle = glyphs(updated[0]) else { return }
+        let title = updated[0].layer
+        let lead = updated[leadIndex].layer
+        var lines: [(from: CGRect, to: CGRect)] = []
+        for (a, b) in zip(start, end) where !a.isEmpty && !b.isEmpty {
+            if let last = lines.last, abs(last.from.midY - a.midY) < 2, abs(last.to.midY - b.midY) < 2 {
+                lines[lines.count - 1] = (last.from.union(a), last.to.union(b))
+            } else {
+                lines.append((a, b))
+            }
+        }
+        guard !lines.isEmpty else { return }
+        let frames = Int((duration * 60).rounded())
+        let times = (0 ... frames).map { Double($0) / Double(frames) }
+        func ease(_ t: Double, _ a: Double, _ b: Double) -> CGFloat {
+            CGFloat(OfflineDemoRichFormattingReveal.progress((t - a) / (b - a), [0.30, 0.0, 0.24, 1.0]))
+        }
+        func animate(_ layer: CALayer, _ key: String, _ values: [Any]) {
+            let track = CAKeyframeAnimation(keyPath: key)
+            track.values = values
+            track.duration = duration
+            layer.add(track, forKey: "demo.heading." + key)
+        }
+        let group = CALayer()
+        group.frame = canvas.bounds
+        func piece(_ image: CGImage, _ frame: CGRect, _ rect: CGRect) -> CALayer {
+            let layer = CALayer()
+            layer.contents = image
+            layer.contentsRect = CGRect(x: (rect.minX - frame.minX) / frame.width,
+                                        y: (rect.minY - frame.minY) / frame.height,
+                                        width: rect.width / frame.width, height: rect.height / frame.height)
+            layer.minificationFilter = .trilinear
+            layer.frame = rect
+            layer.opacity = 0
+            group.addSublayer(layer)
+            return layer
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        canvas.layer.addSublayer(group)
+        // Install cleanup before adding tracks. A completion registered
+        // after add(_:forKey:) can run on the first frame of the reflow.
+        CATransaction.setCompletionBlock { group.removeFromSuperlayer() }
+        // Presentation only. The real title and caret are already in their
+        // final layout, and become visible as the tracks expire together.
+        animate(title, "opacity", [0, 0])
+        for child in canvas.subviews where String(describing: type(of: child)) == "CaretView" {
+            animate(child.layer, "opacity", times.map { ease($0, 0.80, 1.0) })
+        }
+        for line in lines {
+            let a = line.from.insetBy(dx: -1, dy: 0)
+            let b = line.to.insetBy(dx: -1, dy: 0)
+            let wrapping = b.midY - a.midY > a.height * 0.65
+            let before = piece(oldTitle, oldFrame, a)
+            let after = piece(newTitle, title.frame, b)
+            let positions = times.map { t -> NSValue in
+                let x = ease(t, wrapping ? 0.23 : 0.12, wrapping ? 1 : 0.88)
+                let y = ease(t, 0, wrapping ? 0.48 : 0.76)
+                return NSValue(cgPoint: CGPoint(x: a.midX + (b.midX - a.midX) * x,
+                                                y: a.midY + (b.midY - a.midY) * y))
+            }
+            let sizes = times.map { t -> NSValue in
+                let u = ease(t, wrapping ? 0.23 : 0.12, wrapping ? 1 : 0.88)
+                return NSValue(cgSize: CGSize(width: a.width + (b.width - a.width) * u,
+                                             height: a.height + (b.height - a.height) * u))
+            }
+            for layer in [before, after] {
+                animate(layer, "position", positions)
+                animate(layer, "bounds.size", sizes)
+            }
+            let change = wrapping ? 0.34 : 0.23
+            animate(before, "opacity", times.map { 1 - ease($0, change, change + 0.21) })
+            animate(after, "opacity", times.map { ease($0, change - 0.03, change + 0.18) })
+        }
+        let body = piece(oldLead, leadFrame, leadFrame)
+        let shift = lead.frame.minY - leadFrame.minY
+        let travel = times.map { shift * ease($0, 0, 0.83) }
+        animate(body, "position.y", travel.map { leadFrame.midY + $0 })
+        animate(lead, "position.y", travel.map { lead.position.y - shift + $0 })
+        animate(body, "opacity", times.map { 1 - ease($0, 0.25, 0.54) })
+        animate(lead, "opacity", times.map { ease($0, 0.24, 0.53) })
+        CATransaction.commit()
+        self.log("richEditor heading: \(frames) frames, \(lines.count) runs at \(String(format: "%.3f", self.now))")
     }
 
     /// One insertion whose new blocks fade in: the cover goes over everything below the document's old end in the same
