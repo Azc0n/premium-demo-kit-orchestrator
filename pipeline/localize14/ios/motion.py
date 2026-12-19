@@ -94,6 +94,9 @@ def load_profile(name):
         raise ValueError(f'Unknown motion profile {name}')
     profile = profiles[name]
     number(profile['durationScale'], name + '.durationScale', .25, 4)
+    typing = profile['typing']
+    number(typing['stagger'], name + '.typing.stagger', 0, 1)
+    number(typing['params']['glyph'], name + '.typing.glyph', 1 / 120, 2)
     for role, curve in profile['curves'].items():
         track(dict(duration=1, **curve), role)
     return profile
@@ -145,6 +148,22 @@ def resolved_motion(beats, config, profile):
     return result
 
 
+def apply_typing(beat, profile):
+    """Resolve every visible insertion after localization and cue overrides."""
+    if beat['action'] != 'type' or not beat.get('text'):
+        return
+    if beat['cue'].get('at', 0) < 0 and beat.get('rollIn') is False:
+        # A preset is already present on frame zero. No delayed characters.
+        beat['stagger'] = 0
+        return
+    typing = profile['typing']
+    beat.setdefault('target', 'composer.input')
+    beat.update(rollIn=True, stagger=typing['stagger'])
+    beat.setdefault('params', {}).update(typing['params'])
+    # Retiming UIKit independently of its glyph strips displaced the first line.
+    beat['cue'].pop('stage', None)
+
+
 def apply_motion(beats, config, profile=None):
     if not isinstance(config, dict):
         raise ValueError('Expected an object keyed by cue ID')
@@ -174,6 +193,12 @@ def verify_motion(config, beats, events, actions=None):
             expected = values.get('hold', action.get('hold', .033))
         elif action.get('action') == 'scroll':
             expected = values['move']['duration']
+            if action.get('nativeScroll'):
+                scrolls = [e for e in events if e.get('id') == cue and e.get('part') == 'scroll']
+                start = next(b['actual'] for b in beats if b['cue'] == cue)
+                if (len(scrolls) != 1 or abs(scrolls[0]['duration'] - expected) > .00051
+                        or abs(scrolls[0]['at'] - start) > .001):
+                    raise ValueError(f'Missing or inconsistent native scroll for {cue}')
         elif action.get('action') in ('drag', 'swipe') and 'move' in values:
             expected = values['move']['duration'] + values.get('settle', .05) + values.get('release', .05)
         elif {'zoomIn', 'zoomOut', 'hold'} <= values.keys():

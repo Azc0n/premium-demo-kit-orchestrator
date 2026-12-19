@@ -65,7 +65,8 @@ def events(root):
             raise ValueError('Warm-up did not finish')
         warm = verify_pass(plan, rows('warmup beat '), rows('warmup message '), warmup=True,
                            bottom=rows('warmup bottom '), dust=rows('warmup dust '),
-                           sheet=rows('warmup sheet '), settled=rows('warmup settled '))
+                           sheet=rows('warmup sheet '), settled=rows('warmup settled '),
+                           playback=rows('warmup playback '), typing=rows('warmup typing '))
         if 'motionProfile' in plan:
             verify_motion({k: v for k, v in motion.items() if k in warm}, rows('warmup beat '),
                           rows('warmup motion '), warm)
@@ -73,10 +74,22 @@ def events(root):
     bottom = rows('bottom ')
     dust = rows('dust ')
     sheet, settled = rows('sheet '), rows('settled ')
-    actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust, sheet=sheet, settled=settled)
+    playback = rows('playback ')
+    typing = rows('typing ')
+    actions = verify_pass(plan, beats, receipts, bottom=bottom, dust=dust, sheet=sheet,
+                          settled=settled, playback=playback, typing=typing)
     transitions = rows('motion ')
     verify_motion({k: v for k, v in motion.items() if k in actions}, beats, transitions, actions)
     loop_geometry_matches = None
+    keyboard = plan['checks'].get('keyboard')
+    if keyboard:
+        for prefix in (['warmup ', ''] if plan['warmup'] else ['']):
+            start = re.escape(plan['checks']['loop'][0])
+            positions = re.findall(r'^' + prefix + r'geometry ' + start + r': .*composer=(\d+)', log, re.M)
+            if (len(positions) != 1 or int(positions[0]) > keyboard['maxComposerY']
+                    or not re.search(r'^' + prefix + r'command openKeyboard at ', log, re.M)
+                    or re.search(r'^' + prefix + r'(keyboardInCrop:|command keyboardSlide)', log, re.M)):
+                raise ValueError('Live keyboard missing or composer outside the crop. Check the simulator software keyboard.')
     if 'loop' in plan['checks']:
         first, last = plan['checks']['loop']
         start = re.findall(r'^geometry ' + re.escape(first) + r': (.*)$', log, re.M)
@@ -97,11 +110,12 @@ def events(root):
               for ms, t in re.findall(r'^stall: ([\d.]+) ms before (-?[\d.]+)', log, re.M)
               if 0 <= float(t) < plan['frames'] / FPS]
     report = dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
-                beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration')
+                beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration', 'rollIn', 'glyph', 'stagger')
                         if k in beat} for beat in beats],
                 messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
-                settled=settled, sheet=sheet, taps=taps, stalls=stalls)
+                settled=settled, sheet=sheet, taps=taps, stalls=stalls, playback=playback,
+                system_keyboard=bool(keyboard), typing=typing)
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     report['artwork'] = artwork(actions, beats)
@@ -116,6 +130,8 @@ def events(root):
     if plan.get('directed'):
         from direction import verify_direction
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
+        if 'script_sha256' in plan:
+            report['direction']['script_sha256'] = plan['script_sha256']
     return report
 
 

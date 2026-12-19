@@ -1,26 +1,35 @@
 {
-  "frames": 1167,
+  "frames": 1182,
+  "dustSpeed": 6.0,
+  "motion": {
+    "browse": {"move": {"duration": 0.8, "bezier": [0.30, 0.0, 0.28, 1.0]}}
+  },
+  "checks": {
+    "loop": ["draftStart", "draftRestored"],
+    "keyboard": {"menuBottom":594, "maxComposerY":500},
+    "loopRegions": {"messages":[0,210,720,625], "draft":[0,842,720,180], "keyboard":[0,1025,720,55]}
+  },
   "cues": [
-    {"id": "keyboardInCrop", "match": "keyboardInCrop", "at": -1.65},
-    {"id": "type1", "match": "type", "at": -1.2},
-    {"id": "prerenderEffects", "match": "prerenderEffects", "at": -0.9},
-    {"id": "logGeometry3", "match": "logGeometry", "at": 0},
-    {"id": "options", "match": "longPress", "after": "logGeometry3", "delay": 0.633333, "settled": "options", "role": "large", "window": 1},
-    {"id": "logGeometry5", "match": "logGeometry", "after": "options", "delay": 0.75},
-    {"id": "tap6", "match": "tap", "after": "logGeometry5", "delay": 0.7, "settled": "tap6", "role": "large"},
-    {"id": "tap7", "match": "tap", "after": "tap6", "delay": 2.016667, "role": "large"},
-    {"id": "tap8", "match": "tap", "after": "tap7", "delay": 0.566667, "role": "large"},
-    {"id": "logGeometry9", "match": "logGeometry", "after": "tap8", "delay": 1.283333},
-    {"id": "browse", "match": "scroll", "after": "logGeometry9", "delay": 0.083333, "role": "large"},
-    {"id": "logGeometry11", "match": "logGeometry", "overlap": "browse", "delay": 0.883333},
-    {"id": "tap12", "match": "tap", "after": "browse", "delay": 0.266667, "role": "large"},
-    {"id": "send", "match": "tap", "after": "tap12", "delay": 2.5, "settled": "send", "role": "large", "sends": true},
-    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.066667},
-    {"id": "deliver15", "match": "deliver", "after": "confirmSentMessages", "delay": 2.366667, "role": "text"},
-    {"id": "deliver16", "match": "deliver", "after": "deliver15", "delay": 2.5, "role": "text"},
-    {"id": "return", "match": "clearChat", "after": "deliver16", "delay": 2.15, "role": "large"},
-    {"id": "type18", "match": "type", "overlap": "return", "delay": 0.416667, "role": "text"},
-    {"id": "logGeometry19", "match": "logGeometry", "at": 19.383333},
-    {"id": "end", "match": "end", "at": 19.65}
+    {"id":"keyboard", "match":"keyboardInCrop", "systemKeyboard":true, "at":-2.25},
+    {"id":"draft", "match":"type", "at":-1.2},
+    {"id":"cache", "match":"prerenderEffects", "at":-0.9},
+    {"id":"start", "match":"logGeometry", "at":0, "params":{"label":"draftStart"}, "checkBottom":true},
+    {"id":"options", "match":"longPress", "after":"start", "settled":"options", "delay":0.5},
+    {"id":"menu", "match":"logGeometry", "after":"options", "settled":"heart", "delay":0.15},
+    {"id":"heart", "match":"tap", "after":"menu", "settled":"heart", "delay":0.65, "earliest":2.4},
+    {"id":"expand", "match":"tap", "after":"heart", "settled":"expand", "delay":1.80},
+    {"id":"champagne", "match":"tap", "after":"expand", "settled":"champagne", "delay":0.20, "earliest":4.90},
+    {"id":"picker", "match":"logGeometry", "after":"champagne", "delay":2.016667},
+    {"id":"browse", "match":"scroll", "after":"picker", "settled":"champagne", "delay":0.10, "params":{"nativeScroll":true}},
+    {"id":"grid", "match":"logGeometry", "after":"browse", "settled":"sticker"},
+    {"id":"sticker", "match":"tap", "after":"grid", "settled":"sticker", "delay":0.25},
+    {"id":"send", "match":"tap", "after":"sticker", "settled":"send", "delay":2.0, "sends":true, "messageCount":1, "tracksEffect":true},
+    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.05},
+    {"id":"rainbow", "match":"deliver", "when":"confirm", "settled":"@effect:send", "delay":2.216667, "role":"text", "window":0.13, "tracksEffect":true, "checkBottom":true},
+    {"id":"video", "match":"deliver", "when":"rainbow", "settled":"@effect:rainbow", "delay":2.433333, "role":"text", "window":0.13, "tracksEffect":true, "checkBottom":true},
+    {"id":"cleanup", "match":"clearChat", "deleteBatch":true, "when":"video", "settled":"@effect:video", "delay":2.25, "checkBottom":true, "params":{"loadedBatch":true}},
+    {"id":"restore", "match":"type", "when":"cleanup", "settled":"@dust:cleanup", "delay":0.05},
+    {"id":"finish", "match":"logGeometry", "after":"restore", "delay":0.73, "earliest":19.6, "latest":19.683333, "checkBottom":true, "params":{"label":"draftRestored"}},
+    {"id":"end", "match":"end", "at":19.9}
   ]
 }

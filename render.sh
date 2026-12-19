@@ -2,11 +2,14 @@
 # Capture all locales with the project's dedicated simulator and Pixel AVD.
 set -euo pipefail
 cd "$(dirname "$0")"
-case "${1:-}" in
-    ""|--check) ;;
-    *) echo "Usage: ./render.sh [--check]" >&2; exit 2 ;;
-esac
-if [[ $# -gt 1 ]]; then echo "Usage: ./render.sh [--check]" >&2; exit 2; fi
+usage() { echo "Usage: ./render.sh [--ios FEATURE] [--check]" >&2; exit 2; }
+ios_scene=""
+if [[ "${1:-}" == --ios ]]; then
+    [[ "${2:-}" =~ ^[a-z][a-z0-9_]*$ ]] || usage
+    ios_scene="$2"
+    shift 2
+fi
+if [[ $# -gt 1 || ( $# -eq 1 && "${1:-}" != --check ) ]]; then usage; fi
 
 P=pipeline/localize14
 export PYTHONDONTWRITEBYTECODE=1
@@ -17,6 +20,20 @@ fi
 source .venv/bin/activate
 python -m pip install -r "$P/requirements.txt"
 python tools/prepare.py --hashes --check
+if [[ -n "$ios_scene" ]]; then
+    # Same compiler and simulator path as the manually directed review takes.
+    # Never overwrite the English set or the artist's takes.
+    python "$P/rebuild.py" prepare --platform ios
+    python "$P/ios/tests/check_scenarios.py" --lang en --directed --scene "$ios_scene"
+    if [[ "${1:-}" == --check ]]; then exit 0; fi
+    python "$P/ios/build_simulator.py" --jobs 3
+    python "$P/ios/rebuild.py" device --device 1 --ipa clients/ios/bazel-bin/Telegram/Telegram.ipa
+    python "$P/ios/continuous.py" --lang en --directed --scene "$ios_scene" \
+        --device 1 --capture-codec hevc --retakes 3 \
+        --workspace "$PWD/.local/locale14/ios/directed" \
+        --output "$PWD/outputs/Directed-iOS/$ios_scene.mp4"
+    exit 0
+fi
 if [[ "${1:-}" == --check ]]; then
     python "$P/rebuild.py" prepare --offline
     python "$P/rebuild.py" plan | tail -1

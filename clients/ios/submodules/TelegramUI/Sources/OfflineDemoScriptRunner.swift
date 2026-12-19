@@ -2105,6 +2105,12 @@ final class OfflineDemoScriptRunner: NSObject {
     // MARK: - Passes
 
     private func timelineTargetSettled(_ name: String) -> Bool {
+        if name.hasPrefix("@effect:") {
+            return self.messagePass.playing.contains(String(name.dropFirst("@effect:".count)))
+        }
+        if name.hasPrefix("@dust:") {
+            return self.messagePass.dissolved.contains(String(name.dropFirst("@dust:".count)))
+        }
         if name == "@idle" { return self.stage.settled }
         if name == "@chat" { return self.stage.settled && self.targets.currentChat != nil }
         guard let target = try? self.targets.resolve(name), let window = target.window,
@@ -2508,6 +2514,13 @@ final class OfflineDemoScriptRunner: NSObject {
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
         if let cue = beat.cue {
+            if cue.tracksEffect == true {
+                guard self.messagePass.awaitingEffect == nil else {
+                    self.fail("A message effect has not started before \(cue.id)")
+                    return
+                }
+                self.messagePass.awaitingEffect = cue.id
+            }
             self.stage.start(cue, scale: self.script.nativeDurationScale)
             if beat.name == "folderTagsGeometry", let tabs = self.chatListController?.demoFolderTabsView {
                 self.stage.accent(tabs.layer)
@@ -2597,10 +2610,19 @@ final class OfflineDemoScriptRunner: NSObject {
             }
             if let cue = beat.cue, name == "confirmSentMessages" {
                 self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true {
+                self.deliver(index: Int(beat.params?["message"]?.doubleValue ?? -1),
+                             after: beat.params?["after"]?.boolValue ?? false,
+                             now: beat.params?["now"]?.boolValue ?? false,
+                             unseen: beat.params?["unseen"]?.boolValue ?? false, cue: cue.id)
             } else if let cue = beat.cue, cue.replyFromHistory != nil, name == "deliverIncomingMessage", let params = beat.params, let n = params["replyToMessage"]?.doubleValue {
                 self.deliverReply(cue: cue.id, params: params, message: Int(n))
             } else if let cue = beat.cue, name == "deleteSent" {
-                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) }, topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0), cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false, dust: beat.params?["dust"]?.boolValue ?? false)
+                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) },
+                                    topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0),
+                                    cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false,
+                                    dust: beat.params?["dust"]?.boolValue ?? false,
+                                    loadedBatch: beat.params?["loadedBatch"]?.boolValue ?? false)
             } else {
                 command(self, beat.params ?? [:])
             }
@@ -2999,6 +3021,26 @@ final class OfflineDemoScriptRunner: NSObject {
             scrollBy += max(0.0, min(135.0, measured - CGFloat(base)))
         }
         let finalBy = scrollBy
+        if beat.params?["nativeScroll"]?.boolValue == true {
+            guard let scrollView, let move = beat.motion?.move, let cue = beat.cue,
+                  let link = self.displayLink else {
+                self.fail("nativeScroll requires a scroll view, a motion track and a display clock")
+                return
+            }
+            // Let Core Animation present a single trajectory. Still advance
+            // the model below so the pager can load and recycle real cells.
+            // An expensive layout tick must not freeze the visible offset.
+            let layer = scrollView.layer
+            let path = CAKeyframeAnimation(keyPath: "bounds.origin.y")
+            path.values = move.values.map { NSNumber(value: Double(start.y) + Double(finalBy) * $0) }
+            path.duration = duration
+            path.calculationMode = .linear
+            path.beginTime = layer.convertTime(link.targetTimestamp, from: nil)
+            path.fillMode = .backwards
+            layer.add(path, forKey: "offlineDemoScroll")
+            self.log("motion " + self.jsonLine(["id": cue.id, "part": "scroll",
+                "at": self.round3(startTime), "duration": self.round3(duration)]))
+        }
         let profileCurve = beat.params?["galleryCurve"]?.boolValue == true
         let marketCurve = beat.params?["revealCurve"]?.boolValue == true
         self.animations.append((end: startTime + duration, update: { now in
@@ -3058,8 +3100,14 @@ final class OfflineDemoScriptRunner: NSObject {
         return best
     }
 
-    /// The composer takes the text at once and rolls its glyphs in (`OfflineDemoRollInTextView`); it stays
-    /// unfocused, so no keyboard and no caret appear.
+    // Record the renderer starting, so a missing editor cannot pass as a typed beat.
+    private func logTyping(_ beat: OfflineDemoScript.Beat, _ overlay: OfflineDemoRollInTextView, stagger: Double, glyph: Double, blur: Bool) {
+        guard let cue = beat.cue else { return }
+        let event: [String: Any] = ["cue": cue.id, "target": beat.targetDescription, "strips": overlay.animatedStrips, "stagger": stagger, "glyph": glyph, "blur": blur]
+        self.log("typing " + self.jsonLine(event))
+    }
+
+    /// Keep the current keyboard state. All fields roll the glyphs into their final layout.
     private func typeText(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         if case .target("chatbots.field")? = beat.target {
             self.typeIntoChatbotField(beat, index: index, scheduled: scheduled)
@@ -3240,6 +3288,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 overlay?.removeFromSuperview()
                 CATransaction.commit()
             })
+            self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
             if overlay.superview != nil {
                 inputView.alpha = 0.0
                 let showCaret = self.script.feature == "quick_replies" || self.script.feature == "animated_emoji"
@@ -3331,7 +3380,8 @@ final class OfflineDemoScriptRunner: NSObject {
             for emojiView in emojiViews {
                 emojiView.isHidden = true
             }
-            overlay.run(textView: textView, textFrame: textView.convert(textView.bounds, to: fieldView), stagger: stagger, glyph: glyph, completion: { [weak overlay] in
+            let blur = beat.params?["blur"]?.boolValue ?? true
+            overlay.run(textView: textView, textFrame: textView.convert(textView.bounds, to: fieldView), stagger: stagger, glyph: glyph, blur: blur, completion: { [weak overlay] in
                 textView.alpha = 1.0
                 overlay?.removeFromSuperview()
                 for emojiView in emojiViews {
@@ -3347,11 +3397,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 overlay.layer.addSublayer(mirror)
                 emojiView.contentLayer.mirrorLayer = mirror
                 // delay 0: each task's emoji is its first glyph, which the roll-in starts at once
-                mirror.animateAlpha(from: 0.0, to: 1.0, duration: glyph * 0.6, removeOnCompletion: false)
-                mirror.animatePosition(from: CGPoint(x: 0.0, y: floor(lineHeight * 0.6)), to: CGPoint(), duration: glyph, timingFunction: kCAMediaTimingFunctionSpring, additive: true)
-                ComponentTransition(animation: .curve(duration: glyph * 0.8, curve: .easeInOut)).animateBlur(layer: mirror, fromRadius: 5.0, toRadius: 0.0)
+                overlay.animateGlyph(mirror, lineHeight: lineHeight, stagger: stagger, glyph: glyph, blur: blur, delay: 0)
             }
-            textView.alpha = 0.0
+            self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
+            if overlay.superview != nil { textView.alpha = 0.0 }
         }
     }
 
@@ -3412,8 +3461,7 @@ final class OfflineDemoScriptRunner: NSObject {
         }
     }
 
-    /// business_bots: the Chatbots screen's bot field gets the text as typed (its query runs) and the glyphs roll in over
-    /// it — a text view laid out like the field is rendered once, the field hidden until the roll-in lands.
+    /// The bot lookup starts immediately. Use its own text field for the glyphs.
     private func typeIntoChatbotField(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let text = beat.text ?? ""
         let stagger = beat.stagger ?? 0.01
@@ -3425,33 +3473,22 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         field.resignFirstResponder()
         self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["text": text, "stagger": stagger, "glyph": glyph])
-        guard beat.rollIn ?? true, !text.isEmpty, field.superview != nil, let font = field.font else {
+        guard beat.rollIn ?? true, !text.isEmpty, let parent = field.superview else {
             return
         }
-        // Reveal the actual field with a keyboard-paced mask so the URL never swaps
-        // to a second text layout and shifts baseline when the last letter lands.
+        parent.layoutIfNeeded()
         field.layoutIfNeeded()
-        let textRect = field.textRect(forBounds: field.bounds)
-        let mask = CAGradientLayer()
-        mask.frame = field.bounds.insetBy(dx: -field.bounds.width, dy: 0)
-        mask.colors = [UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor, UIColor.clear.cgColor]
-        mask.startPoint = CGPoint(x: 0, y: 0.5)
-        mask.endPoint = CGPoint(x: 1, y: 0.5)
-        mask.locations = [0, 0.475, 0.525, 1]
-        let advance = (text as NSString).size(withAttributes: [.font: font]).width
-        let duration = glyph * 0.7 + Double(text.count - 1) * stagger
-        let slide = CABasicAnimation(keyPath: "position.x")
-        slide.fromValue = textRect.minX - mask.bounds.width * 0.03
-        slide.toValue = textRect.minX + advance + mask.bounds.width * 0.03
-        slide.duration = duration
-        slide.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        slide.fillMode = .both
-        slide.isRemovedOnCompletion = false
-        field.layer.mask = mask
-        mask.add(slide, forKey: "demoBotURL")
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.02) { [weak field] in
-            if field?.layer.mask === mask { field?.layer.mask = nil }
-        }
+        let blur = beat.params?["blur"]?.boolValue ?? true
+        let overlay = OfflineDemoRollInTextView(frame: field.frame)
+        overlay.isUserInteractionEnabled = false
+        parent.insertSubview(overlay, aboveSubview: field)
+        let alpha = field.alpha
+        overlay.run(field: field, stagger: stagger, glyph: glyph, blur: blur, completion: { [weak field, weak overlay] in
+            field?.alpha = alpha
+            overlay?.removeFromSuperview()
+        })
+        self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
+        if overlay.animatedStrips > 0 { field.alpha = 0 }
     }
 
     /// quick_replies: the loop's reset as a list scroll — a snapshot of the history lies over it, every message the
@@ -3798,7 +3835,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// `after` (effects): dated just after the session's fixed send time (an answer to a sent message) instead of
     /// just before it (business_bots' arrivals precede the sends).
     /// `now` (message_privacy): dated now — after the chat's sends so far, before the next one.
-    func deliver(index: Int, after: Bool = false, now: Bool = false, unseen: Bool = false) {
+    func deliver(index: Int, after: Bool = false, now: Bool = false, unseen: Bool = false, cue: String? = nil) {
         let arrivals = TelegramOfflineDemo.arrivals
         guard index >= 0 && index < arrivals.count else {
             self.fail("deliver: no arrival \(index) (\(arrivals.count) in the profile)")
@@ -3827,11 +3864,19 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let start = self.now
         let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
         let _ = (offlineDemoAddArrival(account: self.context.account, peerId: peerId, arrival: arrival, botId: botId, customEmojiIds: TelegramOfflineDemo.customEmojiFileIds, timestamp: timestamp)
         |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] ids in
-            pass?.owned.formUnion(ids)
-            guard let self else {
-                return
+            guard let self, let pass, pass === self.messagePass, !self.didFinishPass else { return }
+            pass.owned.formUnion(ids)
+            if let cue {
+                guard ids.count == 1 else {
+                    self.fail("Expected one incoming message for \(cue)")
+                    return
+                }
+                pass.inFlight.remove(cue)
+                self.messageEvent("received", cue: cue, ids: Array(ids))
+                self.timeline?.didComplete(cue, at: self.now)
             }
             self.log("command deliver \(index): ids \(ids.map { $0.id }), stored \(self.round3((self.now - start) * 1000.0)) ms after the command")
         })
@@ -4087,6 +4132,40 @@ final class OfflineDemoScriptRunner: NSObject {
     /// play it. The simulator's renderer dropped a frame every ~10 frames during the strawberry effect (take 04:40).
     func installEffectPrerender() {
         ChatMessageItemView.offlineDemoEffectLayer = { [weak self] path, pixelSize in
+            // A tracked effect belongs to a single live message. Register its
+            // actual first frame, even when warm-up is using the stock renderer.
+            if let self, let cue = self.messagePass.awaitingEffect, !self.didFinishPass {
+                let entry = OfflineDemoScriptRunner.demoEffectFrames[path]
+                self.messagePass.awaitingEffect = nil
+                self.messagePass.playing.insert(cue)
+                self.log("playback " + self.jsonLine(["id": cue, "at": self.round3(self.now),
+                    "frames": entry?.frames.count ?? 0, "fps": entry?.fps ?? 0.0]))
+                if let entry, !entry.frames.isEmpty {
+                    // Handing CA 180 images at once stalls the display link
+                    // at precisely the moment the bubble enters. Reuse the
+                    // warmed frames on the same display clock as scrolling.
+                    let layer = CALayer()
+                    layer.contentsGravity = .resizeAspect
+                    layer.contents = entry.frames[0]
+                    let start = self.now
+                    let duration = Double(entry.frames.count) / entry.fps
+                    var previous = 0
+                    self.animations.append((end: start + duration, update: { [weak layer] now in
+                        guard let layer else { return }
+                        let frame = min(entry.frames.count - 1, max(0, Int(((now - start) * entry.fps).rounded())))
+                        guard frame != previous else { return }
+                        previous = frame
+                        CATransaction.begin()
+                        CATransaction.setDisableActions(true)
+                        layer.contents = entry.frames[frame]
+                        CATransaction.commit()
+                    }))
+                    return (layer, duration)
+                } else if !self.isWarmUp {
+                    self.fail("Effect was not warmed for \(cue)")
+                    return nil
+                }
+            }
             if let entry = OfflineDemoScriptRunner.demoEffectFrames[path], !entry.frames.isEmpty {
                 let count = entry.frames.count
                 let layer = CALayer()
@@ -4609,6 +4688,9 @@ final class OfflineDemoScriptRunner: NSObject {
         var owned = Set<EngineMessage.Id>()
         var sent = Set<EngineMessage.Id>()
         var inFlight = Set<String>()
+        var awaitingEffect: String?
+        var playing = Set<String>()
+        var dissolved = Set<String>()
     }
 
     private var messagePass = MessagePass()
@@ -5479,7 +5561,7 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command restartDownload message \(n) at \(at) video \(seeked ? "\(videoAt ?? at)" : "not laid out") at \(self.round3(self.now))")
     }
 
-    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false, dust: Bool = false) {
+    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false, dust: Bool = false, loadedBatch: Bool = false) {
         guard let chat = self.targets.currentChat, let peerId = chat.chatLocation.peerId else {
             self.fail("deleteSent: no chat on screen")
             return
@@ -5489,14 +5571,24 @@ final class OfflineDemoScriptRunner: NSObject {
             let pass = self.messagePass
             let ids = (includeIncoming ? pass.owned : pass.sent).filter { $0.peerId == peerId }
             var stableIds = Set<UInt32>()
-            history.forEachVisibleMessageItemNode { node in
-                guard let item = node.item, node.view.window != nil, !node.isHidden else { return }
+            func collect(_ node: ChatMessageItemView) {
+                guard let item = node.item, !node.isHidden, loadedBatch || node.view.window != nil else { return }
                 for (message, _) in item.content where ids.contains(message.id) {
                     stableIds.insert(message.stableId)
                 }
             }
+            if loadedBatch {
+                // A video can push the first bubble just beyond the viewport.
+                // Match the native dust renderer's loaded nodes, still requiring
+                // snapshots for every single ID owned by this pass.
+                history.forEachItemNode { node in
+                    if let message = node as? ChatMessageItemView { collect(message) }
+                }
+            } else {
+                history.forEachVisibleMessageItemNode(collect)
+            }
             guard !ids.isEmpty, stableIds.count == ids.count, history.demoDustEvent == nil else {
-                self.fail("deleteSent: expected one visible native deletion batch")
+                self.fail("deleteSent: matched \(stableIds.count) of \(ids.count) messages for native dust")
                 return
             }
             // Register every bubble before the single Postbox transaction. The
@@ -5507,6 +5599,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     self.fail("deleteSent: incomplete native dust batch")
                     return
                 }
+                if snapshots == nil { pass.dissolved.insert(cue) }
                 self.log("dust " + self.jsonLine([
                     "cue": cue, "event": snapshots == nil ? "finished" : "started",
                     "at": self.round3(self.now),

@@ -6,6 +6,22 @@ Render 32 demos in 20 languages for iOS and Android (1,280 MP4s at 60 fps).
 
 Clone into a path without spaces. Run from the repository root.
 
+## One directed iOS demo
+
+On an [iOS capture Mac](pipeline/localize14/ios/README.md), run the English
+message effects scene from its checked-in choreography.
+
+```sh
+./render.sh --ios effects --check
+./render.sh --ios effects
+```
+
+The second command builds the simulator app, runs the warm-up and records
+the feature. It saves the selected complete take and its JSON report in
+`outputs/Directed-iOS/`. See [how to direct another feature](pipeline/localize14/ios/README.md#authoring-one-feature).
+
+## Full two-platform batch
+
 ```sh
 ./render.sh
 ```

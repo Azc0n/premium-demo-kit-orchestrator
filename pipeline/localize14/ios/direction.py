@@ -80,7 +80,7 @@ def compose(key, script, data):
         if script.get('language') != 'en':
             raise ValueError('Second animated emoji example requires localized copy')
         compose, pick, send, confirm = (deepcopy(beats[i]) for i in (5, 12, 13, 14))
-        compose.update(text='We can get one at the mall ', stagger=.029)
+        compose.update(text='We can get one at the mall ')
         pick['target'] = 'emoji.tile:FredThePug:8'
         beats[15:15] = [compose, pick, send, confirm]
     beats = script['beats']
@@ -88,6 +88,20 @@ def compose(key, script, data):
         raise ValueError(f'{key}: changed action count')
     profile = load_profile('expressive')
     for cue, beat in zip(spec['cues'], beats):
+        if cue.pop('systemKeyboard', False):
+            if cue.get('match') != 'keyboardInCrop' or beat.get('name') != 'keyboardInCrop':
+                raise ValueError(f'{key}: expected a cropped keyboard for {cue["id"]}')
+            cue['match'] = beat['name'] = 'openKeyboard'
+            # Keep the send menu in the video. The actual iOS input height
+            # takes precedence over this minimum inset in the chat layout.
+            script['usefulHeight'] = spec['checks']['keyboard']['menuBottom']
+        if cue.pop('deleteBatch', False):
+            # Keep the localized catalog intact. In a directed story the
+            # acknowledgement and dust must cover exactly this pass's IDs.
+            if cue.get('match') != 'clearChat' or beat.get('name') != 'clearChat':
+                raise ValueError(f'{key}: expected a chat cleanup for {cue["id"]}')
+            cue['match'] = beat['name'] = 'deleteSent'
+            cue.setdefault('params', {}).update(includeIncoming=True, dust=True)
         if cue.pop('ring', False):
             if beat['action'] != 'tap':
                 raise ValueError(f'{key}: expected a tap for {cue["id"]}')
@@ -97,10 +111,6 @@ def compose(key, script, data):
         if role:
             window = cue.pop('window', .32)
             cue['stage'] = dict(role=role, peak=profile['curves'][role]['quint'], window=window)
-        if cue.get('match') == 'type' and role == 'text':
-            params = beat.setdefault('params', {})
-            if 'glyph' in params:
-                params['glyph'] *= profile['durationScale']
         if cue.get('match') in ('cardPop','dragTab','switchChat','scrollReactionPanel','slideReset'):
             params = beat.setdefault('params', {})
             for prop in ('duration', 'up', 'down', 'fade'):
@@ -108,8 +118,12 @@ def compose(key, script, data):
                     params[prop] *= profile['durationScale']
     if not any('settled' in c for c in spec['cues']) or not any('stage' in c for c in spec['cues']):
         raise ValueError(f'{key}: missing an interface gate or native movement')
+    if 'keyboard' in spec.get('checks', {}):
+        commands = [beat.get('name') for beat in beats]
+        if commands.count('openKeyboard') != 1 or {'keyboardInCrop', 'keyboardSlide'}.intersection(commands):
+            raise ValueError(f'{key}: the keyboard must remain live')
     script['tail'] = max(.55, script.get('tail', 0))
-    return dict(data, motionProfile='expressive', frames=spec['frames'], cues=spec['cues'])
+    return {**data, 'motionProfile': 'expressive', **spec}
 
 
 def verify_direction(plan, report, stages, navigation):

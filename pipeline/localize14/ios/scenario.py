@@ -1,9 +1,11 @@
 """Compile a localized catalog take into continuous client cues and capture checks."""
+import hashlib
+import json
 import math
 from pathlib import Path
 
 from native import P, read
-from motion import apply_motion, load_profile
+from motion import apply_typing, apply_motion, load_profile
 
 FPS = 60
 FINGERS = {'tap', 'press', 'hold', 'longPress', 'drag', 'swipe'}
@@ -119,10 +121,24 @@ def validate_dependencies(beats, deadline):
         if loop_from is not None and (beat.get('name') != 'restartDownload'
                                      or known.get(loop_from, {}).get('name') != 'startDownload'):
             raise ValueError(f'Unknown download to loop for {name}')
+        if cue.get('tracksEffect') and not (cue.get('sends') or beat.get('name') == 'deliver'):
+            raise ValueError(f'No message for effect {name}')
+        target = cue.get('settled', '')
+        if target.startswith('@effect:'):
+            tracked = known.get(target[8:], {}).get('cue', {})
+            parent = known.get(cue.get('when'), {})
+            if not tracked.get('tracksEffect') or target[8:] not in (cue.get('when'), parent.get('cue', {}).get('when')):
+                raise ValueError(f'No matching effect source for {name}')
+        if target.startswith('@dust:'):
+            parent = known.get(target[6:], {})
+            if (cue.get('when') != target[6:] or parent.get('name') != 'deleteSent'
+                    or not parent.get('params', {}).get('dust')):
+                raise ValueError(f'No matching dissolution for {name}')
         if origin == 'when':
             source = known[cue['when']]
             if (not source['cue'].get('sends') and 'replyFromHistory' not in source['cue']
                     and 'glassIn' not in source['cue'].get('native', [])
+                    and not (source.get('name') == 'deliver' and source['cue'].get('tracksEffect'))
                     and source.get('name') not in ('confirmSentMessages', 'deleteSent')):
                 raise ValueError(f'No native completion event for {cue["when"]}')
         if cue.get('sends'):
@@ -219,6 +235,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     if style and motion is None:
         defaults = path.with_suffix('.motion.json')
         motion = read(defaults) if defaults.is_file() else {}
+        if 'motion' in data:
+            motion.update(data['motion'])
     if 'dustSpeed' in data:
         speed = data['dustSpeed']
         if type(speed) not in (int, float) or not math.isfinite(speed) or speed <= 0:
@@ -253,7 +271,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     by_id = {cue['id']: beat for cue, beat in active}
     for cue, beat in active:
         action = beat.get('name', beat['action'])
-        if 'settled' in cue and cue['settled'] not in ('@idle', '@chat'):
+        if ('settled' in cue and cue['settled'] not in ('@idle', '@chat')
+                and not cue['settled'].startswith(('@effect:', '@dust:'))):
             cue['settled'] = by_id[cue['settled']]['target']
         if 'params' in cue:
             params = cue.pop('params')
@@ -266,6 +285,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             beat.setdefault('params', {}).update(params)
         beat.pop('t', None)
         beat['cue'] = cue
+        if directed:
+            apply_typing(beat, style)
     apply_motion(by_id, motion if motion is not None else {}, style)
     if style:
         scale = script['nativeDurationScale'] = style['durationScale']
@@ -290,6 +311,12 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     manifest = []
     for beat in beats:
         row = {k: beat[k] for k in fields if k in beat}
+        if directed and beat['action'] == 'type' and beat.get('text') and beat.get('rollIn'):
+            row['typingTarget'] = beat['target']
+        if beat.get('params', {}).get('nativeScroll'):
+            if beat['action'] != 'scroll' or 'move' not in beat.get('motion', {}):
+                raise ValueError('Native scrolling requires a directed scroll gesture')
+            row['nativeScroll'] = True
         if beat.get('name') == 'dragTab':
             row['dragRing'] = beat.get('params', {}).get('ring', True)
             if directed:
@@ -303,10 +330,15 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
         plan['motionProfile'] = dict(name=name, **style)
     if directed:
         plan['directed'] = True
+        # A check and a recording should compile the same localized actions,
+        # targets, curves and holds. Exclude runtime measurements and paths
+        # to take folders, which are different on each machine.
+        encoded = json.dumps([script, checks], sort_keys=True, separators=(',', ':'), allow_nan=False)
+        plan['script_sha256'] = hashlib.sha256(encoded.encode()).hexdigest()
     return plan
 
 
-def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(), settled=()):
+def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(), settled=(), playback=(), typing=()):
     """Match events by cue, including overlapping actions and multiple sends."""
     actions = {b['cue']['id']: b for b in pass_beats(plan['beats'], warmup)}
     actual = {b['cue']: b['actual'] for b in beats}
@@ -318,11 +350,22 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
     if plan.get('legacy'):
         return actions
 
+    targets = {key: action['typingTarget'] for key, action in actions.items() if 'typingTarget' in action}
+    if targets:
+        style = plan['motionProfile']['typing']
+        if len(typing) != len(targets) or {e['cue']: e['target'] for e in typing} != targets:
+            raise ValueError('Missing or duplicated client typing animation')
+        for event in typing:
+            if (event['strips'] < 1 or event['blur'] is not style['params']['blur']
+                    or not math.isclose(event['glyph'], style['params']['glyph'])
+                    or not math.isclose(event['stagger'], style['stagger'])):
+                raise ValueError(f'Client typing differs from the shared profile for {event["cue"]}')
+
     expected = {}
     for key, action in actions.items():
         if action['cue'].get('sends'):
             expected[key] = 'enqueued'
-        if 'replyFromHistory' in action['cue']:
+        if 'replyFromHistory' in action['cue'] or (action.get('name') == 'deliver' and action['cue'].get('tracksEffect')):
             expected[key] = 'received'
         if action.get('name') == 'confirmSentMessages':
             expected[key] = 'confirmed'
@@ -393,6 +436,25 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
                 or any(sorted(e['ids']) != sorted(completed[key]['ids']) for e in events)
                 or not actual[key] <= events[0]['at'] < events[1]['at'] <= plan['frames'] / FPS):
             raise ValueError('Native deletion must animate the whole batch together and finish inside the clip')
+    effects = {k for k, action in actions.items() if action['cue'].get('tracksEffect')}
+    starts = {event['id']: event['at'] for event in playback}
+    if len(playback) != len(effects) or starts.keys() != effects:
+        raise ValueError('Missing or duplicate native effect start')
+    for event in playback:
+        if not actual[event['id']] <= event['at'] < plan['frames'] / FPS:
+            raise ValueError('Effect started outside its visible cue')
+        if not warmup and (event['frames'] <= 0 or event['fps'] <= 0):
+            raise ValueError('Uncached effect on the recording pass')
+    finished = {e['cue']: e['at'] for e in dust if e['event'] == 'finished'}
+    for key, action in actions.items():
+        cue = action['cue']
+        gate = cue.get('settled', '')
+        if gate.startswith(('@effect:', '@dust:')):
+            source = starts[gate[8:]] if gate.startswith('@effect:') else finished[gate[6:]]
+            checks = [e['at'] for e in settled if e['id'] == key]
+            if (len(checks) != 1 or checks[0] < max(source, completed[cue['when']]['at'])
+                    or actual[key] + .003 < checks[0] + cue.get('delay', 0)):
+                raise ValueError(f'{key} did not wait for {gate}')
     required = {key for key, action in actions.items() if action['cue'].get('checkBottom')}
     if len(bottom) != len(required) or {row['cue'] for row in bottom} != required:
         raise ValueError('Missing or unexpected chat position checks')

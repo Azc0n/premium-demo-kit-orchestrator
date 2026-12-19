@@ -19,6 +19,29 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_keyboard_corner_requires_both_sync_colors_on_adjacent_ticks(self):
+        def find(live, first=True, gap=1):
+            times = [25, 26, 26 + gap, 27 + gap, 28 + gap]
+            frames = []
+            for idx, t in enumerate(times):
+                image = np.full((874, 402, 3), 130, 'u1')
+                if idx == 1 and first:
+                    image[-16:-4, 8:22] = [255, 0, 255]
+                if idx == 2:
+                    image[-16:-4, 8:22] = [0, 255, 255]
+                frame = av.VideoFrame.from_ndarray(image, format='rgb24').reformat(
+                    format='yuv420p', dst_colorspace='ITU709')
+                frame.time_base = Fraction(1, 60)
+                frame.pts = t
+                frames.append(frame)
+            report = dict(region='top', frames=3, system_keyboard=live)
+            result = list(select_frames(frames, times, Fraction(1, 60), 402, report))
+            return [f.pts for f in result], report['clock']['marker_sample']
+        self.assertEqual(find(True), ([26, 27, 28], 'keyboard_corner'))
+        for options in [dict(live=False), dict(live=True, first=False), dict(live=True, gap=2)]:
+            with self.assertRaisesRegex(c.CaptureMiss, 'No sync stripe'):
+                find(**options)
+
     @unittest.skipUnless(shutil.which('ffmpeg'), 'Needs the ffmpeg export dependency')
     def test_encoded_loop_and_clean_export_keep_the_original_last_frame(self):
         # A small real recording with an off-crop sync stripe and a deliberate

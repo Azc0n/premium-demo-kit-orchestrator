@@ -115,7 +115,7 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     return selected
 
 
-def sync_phase(frame, region, screen_width):
+def sync_phase(frame, region, screen_width, sample=(16, 64)):
     """The off-crop strip is magenta at t=0 and cyan one tick later."""
     if frame.time < .33:
         return None
@@ -124,7 +124,7 @@ def sync_phase(frame, region, screen_width):
     scale = frame.width / screen_width / 2
     y = 0 if region == 'bottom' else frame.height // 2 - round(20 * scale)
     u, v = [np.frombuffer(p, dtype=np.uint8).reshape((-1, p.line_size))[
-        y + round(6 * scale):y + round(14 * scale), round(16 * scale):round(64 * scale)].mean()
+        y + round(6 * scale):y + round(14 * scale), round(sample[0] * scale):round(sample[1] * scale)].mean()
         for p in frame.planes[1:]]
     if u > 172 and v > 179:
         return 0
@@ -142,6 +142,16 @@ def select_frames(decoded, pts, time_base, width, report):
         recent.append((index, frame))
         phase = sync_phase(frame, report['region'], width)
         if phase is not None:
+            break
+        # A floating iOS keyboard covers most of the lower marker. Its
+        # rounded corner leaves the first 10 pt visible. Require BOTH
+        # original colors on consecutive display ticks for this smaller ROI.
+        if (report.get('system_keyboard') and report['region'] == 'top' and len(recent) > 1
+                and sync_phase(frame, 'top', width, (10, 20)) == 1
+                and sync_phase(recent[-2][1], 'top', width, (10, 20)) == 0
+                and 0 < frame.time - recent[-2][1].time < 1.5 / FPS):
+            phase = 1
+            clock['marker_sample'] = 'keyboard_corner'
             break
     else:
         raise CaptureMiss('No sync stripe')

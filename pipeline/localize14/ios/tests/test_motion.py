@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
-from motion import apply_motion, compiled_motion, load_profile, verify_motion
+from motion import apply_motion, apply_typing, compiled_motion, load_profile, verify_motion
 
 
 class MotionTests(unittest.TestCase):
@@ -15,11 +15,36 @@ class MotionTests(unittest.TestCase):
         self.profile = scene['profile']
         self.motion = c.read(c.P / 'timelines' / 'more_upload.motion.json')
 
+    def test_scroll_requires_one_matching_render_server_animation(self):
+        track = {'browse': {'move': {'duration': 1.0}}}
+        beats = [dict(cue='browse', actual=6.4, motionDuration=1.0)]
+        actions = {'browse': dict(action='scroll', nativeScroll=True)}
+        event = dict(id='browse', part='scroll', duration=1.0, at=6.4)
+        verify_motion(track, beats, [event], actions)
+        for events in [[], [event, event], [dict(event, duration=.85)], [dict(event, at=6.5)]]:
+            with self.assertRaisesRegex(ValueError, 'native scroll'):
+                verify_motion(track, beats, events, actions)
+
     def test_legacy_defaults(self):
         take = c.read(c.P / 'catalog.json')['no_ads']
         c.apply_timeline(take['script'], take['profile'])
         self.assertTrue(all('motion' not in beat for beat in take['script']['beats']))
         verify_motion({}, [{'cue': 'attach'}], [])
+
+    def test_new_fields_inherit_typing_even_with_legacy_overrides(self):
+        profile = load_profile('expressive')
+        beat = dict(action='type', cue=dict(id='next', after='select', stage=dict(role='text')),
+                    target='future.field', text='مرحبا 👋', rollIn=False, stagger=.9,
+                    params=dict(glyph=.72, blur=True, filterOnce=True, append=True))
+        apply_typing(beat, profile)
+        self.assertEqual(beat['target'], 'future.field')
+        self.assertEqual(beat['params'], dict(profile['typing']['params'], filterOnce=True, append=True))
+        self.assertEqual(beat['stagger'], profile['typing']['stagger'])
+        self.assertTrue(beat['rollIn'])
+        self.assertNotIn('stage', beat['cue'])
+        before = copy.deepcopy(beat)
+        apply_typing(beat, profile)
+        self.assertEqual(beat, before)
 
     def test_motion_by_cue_after_localization(self):
         self.script['beats'][6]['target'] = 'sheet.button:Файл'

@@ -19,6 +19,8 @@ final class OfflineDemoTimeline {
         let native: [String]?
         let preloadTab: String?
         let sends: Bool?
+        /// Match the next native message effect to this send or arrival.
+        let tracksEffect: Bool?
         let replyFromHistory: Int?
         let checkBottom: Bool?
         let overlap: String?

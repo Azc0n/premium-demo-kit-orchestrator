@@ -229,6 +229,113 @@ class ScenarioTests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_chat_drafts_use_file_upload_typing_in_both_passes(self):
+        catalog = read(P/'catalog.json')
+        settings = []
+        for key in ['more_upload', 'effects']:
+            take = catalog[key]
+            plan = apply_timeline(take['script'], take['profile'], directed=True)
+            script = {b['cue']['id']: b for b in take['script']['beats']}
+            draft = script['draft']
+            self.assertFalse(draft['rollIn'])
+            self.assertEqual(draft['stagger'], 0)
+            restore = script['restore']
+            self.assertNotIn('stage', restore['cue'])
+            settings.append((restore['target'], restore['rollIn'], restore['stagger'], restore['params']))
+            self.assertEqual([b['cue']['id'] for b in plan['beats'] if 'typingTarget' in b], ['restore'])
+        self.assertEqual(*settings)
+        self.assertEqual(settings[0], ('composer.input', True, .00353, dict(
+            glyph=.133, blur=False, growLines=False, hintFade=True, hintFadeLag=-1.5, caret=False)))
+        plan['beats'] = [dict(action='type', cue=dict(id='restore', at=0), typingTarget='composer.input')]
+        row = dict(cue='restore', action='type', actual=0)
+        receipt = dict(cue='restore', target='composer.input', strips=25, stagger=.00353, glyph=.133, blur=False)
+        for warmup in [False, True]:
+            verify_pass(plan, [row], [], warmup=warmup, typing=[receipt])
+            for wrong in [dict(glyph=.22), dict(stagger=.0045), dict(strips=0), dict(blur=True)]:
+                with self.assertRaisesRegex(ValueError, 'typing differs'):
+                    verify_pass(plan, [row], [], warmup=warmup, typing=[dict(receipt, **wrong)])
+            for missing in [[], [receipt, receipt], [dict(receipt, target='todo.title')]]:
+                with self.assertRaisesRegex(ValueError, 'client typing animation'):
+                    verify_pass(plan, [row], [], warmup=warmup, typing=missing)
+
+    def test_all_directed_input_fields_use_the_same_rendering(self):
+        catalog = read(P/'catalog.json')
+        targets = set()
+        for key, take in catalog.items():
+            if '/' in key or not any(b['action'] == 'type' for b in take['script']['beats']):
+                continue
+            with self.subTest(scene=key):
+                plan = apply_timeline(take['script'], take['profile'], directed=True)
+                style = plan['motionProfile']['typing']
+                for beat, item in zip(take['script']['beats'], plan['beats']):
+                    if beat['action'] != 'type' or not beat.get('text') or beat['cue'].get('at', 0) < 0:
+                        self.assertNotIn('typingTarget', item)
+                        continue
+                    targets.add(item['typingTarget'])
+                    self.assertEqual(beat['target'], item['typingTarget'])
+                    self.assertTrue(beat['rollIn'])
+                    self.assertNotIn('stage', beat['cue'])
+                    self.assertEqual(beat['stagger'], style['stagger'])
+                    for k, v in style['params'].items():
+                        self.assertEqual(beat['params'][k], v)
+                    if beat['params'].get('filterOnce'):
+                        self.assertTrue(beat['params']['append'])
+        self.assertTrue({'composer.input', 'chatbots.field', 'todo.title', 'todo.item[0]'} <= targets)
+
+    def test_arrival_needs_playback_and_draft_needs_finished_dust(self):
+        beats = [
+            dict(action='command', name='deliver', cue=dict(id='reply', at=0, tracksEffect=True)),
+            dict(action='command', name='deleteSent', params={'dust': True}, nativeDust=True,
+                 cue=dict(id='clear', when='reply', settled='@effect:reply', delay=.4)),
+            dict(action='type', cue=dict(id='draft', when='clear', settled='@dust:clear', delay=.05))]
+        plan = dict(frames=180, beats=beats)
+        validate_dependencies(beats, 3)
+        rows = [dict(cue=b['cue']['id'], action=b['action'], actual=i) for i, b in enumerate(beats)]
+        receipts = [dict(cue='reply', at=.04, event='received', ids=['p:1']),
+                    dict(cue='clear', at=1.05, event='removed', ids=['p:1'])]
+        start = dict(id='reply', at=.2, frames=180, fps=60)
+        dust = [dict(cue='clear', at=t, event=name, ids=['p:1'])
+                for t, name in [(1.1,'started'), (1.7,'finished')]]
+        ready = [dict(id='clear', at=.3), dict(id='draft', at=1.8)]
+        def verify(playback, gates=ready, warmup=False):
+            verify_pass(plan, rows, receipts, dust=dust, playback=playback, settled=gates, warmup=warmup)
+        verify([start])
+        verify([dict(start, frames=0)], warmup=True)
+        for playback in [[], [start, start], [dict(start, frames=0)], [dict(start, at=.5)]]:
+            with self.assertRaises(ValueError):
+                verify(playback)
+        with self.assertRaisesRegex(ValueError, 'did not wait'):
+            verify([start], [ready[0], dict(id='draft', at=1.6)])
+        beats[1]['cue']['settled'] = '@effect:missing'
+        with self.assertRaisesRegex(ValueError, 'matching effect'):
+            validate_dependencies(beats, 3)
+
+    def test_effects_direction_preserves_native_picker_and_multiline_layout(self):
+        take = read(P/'catalog.json')['effects']
+        plan = apply_timeline(take['script'], take['profile'], directed=True)
+        beats = {b['cue']['id']: b for b in take['script']['beats']}
+        self.assertAlmostEqual(beats['browse']['motion']['move']['duration'], .8 * 1.25)
+        self.assertEqual(beats['keyboard']['name'], 'openKeyboard')
+        self.assertTrue(next(b for b in plan['beats'] if b['cue']['id'] == 'browse')['nativeScroll'])
+        self.assertFalse(any(b.get('name') in ('keyboardInCrop', 'keyboardSlide') for b in beats.values()))
+        self.assertIn('bezier', beats['browse']['motion']['move'])
+        other = read(P/'catalog.json')['effects']
+        other['script']['beats'][1]['text'] += '!'
+        changed = apply_timeline(other['script'], other['profile'], directed=True)
+        self.assertNotEqual(plan['script_sha256'], changed['script_sha256'])
+        self.assertEqual(plan['checks']['loop'], ['draftStart', 'draftRestored'])
+        self.assertEqual(beats['restore']['text'], beats['draft']['text'])
+        self.assertFalse(beats['restore']['params']['growLines'])
+        self.assertEqual(beats['restore']['cue']['settled'], '@dust:cleanup')
+        self.assertTrue(beats['cleanup']['params']['includeIncoming'])
+        for key in ('options', 'expand', 'send', 'restore'):
+            self.assertNotIn('stage', beats[key]['cue'])
+        for key in ('champagne', 'sticker', 'send'):
+            self.assertEqual(beats[key]['cue']['settled'], beats[key]['target'])
+        for key in ('rainbow', 'video', 'cleanup'):
+            self.assertTrue(beats[key]['cue']['checkBottom'])
+            self.assertTrue(beats[key]['cue']['settled'].startswith('@effect:'))
+
     def setUp(self):
         self.plan = {'beats': [
             dict(action='tap', cue=dict(id='one', at=0, sends=True)),

@@ -21,6 +21,82 @@ Keep the simulator running through finishing. If the pipeline reports missed pre
 
 ## Continuous iOS captures
 
+### Authoring one feature
+
+From the root, run `./render.sh --ios effects --check` to validate the assets
+and simulate the English warm-up and recording in the Swift scheduler.
+Run `./render.sh --ios effects` for the same checks followed by a simulator
+build, verified installation on dedicated device 1, warm-up, capture and
+720 × 1080 export at 60 fps. The recorder can repeat a take up to three
+times. The simulator stays open. Use the same runtime, device type and
+toolchain for comparisons. The plain `./render.sh` command still runs
+the original two-platform batch.
+
+To reproduce the shot on another Mac, use the same checkout including
+the client changes. No files from a previous artist's workspace or review
+MP4s are needed. Compare the printed `script_sha256` with
+`direction.script_sha256` in `outputs/Directed-iOS/effects.json`. This
+fingerprint covers the compiled localized script and its checks. It does
+not cover the simulator, client binary or capture clock. Compare
+`beats`, `playback`, `bottom`, `dust`, `loop_visual`, `stalls` and
+`judder` as well. A live capture can differ by frames. Review the MP4
+when `selection.needs_review` is true. Keep each complete take in
+`.local/locale14/ios/directed/takes/en/effects/` for diagnosis.
+
+Use [the effects recipe](direction/effects.json) as a worked example.
+
+1. Keep input data, localized text, assets and native actions in
+   [the catalog](catalog.json). For a new feature, add a unique base key
+   with its profile, script and links. Reuse supported targets and actions.
+   A new control may need an additional locator or callback in the client.
+2. Add `direction/<key>.json` with one matching cue per catalog action.
+   Keep the same IDs across locales. Use `settled` with the tap's cue ID
+   to wait for its live target. Use `when` for confirmed events and
+   `delay` for an intentional reading hold. Use `earliest` to prevent
+   a fast device from compressing a beat and `latest` to reject a late cut.
+3. Keep coordinated glass, clipping and text animations on the client's
+   native transition. Assign a `role` only when short layer animations
+   should be retimed. An optional `motion` object overrides the gesture
+   track for a named cue. Its base duration is multiplied by the shared
+   profile once. For example, the effects scroll uses 0.8 × 1.25 s.
+   To replace a legacy keyboard image, use `systemKeyboard` on its cue.
+   Check its layout with `checks.keyboard` and keep the simulator software
+   keyboard enabled. The native keyboard occupies less of the top crop.
+   On a scroll view, `params.nativeScroll=true` presents the whole motion
+   track through Core Animation while UIKit keeps the real cells loaded.
+   Both passes must report its start and duration. Check fast scrolls for
+   late-loading rows before reusing this setting in another scene.
+4. For a message effect, enable warm-up and run `prerenderEffects`.
+   Add `tracksEffect` to the sending gesture or incoming `deliver`.
+   Wait for `confirmSentMessages` on an outgoing send, or for the
+   incoming delivery itself. Combine that dependency with
+   `"settled":"@effect:<message cue>"` to anchor the next hold to playback.
+   The recording must find the frames in cache.
+5. To return to a conversation, use `deleteBatch` on `clearChat`.
+   Only messages with receipts from this pass can be deleted. Include
+   `params.loadedBatch` if a bubble is already just outside the viewport.
+   Require all its native snapshots. Use `"when":"cleanup"` and
+   `"settled":"@dust:cleanup"` to restore the draft after dissolution.
+   Every visible `type` action in a directed scene inherits `typing` from
+   [the motion profile](motion_profiles.json), including search, quick
+   replies and checklists. Set the text and target. The compiler resolves
+   the 4 GB glyph duration, stagger, blur, hint and layout once, after
+   localization. It preserves app behavior such as `append` and `filterOnce`.
+   To show an existing draft on frame zero, use a negative `at` with
+   `rollIn=false`. Clearing a field also skips the animation.
+   New field adapters must use `OfflineDemoRollInTextView` and report
+   the rendered strips through `logTyping`. Each active pass verifies the
+   target and timing and rejects a missing, empty or duplicate animation.
+6. Set a frame budget, define start and end geometry labels and check
+   the last visible message with `checkBottom`. Run the two commands
+   above with your key. Inspect the chosen take against the reference
+   before applying the same recipe to other languages.
+
+For quick iterations with a prepared checkout and the current build,
+use the single-scene command below. Rebuild and install after client changes.
+The single-scene entry point is English iOS only. Shipping a new feature
+in the full matrix also requires its translations and delivery metadata.
+
 ### Directed English set
 
 Use the client built from this checkout. The English set has 32 feature names. Each name records a full story, including the screen changes in `last_seen`, `message_privacy` and `message_privacy_legacy`. Pass the base feature name to the recorder.

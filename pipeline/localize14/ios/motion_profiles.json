@@ -1,6 +1,10 @@
 {
   "expressive": {
     "durationScale": 1.25,
+    "typing": {
+      "stagger": 0.00353,
+      "params": {"glyph": 0.133, "blur": false, "growLines": false, "hintFade": true, "hintFadeLag": -1.5, "caret": false}
+    },
     "curves": {
       "large": {"quint": 0.34},
       "text": {"quint": 0.26},

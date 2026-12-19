@@ -23,6 +23,8 @@ def compile_fixture(language, scene, folder, motion_profile=None, directed=False
         script = read(dst / 'script.json')
         plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile, directed=directed)
         motion = compiled_motion(script['beats'])
+        if directed:
+            print(language + '/' + scene, 'script_sha256', plan['script_sha256'], file=sys.stderr)
         return dict(scene=language + '/' + scene, lead=script['lead'], deadline=script['duration'] + script['tail'],
                     nativeDurationScale=script.get('nativeDurationScale', 1),
                     warmup=plan['warmup'], beats=plan['beats'], motion=motion)
@@ -31,6 +33,7 @@ def compile_fixture(language, scene, folder, motion_profile=None, directed=False
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lang', default='en', help='Language code or all')
+    parser.add_argument('--scene', help='Limit the dry run to a single feature')
     parser.add_argument('--motion-profile', help='Apply a shared profile to the entire test catalog')
     parser.add_argument('--directed', action='store_true')
     args = parser.parse_args()
@@ -45,7 +48,10 @@ if __name__ == '__main__':
         fixtures = []
         for lang in languages:
             scenes = read(P / 'catalog.json')
-            for scene in sorted({s.split('/')[0] for s in scenes} if args.directed else scenes):
+            names = {s.split('/')[0] for s in scenes} if args.directed else set(scenes)
+            if args.scene and args.scene not in names:
+                parser.error(f'Unknown scene {args.scene}')
+            for scene in ([args.scene] if args.scene else sorted(names)):
                 try:
                     fixtures.append(compile_fixture(lang, scene, folder, args.motion_profile, args.directed))
                 except Exception as exc:
