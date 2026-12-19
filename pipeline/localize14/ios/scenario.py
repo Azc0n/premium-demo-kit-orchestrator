@@ -320,6 +320,15 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     manifest = []
     for beat in beats:
         row = {k: beat[k] for k in fields if k in beat}
+        params = beat.get('params', {})
+        if 'storyTurn' in params:
+            if beat['action'] != 'open' or params['storyTurn'] not in ('next', 'previous'):
+                raise ValueError('Stories transitions require a direction and a destination')
+            row['storyTurn'] = params['storyTurn']
+        if params.get('paymentStars'):
+            if beat['action'] != 'tap' or beat.get('target') != 'composer.send':
+                raise ValueError('Payment stars need a live send button')
+            row['paymentStars'] = True
         if directed and beat['action'] == 'type' and beat.get('text') and beat.get('rollIn'):
             row['typingTarget'] = beat['target']
             if beat['stagger'] != style['typing']['stagger']:

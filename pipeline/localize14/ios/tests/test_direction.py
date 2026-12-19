@@ -5,12 +5,49 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from direction import CROSS_SCREEN, compose, prepare_story, verify_direction
+from direction import CROSS_SCREEN, compose, prepare_story, verify_client_effects, verify_direction
 from native import P, read, write
 from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_paid_messages_warmup_and_live_effects(self):
+        catalog = read(P/'catalog.json')
+
+        def prepare(lang, key, root):
+            folder = root/key
+            folder.mkdir(parents=True)
+            for name in ('script', 'profile'):
+                write(folder/(name + '.json'), catalog[key][name])
+            return folder, {}, {}
+
+        with tempfile.TemporaryDirectory() as root:
+            path, _, _ = prepare_story(prepare, 'en', 'message_privacy', Path(root))
+            script = read(path/'script.json')
+            plan = apply_timeline(script, read(path/'profile.json'), directed=True)
+
+        self.assertTrue(plan['warmup'])
+        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('warmup', True)],
+                         ['logGeometry0', 'premium', 'preview', 'settings', 'charge', 'price', 'end'])
+        self.assertEqual([b['text'] for b in script['beats'] if b['action'] == 'type'],
+                         [b['text'] for b in catalog['message_privacy/C']['script']['beats'] if b['action'] == 'type'])
+        self.assertEqual([b['params']['message'] for b in script['beats'] if b.get('name') == 'deliver'], [0, 1, 2])
+        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('paymentStars')], ['send', 'sendAgain'])
+        turns = [dict(id=cue, direction=direction, at=at, duration=.5)
+                 for cue, direction, at in [('preview', 'next', 1), ('settings', 'previous', 3),
+                                             ('visitor', 'next', 6.5), ('return', 'previous', 16.2)]]
+        flights = [dict(id=cue, at=at, end=at+2.15, count=5, burstFrames=90)
+                   for cue, at in [('pay', 11.3), ('sendAgain', 13.9)]]
+        report = dict(frames=plan['frames'], beats=[dict(cue=t['id'], actual=t['at']-.1) for t in turns],
+                      messages=[dict(cue=f['id'], at=f['at'], event='enqueued') for f in flights])
+        verify_client_effects(plan, report, turns, flights)
+        with self.assertRaisesRegex(ValueError, 'Stories'):
+            verify_client_effects(plan, report, turns[:-1], flights)
+        for invalid in [flights[1:], [dict(flights[0], at=9.8), flights[1]],
+                        [flights[0], dict(flights[1], end=16.5)]]:
+            with self.assertRaisesRegex(ValueError, 'payment stars|Payment stars'):
+                verify_client_effects(plan, report, turns, invalid)
+
     def test_last_seen_waits_for_scroll_and_presses_live_profile_controls(self):
         catalog = read(P/'catalog.json')
 

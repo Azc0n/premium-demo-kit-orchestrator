@@ -35,6 +35,7 @@ import EmojiTextAttachmentView
 import MultiAnimationRenderer
 import ComponentFlow
 import GlassBackgroundComponent
+import StoryContainerScreen
 import ChatMessageItem
 import ChatMessageItemView
 import ChatSendMessageActionUI
@@ -993,7 +994,8 @@ final class OfflineDemoScriptRunner: NSObject {
     /// The clock's origin: the clip's first frame (`go` + `lead`), in `CACurrentMediaTime()`.
     private var passStart: CFTimeInterval = 0.0
     private var stage = OfflineDemoStage()
-    private var restoreScreen: (() -> Void)?
+    private var restoreScreen: ((Bool) -> Void)?
+    private var storyTurn: OfflineDemoStoryTurn?
     private var effectMotion: OfflineDemoMotion?
     private var stickerMotion: [String: OfflineDemoMotion.Sticker]?
     private var tapBeat: OfflineDemoScript.Beat?
@@ -1182,6 +1184,15 @@ final class OfflineDemoScriptRunner: NSObject {
 
     private func start() {
         self.openLog()
+        if self.script.beats.contains(where: { $0.params?["paymentStars"]?.boolValue == true }) {
+            guard let path = Bundle.main.path(forResource: "star_reaction_effect", ofType: "tgs"),
+                  let image = UIImage(bundleImageName: "Premium/Stars/StarLarge")?.cgImage else {
+                self.fail("paymentStars: missing Stars resources")
+                return
+            }
+            self.paymentStar = image
+            self.warmEffect(path: path, pixelSize: CGSize(width: 336, height: 336))
+        }
         // todo: the attachment sheet inside the clip's window, the deletion dust on service pills too
         if self.script.sheetInCrop == true, let usefulHeight = self.script.usefulHeight {
             TelegramOfflineDemo.attachmentSheetHeight = CGFloat(usefulHeight)
@@ -1980,7 +1991,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
                 let controller = incomingMessagePrivacyScreen(context: self.context, value: .everybody, exceptions: .enableContacts(enableFor: exceptionPeers, disableFor: [:], enableForPremium: false, enableForBots: false), update: { _ in })
                 if screen == "freshMessagePrivacy", let root = navigationController.viewControllers.first {
-                    navigationController.setViewControllers([root, controller], animated: true)
+                    navigationController.setViewControllers([root, controller], animated: animated)
                 } else {
                     navigationController.pushViewController(controller, animated: false)
                 }
@@ -2188,6 +2199,7 @@ final class OfflineDemoScriptRunner: NSObject {
     // MARK: - Passes
 
     private func timelineTargetSettled(_ name: String) -> Bool {
+        if self.storyTurn != nil { return false }
         if name.hasPrefix("@effect:") {
             return self.messagePass.playing.contains(String(name.dropFirst("@effect:".count)))
         }
@@ -2503,6 +2515,11 @@ final class OfflineDemoScriptRunner: NSObject {
         if self.timeline != nil {
             TelegramOfflineDemo.captureEnqueue = nil
             self.stage.finish { self.log("stage " + self.jsonLine($0)) }
+            if let turn = self.storyTurn {
+                turn.remove()
+                self.storyTurn = nil
+                self.log("error: story transition unfinished")
+            }
             self.restoreScreen = nil
             TelegramOfflineDemo.captureGeneratedMessages = nil
             if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty || self.messagePass.caption != nil) {
@@ -2804,6 +2821,17 @@ final class OfflineDemoScriptRunner: NSObject {
             self.demoTypingCaret?.removeFromSuperview()
         }
         if kind == "tap", case let .target(name) = point, name == "composer.send" {
+            if beat.params?["paymentStars"]?.boolValue == true {
+                // Save both live targets before the payment dialog or input
+                // collapse can hide the price button. The first tap only arms it.
+                guard let chat = self.targets.currentChat, let peer = chat.chatLocation.peerId,
+                      let avatar = try? self.targets.resolve("nav.avatar"), let window = avatar.window,
+                      self.messagePass.payment == nil else {
+                    self.fail("paymentStars: missing or overlapping payment")
+                    return
+                }
+                self.messagePass.payment = (peer, chat.view.convert(resolved.center, from: resolved.window), chat.view.convert(avatar.center, from: window))
+            }
             self.clearComposerRollInOverlays()
             if self.script.feature == "animated_emoji", let panel = self.targets.currentChat?.chatDisplayNode.textInputPanelNode {
                 let count = InlineStickerItemLayer.carryDemoEmojiFrames(from: panel.view.layer)
@@ -4761,25 +4789,46 @@ final class OfflineDemoScriptRunner: NSObject {
             // Restore the underlying screen before it slides back into view.
             self.applyProfileScroll(profile, scroll)
         }
+        let turn = beat.params?["storyTurn"]?.stringValue
+        let animated = turn == nil && (beat.params?["animated"]?.boolValue ?? true)
+        if let turn {
+            guard self.storyTurn == nil, let outgoing = self.targets.topController,
+                  let navigation = self.navigationController, let id = beat.cue?.id,
+                  let height = self.script.usefulHeight, turn == "next" || turn == "previous",
+                  let transition = OfflineDemoStoryTurn(controller: outgoing, navigation: navigation, height: CGFloat(height)) else {
+                self.fail("beat \(index): no live pair for a Stories transition")
+                return
+            }
+            self.storyTurn = transition
+            let duration = 0.4 * self.script.nativeDurationScale
+            transition.prepare(controller: outgoing, backwards: turn == "previous", duration: duration, started: { [weak self] in
+                guard let self else { return }
+                self.log("storyTurn " + self.jsonLine(["id": id, "direction": turn, "at": self.round3(self.now), "duration": duration]))
+            }, completed: { [weak self, weak transition] finished in
+                guard let self, let transition, self.storyTurn === transition else { return }
+                self.storyTurn = nil
+                if !finished { self.fail("beat \(index): story transition interrupted") }
+            })
+        }
         if screen == "resumeSettings" {
             guard let restore = self.restoreScreen else {
                 self.fail("no saved settings controller")
                 return
             }
             self.restoreScreen = nil
-            restore()
+            restore(animated)
             self.log("navigation " + self.jsonLine(["id": beat.cue?.id ?? "", "screen": screen, "at": self.round3(self.now)]))
             return
         }
         if beat.params?["remember"]?.boolValue == true, let navigation = self.navigationController {
             let stack = navigation.viewControllers
-            self.restoreScreen = { [weak navigation] in
-                navigation?.setViewControllers(stack, animated: true)
+            self.restoreScreen = { [weak navigation] animated in
+                navigation?.setViewControllers(stack, animated: animated)
             }
         }
         let stage = self.stage
         stage.navigatingScreen(true)
-        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: beat.params?["animated"]?.boolValue ?? true, settle: 0.0) { [weak self, weak stage] ok in
+        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: animated, settle: 0.0) { [weak self, weak stage] ok in
             guard let stage, self?.stage === stage else { return }
             stage.navigatingScreen(false)
             if let self, ok, beat.cue?.stage != nil {
@@ -4818,6 +4867,7 @@ final class OfflineDemoScriptRunner: NSObject {
     // Each run owns its own native enqueue receipts. Neither pending messages
     // left by a different action nor callbacks from the warm-up can satisfy a cue.
     private final class MessagePass {
+        var payment: (peer: EnginePeer.Id, from: CGPoint, to: CGPoint)?
         var caption: (peer: EnginePeer.Id, text: NSAttributedString)?
         var armed: (cue: String, peer: EnginePeer.Id)?
         var pending: [String: [EngineMessage.Id]] = [:]
@@ -4830,6 +4880,7 @@ final class OfflineDemoScriptRunner: NSObject {
     }
 
     private var messagePass = MessagePass()
+    private var paymentStar: CGImage?
 
     func takeAttachmentCaption(for peer: EnginePeer.Id?) -> NSAttributedString? {
         guard let peer, let caption = self.messagePass.caption, caption.peer == peer,
@@ -4865,8 +4916,109 @@ final class OfflineDemoScriptRunner: NSObject {
                 pass.inFlight.remove(action.cue)
                 self.messageEvent("enqueued", cue: action.cue, ids: ids)
                 timeline.didComplete(action.cue, at: self.now)
+                if let payment = pass.payment, payment.peer == peer {
+                    pass.payment = nil
+                    self.playPaymentStars(cue: action.cue, from: payment.from, to: payment.to)
+                }
             }
         }
+    }
+
+    // Marat's five arcs expressed relative to the price pill and the recipient.
+    // The Stars icon and the reaction burst are Telegram's bundled resources.
+    private func playPaymentStars(cue: String, from source: CGPoint, to target: CGPoint) {
+        guard let chat = self.targets.currentChat, let image = self.paymentStar,
+              let path = Bundle.main.path(forResource: "star_reaction_effect", ofType: "tgs"),
+              let burst = Self.demoEffectFrames[path], !burst.frames.isEmpty else {
+            self.fail("paymentStars: native effect was not warmed")
+            return
+        }
+        let arcs: [(delay: CGFloat, span: CGFloat, ax: CGFloat, ay: CGFloat, bx: CGFloat, by: CGFloat, size: CGFloat, spin: CGFloat)] = [
+            (-9, 64, 11, -242, -78, 120, 57, 24), (-1, 71, -55, -176, -110, 117, 68, -18),
+            (3, 70, 21, -201, 6, 92, 53, 17), (-4, 77, -165, -88, -238, 95, 68, -22),
+            (8, 65, -84, -72, -149, 172, 55, 30)
+        ]
+        let host = CALayer()
+        host.frame = chat.view.bounds
+        chat.view.layer.addSublayer(host)
+        let stars = arcs.map { arc -> CALayer in
+            let star = CALayer()
+            star.contents = image
+            star.bounds = CGRect(x: 0, y: 0, width: arc.size, height: arc.size)
+            star.opacity = 0
+            star.shadowColor = UIColor.black.cgColor
+            star.shadowOffset = CGSize(width: 0, height: 1.5)
+            star.shadowRadius = 2
+            star.shadowOpacity = 0.13
+            host.addSublayer(star)
+            return star
+        }
+        let hit = CALayer()
+        hit.bounds = CGRect(x: 0, y: 0, width: 112, height: 112)
+        hit.position = target
+        host.addSublayer(hit)
+        let start = self.now
+        let end = start + 2.15
+        let direction: CGFloat = target.x < host.bounds.midX ? -1 : 1
+        func smooth(_ value: CGFloat) -> CGFloat {
+            let x = min(1, max(0, value))
+            return x * x * (3 - 2 * x)
+        }
+        self.log("paymentStars " + self.jsonLine(["id": cue, "at": self.round3(start), "end": self.round3(end),
+            "from": [source.x, source.y], "to": [target.x, target.y], "count": stars.count, "burstFrames": burst.frames.count]))
+        // Commit all five paths together. Delivery callbacks can occupy a UI
+        // tick without stopping the render server mid-flight.
+        for (star, arc) in zip(stars, arcs) {
+            var positions: [NSValue] = []
+            var transforms: [NSValue] = []
+            var opacity: [NSNumber] = []
+            for step in 0 ... Int(arc.span) {
+                let t = CGFloat(step) / arc.span
+                let u = 0.48 * t + 0.52 * smooth(t)
+                let a = 1 - u
+                func coordinate(_ start: CGFloat, _ first: CGFloat, _ last: CGFloat, _ end: CGFloat) -> CGFloat {
+                    let left = a * a * (a * start + 3 * u * first)
+                    let right = u * u * (3 * a * last + u * end)
+                    return left + right
+                }
+                let position = CGPoint(x: coordinate(source.x, source.x + direction * arc.ax, target.x + direction * arc.bx, target.x),
+                                       y: coordinate(source.y, source.y + arc.ay, target.y + arc.by, target.y))
+                positions.append(NSValue(cgPoint: position))
+                let appear = smooth(t / 0.15)
+                let fade = smooth((1 - t) / 0.17)
+                let lift = 1 + 0.12 * sin(smooth((t - 0.12) / 0.31) * .pi)
+                let scale = (0.15 + 0.85 * appear) * (0.31 + 0.69 * fade) * lift
+                let angle = -direction * arc.spin * .pi / 180 * sin(.pi * (t * 1.6 - 0.2))
+                let transform = CGAffineTransform(rotationAngle: angle).scaledBy(x: scale, y: scale)
+                transforms.append(NSValue(caTransform3D: CATransform3DMakeAffineTransform(transform)))
+                opacity.append(NSNumber(value: Double(appear * fade)))
+            }
+            func track(_ key: String, _ values: [Any]) -> CAKeyframeAnimation {
+                let animation = CAKeyframeAnimation(keyPath: key)
+                animation.values = values
+                animation.duration = Double(arc.span) / 60
+                return animation
+            }
+            let flight = CAAnimationGroup()
+            flight.animations = [track("position", positions), track("transform", transforms), track("opacity", opacity)]
+            flight.duration = Double(arc.span) / 60
+            flight.beginTime = star.convertTime(CACurrentMediaTime(), from: nil) + Double(17 + arc.delay) / 60
+            star.add(flight, forKey: "paidMessage")
+        }
+        self.animations.append((end: end, update: { now in
+            if now >= end {
+                host.removeFromSuperlayer()
+                return
+            }
+            let frame = CGFloat((now - start) * 60) - 17
+            if frame >= 50 {
+                CATransaction.begin()
+                CATransaction.setDisableActions(true)
+                let index = min(burst.frames.count - 1, Int((frame - 50) * CGFloat(burst.frames.count) / 62))
+                hit.contents = burst.frames[index]
+                CATransaction.commit()
+            }
+        }))
     }
 
     private func messageEvent(_ event: String, cue: String, ids: [EngineMessage.Id]) {
@@ -6814,6 +6966,124 @@ final class OfflineDemoLottieStepper: NSObject {
             link.invalidate()
             self.link = nil
         }
+    }
+}
+
+// The navigation controller installs the real destination synchronously after
+// releasing the outgoing view. Keep the latter alive for just the turn. No
+// snapshots of glass, sticker frames or the status bar are needed.
+private final class OfflineDemoStoryTurn {
+    private let front = UIView()
+    private let back = UIView()
+    private let belowCrop = CALayer()
+    private let tint = CAGradientLayer()
+    private let incoming: UIView
+    private let rect: CGRect
+
+    init?(controller: ViewController, navigation: NavigationController, height: CGFloat) {
+        guard controller.isNodeLoaded, let incoming = navigation.view, incoming.window != nil,
+              controller.view.window === incoming.window, let container = incoming.superview,
+              height > 0, height <= incoming.bounds.height else { return nil }
+        self.incoming = incoming
+        self.rect = CGRect(origin: .zero, size: CGSize(width: incoming.bounds.width, height: height))
+        self.back.frame = incoming.frame
+        self.back.backgroundColor = .black
+        // The far edges rotate *behind* the original screen plane. A sibling
+        // at z = 0 would occlude both faces except for the central hinge.
+        self.back.layer.zPosition = -4 * self.rect.width
+        self.back.isUserInteractionEnabled = false
+        container.insertSubview(self.back, belowSubview: incoming)
+        self.front.frame = incoming.convert(self.rect, to: container)
+        self.front.backgroundColor = .black
+        self.front.clipsToBounds = true
+        self.front.isUserInteractionEnabled = false
+        self.front.isHidden = true
+        container.insertSubview(self.front, aboveSubview: incoming)
+    }
+
+    func prepare(controller: ViewController, backwards: Bool, duration: Double, started: @escaping () -> Void, completed: @escaping (Bool) -> Void) {
+        NavigationContainer.demoLeavingController = { [weak self] previous in
+            guard let self, previous === controller else { return }
+            NavigationContainer.demoLeavingController = nil
+            self.front.addSubview(previous.view)
+            self.front.isHidden = false
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                started()
+                self.animate(backwards: backwards, duration: duration, completed: completed)
+            }
+        }
+    }
+
+    private func animate(backwards: Bool, duration: Double, completed: @escaping (Bool) -> Void) {
+        let geometry = StoryCubeTransform(width: self.rect.width)
+        let sign: CGFloat = backwards ? -1 : 1
+        let steps = max(2, Int(ceil(duration * 60)))
+        let progress = (0 ... steps).map { ComponentTransition.Animation.Curve.spring.solve(at: CGFloat($0) / CGFloat(steps)) }
+        // Move the pivot of the full-height navigation layer to the centre of
+        // the delivered viewport. Its layout and hit testing remain unchanged.
+        func face(_ layer: CALayer, _ shade: CAGradientLayer, entering: Bool) {
+            let fractions = progress.map { sign * ((entering ? 1 : 0) - $0) }
+            let dy = layer.bounds.midY - self.rect.midY
+            let matrices = fractions.map { fraction -> NSValue in
+                let rotation = CATransform3DConcat(geometry.faceTransform, geometry.transform(fraction))
+                let centred = CATransform3DConcat(rotation, CATransform3DMakeTranslation(0, -dy, 0))
+                return NSValue(caTransform3D: CATransform3DTranslate(centred, 0, dy, 0))
+            }
+            shade.frame = self.rect
+            shade.colors = StoryCubeTransform.tintColors
+            let right = entering != backwards
+            shade.startPoint = CGPoint(x: right ? 1 : 0, y: 0)
+            shade.endPoint = CGPoint(x: right ? 0 : 1, y: 0)
+            shade.opacity = 0
+            layer.addSublayer(shade)
+            let shadows = CAKeyframeAnimation(keyPath: "opacity")
+            shadows.values = fractions.map { NSNumber(value: Double(min(1, abs($0) * 1.3))) }
+            shadows.duration = duration
+            shade.add(shadows, forKey: "storyShade")
+            let movement = CAKeyframeAnimation(keyPath: "transform")
+            movement.values = matrices
+            movement.duration = duration
+            movement.fillMode = .forwards
+            movement.isRemovedOnCompletion = false
+            layer.add(movement, forKey: "storyTurn")
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { [weak self] in
+            guard let self else { return }
+            self.remove()
+            completed(true)
+        }
+        // Apply the same depth offset to both pages without changing their
+        // internal perspective or the navigation controller's model state.
+        for layer in [self.incoming.layer, self.front.layer] {
+            let depth = CAKeyframeAnimation(keyPath: "zPosition")
+            depth.values = [self.rect.width * 2, self.rect.width * 2]
+            depth.duration = duration
+            depth.fillMode = .forwards
+            depth.isRemovedOnCompletion = false
+            layer.add(depth, forKey: "storyDepth")
+        }
+        // The native chat extends under the 603 pt movie. Keep the hidden
+        // portion from rotating into view along the far edge.
+        self.belowCrop.frame = CGRect(x: 0, y: self.rect.maxY, width: self.rect.width, height: self.incoming.bounds.height - self.rect.height)
+        self.belowCrop.backgroundColor = UIColor.black.cgColor
+        self.incoming.layer.addSublayer(self.belowCrop)
+        face(self.front.layer, CAGradientLayer(), entering: false)
+        face(self.incoming.layer, self.tint, entering: true)
+        CATransaction.commit()
+    }
+
+    func remove() {
+        NavigationContainer.demoLeavingController = nil
+        self.incoming.layer.removeAnimation(forKey: "storyTurn")
+        self.incoming.layer.removeAnimation(forKey: "storyDepth")
+        self.tint.removeFromSuperlayer()
+        self.belowCrop.removeFromSuperlayer()
+        self.front.subviews.forEach { $0.removeFromSuperview() }
+        self.front.removeFromSuperview()
+        self.back.removeFromSuperview()
     }
 }
 

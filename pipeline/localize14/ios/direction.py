@@ -57,11 +57,16 @@ def prepare_story(prepare, lang, name, root):
             if key in visitor:
                 owner[key] = visitor[key]
         owner['contacts'] = visitor['contacts'] + owner['contacts']
-        left['warmup'] = False  # keep the visitor's inbox empty until the send
+        left['warmup'] = False
         if name == 'message_privacy':
+            # Rehearse the locked chat and price slider without spending Stars
+            # or remembering the payment decision before the recorded pass.
+            left['warmup'] = True
+            paid = [rhs[1], open_screen('chat', peer)] + rhs[3:14] + [open_screen('freshMessagePrivacy')]
+            for beat in paid + [lhs[4]]:
+                beat['warmup'] = False
             left['beats'] = (lhs[:2] + [open_screen('chat', peer, remember=True),
-                              open_screen('resumeSettings')] + lhs[2:4] + [rhs[1], open_screen('chat', peer)]
-                              + rhs[3:14] + [open_screen('freshMessagePrivacy')] + lhs[4:])
+                              open_screen('resumeSettings')] + lhs[2:4] + paid + lhs[4:])
         else:
             left['beats'] = lhs[:7] + [open_screen('chat', peer), open_screen('settings', scroll=0)] + lhs[7:]
     write(dst/'script.json', left)
@@ -171,6 +176,40 @@ def compose(key, script, data):
             script['usefulHeight'] = keyboard['top']
     script['tail'] = max(.55, script.get('tail', 0))
     return {**data, 'motionProfile': 'expressive', **spec}
+
+
+def verify_client_effects(plan, report, turns, flights):
+    """Validate opt-in client effects against the captured events, including the final turn."""
+    live = [b for b in plan['beats'] if not b.get('warmupOnly')]
+    expected = [(b['cue']['id'], b['storyTurn']) for b in live if 'storyTurn' in b]
+    if [(t['id'], t['direction']) for t in turns] != expected:
+        raise ValueError('Missing or out-of-order Stories transitions')
+    times = {b['cue']: b['actual'] for b in report['beats']}
+    end = report['frames'] / 60
+    for turn in turns:
+        if not (times[turn['id']] <= turn['at'] and 0 < turn['duration'] <= end - turn['at'] + .002):
+            raise ValueError('Incomplete Stories transition')
+    # A payment alert can separate the button press from the actual send.
+    # The effect must start on enqueue, never on opening the dialog.
+    pending = False
+    sends = []
+    for beat in live:
+        if beat.get('paymentStars'):
+            if pending:
+                raise ValueError('Overlapping payment gestures')
+            pending = True
+        if pending and beat['cue'].get('sends'):
+            sends.append(beat['cue']['id'])
+            pending = False
+    if pending or [flight['id'] for flight in flights] != sends:
+        raise ValueError('Missing or duplicate native payment stars')
+    enqueue = {m['cue']: m['at'] for m in report['messages'] if m['event'] == 'enqueued'}
+    for flight in flights:
+        boundary = next((t['at'] for t in turns if t['at'] >= flight['at']), end)
+        if (flight['count'] < 1 or flight['burstFrames'] < 1
+                or not enqueue[flight['id']] <= flight['at'] < flight['end'] <= boundary):
+            raise ValueError('Payment stars missing or outside the active chat')
+    return dict(story_turns=turns, payment_stars=flights)
 
 
 def verify_direction(plan, report, stages, navigation):

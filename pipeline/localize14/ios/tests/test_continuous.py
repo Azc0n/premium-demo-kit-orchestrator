@@ -10,6 +10,17 @@ import continuous as c
 
 
 class TimelineTests(unittest.TestCase):
+    def test_story_turn_detects_occlusion_but_allows_dark_corners(self):
+        import numpy as np
+        turn = dict(id='preview')
+        image = np.full((180, 120, 3), 140, dtype=np.uint8)
+        image[:42] = image[-42:] = 0
+        c.check_story_turn(image, turn, 70)
+        self.assertEqual(turn['max_black_fraction'], 0)
+        image[:, :85] = 0
+        with self.assertRaisesRegex(ValueError, 'Obscured Stories transition preview'):
+            c.check_story_turn(image, turn, 71)
+
     def test_localizations_keep_only_whole_movies_in_delivery_folder(self):
         def capture(base, dest, lang, scene, device, **options):
             self.assertEqual((scene, device, options), ('effects', 2, dict(directed=True, retakes=2)))

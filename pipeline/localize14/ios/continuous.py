@@ -269,8 +269,9 @@ def events(root):
     if 'inlineEmoji' in plan['checks']:
         report['emoji_landings'] = check_emoji_landings(log, plan)
     if plan.get('directed'):
-        from direction import verify_direction
+        from direction import verify_client_effects, verify_direction
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
+        report['direction'].update(verify_client_effects(plan, report, rows('storyTurn '), rows('paymentStars ')))
         if 'script_sha256' in plan:
             report['direction']['script_sha256'] = plan['script_sha256']
     return report
@@ -437,6 +438,16 @@ def track_composer_return(rgb, check, frame, template):
     return template
 
 
+def check_story_turn(rgb, turn, frame):
+    """The background may show in the corners, never across the centre of both pages."""
+    h, w = rgb.shape[:2]
+    middle = rgb[h//3:2*h//3:max(1, h//90), ::max(1, w//120)]
+    black = float((middle.max(axis=2) < 12).mean())
+    turn['max_black_fraction'] = round(max(black, turn.get('max_black_fraction', 0)), 4)
+    if black > .50:
+        raise ValueError(f"Obscured Stories transition {turn['id']} at frame {frame}")
+
+
 def frames(root, report, *, rings=True, temp=None, under_rings=None):
     path = str(root / 'take.raw.mp4')
     width = read(root / 'taps.json')['screen_width_pt']
@@ -462,7 +473,11 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         if draw:
             images = draw(images, report, temp)
         key_frames = icon_template = None
+        turns = {frame: turn for turn in report.get('direction', {}).get('story_turns', [])
+                 for frame in range(round(turn['at'] * FPS), round((turn['at'] + turn['duration']) * FPS) + 1)}
         for n, rgb in enumerate(images):
+            if n in turns:
+                check_story_turn(rgb, turns[n], n)
             if 'light_keyboard_region' in report:
                 check_light_keyboard(rgb, report, n)
             if 'keyboard_motion' in report:
