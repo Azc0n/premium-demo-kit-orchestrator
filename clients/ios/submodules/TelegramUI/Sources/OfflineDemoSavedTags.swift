@@ -310,6 +310,7 @@ extension OfflineDemoScriptRunner {
         let singleTagEffect = params["singleTagEffect"]?.boolValue ?? true
         let forwardAuthorOnMedia = params["forwardAuthorOnMedia"]?.boolValue ?? true
         ReactionContextNode.demoSuppressesApplicationEffect = singleTagEffect
+        ReactionContextNode.demoRevealTagsInPlace = params["revealInPlace"]?.boolValue ?? false
         ChatMessageBubbleItemNode.demoSavedForwardAuthorOnMedia = forwardAuthorOnMedia
         self.log("command savedTagsDemo: singleTagEffect \(singleTagEffect), forwardAuthorOnMedia \(forwardAuthorOnMedia)")
     }

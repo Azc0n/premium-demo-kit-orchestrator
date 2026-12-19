@@ -271,6 +271,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
     /// over the message for ~50 frames); set by the script runner (`savedTagsDemo`), read only under
     /// `TelegramOfflineDemo.isEnabled`.
     public static var demoSuppressesApplicationEffect = false
+    public static var demoRevealTagsInPlace = false
     
     private struct ItemLayout {
         var itemSize: CGFloat
@@ -479,8 +480,8 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
     private var horizontalExpandDistance: CGFloat = 0.0
     
     private var animateInInfo: (centerX: CGFloat, width: CGFloat)?
-    private var isReadReceiptDemo: Bool {
-        return TelegramOfflineDemo.isEnabled && !TelegramOfflineDemo.outboxReadDates.isEmpty
+    private var revealInPlaceForDemo: Bool {
+        return TelegramOfflineDemo.isEnabled && (Self.demoRevealTagsInPlace || !TelegramOfflineDemo.outboxReadDates.isEmpty)
     }
     
     private var availableReactions: AvailableReactions?
@@ -1688,7 +1689,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
         if let animateInFromAnchorRect = animateInFromAnchorRect, !self.reduceMotion {
             let sourceBackgroundFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateInFromAnchorRect, contentSize: CGSize(width: visualBackgroundFrame.height, height: contentHeight), centerAligned: false).0
             self.animateInInfo = (sourceBackgroundFrame.minX - visualBackgroundFrame.minX, visualBackgroundFrame.width)
-            if self.isReadReceiptDemo {
+            if self.revealInPlaceForDemo {
                 // The glass, round drops and clip are already laid out together.
                 // Keep those frames through the common fade. Starting the drops
                 // from 1 pt exposes square corners while UIKit retimes the glass.
@@ -2548,7 +2549,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
     }
     
     public func animateIn(from sourceAnchorRect: CGRect) {
-        let revealInPlace = self.isReadReceiptDemo
+        let revealInPlace = self.revealInPlaceForDemo
         self.layer.animateAlpha(from: 0.0, to: 1.0, duration: revealInPlace ? 0.30 : 0.15)
         
         if let (size, insets, anchorRect, isCoveredByInput, centerAligned) = self.validLayout {

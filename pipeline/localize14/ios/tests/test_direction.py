@@ -11,6 +11,29 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_saved_tags_keeps_the_catalog_toggle_and_one_native_scroll(self):
+        take = read(P/'catalog.json')['saved_tags']
+        script = take['script']
+        original = [b.get('target') for b in script['beats']]
+        plan = apply_timeline(script, take['profile'], directed=True)
+        self.assertEqual(original, [b.get('target') for b in script['beats']])
+        self.assertEqual(plan['frames'], 601)
+        self.assertEqual(plan['checks']['loop'], ['t0', 'end'])
+        self.assertTrue(plan['warmup'])
+        steps = {b['cue']['id']: b for b in script['beats']}
+        self.assertFalse(steps['apply']['warmup'])
+        self.assertTrue(steps['rehearse']['warmupOnly'])
+        self.assertEqual(steps['menu']['target'], 'chat.message[0]')
+        self.assertEqual(steps['apply']['target'], 'reactions.item:t05✅')
+        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('nativeScroll')], ['browse'])
+        self.assertAlmostEqual(steps['browse']['motion']['move']['duration'] * 60, 61, places=4)
+        self.assertEqual(steps['browse']['params']['toItem'], 'searchTags.item:t03🔑')
+        for state in ('On', 'Off'):
+            tap = steps['filter' + state]
+            self.assertEqual(tap['target'], 'searchTags.item:t05✅')
+            self.assertEqual(tap['cue']['after'], 'prepare' + state)
+            self.assertGreaterEqual(tap['cue']['delay'], .20)
+
     def test_private_sharing_hides_the_chat_until_the_reset_is_over(self):
         take = read(P/'catalog.json')['pm_noforwards']
         script = take['script']

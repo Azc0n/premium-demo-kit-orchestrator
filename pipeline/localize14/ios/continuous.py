@@ -55,6 +55,43 @@ def list_scroll_intervals(log):
     return [(float(start), float(duration)) for duration, start in events]
 
 
+def check_saved_tags(log, plan):
+    """Verify one strip movement and both real list swaps in each pass."""
+    spec = plan['checks']['savedTags']
+    if not plan['warmup']:
+        raise ValueError('Saved tags needs a rehearsal without tagging')
+    chip = spec['chip']
+    for warmup in (True, False):
+        prefix = 'warmup ' if warmup else ''
+        rows = log_rows(log, prefix + 'beat ')
+        cues = {b['cue']: b for b in rows}
+        picks = [b['target'] for b in rows if b.get('target', '').startswith('reactions.item:')]
+        if picks != ([] if warmup else ['reactions.item:' + chip]):
+            raise ValueError('Unexpected saved tag or a tag applied during warm-up')
+        strip, = [b for b in rows if b['action'] == 'scroll']
+        if (strip.get('toItem') != spec['scrollTo'] or abs(strip['to'] - strip['from']) <= .5
+                or strip['actual'] + strip['duration'] > cues['prepareOn']['actual'] + .002):
+            raise ValueError('Tag strip did not settle before the first filter')
+        prepared = re.findall('^' + prefix + r'command tagFilterCrossfade at [\d.]+: .*?, chip '
+                              + re.escape(chip) + r' at x (-?\d+),', log, re.M)
+        swaps = re.findall('^' + prefix + r'tagFilterCrossfade at ([\d.]+) .*?grows from .*? over (\d+) frames, '
+                           r'.*? about \(([\d.]+),', log, re.M)
+        if len(prepared) != 2 or len(swaps) != 2:
+            raise ValueError('Missing anchored saved tag filter transition')
+        results = []
+        for suffix, x, (start, frames, anchor) in zip(('On', 'Off'), prepared, swaps):
+            tap = cues['filter' + suffix]
+            boundary = cues['prepareOff' if suffix == 'On' else 'return']['actual']
+            if (tap['target'] != 'searchTags.item:' + chip or abs(tap['x'] - float(x)) > 1
+                    or abs(float(anchor) - tap['x']) > 1
+                    or tap['actual'] - cues['prepare' + suffix]['actual'] < .20
+                    or not tap['actual'] <= float(start) < float(start) + int(frames) / FPS < boundary):
+                raise ValueError('Saved tag filter transition out of sync with its chip')
+            results.append(dict(selected=suffix == 'On', tap=tap['actual'], start=float(start),
+                                anchor_x=float(anchor), frames=int(frames)))
+    return dict(chip=chip, scroll_pt=strip['to'] - strip['from'], filters=results)
+
+
 def check_article(log, plan):
     """Verify what appeared in the editor, including the measured scroll destination."""
     spec = plan['checks']['article']
@@ -350,6 +387,8 @@ def events(root):
     if 'stickerFlight' in plan['checks']:
         from sticker_flight import verify
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
+    if 'savedTags' in plan['checks']:
+        report['saved_tags'] = check_saved_tags(log, plan)
     if 'article' in plan['checks']:
         article = report['article'] = check_article(log, plan)
         if 'heading_frames' in article:

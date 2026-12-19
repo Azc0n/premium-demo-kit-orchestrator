@@ -284,6 +284,14 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Saved Messages tags
+
+Run `./render.sh --ios saved_tags --check` and then `./render.sh --ios saved_tags` on the same simulator. The [601-frame timeline](direction/saved_tags.json) opens Saved Messages and long-presses the anniversary reminder. Rehearsal dismisses the menu so the message starts untagged. During recording a single ✅ flies from the menu to the reminder. Search opens without focusing the field. The strip moves once to the key, then two taps on ✅ filter the list and clear the filter before returning to Chats.
+
+Adjust the horizontal motion in `motion.browse.move`. The client measures the destination chip and gives Core Animation the entire offset curve. The first filter waits for the strip to settle. Keep at least 0.2 seconds between each preparation and its tap. Telegram captures the outgoing list in the client and reveals the replacement around the tapped chip when the history transaction completes. The `saved_tags` report checks the chip positions and both transitions in rehearsal and recording.
+
+For the English version, run `python pipeline/localize14/ios/tests/check_saved_tags.py outputs/Directed-iOS/saved_tags.mp4 /path/to/english/reference.mp4`. It checks presentation times, measures travel of the green checkmark and locates the selected filter in the search bar and tag strip. Inspect the flight and both changes of list in the video as well.
+
 ### Rich Formatting
 
 Run `./render.sh --ios rich_formatting --check` and then `./render.sh --ios rich_formatting` on the same simulator. The [14-second timeline](direction/rich_formatting.json) starts and ends on the same post in Traveling Devs. The demo uses that post as the source of the localized sections, two photos and prefilled tables. It types the introduction in the composer, selects the title in the editor and applies Heading.

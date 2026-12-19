@@ -1,4 +1,5 @@
 import csv
+import json
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,29 @@ import continuous as c
 
 
 class TimelineTests(unittest.TestCase):
+    def test_tag_selection_requires_two_native_swaps_on_the_pressed_chip(self):
+        plan = dict(warmup=True, checks=dict(savedTags=dict(chip='t05✅', scrollTo='t03🔑')))
+        rows = [dict(cue='browse', action='scroll', toItem='t03🔑', to=98, actual=4.9, duration=1,
+                     **{'from': 0})]
+        for suffix, start in [('On', 6.15), ('Off', 7.65)]:
+            rows.extend([dict(cue='prepare' + suffix, action='command', actual=start),
+                         dict(cue='filter' + suffix, action='tap', actual=start+.25,
+                              target='searchTags.item:t05✅', x=183)])
+        rows.append(dict(cue='return', action='command', actual=9.45))
+        lines = ['beat ' + json.dumps(b, ensure_ascii=False) for b in rows]
+        for start in (6.15, 7.65):
+            lines += [f'command tagFilterCrossfade at {start}: picture 402x874 pt in 5 ms, chip t05✅ at x 183,',
+                      f'tagFilterCrossfade at {start+.4} (attempt 0): grows from 0.885 over 21 frames, '
+                      '2 f after the fade’s start about (183.1, 142.0)']
+        live = 'beat ' + json.dumps(dict(cue='apply', action='tap', target='reactions.item:t05✅'))
+        log = '\n'.join(['warmup ' + line for line in lines] + [live] + lines)
+        report = c.check_saved_tags(log, plan)
+        self.assertEqual([result['selected'] for result in report['filters']], [True, False])
+        for bad in (log.replace(live, ''), log.replace('183.1', '190.0'), log.replace('grows', 'no growth'),
+                    log.replace('t03🔑', 't05✅'), 'warmup ' + live + '\n' + log):
+            with self.assertRaises(ValueError):
+                c.check_saved_tags(bad, plan)
+
     def test_story_turn_detects_occlusion_but_allows_dark_corners(self):
         import numpy as np
         turn = dict(id='preview')

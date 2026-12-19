@@ -3068,6 +3068,20 @@ final class OfflineDemoScriptRunner: NSObject {
         logDrag(at: actual, endX: to.center.x, finger: true)
     }
 
+    /// One render-server trajectory for both a tag strip and a vertical list.
+    private func presentScroll(on layer: CALayer, horizontal: Bool, from: CGFloat, by delta: CGFloat,
+                               move: OfflineDemoMotion.Track, cue: String, at time: Double, link: CADisplayLink) {
+        let path = CAKeyframeAnimation(keyPath: horizontal ? "bounds.origin.x" : "bounds.origin.y")
+        path.values = move.values.map { NSNumber(value: Double(from) + Double(delta) * $0) }
+        path.duration = move.duration
+        path.calculationMode = .linear
+        path.beginTime = layer.convertTime(link.targetTimestamp, from: nil)
+        path.fillMode = .backwards
+        layer.add(path, forKey: "offlineDemoScroll")
+        self.log("motion " + self.jsonLine(["id": cue, "part": "scroll",
+            "at": self.round3(time), "duration": self.round3(move.duration)]))
+    }
+
     /// A programmatic scroll of a list by `by` points (+ down) over `duration`, eased: a list's own scroll view
     /// (a `ListView`'s scroller) animates its content offset. Best effort; a `drag` is the finger's way.
     private func scroll(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
@@ -3086,10 +3100,23 @@ final class OfflineDemoScriptRunner: NSObject {
             let duration = max(beat.motion?.move?.duration ?? beat.params?["duration"]?.doubleValue ?? beat.duration ?? 0.5, 1.0 / 60.0)
             let easing = OfflineDemoFinger.Easing(rawValue: beat.params?["easing"]?.stringValue ?? beat.easing ?? "easeOut") ?? .easeOut
             let startTime = self.now
-            self.animations.append((end: startTime + duration, update: { now in
-                let progress = min(1.0, max(0.0, (now - startTime) / duration))
-                scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress)), y: 0.0), animated: false)
-            }))
+            if beat.params?["nativeScroll"]?.boolValue == true {
+                guard let move = beat.motion?.move, let cue = beat.cue, let link = self.displayLink,
+                      abs(endX - startX) > 0.5 else {
+                    self.fail("beat \(index): no tag strip travel or motion clock")
+                    return
+                }
+                // All chips are already laid out. Set the destination once
+                // and animate the presentation layer from its original edge.
+                scrollView.setContentOffset(CGPoint(x: endX, y: scrollView.contentOffset.y), animated: false)
+                self.presentScroll(on: scrollView.layer, horizontal: true, from: startX, by: endX - startX,
+                                   move: move, cue: cue.id, at: startTime, link: link)
+            } else {
+                self.animations.append((end: startTime + duration, update: { now in
+                    let progress = min(1.0, max(0.0, (now - startTime) / duration))
+                    scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress)), y: 0.0), animated: false)
+                }))
+            }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: startTime, fields: ["toItem": item, "from": Double(startX), "to": Double(endX), "duration": duration])
             return
         }
@@ -3265,16 +3292,8 @@ final class OfflineDemoScriptRunner: NSObject {
             // Let Core Animation present a single trajectory. Still advance
             // the model below so the pager can load and recycle real cells.
             // An expensive layout tick must not freeze the visible offset.
-            let layer = scrollView.layer
-            let path = CAKeyframeAnimation(keyPath: "bounds.origin.y")
-            path.values = move.values.map { NSNumber(value: Double(start.y) + Double(finalBy) * $0) }
-            path.duration = duration
-            path.calculationMode = .linear
-            path.beginTime = layer.convertTime(link.targetTimestamp, from: nil)
-            path.fillMode = .backwards
-            layer.add(path, forKey: "offlineDemoScroll")
-            self.log("motion " + self.jsonLine(["id": cue.id, "part": "scroll",
-                "at": self.round3(startTime), "duration": self.round3(duration)]))
+            self.presentScroll(on: scrollView.layer, horizontal: false, from: start.y, by: finalBy,
+                               move: move, cue: cue.id, at: startTime, link: link)
         }
         let profileCurve = beat.params?["galleryCurve"]?.boolValue == true
         let marketCurve = beat.params?["revealCurve"]?.boolValue == true
