@@ -51,8 +51,9 @@ waits. Dry runs and `--reuse` do not reserve a device.
 Run `./render.sh --ios animated_emoji` for the English emoji demo. On
 the 402 pt simulator, turn off **Device → Keyboard → Simulate Hardware
 Keyboard** in Device Hub. The composer uses the iOS software keyboard
-and Telegram's emoji picker. A tap opens the real picker behind the
-system keys and UIKit dismisses them. Both keyboard changes run without
+and Telegram's emoji picker. At the tap the keys slide down while the
+picker and its tabs rise from the bottom. On return the picker moves
+down and UIKit brings the keys back up. Both keyboard changes run without
 layer retiming or screenshots. The ten-second take spans three cycles
 of the large emoji. The second draft starts with the switch to Fox Emoji.
 After both sends, the keyboard returns while the bubbles dissolve together.
@@ -66,7 +67,12 @@ set `checks.keyboard.dismiss` to the opening tap's cue ID and `keyRow`
 to a rectangle around a row of keys in the output (x, y, width, height).
 Before drawing rings, the exporter tracks those keys for half a second.
 The row must reach two distinct lower positions and travel at least one
-row height. The `keyboard_motion` report lists the measured positions and
+row height. Add `pickerRow` around the pack tabs in their resting position
+to check all four movements. Each departing panel must move down and
+each arriving panel must rise by at least 80 visible pixels in two or
+more steps. This exceeds the 61 px difference in docked heights on the
+402 pt device. Two consecutive matches showing a reversal of more than
+half a row also fail the check. The `keyboard_motion` report lists the measured positions and
 the system's keyboard notices. Check the key labels and picker visually.
 Set `top` to the docked keyboard's top in screen points and `return` to the
 tap that restores it. The composer keeps that minimum inset until UIKit

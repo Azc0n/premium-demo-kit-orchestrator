@@ -46,7 +46,36 @@ class CaptureExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'landing'):
             c.check_emoji_landings(log.rsplit('\n', 1)[0], plan)
 
-    def test_keyboard_must_move_before_the_picker_covers_it(self):
+    def test_keyboard_and_picker_must_both_travel_on_each_switch(self):
+        rng = np.random.default_rng(42)
+        keys, picker = [rng.integers(0, 250, size=(46,660,3), dtype=np.uint8) for _ in range(2)]
+
+        def replay(short=None):
+            def row(start, y):
+                return dict(frame=start, row=[30,y,660,46], samples=[])
+            check = dict(row(138,570), picker_in=row(138,502), picker_out=row(562,502), keys_in=row(562,570))
+            samples = None
+            for start, leaving, arriving, old_y, new_y, old, new in [
+                    (138, keys, picker, 570, 502, 'keys_out', 'picker_in'),
+                    (562, picker, keys, 502, 570, 'picker_out', 'keys_in')]:
+                for i in range(31):
+                    image = np.full((1080,720,3), 202, dtype=np.uint8)
+                    if i < 10:
+                        y = old_y + i * (6 if old == short else 28)
+                        image[y:y+46,30:690] = leaving
+                    else:
+                        y = new_y + max(20-i, 0) * (6 if new == short else 26)
+                        image[y:y+46,30:690] = arriving
+                    samples = c.track_keyboard(image, check, start+i, samples)
+            return check
+        ok = replay()
+        self.assertEqual(ok['picker_in']['samples'][0]['dy'], 260)
+        self.assertEqual(ok['picker_out']['samples'][-1]['dy'], 252)
+        for short in ('keys_out', 'picker_in', 'picker_out', 'keys_in'):
+            with self.subTest(short=short), self.assertRaises(c.CaptureMiss):
+                replay(short)
+
+    def test_keyboard_must_move_before_it_disappears(self):
         def replay(offsets):
             check = dict(frame=130, row=[36,570,648,56], cue='showEmoji', samples=[])
             row = np.random.default_rng(42).integers(0, 240, size=(56,648,3), dtype=np.uint8)
@@ -62,6 +91,9 @@ class CaptureExportTests(unittest.TestCase):
             replay([0]*20)
         with self.assertRaisesRegex(c.CaptureMiss, 'slide down'):
             replay([0,160])
+        with self.assertRaisesRegex(c.CaptureMiss, 'reversed direction'):
+            replay([0,24,110,24,0])
+        self.assertEqual(len(replay([0,24,110,104,100,140])), 6)
         self.assertEqual([s['dy'] for s in replay([0,0,8,24,52,84])], [0,0,8,24,52,84])
 
     def test_light_keyboard_handoff_rejects_wallpaper_only_frames(self):

@@ -195,6 +195,13 @@ def events(root):
             raise ValueError('Missing iOS keyboard transitions. Check the simulator software keyboard.')
         report['keyboard_motion'] = dict(cue=cue, frame=round(tap * FPS), row=keyboard['keyRow'],
                                          notifications=notices, samples=[])
+        if 'pickerRow' in keyboard:
+            report['keyboard_motion'].update(
+                picker_in=dict(frame=round(tap * FPS), row=keyboard['pickerRow'], samples=[]),
+                picker_out=dict(frame=round(back * FPS), row=keyboard['pickerRow'], samples=[]),
+                keys_in=dict(frame=round(back * FPS), row=keyboard['keyRow'], samples=[]))
+            if round(back * FPS) + FPS // 2 >= plan['frames']:
+                raise CaptureMiss('Keyboard return ends outside the capture')
         if 'composerIcon' in keyboard:
             report['composer_return'] = dict(frame=round(back * FPS), icon=keyboard['composerIcon'], samples=[])
     if 'inlineEmoji' in plan['checks']:
@@ -256,30 +263,61 @@ def check_light_keyboard(rgb, report, frame):
     report['min_keyboard_ink_pct'] = min(report.get('min_keyboard_ink_pct', 100.), round(100 * ink, 3))
 
 
-def track_keyboard(rgb, check, frame, template):
-    """Track a real row of keys before rings. A still keyboard covered by
-    another panel can pass the background/contrast test without moving."""
-    dt = frame - check['frame']
-    if dt < 0 or dt > FPS // 2:
-        return template
+def measure_panel(images, check, name, entering, min_travel=0):
+    """Track the panel's own key row from its docked end of the switch."""
     x, y, w, h = check['row']
-    if min(x, y) < 0 or min(w, h) <= 0 or x + w > 720 or y + h > 1080:
+    if min(x, y) < 0 or min(w, h) < 4 or x + w > 720 or y + h > 1080:
         raise ValueError('Invalid keyboard tracking rectangle')
-    small = cv.resize(rgb, (360, 540), interpolation=cv.INTER_AREA)
-    window = cv.cvtColor(small[y//2:, x//2:(x+w)//2], cv.COLOR_RGB2GRAY)
+    columns = slice(x//2, (x+w)//2)
+    template = images[-1 if entering else 0][y//2:(y+h)//2, columns]
+    if template.std() < 5:
+        raise CaptureMiss(f'{name} has no visible keys')
+    samples = check['samples']
+    for i, image in enumerate(images):
+        window = image[y//2:, columns]
+        _, score, _, (_, dy) = cv.minMaxLoc(cv.matchTemplate(window, template, cv.TM_CCOEFF_NORMED))
+        if score >= .65:
+            samples.append(dict(frame=check['frame']+i, dy=2*dy, score=round(score, 3)))
+    # Read from the dock towards the bottom for either direction. A fixed
+    # panel or just the change in keyboard height (~61 px) is insufficient.
+    travel = 0
+    steps = 0
+    reversed_at = None
+    for sample in (reversed(samples) if entering else samples):
+        offset = sample['dy']
+        # A second UIKit layout can snap the moving panel back to the
+        # composer. Allow spring overshoot and a single unreliable match.
+        if travel - offset > h / 2:
+            if reversed_at is not None and abs(sample['frame'] - reversed_at) == 1:
+                raise CaptureMiss(f"{name} reversed direction at frame {sample['frame']}")
+            reversed_at = sample['frame']
+        else:
+            reversed_at = None
+        if offset >= travel + 6:
+            travel = offset
+            steps += 1
+    if steps < 2 or travel < max(h, min_travel):
+        raise CaptureMiss(f"{name} did not slide {'up' if entering else 'down'}")
+
+
+def track_keyboard(rgb, check, frame, images):
+    """Use one short pre-ring sample window per switch, including the return."""
+    outgoing, incoming = check, check.get('picker_in')
+    if 'picker_out' in check and frame >= check['picker_out']['frame']:
+        outgoing, incoming = check['picker_out'], check['keys_in']
+    dt = frame - outgoing['frame']
+    if dt < 0 or dt > FPS // 2:
+        return images
     if dt == 0:
-        template = window[:h//2].copy()
-        if template.std() < 5:
-            raise CaptureMiss('Keyboard row has no visible keys')
-    _, score, _, (_, dy) = cv.minMaxLoc(cv.matchTemplate(window, template, cv.TM_CCOEFF_NORMED))
-    if score >= .65:
-        check['samples'].append(dict(frame=frame, dy=2*dy, score=round(score, 3)))
+        images = []
+    images.append(cv.cvtColor(cv.resize(rgb, (360, 540), interpolation=cv.INTER_AREA), cv.COLOR_RGB2GRAY))
     if dt == FPS // 2:
-        offsets = [s['dy'] for s in check['samples']]
-        # Two distinct intermediate positions, at least one key height of travel.
-        if len({v for v in offsets if v >= 6}) < 2 or max(offsets) < h:
-            raise CaptureMiss(f"Keyboard did not slide down after {check['cue']}")
-    return template
+        returning = outgoing is not check
+        measure_panel(images, outgoing, 'Emoji picker' if returning else 'Keyboard', False, 80 if incoming else 0)
+        if incoming:
+            measure_panel(images, incoming, 'Keyboard' if returning else 'Emoji picker', True, 80)
+        return None
+    return images
 
 
 def track_composer_return(rgb, check, frame, template):
@@ -325,12 +363,12 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         images = (f.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w] for f in decoded)
         if draw:
             images = draw(images, report, temp)
-        key_template = icon_template = None
+        key_frames = icon_template = None
         for n, rgb in enumerate(images):
             if 'light_keyboard_region' in report:
                 check_light_keyboard(rgb, report, n)
             if 'keyboard_motion' in report:
-                key_template = track_keyboard(rgb, report['keyboard_motion'], n, key_template)
+                key_frames = track_keyboard(rgb, report['keyboard_motion'], n, key_frames)
             if 'composer_return' in report:
                 icon_template = track_composer_return(rgb, report['composer_return'], n, icon_template)
             if overlay:
