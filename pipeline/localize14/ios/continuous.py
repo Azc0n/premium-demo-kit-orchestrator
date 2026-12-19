@@ -183,6 +183,16 @@ def events(root):
         report['loop_regions'] = plan['checks']['loopRegions']
     if 'lightKeyboardRegion' in plan['checks']:
         report['light_keyboard_region'] = plan['checks']['lightKeyboardRegion']
+    if 'composerPressGap' in plan['checks']:
+        report['composer_presses'] = [
+            dict(cue=b['cue'], frame=round(b['actual'] * FPS),
+                 gap=plan['checks']['composerPressGap'], samples=[])
+            for b in beats if actions[b['cue']]['cue'].get('sends') and b.get('target') == 'composer.send']
+        if not report['composer_presses']:
+            raise ValueError('Composer press check requires a send tap')
+        for press in report['composer_presses']:
+            if press['frame'] < 2 or press['frame'] + FPS // 2 >= plan['frames']:
+                raise CaptureMiss('Incomplete composer press window')
     if keyboard and 'dismiss' in keyboard:
         cue = keyboard['dismiss']
         tap, = [b['actual'] for b in beats if b['cue'] == cue]
@@ -320,6 +330,42 @@ def track_keyboard(rgb, check, frame, images):
     return images
 
 
+def track_composer_press(rgb, check, frame):
+    """Track native glass joining the paperclip, before the tap markers.
+
+    The field's right edge moves as the send button disappears, but the
+    narrow wallpaper gap at its other end should close and reopen once.
+    """
+    dt = frame - check['frame']
+    if dt < -2 or dt > FPS // 2:
+        return
+    x, y, w, h = check['gap']
+    if min(x, y) < 0 or min(w, h) < 2 or x+w > 720 or y+h > 1080:
+        raise ValueError('Invalid composer press gap')
+    height, width = rgb.shape[:2]
+    gap = rgb[round(y*height/1080):round((y+h)*height/1080),
+              round(x*width/720):round((x+w)*width/720)]
+    samples = check['samples']
+    samples.append(float(np.median(cv.cvtColor(gap, cv.COLOR_RGB2GRAY))))
+    if dt != FPS // 2:
+        return
+    delta = np.asarray(samples[2:]) - np.mean(samples[:2])
+    # Use the dominant direction of contrast. A thin dark rim can cross the
+    # same gap as the glass recedes and should not count as another press.
+    if -delta.min() > delta.max():
+        delta = -delta
+    peak = delta.max()
+    pressed = np.flatnonzero(delta >= .6 * peak)
+    if peak < 16 or len(pressed) < 2:
+        raise CaptureMiss(f"Missing glass press on {check['cue']}")
+    start, end = int(pressed[0]), int(pressed[-1])
+    if np.min(delta[start:end+1]) < .25 * peak:
+        raise CaptureMiss(f"Double glass press on {check['cue']}")
+    if abs(delta[-1]) > .25 * peak:
+        raise CaptureMiss(f"Glass did not release on {check['cue']}")
+    check.update(start=check['frame']+start, end=check['frame']+end)
+
+
 def track_composer_return(rgb, check, frame, template):
     """A missing inset for even one layout sends the input bar below its dock."""
     if frame != 0 and frame < check['frame']:
@@ -371,6 +417,8 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
                 key_frames = track_keyboard(rgb, report['keyboard_motion'], n, key_frames)
             if 'composer_return' in report:
                 icon_template = track_composer_return(rgb, report['composer_return'], n, icon_template)
+            for press in report.get('composer_presses', ()):
+                track_composer_press(rgb, press, n)
             if overlay:
                 if under_rings is not None:
                     under_rings.save(n, rgb, overlay.states.get(n, ()))

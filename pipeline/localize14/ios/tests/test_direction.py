@@ -37,6 +37,11 @@ class DirectedTests(unittest.TestCase):
         for key in ('keyboard', 'showEmoji'):
             self.assertNotIn('stage', beats[key]['cue'])
         self.assertEqual(script['textSend']['duration'], .4)
+        self.assertIn('composerPressGap', plan['checks'])
+        for key, release in [('firstSend', 326), ('secondSend', 491)]:
+            send = beats[key]
+            self.assertEqual(round(send['motion']['hold'] * 60), 7)
+            self.assertEqual(round((send['cue']['earliest'] + send['motion']['hold']) * 60), release)
         self.assertEqual(beats['pack']['cue']['overlap'], 'secondText')
         self.assertFalse(any(b.get('hidden') for b in beats.values() if b['action'] == 'tap'))
         self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')],

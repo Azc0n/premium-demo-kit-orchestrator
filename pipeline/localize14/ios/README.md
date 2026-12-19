@@ -80,6 +80,18 @@ reports the new frame. A different keyboard height fails the check.
 With `composerIcon` set to the paperclip rectangle at rest, the exporter
 also rejects a return that carries the composer below the keyboard dock.
 
+For an in-field send button, keep the native glass feedback. Give the
+downstroke time to appear before release. In `animated_emoji` both send
+taps start five frames earlier and hold for seven frames, so the intended
+release frames stay at 326 and 491. To check the stretch, set
+`checks.composerPressGap` to a small rectangle in the wallpaper gap
+between the paperclip and the field (x, y, width, height in output pixels).
+Use this check for layouts where the two glass surfaces visibly meet on
+every send. The exporter measures contrast before the tap markers, from
+two frames before each send tap through the next half second. Missing,
+repeated or unreleased presses trigger a full retake. See
+`composer_presses` for the samples and the first and last pressed frames.
+
 For taps on inline emoji, list the cue IDs in order in `checks.inlineEmoji`.
 The client waits for the real attachment after insertion, then mirrors its
 animation during flight. Its landing is measured against the final layout,

@@ -19,6 +19,26 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_composer_glass_stretches_once_per_send(self):
+        def replay(values, scale=1):
+            check = dict(cue='send', frame=90, gap=[87,425,7,10], samples=[])
+            image = np.full((1080*scale,720*scale,3), 198, dtype=np.uint8)
+            for frame, value in enumerate([198,198] + values + [198]*(31-len(values)), start=88):
+                image[425*scale:435*scale,87*scale:94*scale] = value
+                c.track_composer_press(image, check, frame)
+            return check['start'], check['end']
+
+        # A dark rim on release and small highlights are normal. A whole
+        # frame at rest between two presses is visible even at 60 fps.
+        self.assertEqual(replay([198,205,234,238,235,227,182,193], 2), (92, 95))
+        self.assertEqual(replay([198,160,154,166,202]), (91, 93))
+        with self.assertRaisesRegex(c.CaptureMiss, 'Double glass press'):
+            replay([198,198,230,198,235,235,234,230,228,182,187])
+        with self.assertRaisesRegex(c.CaptureMiss, 'Missing glass press'):
+            replay([197,198,202,196,198])
+        with self.assertRaisesRegex(c.CaptureMiss, 'did not release'):
+            replay([235]*31)
+
     def test_composer_return_does_not_pass_below_the_docked_height(self):
         check = dict(frame=562, icon=[0,454,88,74], samples=[])
         icon = np.random.default_rng(42).integers(0, 256, size=(74,88,3), dtype=np.uint8)
