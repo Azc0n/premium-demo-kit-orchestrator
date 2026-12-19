@@ -123,6 +123,11 @@ def validate_dependencies(beats, deadline):
             raise ValueError(f'Unknown download to loop for {name}')
         if cue.get('tracksEffect') and not (cue.get('sends') or beat.get('name') == 'deliver'):
             raise ValueError(f'No message for effect {name}')
+        if cue.get('tracksMessage'):
+            if (cue.get('sends') or (beat['action'] != 'tap' and beat.get('name') != 'injectMessage')
+                    or type(cue.get('messageCount')) is not int or cue['messageCount'] < 1
+                    or (beat.get('name') == 'injectMessage' and cue['messageCount'] != 1)):
+                raise ValueError(f'Invalid direct message for {name}')
         target = cue.get('settled', '')
         if target.startswith('@effect:'):
             tracked = known.get(target[8:], {}).get('cue', {})
@@ -136,7 +141,8 @@ def validate_dependencies(beats, deadline):
                 raise ValueError(f'No matching dissolution for {name}')
         if origin == 'when':
             source = known[cue['when']]
-            if (not source['cue'].get('sends') and 'replyFromHistory' not in source['cue']
+            if (not source['cue'].get('sends') and not source['cue'].get('tracksMessage')
+                    and 'replyFromHistory' not in source['cue']
                     and 'glassIn' not in source['cue'].get('native', [])
                     and not (source.get('name') == 'deliver' and source['cue'].get('tracksEffect'))
                     and source.get('name') not in ('confirmSentMessages', 'deleteSent')):
@@ -271,6 +277,12 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     by_id = {cue['id']: beat for cue, beat in active}
     for cue, beat in active:
         action = beat.get('name', beat['action'])
+        if cue.get('tracksMessage') and action == 'tap':
+            shortcut = beat.get('target', '').partition('quickReplies.row:/')
+            rows = [r for r in profile.get('quickReplies', []) if r['shortcut'] == shortcut[2]]
+            if (shortcut[0] or not shortcut[1] or len(rows) != 1
+                    or len(rows[0]['messages']) != cue.get('messageCount')):
+                raise ValueError(f'Invalid shortcut for {cue["id"]}')
         if ('settled' in cue and cue['settled'] not in ('@idle', '@chat')
                 and not cue['settled'].startswith(('@effect:', '@dust:'))):
             cue['settled'] = by_id[cue['settled']]['target']
@@ -397,6 +409,8 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
     for key, action in actions.items():
         if action['cue'].get('sends'):
             expected[key] = 'enqueued'
+        if action['cue'].get('tracksMessage'):
+            expected[key] = 'shortcut' if action['action'] == 'tap' else 'received'
         if 'replyFromHistory' in action['cue'] or (action.get('name') == 'deliver' and action['cue'].get('tracksEffect')):
             expected[key] = 'received'
         if action.get('name') == 'confirmSentMessages':
@@ -410,7 +424,7 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
         if (key in completed or expected.get(key) != event or entry['at'] < actual[key]
                 or not ids or len(ids) != len(set(ids))):
             raise ValueError(f'Unexpected message event for {key}')
-        if event == 'enqueued' and actions[key]['cue'].get('messageCount', len(ids)) != len(ids):
+        if event in ('enqueued', 'shortcut') and actions[key]['cue'].get('messageCount', len(ids)) != len(ids):
             raise ValueError(f'Unexpected message count for {key}')
         if event == 'removed':
             if not set(ids) <= owned:
@@ -420,6 +434,8 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
             if not seen.isdisjoint(ids):
                 raise ValueError('Message reused by a different action')
             seen.update(ids)
+            if event == 'shortcut':
+                owned.update(ids)
             if event == 'received':
                 if len(ids) != 1:
                     raise ValueError(f'Expected a single incoming reply for {key}')
@@ -494,7 +510,7 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
         parent = completed.get(actions[row['cue']]['cue'].get('when'))
         if not math.isfinite(row['gap']) or row['gap'] < 0:
             raise ValueError('Latest message covered by the composer')
-        if parent and parent['event'] in ('received', 'confirmed') and row['id'] not in parent['ids']:
+        if parent and parent['event'] in ('received', 'confirmed', 'shortcut') and row['id'] not in parent['ids']:
             raise ValueError('Expected a different message at the bottom of the chat')
     for key, action in actions.items():
         cue = action['cue']

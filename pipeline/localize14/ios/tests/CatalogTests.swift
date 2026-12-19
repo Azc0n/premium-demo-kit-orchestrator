@@ -62,7 +62,7 @@ import Foundation
                             if entry.cue.native?.contains("glassIn") == true {
                                 results.append((time + entry.duration + 0.4 * plan.nativeDurationScale, entry.cue.id))
                                 callbacks += 1
-                            } else if entry.cue.sends == true || entry.cue.replyFromHistory != nil ||
+                            } else if entry.cue.sends == true || entry.cue.tracksMessage == true || entry.cue.replyFromHistory != nil ||
                                 (beat.name == "deliver" && entry.cue.tracksEffect == true) ||
                                 ["confirmSentMessages", "deleteSent"].contains(beat.name ?? "") {
                                 results.append((time + 0.03, entry.cue.id))

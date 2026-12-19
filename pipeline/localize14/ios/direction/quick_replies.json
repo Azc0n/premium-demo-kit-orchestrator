@@ -1,18 +1,26 @@
 {
-  "frames": 654,
+  "frames": 600,
+  "dustSpeed": 6.8,
+  "motion": {
+    "browse": {"move": {"duration": 0.648, "bezier": [0.333333, 1.0, 0.666667, 1.0]}, "settle": 0.05, "release": 0.05}
+  },
+  "checks": {
+    "loop": ["t0", "end"],
+    "loopRegions": {"header":[0,0,720,205], "wave":[0,205,290,245], "messages":[0,450,720,535], "composer":[0,985,720,95]}
+  },
   "cues": [
-    {"id": "playSticker0", "match": "playSticker", "at": -0.5},
-    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
-    {"id": "type2", "match": "type", "after": "logGeometry1", "delay": 0.45, "settled": "@chat", "role": "text"},
-    {"id": "browse", "match": "drag", "after": "type2", "delay": 1.216667, "role": "large"},
-    {"id": "type4", "match": "type", "after": "browse", "delay": 0.066667, "role": "text"},
-    {"id": "reservation", "match": "tap", "after": "type4", "delay": 2.266667, "settled": "reservation", "role": "large"},
-    {"id": "injectMessage", "match": "injectMessage", "after": "reservation", "delay": 0.85, "role": "text"},
-    {"id": "type7", "match": "type", "after": "injectMessage", "delay": 0.633333, "role": "text"},
-    {"id": "special", "match": "tap", "after": "type7", "delay": 1.1, "settled": "special", "role": "large"},
-    {"id": "playSticker9", "match": "playSticker", "at": 8.6, "params": {"frame": 32}},
-    {"id": "slideReset", "match": "slideReset", "after": "playSticker9", "delay": 1.133333, "role": "large"},
-    {"id": "logGeometry11", "match": "logGeometry", "at": 10.833333},
-    {"id": "end", "match": "end", "at": 11.1}
+    {"id":"wave", "match":"playSticker", "at":-0.5},
+    {"id":"start", "match":"logGeometry", "at":0, "checkBottom":true},
+    {"id":"slash", "match":"type", "after":"start", "settled":"@chat", "earliest":0.516667},
+    {"id":"browse", "match":"drag", "after":"slash", "settled":"browse", "earliest":1.766667, "delay":0.30, "role":"large"},
+    {"id":"filter", "match":"type", "overlap":"browse", "delay":0.833333, "earliest":2.6, "typingStagger":0.032},
+    {"id":"reservation", "match":"tap", "after":"filter", "settled":"reservation", "earliest":4.933333, "delay":0.5, "tracksMessage":true, "messageCount":1},
+    {"id":"thanks", "match":"injectMessage", "when":"reservation", "earliest":5.683333, "delay":0.58, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"id":"reopen", "match":"type", "when":"thanks", "earliest":6.35, "delay":0.55, "checkBottom":true},
+    {"id":"special", "match":"tap", "after":"reopen", "settled":"special", "earliest":7.45, "delay":0.42, "tracksMessage":true, "messageCount":1},
+    {"id":"returnWave", "match":"playSticker", "at":8.0, "params":{"frame":50}},
+    {"id":"cleanup", "match":"slideReset", "deleteBatch":true, "when":"special", "earliest":9.05, "delay":1.48, "checkBottom":true, "params":{"loadedBatch":true}},
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":9.95, "latest":10.15, "checkBottom":true},
+    {"id":"end", "match":"end", "after":"finish", "earliest":10.1, "delay":0.05}
   ]
 }

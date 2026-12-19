@@ -2722,6 +2722,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 self.animateBlockedScreenshot(move, entering: name == "hideMessages")
             } else if let cue = beat.cue, name == "confirmSentMessages" {
                 self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, cue.tracksMessage == true, name == "injectMessage" {
+                self.injectMessage(markdown: beat.params?["text"]?.stringValue ?? "",
+                                   timestampOffset: Int32(beat.params?["timestampOffset"]?.doubleValue ?? 1), cue: cue.id)
             } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true {
                 self.deliver(index: Int(beat.params?["message"]?.doubleValue ?? -1),
                              after: beat.params?["after"]?.boolValue ?? false,
@@ -2830,6 +2833,14 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         if kind == "tap", case let .target(name) = point, name.hasPrefix("quickReplies.row:") {
+            if let cue = beat.cue, cue.tracksMessage == true {
+                guard self.messagePass.shortcut == nil, let peer = self.targets.currentChat?.chatLocation.peerId else {
+                    self.fail("overlapping or unbound quick reply for " + cue.id)
+                    return
+                }
+                self.messagePass.shortcut = (cue.id, peer)
+                self.messagePass.inFlight.insert(cue.id)
+            }
             self.demoTypingCaret?.removeFromSuperview()
         }
         if kind == "tap", case let .target(name) = point, name == "composer.send" {
@@ -4883,6 +4894,7 @@ final class OfflineDemoScriptRunner: NSObject {
         var payment: (peer: EnginePeer.Id, from: CGPoint, to: CGPoint)?
         var caption: (peer: EnginePeer.Id, text: NSAttributedString)?
         var armed: (cue: String, peer: EnginePeer.Id)?
+        var shortcut: (cue: String, peer: EnginePeer.Id)?
         var pending: [String: [EngineMessage.Id]] = [:]
         var owned = Set<EngineMessage.Id>()
         var sent = Set<EngineMessage.Id>()
@@ -4906,8 +4918,21 @@ final class OfflineDemoScriptRunner: NSObject {
     private func installMessageReceipts() {
         let pass = self.messagePass
         guard let timeline = self.timeline else { return }
-        TelegramOfflineDemo.captureGeneratedMessages = { [weak pass] ids in
-            pass?.owned.formUnion(ids)
+        TelegramOfflineDemo.captureGeneratedMessages = { [weak self, weak pass, weak timeline] ids in
+            guard let self, let pass, let timeline, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            if let action = pass.shortcut {
+                guard !ids.isEmpty, Set(ids).count == ids.count, pass.owned.isDisjoint(with: ids),
+                      ids.allSatisfy({ $0.peerId == action.peer && $0.namespace == Namespaces.Message.Cloud }) else {
+                    self.fail("invalid quick reply for " + action.cue)
+                    return
+                }
+                pass.shortcut = nil
+                pass.sent.formUnion(ids)
+                pass.inFlight.remove(action.cue)
+                self.messageEvent("shortcut", cue: action.cue, ids: ids)
+                timeline.didComplete(action.cue, at: self.now)
+            }
+            pass.owned.formUnion(ids)
         }
         TelegramOfflineDemo.captureEnqueue = { [weak self, weak pass, weak timeline] peer in
             guard let self, let pass, let timeline, self.messagePass === pass else { return nil }
@@ -5154,7 +5179,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// The away_message clip: an incoming text from the chat's peer, stored as the server would deliver it
     /// (`offlineDemoAddIncomingMessage`); `**…**` marks bold. Its time is the pinned send time (`sendTime`) plus
     /// `timestampOffset` seconds, or the clock's, so both bubbles read the same minute.
-    func injectMessage(markdown: String, timestampOffset: Int32) {
+    func injectMessage(markdown: String, timestampOffset: Int32, cue: String? = nil) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("injectMessage: no chat on screen")
             return
@@ -5162,11 +5187,17 @@ final class OfflineDemoScriptRunner: NSObject {
         let (text, entities) = OfflineDemoScriptRunner.parseBoldMarkdown(markdown)
         let base = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
         let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
         let _ = (offlineDemoAddIncomingMessage(account: self.context.account, peerId: peerId, text: text, entities: entities, timestamp: base + timestampOffset)
         |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
             pass?.owned.insert(id)
             guard let self else {
                 return
+            }
+            if let cue, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted {
+                pass.inFlight.remove(cue)
+                self.messageEvent("received", cue: cue, ids: [id])
+                self.timeline?.didComplete(cue, at: self.now)
             }
             self.log("command injectMessage: id \(id.id), \(text.count) chars, \(entities.count) entities, stored at \(self.round3(self.now))")
         })

@@ -139,8 +139,10 @@ def compose(key, script, data):
         if cue.pop('deleteBatch', False):
             # Keep the localized catalog intact. In a directed story the
             # acknowledgement and dust must cover exactly this pass's IDs.
-            if cue.get('match') != 'clearChat' or beat.get('name') != 'clearChat':
+            if cue.get('match') not in ('clearChat', 'slideReset') or beat.get('name') != cue['match']:
                 raise ValueError(f'{key}: expected a chat cleanup for {cue["id"]}')
+            if beat['name'] == 'slideReset':
+                beat.pop('params', None)
             cue['match'] = beat['name'] = 'deleteSent'
             cue.setdefault('params', {}).update(includeIncoming=True, dust=True)
         if cue.pop('deleteOutgoing', False):

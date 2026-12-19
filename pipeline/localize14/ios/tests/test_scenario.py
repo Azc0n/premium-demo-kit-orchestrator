@@ -229,6 +229,65 @@ class ScenarioTests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_quick_replies_follow_the_catalog_and_keep_one_live_drag(self):
+        source = read(P/'catalog.json')['quick_replies']
+        original = copy.deepcopy(source)
+        plan = apply_timeline(source['script'], source['profile'], directed=True)
+        actions = source['script']['beats']
+        by_id = {b['cue']['id']: b for b in actions}
+        self.assertEqual(source['profile'], original['profile'])
+        self.assertEqual(plan['frames'], 600)
+        self.assertEqual([b['target'] for b in actions if b['action'] == 'tap'],
+                         ['quickReplies.row:/reservation', 'quickReplies.row:/special'])
+        self.assertEqual([b['text'] for b in actions if b['action'] == 'type'], ['/', 'reservation', '/'])
+        self.assertEqual([b['target'] for b in actions if b['action'] == 'drag'], ['quickReplies.list'])
+        self.assertEqual(by_id['browse']['params']['by'], [0, -319])
+        self.assertAlmostEqual(by_id['browse']['motion']['move']['duration'], .81)
+        self.assertEqual(by_id['filter']['cue']['overlap'], 'browse')
+        self.assertEqual(by_id['filter']['stagger'], .032)
+        self.assertTrue(by_id['filter']['params']['filterOnce'])
+        self.assertEqual(by_id['thanks']['params'], original['script']['beats'][6]['params'])
+        self.assertEqual(by_id['cleanup']['name'], 'deleteSent')
+        self.assertEqual(by_id['cleanup']['params'], dict(includeIncoming=True, dust=True, loadedBatch=True))
+        self.assertEqual(by_id['finish']['cue']['settled'], '@dust:cleanup')
+        for parent, child in [('reservation', 'thanks'), ('thanks', 'reopen'), ('special', 'cleanup')]:
+            self.assertTrue(by_id[parent]['cue']['tracksMessage'])
+            self.assertNotIn('stage', by_id[parent]['cue'])
+            self.assertEqual(by_id[child]['cue']['when'], parent)
+            self.assertTrue(by_id[child]['cue']['checkBottom'])
+        original['script']['beats'][5]['target'] = 'quickReplies.row:/missing'
+        with self.assertRaisesRegex(ValueError, 'Invalid shortcut'):
+            apply_timeline(original['script'], original['profile'], directed=True)
+
+    def test_quick_replies_are_stored_once_and_only_this_batch_can_be_deleted(self):
+        plan = dict(frames=180, beats=[
+            dict(action='tap', cue=dict(id='first', at=0, tracksMessage=True, messageCount=1)),
+            dict(action='command', name='injectMessage',
+                 cue=dict(id='question', when='first', tracksMessage=True, messageCount=1, checkBottom=True)),
+            dict(action='tap', cue=dict(id='last', when='question', tracksMessage=True, messageCount=1)),
+            dict(action='command', name='deleteSent', nativeDust=True, cue=dict(id='cleanup', when='last'))])
+        validate_dependencies(plan['beats'], 3)
+        beats = [dict(action=b['action'], cue=b['cue']['id'], actual=.5*i) for i, b in enumerate(plan['beats'])]
+        events = [dict(cue=k, at=t, event=kind, ids=[mid]) for k, t, kind, mid in [
+            ('first', .1, 'shortcut', 'a'), ('question', .6, 'received', 'b'), ('last', 1.1, 'shortcut', 'c')]]
+        events.append(dict(cue='cleanup', at=1.6, event='removed', ids=['a','b','c']))
+        dust = [dict(cue='cleanup', at=t, event=e, ids=['c', 'a', 'b'])
+                for e, t in [('started', 1.7), ('finished', 2.4)]]
+
+        def verify(receipts, latest='a', warmup=False):
+            verify_pass(plan, beats, receipts, warmup=warmup, dust=dust,
+                        bottom=[dict(cue='question', id=latest, gap=10)])
+        verify(events)
+        verify(events, warmup=True)
+        with self.assertRaisesRegex(ValueError, 'different message'):
+            verify(events, latest='old')
+        for i, change in [(0, dict(event='enqueued')), (0, dict(at=.55)), (2, dict(ids=['b'])),
+                          (2, dict(ids=['c','d'])), (3, dict(ids=['a','c'])), (3, dict(ids=['a','b','old']))]:
+            bad = copy.deepcopy(events)
+            bad[i].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify(bad)
+
     def test_emoji_keeps_the_4gb_renderer_and_validates_the_catalog_pace(self):
         catalog = read(P/'catalog.json')
         upload = catalog['more_upload']

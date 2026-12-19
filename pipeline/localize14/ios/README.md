@@ -284,6 +284,18 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Quick Replies
+
+Run `./render.sh --ios quick_replies --check` and then `./render.sh --ios quick_replies` on the same simulator. The [ten-second timeline](direction/quick_replies.json) uses the catalog conversation, shortcut list and photo. The composer stays visible without a keyboard, as in the English reference. A single drag browses the list. Adjust its curve in `motion.browse` and the interval between letters in `filter.typingStagger`. The client filters the list once at the end of the word.
+
+Use `tracksMessage` with `messageCount` on a `quickReplies.row:/…` tap or an incoming `injectMessage` cue. These actions insert messages directly into chat history. A dependent `when` waits for the client to report the new IDs. Add `checkBottom` to verify that the latest message is visible above the composer. For ordinary sends through the pending queue, keep using `sends` and `confirmSentMessages`.
+
+Check `messages` in the output report for the reservation reply, Evelyn's question and the photo, in that order. The return replaces the catalog's `slideReset` with one native deletion of those three IDs. Keep the final `@dust:cleanup` check and the original chat geometry at both ends of the loop.
+
+Keep the drawer, input and chat on Telegram's native transition during each selection. Assigning a separate motion profile to the two taps can move the input sideways. The last letters are typed while the list is at rest. The first letter begins during the slow end of the drag.
+
+Run `python pipeline/localize14/ios/tests/check_quick_replies.py outputs/Directed-iOS/quick_replies.mp4` with the matching report beside the video. The check tracks a row of text throughout the drag and the left edge of the glass input around both taps. It assumes the English light theme and this chat's green wallpaper. Add `--reference /path/to/quick_replies.mp4` to compare row positions at the same frames in the 60 fps source.
+
 ### Premium profile badge
 
 Run `./render.sh --ios profile_badge --check` and then `./render.sh --ios profile_badge` on the same simulator. The [five-second timeline](direction/profile_badge.json) keeps the catalog's two gestures. It arms each flight before the corresponding navigation tap. Keep the sticker on its 180-frame cycle when adjusting the return.

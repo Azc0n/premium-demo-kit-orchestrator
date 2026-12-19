@@ -19,6 +19,8 @@ final class OfflineDemoTimeline {
         let native: [String]?
         let preloadTab: String?
         let sends: Bool?
+        /// A shortcut or injected message is stored directly, without a pending local send.
+        let tracksMessage: Bool?
         /// Match the next native message effect to this send or arrival.
         let tracksEffect: Bool?
         let replyFromHistory: Int?
