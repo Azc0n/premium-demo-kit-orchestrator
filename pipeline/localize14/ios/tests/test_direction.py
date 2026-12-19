@@ -10,6 +10,13 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_reaction_snapshot_uses_the_literal_localized_prefix(self):
+        from generate_l10n import localize_target
+        translation = {"Guys, OMG\nHave you heard?": "Jongens, OMG\nHebben jullie het gehoord?"}
+        target = localize_target("chat.message:Guys, OMG", "ios", "nl", {}, {}, translation, {},
+                                 "infinite_reactions")
+        self.assertEqual(target, "chat.message:Jongens, OMG\nHebben")
+
     def test_reactions_scroll_directly_to_each_live_pack_before_selecting(self):
         from targets import reaction_pack
         source = read(P/'catalog.json')['infinite_reactions']

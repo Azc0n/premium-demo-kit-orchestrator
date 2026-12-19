@@ -241,6 +241,12 @@ def localize_target(val: str, platform: str, lang: str, ui_map: dict, pack: dict
         # prefix matches like "Guys.reactionButton:..." or "Check this site"
         for en_s, loc_s in tr.items():
             if isinstance(loc_s, str) and en_s.startswith(base) and len(base) >= 6 and "." not in base:
+                # The iOS reaction snapshot looks up the literal message
+                # prefix, including line breaks inside its first three words.
+                if platform == "ios" and feat == "infinite_reactions":
+                    match = re.match(r"\s*\S+(?:\s+\S+){0,2}", loc_s)
+                    if match:
+                        return f"{prefix}:{match.group(0)}{suffix}"
                 words = loc_s.split()
                 return f"{prefix}:{' '.join(words[:3])}{suffix}"
         return val

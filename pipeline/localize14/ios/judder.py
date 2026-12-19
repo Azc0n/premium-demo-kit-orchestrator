@@ -254,7 +254,11 @@ def effect_holds(steps, report):
     Require high contrast motion on both sides, in the same playback window.
     Ignore starts, static tails, sustained reading pauses and smooth easing.
     """
-    starts = sorted(report.get('previews', []) + report.get('playback', []), key=lambda e: e['at'])
+    starts = report.get('previews', []) + report.get('playback', [])
+    for i, (start, end) in enumerate(report.get('reaction_windows', [])):
+        starts.append(dict(id=f'reaction-{i+1}', at=start, frames=round((end-start)*FPS),
+                           fps=FPS, reaction=True))
+    starts.sort(key=lambda e: e['at'])
     result = []
     for i, effect in enumerate(starts):
         begin = round(effect['at'] * FPS)
@@ -271,8 +275,18 @@ def effect_holds(steps, report):
                 continue
             if max(steps[first:after]) > .15 * min(steps[first-1], steps[after]):
                 continue
+            proof = evidence(report, first, after)
+            if effect.get('reaction'):
+                # The native burst has its own cadence. Only count a short
+                # freeze if the recorder missed multiple moving pictures.
+                center = (first + after - 1) / (2 * FPS)
+                proof['capture_ms'] = [gap['ms'] for gap in report.get('clock', {}).get('capture_gaps', [])
+                                       if gap['at'] <= center <= gap['at'] + gap['ms'] / 1000]
+                if (after-first < 2 or proof['repeated_slots'] != list(range(first, after))
+                        or max(proof['capture_ms'], default=0) < (after-first)*1000/FPS - 2):
+                    continue
             result.append(dict(id=effect['id'], frame=first, time_s=round(first / FPS, 4),
-                              held_frames=after-first, **evidence(report, first, after)))
+                              held_frames=after-first, **proof))
     return result
 
 
@@ -305,6 +319,7 @@ def inspect(path, report=None, under_rings=None):
         track.thread_count = 2
         steps = [0.]
         check_gaps = report and len(report.get('repeated_source_slots', [])) > MAX_HOLD
+        check_effects = report and (report.get('playback') or report.get('reaction_windows'))
         def images():
             previous = None
             for n, frame in enumerate(movie.decode(track)):
@@ -313,7 +328,7 @@ def inspect(path, report=None, under_rings=None):
                 gray = frame.reformat(width=W, height=H, format='gray', interpolation='AREA').to_ndarray()
                 if under_rings is not None:
                     under_rings.apply(n, gray)
-                if check_gaps or (report and report.get('playback')):
+                if check_gaps or check_effects:
                     if previous is not None:
                         tiles = cv.resize(cv.absdiff(previous, gray), (12, 18), interpolation=cv.INTER_AREA)
                         steps.append(float(np.partition(tiles.ravel(), -3)[-3:].mean()))
@@ -324,7 +339,7 @@ def inspect(path, report=None, under_rings=None):
             result['capture_holds'] = capture_holds(steps, report)
             if result['capture_holds']:
                 result.update(retry=True, status='retry')
-        if report and report.get('playback'):
+        if check_effects:
             result['effect_holds'] = effect_holds(steps, report)
             if result['effect_holds']:
                 result.update(retry=True, status='retry')

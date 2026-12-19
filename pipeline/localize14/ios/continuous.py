@@ -203,7 +203,7 @@ def events(root):
               for ms, t in re.findall(r'^stall: ([\d.]+) ms before (-?[\d.]+)', log, re.M)
               if 0 <= float(t) < plan['frames'] / FPS]
     report = dict(scene=plan['scene'], frames=plan['frames'], region=plan['region'],
-                beats=[{k: beat[k] for k in ('cue', 'scheduled', 'actual', 'motionDuration', 'rollIn', 'glyph', 'stagger')
+                beats=[{k: beat[k] for k in ('cue', 'action', 'scheduled', 'actual', 'motionDuration', 'rollIn', 'glyph', 'stagger')
                         if k in beat} for beat in beats],
                 messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
@@ -496,8 +496,11 @@ def verify_export(path, count):
             raise ValueError('Incomplete output')
 
 
-def render(root, dest, *, rings=True, loop_preview=False):
+def _encode(root, dest, *, rings, loop_preview, extended_scrolls=(), tight_scroll_search=False):
     report = events(root)
+    if extended_scrolls:
+        report['extended_scrolls'] = extended_scrolls
+        report['tight_scroll_search'] = tight_scroll_search
     with av.open(str(root / 'take.raw.mp4')) as movie:
         report['capture_codec'] = movie.streams.video[0].codec_context.name
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -538,6 +541,59 @@ def render(root, dest, *, rings=True, loop_preview=False):
     print(dest, 'stalls', report['stalls'], 'repeated source slots', len(report['repeated_source_slots']),
           'capture gaps over 25 ms', len(report['clock']['capture_gaps']),
           'judder', report['judder']['status'], report['judder']['flagged'])
+    return report
+
+
+def skipped_scrolls(report):
+    """Find native scrolls with a skipped picture or a repeated sample."""
+    if not report.get('direction', {}).get('continuous'):
+        return []
+    frames = report['source_frames']
+    missed = [e['frame'] for e in report['judder']['events']
+              if e['retry'] and e['kind'] in ('jump', 'freeze_jump') and 0 < e['frame'] < len(frames)
+              and frames[e['frame']] > frames[e['frame'] - 1] + 1]
+    missed.extend(report.get('repeated_source_slots', ()))
+    # The panel reports a native transition. A chat scroll reports its
+    # actual start and duration on the beat itself.
+    intervals = {(e['at'], e['duration']) for e in report.get('transitions', ()) if e.get('part') == 'scroll'}
+    intervals.update((e['actual'], e['motionDuration']) for e in report.get('beats', ())
+                     if e.get('action') == 'scroll' and e.get('motionDuration'))
+    return [[a * FPS, (a + d) * FPS] for a, d in sorted(intervals)
+            if any(a <= n / FPS < a + d for n in missed)]
+
+
+def better_scroll_sample(report, other, windows):
+    def repeats(r):
+        return sum(any(a <= n < b for a, b in windows) for n in r.get('repeated_source_slots', ()))
+
+    old, new = take_rank(report), take_rank(other)
+    old_repeats, new_repeats = repeats(report), repeats(other)
+    if new[3] > old[3] or new_repeats > old_repeats:
+        return False
+    return new[0] < old[0] or (new <= old and new_repeats < old_repeats)
+
+
+def render(root, dest, *, rings=True, loop_preview=False):
+    """Try longer lookahead on the same take before requesting a retake."""
+    report = _encode(root, dest, rings=rings, loop_preview=loop_preview)
+    windows = skipped_scrolls(report)
+    if not windows:
+        return report
+    with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
+        trial = Path(temp) / 'candidate.mp4'
+        # A wider range can introduce a jump at the end of a fast scroll.
+        # If it fails, keep the longer lookahead but restore the time bound.
+        for tight in (False, True):
+            try:
+                other = _encode(root, trial, rings=rings, loop_preview=loop_preview,
+                                extended_scrolls=windows, tight_scroll_search=tight)
+            except (ValueError, subprocess.SubprocessError, OSError) as exc:
+                print('Keeping the verified export after scroll retry failed:', exc)
+                break
+            if better_scroll_sample(report, other, windows):
+                for suffix in ('.mp4', '.json', '.loop.mp4') if loop_preview else ('.mp4', '.json'):
+                    trial.with_suffix(suffix).replace(dest.with_suffix(suffix))
+                return other
     return report
 
 

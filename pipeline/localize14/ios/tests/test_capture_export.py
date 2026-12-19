@@ -169,6 +169,58 @@ class CaptureExportTests(unittest.TestCase):
             self.assertEqual([f.pts for f in result], times)
             self.assertEqual('motion_resampled' in report['clock'], continuous and bool(events))
 
+    def test_retry_only_confirmed_scroll_jumps_over_recorded_pictures(self):
+        events = [dict(frame=f, retry=True, kind='jump') for f in (2, 4, 5, 6)]
+        events[2]['retry'] = False
+        report = dict(direction=dict(continuous=True), source_frames=[0, 1, 3, 5, 6, 8, 10],
+                      judder=dict(events=events),
+                      transitions=[dict(at=i/60, duration=2/60, part='scroll') for i in (0, 2, 4)])
+        self.assertEqual(c.skipped_scrolls(report), [[2, 4]])
+        events[0]['kind'] = 'hold'
+        self.assertEqual(c.skipped_scrolls(report), [])
+        report['beats'] = [dict(action='scroll', actual=.1, motionDuration=.5)]
+        events[3]['kind'] = 'freeze_jump'
+        self.assertEqual(c.skipped_scrolls(report), [[6, 36]])
+        events[0]['kind'] = 'jump'
+        report['direction']['continuous'] = False
+        self.assertEqual(c.skipped_scrolls(report), [])
+
+    def test_repeat_inside_scroll_can_be_removed_without_changing_loop_or_motion_rank(self):
+        baseline = dict(direction=dict(continuous=True), source_frames=[0, 1, 1, 2, 4],
+                        repeated_source_slots=[2], judder=dict(events=[], flagged=0, excess_px=0),
+                        beats=[dict(action='scroll', actual=0, motionDuration=.5)])
+        windows = c.skipped_scrolls(baseline)
+        self.assertEqual(windows, [[0, 30]])
+        restored = dict(baseline, source_frames=list(range(5)), repeated_source_slots=[])
+        self.assertTrue(c.better_scroll_sample(baseline, restored, windows))
+        self.assertFalse(c.better_scroll_sample(restored, baseline, windows))
+        worse = dict(restored, judder=dict(events=[], flagged=1, excess_px=12))
+        self.assertFalse(c.better_scroll_sample(baseline, worse, windows))
+        self.assertEqual(c.skipped_scrolls(restored), [])
+
+    def test_scroll_retry_keeps_one_whole_export_and_matching_loop(self):
+        def encode(root, dest, *, extended_scrolls=(), tight_scroll_search=False, **kwargs):
+            trial = bool(extended_scrolls)
+            if trial and still_bad is None:
+                raise c.CaptureMiss('incomplete trial')
+            for suffix in ('.mp4', '.json', '.loop.mp4'):
+                label = 'tight' if tight_scroll_search else ('second' if trial else 'first')
+                dest.with_suffix(suffix).write_text(label)
+            failed = not tight_scroll_search if still_bad == 'wide' else still_bad
+            return dict(direction=dict(continuous=True), source_frames=[0, 1, 3],
+                        transitions=[dict(at=0, duration=1, part='scroll')],
+                        judder=dict(events=[dict(frame=2, retry=True, kind='jump')],
+                                    flagged=int(not trial or failed), excess_px=10),
+                        loop_visual=dict(inspect=['edge'] if trial and bad_loop else []))
+        with tempfile.TemporaryDirectory() as temp, patch.object(c, '_encode', side_effect=encode):
+            dest = Path(temp) / 'test.mp4'
+            for still_bad, bad_loop, selected in ((None, False, 'first'), (True, False, 'first'),
+                                                   (False, True, 'first'),
+                                                   (False, False, 'second'), ('wide', False, 'tight')):
+                c.render(Path(temp), dest, loop_preview=True)
+                for suffix in ('.mp4', '.json', '.loop.mp4'):
+                    self.assertEqual(dest.with_suffix(suffix).read_text(), selected)
+
     def test_native_burst_rejoins_before_the_next_touch(self):
         ticks = np.r_[0., 1., 2., np.arange(5., 19.), 18.2, 18.4, 19., 20.]
         original = c.slots(ticks/60, 21)

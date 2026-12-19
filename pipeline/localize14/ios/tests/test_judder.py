@@ -13,6 +13,20 @@ import judder as j
 
 
 class JudderTests(unittest.TestCase):
+    def test_short_native_reaction_hold_requires_repeated_moving_samples_and_gap(self):
+        steps = [0, 57, 55, 53, 0, 0, 0, 0, 120, 0, 0, 108, 67, 74]
+        report = dict(reaction_windows=[[0, 14/60]], repeated_source_slots=[4, 5, 6, 7, 9, 10],
+                      clock=dict(capture_gaps=[dict(at=.05, ms=100), dict(at=.14, ms=51.67)]))
+        holds = j.effect_holds(steps, report)
+        self.assertEqual([(h['frame'], h['held_frames']) for h in holds], [(4, 4), (9, 2)])
+        self.assertFalse(j.effect_holds(steps, dict(report, clock={})))
+        self.assertFalse(j.effect_holds(steps, dict(report, repeated_source_slots=[])))
+        self.assertFalse(j.effect_holds(steps, dict(report, reaction_windows=[[0, 7/60]])))
+        self.assertFalse(j.effect_holds(steps, dict(report, reaction_windows=[])))
+        # A nearby capture gap can corroborate an optical jump, but it
+        # cannot explain a hold that occurred entirely after it.
+        self.assertFalse(j.effect_holds(steps, dict(report, clock=dict(capture_gaps=[dict(at=0, ms=69)]))))
+
     def test_long_capture_freeze_in_a_live_reaction(self):
         steps = [0, 52, 59, 58] + [0] * 6 + [115, 96, 71]
         report = dict(repeated_source_slots=list(range(4, 10)),

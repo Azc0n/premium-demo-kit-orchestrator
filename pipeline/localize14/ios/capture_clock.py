@@ -116,13 +116,15 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     return selected
 
 
-def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False, effects=()):
+def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False,
+                  effects=(), extended_scrolls=()):
     """Select whole pictures in presentation order. Pin two frames at either end.
 
     An effect can update in a different commit than the menu behind it. The
     last picture before a bin edge can show the same effect phase twice.
     Compare local changes over triples, keeping every replacement within one
-    display interval. No optical-flow interpolation or reconstructed pixels.
+    display interval on the first pass. A verified scroll retry can use
+    up to 1.25 ticks. No interpolation or reconstructed pixels.
     """
     from functools import lru_cache
     import cv2 as cv
@@ -181,7 +183,10 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
                 # Leave room for easing. Penalize sudden changes in travel,
                 # never a particular scroll speed or destination.
                 excess = max(0., abs(u-v) - .08 * (abs(u) + abs(v)) - .3)
-                cost += min(5., .6 * excess**2)
+                if any(start <= ticks[b] < end for start, end in extended_scrolls):
+                    cost += min(12., 1.8 * excess**2)
+                else:
+                    cost += min(5., .6 * excess**2)
         return cost
 
     # Dynamic programming over adjacent pairs. The original mapping is
@@ -198,8 +203,11 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
         eligible = (not scroll_only or (scroll is not None and default in scroll)
                     or any(begin <= target < end for begin, end in effects))
         if i < len(initial) - 2 and eligible and abs(ticks[default] - target) < 1:
-            lo, hi = np.searchsorted(ticks, [target - .95, target + .95])
-            candidates.extend(k for k in range(lo, hi) if k != default and k in images)
+            wide = any(start <= target < end for start, end in extended_scrolls)
+            radius = 1.25 if wide else .95
+            lo, hi = np.searchsorted(ticks, [target - radius, target + radius])
+            candidates.extend(k for k in range(lo, hi) if k != default and k in images
+                              and (not wide or k in scroll))
         elif i < len(initial) - 2 and default == initial[i-1] and initial[i+1] == default + 2:
             # A single update on the bin boundary can leave one duplicate
             # and one skipped picture. Offer that picture to the motion
@@ -316,7 +324,8 @@ def recover_phase_runs(ticks, mapping):
     return corrected
 
 
-def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *, scroll_only=False, effects=()):
+def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *,
+                  scroll_only=False, effects=(), extended_scrolls=(), tight_scroll_search=False):
     """Look ahead a few ticks without retaining a full-resolution movie."""
     import cv2 as cv
     clock['original_repeats'] = int(np.sum(np.diff(mapping) == 0))
@@ -325,6 +334,7 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
     original = mapping.copy()
     intervals = [(e['at'] * FPS, (e['at'] + e['duration']) * FPS)
                  for e in transitions if e.get('part') == 'scroll']
+    intervals.extend(extended_scrolls)
     pictures, images, scroll = {}, {}, {}
     cursor = -1
     for start in range(0, len(mapping), 12):
@@ -333,7 +343,10 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
         # Look through the next half-second for a matching repeated sample
         # before committing the earlier, otherwise skipped, source picture.
         burst = any(a < end and start < b for a, b in effects)
-        lookahead = FPS // 2 if burst else 5
+        # A skipped update in a dense scroll may pair with a repeat more
+        # than a block later. Only widen the search for that gesture.
+        extended = any(a < end and start < b for a, b in extended_scrolls)
+        lookahead = FPS // 2 if burst else (round(.3 * FPS) if extended else 5)
         lo, hi = max(0, start - 2), min(len(mapping), end + lookahead)
         first = int(mapping[lo])
         for old in [k for k in pictures if k < first]:
@@ -358,7 +371,8 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
             # Lock the two pictures already delivered, but evaluate repeat
             # permission at the boundary against the original clock.
             chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2],
-                                   scroll=scroll, scroll_only=scroll_only, effects=effects)
+                                   scroll=scroll, scroll_only=scroll_only, effects=effects,
+                                   extended_scrolls=() if tight_scroll_search else extended_scrolls)
             mapping[start:end] = chosen[start-lo:end-lo]
         for k in mapping[start:end]:
             yield pictures[k]
@@ -410,14 +424,17 @@ def select_frames(decoded, pts, time_base, width, report):
     start = float(pts[index] * time_base) - phase / FPS
     # A native pager can scroll independently of a message effect. The
     # client's motion receipt gives us its real start and end on this pass.
-    scroll = any(event.get('part') == 'scroll' for event in report.get('transitions', ()))
+    scroll = bool(report.get('extended_scrolls')) or any(
+        event.get('part') == 'scroll' for event in report.get('transitions', ()))
     effects = [(a * FPS, b * FPS) for a, b in report.get('reaction_windows', ())]
     motion = (scroll or effects or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
     if motion:
         ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
         yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,
                                  report.get('transitions', ()), report.get('contacts', ()),
-                                 scroll_only=not report.get('playback'), effects=effects)
+                                 scroll_only=not report.get('playback'), effects=effects,
+                                 extended_scrolls=report.get('extended_scrolls', ()),
+                                 tight_scroll_search=report.get('tight_scroll_search', False))
     chosen = np.asarray(pts)[mapping]
     offsets = (chosen * float(time_base) - start - np.arange(count) / FPS) * 1000
     intervals = np.diff(chosen) * float(time_base) * 1000

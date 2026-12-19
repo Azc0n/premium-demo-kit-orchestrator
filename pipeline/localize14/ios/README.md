@@ -170,11 +170,22 @@ immediately after a tap. Recovery stops before the next tap and no picture
 can move more than 4.5 ticks during recovery. See `clock.recovered_bursts` and
 `clock.motion_resampled`. For alternating early and late samples, see
 `clock.recovered_phase_runs`. During a native scroll, the sampler also
-compares the travel of moving rows across adjacent updates. The output
+compares the travel of moving rows across adjacent updates. When a scroll
+repeats a source sample or a confirmed jump skips a recorded picture, the
+exporter tries that take again. It looks ahead 300 ms and considers real
+pictures within 1.25 ticks of the target inside the affected gesture.
+If that fails to improve the result, it tries the same lookahead with the
+original 0.95-tick bound (`tight_scroll_search`). It accepts a new full
+export if the number of jumps and held frames drops
+or if the scroll has fewer repeated samples at equal or better motion rank.
+Neither loop warnings nor scroll repeats may increase. The winning report
+lists any `extended_scrolls` as half-open frame intervals. The output
 contains no interpolated pictures.
 Review both `judder.events` (motion jumps) and `judder.effect_holds` (brief
 pauses between moving frames during playback). Either can trigger a full
-retake. For longer freezes, `judder.capture_holds` checks repeated source
+retake. During native reaction bursts, a short hold also needs at least
+two repeated source slots, a gap in the capture clock and visible motion
+on both sides. For longer freezes, `judder.capture_holds` checks repeated source
 frames against raw timestamp gaps and visible motion on both sides.
 Repeated source slots in a static shot are expected. A regular
 output clock alone cannot guarantee motion at every refresh.
