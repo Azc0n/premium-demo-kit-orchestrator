@@ -321,6 +321,16 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     for beat in beats:
         row = {k: beat[k] for k in fields if k in beat}
         params = beat.get('params', {})
+        if 'screenFlip' in params:
+            if (beat['action'] != 'open' or params['screenFlip'] not in ('left', 'right')
+                    or 'storyTurn' in params or params.get('animated') is not False):
+                raise ValueError('A screen flip requires a single unanimated navigation')
+            turn = data.get('screenFlip', {})
+            if (turn.get('easing') != 'easeInOutQuad' or type(turn.get('frames')) is not int
+                    or not 4 <= turn['frames'] <= count or turn['frames'] % 2):
+                raise ValueError('Expected an even number of frames for an easeInOutQuad flip')
+            row['screenFlip'] = dict(direction=params['screenFlip'], frames=turn['frames'], easing=turn['easing'])
+            params['screenFlip'] = row['screenFlip']
         if 'storyTurn' in params:
             if beat['action'] != 'open' or params['storyTurn'] not in ('next', 'previous'):
                 raise ValueError('Stories transitions require a direction and a destination')

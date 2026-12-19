@@ -17,7 +17,7 @@ from native import I, P, R, calibrated, locate, record, read, write
 import finish_clip as clip
 import judder
 from capture_queue import active_device, reserve
-from capture_art import artwork, RENDERERS
+from capture_art import artwork, RENDERERS, screen_flips
 from capture_clock import CaptureMiss, select_frames, slots, sync_phase
 from loop_check import inspect_loop
 from motion import verify_motion
@@ -46,6 +46,13 @@ def log_rows(log, prefix):
     # warm-up. Keep rejecting malformed receipts in both passes.
     return [json.loads(line[len(prefix):]) for line in log.splitlines()
             if line.startswith(prefix) and not line.startswith(('message grid:', 'warmup message grid:'))]
+
+
+def list_scroll_intervals(log):
+    """Only live ListView movements have a duration. Ignore inset adjustments and rehearsals."""
+    events = re.findall(r'^command itemListScroll: (?:by \S+|from \S+ to \S+) over ([\d.]+) s'
+                        r'(?: bezier \[[^\n]*\])? at ([\d.]+)$', log, re.M)
+    return [(float(start), float(duration)) for duration, start in events]
 
 
 def check_keyboard_image(log, plan):
@@ -270,6 +277,7 @@ def events(root):
         report['emoji_landings'] = check_emoji_landings(log, plan)
     if plan.get('directed'):
         from direction import verify_client_effects, verify_direction
+        report['list_scrolls'] = list_scroll_intervals(log)
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
         report['direction'].update(verify_client_effects(plan, report, rows('storyTurn '), rows('paymentStars ')))
         if 'script_sha256' in plan:
@@ -459,7 +467,8 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
     report['crop'] = list(geo.crop)
     effect = report.get('artwork')
     draw = None
-    if effect:
+    flip = effect and effect['name'] == 'screenFlip'
+    if effect and not flip:
         w_out, h_out, draw = RENDERERS[effect['name']]
     else:
         w_out, h_out = w, h
@@ -470,6 +479,8 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         track.thread_count = 3
         decoded = select_frames(movie.decode(track), pts, track.time_base, width, report)
         images = (f.to_ndarray(format='rgb24', src_colorspace='ITU709')[y:y+h, x:x+w] for f in decoded)
+        if flip:
+            images = screen_flips(images, report)
         if draw:
             images = draw(images, report, temp)
         key_frames = icon_template = None
@@ -487,6 +498,9 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
             for press in report.get('composer_presses', ()):
                 track_composer_press(rgb, press, n)
             if overlay:
+                # The single-screen camera can return a read-only PIL view.
+                if n in overlay.states and not rgb.flags.writeable:
+                    rgb = rgb.copy()
                 if under_rings is not None:
                     under_rings.save(n, rgb, overlay.states.get(n, ()))
                 overlay.apply(n, rgb)
@@ -571,6 +585,7 @@ def skipped_scrolls(report):
     # The panel reports a native transition. A chat scroll reports its
     # actual start and duration on the beat itself.
     intervals = {(e['at'], e['duration']) for e in report.get('transitions', ()) if e.get('part') == 'scroll'}
+    intervals.update((start, duration) for start, duration in report.get('list_scrolls', ()))
     intervals.update((e['actual'], e['motionDuration']) for e in report.get('beats', ())
                      if e.get('action') == 'scroll' and e.get('motionDuration'))
     return [[a * FPS, (a + d) * FPS] for a, d in sorted(intervals)

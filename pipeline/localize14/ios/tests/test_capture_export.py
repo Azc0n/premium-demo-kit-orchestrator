@@ -13,12 +13,44 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
-from capture_art import artwork, BiteSource
+from capture_art import artwork, BiteSource, screen_flips
 from capture_clock import motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
 from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_list_scroll_retry_uses_the_measured_native_interval(self):
+        log = ('warmup command itemListScroll: by 635.0 over 1.466667 s at 2.45\n'
+               'command itemListScroll: bottom inset +200.0, offset -1.0, scrolled false\n'
+               'command itemListScroll: by 635.0 over 1.466667 s at 2.5\n'
+               'command itemListScroll: from 0.0 to 192.0 over 0.75 s bezier [0.31, 0, 0.26, 1] at 5.0\n')
+        windows = c.list_scroll_intervals(log)
+        self.assertEqual(windows, [(2.5, 1.466667), (5, .75)])
+        report = dict(direction=dict(continuous=True), source_frames=[0, 1],
+                      judder=dict(events=[]), list_scrolls=windows, repeated_source_slots=[168, 266])
+        self.assertEqual(c.skipped_scrolls(report), [[150, (2.5 + 1.466667) * 60]])
+
+    def test_device_flip_tracks_the_live_switch_and_keeps_each_source_frame(self):
+        track = dict(frames=48, easing='easeInOutQuad')
+        actions = {key: dict(screenFlip=dict(track, direction=direction))
+                   for key, direction in [('visitor', 'left'), ('return', 'right')]}
+        beats = [dict(cue='visitor', actual=.5), dict(cue='return', actual=1.5)]
+        report = dict(artwork=artwork(actions, beats), frames=136)
+        # A different presentation delay on each side, plus a frame counter.
+        original = [np.full((120, 80, 3), (30 if 35 <= n < 92 else 228, n, 80), np.uint8)
+                    for n in range(report['frames'])]
+        result = list(screen_flips(iter(original), report))
+        turns = report['artwork']['turns']
+        self.assertEqual([t['switch'] for t in turns], [35, 92])
+        self.assertEqual([t['end'] - t['first'] for t in turns], [48, 48])
+        self.assertEqual([t['switch'] - t['first'] for t in turns], [24, 24])
+        self.assertEqual(len(result), len(original))
+        for src, dst in zip(original, result):
+            self.assertTrue(np.any(dst))
+            np.testing.assert_array_equal(src[60, 40], dst[60, 40])
+        with self.assertRaisesRegex(ValueError, 'visible screen switch'):
+            list(screen_flips(iter([original[0]] * len(original)), report))
+
     def test_slide_must_finish_after_async_delete_before_cut(self):
         plan = dict(frames=450, beats=[dict(cue=dict(id='reset'), slideDuration=.43)])
         beats = [dict(cue='reset', actual=6.917)]

@@ -172,8 +172,9 @@ can move more than 4.5 ticks during recovery. See `clock.recovered_bursts` and
 `clock.recovered_phase_runs`. During a native scroll, the sampler also
 compares the travel of moving rows across adjacent updates. When a scroll
 repeats a source sample or a confirmed jump skips a recorded picture, the
-exporter tries that take again. It looks ahead 300 ms and considers real
-pictures within 1.25 ticks of the target inside the affected gesture.
+exporter tries that take again. It looks ahead 500 ms and considers real
+pictures within 1.55 ticks of the target inside the affected gesture.
+For settings lists the client log supplies the actual start and duration.
 If that fails to improve the result, it tries the same lookahead with the
 original 0.95-tick bound (`tight_scroll_search`). It accepts a new full
 export if the number of jumps and held frames drops
@@ -445,6 +446,8 @@ Full-height dismissals have a dedicated override. A `sheet` track on a `sheetOut
 For a Stories turn between two live screens, set `params.storyTurn` to `next` or `previous` on an `open` cue. Both faces and their shading follow one track from [the motion profile](motion_profiles.json). The default lasts 0.48 × 1.25 seconds, or 36 frames at 60 fps. A scene can adjust one turn with `"motion": {"preview": {"move": {"duration": 0.52}}}` and keep the shared curve. A curve-only override keeps the base duration. Use `after` with `settled` to wait for the destination to finish moving. Check `direction.story_turns` in the capture report for actual start times, durations and occlusion.
 
 [Message Privacy](direction/message_privacy.json) uses four turns and two paid sends. Set `params.paymentStars` on the tap targeting `composer.send` and mark the action that actually sends the message with `sends`. For the first payment that action is the confirmation tap. The client starts the five Stars on enqueue and plays Telegram's reaction effect at the avatar. Allow the flight and burst to finish before leaving the chat. The recorder checks both against `direction.payment_stars`.
+
+[Who can message me](direction/message_privacy_legacy.json) flips the entire display, including the system clock. Use `"params": {"screenFlip": "left", "animated": false}` on an `open` cue and `"right"` for the return. The scene's `screenFlip` object specifies an even frame count and `easeInOutQuad` for the rotation angle. Schedule the navigation at the edge of the turn. The exporter detects the actual screen change near that cue, then projects each frame from the same recording with the original camera geometry. Keep taps clear of the turn. A 48-frame flip uses 24 frames on either side of the switch. Check `artwork.turns` for the first frame, actual switch and exclusive end.
 
 In a profiled scene, [cue overrides](timelines/more_upload.motion.json) supply base times. `--motion path.json` replaces that file. A track such as `{"duration":0.32}` inherits its role and lasts 0.4 seconds under the 1.25 multiplier. Use `{"duration":0.32,"role":"accent"}` for another role, or specify an explicit `quint`, `bezier` or `spring` instead. Explicit curves keep their shape parameters. The compiler scales track durations once. Tap holds, reading holds, delays, sticker rates, and video playback use their own clocks. The native glass opening and deletion particles retain Telegram's curves with scaled durations.
 

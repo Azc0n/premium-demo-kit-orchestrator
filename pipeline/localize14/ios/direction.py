@@ -57,18 +57,27 @@ def prepare_story(prepare, lang, name, root):
             if key in visitor:
                 owner[key] = visitor[key]
         owner['contacts'] = visitor['contacts'] + owner['contacts']
-        left['warmup'] = False
+        left['warmup'] = True
         if name == 'message_privacy':
             # Rehearse the locked chat and price slider without spending Stars
             # or remembering the payment decision before the recorded pass.
-            left['warmup'] = True
             paid = [rhs[1], open_screen('chat', peer)] + rhs[3:14] + [open_screen('freshMessagePrivacy')]
             for beat in paid + [lhs[4]]:
                 beat['warmup'] = False
             left['beats'] = (lhs[:2] + [open_screen('chat', peer, remember=True),
                               open_screen('resumeSettings')] + lhs[2:4] + paid + lhs[4:])
         else:
-            left['beats'] = lhs[:7] + [open_screen('chat', peer), open_screen('settings', scroll=0)] + lhs[7:]
+            # The legacy catalog used a taller intermediate crop. Rotate the
+            # visible viewport around the same pivot as the paid preview.
+            left.update(usefulHeight=603, stillBackground=True)
+            # Keep the catalog's relative scroll. It follows the native
+            # cosine track to its end without bezierPoint's 0.997 snap.
+            preview = [open_screen('chat', peer), open_screen('settings', scroll=0)]
+            # The catalog skips the privacy mutation during rehearsal. Keep
+            # the dependent preview and final geometry in the live pass.
+            for beat in preview + [lhs[7]]:
+                beat['warmup'] = False
+            left['beats'] = lhs[:7] + preview + lhs[7:]
     write(dst/'script.json', left)
     write(dst/'profile.json', owner)
     return dst, strings, {**options, **extras}

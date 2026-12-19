@@ -1339,10 +1339,14 @@ final class PeerInfoHeaderNode: ASDisplayNode {
             
             if self.isSettings, case let .user(user) = peer {
                 var subtitle = formatPhoneNumber(context: self.context, number: user.phone ?? "")
-                if TelegramOfflineDemo.isEnabled, let phone = user.phone, phone.hasPrefix("888") {
-                    // Offline there is no countries configuration, so an anonymous +888 number gets no mask: group it by three.
-                    let rest = Array(phone.dropFirst(3))
-                    subtitle = "+888 " + stride(from: 0, to: rest.count, by: 3).map { String(rest[$0 ..< min($0 + 3, rest.count)]) }.joined(separator: " ")
+                if TelegramOfflineDemo.isEnabled, let phone = user.phone {
+                    // Catalog numbers may already contain spaces. Use the
+                    // Fragment pattern from PhoneCountries.txt offline.
+                    let digits = cleanPhoneNumber(phone, removePlus: true)
+                    if digits.hasPrefix("888") {
+                        let mask = digits.count == 11 ? "XXX XXXX XXXX" : "XXX XXX XXX"
+                        subtitle = "+" + formatPhoneNumberToMask(digits, mask: mask)
+                    }
                 }
                 
                 // The offline promo demo keeps the username (its QR code encodes it) but shows only the number here.

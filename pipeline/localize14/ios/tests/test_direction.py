@@ -11,6 +11,41 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_legacy_privacy_turns_the_whole_display_with_no_payment(self):
+        catalog = read(P/'catalog.json')
+
+        def prepare(lang, key, root):
+            folder = root/key
+            folder.mkdir(parents=True)
+            for name in ('script', 'profile'):
+                write(folder/(name + '.json'), catalog[key][name])
+            return folder, {}, {}
+
+        with tempfile.TemporaryDirectory() as root:
+            path, _, _ = prepare_story(prepare, 'en', 'message_privacy_legacy', Path(root))
+            script = read(path/'script.json')
+            plan = apply_timeline(script, read(path/'profile.json'), directed=True)
+
+        self.assertTrue(plan['warmup'])
+        self.assertEqual(script['usefulHeight'], 603)
+        self.assertEqual(plan['checks']['loop'], ['t0', 'end'])
+        visible = {b['cue']['id']: b for b in script['beats']}
+        self.assertAlmostEqual(visible['scroll']['motion']['move']['duration'], 1.3)
+        self.assertEqual(visible['itemListScroll4']['params']['by'], 635)
+        self.assertNotIn('offset', visible['itemListScroll4']['params'])
+        self.assertNotIn('bezier', visible['itemListScroll4']['params'])
+        self.assertAlmostEqual(visible['itemListScroll4']['params']['duration'], 88/60, places=5)
+        self.assertEqual(visible['visitor']['screen'], 'chat')
+        self.assertEqual(visible['return']['screen'], 'settings')
+        self.assertFalse(any(b.get('paymentStars') or b.get('storyTurn') for b in plan['beats']))
+        flips = [b for b in plan['beats'] if b.get('screenFlip')]
+        self.assertEqual([b['screenFlip']['direction'] for b in flips], ['left', 'right'])
+        for beat in flips:
+            self.assertFalse(beat['warmup'])
+            self.assertFalse(visible[beat['cue']['id']]['params']['animated'])
+            self.assertEqual(beat['screenFlip']['frames'], 48)
+            self.assertEqual(beat['screenFlip']['easing'], 'easeInOutQuad')
+
     def test_paid_messages_warmup_and_live_effects(self):
         catalog = read(P/'catalog.json')
 

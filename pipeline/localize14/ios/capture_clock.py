@@ -124,7 +124,7 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
     last picture before a bin edge can show the same effect phase twice.
     Compare local changes over triples, keeping every replacement within one
     display interval on the first pass. A verified scroll retry can use
-    up to 1.25 ticks. No interpolation or reconstructed pixels.
+    up to 1.55 ticks. No interpolation or reconstructed pixels.
     """
     from functools import lru_cache
     import cv2 as cv
@@ -204,7 +204,7 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
                     or any(begin <= target < end for begin, end in effects))
         if i < len(initial) - 2 and eligible and abs(ticks[default] - target) < 1:
             wide = any(start <= target < end for start, end in extended_scrolls)
-            radius = 1.25 if wide else .95
+            radius = 1.55 if wide else .95
             lo, hi = np.searchsorted(ticks, [target - radius, target + radius])
             candidates.extend(k for k in range(lo, hi) if k != default and k in images
                               and (not wide or k in scroll))
@@ -346,7 +346,7 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
         # A skipped update in a dense scroll may pair with a repeat more
         # than a block later. Only widen the search for that gesture.
         extended = any(a < end and start < b for a, b in extended_scrolls)
-        lookahead = FPS // 2 if burst else (round(.3 * FPS) if extended else 5)
+        lookahead = FPS // 2 if burst or extended else 5
         lo, hi = max(0, start - 2), min(len(mapping), end + lookahead)
         first = int(mapping[lo])
         for old in [k for k in pictures if k < first]:
