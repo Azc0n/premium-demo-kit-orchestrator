@@ -324,6 +324,10 @@ def events(root):
         report['direction'].update(verify_client_effects(plan, report, rows('storyTurn '), rows('paymentStars ')))
         if plan['checks'].get('blockedScreenshot'):
             report['blocked_screenshot'] = blocked_screenshot(log, plan)
+        if plan['checks'].get('badgeFlights'):
+            from badge_flight import verify
+            report['badge_flights'] = verify(log, plan)
+            report['screen_width_pt'] = read(root/'taps.json')['screen_width_pt']
         if 'script_sha256' in plan:
             report['direction']['script_sha256'] = plan['script_sha256']
     return report

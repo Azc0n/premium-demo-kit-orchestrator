@@ -13,6 +13,13 @@ import judder as j
 
 
 class JudderTests(unittest.TestCase):
+    def test_badge_uses_scheduled_liftoff_and_ignores_the_static_list(self):
+        steps = [0, 34, 32, 0, 51, 45, 37, 0, 60, 53, 38, 0, 55, 39]
+        report = dict(beats=[dict(cue='toHeader', actual=1/60)],
+                      badge_flights=[dict(cue='toHeader', scheduled_delay_ms=50, frames=7)])
+        holds = j.effect_holds(steps, report)
+        self.assertEqual([(h['id'], h['frame'], h['held_frames']) for h in holds], [('toHeader', 7, 1)])
+
     def test_short_native_reaction_hold_requires_repeated_moving_samples_and_gap(self):
         steps = [0, 57, 55, 53, 0, 0, 0, 0, 120, 0, 0, 108, 67, 74]
         report = dict(reaction_windows=[[0, 14/60]], repeated_source_slots=[4, 5, 6, 7, 9, 10],

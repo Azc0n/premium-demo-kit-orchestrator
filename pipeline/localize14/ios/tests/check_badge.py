@@ -1,0 +1,95 @@
+"""Check the star actually appears and turns in the finished iOS video."""
+from fractions import Fraction
+import json
+from pathlib import Path
+import sys
+
+import av
+import cv2 as cv
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from badge_flight import POSES, studio_track
+
+
+def center(rect, width):
+    x, y, w, h = map(float, rect.strip('()').split(','))
+    return np.array([x + w/2, y + h/2]) * 720 / width
+
+
+def check_icon(masks, index, anchor):
+    x, y = np.rint(anchor).astype(int)
+    patch = masks[index][y-24:y+24, x-24:x+24]
+    stats = cv.connectedComponentsWithStats(patch.astype('u1'))[2][1:]
+    if not any(19 <= w <= 32 and 19 <= h <= 32 and area > 170
+               and abs(l + w/2 - 24) <= 3 and abs(t + h/2 - 24) <= 3
+               for l, t, w, h, area in stats):
+        raise ValueError(f'No resting badge at the expected position on frame {index}')
+
+
+def check_departure(masks, first, anchor):
+    # The return starts nearly face-on. A row sliding under the model
+    # leaves a second icon to the left, sometimes touching the first one.
+    x, y = np.rint(anchor).astype(int)
+    for i in range(first, first + 3):
+        patch = masks[i][y-85:y+52, x-60:x+75]
+        stats = cv.connectedComponentsWithStats(patch.astype('u1'))[2][1:]
+        icons = [(l, w, h) for l, t, w, h, area in stats if area >= 100]
+        if len(icons) != 1 or any(w > 1.32*h or l+w/2 < 54 for l, w, h in icons):
+            raise ValueError(f'Check for a second star leaving the list on frame {i}')
+
+
+def check(path):
+    report = json.loads(path.with_suffix('.json').read_text())
+    flights = report['badge_flights']
+    if not report['direction']['continuous'] or len(flights) != 2:
+        raise ValueError('Expected a single recording with two flights')
+    cues = {b['cue']: b['actual'] for b in report['beats']}
+    masks = []
+    with av.open(str(path)) as movie:
+        for i, frame in enumerate(movie.decode(video=0)):
+            if (frame.width, frame.height) != (720, 1080) or frame.pts*frame.time_base != Fraction(i, 60):
+                raise ValueError(f'Unexpected dimensions or timestamp at frame {i}')
+            b, g, r = cv.split(frame.to_ndarray(format='bgr24').astype('i2'))
+            masks.append((b > 150) & (b - np.minimum(r, g) > 62) & (b > r-4))
+    if len(masks) != report['frames']:
+        raise ValueError('Incomplete video')
+    track = studio_track()
+    for way, (flight, kind) in enumerate(zip(flights, ('pop', 'push'))):
+        lead = flight['lead_frames']
+        first = round(60*(cues[flight['cue']] + flight['scheduled_delay_ms']/1000)) + lead
+        a, b = [center(flight[key], report['screen_width_pt']) for key in ('source', 'target')]
+        poses = track[kind]['frames'][lead:]
+        check_icon(masks, first - 8, a)
+        check_icon(masks, first + len(poses) + 3, b)
+        if kind == 'push':
+            check_departure(masks, first, a)
+        if abs(poses[-1]['yaw'] - poses[0]['yaw'] - (1 if way else -1)*2*np.pi) > 1e-5:
+            raise ValueError('Expected one full turn')
+        # Match both edge-on poses and the broad faces between them. The
+        # avatar, unread dots and the touch indicator can also contain blue.
+        offsets = range(-3, 7)
+        samples = []
+        for n in range(5, 35):
+            pose = poses[n]
+            origin = a + (b-a)*[pose['x'], pose['y']] + np.array([pose['dx'], pose['dy']])*720/780
+            side = round((pose['h'] + 27)*720/780/track['starFill'])
+            alpha = cv.imread(str(POSES/pose['file']), cv.IMREAD_UNCHANGED)[:, :, 3]
+            expected = cv.resize(alpha, (side, side), interpolation=cv.INTER_AREA) > 120
+            x, y = np.rint(origin - np.array(track['starCenter'])*side).astype(int)
+            if x < 0 or y < 0 or x+side > 720 or y+side > 1080:
+                raise ValueError(f'Off-screen star pose at {first+n}')
+            scores = []
+            for shift in offsets:
+                seen = masks[first + n + shift][y:y+side, x:x+side]
+                scores.append(2*(expected & seen).sum() / (expected.sum() + seen.sum()))
+            samples.append(scores)
+        quality = np.median(samples, axis=0)
+        offset = offsets[quality.argmax()]
+        print(kind, 'median silhouette match', round(float(quality.max()), 3), 'offset in frames', offset)
+        if quality.max() < .72 or abs(offset) > 2:
+            raise ValueError(f'Check visible rotation and timing at {flight["cue"]}')
+
+
+if __name__ == '__main__':
+    check(Path(sys.argv[1]))

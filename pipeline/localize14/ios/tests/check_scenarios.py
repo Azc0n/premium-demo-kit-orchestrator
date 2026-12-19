@@ -22,6 +22,9 @@ def compile_fixture(language, scene, folder, motion_profile=None, directed=False
             dst, _, _ = prepare(language, scene, Path(temp))
         script = read(dst / 'script.json')
         plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile, directed=directed)
+        if plan['checks'].get('badgeFlights'):
+            from badge_flight import stage
+            stage(dst)
         motion = compiled_motion(script['beats'])
         if directed:
             print(language + '/' + scene, 'script_sha256', plan['script_sha256'], file=sys.stderr)

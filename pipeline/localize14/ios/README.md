@@ -284,6 +284,18 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Premium profile badge
+
+Run `./render.sh --ios profile_badge --check` and then `./render.sh --ios profile_badge` on the same simulator. The [five-second timeline](direction/profile_badge.json) keeps the catalog's two gestures. It arms each flight before the corresponding navigation tap. Keep the sticker on its 180-frame cycle when adjusting the return.
+
+The flights start on frames 27 and 149. The second tap takes place on frame 137 to give the chat 12 frames to load. Advancing that tap by six frames also advances the sticker reset. Resume the sticker at frame 108 so that the kiss and the loop keep their original phase. The judder detector checks the two flight windows for short holds and leaves the static list alone.
+
+`badge_flight.py` builds the path from the studio model's centre exposure at each 60 fps tick. Each flight makes one full turn. The client decodes the poses and measures both resting badge positions during rehearsal. Core Animation then plays the poses over Telegram's navigation on the same recording. The only post-production overlay in this scene is the touch indicator.
+
+Check `badge_flights` in the output report for 59 poses to the list and 54 frames back to the chat. The return has two extra ticks at the resting pose for the handoff from the row, followed by all 52 original poses. The exporter requires both rehearsed flights, cached playback and matching endpoints. Watch the two handoffs in the MP4 as well. A valid endpoint in the log cannot rule out a second badge appearing during navigation.
+
+Run `python pipeline/localize14/ios/tests/check_badge.py outputs/Directed-iOS/profile_badge.mp4` after export. It checks the visible badges at rest, looks for a double star leaving the list and compares the moving silhouette in the MP4 against 30 studio poses per flight. It reports the best timing offset in frames. The test allows two frames of variation in either direction and assumes the light iOS theme.
+
 ### Disable Sharing
 
 Run `./render.sh --ios pm_noforwards --check` and then `./render.sh --ios pm_noforwards` using the same open simulator. The [sharing script](direction/pm_noforwards.json) keeps the catalog's five gestures. The profile, menu and sheet each wait for their own control. The localized service notice uses the Last Seen text wave with a glint on its background. The album menu loses four actions in place. Leave the profile opening and the menu collapse on their native transitions. Retiming individual layers here moves the footer out of sync with the album. Telegram keeps the same chat and sticker clock running through the final zoom.

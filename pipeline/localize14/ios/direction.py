@@ -92,6 +92,9 @@ def compose(key, script, data):
     if '/' in key or not path.is_file():
         raise ValueError(f'No whole-feature direction for {key}')
     spec = read(path)
+    if spec.get('checks', {}).get('badgeFlights'):
+        from badge_flight import arm
+        arm(script)
     if key == 'animated_emoji':
         beats = script['beats']
         # Keep the localized catalog's story, including the pack tab and

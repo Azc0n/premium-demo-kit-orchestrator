@@ -255,6 +255,11 @@ def effect_holds(steps, report):
     Ignore starts, static tails, sustained reading pauses and smooth easing.
     """
     starts = report.get('previews', []) + report.get('playback', [])
+    if report.get('badge_flights'):
+        cues = {b['cue']: b['actual'] for b in report['beats']}
+        for flight in report['badge_flights']:
+            starts.append(dict(id=flight['cue'], frames=flight['frames'], fps=FPS,
+                               at=cues[flight['cue']] + flight['scheduled_delay_ms']/1000))
     for i, (start, end) in enumerate(report.get('reaction_windows', [])):
         starts.append(dict(id=f'reaction-{i+1}', at=start, frames=round((end-start)*FPS),
                            fps=FPS, reaction=True))
@@ -319,7 +324,8 @@ def inspect(path, report=None, under_rings=None):
         track.thread_count = 2
         steps = [0.]
         check_gaps = report and len(report.get('repeated_source_slots', [])) > MAX_HOLD
-        check_effects = report and (report.get('playback') or report.get('reaction_windows'))
+        check_effects = report and (report.get('playback') or report.get('reaction_windows')
+                                    or report.get('badge_flights'))
         def images():
             previous = None
             for n, frame in enumerate(movie.decode(track)):
