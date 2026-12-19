@@ -369,12 +369,6 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             if type(ratio) not in (float, int) or not .5 <= ratio <= 2:
                 raise ValueError('Expected a reaction landing scale between 0.5 and 2')
             row['reactionFlightFrames'] = frames
-        if beat.get('name') == 'tagFilterCrossfade' and 'revealFrames' in params:
-            frames = params['revealFrames']
-            if (type(frames) is not int or not 2 <= frames <= 120 or type(params.get('reverse')) is not bool
-                    or type(params.get('hold')) is not int or not 1 <= params['hold'] <= 6):
-                raise ValueError('Invalid tag reveal or layout hold')
-            row['tagReveal'] = dict(frames=frames, reverse=params['reverse'], hold=params['hold'])
         if params.get('paymentStars'):
             if beat['action'] != 'tap' or beat.get('target') != 'composer.send':
                 raise ValueError('Payment stars need a live send button')

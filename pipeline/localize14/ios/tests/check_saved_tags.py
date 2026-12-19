@@ -38,39 +38,41 @@ def check_flight(frames):
                 moving_frames=len(step) - first)
 
 
-def check_reveal(stack, reverse):
-    """The English reminder is fixed. Other text is replaced in reading order or in reverse."""
-    first, last = stack[0], stack[-1]
-    template = first[907:968, 150:665].copy()
-    old = first[310:842, 60:-55]
-    new = last[310:842, 60:-55]
-    old_ink = (old < 102) & (new > 175)
-    new_ink = (new < 102) & (old > 175)
-    if min(old_ink.sum(), new_ink.sum()) < 1000:
-        raise ValueError('Expected two distinct histories')
-    maximum = 0
-    mixed = 0
-    arrival = []
-    for frame in stack:
-        match = cv.matchTemplate(frame[832:1018, 75:], template, cv.TM_CCOEFF_NORMED)
+def check_filters(changes):
+    """Test both live list changes without prescribing a choreography for rows."""
+    def distance(a, b):
+        return float(cv.absdiff(a, b).mean())
+
+    results = []
+    histories = [[frame[310:842, 60:-55] for frame in stack] for stack in changes]
+    for stack in histories:
+        first, last = stack[0], stack[-1]
+        total = distance(first, last)
+        if total < 15:
+            raise ValueError('Expected two distinct histories')
+        if any(distance(frame, last) > .08 * total for frame in stack[-4:]):
+            raise ValueError('Unsettled history after filtering')
+        if min(np.std(frame) for frame in stack) < .30 * min(np.std(first), np.std(last)):
+            raise ValueError('Blank history during tag change')
+        before = np.array([distance(frame, first) for frame in stack])
+        after = np.array([distance(frame, last) for frame in stack])
+        fraction = before / (before + after)
+        middle = np.count_nonzero((fraction > .10) & (fraction < .90))
+        step = float(np.max(np.abs(np.diff(fraction))))
+        if middle < 4 or step > .50:
+            raise ValueError('Saved tag history changed abruptly')
+        results.append(dict(intermediate_frames=int(middle), largest_progress_step=round(step, 3)))
+    on, off = histories
+    if max(distance(on[-1], off[0]), distance(on[0], off[-1])) > .15 * distance(on[0], on[-1]):
+        raise ValueError('Clearing the tag failed to restore the original messages')
+    # Compare settled layouts only. Telegram can move shared rows in flight.
+    reminder = changes[0][0][907:968, 150:665]
+    for frame in (changes[0][-1], changes[1][0], changes[1][-1]):
+        match = cv.matchTemplate(frame[832:1018, 75:], reminder, cv.TM_CCOEFF_NORMED)
         _, score, _, (x, y) = cv.minMaxLoc(match)
-        if score < .95:
-            raise ValueError('The fixed reminder changed or disappeared')
-        maximum = max(maximum, abs(x - 75), abs(y - 75))
-        ink = frame[310:842, 60:-55] < 102
-        before = (ink & old_ink).sum(1)
-        after = (ink & new_ink).sum(1)
-        mixed = max(mixed, int(((before > 4) & (after > 4)).sum()))
-        arrival.append([after[:210].sum(), after[-210:].sum()])
-    if maximum > 1 or mixed > 2:
-        raise ValueError('Reminder moved or two sets of text appeared together')
-    # Avoid counting holds and near-zero opacity at the ends. Require the
-    # upper and lower bands to change at different times in opposite orders.
-    top, bottom = np.argmax(np.asarray(arrival) > np.asarray(arrival[-1]) * .5, axis=0)
-    gap = int(bottom - top)
-    if (gap if not reverse else -gap) < 3:
-        raise ValueError('The filter changed abruptly or in the wrong direction')
-    return dict(reminder_displacement_px=maximum, mixed_text_rows=mixed, lower_band_lag_frames=gap)
+        if score < .95 or max(abs(x - 75), abs(y - 75)) > 1:
+            raise ValueError('Anniversary reminder did not settle in place')
+    return results
 
 
 def signals(path, export):
@@ -124,7 +126,7 @@ def signals(path, export):
         if not min(widths) or max(widths) - min(widths) > 5:
             raise ValueError('The inline checkmark blinked or changed size')
         details['flight']['tick_width_px'] = [min(widths), max(widths)]
-        details['reveals'] = [check_reveal(stack, i == 1) for i, stack in enumerate(changes)]
+        details['filters'] = check_filters(changes)
     return np.asarray(samples).T, details
 
 

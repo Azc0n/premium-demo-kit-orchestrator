@@ -34,9 +34,10 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(steps['browse']['params']['toItem'], 'searchTags.item:t03🔑')
         for state in ('On', 'Off'):
             tap = steps['filter' + state]
-            self.assertNotIn('stage', tap['cue'])
-            self.assertEqual(graph['prepare' + state]['tagReveal'],
-                             dict(frames=32, reverse=state == 'Off', hold=2))
+            self.assertEqual(tap['cue']['stage']['role'], 'large')
+            prepare = steps['prepare' + state]
+            self.assertEqual(prepare['name'], 'observeTagFilter')
+            self.assertEqual(prepare['params'], dict(chip='t05✅'))
             self.assertEqual(tap['target'], 'searchTags.item:t05✅')
             self.assertEqual(tap['cue']['after'], 'prepare' + state)
             self.assertGreaterEqual(tap['cue']['delay'], .20)

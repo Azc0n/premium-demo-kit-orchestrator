@@ -457,6 +457,9 @@ final class OfflineDemoScriptRunner: NSObject {
         "tagFilterCrossfade": { runner, params in
             runner.armTagFilterCrossfade(params)
         },
+        "observeTagFilter": { runner, params in
+            runner.observeTagFilter(params)
+        },
         "logGeometry": { runner, params in
             if params["rememberPosition"]?.boolValue == true {
                 runner.demoRecordStartTops()
@@ -2866,7 +2869,8 @@ final class OfflineDemoScriptRunner: NSObject {
                                       flight: frames / 60, menu: menu / 60, landingScale: landingScale)
         }
         if kind == "tap", case let .target(name) = point, name.hasPrefix("searchTags.item:"),
-           let pending = OfflineDemoSavedTags.pendingFilterSwap, pending.revealFrames > 0 {
+           OfflineDemoSavedTags.nativeFilter, let history = self.targets.currentChat?.chatDisplayNode.historyNode {
+            self.stage.nativeList = history.layer
             self.easeTagPlaceholder(hold: hold)
         }
         if kind == "tap", let lift = beat.params?["controlPressScale"]?.doubleValue {
@@ -7288,6 +7292,7 @@ private final class OfflineDemoStage {
     private var scale: Double = 1
     private var busyUntil: Double = 0
     private var dismissal: OfflineDemoMotion.Track?
+    weak var nativeList: CALayer?
     private weak var reactionLayer: CALayer?
     private weak var reactionWindow: UIWindow?
     private var reactionSource = CGPoint.zero
@@ -7310,6 +7315,7 @@ private final class OfflineDemoStage {
         self.peak = stage.peak
         self.scale = scale
         self.dismissal = dismissal
+        self.nativeList = nil
         self.reactionLayer = nil
         self.reactionWindow = nil
         self.visibleGlyphs.removeAll()
@@ -7400,6 +7406,20 @@ private final class OfflineDemoStage {
 
     private func retime(_ animation: CAAnimation, layer: CALayer) -> CAAnimation? {
         guard CACurrentMediaTime() <= self.deadline else { return nil }
+        // Keep the actual ListView springs, removal callbacks and geometry.
+        // The motion profile changes only playback speed inside this list.
+        if let root = self.nativeList {
+            guard let property = animation as? CAPropertyAnimation, let key = property.keyPath,
+                  ["opacity", "transform.scale", "position"].contains(key), property.speed > 0,
+                  (0.08 ... 0.5).contains(property.duration / Double(property.speed)) else { return nil }
+            var owner = layer.superlayer
+            while let node = owner, node !== root { owner = node.superlayer }
+            guard owner === root, let slowed = property.copy() as? CAPropertyAnimation else { return nil }
+            slowed.speed /= Float(self.scale)
+            slowed.delegate = property.delegate
+            self.register("list." + key, slowed.duration / Double(slowed.speed))
+            return slowed
+        }
         // Keep the live item's native endpoints and completion (handoff to
         // the inline icon). Only the picked reaction gets the longer arc.
         if layer === self.reactionLayer, let track = self.reactionFlight,

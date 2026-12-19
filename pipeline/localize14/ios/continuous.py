@@ -63,6 +63,7 @@ def check_saved_tags(log, plan):
     chip = spec['chip']
     graph = {b['cue']['id']: b for b in plan.get('beats', [])}
     flight = graph.get('apply', {}).get('reactionFlightFrames')
+    native = graph.get('prepareOn', {}).get('name') == 'observeTagFilter'
     if flight:
         stage, = [r for r in log_rows(log, 'stage ') if r['cue'] == 'apply']
         required = {'reactionFlight', 'reactionGlyph', 'reactionBarTravel', 'position.y'}
@@ -85,6 +86,23 @@ def check_saved_tags(log, plan):
         if flight:
             if len(re.findall('^' + prefix + r'tagFilterPlaceholder$', log, re.M)) != 2:
                 raise ValueError('Expected two search label transitions')
+        if native:
+            if prepared or 'tagFilterReveal at ' in log:
+                raise ValueError('A custom overlay was armed for a native tag filter')
+            prepared = re.findall('^' + prefix + 'observeTagFilter chip ' + re.escape(chip)
+                                  + r' at x (-?\d+)$', log, re.M)
+            changes = re.findall('^' + prefix + r'nativeTagFilter (on|off) at ([\d.]+) rows (\d+)$', log, re.M)
+            if [r[0] for r in changes] != ['on', 'off']:
+                raise ValueError('Expected two native tag filter transactions')
+            stages = {r['cue']: r for r in log_rows(log, prefix + 'stage ')}
+            swaps = []
+            for (state, start, count), anchor in zip(changes, prepared):
+                stage = stages['filter' + state.title()]
+                if not int(count) or not any(k.startswith('list.') for k in stage['properties']):
+                    raise ValueError('Missing live tag filter rows or animations')
+                swaps.append((float(start), round(stage['longest'] * FPS), anchor))
+        elif flight:
+            # Previously recorded timelines carry reveal receipts.
             reveals = re.findall('^' + prefix + r'tagFilterReveal at ([\d.]+) (on|off) over (\d+) frames, '
                                  r'hold (\d+) about \(([\d.]+), [\d.]+\) pinned (true|false)$', log, re.M)
             if [r[1] for r in reveals] != ['on', 'off']:
@@ -115,7 +133,11 @@ def check_saved_tags(log, plan):
                                 anchor_x=float(anchor), frames=int(frames)))
     report = dict(chip=chip, scroll_pt=strip['to'] - strip['from'], filters=results)
     if flight:
-        report.update(flight_frames=flight, pinned_last_message=True)
+        report['flight_frames'] = flight
+        if native:
+            report['transition'] = 'ListView.AnimateFullTransition'
+        else:
+            report['pinned_last_message'] = True
     return report
 
 

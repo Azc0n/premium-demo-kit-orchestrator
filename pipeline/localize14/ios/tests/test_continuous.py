@@ -58,6 +58,26 @@ class TimelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.check_saved_tags(bad, plan)
 
+        plan['beats'] = [plan['beats'][0]] + [
+            dict(cue=dict(id='prepare' + suffix), name='observeTagFilter') for suffix in ('On', 'Off')]
+        for prefix in ('', 'warmup '):
+            for start, state in ((6.15, 'on'), (7.65, 'off')):
+                stage = dict(cue='filter' + state.title(), properties=['list.opacity', 'list.transform.scale'],
+                             longest=.375)
+                log += '\n' + prefix + 'stage ' + json.dumps(stage)
+                log += '\n' + prefix + f'nativeTagFilter {state} at {start+.4} rows 5'
+                log += '\n' + prefix + 'observeTagFilter chip t05✅ at x 183'
+        log = '\n'.join(line for line in log.splitlines() if 'tagFilterReveal' not in line
+                        and 'command tagFilterCrossfade' not in line)
+        result = c.check_saved_tags(log, plan)
+        self.assertEqual(result['transition'], 'ListView.AnimateFullTransition')
+        self.assertNotIn('pinned_last_message', result)
+        for bad in (log.replace('rows 5', 'rows 0'), log.replace('on at', 'off at'),
+                    log.replace('at x 183', 'at x 163'), log.replace('list.', 'other.'),
+                    log + '\ntagFilterReveal at 6.5'):
+            with self.assertRaises(ValueError):
+                c.check_saved_tags(bad, plan)
+
     def test_story_turn_detects_occlusion_but_allows_dark_corners(self):
         import numpy as np
         turn = dict(id='preview')

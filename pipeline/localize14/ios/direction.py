@@ -131,6 +131,14 @@ def compose(key, script, data):
         raise ValueError(f'{key}: changed action count')
     profile = load_profile('expressive')
     for cue, beat in zip(spec['cues'], beats):
+        if cue.pop('nativeFilter', False):
+            # Keep the catalog's localized tag. Observe the normal filter
+            # transaction instead of preparing a picture of the history.
+            chip = beat.get('params', {}).get('chip')
+            if cue.get('match') != 'tagFilterCrossfade' or beat.get('name') != cue['match'] or not chip:
+                raise ValueError(f'{key}: expected a tag filter for {cue["id"]}')
+            cue['match'] = beat['name'] = 'observeTagFilter'
+            beat['params'] = dict(chip=chip)
         if cue.pop('nativePanel', False):
             # Keep the localized pack and offset. A regular scroll gives the
             # scheduler the real end time, including the shared motion scale.
