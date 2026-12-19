@@ -2630,7 +2630,8 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
                 self.messagePass.awaitingEffect = cue.id
             }
-            self.stage.start(cue, scale: self.script.nativeDurationScale)
+            self.stage.start(cue, scale: self.script.nativeDurationScale,
+                             dismissal: beat.name == "dismissOverlays" ? beat.motion?.move : nil)
             if beat.name == "folderTagsGeometry", let tabs = self.chatListController?.demoFolderTabsView {
                 self.stage.accent(tabs.layer)
             }
@@ -7150,13 +7151,14 @@ private final class OfflineDemoStage {
     private var deadline: Double = 0
     private var scale: Double = 1
     private var busyUntil: Double = 0
+    private var dismissal: OfflineDemoMotion.Track?
     private var navigating = 0
     private var counts: [String: Int] = [:]
     private var roles: [String: String] = [:]
     private var longest: [String: Double] = [:]
     private var layerKeys: [String: Set<String>] = [:]
 
-    func start(_ cue: OfflineDemoTimeline.Cue, scale: Double) {
+    func start(_ cue: OfflineDemoTimeline.Cue, scale: Double, dismissal: OfflineDemoMotion.Track?) {
         guard let stage = cue.stage, TelegramOfflineDemo.isEnabled else { return }
         Self.install()
         Self.current = self
@@ -7164,6 +7166,7 @@ private final class OfflineDemoStage {
         self.role = stage.role
         self.peak = stage.peak
         self.scale = scale
+        self.dismissal = dismissal
         self.deadline = CACurrentMediaTime() + stage.window
         self.roles[cue.id] = stage.role
     }
@@ -7241,8 +7244,10 @@ private final class OfflineDemoStage {
               !basic.isCumulative, !basic.autoreverses, basic.repeatCount == 0, basic.repeatDuration == 0,
               basic.timeOffset == 0, basic.speed > 0, basic.byValue == nil,
               (0.10 ... 0.72).contains(basic.duration / Double(basic.speed)) else { return nil }
-        let length = basic.duration * self.scale
-        let track = OfflineDemoMotion.Track(duration: length, peak: self.peak)
+        // A directed dismissal keeps the menu, dimming and extracted message
+        // on the same curve. The track is already in scaled timeline seconds.
+        let track = self.dismissal ?? OfflineDemoMotion.Track(duration: basic.duration * self.scale, peak: self.peak)
+        let length = self.dismissal == nil ? track.duration : track.duration * Double(basic.speed)
         let result = CAKeyframeAnimation(keyPath: key)
         switch key {
         case "opacity", "cornerRadius", "transform.scale", "transform.scale.x", "transform.scale.y",

@@ -100,7 +100,7 @@ private final class PeerCopyProtectionInfoSheetContent: CombinedComponent {
             let theme = environment.theme
             let strings = environment.strings
             
-            let sideInset: CGFloat = (TelegramOfflineDemo.keepCopyProtectionSheet ? 37.0 : 30.0) + environment.safeInsets.left
+            let sideInset: CGFloat = (TelegramOfflineDemo.keepCopyProtectionSheet ? 31.0 : 30.0) + environment.safeInsets.left
             let textSideInset: CGFloat = 30.0 + environment.safeInsets.left
             
             let titleFont = Font.bold(24.0)
@@ -292,7 +292,7 @@ private final class PeerCopyProtectionInfoSheetContent: CombinedComponent {
                         }
                     }
                 ),
-                availableSize: CGSize(width: context.availableSize.width - (TelegramOfflineDemo.keepCopyProtectionSheet ? 22.0 : (TelegramOfflineDemo.isEnabled ? 16.0 : 30.0)) * 2.0, height: 52.0),
+                availableSize: CGSize(width: context.availableSize.width - (TelegramOfflineDemo.isEnabled ? 16.0 : 30.0) * 2.0, height: 52.0),
                 transition: .immediate
             )
             context.add(button
@@ -362,10 +362,8 @@ final class PeerCopyProtectionInfoSheetComponent: CombinedComponent {
                 // the compact sheet must stop at the same line as the composer.
                 sheetSize.height = min(sheetSize.height, windowHeight + (TelegramOfflineDemo.keepCopyProtectionSheet ? 0.0 : 14.0))
             }
-            // The glass container has a 6 pt gutter on each side. Extend the
-            // sheet beneath the crop so the content and CTA use the full width.
-            let bleed: CGFloat = TelegramOfflineDemo.keepCopyProtectionSheet ? 6.0 : 0.0
-            sheetSize.width += bleed * 2.0
+            // SheetComponent already drops the glass gutters in the phone demo.
+            // Keep the entire top corner arcs inside the recorded viewport.
             let sheet = sheet.update(
                 component: SheetComponent<EnvironmentType>(
                     content: AnyComponent<EnvironmentType>(PeerCopyProtectionInfoSheetContent(
@@ -404,7 +402,7 @@ final class PeerCopyProtectionInfoSheetComponent: CombinedComponent {
             )
             
             context.add(sheet
-                .position(CGPoint(x: sheetSize.width / 2.0 - bleed, y: sheetSize.height / 2.0))
+                .position(CGPoint(x: sheetSize.width / 2.0, y: sheetSize.height / 2.0))
             )
             
             if let controller = controller(), !controller.automaticallyControlPresentationContextLayout {

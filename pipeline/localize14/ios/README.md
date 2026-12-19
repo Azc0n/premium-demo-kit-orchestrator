@@ -288,9 +288,15 @@ The demo client applies the selected curve to eligible short layer animations in
 
 Run `./render.sh --ios pm_noforwards --check` and then `./render.sh --ios pm_noforwards` using the same open simulator. The [sharing script](direction/pm_noforwards.json) keeps the catalog's five gestures. The profile, menu and sheet each wait for their own control. The localized service notice uses the Last Seen text wave with a glint on its background. The album menu loses four actions in place. Leave the profile opening and the menu collapse on their native transitions. Retiming individual layers here moves the footer out of sync with the album. Telegram keeps the same chat and sticker clock running through the final zoom.
 
-The two `move` tracks on `hideMessages` and `showMessages` control the screenshot preview. Keep `resetNoForwards` one tick before `showMessages`. Turning sharing back on earlier can restore history opacity during the hold. The client uses Telegram's localized screenshot title and icon. The visible keyboard strip in the illustration comes from the original `pm-keyboard.png`. There is no typing in this scene.
+The phone demo already removes the sheet's side gutters. Give the sheet the full viewport width so both rounded top corners stay visible. The menu starts closing 98 frames after the four actions start dissolving. The 828-frame loop covers five full cycles of the dinosaur sticker.
+
+On a staged `dismissOverlays` cue, an optional `move` track applies one duration and curve to the native menu shrink, fade, background and album return. The stage window controls which animations are picked up. The motion profile scales the track once. Here the transition lasts 33 frames, followed by 9 frames before the screenshot flash. Without a track the usual per-layer timing applies.
+
+The two `move` tracks on `hideMessages` and `showMessages` control the screenshot preview. Keep `resetNoForwards` one tick before `showMessages`. Turning sharing back on earlier can restore history opacity during the hold. The client uses Telegram's localized screenshot title and icon. The visible keyboard strip in the illustration comes from the original `pm-keyboard.png`. Its opaque corners contain a different wallpaper. The client masks them to the keyboard's rounded outline so the live wallpaper continues behind the keyboard during the zoom. There is no typing in this scene.
 
 Check `blocked_screenshot` in the output report. Warm-up and capture both verify that the menu collapsed in place and the history stayed hidden during the reset. The exporter checks the title area and looks for message edges or sticker colors on the pink wallpaper throughout the hold. These visual checks depend on this scene's palette and layout. Review the actual text and the entry and exit in the MP4.
+
+Run `python pipeline/localize14/ios/tests/check_sharing.py outputs/Directed-iOS/pm_noforwards.mp4` with the matching JSON report beside the English MP4. It measures the visible depth of both sheet corners, checks for a color seam next to the keyboard and tracks the shrinking menu against the photo album. Only moving frames count towards the dismissal check.
 
 ### Individual catalog takes
 

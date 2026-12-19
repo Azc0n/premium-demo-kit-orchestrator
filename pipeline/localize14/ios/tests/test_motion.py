@@ -31,6 +31,19 @@ class MotionTests(unittest.TestCase):
         self.assertTrue(all('motion' not in beat for beat in take['script']['beats']))
         verify_motion({}, [{'cue': 'attach'}], [])
 
+    def test_native_dismissal_uses_one_scaled_track(self):
+        beats = {'close': dict(action='command', name='dismissOverlays', cue=dict(id='close'))}
+        config = {'close': dict(move=dict(duration=.44, bezier=[.32, .04, .32, 1]))}
+        profile = load_profile('expressive')
+        with self.assertRaisesRegex(ValueError, 'motion role'):
+            apply_motion(beats, config, profile)
+        beats['close']['cue']['stage'] = dict(role='large')
+        apply_motion(beats, config, profile)
+        move = beats['close']['motion']
+        self.assertAlmostEqual(move['move']['duration'], .55)
+        with self.assertRaisesRegex(ValueError, 'timing mismatch'):
+            verify_motion({'close': move}, [dict(cue='close', motionDuration=.25)], [], beats)
+
     def test_story_turn_can_be_tuned_without_retiming_other_navigation(self):
         profile = load_profile('expressive')
         beats = {key: dict(action='open', cue=dict(id=key)) for key in ('plain', 'in', 'out')}

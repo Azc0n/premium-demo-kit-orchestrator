@@ -230,6 +230,13 @@ def verify_direction(plan, report, stages, navigation):
     expected = {i: b['cue']['stage']['role'] for i, b in live.items() if 'stage' in b['cue']}
     if len(stages) != len(expected) or {e['cue']: e['role'] for e in stages} != expected:
         raise ValueError('Missing native motion receipts. Check the installed demo build')
+    for stage in stages:
+        key = stage['cue']
+        move = report['motion'].get(key, {}).get('move')
+        # A scheduled beat alone cannot prove the native layers were retimed.
+        if move and live[key].get('name') == 'dismissOverlays':
+            if not stage['layers'] or abs(stage['longest'] - move['duration']) > .001:
+                raise ValueError(f'Native dismissal duration mismatch for {key}')
     gates = {i for i, b in live.items() if 'settled' in b['cue']}
     if not gates or {e['id'] for e in report['settled']} != gates:
         raise ValueError('Incomplete interface readiness checks')

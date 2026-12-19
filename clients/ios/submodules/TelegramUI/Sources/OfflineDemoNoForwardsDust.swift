@@ -268,7 +268,7 @@ final class OfflineDemoBlockedScreenshot {
     private let shutter = CALayer()
     private let outline = CAShapeLayer()
     private let heading = UIView()
-    private let keys: UIImageView
+    private let keys = UIView()
     private let restoreStatus: () -> Void
     private let clipped: Bool
     private let height: CGFloat
@@ -276,14 +276,13 @@ final class OfflineDemoBlockedScreenshot {
     init?(screen: UIView, history: UIView, height: CGFloat, title: String, restoreStatus: @escaping () -> Void) {
         guard let parent = screen.superview, screen.window != nil, height > 0, height < screen.bounds.height,
               let dir = OfflineDemoScript.scriptDirectory,
-              let image = UIImage(contentsOfFile: dir.appendingPathComponent("pm-keyboard.png").path),
+              let image = UIImage(contentsOfFile: dir.appendingPathComponent("pm-keyboard.png").path)?.cgImage,
               let icon = UIImage(bundleImageName: "Stories/ScreenshotsOffIcon") else { return nil }
         self.screen = screen
         self.history = history
         self.restoreStatus = restoreStatus
         self.height = height
         self.clipped = screen.clipsToBounds
-        self.keys = UIImageView(image: image)
 
         let w = screen.bounds.width
         self.ground.frame = screen.frame
@@ -339,7 +338,21 @@ final class OfflineDemoBlockedScreenshot {
         self.outline.lineWidth = 3.4 * unit
         self.outline.lineCap = .round
         self.ground.layer.addSublayer(self.outline)
-        self.keys.frame = CGRect(x: 0, y: height, width: w, height: w * image.size.height / image.size.width)
+        // The RGB keyboard capture includes its original wallpaper outside
+        // the key plane. Keep only the interior and let the real chat show
+        // through the continuous corners, including during the zoom.
+        let pixels = CGSize(width: image.width, height: image.height)
+        self.keys.frame = CGRect(x: 0, y: height, width: w, height: w * pixels.height / pixels.width)
+        let keyLayer = self.keys.layer
+        keyLayer.contents = image
+        keyLayer.contentsRect = CGRect(x: 0, y: 0, width: 1, height: 1)
+            .insetBy(dx: 3 / pixels.width, dy: 3 / pixels.height)
+        keyLayer.masksToBounds = true
+        keyLayer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        keyLayer.cornerCurve = .continuous
+        keyLayer.cornerRadius = 30 * unit
+        keyLayer.borderColor = UIColor.white.withAlphaComponent(0.55).cgColor
+        keyLayer.borderWidth = 0.65 * unit
         self.keys.isUserInteractionEnabled = false
         screen.addSubview(self.keys)
         screen.clipsToBounds = true

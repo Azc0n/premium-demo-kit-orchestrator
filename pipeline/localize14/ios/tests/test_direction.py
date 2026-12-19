@@ -29,6 +29,18 @@ class DirectedTests(unittest.TestCase):
             self.assertNotIn('stage', cues[key]['cue'])
         self.assertEqual(cues['redHighlight']['params']['items'],
                          cues['removeRestrictedItems']['params']['items'])
+        # Slow down the dismissal itself without delaying its start or the flash.
+        close = cues['dismissOverlays']['cue']
+        self.assertEqual(close['after'], 'removeRestrictedItems')
+        self.assertAlmostEqual(close['delay'] * 60, 98, places=4)
+        self.assertEqual(close['stage']['role'], 'large')
+        self.assertEqual(cues['hideMessages']['cue']['after'], 'dismissOverlays')
+        self.assertAlmostEqual(cues['hideMessages']['cue']['delay'] * 60, 9)
+        self.assertAlmostEqual(cues['dismissOverlays']['motion']['move']['duration'] * 60, 33)
+        self.assertEqual(plan['frames'], 828)
+        # The preroll still lands on the first frame of the dinosaur's loop.
+        sticker = cues['playSticker']['params']
+        self.assertEqual((sticker['frame'] + round(30 * sticker['rate'])) % 160, 0)
         self.assertEqual(cues['resetNoForwards']['cue']['after'], 'hideMessages')
         self.assertEqual(cues['showMessages']['cue']['after'], 'resetNoForwards')
         # The protection change relayouts the chat and can restore history
@@ -348,6 +360,20 @@ class DirectedTests(unittest.TestCase):
         drags = [b for b in plan['beats'] if b.get('dragRing')]
         self.assertEqual(len(drags), 2)
         self.assertAlmostEqual(drags[-1]['dragDuration'], 2 / 3 * 1.25)
+
+    def test_dismissal_checks_the_real_layers_without_changing_other_cues(self):
+        plan = dict(beats=[dict(action='command', name='dismissOverlays',
+                                cue=dict(id='close', at=0, stage=dict(role='large'))),
+                           dict(action='tap', cue=dict(id='next', after='close', settled='@chat'))])
+        report = dict(frames=90, transitions=[], motion={'close': dict(move=dict(duration=.55))},
+                      settled=[dict(id='next', at=.63)],
+                      beats=[dict(cue='close', actual=0), dict(cue='next', actual=.8)])
+        stage = dict(cue='close', role='large', layers=8, longest=.55)
+        verify_direction(plan, report, [stage], [])
+        for bad in [dict(stage, longest=.25), dict(stage, layers=0)]:
+            with self.assertRaisesRegex(ValueError, 'dismissal duration'):
+                verify_direction(plan, report, [bad], [])
+        verify_direction(plan, dict(report, motion={}), [dict(stage, longest=.25)], [])
 
     def test_receipts_required_for_publication(self):
         plan = dict(beats=[dict(action='open', cue=dict(id='chat', at=0, stage=dict(role='large'))),

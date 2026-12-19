@@ -43,7 +43,7 @@ def validate(cue, beat, config):
         'sizePulse': ('zoomIn', 'zoomOut', 'scale', 'hold'),
         'playSticker': ('stickers',),
         'scroll': ('move',),
-        'hideMessages': ('move',), 'showMessages': ('move',),
+        'dismissOverlays': ('move',), 'hideMessages': ('move',), 'showMessages': ('move',),
         'tap': ('hold',),
         'longPress': ('hold',), 'press': ('hold',), 'hold': ('hold',),
         'drag': ('move', 'settle', 'release'), 'swipe': ('move', 'settle', 'release'),
@@ -54,6 +54,8 @@ def validate(cue, beat, config):
         native = beat.get('cue', {}).get('native', [])
         allowed += tuple('sheet' if part in ('sheetIn', 'sheetOut') else part
                          for part in native if part in ('sheetIn', 'sheetOut', 'bounce', 'flight'))
+    if beat.get('name') == 'dismissOverlays' and 'move' in config and 'stage' not in beat.get('cue', {}):
+        raise ValueError(f'Native dismissal needs a motion role for {cue}')
     fields(config, cue, allowed)
     for key, value in config.items():
         path = f'{cue}.{key}'
@@ -214,7 +216,7 @@ def verify_motion(config, beats, events, actions=None):
         action = (actions or {}).get(cue, {})
         if action.get('action') == 'tap':
             expected = values.get('hold', action.get('hold', .033))
-        elif action.get('storyTurn') or action.get('name') in ('hideMessages', 'showMessages'):
+        elif action.get('storyTurn') or action.get('name') in ('dismissOverlays', 'hideMessages', 'showMessages'):
             expected = values['move']['duration']
         elif action.get('action') == 'scroll':
             expected = values['move']['duration']
