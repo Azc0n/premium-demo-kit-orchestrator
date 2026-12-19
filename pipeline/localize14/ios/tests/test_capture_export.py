@@ -344,6 +344,21 @@ class CaptureExportTests(unittest.TestCase):
             aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll, scroll_only=scroll_only)
             self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
 
+    def test_text_reflow_prefers_travel_to_changes_in_ink_coverage(self):
+        rng = np.random.default_rng(42)
+        page = rng.integers(0, 230, (620, 360), dtype=np.uint8)
+        offsets = [0, 3, 6, 9, 11, 12, 15, 18, 21]
+        scroll = {i: page[y:y+540].copy() for i, y in enumerate(offsets)}
+        proxies = {i: np.zeros((180, 120), np.uint8) for i in scroll}
+        proxies[3][:45] = 80
+        ticks = np.array([0., 1., 2., 2.8, 3.2, 4., 5., 6., 7.])
+        selected = np.array([0, 1, 2, 4, 5, 6, 7, 8])
+        normal = motion_window(proxies, ticks, selected, 0, scroll=scroll)
+        self.assertEqual(normal.tolist(), selected.tolist())
+        aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll, text_motion=True)
+        self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
+        self.assertTrue(np.all(np.diff(aligned) > 0))
+
     def test_fast_grid_recovers_an_intermediate_commit_when_point_tracking_fails(self):
         rng = np.random.default_rng(42)
         grid = rng.integers(0, 230, (780, 360), dtype=np.uint8)

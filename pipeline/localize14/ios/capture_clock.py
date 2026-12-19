@@ -117,7 +117,7 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
 
 
 def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False,
-                  effects=(), extended_scrolls=()):
+                  effects=(), extended_scrolls=(), text_motion=False):
     """Select whole pictures in presentation order. Pin two frames at either end.
 
     An effect can update in a different commit than the menu behind it. The
@@ -180,6 +180,12 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
         if scroll:
             u, v = translation(a, b), translation(b, c)
             if u is not None and v is not None and u*v > 0:
+                # During a font change, ink coverage can double while the
+                # paragraph itself moves steadily. Prefer measured travel
+                # when the rows agree. Keep the tile score as a tie-breaker.
+                if text_motion:
+                    excess = max(0., abs(u-v) - .07 * (abs(u) + abs(v)) - .25)
+                    return .08 * cost + 3. * min(14., excess)**2
                 # Leave room for easing. Penalize sudden changes in travel,
                 # never a particular scroll speed or destination.
                 excess = max(0., abs(u-v) - .08 * (abs(u) + abs(v)) - .3)
@@ -332,8 +338,9 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
     clock['recovered_phase_runs'] = recover_phase_runs(ticks, mapping)
     clock['recovered_bursts'] = recover_bursts(ticks, mapping, contacts)
     original = mapping.copy()
+    text_motion = any(e.get('part') == 'reflow' for e in transitions)
     intervals = [(e['at'] * FPS, (e['at'] + e['duration']) * FPS)
-                 for e in transitions if e.get('part') == 'scroll']
+                 for e in transitions if e.get('part') in ('scroll', 'reflow')]
     intervals.extend(extended_scrolls)
     pictures, images, scroll = {}, {}, {}
     cursor = -1
@@ -371,7 +378,7 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
             # Lock the two pictures already delivered, but evaluate repeat
             # permission at the boundary against the original clock.
             chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2],
-                                   scroll=scroll, scroll_only=scroll_only, effects=effects,
+                                   scroll=scroll, scroll_only=scroll_only, effects=effects, text_motion=text_motion,
                                    extended_scrolls=() if tight_scroll_search else extended_scrolls)
             mapping[start:end] = chosen[start-lo:end-lo]
         for k in mapping[start:end]:
@@ -427,6 +434,9 @@ def select_frames(decoded, pts, time_base, width, report):
     scroll = bool(report.get('extended_scrolls')) or any(
         event.get('part') == 'scroll' for event in report.get('transitions', ()))
     effects = [(a * FPS, b * FPS) for a, b in report.get('reaction_windows', ())]
+    effects.extend((round(a * FPS), round(b * FPS)) for a, b in report.get('editor_windows', ()))
+    effects.extend((e['at'] * FPS, (e['at'] + e['duration']) * FPS)
+                   for e in report.get('transitions', ()) if e.get('part') == 'reflow')
     motion = (scroll or effects or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
     if motion:
         ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase

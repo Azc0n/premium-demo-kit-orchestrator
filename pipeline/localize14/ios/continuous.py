@@ -352,6 +352,16 @@ def events(root):
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
     if 'article' in plan['checks']:
         article = report['article'] = check_article(log, plan)
+        if 'heading_frames' in article:
+            report['transitions'].append(dict(id='heading', part='reflow', at=article['heading_start'],
+                                               duration=article['heading_frames'] / FPS))
+            # Opening the editor, showing its menu and closing the editor
+            # each start on release. Bound sampling to the next 400 ms.
+            report['editor_windows'] = []
+            for beat in beats:
+                if beat['cue'] in ('expand', 'format', 'send'):
+                    release = beat['actual'] + article['control_holds'][beat['cue']]
+                    report['editor_windows'].append([release, release + .4])
         # Feed the editor's actual server animation into the same clock as
         # native list scrolls. A command has no synthetic drag duration.
         report['transitions'].append(dict(id='scroll', part='scroll', at=article['scroll_start'],

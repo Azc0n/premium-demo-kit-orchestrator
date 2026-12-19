@@ -1,7 +1,7 @@
 """One authored cue graph per feature, independent of the catalog timecodes."""
 from copy import deepcopy
 from native import P, read, write
-from motion import load_profile
+from motion import load_profile, number, track
 
 CROSS_SCREEN = {'last_seen': ('A', 'B'), 'message_privacy': ('S', 'C'), 'message_privacy_legacy': ('A', 'B')}
 
@@ -96,6 +96,14 @@ def compose(key, script, data):
         from badge_flight import arm
         arm(script)
     if spec.get('checks', {}).get('article'):
+        media, = (c['params'] for c in spec['cues'] if c.get('match') == 'richEditorAnimate')
+        duration = media['headingDuration']
+        track(dict(duration=duration, bezier=media['headingCurve']), 'article.heading')
+        # The second line starts changing at 21.5% and the lead takes
+        # two extra frames. Both must finish before the real text returns.
+        number(media['headingBlend'], 'article.headingBlend', 1 / 60, .785 * duration - 2 / 60)
+        if round(60 * duration) != spec['checks']['article']['headingFrames']:
+            raise ValueError('Article heading duration does not match the frame count')
         # The editor can leave a global overlay controller registered after
         # dismissal. Finish the same cleanup used between rehearsal and capture.
         posts = [i for i, b in enumerate(script['beats']) if b.get('name') == 'richEditorSend']

@@ -263,6 +263,24 @@ class ReceiptTests(unittest.TestCase):
         for name in ('intro', 'photo', 'scroll', 'table', 'send'):
             self.assertNotIn('stage', by_id[name]['cue'])
 
+    def test_article_heading_uses_the_authored_curve_and_short_face_change(self):
+        source = read(P/'catalog.json')['rich_formatting']
+        script = copy.deepcopy(source['script'])
+        plan = apply_timeline(script, copy.deepcopy(source['profile']), directed=True)
+        params, = (b['params'] for b in script['beats'] if b.get('name') == 'richEditorAnimate')
+        self.assertEqual(plan['checks']['article']['headingFrames'], 28)
+        self.assertAlmostEqual(params['headingBlend'] * 60, 3)
+        self.assertEqual(params['headingCurve'], [.32, 0, .29, 1])
+
+        for key, value in [('headingCurve', [0, 0, 1]), ('headingCurve', [1.2, 0, .4, 1]),
+                           ('headingBlend', 0), ('headingBlend', .4), ('headingDuration', .6)]:
+            spec = read(P/'direction/rich_formatting.json')
+            media, = (c['params'] for c in spec['cues'] if c.get('match') == 'richEditorAnimate')
+            media[key] = value
+            with self.subTest(key=key, value=value), patch('direction.read', return_value=spec):
+                with self.assertRaisesRegex(ValueError, 'article.heading|Article heading'):
+                    apply_timeline(copy.deepcopy(source['script']), copy.deepcopy(source['profile']), directed=True)
+
     def test_article_heading_must_remain_visible_and_grow_over_multiple_frames(self):
         def sample(width):
             rgb = np.full((540, 360, 3), 250, np.uint8)

@@ -316,9 +316,12 @@ extension OfflineDemoScriptRunner {
         RichTextAttachmentScreen.demoWrapHeading = nil
         if let duration = params["headingDuration"]?.doubleValue, duration >= 1.0 / 60.0,
            let leadIndex = RichTextAttachmentScreen.demoItalicBlockOnHeading, leadIndex > 0 {
+            let curve = params["headingCurve"]?.arrayValue?.compactMap { $0.doubleValue } ?? [0.30, 0, 0.24, 1]
+            let blend = params["headingBlend"]?.doubleValue ?? 0.05
             RichTextAttachmentScreen.demoWrapHeading = { [weak self] measure, apply in
                 guard let self else { apply(); return }
-                self.richHeading(duration: duration, leadIndex: leadIndex, measure: measure, apply: apply)
+                self.richHeading(duration: duration, curve: curve, blend: blend, leadIndex: leadIndex,
+                                 measure: measure, apply: apply)
             }
         }
         RichTextAttachmentScreen.demoWrapInsert = { [weak self] kind, insert in
@@ -341,7 +344,8 @@ extension OfflineDemoScriptRunner {
     /// Match each run that stays on the same pair of lines across the edit.
     /// Both sets of glyphs come from the editor's own paragraph renderer.
     /// The new line drops clear before it travels back to the leading edge.
-    private func richHeading(duration: Double, leadIndex: Int, measure: () -> [CGRect], apply: () -> Void) {
+    private func richHeading(duration: Double, curve: [Double], blend: Double, leadIndex: Int,
+                             measure: () -> [CGRect], apply: () -> Void) {
         guard let views = OfflineDemoRichFormattingReveal.editorViews() else { apply(); return }
         let canvas = views.canvas
         func paragraphs() -> [UIView] {
@@ -386,8 +390,8 @@ extension OfflineDemoScriptRunner {
         guard !lines.isEmpty else { return }
         let frames = Int((duration * 60).rounded())
         let times = (0 ... frames).map { Double($0) / Double(frames) }
-        func ease(_ t: Double, _ a: Double, _ b: Double) -> CGFloat {
-            CGFloat(OfflineDemoRichFormattingReveal.progress((t - a) / (b - a), [0.30, 0.0, 0.24, 1.0]))
+        func ease(_ t: Double, _ a: Double, _ b: Double, path: [Double]? = nil) -> CGFloat {
+            CGFloat(OfflineDemoRichFormattingReveal.progress((t - a) / (b - a), path ?? curve))
         }
         func animate(_ layer: CALayer, _ key: String, _ values: [Any]) {
             let track = CAKeyframeAnimation(keyPath: key)
@@ -421,20 +425,31 @@ extension OfflineDemoScriptRunner {
         for child in canvas.subviews where String(describing: type(of: child)) == "CaretView" {
             animate(child.layer, "opacity", times.map { ease($0, 0.80, 1.0) })
         }
+        // Change faces early, independently of the longer reflow. Use
+        // complementary smoothstep weights to avoid a dip in contrast.
+        func changeFace(_ before: CALayer, _ after: CALayer, at start: Double, length: Double) {
+            let weights = times.map { t -> Double in
+                let u = min(1.0, max(0.0, (t - start) * duration / length))
+                return u * u * (3.0 - 2.0 * u)
+            }
+            animate(before, "opacity", weights.map { 1.0 - $0 })
+            animate(after, "opacity", weights)
+        }
         for line in lines {
             let a = line.from.insetBy(dx: -1, dy: 0)
             let b = line.to.insetBy(dx: -1, dy: 0)
             let wrapping = b.midY - a.midY > a.height * 0.65
             let before = piece(oldTitle, oldFrame, a)
             let after = piece(newTitle, title.frame, b)
-            let positions = times.map { t -> NSValue in
-                let x = ease(t, wrapping ? 0.23 : 0.12, wrapping ? 1 : 0.88)
-                let y = ease(t, 0, wrapping ? 0.48 : 0.76)
+            // The first line grows while the next line drops clear.
+            // Share the horizontal track with size to pin the leading edge.
+            let horizontal = times.map { ease($0, wrapping ? 0.18 : 0.07, wrapping ? 1 : 0.86) }
+            let positions = zip(times, horizontal).map { t, x -> NSValue in
+                let y = wrapping ? ease(t, 0, 0.46, path: [0.26, 0, 0.24, 1]) : ease(t, 0, 0.76)
                 return NSValue(cgPoint: CGPoint(x: a.midX + (b.midX - a.midX) * x,
                                                 y: a.midY + (b.midY - a.midY) * y))
             }
-            let sizes = times.map { t -> NSValue in
-                let u = ease(t, wrapping ? 0.23 : 0.12, wrapping ? 1 : 0.88)
+            let sizes = horizontal.map { u -> NSValue in
                 return NSValue(cgSize: CGSize(width: a.width + (b.width - a.width) * u,
                                              height: a.height + (b.height - a.height) * u))
             }
@@ -442,17 +457,14 @@ extension OfflineDemoScriptRunner {
                 animate(layer, "position", positions)
                 animate(layer, "bounds.size", sizes)
             }
-            let change = wrapping ? 0.34 : 0.23
-            animate(before, "opacity", times.map { 1 - ease($0, change, change + 0.21) })
-            animate(after, "opacity", times.map { ease($0, change - 0.03, change + 0.18) })
+            changeFace(before, after, at: wrapping ? 0.215 : 0.14, length: blend)
         }
         let body = piece(oldLead, leadFrame, leadFrame)
         let shift = lead.frame.minY - leadFrame.minY
-        let travel = times.map { shift * ease($0, 0, 0.83) }
+        let travel = times.map { shift * ease($0, 0, 0.94) }
         animate(body, "position.y", travel.map { leadFrame.midY + $0 })
         animate(lead, "position.y", travel.map { lead.position.y - shift + $0 })
-        animate(body, "opacity", times.map { 1 - ease($0, 0.25, 0.54) })
-        animate(lead, "opacity", times.map { ease($0, 0.24, 0.53) })
+        changeFace(body, lead, at: 0.215, length: blend + 2.0 / 60.0)
         CATransaction.commit()
         self.log("richEditor heading: \(frames) frames, \(lines.count) runs at \(String(format: "%.3f", self.now))")
     }
