@@ -13,26 +13,36 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
-from capture_art import artwork, BiteSource, project_screen, screen_flips
+from capture_art import artwork, BiteSource, project_screen, screen_flips, screen_pose
 from capture_clock import motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
 from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
-    def test_flip_keeps_the_axis_and_every_row_at_the_original_height(self):
+    def test_perspective_turn_shares_the_pivot_and_depth_in_both_directions(self):
         frame = np.full((300, 200, 3), 242, np.uint8)
-        frame[31:34] = (32, 90, 160)
-        frame[252:254] = (195, 139, 74)
+        for t in (0., 1.):
+            np.testing.assert_array_equal(project_screen(frame, t, 'left'), frame)
+        spans, heights, travel = [], [], []
         for i in range(24):
             phase = 2 * ((i + .5) / 48) ** 2
-            left = project_screen(frame, phase, 'left')
-            back = project_screen(frame, 1 - phase, 'right')
-            np.testing.assert_array_equal(left, back)
-            np.testing.assert_array_equal(left[:, 99:101], frame[:, 99:101])
-            self.assertTrue(np.all(left.max(axis=(1, 2)) > 0))
-            edges = np.flatnonzero(left[150, :, 0] > 8)
-            self.assertEqual(edges[0] + edges[-1], 199)
-            self.assertAlmostEqual(len(edges), 200 * np.cos(np.pi * phase), delta=2)
+            quad, slope = screen_pose(200, 300, phase, 'left')
+            back, reverse = screen_pose(200, 300, 1 - phase, 'right')
+            np.testing.assert_allclose(quad, back, atol=1e-4)
+            self.assertAlmostEqual(slope, reverse)
+            np.testing.assert_allclose(quad[:2, 1] + quad[3:1:-1, 1], 299, atol=1e-4)
+            spans.append(quad[1, 0] - quad[0, 0])
+            travel.append(quad[:2, 0].mean() - 99.5)
+            heights.append(quad[2, 1] - quad[1, 1])
+            visible = project_screen(frame, phase, 'left').max(axis=2) > 24
+            mask = visible[:, visible.any(axis=0)]
+            self.assertTrue(mask.size)
+            self.assertLessEqual(np.abs(mask.argmax(axis=0) - mask[::-1].argmax(axis=0)).max(), 1)
+        self.assertTrue(np.all(np.diff(spans) < 0))
+        self.assertTrue(np.all(np.diff(heights) <= 0))
+        self.assertGreater(min(heights), .95 * len(frame))
+        self.assertTrue(3 < max(travel) < 12)
+        self.assertLess(abs(travel[-1]), 2)
 
     def test_list_scroll_retry_uses_the_measured_native_interval(self):
         log = ('warmup command itemListScroll: by 635.0 over 1.466667 s at 2.45\n'
@@ -54,15 +64,20 @@ class CaptureExportTests(unittest.TestCase):
         # A different presentation delay on each side, plus a frame counter.
         original = [np.full((120, 80, 3), (30 if 35 <= n < 92 else 228, n, 80), np.uint8)
                     for n in range(report['frames'])]
-        result = list(screen_flips(iter(original), report))
+        with patch('capture_art.project_screen', wraps=project_screen) as project:
+            result = list(screen_flips(iter(original), report))
         turns = report['artwork']['turns']
         self.assertEqual([t['switch'] for t in turns], [35, 92])
         self.assertEqual([t['end'] - t['first'] for t in turns], [48, 48])
         self.assertEqual([t['switch'] - t['first'] for t in turns], [24, 24])
         self.assertEqual(len(result), len(original))
-        for src, dst in zip(original, result):
-            self.assertTrue(np.any(dst))
-            np.testing.assert_array_equal(src[60, 40], dst[60, 40])
+        changed = [n for turn in turns for n in range(turn['first'], turn['end'])]
+        self.assertEqual(project.call_count, len(changed))
+        for call, n in zip(project.call_args_list, changed):
+            self.assertIs(call.args[0], original[n])
+            self.assertTrue(np.any(result[n]))
+        for n in set(range(len(original))) - set(changed):
+            np.testing.assert_array_equal(result[n], original[n])
         with self.assertRaisesRegex(ValueError, 'visible screen switch'):
             list(screen_flips(iter([original[0]] * len(original)), report))
 

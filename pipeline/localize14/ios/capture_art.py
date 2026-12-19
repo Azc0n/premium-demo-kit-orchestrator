@@ -50,43 +50,57 @@ def flip_phases(turn):
     return before, [ease(min(1., max(0., (i + .5 + centre - before) / count))) for i in range(count)]
 
 
+def screen_pose(w, h, phase, direction):
+    """Project the two upright edges of a rigid display about its midline."""
+    theta = math.pi * min(phase, 1. - phase)
+    tilt, span = math.sin(theta), math.cos(theta)
+    sign = (1 if direction == 'left' else -1) * (1 if phase < .5 else -1)
+    # Units are screen widths. Both the orbit and the camera clearance
+    # follow the angle. At the edge the sides meet on the optical axis.
+    focal = 4.25
+    depth = .50 * tilt + .16 * tilt**2
+    shift = sign * .04 * tilt**2 * span
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+
+    def edge(u):
+        scale = focal / (focal + depth - sign * u * tilt)
+        x = cx + w * (shift + u * span) * scale
+        extent = h * .5 * scale
+        return (x, cy - extent), (x, cy + extent)
+
+    lt, lb = edge(-.5)
+    rt, rb = edge(.5)
+    return np.float32([lt, rt, rb, lb]), sign * tilt
+
+
 def project_screen(frame, phase, direction):
-    """Orthographic Y rotation. Screen row y stays at y, including the status bar."""
-    h, w = frame.shape[:2]
-    angle = math.pi * phase
-    width = w * abs(math.cos(angle))
-    # Symmetric pixel bounds keep the hinge exactly between the centre pixels.
-    left = min((w - 1) // 2, max(0, math.floor((w - width) / 2)))
-    span = w - 2 * left
-    if span == w and w - width < .01:
+    """One camera, one live frame. Both sides use the same lens and pivot."""
+    if phase <= 0. or phase >= 1.:
         return frame
-    face = cv.resize(frame, (span, h), interpolation=cv.INTER_AREA)
-    # A shallow moving shadow cues which side turns away. The incoming face
-    # has the opposite normal. There is no camera dolly or vertical transform.
-    slope = math.sin(angle) * (1 if direction == 'left' else -1)
-    if phase >= .5:
-        slope = -slope
-    x = np.arange(span, dtype=np.float32) + .5 - span * .5
-    far = np.clip((x * slope * 2 - 1) / span, 0., 1.)
-    light = 1. - .24 * far**2
-    # Apply edge coverage in screen space, rounding only the corners.
-    radius = w * .12 * abs(slope)
+    h, w = frame.shape[:2]
+    quad, slope = screen_pose(w, h, phase, direction)
+    # Prefilter the foreshortened axis before the perspective warp, so
+    # fine text and the narrow status icons stay stable near edge-on.
+    projected = float(quad[1, 0] - quad[0, 0])
+    width = max(2, min(w, math.ceil(projected * 1.35)))
+    face = cv.resize(frame, (width, h), interpolation=cv.INTER_AREA)
+    u = (np.arange(width, dtype=np.float32) + .5) / width - .5
+    far = np.maximum(0., -2 * u * slope)
+    light = 1. - .18 * far**2
+    face = cv.multiply(face, np.broadcast_to(light[None, :, None], face.shape), dtype=cv.CV_8U)
+    # Round the physical screen before projection. Its silhouette and
+    # shadow follow the surface throughout the turn.
+    radius = w * .12 * (1. - (1. - abs(slope))**3)
     rows = min(h // 2, math.ceil(radius))
-    coverage = np.clip(width * .5 - np.abs(x) + .5, 0., 1.)
-    if span <= 2:
-        coverage[:] = 1.
-    face = cv.multiply(face, np.broadcast_to((light * coverage)[None, :, None], face.shape),
-                       dtype=cv.CV_8U)
-    if rows and span > 2:
+    if rows:
         dy = np.maximum(0., radius - np.arange(rows, dtype=np.float32) - .5)
-        inset = (radius - np.sqrt(np.maximum(0., radius**2 - dy**2))) * width / w
-        edge = np.clip(width * .5 - inset[:, None] - np.abs(x) + .5, 0., 1.)
-        mask = edge / np.maximum(coverage, 1.e-6)
-        face[:rows] = np.rint(face[:rows] * mask[:, :, None])
-        face[-rows:] = np.rint(face[-rows:] * mask[::-1, :, None])
-    out = np.zeros_like(frame)
-    out[:, left:left+span] = face
-    return out
+        inset = radius - np.sqrt(np.maximum(0., radius**2 - dy**2))
+        alpha = np.clip((.5 - np.abs(u) - inset[:, None] / w) * width + .5, 0., 1.)
+        face[:rows] = np.rint(face[:rows] * alpha[:, :, None])
+        face[-rows:] = np.rint(face[-rows:] * alpha[::-1, :, None])
+    source = np.float32([[0, 0], [width, 0], [width, h], [0, h]]) - .5
+    return cv.warpPerspective(face, cv.getPerspectiveTransform(source, quad), (w, h),
+                              flags=cv.INTER_LINEAR, borderMode=cv.BORDER_CONSTANT)
 
 
 def screen_flips(images, report):
@@ -114,7 +128,7 @@ def screen_flips(images, report):
         end = first + len(phases)
         if end > report['frames']:
             raise ValueError('Screen flip exceeds recording')
-        turn.update(first=first, switch=pivot, end=end, projection='orthographic')
+        turn.update(first=first, switch=pivot, end=end, projection='perspective')
         yield from window[:first-start]
         # Every input sample supplies exactly one output sample. The camera
         # requests only one side of the screen at any instant.
