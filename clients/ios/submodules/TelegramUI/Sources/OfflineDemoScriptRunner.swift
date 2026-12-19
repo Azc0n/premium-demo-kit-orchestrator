@@ -35,6 +35,7 @@ import EmojiTextAttachmentView
 import MultiAnimationRenderer
 import ComponentFlow
 import ChatMessageItemView
+import ChatSendMessageActionUI
 import ChatControllerInteraction
 import ChatMessageAnimatedStickerItemNode
 import DustEffect
@@ -4126,11 +4127,84 @@ final class OfflineDemoScriptRunner: NSObject {
     private static var demoEffectFrames: [String: (frames: [CGImage], fps: Double)] = [:]
     private static var demoEffectPending = Set<String>()
 
-    /// effects stage 2 (DECISIONS 46): `ChatMessageItemView.offlineDemoEffectLayer` — an effect whose frames exist plays as a
-    /// discrete `contents` keyframe animation (one key per lottie frame at the file's frame rate, at the renderer's
-    /// 1.4 px/pt); the first play of an effect file renders its frames off the main thread and lets the app's renderer
-    /// play it. The simulator's renderer dropped a frame every ~10 frames during the strawberry effect (take 04:40).
+    private func warmEffect(path: String, pixelSize: CGSize) {
+        if !OfflineDemoScriptRunner.demoEffectPending.contains(path) {
+            OfflineDemoScriptRunner.demoEffectPending.insert(path)
+            let started = CACurrentMediaTime()
+            let size = CGSize(width: floor(pixelSize.width), height: floor(pixelSize.height))
+            DispatchQueue.global(qos: .utility).async { [weak self] in
+                var rendered: [CGImage] = []
+                var fps = 60.0
+                if let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let instance = makeLottieInstance(data: TGGUnzipData(data, 32 * 1024 * 1024) ?? data, fitzModifier: .none, colorReplacements: nil) {
+                    fps = Double(max(1, instance.frameRate))
+                    for index in 0 ..< Int(instance.frameCount) {
+                        guard let context = DrawingContext(size: size, scale: 1.0, opaque: false, clear: true) else {
+                            rendered = []
+                            break
+                        }
+                        instance.renderFrame(with: Int32(index), into: context.bytes.assumingMemoryBound(to: UInt8.self), width: Int32(size.width), height: Int32(size.height), bytesPerRow: Int32(context.bytesPerRow))
+                        guard let image = context.generateImage()?.cgImage else {
+                            rendered = []
+                            break
+                        }
+                        rendered.append(image)
+                    }
+                }
+                let frames = rendered
+                let frameRate = fps
+                DispatchQueue.main.async {
+                    OfflineDemoScriptRunner.demoEffectPending.remove(path)
+                    if !frames.isEmpty {
+                        OfflineDemoScriptRunner.demoEffectFrames[path] = (frames, frameRate)
+                    }
+                    self?.log("effect: \((path as NSString).lastPathComponent) prerendered \(frames.count) frames \(Int(size.width))x\(Int(size.height)) at \(Int(frameRate)) fps in \(Int((CACurrentMediaTime() - started) * 1000.0)) ms")
+                }
+            }
+        }
+    }
+
+    private func playWarmedEffect(_ entry: (frames: [CGImage], fps: Double)) -> (CALayer, Double) {
+        // Handing CA 180 images at once stalls the display link
+        // at precisely the moment the bubble enters. Reuse the
+        // warmed frames on the same display clock as scrolling.
+        let layer = CALayer()
+        layer.contentsGravity = .resizeAspect
+        layer.contents = entry.frames[0]
+        let start = self.now
+        let duration = Double(entry.frames.count) / entry.fps
+        var previous = 0
+        self.animations.append((end: start + duration, update: { [weak layer] now in
+            guard let layer else { return }
+            let frame = min(entry.frames.count - 1, max(0, Int(((now - start) * entry.fps).rounded())))
+            guard frame != previous else { return }
+            previous = frame
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            layer.contents = entry.frames[frame]
+            CATransaction.commit()
+        }))
+        return (layer, duration)
+    }
+
     func installEffectPrerender() {
+        ChatSendMessageContextScreenDemo.previewEffect = nil
+        if self.script.warmup && self.script.beats.contains(where: { $0.cue?.tracksEffect == true }) {
+            ChatSendMessageContextScreenDemo.previewEffect = { [weak self] path, pixelSize in
+                guard let self, !self.didFinishPass else { return nil }
+                let entry = OfflineDemoScriptRunner.demoEffectFrames[path]
+                self.log("previewEffect " + self.jsonLine(["at": self.round3(self.now),
+                    "frames": entry?.frames.count ?? 0, "fps": entry?.fps ?? 0.0]))
+                if let entry, !entry.frames.isEmpty {
+                    return self.playWarmedEffect(entry)
+                }
+                if self.isWarmUp {
+                    self.warmEffect(path: path, pixelSize: pixelSize)
+                } else {
+                    self.fail("Effect preview was not warmed")
+                }
+                return nil
+            }
+        }
         ChatMessageItemView.offlineDemoEffectLayer = { [weak self] path, pixelSize in
             // A tracked effect belongs to a single live message. Register its
             // actual first frame, even when warm-up is using the stock renderer.
@@ -4141,26 +4215,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 self.log("playback " + self.jsonLine(["id": cue, "at": self.round3(self.now),
                     "frames": entry?.frames.count ?? 0, "fps": entry?.fps ?? 0.0]))
                 if let entry, !entry.frames.isEmpty {
-                    // Handing CA 180 images at once stalls the display link
-                    // at precisely the moment the bubble enters. Reuse the
-                    // warmed frames on the same display clock as scrolling.
-                    let layer = CALayer()
-                    layer.contentsGravity = .resizeAspect
-                    layer.contents = entry.frames[0]
-                    let start = self.now
-                    let duration = Double(entry.frames.count) / entry.fps
-                    var previous = 0
-                    self.animations.append((end: start + duration, update: { [weak layer] now in
-                        guard let layer else { return }
-                        let frame = min(entry.frames.count - 1, max(0, Int(((now - start) * entry.fps).rounded())))
-                        guard frame != previous else { return }
-                        previous = frame
-                        CATransaction.begin()
-                        CATransaction.setDisableActions(true)
-                        layer.contents = entry.frames[frame]
-                        CATransaction.commit()
-                    }))
-                    return (layer, duration)
+                    return self.playWarmedEffect(entry)
                 } else if !self.isWarmUp {
                     self.fail("Effect was not warmed for \(cue)")
                     return nil
@@ -4188,39 +4243,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 self?.log("effect: \((path as NSString).lastPathComponent) from \(count) prerendered frames at \(Int(entry.fps)) fps")
                 return (layer, animation.duration)
             }
-            if !OfflineDemoScriptRunner.demoEffectPending.contains(path) {
-                OfflineDemoScriptRunner.demoEffectPending.insert(path)
-                let started = CACurrentMediaTime()
-                let size = CGSize(width: floor(pixelSize.width), height: floor(pixelSize.height))
-                DispatchQueue.global(qos: .utility).async {
-                    var rendered: [CGImage] = []
-                    var fps = 60.0
-                    if let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let instance = makeLottieInstance(data: TGGUnzipData(data, 32 * 1024 * 1024) ?? data, fitzModifier: .none, colorReplacements: nil) {
-                        fps = Double(max(1, instance.frameRate))
-                        for index in 0 ..< Int(instance.frameCount) {
-                            guard let context = DrawingContext(size: size, scale: 1.0, opaque: false, clear: true) else {
-                                rendered = []
-                                break
-                            }
-                            instance.renderFrame(with: Int32(index), into: context.bytes.assumingMemoryBound(to: UInt8.self), width: Int32(size.width), height: Int32(size.height), bytesPerRow: Int32(context.bytesPerRow))
-                            guard let image = context.generateImage()?.cgImage else {
-                                rendered = []
-                                break
-                            }
-                            rendered.append(image)
-                        }
-                    }
-                    let frames = rendered
-                    let frameRate = fps
-                    DispatchQueue.main.async {
-                        OfflineDemoScriptRunner.demoEffectPending.remove(path)
-                        if !frames.isEmpty {
-                            OfflineDemoScriptRunner.demoEffectFrames[path] = (frames, frameRate)
-                        }
-                        self?.log("effect: \((path as NSString).lastPathComponent) prerendered \(frames.count) frames \(Int(size.width))x\(Int(size.height)) at \(Int(frameRate)) fps in \(Int((CACurrentMediaTime() - started) * 1000.0)) ms")
-                    }
-                }
-            }
+            self?.warmEffect(path: path, pixelSize: pixelSize)
             return nil
         }
         self.log("command prerenderEffects: armed")

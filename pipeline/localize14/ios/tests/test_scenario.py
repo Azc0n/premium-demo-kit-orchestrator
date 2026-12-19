@@ -315,9 +315,10 @@ class ReceiptTests(unittest.TestCase):
         plan = apply_timeline(take['script'], take['profile'], directed=True)
         beats = {b['cue']['id']: b for b in take['script']['beats']}
         self.assertAlmostEqual(beats['browse']['motion']['move']['duration'], .8 * 1.25)
-        self.assertEqual(beats['keyboard']['name'], 'openKeyboard')
+        self.assertEqual(beats['keyboard']['name'], 'keyboardInCrop')
+        self.assertEqual(plan['checks']['keyboardImage']['top'], take['script']['usefulHeight'])
         self.assertTrue(next(b for b in plan['beats'] if b['cue']['id'] == 'browse')['nativeScroll'])
-        self.assertFalse(any(b.get('name') in ('keyboardInCrop', 'keyboardSlide') for b in beats.values()))
+        self.assertFalse(any(b.get('name') in ('openKeyboard', 'keyboardSlide') for b in beats.values()))
         self.assertIn('bezier', beats['browse']['motion']['move'])
         other = read(P/'catalog.json')['effects']
         other['script']['beats'][1]['text'] += '!'

@@ -12,7 +12,7 @@ import tempfile
 import av
 import numpy as np
 
-from native import I, P, R, calibrated, record, read, write
+from native import I, P, R, calibrated, locate, record, read, write
 import finish_clip as clip
 import judder
 from capture_art import artwork, RENDERERS
@@ -44,6 +44,38 @@ def log_rows(log, prefix):
     # warm-up. Keep rejecting malformed receipts in both passes.
     return [json.loads(line[len(prefix):]) for line in log.splitlines()
             if line.startswith(prefix) and not line.startswith(('message grid:', 'warmup message grid:'))]
+
+
+def check_keyboard_image(log, plan):
+    image = plan['checks'].get('keyboardImage')
+    if not image:
+        return
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        frames = re.findall(r'^' + prefix + r'keyboardInCrop: \(([^)]+)\)', log, re.M)
+        if len(frames) != 1 or re.search(r'^' + prefix + r'command (openKeyboard|keyboardSlide)', log, re.M):
+            raise ValueError('Missing or conflicting keyboard image')
+        x, y, width, height = map(float, frames[0].split(','))
+        if (x, y, width) != (0, image['top'], image['width']) or not y < width * 1.5 <= y + height:
+            raise ValueError('Keyboard image does not fill the bottom of the crop')
+
+
+def check_previews(log, plan):
+    """Associate real preview starts with the taps that requested them."""
+    names = plan['checks'].get('effectPreviews', [])
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        events = log_rows(log, prefix + 'previewEffect ')
+        if not names:
+            return []
+        taps = {b['cue']: b['actual'] for b in log_rows(log, prefix + 'beat ') if b.get('action') == 'tap'}
+        if len(events) != len(names):
+            raise ValueError('Missing or duplicate effect preview')
+        for key, event in zip(names, events):
+            if key not in taps or not -.001 <= event['at'] - taps[key] <= .4:
+                raise ValueError(f'Late or unexpected preview for {key}')
+            if not prefix and (event['frames'] <= 0 or event['fps'] != FPS):
+                raise ValueError(f'Uncached or low-rate preview for {key}')
+            event['id'] = key
+    return events
 
 
 def events(root):
@@ -82,6 +114,8 @@ def events(root):
     verify_motion({k: v for k, v in motion.items() if k in actions}, beats, transitions, actions)
     loop_geometry_matches = None
     keyboard = plan['checks'].get('keyboard')
+    check_keyboard_image(log, plan)
+    previews = check_previews(log, plan)
     if keyboard:
         for prefix in (['warmup ', ''] if plan['warmup'] else ['']):
             start = re.escape(plan['checks']['loop'][0])
@@ -114,8 +148,8 @@ def events(root):
                         if k in beat} for beat in beats],
                 messages=receipts, bottom=bottom, dust=dust, motion=motion, transitions=transitions,
                 loop_geometry_matches=loop_geometry_matches, file_landing=landing,
-                settled=settled, sheet=sheet, taps=taps, stalls=stalls, playback=playback,
-                system_keyboard=bool(keyboard), typing=typing)
+                settled=settled, sheet=sheet, taps=taps, stalls=stalls, playback=playback, previews=previews,
+                system_keyboard=bool(keyboard), keyboard_image=plan['checks'].get('keyboardImage'), typing=typing)
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     report['artwork'] = artwork(actions, beats)
@@ -266,7 +300,12 @@ def render(root, dest, *, rings=True, loop_preview=False):
 
 def take_rank(report):
     motion = report['judder']
-    return (motion['flagged'], motion['excess_px'], len(motion['events']),
+    # Particle effects can freeze without enough trackable corners for flow.
+    # Count missing ticks once when both observations describe the same jump.
+    held = sum(h['held_frames'] for h in motion.get('effect_holds', [])
+               if not any(e['retry'] and e['first'] <= h['frame'] + h['held_frames']
+                          and e['last'] >= h['frame'] for e in motion['events']))
+    return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),
             len(report.get('loop_visual', {}).get('inspect', [])))
 
 
@@ -322,7 +361,12 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
         except (ValueError, subprocess.SubprocessError, OSError) as exc:
             entry.update(status='failed', error=str(exc))
             write(manifest, selection)
-            if isinstance(exc, CaptureMiss) and number <= retakes:
+            # A cold warm-up can miss its deadline. Keep the same graph and
+            # require a complete pass, even when a previous take succeeded.
+            log = take / 'raw' / lang / scene / 'autopilot.log'
+            late = (isinstance(exc, subprocess.CalledProcessError) and log.is_file()
+                    and 'error: timeline: missedDeadline(' in log.read_text())
+            if (isinstance(exc, CaptureMiss) or late) and number <= retakes:
                 print('Retrying incomplete capture:', exc, flush=True)
                 continue
             if best is None:
@@ -332,6 +376,7 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
         rank = take_rank(report)
         motion = report['judder']
         entry.update(status=motion['status'], flagged=motion['flagged'], excess_px=motion['excess_px'],
+                     effect_holds=len(motion.get('effect_holds', [])),
                      review=len(motion['events'])-motion['flagged'], loop_regions=rank[3],
                      stalls=len(report['stalls']), gaps=len(report['clock']['capture_gaps']),
                      repeats=len(report['repeated_source_slots']))
@@ -347,6 +392,29 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
     publish_take(winner, base, dest, best, loop_preview)
     print(dest, 'selected take', selection['winner'], 'needs review', selection['needs_review'])
     return best
+
+
+def record_languages(base, folder, scene, device, languages, **options):
+    """Deliver one flat set of movies. Keep per-language receipts next to it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    receipts = folder.with_name(folder.name + '.reports')
+    receipts.mkdir(exist_ok=True)
+    failures = []
+    for i, lang in enumerate(languages, 1):
+        print(f'[{i}/{len(languages)}] {scene} {lang}', flush=True)
+        name = f'{scene}-{lang}'
+        try:
+            with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+                output = Path(tmp) / (name + '.mp4')
+                report = record_best(base, output, lang, scene, device, directed=True, **options)
+                verify_export(output, report['frames'])
+                output.with_suffix('.json').replace(receipts / (name + '.json'))
+                output.replace(folder / output.name)
+        except (ValueError, subprocess.SubprocessError, OSError) as exc:
+            print(f'Capture failed for {lang}: {exc}', flush=True)
+            failures.append(lang)
+    if failures:
+        raise RuntimeError('Recording failed for ' + ', '.join(failures))
 
 
 def record_set(base, folder, lang, device, **options):
@@ -376,7 +444,7 @@ def record_set(base, folder, lang, device, **options):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scene', default=FEATURE, help='Catalog key, directed feature name or all for the directed set')
-    parser.add_argument('--lang', default='en')
+    parser.add_argument('--lang', default='en', help='Language code or all for one directed feature')
     parser.add_argument('--device', type=int, default=1)
     parser.add_argument('--retakes', type=int, choices=range(4),
                         help='Maximum additional full passes for visible judder or calibration (default 3)')
@@ -407,6 +475,15 @@ if __name__ == '__main__':
     from direction import CROSS_SCREEN
     if args.scene not in read(P / 'catalog.json') and not ((args.directed or args.reuse) and args.scene in CROSS_SCREEN):
         parser.error('unknown catalog scene')
+    if args.lang == 'all':
+        if not args.directed or args.reuse or args.motion or args.loop_preview or '/' in args.scene:
+            parser.error('Use --lang all with one --directed feature, no reuse, overrides or loop copies')
+        folder = args.output or R / 'outputs' / 'Localized-iOS' / args.scene
+        record_languages(base, folder, args.scene, args.device,
+                         [r['code'] for r in read(locate('languages.json'))['languages']],
+                         motion_profile=args.motion_profile, capture_codec=args.capture_codec or 'h264',
+                         retakes=3 if args.retakes is None else args.retakes, rings=not args.no_rings)
+        raise SystemExit(0)
     dest = args.output or R / 'outputs' / 'Timeline' / args.lang / (args.scene + '.mp4')
     if args.reuse:
         render(base / 'raw' / args.lang / args.scene, dest, rings=not args.no_rings, loop_preview=args.loop_preview)

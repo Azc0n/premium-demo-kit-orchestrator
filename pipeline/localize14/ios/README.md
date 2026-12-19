@@ -32,6 +32,13 @@ times. The simulator stays open. Use the same runtime, device type and
 toolchain for comparisons. The plain `./render.sh` command still runs
 the original two-platform batch.
 
+Use `./render.sh --ios effects --lang all --check` to validate all localized
+scripts, then omit `--check` to capture them. One complete take per locale
+lands in `outputs/Localized-iOS/effects/effects-<code>.mp4`. Look alongside
+the delivery folder in `effects.reports/` for the selection and diagnostics.
+Only scenes with localized scripts for the full catalog can use this mode.
+The effects recipe uses the same fixed keyboard image for every locale.
+
 To reproduce the shot on another Mac, use the same checkout including
 the client changes. No files from a previous artist's workspace or review
 MP4s are needed. Compare the printed `script_sha256` with
@@ -42,6 +49,22 @@ not cover the simulator, client binary or capture clock. Compare
 `judder` as well. A live capture can differ by frames. Review the MP4
 when `selection.needs_review` is true. Keep each complete take in
 `.local/locale14/ios/directed/takes/en/effects/` for diagnosis.
+
+The export verifies each packet and decoded frame against the 60 Hz clock.
+For continuous message effects it compares the motion of nearby real source
+pictures, preserving order and the original sync pair. A burst of renders
+after a short stall can replace repeated samples only if timestamps increase
+and rejoin the clock within 12 ticks, or up to 30 ticks for a transition
+immediately after a tap. Recovery stops before the next tap and no picture
+can move more than 4.5 ticks during recovery. See `clock.recovered_bursts` and
+`clock.motion_resampled`. For alternating early and late samples, see
+`clock.recovered_phase_runs`. During a native scroll, the sampler also
+compares the travel of moving rows across adjacent updates. The output
+contains no interpolated pictures.
+Review both `judder.events` (motion jumps) and `judder.effect_holds` (brief
+pauses between moving frames during playback). Either can trigger a full
+retake. Repeated source slots in a static shot are expected. A regular
+output clock alone cannot guarantee motion at every refresh.
 
 Use [the effects recipe](direction/effects.json) as a worked example.
 
@@ -59,7 +82,9 @@ Use [the effects recipe](direction/effects.json) as a worked example.
    should be retimed. An optional `motion` object overrides the gesture
    track for a named cue. Its base duration is multiplied by the shared
    profile once. For example, the effects scroll uses 0.8 × 1.25 s.
-   To replace a legacy keyboard image, use `systemKeyboard` on its cue.
+   The effects recipe keeps the original fixed keyboard inside the client.
+   Use `checks.keyboardImage` to check its position on each pass. For a
+   live keyboard instead, use `systemKeyboard` on the keyboard cue.
    Check its layout with `checks.keyboard` and keep the simulator software
    keyboard enabled. The native keyboard occupies less of the top crop.
    On a scroll view, `params.nativeScroll=true` presents the whole motion
@@ -71,7 +96,12 @@ Use [the effects recipe](direction/effects.json) as a worked example.
    Wait for `confirmSentMessages` on an outgoing send, or for the
    incoming delivery itself. Combine that dependency with
    `"settled":"@effect:<message cue>"` to anchor the next hold to playback.
-   The recording must find the frames in cache.
+   The recording must find the frames in cache. List the preview tap IDs
+   in order in `checks.effectPreviews` to verify that the menu also starts
+   each cached 60 Hz preview. See `previews` and `playback` in the report.
+   The offline profile with a message effects manifest disables looping
+   thumbnails via Telegram's energy settings. Keep the chosen preview
+   and chat effects animated. Run locales sequentially on one simulator.
 5. To return to a conversation, use `deleteBatch` on `clearChat`.
    Only messages with receipts from this pass can be deleted. Include
    `params.loadedBatch` if a bubble is already just outside the viewport.

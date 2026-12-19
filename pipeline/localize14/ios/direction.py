@@ -118,6 +118,13 @@ def compose(key, script, data):
                     params[prop] *= profile['durationScale']
     if not any('settled' in c for c in spec['cues']) or not any('stage' in c for c in spec['cues']):
         raise ValueError(f'{key}: missing an interface gate or native movement')
+    image = spec.get('checks', {}).get('keyboardImage')
+    if image:
+        commands = [beat.get('name') for beat, cue in zip(beats, spec['cues']) if not cue.get('omit')]
+        if ('keyboard' in spec['checks'] or commands.count('keyboardInCrop') != 1
+                or {'openKeyboard', 'keyboardSlide'}.intersection(commands)
+                or script.get('usefulHeight') != image['top']):
+            raise ValueError(f'{key}: expected one keyboard image at the chat boundary')
     if 'keyboard' in spec.get('checks', {}):
         commands = [beat.get('name') for beat in beats]
         if commands.count('openKeyboard') != 1 or {'keyboardInCrop', 'keyboardSlide'}.intersection(commands):

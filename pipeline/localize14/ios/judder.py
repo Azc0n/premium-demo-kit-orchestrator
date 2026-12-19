@@ -246,19 +246,61 @@ def measure(images, report=None, size=(720, 1080)):
                 excess_px=round(sum(e['jump_px']-e['local_step_px'] for e in flagged), 2))
 
 
+def effect_holds(steps, report):
+    """Find short full-picture holds between moving frames of a warmed effect.
+
+    Small, rotating particles often have too few matching corners for flow.
+    Require high contrast motion on both sides, in the same playback window.
+    Ignore starts, static tails, sustained reading pauses and smooth easing.
+    """
+    starts = sorted(report.get('previews', []) + report.get('playback', []), key=lambda e: e['at'])
+    result = []
+    for i, effect in enumerate(starts):
+        begin = round(effect['at'] * FPS)
+        end = min(len(steps), begin + round(effect['frames'] * FPS / effect['fps']))
+        if i+1 < len(starts):
+            end = min(end, round(starts[i+1]['at'] * FPS))
+        for first in range(begin + 2, end - 1):
+            if steps[first-1] < 6 or steps[first] > 2:
+                continue
+            after = first + 1
+            while after < end and steps[after] <= 2:
+                after += 1
+            if after == end or after-first > MAX_HOLD or steps[after] < 6:
+                continue
+            if max(steps[first:after]) > .15 * min(steps[first-1], steps[after]):
+                continue
+            result.append(dict(id=effect['id'], frame=first, time_s=round(first / FPS, 4),
+                              held_frames=after-first, **evidence(report, first, after)))
+    return result
+
+
 def inspect(path, report=None, under_rings=None):
     with av.open(str(path)) as movie:
         track = movie.streams.video[0]
         if not track.average_rate or abs(float(track.average_rate) - FPS) > .01:
             raise ValueError('Expected a 60 fps clip')
         track.thread_count = 2
+        steps = [0.]
         def images():
+            previous = None
             for n, frame in enumerate(movie.decode(track)):
+                if frame.pts is None or frame.pts * track.time_base * FPS != n:
+                    raise ValueError(f'Irregular decoded timestamp at frame {n}')
                 gray = frame.reformat(width=W, height=H, format='gray', interpolation='AREA').to_ndarray()
                 if under_rings is not None:
                     under_rings.apply(n, gray)
+                if report and report.get('playback'):
+                    if previous is not None:
+                        tiles = cv.resize(cv.absdiff(previous, gray), (12, 18), interpolation=cv.INTER_AREA)
+                        steps.append(float(np.partition(tiles.ravel(), -3)[-3:].mean()))
+                    previous = gray
                 yield gray
         result = measure(images(), report, (track.width, track.height))
+        if report and report.get('playback'):
+            result['effect_holds'] = effect_holds(steps, report)
+            if result['effect_holds']:
+                result.update(retry=True, status='retry')
         result['clean_tap_frames'] = len(under_rings.patches) if under_rings else 0
         return result
 

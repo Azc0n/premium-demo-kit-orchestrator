@@ -23,6 +23,7 @@ import UndoUI
 /// Demo only (effects): the open send-options screen's own Send button, for the scripted tap (`sendMenu.send`).
 public enum ChatSendMessageContextScreenDemo {
     public static weak var sendButton: UIView?
+    public static var previewEffect: ((String, CGSize) -> (CALayer, Double)?)?
 }
 
 func convertFrame(_ frame: CGRect, from fromView: UIView, to toView: UIView) -> CGRect {
@@ -1131,6 +1132,23 @@ final class ChatSendMessageContextScreenComponent: Component {
                                 standaloneReactionAnimation.updateLayout(size: effectFrame.size)
                                 self.addSubnode(standaloneReactionAnimation)
                                 
+                                // Keep the menu's own node, anchor, dismissal and cancellation.
+                                // A warmed demo supplies only its contents on the common display clock.
+                                if TelegramOfflineDemo.isEnabled, let preview = ChatSendMessageContextScreenDemo.previewEffect,
+                                   let path = context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(customEffectResource.id)),
+                                   let (layer, duration) = preview(path, CGSize(width: effectSize.width * effectiveScale, height: effectSize.height * effectiveScale)) {
+                                    layer.frame = CGRect(origin: .zero, size: effectSize)
+                                    standaloneReactionAnimation.layer.addSublayer(layer)
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self, weak standaloneReactionAnimation] in
+                                        guard let self, let node = standaloneReactionAnimation, self.standaloneReactionAnimation === node else { return }
+                                        self.standaloneReactionAnimation = nil
+                                        node.removeFromSupernode()
+                                    }
+                                    if !self.isUpdating {
+                                        self.state?.updated(transition: .easeInOut(duration: 0.2))
+                                    }
+                                    return
+                                }
                                 let pathPrefix = component.context.engine.resources.shortLivedResourceCachePathPrefix(id: EngineMediaResource.Id(customEffectResource.id))
                                 let source = AnimatedStickerResourceSource(account: component.context.account, resource: customEffectResource, fitzModifier: nil)
                                 standaloneReactionAnimation.setup(source: source, width: Int(effectSize.width * effectiveScale), height: Int(effectSize.height * effectiveScale), playbackMode: .once, mode: .direct(cachePathPrefix: pathPrefix))

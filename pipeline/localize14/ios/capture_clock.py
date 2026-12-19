@@ -1,5 +1,6 @@
 """One source clock for a continuous simulator take and its touch track."""
 from collections import defaultdict, deque
+from itertools import chain
 
 import numpy as np
 
@@ -115,6 +116,222 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     return selected
 
 
+def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None):
+    """Select whole pictures in presentation order. Pin two frames at either end.
+
+    An effect can update in a different commit than the menu behind it. The
+    last picture before a bin edge can show the same effect phase twice.
+    Compare local changes over triples, keeping every replacement within one
+    display interval. No optical-flow interpolation or reconstructed pixels.
+    """
+    from functools import lru_cache
+    import cv2 as cv
+
+    @lru_cache(maxsize=256)
+    def energy(left, right):
+        d = cv.absdiff(images[left], images[right])
+        cells = cv.resize(d, (8, 12), interpolation=cv.INTER_AREA)
+        return np.maximum(cells.astype('f') - 1., 0.)
+
+    @lru_cache(maxsize=256)
+    def translation(left, right):
+        if not scroll or left not in scroll or right not in scroll:
+            return None
+        # A dense scroll produces several UI commits per tick. Track the
+        # moving rows separately from the stationary frame and keyboard.
+        xy = np.mgrid[12:540:24, 12:360:24].reshape(2, -1)[::-1].T.copy().astype('f')
+        moved, ok, error = cv.calcOpticalFlowPyrLK(scroll[left], scroll[right], xy, None,
+                                                  winSize=(15, 15), maxLevel=2)
+        dx, dy = (moved - xy).T
+        valid = (ok[:, 0] > 0) & (error[:, 0] < 14) & (np.abs(dx) < 1.) & (np.abs(dy) > .3)
+        if valid.sum() < 15:
+            return None
+        delta = np.median(dy[valid])
+        if (np.abs(dy[valid] - delta) < .7).sum() < valid.sum() * .55:
+            return None
+        return float(delta) * 2
+
+    def variation(a, b, c):
+        if a == b == c:
+            return 0.
+        before, after = energy(a, b), energy(b, c)
+        movement = before + after
+        # The dead band allows smooth acceleration and quantization noise.
+        residual = np.maximum(np.abs(before - after) - .18 * movement - 1., 0.)
+        score = residual / (movement + 3.)
+        cost = float(np.sum(score**2 * np.minimum(movement * .08, 1.)))
+        # A video bubble can produce several commits in a single tick.
+        # Treat an unchanged picture beside a large update as a pause,
+        # even when the changed tiles are far apart between commits.
+        low, high = sorted((float(before.max()), float(after.max())))
+        if low < 1.5 and high > 6:
+            cost += 12.
+        if scroll:
+            u, v = translation(a, b), translation(b, c)
+            if u is not None and v is not None and u*v > 0:
+                # Leave room for easing. Penalize sudden changes in travel,
+                # never a particular scroll speed or destination.
+                excess = max(0., abs(u-v) - .08 * (abs(u) + abs(v)) - .3)
+                cost += min(5., .6 * excess**2)
+        return cost
+
+    # Dynamic programming over adjacent pairs. The original mapping is
+    # always feasible. A real missing update stays visible in the report.
+    fixed = initial if prefix is None else prefix
+    states = {(int(fixed[0]), int(fixed[1])): 0.}
+    back = {}
+    for i in range(2, len(initial)):
+        target = first + i
+        default = int(initial[i])
+        candidates = [default]
+        if i < len(initial) - 2 and abs(ticks[default] - target) < 1:
+            lo, hi = np.searchsorted(ticks, [target - .95, target + .95])
+            candidates.extend(k for k in range(lo, hi) if k != default and k in images)
+        steps = {}
+        for c in candidates:
+            offset = .20 * (ticks[c] - target)**2 + .08 * (c != default)
+            for (a, b), total in states.items():
+                if c < b or (ticks[c] == ticks[b] and ticks[default] != ticks[initial[i-1]]):
+                    continue
+                pacing = .09 * min(2, (ticks[c] - ticks[b] - 1)**2)
+                value = total + offset + pacing + .55 * variation(a, b, c)
+                if value < steps.get((b, c), float('inf')):
+                    steps[b, c] = value
+                    back[i, b, c] = a
+        states = steps
+    chosen = initial.copy()
+    chosen[-2:] = min(states, key=states.get)
+    for i in range(len(initial)-1, 1, -1):
+        chosen[i-2] = back[i, int(chosen[i-1]), int(chosen[i])]
+    energy.cache_clear()
+    translation.cache_clear()
+    return chosen
+
+
+def recover_bursts(ticks, mapping, contacts=()):
+    """Keep rapid real updates following a short capture stall.
+
+    Example: the picker opens, then the simulator delivers three distinct
+    renders in the next 16 ms. Nearest-time sampling would hold the old
+    picture twice and discard the first two updates. Use the complete
+    sequence only when we can rejoin the clock within 12 display ticks.
+    After a tap, allow up to half a second for a native transition to
+    settle, never crossing another touch. A partial recovery can keep
+    a missing tick while avoiding a much longer hold.
+    Never shift the sync pair, promote equal timestamps or fill a true gap.
+    """
+    recovered = []
+    taps = sorted(contact['frame'] for contact in contacts)
+    for i in np.flatnonzero(np.diff(mapping) == 0):
+        i = int(i)
+        if i < 1 or mapping[i] != mapping[i+1]:
+            continue
+        after_tap = any(0 <= i - frame <= 6 for frame in taps)
+        if mapping[i-1] == mapping[i] and not after_tap:
+            continue
+        source = int(mapping[i])
+        if source + 1 >= len(ticks) or i+2 >= len(mapping):
+            continue
+        gap = ticks[source+1] - ticks[source]
+        # A single repeat needs stronger evidence. A newly appearing video
+        # may supply several updates per tick from separate layers. Recover
+        # only when it immediately catches up, leaving the choice of phase
+        # within each tick to the image comparisons below.
+        dense = i+3 < len(mapping) and mapping[i+3] - source >= 4
+        # A phase crossing just before the stall can split one freeze in
+        # two. Include the straddling update when recovering that burst.
+        following = np.diff(ticks[source+1:source+4])
+        leads = gap < 1.5 and np.any((following >= 2.5) & (following <= 5.5))
+        if not (leads or (2.5 <= gap <= 5.5 and mapping[i+2] == source) or (1.5 <= gap < 2.5 and dense)):
+            continue
+        limit = i + (FPS//2 if after_tap and (gap >= 2.5 or leads) else 12)
+        limit = min(limit, len(mapping)-1, next((frame-1 for frame in taps if frame > i), limit))
+        for end in range(i+2, limit+1):
+            if mapping[end] < source + end-i:
+                continue
+            indices = np.arange(source+1, source+end-i)
+            samples = ticks[indices]
+            if (np.all(np.diff(samples) > 0) and samples[-1] < ticks[mapping[end]]
+                    and np.max(np.abs(samples - np.arange(i+1, end))) <= 4.5):
+                mapping[i+1:end] = indices
+                recovered.append(dict(first=i+1, until=end))
+            break
+    return recovered
+
+
+def recover_phase_runs(ticks, mapping):
+    """Keep 60 Hz runs whose timestamps alternate around a bin boundary.
+
+    The simulator can deliver one picture per tick for the whole effect
+    with alternating early and late timestamps. Look beyond the short
+    motion window, but require a complete ordered run within 0.8 ticks.
+    """
+    corrected = []
+    for i in np.flatnonzero(np.diff(mapping) == 0):
+        i = int(i)
+        if i < 1 or mapping[i] != mapping[i+1]:
+            continue
+        source = int(mapping[i])
+        for end in range(i+2, min(len(mapping), i+FPS+1)):
+            if mapping[end] == mapping[end-1]:
+                break
+            if mapping[end] != source + end-i:
+                if mapping[end] > source + end-i:
+                    break
+                continue
+            run = ticks[source:source+end-i+1]
+            spacing = np.diff(run)
+            if (np.max(np.abs(run - np.arange(i, end+1))) < .800001
+                    and np.all((spacing > .44) & (spacing < 1.56))):
+                mapping[i+1:end] = np.arange(source+1, source+end-i)
+                corrected.append(dict(first=i+1, until=end))
+            break
+    return corrected
+
+
+def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=()):
+    """Look ahead a few ticks without retaining a full-resolution movie."""
+    import cv2 as cv
+    clock['original_repeats'] = int(np.sum(np.diff(mapping) == 0))
+    clock['recovered_phase_runs'] = recover_phase_runs(ticks, mapping)
+    clock['recovered_bursts'] = recover_bursts(ticks, mapping, contacts)
+    original = mapping.copy()
+    intervals = [(e['at'] * FPS, (e['at'] + e['duration']) * FPS)
+                 for e in transitions if e.get('part') == 'scroll']
+    pictures, images, scroll = {}, {}, {}
+    cursor = -1
+    for start in range(0, len(mapping), 12):
+        end = min(start + 12, len(mapping))
+        lo, hi = max(0, start - 2), min(len(mapping), end + 5)
+        first = int(mapping[lo])
+        for old in [k for k in pictures if k < first]:
+            del pictures[old], images[old]
+            scroll.pop(old, None)
+        while cursor < mapping[hi-1]:
+            entry = next(stream, None)
+            if entry is None:
+                raise CaptureMiss('Missing decoded picture')
+            cursor, frame = entry
+            if cursor < first:
+                continue
+            plane = frame.planes[0]
+            y = np.frombuffer(plane, np.uint8).reshape((-1, plane.line_size))[:frame.height, :frame.width]
+            h = frame.width * 3 // 2
+            crop = y[:h] if region == 'top' else y[-h:]
+            images[cursor] = cv.resize(crop, (120, 180), interpolation=cv.INTER_AREA)
+            if any(begin <= ticks[cursor] < finish for begin, finish in intervals):
+                scroll[cursor] = cv.resize(crop, (360, 540), interpolation=cv.INTER_AREA)
+            pictures[cursor] = frame
+        if hi - lo > 4:
+            # Lock the two pictures already delivered, but evaluate repeat
+            # permission at the boundary against the original clock.
+            chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2], scroll=scroll)
+            mapping[start:end] = chosen[start-lo:end-lo]
+        for k in mapping[start:end]:
+            yield pictures[k]
+    clock['motion_resampled'] = np.flatnonzero(mapping != original).tolist()
+
+
 def sync_phase(frame, region, screen_width, sample=(16, 64)):
     """The off-crop strip is magenta at t=0 and cyan one tick later."""
     if frame.time < .33:
@@ -158,6 +375,11 @@ def select_frames(decoded, pts, time_base, width, report):
     count = report['frames']
     mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock)
     start = float(pts[index] * time_base) - phase / FPS
+    motion = bool(report.get('playback')) and report.get('direction', {}).get('continuous')
+    if motion:
+        ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
+        yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,
+                                 report.get('transitions', ()), report.get('contacts', ()))
     chosen = np.asarray(pts)[mapping]
     offsets = (chosen * float(time_base) - start - np.arange(count) / FPS) * 1000
     intervals = np.diff(chosen) * float(time_base) * 1000
@@ -172,6 +394,8 @@ def select_frames(decoded, pts, time_base, width, report):
     report.update(zero=int(mapping[0]) if phase else index, start=start, fps=FPS,
                   source_frames=mapping.tolist(),
                   repeated_source_slots=(np.flatnonzero(np.diff(mapping) == 0) + 1).tolist())
+    if motion:
+        return
     for wanted in mapping:
         if recent and wanted > index:
             recent.clear()

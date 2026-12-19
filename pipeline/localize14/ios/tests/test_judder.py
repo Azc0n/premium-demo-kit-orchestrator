@@ -13,6 +13,17 @@ import judder as j
 
 
 class JudderTests(unittest.TestCase):
+    def test_effect_hold_needs_motion_on_both_sides_in_one_play(self):
+        steps = [0, 0, 25, .6, 0, 19, 17, 7, 2, 1, 0, 1, 2, 7, 0, 0, 0, 0, 0, 15, 0, 21, 0]
+        report = dict(previews=[dict(id='preview', at=0, frames=20, fps=60)],
+                      playback=[dict(id='arrival', at=20/60, frames=180, fps=60)])
+        holds = j.effect_holds(steps, report)
+        self.assertEqual([(h['id'], h['frame'], h['held_frames']) for h in holds], [('preview', 3, 2)])
+        report['judder'] = dict(flagged=0, events=[], excess_px=0, effect_holds=holds)
+        self.assertEqual(c.take_rank(report)[0], 2)
+        report['judder'].update(flagged=1, events=[dict(first=3, last=5, retry=True)])
+        self.assertEqual(c.take_rank(report)[0], 1)
+
     def setUp(self):
         rng = np.random.default_rng(42)
         noise = rng.integers(10, 242, (1600, 900), dtype=np.uint8)

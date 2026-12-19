@@ -10,6 +10,32 @@ import continuous as c
 
 
 class TimelineTests(unittest.TestCase):
+    def test_localizations_keep_only_whole_movies_in_delivery_folder(self):
+        def capture(base, dest, lang, scene, device, **options):
+            self.assertEqual((scene, device, options), ('effects', 2, dict(directed=True, retakes=2)))
+            if lang == 'missing':
+                raise ValueError('incomplete')
+            dest.write_text(lang)
+            c.write(dest.with_suffix('.json'), dict(lang=lang))
+            return dict(frames=1182)
+        with tempfile.TemporaryDirectory() as work, patch.object(c, 'record_best', capture), patch.object(c, 'verify_export'):
+            folder = Path(work) / 'delivery'
+            with self.assertRaisesRegex(RuntimeError, 'missing'):
+                c.record_languages(Path(work), folder, 'effects', 2, ['en', 'missing', 'pt-br'], retakes=2)
+            self.assertEqual(sorted(f.name for f in folder.iterdir()), ['effects-en.mp4', 'effects-pt-br.mp4'])
+            self.assertEqual(c.read(Path(work) / 'delivery.reports/effects-pt-br.json')['lang'], 'pt-br')
+
+    def test_preview_requires_warmup_and_cached_60hz_playback(self):
+        plan = dict(checks=dict(effectPreviews=['spark']), warmup=True)
+        lines = ['beat {"action":"tap","cue":"spark","actual":3.0}',
+                 'previewEffect {"at":3.016,"frames":180,"fps":60}']
+        log = '\n'.join(['warmup ' + line for line in lines] + lines)
+        self.assertEqual(c.check_previews(log, plan)[0]['id'], 'spark')
+        for bad in (log.replace('warmup previewEffect ', 'warmup '), log.replace('3.016', '3.55'),
+                    log.replace('180', '0'), log.replace('60', '30')):
+            with self.assertRaises(ValueError):
+                c.check_previews(bad, plan)
+
     def test_batch_uses_whole_directed_stories_and_reports_incomplete_runs(self):
         complete = dict(frames=180, selection=dict(attempts=[{}], winner=1, needs_review=False),
                         judder=dict(flagged=0))

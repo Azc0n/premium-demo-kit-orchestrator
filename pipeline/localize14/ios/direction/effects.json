@@ -6,11 +6,12 @@
   },
   "checks": {
     "loop": ["draftStart", "draftRestored"],
-    "keyboard": {"menuBottom":594, "maxComposerY":500},
-    "loopRegions": {"messages":[0,210,720,625], "draft":[0,842,720,180], "keyboard":[0,1025,720,55]}
+    "keyboardImage": {"top":488, "width":402},
+    "effectPreviews": ["heart", "champagne", "sticker"],
+    "loopRegions": {"messages":[0,210,720,490], "draft":[0,700,720,174], "keyboard":[0,874,720,206]}
   },
   "cues": [
-    {"id":"keyboard", "match":"keyboardInCrop", "systemKeyboard":true, "at":-2.25},
+    {"id":"keyboard", "match":"keyboardInCrop", "at":-1.65},
     {"id":"draft", "match":"type", "at":-1.2},
     {"id":"cache", "match":"prerenderEffects", "at":-0.9},
     {"id":"start", "match":"logGeometry", "at":0, "params":{"label":"draftStart"}, "checkBottom":true},
@@ -29,7 +30,7 @@
     {"id":"video", "match":"deliver", "when":"rainbow", "settled":"@effect:rainbow", "delay":2.433333, "role":"text", "window":0.13, "tracksEffect":true, "checkBottom":true},
     {"id":"cleanup", "match":"clearChat", "deleteBatch":true, "when":"video", "settled":"@effect:video", "delay":2.25, "checkBottom":true, "params":{"loadedBatch":true}},
     {"id":"restore", "match":"type", "when":"cleanup", "settled":"@dust:cleanup", "delay":0.05},
-    {"id":"finish", "match":"logGeometry", "after":"restore", "delay":0.73, "earliest":19.6, "latest":19.683333, "checkBottom":true, "params":{"label":"draftRestored"}},
+    {"id":"finish", "match":"logGeometry", "after":"restore", "delay":0.50, "earliest":19.6, "latest":19.883333, "checkBottom":true, "params":{"label":"draftRestored"}},
     {"id":"end", "match":"end", "at":19.9}
   ]
 }

@@ -20,6 +20,10 @@ The second command builds the simulator app, runs the warm-up and records
 the feature. It saves the selected complete take and its JSON report in
 `outputs/Directed-iOS/`. See [how to direct another feature](pipeline/localize14/ios/README.md#authoring-one-feature).
 
+Use `./render.sh --ios effects --lang all` for the same feature in all
+catalog languages. The movies go to `outputs/Localized-iOS/effects/`.
+The sibling `effects.reports/` directory holds one JSON report per movie.
+
 ## Full two-platform batch
 
 ```sh

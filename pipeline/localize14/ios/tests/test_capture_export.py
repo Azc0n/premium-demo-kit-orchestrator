@@ -14,11 +14,114 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
 from capture_art import artwork, BiteSource
-from capture_clock import ordered_frames, select_frames
+from capture_clock import motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
 from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_native_burst_rejoins_before_the_next_touch(self):
+        ticks = np.r_[0., 1., 2., np.arange(5., 19.), 18.2, 18.4, 19., 20.]
+        original = c.slots(ticks/60, 21)
+        alone = original.copy()
+        runs = recover_bursts(ticks, alone, [dict(frame=2)])
+        self.assertTrue(runs and runs[0]['until'] > 14)
+        self.assertTrue(np.all(np.diff(alone) > 0))
+        protected = original.copy()
+        recover_bursts(ticks, protected, [dict(frame=2), dict(frame=12)])
+        self.assertEqual(protected.tolist(), original.tolist())
+
+    def test_native_scroll_preserves_distance_between_real_updates(self):
+        rng = np.random.default_rng(42)
+        page = rng.integers(0, 230, (620, 360), dtype=np.uint8)
+        offsets = [0, 3, 6, 9, 11, 12, 15, 18, 21]
+        scroll = {i: page[y:y+540].copy() for i, y in enumerate(offsets)}
+        # Isolate the direction check when the low-resolution proxies tie.
+        proxies = {i: np.zeros((180, 120), np.uint8) for i in scroll}
+        ticks = np.array([0., 1., 2., 2.8, 3.2, 4., 5., 6., 7.])
+        selected = np.array([0, 1, 2, 4, 5, 6, 7, 8])
+        self.assertEqual(motion_window(proxies, ticks, selected, 0).tolist(), selected.tolist())
+        aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll)
+        self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
+
+    def test_long_phase_drift_keeps_every_real_frame(self):
+        ticks = np.arange(30, dtype=float)
+        ticks[2] += .3
+        ticks[3:25] += np.tile([.65, .35], 11)
+        selected = np.array([0, 1, 2, *range(2, 24), *range(25, 30)])
+        self.assertEqual(recover_phase_runs(ticks, selected), [dict(first=3, until=25)])
+        self.assertEqual(selected.tolist(), list(range(30)))
+        selected[3:25] -= 1
+        ticks[10] = ticks[9]
+        self.assertEqual(recover_phase_runs(ticks, selected), [])
+
+    def test_catch_up_after_picker_open_uses_all_real_frames(self):
+        ticks = np.array([0., 1., 2.2, 5.4, 6., 6.4, 6.8, 7.1, 7.7, 8.8])
+        mapping = c.slots(ticks/60, 9)
+        self.assertEqual(recover_bursts(ticks, mapping), [dict(first=3, until=7)])
+        self.assertEqual(mapping.tolist(), [0, 1, 2, 3, 4, 5, 6, 7, 8])
+        for sample in ([0., 1., 2., 5., 6., 7., 8., 9.], [0., 1., 2., 5., 5., 5., 6., 7., 8.]):
+            times = np.array(sample)
+            self.assertEqual(recover_bursts(times, c.slots(times/60, 8)), [])
+
+    def test_motion_uses_real_skipped_update_before_a_duplicate(self):
+        ticks = np.array([0., 1., 2., 3., 3.4, 4.7, 5.25, 6., 7., 8.])
+        images = {i: np.full((180, 120), v * 20, np.uint8)
+                  for i, v in enumerate([0, 1, 2, 3, 4, 4, 5, 6, 7, 8])}
+        selected = np.array([0, 1, 2, 4, 4, 6, 7, 8, 9])
+        fixed = motion_window(images, ticks, selected, 0)
+        self.assertEqual(fixed.tolist(), [0, 1, 2, 3, 4, 6, 7, 8, 9])
+        self.assertEqual(selected[3], 4)
+
+    def test_video_arrival_recovers_one_slot_only_for_dense_updates(self):
+        times = np.array([0., 1., 2.3, 4.2, 4.5, 4.8, 4.9, 5.4, 6.1, 7.])
+        selected = np.array([0, 1, 2, 2, 3, 7, 8, 9])
+        self.assertEqual(recover_bursts(times, selected), [dict(first=3, until=5)])
+        self.assertEqual(selected.tolist(), [0, 1, 2, 3, 4, 7, 8, 9])
+        self.assertEqual(recover_bursts(times, np.array([0, 1, 2, 2, 3, 5])), [])
+
+    def test_phase_crossing_just_before_stall_keeps_first_picker_update(self):
+        ticks = np.array([0., 1.3, 2.4, 3.5, 4.3, 8.6, 9.1, 9.5, 10., 10.4, 10.7, 11.1, 11.3, 11.4, 12.1, 13.])
+        selected = c.slots(ticks/60, 13)
+        self.assertEqual(selected[2], selected[3])
+        self.assertEqual(recover_bursts(ticks, selected), [dict(first=3, until=11)])
+        self.assertEqual(selected.tolist(), list(range(11)) + [13, 14])
+        self.assertLessEqual(np.max(np.abs(ticks[selected] - np.arange(13))), 4.5)
+
+    def test_motion_selection_keeps_source_order_sync_and_real_gaps(self):
+        rng = np.random.default_rng(124)
+        for region in ('top', 'bottom'):
+            ticks = np.cumsum(rng.uniform(.25, 1.6, size=94))
+            ticks -= ticks[0]
+            ticks[25:29] = ticks[25]
+            ticks[53:] += 6
+            ticks[70:] += 18
+            mapping = c.slots(ticks / 60, int(ticks[-1]))
+            before = mapping.copy()
+            frames = []
+            for i in range(len(ticks)):
+                pixels = np.full((80, 48, 3), (i * 13) % 255, 'u1')
+                frames.append(av.VideoFrame.from_ndarray(pixels, format='rgb24').reformat(format='yuv420p'))
+            clock = {}
+            output = list(motion_frames(enumerate(frames), ticks, mapping, region, clock))
+            self.assertEqual(len(output), len(before))
+            self.assertTrue(all(image is frames[i] for image, i in zip(output, mapping)))
+            self.assertTrue(np.all(np.diff(mapping) >= 0))
+            self.assertTrue(np.all((np.diff(ticks[mapping]) != 0) | (np.diff(ticks[before]) == 0)))
+            self.assertEqual(mapping[:2].tolist(), before[:2].tolist())
+            self.assertEqual(mapping[-2:].tolist(), before[-2:].tolist())
+            for i in clock['motion_resampled']:
+                self.assertLessEqual(abs(ticks[mapping[i]] - i), .951)
+
+    def test_keyboard_image_fills_crop_and_is_present_on_both_passes(self):
+        image = 'keyboardInCrop: (0.0, 488.0, 402.0, 290.0)\n'
+        plan = dict(checks=dict(keyboardImage=dict(top=488, width=402)), warmup=True)
+        log = 'warmup ' + image + image
+        c.check_keyboard_image(log, plan)
+        for bad in [image, log + image, log.replace('488.0', '490.0'),
+                    log.replace('290.0', '40.0'), log + 'command openKeyboard at -1.2\n']:
+            with self.assertRaisesRegex(ValueError, '(?i)keyboard image'):
+                c.check_keyboard_image(bad, plan)
+
     def test_keyboard_corner_requires_both_sync_colors_on_adjacent_ticks(self):
         def find(live, first=True, gap=1):
             times = [25, 26, 26 + gap, 27 + gap, 28 + gap]

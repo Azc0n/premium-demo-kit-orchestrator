@@ -476,7 +476,19 @@ final class OfflineDemoRollInTextView: UIView {
         layout.ensureLayout(for: container)
         let inset = textView.textContainerInset
         let offset = textView.contentOffset
+        let start = textView.beginningOfDocument
+        let rtl = textView.baseWritingDirection(for: start, in: .forward) == .rightToLeft
         self.run(view: textView, text: textView.text ?? "", textFrame: textFrame, lineHeight: textView.font?.lineHeight ?? 21.0, stagger: stagger, glyph: glyph, blur: blur, prefixUTF16: prefixUTF16, revealLines: revealLines, bounds: { group in
+            // TextKit's ink bounds overlap for connected Arabic letters.
+            // Measure the selection instead, keeping the already shaped text.
+            if rtl, let from = textView.position(from: start, offset: group.location),
+               let to = textView.position(from: start, offset: NSMaxRange(group)),
+               let selection = textView.textRange(from: from, to: to) {
+                let rect = textView.firstRect(for: selection)
+                if !rect.isEmpty {
+                    return rect.offsetBy(dx: -offset.x, dy: -offset.y)
+                }
+            }
             let range = layout.glyphRange(forCharacterRange: group, actualCharacterRange: nil)
             guard range.length > 0 else { return .null }
             return layout.boundingRect(forGlyphRange: range, in: container).offsetBy(dx: inset.left - offset.x, dy: inset.top - offset.y)
@@ -540,13 +552,16 @@ final class OfflineDemoRollInTextView: UIView {
             if sameLine, let previous = strips.last, previous.fixed == fixed {
                 // Coalesce the part of a rapid draft that lands on the same
                 // half-display tick. Ligatures must also be drawn only once.
-                if starts - previous.delay < 0.008 || previous.rect.maxX > rect.minX + 0.75 {
+                // In RTL scripts the next glyph is left of the previous one.
+                // Use actual overlap, or the whole line becomes one strip.
+                let overlap = min(previous.rect.maxX, rect.maxX) - max(previous.rect.minX, rect.minX)
+                if (starts - previous.delay < 0.008 && overlap >= -lineHeight * 0.5) || overlap > 0.75 {
                     strips[strips.count - 1].rect = previous.rect.union(rect)
                     continue
                 }
-                if rect.minX < previous.rect.maxX {
-                    rect.size.width = max(0, rect.maxX - previous.rect.maxX)
-                    rect.origin.x = previous.rect.maxX
+                if overlap > 0 {
+                    if rect.minX > previous.rect.minX { rect.origin.x += overlap }
+                    rect.size.width = max(0, rect.width - overlap)
                 }
             }
             strips.append((rect, starts, fixed))

@@ -105,6 +105,12 @@ func offlineDemoSuppressTips(accountManager: AccountManager<TelegramAccountManag
             if !TelegramOfflineDemo.loopStickers {
                 settings.energyUsageSettings.loopStickers = false
             }
+            // The picker can run dozens of thumbnail loops while the selected
+            // full-size preview is playing. Use Telegram's own idle posters.
+            if !TelegramOfflineDemo.messageEffects.isEmpty {
+                settings.energyUsageSettings.loopEmoji = false
+                settings.energyUsageSettings.loopStickers = false
+            }
             return settings
         })),
     ]
