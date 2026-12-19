@@ -116,7 +116,7 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     return selected
 
 
-def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False):
+def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False, effects=()):
     """Select whole pictures in presentation order. Pin two frames at either end.
 
     An effect can update in a different commit than the menu behind it. The
@@ -144,12 +144,21 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
                                                   winSize=(15, 15), maxLevel=2)
         dx, dy = (moved - xy).T
         valid = (ok[:, 0] > 0) & (error[:, 0] < 14) & (np.abs(dx) < 1.) & (np.abs(dy) > .3)
-        if valid.sum() < 15:
+        if valid.sum() >= 15:
+            delta = np.median(dy[valid])
+            if (np.abs(dy[valid] - delta) < .7).sum() >= valid.sum() * .55:
+                return float(delta) * 2
+        # In a fast emoji picker the grid can move beyond the tracker
+        # between two candidates. Confirm a large displacement against
+        # the central rows before treating the pair as unmeasurable.
+        band = scroll[left][186:330, 36:324]
+        if band.std() < 10:
             return None
-        delta = np.median(dy[valid])
-        if (np.abs(dy[valid] - delta) < .7).sum() < valid.sum() * .55:
-            return None
-        return float(delta) * 2
+        scores = cv.matchTemplate(scroll[right][122:394, 36:324], band, cv.TM_CCOEFF_NORMED)
+        offset = int(scores.argmax()) - 64
+        if abs(offset) >= 12 and scores.max() >= .85:
+            return float(offset * 2)
+        return None
 
     def variation(a, b, c):
         if a == b == c:
@@ -186,7 +195,8 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
         candidates = [default]
         # Without a tracked effect, a whole-screen score can favour the
         # moving emoji grid over the smaller chat bubbles during a send.
-        eligible = not scroll_only or (scroll is not None and default in scroll)
+        eligible = (not scroll_only or (scroll is not None and default in scroll)
+                    or any(begin <= target < end for begin, end in effects))
         if i < len(initial) - 2 and eligible and abs(ticks[default] - target) < 1:
             lo, hi = np.searchsorted(ticks, [target - .95, target + .95])
             candidates.extend(k for k in range(lo, hi) if k != default and k in images)
@@ -306,7 +316,7 @@ def recover_phase_runs(ticks, mapping):
     return corrected
 
 
-def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *, scroll_only=False):
+def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *, scroll_only=False, effects=()):
     """Look ahead a few ticks without retaining a full-resolution movie."""
     import cv2 as cv
     clock['original_repeats'] = int(np.sum(np.diff(mapping) == 0))
@@ -319,7 +329,12 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
     cursor = -1
     for start in range(0, len(mapping), 12):
         end = min(start + 12, len(mapping))
-        lo, hi = max(0, start - 2), min(len(mapping), end + 5)
+        # A burst of particles can straddle a bin edge for several blocks.
+        # Look through the next half-second for a matching repeated sample
+        # before committing the earlier, otherwise skipped, source picture.
+        burst = any(a < end and start < b for a, b in effects)
+        lookahead = FPS // 2 if burst else 5
+        lo, hi = max(0, start - 2), min(len(mapping), end + lookahead)
         first = int(mapping[lo])
         for old in [k for k in pictures if k < first]:
             del pictures[old], images[old]
@@ -339,11 +354,11 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
             if any(begin <= ticks[cursor] < finish for begin, finish in intervals):
                 scroll[cursor] = cv.resize(crop, (360, 540), interpolation=cv.INTER_AREA)
             pictures[cursor] = frame
-        if hi - lo > 4 and (not scroll_only or scroll or np.any(np.diff(original[lo:hi]) == 0)):
+        if hi - lo > 4 and (not scroll_only or scroll or burst or np.any(np.diff(original[lo:hi]) == 0)):
             # Lock the two pictures already delivered, but evaluate repeat
             # permission at the boundary against the original clock.
             chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2],
-                                   scroll=scroll, scroll_only=scroll_only)
+                                   scroll=scroll, scroll_only=scroll_only, effects=effects)
             mapping[start:end] = chosen[start-lo:end-lo]
         for k in mapping[start:end]:
             yield pictures[k]
@@ -396,12 +411,13 @@ def select_frames(decoded, pts, time_base, width, report):
     # A native pager can scroll independently of a message effect. The
     # client's motion receipt gives us its real start and end on this pass.
     scroll = any(event.get('part') == 'scroll' for event in report.get('transitions', ()))
-    motion = (scroll or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
+    effects = [(a * FPS, b * FPS) for a, b in report.get('reaction_windows', ())]
+    motion = (scroll or effects or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
     if motion:
         ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
         yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,
                                  report.get('transitions', ()), report.get('contacts', ()),
-                                 scroll_only=not report.get('playback'))
+                                 scroll_only=not report.get('playback'), effects=effects)
     chosen = np.asarray(pts)[mapping]
     offsets = (chosen * float(time_base) - start - np.arange(count) / FPS) * 1000
     intervals = np.diff(chosen) * float(time_base) * 1000

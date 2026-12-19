@@ -2852,7 +2852,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// A programmatic scroll of a list by `by` points (+ down) over `duration`, eased: a list's own scroll view
     /// (a `ListView`'s scroller) animates its content offset. Best effort; a `drag` is the finger's way.
     private func scroll(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
-        let by = CGFloat(beat.by ?? 0.0)
+        var by = CGFloat(beat.by ?? 0.0)
         if case let .target(name)? = beat.point, name == "searchTags" {
             // saved_tags: the chat's tag strip until params.toItem's chip stands at the left edge (no finger), eased
             let item = (beat.params?["toItem"]?.stringValue ?? "").replacingOccurrences(of: "searchTags.item:", with: "")
@@ -2970,12 +2970,26 @@ final class OfflineDemoScriptRunner: NSObject {
                 if let chatView = self.targets.currentChat?.view {
                     root = OfflineDemoTargets.views(in: chatView, where: { String(reflecting: type(of: $0)).contains("EmojiPagerContentComponent.View") }).first
                 }
-            case "effectPicker":
+            case "effectPicker", "reactionPanel":
                 // With a software keyboard, the picker lives in the system keyboard
                 // window. Use the exact window hierarchy and pager used for taps.
                 for window in self.targets.windows().reversed() where root == nil {
                     if let pager = OfflineDemoTargets.views(in: window, where: { $0 is EmojiPagerContentComponent.View && $0.window != nil }).last as? EmojiPagerContentComponent.View {
                         root = pager.demoScrollView
+                        if name == "reactionPanel" {
+                            // Resolve the pack on the live pager once. The existing
+                            // native scroll track then drives the entire trip.
+                            guard let section = beat.params?["section"]?.stringValue,
+                                  let top = pager.demoGroupOffset(title: section) else {
+                                self.fail("beat \(index): missing reaction pack")
+                                return
+                            }
+                            let view = pager.demoScrollView
+                            let offset = CGFloat(beat.params?["offset"]?.doubleValue ?? 0)
+                            let target = max(0, min(top + offset, view.contentSize.height - view.bounds.height))
+                            by = target - view.contentOffset.y
+                            self.log("reactionPanel \(section): \(self.round1(view.contentOffset.y)) -> \(self.round1(target))")
+                        }
                     }
                 }
             case "chatList", "chatList.list":

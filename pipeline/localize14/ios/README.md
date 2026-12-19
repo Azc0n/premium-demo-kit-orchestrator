@@ -48,6 +48,30 @@ lock through setup, installation, every capture, retake and export.
 Direct recordings with `continuous.py` share that lock. A second recording
 waits. Dry runs and `--reuse` do not reserve a device.
 
+For `./render.sh --ios infinite_reactions`, the first expanded menu scrolls
+straight to Duck Emoji. The pass through Froggo in Love has no stop or
+second gesture. The second message opens its own panel for the long press
+on the robot. The 18-second cycle keeps the sticker clock at normal speed.
+
+To scroll a reaction picker to a named pack, set `nativePanel: true` on
+the destination `scrollReactionPanel` cue. Use `omit` on any intermediate
+catalog stop. The client resolves the pack's section and offset in the
+live layout and runs one native scroll with the cue's `move` curve.
+Set the selection's `after` to the scroll ID and `settled` to the selection
+ID. Its delay is the hold after arrival. Verify one scroll per panel in
+both passes and inspect the moving rows in the exported MP4.
+The hidden chat adjustment during the extra reaction row retains the
+catalog's `historyTravel` samples. Applying another scroll curve to this
+layout change can pull the message out of place while it grows.
+
+The export records each native tile selection through its matching
+`fadeReactionEffects` command as a `reaction_windows` interval in seconds.
+Within that interval, the sampler looks ahead half a second for a repeated
+picture that would otherwise leave an earlier update unused. At high picker
+speeds it can also match a band of rows when individual points lose track.
+All selected pictures come from the same capture in presentation order.
+The raw capture gaps remain in the report.
+
 Run `./render.sh --ios animated_emoji` for English first. Review the
 English MP4 after each change to the story or motion. Once approved,
 add `--lang all` for all 20 languages on one simulator. Each recording uses the
@@ -150,7 +174,9 @@ compares the travel of moving rows across adjacent updates. The output
 contains no interpolated pictures.
 Review both `judder.events` (motion jumps) and `judder.effect_holds` (brief
 pauses between moving frames during playback). Either can trigger a full
-retake. Repeated source slots in a static shot are expected. A regular
+retake. For longer freezes, `judder.capture_holds` checks repeated source
+frames against raw timestamp gaps and visible motion on both sides.
+Repeated source slots in a static shot are expected. A regular
 output clock alone cannot guarantee motion at every refresh.
 
 Use [the effects recipe](direction/effects.json) as a worked example.

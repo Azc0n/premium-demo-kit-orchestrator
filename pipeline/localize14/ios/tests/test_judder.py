@@ -13,6 +13,19 @@ import judder as j
 
 
 class JudderTests(unittest.TestCase):
+    def test_long_capture_freeze_in_a_live_reaction(self):
+        steps = [0, 52, 59, 58] + [0] * 6 + [115, 96, 71]
+        report = dict(repeated_source_slots=list(range(4, 10)),
+                      clock=dict(capture_gaps=[dict(at=.05, ms=116.667)]))
+        holds = j.capture_holds(steps, report)
+        self.assertEqual([(h['frame'], h['held_frames']) for h in holds], [(4, 6)])
+        report['judder'] = dict(flagged=0, events=[], excess_px=0, capture_holds=holds)
+        self.assertEqual(c.take_rank(report)[0], 6)
+        self.assertFalse(j.capture_holds([0]*10 + steps[10:], report))
+        self.assertFalse(j.capture_holds(steps[:10] + [53], report))
+        self.assertFalse(j.capture_holds(steps, dict(report, clock={})))
+        self.assertFalse(j.capture_holds(steps, dict(report, repeated_source_slots=[4,5,6,8,9])))
+
     def test_effect_hold_needs_motion_on_both_sides_in_one_play(self):
         steps = [0, 0, 25, .6, 0, 19, 17, 7, 2, 1, 0, 1, 2, 7, 0, 0, 0, 0, 0, 15, 0, 21, 0]
         report = dict(previews=[dict(id='preview', at=0, frames=20, fps=60)],

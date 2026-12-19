@@ -110,7 +110,11 @@ def resolved_motion(beats, config, profile):
         values = result.get(cue, {})
         if not isinstance(values, dict):
             raise ValueError(f'Invalid motion for {cue}')
-        if beat['action'] in ('scroll', 'drag', 'swipe') and beat['cue'].get('at', 0) >= 0:
+        # A hidden chat offset can follow the growth of a reaction row.
+        # Its sampled layout already defines the trajectory and duration.
+        layout = (beat['action'] == 'scroll' and beat.get('target') == 'chat'
+                  and beat.get('hidden') and params.get('historyTravel'))
+        if not layout and beat['action'] in ('scroll', 'drag', 'swipe') and beat['cue'].get('at', 0) >= 0:
             duration = beat.get('duration', params.get('duration'))
             if duration is not None:
                 values.setdefault('move', dict(duration=duration))

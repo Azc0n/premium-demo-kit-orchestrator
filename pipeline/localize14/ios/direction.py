@@ -96,6 +96,19 @@ def compose(key, script, data):
         raise ValueError(f'{key}: changed action count')
     profile = load_profile('expressive')
     for cue, beat in zip(spec['cues'], beats):
+        if cue.pop('nativePanel', False):
+            # Keep the localized pack and offset. A regular scroll gives the
+            # scheduler the real end time, including the shared motion scale.
+            params = beat.get('params', {})
+            if (cue.get('match') != 'scrollReactionPanel' or beat.get('name') != 'scrollReactionPanel'
+                    or not params.get('section') or 'duration' not in params):
+                raise ValueError(f'{key}: expected a reaction pack scroll for {cue["id"]}')
+            cue['match'] = beat['action'] = 'scroll'
+            del beat['name']
+            beat['target'] = 'reactionPanel'
+            beat['duration'] = params.pop('duration')
+            params.pop('easing', None)
+            params['nativeScroll'] = True
         if cue.pop('systemKeyboard', False):
             if cue.get('match') != 'keyboardInCrop' or beat.get('name') != 'keyboardInCrop':
                 raise ValueError(f'{key}: expected a cropped keyboard for {cue["id"]}')

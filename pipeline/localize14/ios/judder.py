@@ -1,5 +1,6 @@
 """Local motion discontinuities in a delivered 60 Hz clip. No frame synthesis."""
 import argparse
+from itertools import groupby
 import json
 from pathlib import Path
 
@@ -275,6 +276,27 @@ def effect_holds(steps, report):
     return result
 
 
+def capture_holds(steps, report):
+    """Catch long recorder freezes that outlast the optical flow history."""
+    holds = []
+    repeats = report.get('repeated_source_slots', [])
+    for _, group in groupby(enumerate(repeats), key=lambda entry: entry[1] - entry[0]):
+        slots = [frame for _, frame in group]
+        first, after = slots[0], slots[-1] + 1
+        if len(slots) <= MAX_HOLD or first < 3 or after >= len(steps):
+            continue
+        # A reading pause can also have few source samples. Require steady
+        # motion into the freeze, a large catch-up and a real timestamp gap.
+        before = steps[first-3:first]
+        if (min(before) < 6 or max(steps[first:after]) > 2
+                or steps[after] < 1.5 * float(np.median(before))):
+            continue
+        proof = evidence(report, first, after)
+        if max(proof['capture_ms'], default=0) >= 1000 * len(slots) / FPS - 2:
+            holds.append(dict(frame=first, time_s=round(first / FPS, 4), held_frames=len(slots), **proof))
+    return holds
+
+
 def inspect(path, report=None, under_rings=None):
     with av.open(str(path)) as movie:
         track = movie.streams.video[0]
@@ -282,6 +304,7 @@ def inspect(path, report=None, under_rings=None):
             raise ValueError('Expected a 60 fps clip')
         track.thread_count = 2
         steps = [0.]
+        check_gaps = report and len(report.get('repeated_source_slots', [])) > MAX_HOLD
         def images():
             previous = None
             for n, frame in enumerate(movie.decode(track)):
@@ -290,13 +313,17 @@ def inspect(path, report=None, under_rings=None):
                 gray = frame.reformat(width=W, height=H, format='gray', interpolation='AREA').to_ndarray()
                 if under_rings is not None:
                     under_rings.apply(n, gray)
-                if report and report.get('playback'):
+                if check_gaps or (report and report.get('playback')):
                     if previous is not None:
                         tiles = cv.resize(cv.absdiff(previous, gray), (12, 18), interpolation=cv.INTER_AREA)
                         steps.append(float(np.partition(tiles.ravel(), -3)[-3:].mean()))
                     previous = gray
                 yield gray
         result = measure(images(), report, (track.width, track.height))
+        if check_gaps:
+            result['capture_holds'] = capture_holds(steps, report)
+            if result['capture_holds']:
+                result.update(retry=True, status='retry')
         if report and report.get('playback'):
             result['effect_holds'] = effect_holds(steps, report)
             if result['effect_holds']:

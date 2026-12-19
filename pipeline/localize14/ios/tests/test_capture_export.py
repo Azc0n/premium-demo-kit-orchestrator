@@ -194,6 +194,24 @@ class CaptureExportTests(unittest.TestCase):
             aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll, scroll_only=scroll_only)
             self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
 
+    def test_fast_grid_recovers_an_intermediate_commit_when_point_tracking_fails(self):
+        rng = np.random.default_rng(42)
+        grid = rng.integers(0, 230, (780, 360), dtype=np.uint8)
+        offsets = [0, 15, 30, 45, 54, 60, 75, 90, 105]
+        scroll = {i: grid[y:y+540].copy() for i, y in enumerate(offsets)}
+        images = {i: np.zeros((180, 120), np.uint8) for i in scroll}
+        ticks = np.array([0., 1., 2., 2.8, 3.2, 4., 5., 6., 7.])
+        selected = np.array([0, 1, 2, 4, 5, 6, 7, 8])
+        def lost(left, right, xy, *args, **kwargs):
+            return xy, np.zeros((len(xy), 1)), np.zeros((len(xy), 1))
+        with patch('cv2.calcOpticalFlowPyrLK', side_effect=lost):
+            aligned = motion_window(images, ticks, selected, 0, scroll=scroll, scroll_only=True)
+            self.assertEqual([offsets[i] for i in aligned], list(range(0, 106, 15)))
+            for picture in scroll.values():
+                picture.fill(128)
+            unchanged = motion_window(images, ticks, selected, 0, scroll=scroll, scroll_only=True)
+            self.assertEqual(unchanged.tolist(), selected.tolist())
+
     def test_long_phase_drift_keeps_every_real_frame(self):
         ticks = np.arange(30, dtype=float)
         ticks[2] += .3
@@ -248,6 +266,27 @@ class CaptureExportTests(unittest.TestCase):
         # A nearby scroll must not change the clock of the send that follows it.
         original = motion_window(images, ticks, selected, 0, scroll={0: images[0]}, scroll_only=True)
         self.assertEqual(original.tolist(), selected.tolist())
+        # A native burst may supply a second commit. Its window is half-open.
+        burst = motion_window(images, ticks, selected, 0, scroll_only=True, effects=[(3, 5)])
+        self.assertEqual(burst.tolist(), fixed.tolist())
+        outside = motion_window(images, ticks, selected, 0, scroll_only=True, effects=[(1, 3)])
+        self.assertEqual(outside.tolist(), selected.tolist())
+
+    def test_reaction_phase_can_cross_a_block_boundary(self):
+        # A real intermediate picture and its matching repeat are 15 ticks apart.
+        ticks = np.r_[np.arange(7.), 6.5, 7.5, 8.1, 9.5, 10.6, 11.6, 12.7, 13.5,
+                      14.6, 15.8, 16.8, 17.3, 18.7, 19.7, 20.7, 21.7, 22.2, 23.7,
+                      np.arange(25., 42.)]
+        frames = []
+        for i in range(len(ticks)):
+            pixels = np.full((80, 48, 3), (i * 18) % 245, 'u1')
+            frames.append(av.VideoFrame.from_ndarray(pixels, format='rgb24').reformat(format='yuv420p'))
+        mapping = c.slots(ticks / 60, len(ticks))
+        self.assertNotIn(8, mapping)
+        output = list(motion_frames(enumerate(frames), ticks, mapping, 'top', {},
+                                    scroll_only=True, effects=[(4, 38)]))
+        self.assertEqual(mapping.tolist(), list(range(len(ticks))))
+        self.assertTrue(all(original is selected for original, selected in zip(frames, output)))
 
     def test_video_arrival_recovers_one_slot_only_for_dense_updates(self):
         times = np.array([0., 1., 2.3, 4.2, 4.5, 4.8, 4.9, 5.4, 6.1, 7.])

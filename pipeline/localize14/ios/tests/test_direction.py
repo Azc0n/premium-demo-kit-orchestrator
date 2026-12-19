@@ -10,6 +10,59 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_reactions_scroll_directly_to_each_live_pack_before_selecting(self):
+        from targets import reaction_pack
+        source = read(P/'catalog.json')['infinite_reactions']
+        script = source['script']
+        reaction_pack([{'shortName': 'FredThePug'}, {'shortName': 'RoboEmoji', 'title': 'Robo Emoji'}], script)
+        story = copy.deepcopy(script['beats'])
+        plan = apply_timeline(script, source['profile'], directed=True)
+        live = script['beats']
+        def choices(items):
+            return [(b['action'], b.get('target'), b.get('hold')) for b in items
+                    if b['action'] in ('tap', 'press')]
+        self.assertEqual(choices(live), choices(story))
+        self.assertEqual([b['params'] for b in live if b.get('name') == 'addReactions'],
+                         [b['params'] for b in story if b.get('name') == 'addReactions'])
+        self.assertFalse(any(b.get('name') == 'scrollReactionPanel' for b in live))
+        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('nativeScroll')],
+                         ['browseDuck', 'browseRobot'])
+        beats = {b['cue']['id']: b for b in live}
+        for cue, target, pack, offset, tile, duration in [
+                ('browseDuck', 'choose', 'Duck Emoji', 14, 'duckemoji:duck-sweat', 1.8),
+                ('browseRobot', 'react', 'Robo Emoji', -60, 'roboemoji:16', 1.65)]:
+            move, select = beats[cue], beats[target]
+            self.assertEqual((move['action'], move['target']), ('scroll', 'reactionPanel'))
+            self.assertNotIn('by', move)
+            self.assertEqual(move['params'], dict(section=pack, offset=offset, nativeScroll=True))
+            self.assertAlmostEqual(move['motion']['move']['duration'], duration)
+            self.assertEqual(select['cue']['after'], cue)
+            self.assertEqual(select['cue']['settled'], 'reactions.tile:' + tile)
+        self.assertEqual(beats['browseDuck']['cue']['after'], 'expand')
+        self.assertEqual(beats['browseRobot']['cue']['after'], 'pull')
+        # The layout correction follows native row growth, independently of
+        # the two expressive chat movements and the picker gestures.
+        self.assertNotIn('motion', beats['fitRow'])
+        self.assertEqual(len(beats['fitRow']['params']['historyTravel']),
+                         1 + round(beats['fitRow']['duration'] * 60))
+        for cue in ('toFestival', 'return'):
+            self.assertIn('move', beats[cue]['motion'])
+        self.assertTrue(plan['warmup'])
+        self.assertEqual(plan['checks']['loop'], ['t0', 'end'])
+        self.assertEqual(plan['frames'] % 180, 0)
+        self.assertEqual(beats['stickers']['params']['rate'], 1)
+        self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
+                         script['duration'])
+
+    def test_native_panel_requires_a_named_pack(self):
+        source = read(P/'catalog.json')['infinite_reactions']
+        script = source['script']
+        for beat in script['beats']:
+            if beat.get('params', {}).get('section') == 'Duck Emoji':
+                del beat['params']['section']
+        with self.assertRaisesRegex(ValueError, 'reaction pack scroll'):
+            apply_timeline(script, source['profile'], directed=True)
+
     def test_emoji_preserves_the_localized_catalog_story_and_deletes_only_the_send(self):
         source = read(P/'catalog.json')['animated_emoji']
         original = source['script']['beats']

@@ -211,6 +211,16 @@ def events(root):
                 system_keyboard=bool(keyboard), keyboard_image=plan['checks'].get('keyboardImage'), typing=typing)
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
+    if plan.get('directed'):
+        # A picker press starts a native burst. Its message and particles
+        # can reach the recorder in different commits of one display tick.
+        started = None
+        for beat in beats:
+            if str(beat.get('target', '')).startswith('reactions.tile:'):
+                started = beat['actual']
+            elif beat.get('name') == 'fadeReactionEffects' and started is not None:
+                report.setdefault('reaction_windows', []).append([started, beat['actual']])
+                started = None
     slides = check_history_slides(log, plan, beats)
     if slides:
         report['history_slides'] = slides
@@ -538,6 +548,7 @@ def take_rank(report):
     held = sum(h['held_frames'] for h in motion.get('effect_holds', [])
                if not any(e['retry'] and e['first'] <= h['frame'] + h['held_frames']
                           and e['last'] >= h['frame'] for e in motion['events']))
+    held += sum(h['held_frames'] for h in motion.get('capture_holds', []))
     return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),
             len(report.get('loop_visual', {}).get('inspect', [])))
 
@@ -610,6 +621,7 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
         motion = report['judder']
         entry.update(status=motion['status'], flagged=motion['flagged'], excess_px=motion['excess_px'],
                      effect_holds=len(motion.get('effect_holds', [])),
+                     capture_holds=len(motion.get('capture_holds', [])),
                      review=len(motion['events'])-motion['flagged'], loop_regions=rank[3],
                      stalls=len(report['stalls']), gaps=len(report['clock']['capture_gaps']),
                      repeats=len(report['repeated_source_slots']))
