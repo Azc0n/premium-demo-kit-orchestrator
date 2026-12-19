@@ -48,8 +48,9 @@ lock through setup, installation, every capture, retake and export.
 Direct recordings with `continuous.py` share that lock. A second recording
 waits. Dry runs and `--reuse` do not reserve a device.
 
-Run `./render.sh --ios animated_emoji` for the English demo, or add
-`--lang all` for all 20 languages on one simulator. Each recording uses the
+Run `./render.sh --ios animated_emoji` for English first. Review the
+English MP4 after each change to the story or motion. Once approved,
+add `--lang all` for all 20 languages on one simulator. Each recording uses the
 catalog's single localized draft and its original emoji choices. A cue
 may adjust timing without adding text, taps, or a second message.
 
@@ -58,16 +59,22 @@ Keyboard** in Device Hub. The composer uses the iOS software keyboard
 and Telegram's emoji picker. At the tap the keys slide down while the
 picker and its tabs rise from the bottom. On return the picker moves
 down and UIKit brings the keys back up. Both keyboard changes run without
-layer retiming or screenshots. The 450-frame take hides the search field
+layer retiming or screenshots. For live keyboard switches, the chat's
+bottom wallpaper edge keeps its variable blur behind the two panels,
+including the gap during the switch. Check both directions at full size.
+The 450-frame take hides the search field
 with a short scroll, selects a smile, opens Froggo in Love from the pack
 bar, adds the frog, and sends the message once. The closing keyboard
-toggle has no tap marker. The original in-client history slide restores
-the starting chat and the large emoji returns to its opening phase.
-For a directed `slideReset`, `history_slides` records the delay between
-the command and the start of the slide, and the expected snapshot removal
-time. A late start that would cut off the slide triggers a new take.
-Check the end against the start
-in `loop_visual`, including the small emoji in the incoming messages.
+toggle has no tap marker. Set `deleteOutgoing` on a `slideReset` cue to
+replace the history slide with Telegram's deletion of just the outgoing
+messages created in this pass. The final check waits for `@dust:cleanup`.
+The large emoji runs continuously for three cycles. Check the end against
+the start in `loop_visual`, including the small emoji in the incoming messages.
+
+For scenes that still use a directed `slideReset`, `history_slides` records
+the delay before the slide starts and the expected snapshot removal time.
+A late start that would cut off the slide triggers a new take.
+
 For a light keyboard over a pastel background, `checks.lightKeyboardRegion`
 can specify an interior rectangle in output pixels. Before taps, the
 exporter rejects a frame with less than 0.1% dark detail in that region.

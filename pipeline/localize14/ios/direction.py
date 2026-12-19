@@ -105,6 +105,13 @@ def compose(key, script, data):
                 raise ValueError(f'{key}: expected a chat cleanup for {cue["id"]}')
             cue['match'] = beat['name'] = 'deleteSent'
             cue.setdefault('params', {}).update(includeIncoming=True, dust=True)
+        if cue.pop('deleteOutgoing', False):
+            if cue.get('match') != 'slideReset' or beat.get('name') != 'slideReset':
+                raise ValueError(f'{key}: expected a history slide for {cue["id"]}')
+            # Only the outgoing bubble belongs to this action. Let Telegram
+            # close its gap without translating a snapshot of the entire chat.
+            cue['match'] = beat['name'] = 'deleteSent'
+            beat['params'] = dict(dust=True, includeIncoming=False)
         if cue.pop('ring', False):
             if beat['action'] != 'tap':
                 raise ValueError(f'{key}: expected a tap for {cue["id"]}')

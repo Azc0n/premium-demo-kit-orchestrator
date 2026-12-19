@@ -10,12 +10,12 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
-    def test_emoji_preserves_the_localized_catalog_actions_and_loop(self):
+    def test_emoji_preserves_the_localized_catalog_story_and_deletes_only_the_send(self):
         source = read(P/'catalog.json')['animated_emoji']
         original = source['script']['beats']
-        def actions(items):
-            return [(b['action'], b.get('name'), b.get('target')) for b in items
-                    if b.get('name') not in ('keyboardSlide', 'restartInlineEmoji')]
+        def interactions(items):
+            return [(b['action'], b.get('target'), b.get('hidden')) for b in items
+                    if b['action'] in ('tap', 'scroll', 'type')]
 
         languages = read(P.parent/'bootstrap/scenes.json')['languages']
         for code in languages:
@@ -26,8 +26,13 @@ class DirectedTests(unittest.TestCase):
                 visible, = [b for b in script['beats'] if b['action'] == 'type' and not b.get('hidden')]
                 visible['text'] = draft
                 plan = apply_timeline(script, copy.deepcopy(source['profile']), directed=True)
-                self.assertEqual(actions(script['beats']), actions(original))
-                self.assertFalse(any(b.get('name') == 'keyboardSlide' for b in script['beats']))
+                self.assertEqual(interactions(script['beats']), interactions(original))
+                commands = [b.get('name') for b in script['beats']]
+                self.assertNotIn('keyboardSlide', commands)
+                self.assertNotIn('slideReset', commands)
+                self.assertNotIn('clearChat', commands)
+                self.assertEqual(commands.count('playSticker'), 1)
+                self.assertEqual(commands.count('deleteSent'), 1)
                 self.assertEqual(plan['frames'], 450)
                 self.assertEqual(script['duration'], 7.5)
                 beats = {b['cue']['id']: b for b in script['beats']}
@@ -53,16 +58,19 @@ class DirectedTests(unittest.TestCase):
                 for key in ('keyboard', 'showEmoji', 'send'):
                     self.assertNotIn('stage', beats[key]['cue'])
                 self.assertEqual(sum(b['action'] == 'tap' and not b.get('hidden') for b in beats.values()), 5)
-                self.assertEqual(beats['reset']['name'], 'slideReset')
-                self.assertEqual([b['slideDuration'] for b in plan['beats'] if 'slideDuration' in b], [.43])
-                self.assertEqual(beats['reset']['params'], {'duration': .43, 'distance': 268})
+                self.assertEqual(beats['cleanup']['name'], 'deleteSent')
+                self.assertEqual(beats['cleanup']['params'], dict(dust=True, includeIncoming=False))
+                self.assertEqual(beats['cleanup']['cue']['overlap'], 'keyboard')
+                self.assertEqual(beats['finish']['cue']['settled'], '@dust:cleanup')
+                self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('nativeDust')], ['cleanup'])
                 self.assertEqual(plan['checks']['loop'], [beats[k]['params']['label'] for k in ('start', 'finish')])
                 self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
                                  script['duration'])
-                for k, t in [('party', 0), ('partyReturn', script['duration'])]:
-                    cue = beats[k]['cue']
-                    frames = (t - cue.get('at', cue.get('earliest'))) * 60
-                    self.assertEqual((beats[k]['params']['frame'] + round(frames * beats[k]['params']['rate'])) % 180, 0)
+                party = beats['party']['params']
+                self.assertEqual(script['frames'] % party['period'], 0)
+                self.assertEqual(party['period'] * party['rate'], 180)
+                lead = -beats['party']['cue']['at'] * 60
+                self.assertEqual((party['frame'] + round(lead * party['rate'])) % 180, 0)
 
     def test_emoji_rejects_pack_substitution_before_capture(self):
         source = read(P/'catalog.json')['animated_emoji']

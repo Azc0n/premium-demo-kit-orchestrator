@@ -2946,9 +2946,9 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 rect: blurFrame,
                 edge: WallpaperEdgeEffectEdge(edge: .bottom, size: min(60.0, blurFrame.height)),
                 alpha: edgeEffectAlpha,
-                // Keep the same wallpaper fade and native input glass in
-                // offline captures as in a regular conversation.
-                blur: false,
+                // Keep the wallpaper blurred behind both keyboards while
+                // UIKit and the emoji panel hand the bottom inset across.
+                blur: TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true,
                 containerSize: wallpaperBounds.size,
                 transition: edgeTransition
             )
