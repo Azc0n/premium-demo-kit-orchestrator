@@ -284,6 +284,14 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Disable Sharing
+
+Run `./render.sh --ios pm_noforwards --check` and then `./render.sh --ios pm_noforwards` using the same open simulator. The [sharing script](direction/pm_noforwards.json) keeps the catalog's five gestures. The profile, menu and sheet each wait for their own control. The localized service notice uses the Last Seen text wave with a glint on its background. The album menu loses four actions in place. Leave the profile opening and the menu collapse on their native transitions. Retiming individual layers here moves the footer out of sync with the album. Telegram keeps the same chat and sticker clock running through the final zoom.
+
+The two `move` tracks on `hideMessages` and `showMessages` control the screenshot preview. Keep `resetNoForwards` one tick before `showMessages`. Turning sharing back on earlier can restore history opacity during the hold. The client uses Telegram's localized screenshot title and icon. The visible keyboard strip in the illustration comes from the original `pm-keyboard.png`. There is no typing in this scene.
+
+Check `blocked_screenshot` in the output report. Warm-up and capture both verify that the menu collapsed in place and the history stayed hidden during the reset. The exporter checks the title area and looks for message edges or sticker colors on the pink wallpaper throughout the hold. These visual checks depend on this scene's palette and layout. Review the actual text and the entry and exit in the MP4.
+
 ### Individual catalog takes
 
 Use the simulator setup above with a client built from this checkout. `--scene` takes the localized catalog key, including any take suffix. It defaults to `more_upload` for compatibility. From the repository root, run

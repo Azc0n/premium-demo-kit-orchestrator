@@ -3639,42 +3639,10 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
         }
         self.didEmphasizeDemoReadTime = true
 
-        // Add weight to the same glyph outlines. Keeping their original
-        // advances prevents text and menu layout from shifting mid-wave.
-        let bounds = self.textNode.bounds
-        let heavier = ImmediateTextNode()
-        heavier.isUserInteractionEnabled = false
-        heavier.isAccessibilityElement = false
-        heavier.displaysAsynchronously = false
-        heavier.attributedText = text
-        heavier.textAlignment = self.textNode.textAlignment
-        heavier.textStroke = (self.presentationData.theme.contextMenu.primaryColor, 0.96)
-        _ = heavier.updateLayout(bounds.size)
-        heavier.frame = bounds
-        self.textNode.addSubnode(heavier)
-
-        // The soft mask touches only the additional stroke, never the glass.
-        let wave = CAGradientLayer()
-        wave.startPoint = CGPoint(x: 0.0, y: 0.5)
-        wave.endPoint = CGPoint(x: 1.0, y: 0.5)
-        wave.colors = [0.0, 0.12, 0.85, 1.0, 0.85, 0.12, 0.0].map {
-            UIColor(white: 1.0, alpha: CGFloat($0)).cgColor
-        }
-        let radius = min(54.0, bounds.width * 0.36)
-        wave.bounds = CGRect(x: 0, y: 0, width: radius * 2, height: bounds.height)
-        let rtl = self.view.effectiveUserInterfaceLayoutDirection == .rightToLeft
-        let start = rtl ? bounds.width + radius : -radius
-        let end = rtl ? -radius : bounds.width + radius
-        wave.position = CGPoint(x: end, y: bounds.midY)
-        heavier.layer.mask = wave
-        let travel = CABasicAnimation(keyPath: "position.x")
-        travel.fromValue = start
-        travel.toValue = end
-        travel.beginTime = wave.convertTime(CACurrentMediaTime() + 0.43, from: nil)
-        travel.duration = 1.23
-        travel.fillMode = .backwards
-        travel.timingFunction = CAMediaTimingFunction(controlPoints: 0.23, 0.11, 0.68, 0.92)
-        wave.add(travel, forKey: "demoReadTimeWeight")
+        offlineDemoTextWave(on: self.textNode, text: text, alignment: self.textNode.textAlignment,
+            color: self.presentationData.theme.contextMenu.primaryColor, stroke: 0.96,
+            rtl: self.view.effectiveUserInterfaceLayoutDirection == .rightToLeft,
+            delay: 0.43, duration: 1.23)
     }
 
     private func timestampText(_ timestamp: Int32, today: @escaping (String) -> String, yesterday: @escaping (String) -> String, date: @escaping (String) -> String) -> String {

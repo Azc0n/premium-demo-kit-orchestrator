@@ -19,6 +19,42 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_blocked_screenshot_covers_reset_in_both_passes(self):
+        lines = [
+            'beat {"cue":"confirm","actual":4.983}',
+            'sharingNotice wave+glint 1.0 s at 5.79',
+            'beat {"cue":"menu","actual":6.667}',
+            'removeRestrictedItems: 4 rows to the dust (speed 1.42); menu id set',
+            'removeRestrictedItems: collapsed+footer in place',
+            'beat {"cue":"hideMessages","actual":10.7}',
+            'blockedScreenshot {"state":"redacted","at":11.35}',
+            'beat {"cue":"resetNoForwards","actual":11.5}',
+            'beat {"cue":"showMessages","actual":12.8}',
+            'blockedScreenshot {"state":"restored","at":13.3}',
+        ]
+        log = '\n'.join(['warmup ' + line for line in lines] + lines)
+        plan = dict(frames=828, warmup=True)
+        self.assertEqual(c.blocked_screenshot(log, plan)['restored'], 13.3)
+        for old, new in [('11.5', '10.9'), ('in place', 'by a new list'), ('5.79', '6.5'),
+                         ('redacted', 'restored'), ('13.3', '14.2')]:
+            with self.assertRaises(ValueError):
+                c.blocked_screenshot(log.replace(old, new, 1), plan)
+
+    def test_blocked_screenshot_checks_only_the_hold(self):
+        card = dict(redacted=1, reveal=2, checked_frames=0)
+        rgb = np.full((600, 400, 3), [221, 130, 195], np.uint8)
+        rgb[:120] = [89, 49, 112]
+        c.check_redacted_frame(rgb, card, 59)
+        with self.assertRaisesRegex(ValueError, 'title'):
+            c.check_redacted_frame(rgb, card, 60)
+        rgb[80:90, 150:250] = 255
+        c.check_redacted_frame(rgb, card, 60)
+        rgb[300:370, 230:290] = [55, 215, 72]
+        with self.assertRaisesRegex(ValueError, 'chat'):
+            c.check_redacted_frame(rgb, card, 119)
+        c.check_redacted_frame(rgb, card, 120)
+        self.assertEqual(card['checked_frames'], 1)
+
     def test_perspective_turn_shares_the_pivot_and_depth_in_both_directions(self):
         frame = np.full((300, 200, 3), 242, np.uint8)
         for t in (0., 1.):

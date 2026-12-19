@@ -68,6 +68,48 @@ def check_keyboard_image(log, plan):
             raise ValueError('Keyboard image does not fill the bottom of the crop')
 
 
+def blocked_screenshot(log, plan):
+    """The chat reset must be fully covered by the live, redacted preview."""
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        events = log_rows(log, prefix + 'blockedScreenshot ')
+        if [e['state'] for e in events] != ['redacted', 'restored']:
+            raise ValueError('Missing blocked screenshot transition')
+        menu = re.findall('^' + prefix + r'removeRestrictedItems: (.+)$', log, re.M)
+        if (len(menu) != 2 or not menu[0].startswith('4 rows to the dust ') or
+                'menu id set' not in menu[0] or menu[1] != 'collapsed+footer in place'):
+            raise ValueError('Expected four restricted actions to dissolve in place')
+        beats = {b['cue']: b['actual'] for b in log_rows(log, prefix + 'beat ')}
+        waves = re.findall('^' + prefix + r'sharingNotice wave\+glint ([0-9.]+) s at ([0-9.]+)$', log, re.M)
+        if len(waves) != 1:
+            raise ValueError('Missing sharing notice emphasis')
+        duration, at = map(float, waves[0])
+        if not (beats['confirm'] < at and .5 <= duration <= 2 and at + duration <= beats['menu'] + .25):
+            raise CaptureMiss('Sharing notice emphasis overlaps the context menu')
+        start, end = (e['at'] for e in events)
+        reveal = beats['showMessages']
+        if not (beats['hideMessages'] < start <= beats['resetNoForwards'] < reveal
+                and start + .5 <= reveal < end <= plan['frames'] / FPS):
+            raise CaptureMiss('Chat reset or screenshot animation outside its window')
+    return dict(redacted=start, reveal=reveal, restored=end, checked_frames=0,
+                notice_wave=dict(at=at, duration=duration))
+
+
+def check_redacted_frame(rgb, card, frame):
+    # For this pink wallpaper the photos, dinosaur and service message all
+    # introduce strong edges or green pixels in the centre of the empty chat.
+    if not card['redacted'] <= frame / FPS < card['reveal']:
+        return
+    h, w = rgb.shape[:2]
+    body = rgb[round(h*.38):round(h*.84):3, round(w*.20):round(w*.80):3].astype(np.int16)
+    edges = np.abs(np.diff(body[:, :, 1], axis=1)) > 40
+    title = rgb[round(h*.10):round(h*.20):2, w//12:-w//12:2]
+    if ((body[:, :, 1] > body[:, :, 0] + 8).mean() > .001 or edges.mean() > .006
+            or not .005 < (title.min(axis=2) > 180).mean() < .35
+            or np.median(title[:, :, 1]) > 120):
+        raise ValueError(f'Obscured title or exposed chat in screenshot at frame {frame}')
+    card['checked_frames'] += 1
+
+
 def check_previews(log, plan):
     """Associate real preview starts with the taps that requested them."""
     names = plan['checks'].get('effectPreviews', [])
@@ -280,6 +322,8 @@ def events(root):
         report['list_scrolls'] = list_scroll_intervals(log)
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
         report['direction'].update(verify_client_effects(plan, report, rows('storyTurn '), rows('paymentStars ')))
+        if plan['checks'].get('blockedScreenshot'):
+            report['blocked_screenshot'] = blocked_screenshot(log, plan)
         if 'script_sha256' in plan:
             report['direction']['script_sha256'] = plan['script_sha256']
     return report
@@ -489,6 +533,8 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         for n, rgb in enumerate(images):
             if n in turns:
                 check_story_turn(rgb, turns[n], n)
+            if 'blocked_screenshot' in report:
+                check_redacted_frame(rgb, report['blocked_screenshot'], n)
             if 'light_keyboard_region' in report:
                 check_light_keyboard(rgb, report, n)
             if 'keyboard_motion' in report:

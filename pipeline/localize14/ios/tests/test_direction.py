@@ -11,6 +11,33 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_private_sharing_hides_the_chat_until_the_reset_is_over(self):
+        take = read(P/'catalog.json')['pm_noforwards']
+        script = take['script']
+        original = [b.get('target') for b in script['beats'] if b.get('target')]
+        plan = apply_timeline(script, take['profile'], directed=True)
+        self.assertEqual(original, [b.get('target') for b in script['beats'] if b.get('target')])
+        self.assertTrue(plan['warmup'] and plan['checks']['blockedScreenshot'])
+        self.assertEqual(plan['checks']['loop'], ['start', 'end'])
+        cues = {b['cue']['id']: b for b in script['beats']}
+        self.assertEqual(cues['playSticker']['params']['period'], plan['frames'])
+        self.assertAlmostEqual(plan['frames'] * cues['playSticker']['params']['rate'], 800)
+        self.assertEqual(cues['menu']['target'], 'chat.message[3]')
+        self.assertEqual(cues['armMenu']['params']['noticeWave'], 1.0)
+        # Native geometry, row motion and the footer must use the same clock.
+        for key in ('profile', 'removeRestrictedItems'):
+            self.assertNotIn('stage', cues[key]['cue'])
+        self.assertEqual(cues['redHighlight']['params']['items'],
+                         cues['removeRestrictedItems']['params']['items'])
+        self.assertEqual(cues['resetNoForwards']['cue']['after'], 'hideMessages')
+        self.assertEqual(cues['showMessages']['cue']['after'], 'resetNoForwards')
+        # The protection change relayouts the chat and can restore history
+        # opacity. Trigger it one tick before the return, after the hold.
+        self.assertAlmostEqual(cues['showMessages']['cue']['delay'] * 60, 1, places=4)
+        for cue, frames in [('hideMessages', 39), ('showMessages', 30)]:
+            self.assertAlmostEqual(cues[cue]['motion']['move']['duration'] * 60, frames)
+            self.assertNotIn('stage', cues[cue]['cue'])
+
     def test_legacy_privacy_turns_the_whole_display_with_no_payment(self):
         catalog = read(P/'catalog.json')
 

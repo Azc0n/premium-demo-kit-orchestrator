@@ -879,6 +879,7 @@ public final class ContextControllerActionsListStackItem: ContextControllerActio
         private var tipDisposable: Disposable?
         private(set) var tipNode: InnerTextSelectionTipContainerNode?
         private var tipSeparatorNode: ContextControllerActionsListSeparatorItemNode?
+        var noForwardsWidth: CGFloat?
         
         private var hapticFeedback: HapticFeedback?
         
@@ -1103,7 +1104,12 @@ public final class ContextControllerActionsListStackItem: ContextControllerActio
                 }
             }
             self.invalidatedItemNodes = false
-            combinedSize.width = max(combinedSize.width, standardMinWidth)
+            combinedSize.width = self.noForwardsWidth ?? max(combinedSize.width, standardMinWidth)
+
+            // In the protected album demo the footer follows Delete from its old
+            // position. Capture that edge before the four removed rows collapse.
+            let previousRowsBottom = self.noForwardsWidth != nil && self.tipNode == nil && transition.isAnimated
+                ? self.itemNodes.last?.node.frame.maxY : nil
             
             var nextItemOrigin = CGPoint(x: 0.0, y: 0.0)
             for i in 0 ..< self.itemNodes.count {
@@ -1155,7 +1161,7 @@ public final class ContextControllerActionsListStackItem: ContextControllerActio
                         previousTipNode.removeFromSupernode()
                         
                         tipNode.animateContentIn()
-                    } else if transition.isAnimated {
+                    } else if transition.isAnimated && previousRowsBottom == nil {
                         tipNode.animateContentIn()
                         tipNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.24)
                         tipNode.layer.animatePosition(from: CGPoint(x: 0.0, y: -10.0), to: CGPoint(), duration: 0.28, timingFunction: kCAMediaTimingFunctionSpring, additive: true)
@@ -1186,6 +1192,13 @@ public final class ContextControllerActionsListStackItem: ContextControllerActio
                 let tipFrame = CGRect(origin: nextItemOrigin, size: tipSize)
                 tipNode.setActualSize(size: tipFrame.size, transition: tipTransition)
                 tipTransition.updateFrame(node: tipNode, frame: tipFrame)
+                if let previousRowsBottom {
+                    // The glass clips the reveal. Use the rows' transition once,
+                    // instead of springing the new tip through Pin and Delete.
+                    let offset = CGPoint(x: 0.0, y: previousRowsBottom - tipSeparatorFrame.minY)
+                    transition.animatePositionAdditive(node: tipSeparatorNode, offset: offset)
+                    transition.animatePositionAdditive(node: tipNode, offset: offset)
+                }
                 nextItemOrigin.y += tipSize.height
                 combinedSize.height += tipSize.height
             } else {
@@ -1951,6 +1964,10 @@ public final class ContextControllerActionsStackNodeImpl: ASDisplayNode, Context
     public var topPositionLock: CGFloat? {
         return self.itemContainers.last?.positionLock
     }
+
+    var isNoForwardsCollapse: Bool {
+        return (self.itemContainers.last?.node as? ContextControllerActionsListStackItem.Node)?.noForwardsWidth != nil
+    }
     
     public var storedScrollingState: CGFloat? {
         return self.itemContainers.last?.storedScrollingState
@@ -2070,6 +2087,11 @@ public final class ContextControllerActionsStackNodeImpl: ASDisplayNode, Context
                     // product keeps the first one here), so its footer unrolls with this spring
                     if TelegramOfflineDemo.isEnabled, let demoId = id.base as? String, demoId.hasPrefix("offlineDemo.") {
                         topNode.offlineDemoUpdateTip(item.tip)
+                        if demoId == "offlineDemo.noForwards", topNode.bounds.width > 0.0 {
+                            topNode.noForwardsWidth = topNode.bounds.width
+                            self.requestUpdate(.animated(duration: 0.42, curve: .easeInOut))
+                            return
+                        }
                     }
                     self.requestUpdate(.animated(duration: 0.3, curve: .spring))
                     return

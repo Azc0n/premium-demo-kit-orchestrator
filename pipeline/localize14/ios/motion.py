@@ -43,6 +43,7 @@ def validate(cue, beat, config):
         'sizePulse': ('zoomIn', 'zoomOut', 'scale', 'hold'),
         'playSticker': ('stickers',),
         'scroll': ('move',),
+        'hideMessages': ('move',), 'showMessages': ('move',),
         'tap': ('hold',),
         'longPress': ('hold',), 'press': ('hold',), 'hold': ('hold',),
         'drag': ('move', 'settle', 'release'), 'swipe': ('move', 'settle', 'release'),
@@ -213,7 +214,7 @@ def verify_motion(config, beats, events, actions=None):
         action = (actions or {}).get(cue, {})
         if action.get('action') == 'tap':
             expected = values.get('hold', action.get('hold', .033))
-        elif action.get('storyTurn'):
+        elif action.get('storyTurn') or action.get('name') in ('hideMessages', 'showMessages'):
             expected = values['move']['duration']
         elif action.get('action') == 'scroll':
             expected = values['move']['duration']

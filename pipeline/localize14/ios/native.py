@@ -448,6 +448,8 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
         from scenario import apply_timeline
         profile=read(dst/'profile.json')
         plan=apply_timeline(script,profile,motion,scene=key,motion_profile=motion_profile,directed=directed)
+        if plan['checks'].get('blockedScreenshot'):
+            shutil.copyfile(R/'pipeline/review5-ios/post/pm-keyboard.png',dst/'pm-keyboard.png')
         write(dst/'profile.json',profile)
         write(dst/'script.json',script)
     else:

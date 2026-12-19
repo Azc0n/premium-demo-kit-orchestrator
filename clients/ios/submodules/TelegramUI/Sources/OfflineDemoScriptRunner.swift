@@ -299,8 +299,11 @@ final class OfflineDemoScriptRunner: NSObject {
             runner.demoPop(repin: params["repin"])
         },
         // pm_noforwards: the next message menu is built as if sharing were still on (no footer).
-        "contextMenuShowsRestrictedItemsOnce": { runner, _ in
+        "contextMenuShowsRestrictedItemsOnce": { runner, params in
             OfflineDemoNoForwards.menuShowsAll = true
+            if let duration = params["noticeWave"]?.doubleValue {
+                runner.emphasizeSharingNotice(duration: duration)
+            }
             runner.log("command contextMenuShowsRestrictedItemsOnce")
         },
         // pm_noforwards: red boxes around rows of the open menu (params: items "Copy,Save Image|Forward").
@@ -996,6 +999,7 @@ final class OfflineDemoScriptRunner: NSObject {
     private var stage = OfflineDemoStage()
     private var restoreScreen: ((Bool) -> Void)?
     private var storyTurn: OfflineDemoStoryTurn?
+    private var blockedScreenshot: OfflineDemoBlockedScreenshot?
     private var effectMotion: OfflineDemoMotion?
     private var stickerMotion: [String: OfflineDemoMotion.Sticker]?
     private var tapBeat: OfflineDemoScript.Beat?
@@ -2515,6 +2519,11 @@ final class OfflineDemoScriptRunner: NSObject {
         if self.timeline != nil {
             TelegramOfflineDemo.captureEnqueue = nil
             self.stage.finish { self.log("stage " + self.jsonLine($0)) }
+            if let preview = self.blockedScreenshot {
+                self.blockedScreenshot = nil
+                preview.remove()
+                self.log("error: blocked screenshot unfinished")
+            }
             if let turn = self.storyTurn {
                 turn.remove()
                 self.storyTurn = nil
@@ -2708,7 +2717,9 @@ final class OfflineDemoScriptRunner: NSObject {
             if name == "playSticker" {
                 self.stickerMotion = beat.motion?.stickers
             }
-            if let cue = beat.cue, name == "confirmSentMessages" {
+            if (name == "hideMessages" || name == "showMessages"), let move = beat.motion?.move {
+                self.animateBlockedScreenshot(move, entering: name == "hideMessages")
+            } else if let cue = beat.cue, name == "confirmSentMessages" {
                 self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
             } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true {
                 self.deliver(index: Int(beat.params?["message"]?.doubleValue ?? -1),
@@ -6927,6 +6938,35 @@ extension OfflineDemoScriptRunner {
         OfflineDemoNoForwards.menuShowsAll = false
         controller.setItems(.single(items), minHeight: nil, animated: true)
         self.log("removeRestrictedItems: \(rows.count) rows")
+    }
+
+    private func animateBlockedScreenshot(_ move: OfflineDemoMotion.Track, entering: Bool) {
+        if entering {
+            guard self.blockedScreenshot == nil, let chat = self.targets.currentChat,
+                  let screen = self.navigationController?.view, let height = self.script.usefulHeight else {
+                self.fail("blocked screenshot: missing live chat")
+                return
+            }
+            let original = chat.statusBar.statusBarStyle
+            self.blockedScreenshot = OfflineDemoBlockedScreenshot(
+                screen: screen, history: chat.chatDisplayNode.historyNode.view, height: CGFloat(height),
+                title: chat.presentationData.strings.Story_ScreenshotBlockedTitle,
+                restoreStatus: { [weak chat] in chat?.statusBar.statusBarStyle = original }
+            )
+            if self.blockedScreenshot != nil { chat.statusBar.statusBarStyle = .White }
+        }
+        guard let preview = self.blockedScreenshot else {
+            self.fail("blocked screenshot: missing preview or resources")
+            return
+        }
+        preview.animate(move, entering: entering) { [weak self, weak preview] in
+            guard let self, let preview, self.blockedScreenshot === preview else { return }
+            if !entering {
+                self.blockedScreenshot = nil
+                preview.remove()
+            }
+            self.log("blockedScreenshot " + self.jsonLine(["state": entering ? "redacted" : "restored", "at": self.round3(self.now)]))
+        }
     }
 
     fileprivate func noForwardsReset() {

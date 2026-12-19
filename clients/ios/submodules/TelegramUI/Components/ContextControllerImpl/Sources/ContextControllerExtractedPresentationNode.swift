@@ -1485,7 +1485,10 @@ final class ContextControllerExtractedPresentationNode: ASDisplayNode, ContextCo
             }
             
             // Align the album menu and the protected menu to the same photo edge.
-            if TelegramOfflineDemo.keepCopyProtectionSheet, case .extracted = self.source, contentRect.width > actionsFrame.width {
+            if self.actionsStackNode.isNoForwardsCollapse, case .extracted = self.source, !self.actionsContainerNode.frame.isEmpty {
+                // Keep the opened menu's X. The photo and menu still share the scroller's vertical motion.
+                actionsFrame.origin.x = self.actionsContainerNode.frame.minX
+            } else if TelegramOfflineDemo.keepCopyProtectionSheet, case .extracted = self.source, contentRect.width > actionsFrame.width {
                 let right = min(layout.size.width - actionsEdgeInset, contentParentGlobalFrame.minX + contentRect.maxX)
                 actionsFrame.origin.x = max(actionsEdgeInset, right - actionsFrame.width)
             }
