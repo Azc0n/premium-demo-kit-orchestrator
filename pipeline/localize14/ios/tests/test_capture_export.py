@@ -13,12 +13,27 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
-from capture_art import artwork, BiteSource, screen_flips
+from capture_art import artwork, BiteSource, project_screen, screen_flips
 from capture_clock import motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
 from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_flip_keeps_the_axis_and_every_row_at_the_original_height(self):
+        frame = np.full((300, 200, 3), 242, np.uint8)
+        frame[31:34] = (32, 90, 160)
+        frame[252:254] = (195, 139, 74)
+        for i in range(24):
+            phase = 2 * ((i + .5) / 48) ** 2
+            left = project_screen(frame, phase, 'left')
+            back = project_screen(frame, 1 - phase, 'right')
+            np.testing.assert_array_equal(left, back)
+            np.testing.assert_array_equal(left[:, 99:101], frame[:, 99:101])
+            self.assertTrue(np.all(left.max(axis=(1, 2)) > 0))
+            edges = np.flatnonzero(left[150, :, 0] > 8)
+            self.assertEqual(edges[0] + edges[-1], 199)
+            self.assertAlmostEqual(len(edges), 200 * np.cos(np.pi * phase), delta=2)
+
     def test_list_scroll_retry_uses_the_measured_native_interval(self):
         log = ('warmup command itemListScroll: by 635.0 over 1.466667 s at 2.45\n'
                'command itemListScroll: bottom inset +200.0, offset -1.0, scrolled false\n'

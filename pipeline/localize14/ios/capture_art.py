@@ -1,7 +1,7 @@
 """Opt-in narrative artwork over one continuous take. Timing comes from client cues."""
 from pathlib import Path
 from itertools import chain, islice
-from types import SimpleNamespace
+import math
 import sys
 import tempfile
 
@@ -32,44 +32,69 @@ def artwork(actions, beats):
     return dict(name='duckBite', frame=hide[0], sticker_start=sticker[0])
 
 
-def flip_phases(turn, camera):
-    """Apply easing to the angle, preserving the original camera projection."""
-    # Put the edge between samples so even the narrowest frame contains
-    # the actual screen. Older receipts used the shared Stories Bezier.
-    quad = turn.get('easing') == 'easeInOutQuad'
-    if quad:
-        centre = turn['frames'] / 2
+def flip_phases(turn):
+    """Sample a single half-turn, with the edge between exposure centres."""
+    count = turn['frames']
+    if turn.get('easing') == 'easeInOutQuad':
+        centre = count / 2
+        def ease(t):
+            return 2*t*t if t < .5 else 1 - 2*(1-t)**2
     else:
+        # Keep the clock of older recordings with an explicit turn Bezier.
+        from finish_clip import ease_cubic_bezier
         x1, y1, x2, y2 = turn['bezier']
-        centre = (.125 + .375 * (x1 + x2)) * turn['frames']
+        centre = (.125 + .375 * (x1 + x2)) * count
+        def ease(t):
+            return ease_cubic_bezier(x1, y1, x2, y2, t)
     before = round(centre)
-    # Projected widths at the artist's camera landmarks, in the original
-    # 160 pt viewport. The back face starts when the width crosses zero.
-    widths = [160, 158, 156, 150, 136, 104, 34, 0, -26, -72, -107, -120,
-              -127, -139, -148, -154, -157, -159, -160]
-    ticks = [0, 6, 8, 10, 12, 14, 16, 16.6, 18, 20, 22, 24, 26, 30, 34, 38, 42, 46, 52]
-    keys = list(zip(np.arccos(np.array(widths) / 160.) / np.pi, ticks))
-    phases = []
-    for i in range(-before, turn['frames'] - before):
-        t = min(1., max(0., (i + .5 + centre) / turn['frames']))
-        if quad:
-            angle = 2*t*t if t < .5 else 1 - 2*(1-t)**2
-        else:
-            angle = camera.ease_cubic_bezier(x1, y1, x2, y2, t)
-        phases.append(float(camera._curve(keys, angle)[0]) / 52.)
-    return before, phases
+    return before, [ease(min(1., max(0., (i + .5 + centre - before) / count))) for i in range(count)]
+
+
+def project_screen(frame, phase, direction):
+    """Orthographic Y rotation. Screen row y stays at y, including the status bar."""
+    h, w = frame.shape[:2]
+    angle = math.pi * phase
+    width = w * abs(math.cos(angle))
+    # Symmetric pixel bounds keep the hinge exactly between the centre pixels.
+    left = min((w - 1) // 2, max(0, math.floor((w - width) / 2)))
+    span = w - 2 * left
+    if span == w and w - width < .01:
+        return frame
+    face = cv.resize(frame, (span, h), interpolation=cv.INTER_AREA)
+    # A shallow moving shadow cues which side turns away. The incoming face
+    # has the opposite normal. There is no camera dolly or vertical transform.
+    slope = math.sin(angle) * (1 if direction == 'left' else -1)
+    if phase >= .5:
+        slope = -slope
+    x = np.arange(span, dtype=np.float32) + .5 - span * .5
+    far = np.clip((x * slope * 2 - 1) / span, 0., 1.)
+    light = 1. - .24 * far**2
+    # Apply edge coverage in screen space, rounding only the corners.
+    radius = w * .12 * abs(slope)
+    rows = min(h // 2, math.ceil(radius))
+    coverage = np.clip(width * .5 - np.abs(x) + .5, 0., 1.)
+    if span <= 2:
+        coverage[:] = 1.
+    face = cv.multiply(face, np.broadcast_to((light * coverage)[None, :, None], face.shape),
+                       dtype=cv.CV_8U)
+    if rows and span > 2:
+        dy = np.maximum(0., radius - np.arange(rows, dtype=np.float32) - .5)
+        inset = (radius - np.sqrt(np.maximum(0., radius**2 - dy**2))) * width / w
+        edge = np.clip(width * .5 - inset[:, None] - np.abs(x) + .5, 0., 1.)
+        mask = edge / np.maximum(coverage, 1.e-6)
+        face[:rows] = np.rint(face[:rows] * mask[:, :, None])
+        face[-rows:] = np.rint(face[-rows:] * mask[::-1, :, None])
+    out = np.zeros_like(frame)
+    out[:, left:left+span] = face
+    return out
 
 
 def screen_flips(images, report):
     """Rotate one physical screen, including iOS status chrome, at native navigation."""
-    from composite import module
-    from review import script
-    camera = module('legacy')
-    timing = [flip_phases(turn, camera) for turn in report['artwork']['turns']]
-    script('review9/ios17/settings8.py').settle_flip(SimpleNamespace(effect=camera))
     source = iter(images)
     cursor = 0
-    for turn, (before, phases) in zip(report['artwork']['turns'], timing):
+    for turn in report['artwork']['turns']:
+        before, phases = flip_phases(turn)
         # The UIKit presentation can lag the open cue by several refreshes.
         # Locate the actual switch on small previews, never blend two frames.
         start = turn['at'] - before - 2
@@ -89,12 +114,12 @@ def screen_flips(images, report):
         end = first + len(phases)
         if end > report['frames']:
             raise ValueError('Screen flip exceeds recording')
-        turn.update(first=first, switch=pivot, end=end)
+        turn.update(first=first, switch=pivot, end=end, projection='orthographic')
         yield from window[:first-start]
         # Every input sample supplies exactly one output sample. The camera
         # requests only one side of the screen at any instant.
         for phase, frame in zip(phases, chain(window[first-start:], source)):
-            yield camera.flip_frame(frame, frame, phase, turn['direction'])
+            yield project_screen(frame, phase, turn['direction'])
         yield from window[end-start:]
         cursor = max(start + len(window), end)
     yield from source
