@@ -185,8 +185,11 @@ def verify_client_effects(plan, report, turns, flights):
     if [(t['id'], t['direction']) for t in turns] != expected:
         raise ValueError('Missing or out-of-order Stories transitions')
     times = {b['cue']: b['actual'] for b in report['beats']}
+    durations = {b['cue']: b['motionDuration'] for b in report['beats'] if 'motionDuration' in b}
     end = report['frames'] / 60
     for turn in turns:
+        if turn['id'] in durations and abs(durations[turn['id']] - turn['duration']) > .00051:
+            raise ValueError('Stories transition differs from scheduled motion')
         if not (times[turn['id']] <= turn['at'] and 0 < turn['duration'] <= end - turn['at'] + .002):
             raise ValueError('Incomplete Stories transition')
     # A payment alert can separate the button press from the actual send.

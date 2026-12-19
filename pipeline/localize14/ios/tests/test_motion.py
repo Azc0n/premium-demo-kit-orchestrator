@@ -31,6 +31,23 @@ class MotionTests(unittest.TestCase):
         self.assertTrue(all('motion' not in beat for beat in take['script']['beats']))
         verify_motion({}, [{'cue': 'attach'}], [])
 
+    def test_story_turn_can_be_tuned_without_retiming_other_navigation(self):
+        profile = load_profile('expressive')
+        beats = {key: dict(action='open', cue=dict(id=key)) for key in ('plain', 'in', 'out')}
+        for key, direction in [('in', 'next'), ('out', 'previous')]:
+            beats[key]['params'] = dict(storyTurn=direction)
+        overrides = {'in': dict(move=dict(duration=.52)), 'out': dict(move=dict(bezier=[.4, 0, .6, 1]))}
+        apply_motion(beats, overrides, profile)
+        self.assertNotIn('motion', beats['plain'])
+        self.assertEqual(beats['in']['motion']['move'], dict(duration=.65, bezier=profile['storyTurn']['bezier']))
+        self.assertEqual(beats['out']['motion']['move'], dict(duration=.6, bezier=[.4, 0, .6, 1]))
+        self.assertEqual(profile['storyTurn']['duration'], .48)
+        with self.assertRaisesRegex(ValueError, 'plain'):
+            apply_motion(beats, {'plain': dict(move=dict(duration=.5))}, profile)
+        with self.assertRaisesRegex(ValueError, 'timing mismatch'):
+            verify_motion({'in': beats['in']['motion']}, [dict(cue='in', motionDuration=.5)], [],
+                          {'in': dict(action='open', storyTurn='next')})
+
     def test_new_fields_inherit_typing_even_with_legacy_overrides(self):
         profile = load_profile('expressive')
         beat = dict(action='type', cue=dict(id='next', after='select', stage=dict(role='text')),

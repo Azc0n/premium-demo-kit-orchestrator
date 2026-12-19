@@ -33,16 +33,25 @@ class DirectedTests(unittest.TestCase):
                          [b['text'] for b in catalog['message_privacy/C']['script']['beats'] if b['action'] == 'type'])
         self.assertEqual([b['params']['message'] for b in script['beats'] if b.get('name') == 'deliver'], [0, 1, 2])
         self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('paymentStars')], ['send', 'sendAgain'])
-        turns = [dict(id=cue, direction=direction, at=at, duration=.5)
+        story_moves = {b['cue']['id']: b['motion']['move'] for b in script['beats']
+                       if b.get('params', {}).get('storyTurn')}
+        self.assertEqual(set(story_moves), {'preview', 'settings', 'visitor', 'return'})
+        for move in story_moves.values():
+            self.assertAlmostEqual(move['duration'] * 60, 36)
+            self.assertEqual(move['bezier'], [.34, 0, .29, 1])
+        turns = [dict(id=cue, direction=direction, at=at, duration=.6)
                  for cue, direction, at in [('preview', 'next', 1), ('settings', 'previous', 3),
                                              ('visitor', 'next', 6.5), ('return', 'previous', 16.2)]]
         flights = [dict(id=cue, at=at, end=at+2.15, count=5, burstFrames=90)
                    for cue, at in [('pay', 11.3), ('sendAgain', 13.9)]]
-        report = dict(frames=plan['frames'], beats=[dict(cue=t['id'], actual=t['at']-.1) for t in turns],
+        report = dict(frames=plan['frames'], beats=[dict(cue=t['id'], actual=t['at']-.1, motionDuration=.6)
+                                                  for t in turns],
                       messages=[dict(cue=f['id'], at=f['at'], event='enqueued') for f in flights])
         verify_client_effects(plan, report, turns, flights)
         with self.assertRaisesRegex(ValueError, 'Stories'):
             verify_client_effects(plan, report, turns[:-1], flights)
+        with self.assertRaisesRegex(ValueError, 'scheduled motion'):
+            verify_client_effects(plan, report, [dict(turns[0], duration=.5), *turns[1:]], flights)
         for invalid in [flights[1:], [dict(flights[0], at=9.8), flights[1]],
                         [flights[0], dict(flights[1], end=16.5)]]:
             with self.assertRaisesRegex(ValueError, 'payment stars|Payment stars'):

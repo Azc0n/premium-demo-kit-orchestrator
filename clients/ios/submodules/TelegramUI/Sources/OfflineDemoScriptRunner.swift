@@ -4800,8 +4800,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             self.storyTurn = transition
-            let duration = 0.4 * self.script.nativeDurationScale
-            transition.prepare(controller: outgoing, backwards: turn == "previous", duration: duration, started: { [weak self] in
+            let move = beat.motion?.move
+            let duration = move?.duration ?? (0.4 * self.script.nativeDurationScale)
+            transition.prepare(controller: outgoing, backwards: turn == "previous", duration: duration, move: move, started: { [weak self] in
                 guard let self else { return }
                 self.log("storyTurn " + self.jsonLine(["id": id, "direction": turn, "at": self.round3(self.now), "duration": duration]))
             }, completed: { [weak self, weak transition] finished in
@@ -7001,7 +7002,7 @@ private final class OfflineDemoStoryTurn {
         container.insertSubview(self.front, aboveSubview: incoming)
     }
 
-    func prepare(controller: ViewController, backwards: Bool, duration: Double, started: @escaping () -> Void, completed: @escaping (Bool) -> Void) {
+    func prepare(controller: ViewController, backwards: Bool, duration: Double, move: OfflineDemoMotion.Track?, started: @escaping () -> Void, completed: @escaping (Bool) -> Void) {
         NavigationContainer.demoLeavingController = { [weak self] previous in
             guard let self, previous === controller else { return }
             NavigationContainer.demoLeavingController = nil
@@ -7010,16 +7011,23 @@ private final class OfflineDemoStoryTurn {
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 started()
-                self.animate(backwards: backwards, duration: duration, completed: completed)
+                self.animate(backwards: backwards, duration: duration, move: move, completed: completed)
             }
         }
     }
 
-    private func animate(backwards: Bool, duration: Double, completed: @escaping (Bool) -> Void) {
+    private func animate(backwards: Bool, duration: Double, move: OfflineDemoMotion.Track?, completed: @escaping (Bool) -> Void) {
         let geometry = StoryCubeTransform(width: self.rect.width)
         let sign: CGFloat = backwards ? -1 : 1
-        let steps = max(2, Int(ceil(duration * 60)))
-        let progress = (0 ... steps).map { ComponentTransition.Animation.Curve.spring.solve(at: CGFloat($0) / CGFloat(steps)) }
+        // Both faces and their shadows share one timeline. Clamp authored
+        // overshoot so the outer edge cannot expose the back of a page.
+        let progress: [CGFloat] = OfflineDemoMotion.samples(duration) { time in
+            let t = time / duration
+            if let move {
+                return CGFloat(min(1.0, max(0.0, move.value(t))))
+            }
+            return ComponentTransition.Animation.Curve.spring.solve(at: CGFloat(t))
+        }
         // Move the pivot of the full-height navigation layer to the centre of
         // the delivered viewport. Its layout and hit testing remain unchanged.
         func face(_ layer: CALayer, _ shade: CAGradientLayer, entering: Bool) {

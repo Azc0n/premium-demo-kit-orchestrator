@@ -47,6 +47,8 @@ def validate(cue, beat, config):
         'longPress': ('hold',), 'press': ('hold',), 'hold': ('hold',),
         'drag': ('move', 'settle', 'release'), 'swipe': ('move', 'settle', 'release'),
     }.get(beat.get('name', beat['action']), ())
+    if beat['action'] == 'open' and beat.get('params', {}).get('storyTurn'):
+        allowed = ('move',)
     if beat['action'] == 'tap':
         native = beat.get('cue', {}).get('native', [])
         allowed += tuple('sheet' if part in ('sheetIn', 'sheetOut') else part
@@ -94,6 +96,8 @@ def load_profile(name):
         raise ValueError(f'Unknown motion profile {name}')
     profile = profiles[name]
     number(profile['durationScale'], name + '.durationScale', .25, 4)
+    if 'storyTurn' in profile:
+        track(profile['storyTurn'], name + '.storyTurn')
     typing = profile['typing']
     number(typing['stagger'], name + '.typing.stagger', 0, 1)
     number(typing['params']['glyph'], name + '.typing.glyph', 1 / 120, 2)
@@ -110,6 +114,15 @@ def resolved_motion(beats, config, profile):
         values = result.get(cue, {})
         if not isinstance(values, dict):
             raise ValueError(f'Invalid motion for {cue}')
+        if beat['action'] == 'open' and params.get('storyTurn') and 'storyTurn' in profile:
+            # A duration-only override keeps the Stories curve. A custom
+            # curve or role can likewise inherit the default turn length.
+            turn = profile['storyTurn']
+            move = values.setdefault('move', {})
+            if isinstance(move, dict):
+                move.setdefault('duration', turn['duration'])
+                if move.keys() == {'duration'}:
+                    values['move'] = {**turn, **move}
         # A hidden chat offset can follow the growth of a reaction row.
         # Its sampled layout already defines the trajectory and duration.
         layout = (beat['action'] == 'scroll' and beat.get('target') == 'chat'
@@ -200,6 +213,8 @@ def verify_motion(config, beats, events, actions=None):
         action = (actions or {}).get(cue, {})
         if action.get('action') == 'tap':
             expected = values.get('hold', action.get('hold', .033))
+        elif action.get('storyTurn'):
+            expected = values['move']['duration']
         elif action.get('action') == 'scroll':
             expected = values['move']['duration']
             if action.get('nativeScroll'):
