@@ -77,6 +77,21 @@ class CaptureExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'landing'):
             c.check_emoji_landings(log.rsplit('\n', 1)[0], plan)
 
+    def test_deletion_after_keyboard_waits_for_the_actual_return(self):
+        cleanup = dict(id='cleanup', after='keys')
+        plan = dict(checks={'keyboard': {'return': 'keys', 'top': 573}},
+                    beats=[dict(cue=cleanup, nativeDust=True)])
+        beats = [dict(cue='keys', actual=6.75), dict(cue='cleanup', actual=7.38)]
+        notices = [dict(at=-3.2, top=573, duration=.38), dict(at=6.82, top=573, duration=.38)]
+        self.assertAlmostEqual(c.check_keyboard_return(plan, beats, notices), 7.2)
+        with self.assertRaisesRegex(ValueError, 'Missing iOS keyboard return'):
+            c.check_keyboard_return(plan, beats, notices[:1])
+        notices.append(dict(at=7.05, top=573, duration=.38))
+        with self.assertRaisesRegex(c.CaptureMiss, 'during the keyboard return'):
+            c.check_keyboard_return(plan, beats, notices)
+        cleanup['overlap'] = cleanup.pop('after')
+        self.assertAlmostEqual(c.check_keyboard_return(plan, beats, notices), 7.43)
+
     def test_keyboard_and_picker_must_both_travel_on_each_switch(self):
         rng = np.random.default_rng(42)
         keys, picker = [rng.integers(0, 250, size=(46,660,3), dtype=np.uint8) for _ in range(2)]

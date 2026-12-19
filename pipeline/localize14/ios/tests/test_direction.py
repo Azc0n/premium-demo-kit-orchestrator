@@ -33,8 +33,8 @@ class DirectedTests(unittest.TestCase):
                 self.assertNotIn('clearChat', commands)
                 self.assertEqual(commands.count('playSticker'), 1)
                 self.assertEqual(commands.count('deleteSent'), 1)
-                self.assertEqual(plan['frames'], 450)
-                self.assertEqual(script['duration'], 7.5)
+                self.assertEqual(plan['frames'], 540)
+                self.assertEqual(script['duration'], 9)
                 beats = {b['cue']['id']: b for b in script['beats']}
                 self.assertEqual(beats['firstText']['text'], draft)
                 self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')], ['firstText'])
@@ -60,13 +60,17 @@ class DirectedTests(unittest.TestCase):
                 self.assertEqual(sum(b['action'] == 'tap' and not b.get('hidden') for b in beats.values()), 5)
                 self.assertEqual(beats['cleanup']['name'], 'deleteSent')
                 self.assertEqual(beats['cleanup']['params'], dict(dust=True, includeIncoming=False))
-                self.assertEqual(beats['cleanup']['cue']['overlap'], 'keyboard')
+                self.assertEqual(beats['cleanup']['cue']['after'], 'keyboard')
+                self.assertGreaterEqual(beats['cleanup']['cue']['delay'], .6)
+                self.assertEqual(script['dustSpeed'], 4.5 / script['nativeDurationScale'])
+                self.assertGreaterEqual(script['duration'] - beats['cleanup']['cue']['earliest'], 1.5)
                 self.assertEqual(beats['finish']['cue']['settled'], '@dust:cleanup')
                 self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('nativeDust')], ['cleanup'])
                 self.assertEqual(plan['checks']['loop'], [beats[k]['params']['label'] for k in ('start', 'finish')])
                 self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
                                  script['duration'])
                 party = beats['party']['params']
+                self.assertEqual(party['rate'], 1)
                 self.assertEqual(script['frames'] % party['period'], 0)
                 self.assertEqual(party['period'] * party['rate'], 180)
                 lead = -beats['party']['cue']['at'] * 60

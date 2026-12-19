@@ -1,6 +1,6 @@
 {
-  "frames": 450,
-  "dustSpeed": 8.75,
+  "frames": 540,
+  "dustSpeed": 4.5,
   "textSend": {"duration": 0.32, "bezier": [0.26, 0.0, 0.23, 1.0]},
   "motion": {
     "send": {"hold": 0.116},
@@ -21,7 +21,7 @@
     {"id":"openKeyboard", "match":"openKeyboard", "at":-3.3},
     {"id":"prime", "match":"type", "at":-2.6},
     {"id":"empty", "match":"type", "at":-2.3},
-    {"id":"party", "match":"playSticker", "at":-0.5, "params":{"period":150, "rate":1.2, "frame":144}},
+    {"id":"party", "match":"playSticker", "at":-0.5, "params":{"period":180, "rate":1, "frame":150}},
     {"id":"inlineStart", "match":"restartInlineEmoji", "at":-0.45},
     {"id":"start", "match":"logGeometry", "at":0, "params":{"label":"emojiStart"}, "checkBottom":true},
     {"id":"firstText", "match":"type", "after":"start", "settled":"@chat", "earliest":0.941667, "typingStagger":0.023},
@@ -35,10 +35,10 @@
     {"id":"send", "match":"tap", "after":"frog", "delay":0.15, "earliest":5.533333, "settled":"send", "sends":true, "messageCount":1},
     {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.05},
     {"id":"keyboard", "match":"tap", "when":"confirm", "settled":"keyboard", "checkBottom":true, "delay":0.35, "earliest":6.751},
-    {"id":"cleanup", "match":"slideReset", "deleteOutgoing":true, "overlap":"keyboard", "delay":0.016667, "checkBottom":true},
+    {"id":"cleanup", "match":"slideReset", "deleteOutgoing":true, "after":"keyboard", "delay":0.6, "earliest":7.366667, "checkBottom":true},
     {"match":"playSticker", "omit":true},
-    {"id":"inlineReturn", "match":"restartInlineEmoji", "overlap":"cleanup", "earliest":7.05},
-    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":7.45, "latest":7.75, "checkBottom":true, "params":{"label":"emojiRestored"}},
-    {"id":"end", "match":"end", "at":8}
+    {"id":"inlineReturn", "match":"restartInlineEmoji", "overlap":"cleanup", "earliest":8.55},
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":8.95, "latest":9.2, "checkBottom":true, "params":{"label":"emojiRestored"}},
+    {"id":"end", "match":"end", "at":9.5}
   ]
 }

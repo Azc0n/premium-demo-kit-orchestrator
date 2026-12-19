@@ -62,14 +62,19 @@ down and UIKit brings the keys back up. Both keyboard changes run without
 layer retiming or screenshots. For live keyboard switches, the chat's
 bottom wallpaper edge keeps its variable blur behind the two panels,
 including the gap during the switch. Check both directions at full size.
-The 450-frame take hides the search field
+The 540-frame take hides the search field
 with a short scroll, selects a smile, opens Froggo in Love from the pack
 bar, adds the frog, and sends the message once. The closing keyboard
 toggle has no tap marker. Set `deleteOutgoing` on a `slideReset` cue to
 replace the history slide with Telegram's deletion of just the outgoing
-messages created in this pass. The final check waits for `@dust:cleanup`.
-The large emoji runs continuously for three cycles. Check the end against
-the start in `loop_visual`, including the small emoji in the incoming messages.
+messages created in this pass. The keyboard starts returning at 6.75 s. Once the
+keys and text field settle, the bubble dissolves at the same speed as in
+`more_upload`. When the deletion cue uses `"after": "keyboard"`, the
+exporter compares its start with UIKit's reported end time
+(`keyboard_motion.return_end`). An early deletion triggers a full retake.
+The final check waits for `@dust:cleanup`. The large emoji plays three
+cycles at its original speed. Compare the end with the start in
+`loop_visual`, including the small emoji in the incoming messages.
 
 For scenes that still use a directed `slideReset`, `history_slides` records
 the delay before the slide starts and the expected snapshot removal time.

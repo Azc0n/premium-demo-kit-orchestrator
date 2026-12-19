@@ -120,6 +120,23 @@ def check_history_slides(log, plan, beats):
     return results
 
 
+def check_keyboard_return(plan, beats, notices):
+    """Keep cleanup scheduled after the return out of UIKit's animation."""
+    keyboard = plan['checks']['keyboard']
+    actual = {b['cue']: b['actual'] for b in beats}
+    back = actual[keyboard['return']]
+    ends = [e['at'] + e['duration'] for e in notices
+            if 0 <= e['at'] - back < .5 and e['top'] == keyboard['top'] and e['duration'] > 0]
+    if not ends:
+        raise ValueError('Missing iOS keyboard return. Check the simulator software keyboard.')
+    for action in plan['beats']:
+        cue = action['cue']
+        if (action.get('nativeDust') and cue.get('after') == keyboard['return']
+                and cue['id'] in actual and actual[cue['id']] < max(ends)):
+            raise CaptureMiss('Message deletion started during the keyboard return')
+    return max(ends)
+
+
 def events(root):
     """Check the client actually ran the compiled timeline, including the reset."""
     plan = capture_plan(root)
@@ -225,10 +242,10 @@ def events(root):
         notices = rows('systemKeyboard ')
         top = keyboard['top']
         if not (any(e['at'] < 0 and e['top'] == top for e in notices)
-                and any(0 <= e['at'] - tap < .5 and e['top'] > top and e['duration'] > 0 for e in notices)
-                and any(0 <= e['at'] - back < .5 and e['top'] == top and e['duration'] > 0 for e in notices)):
+                and any(0 <= e['at'] - tap < .5 and e['top'] > top and e['duration'] > 0 for e in notices)):
             raise ValueError('Missing iOS keyboard transitions. Check the simulator software keyboard.')
         report['keyboard_motion'] = dict(cue=cue, frame=round(tap * FPS), row=keyboard['keyRow'],
+                                         return_end=check_keyboard_return(plan, beats, notices),
                                          notifications=notices, samples=[])
         if 'pickerRow' in keyboard:
             report['keyboard_motion'].update(
