@@ -19,6 +19,17 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_slide_must_finish_after_async_delete_before_cut(self):
+        plan = dict(frames=450, beats=[dict(cue=dict(id='reset'), slideDuration=.43)])
+        beats = [dict(cue='reset', actual=6.917)]
+        log = "command slideReset: the session's messages deleted, the slide starts {} ms after the command\n"
+        warmup = 'warmup ' + log.format(180)
+        self.assertEqual(c.check_history_slides(warmup + log.format(12.5), plan, beats)[0]['delay_ms'], 12.5)
+        for bad in (warmup, log.format(140), log.format(1) * 2):
+            with self.assertRaises(c.CaptureMiss):
+                c.check_history_slides(bad, plan, beats)
+        self.assertEqual(c.check_history_slides('', dict(beats=[]), beats), [])
+
     def test_composer_glass_stretches_once_per_send(self):
         def replay(values, scale=1):
             check = dict(cue='send', frame=90, gap=[87,425,7,10], samples=[])

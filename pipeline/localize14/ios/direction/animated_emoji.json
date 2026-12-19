@@ -1,11 +1,9 @@
 {
-  "frames": 600,
-  "dustSpeed": 12.5,
+  "frames": 450,
   "textSend": {"duration": 0.32, "bezier": [0.26, 0.0, 0.23, 1.0]},
   "motion": {
-    "firstSend": {"hold": 0.116},
-    "secondSend": {"hold": 0.116},
-    "scroll": {"move": {"duration": 0.64, "bezier": [0.22, 0.06, 0.26, 1.0]}}
+    "send": {"hold": 0.116},
+    "scroll": {"move": {"duration": 0.1552, "bezier": [0.22, 0.06, 0.26, 1.0]}}
   },
   "checks": {
     "loop": ["emojiStart", "emojiRestored"],
@@ -13,7 +11,7 @@
       "maxComposerY":526, "top":573, "dismiss":"showEmoji", "return":"keyboard",
       "keyRow":[36,570,648,56], "pickerRow":[30,502,660,46], "composerIcon":[0,454,88,74]
     },
-    "inlineEmoji": ["smile", "shock", "fox", "partyFox"],
+    "inlineEmoji": ["smile", "frog"],
     "composerPressGap": [87,425,7,10],
     "lightKeyboardRegion": [12,628,696,338],
     "loopRegions": {"emoji":[0,32,205,186], "messages":[0,218,720,230], "composer":[0,448,720,93], "keyboard":[0,541,720,539]}
@@ -22,28 +20,24 @@
     {"id":"openKeyboard", "match":"openKeyboard", "at":-3.3},
     {"id":"prime", "match":"type", "at":-2.6},
     {"id":"empty", "match":"type", "at":-2.3},
-    {"id":"inlineStart", "match":"restartInlineEmoji", "at":-0.516667},
-    {"id":"party", "match":"playSticker", "at":-0.5, "params":{"period":200, "rate":0.9, "frame":153}},
+    {"id":"party", "match":"playSticker", "at":-0.5, "params":{"period":450, "rate":1, "frame":150}},
+    {"id":"inlineStart", "match":"restartInlineEmoji", "at":-0.45},
     {"id":"start", "match":"logGeometry", "at":0, "params":{"label":"emojiStart"}, "checkBottom":true},
-    {"id":"firstText", "match":"type", "after":"start", "settled":"@chat", "earliest":0.933333, "typingStagger":0.033},
-    {"id":"emojiButtonTurn", "match":"emojiButtonTurn", "overlap":"firstText", "delay":0.216667, "role":"accent"},
+    {"id":"firstText", "match":"type", "after":"start", "settled":"@chat", "earliest":0.941667, "typingStagger":0.023},
+    {"id":"emojiButtonTurn", "match":"emojiButtonTurn", "overlap":"firstText", "delay":0.173, "role":"accent"},
     {"match":"keyboardSlide", "omit":true},
-    {"id":"showEmoji", "match":"tap", "after":"emojiButtonTurn", "settled":"showEmoji", "delay":1.05, "earliest":2.3},
-    {"id":"smile", "match":"tap", "after":"showEmoji", "settled":"smile", "delay":0.1, "earliest":3, "role":"accent"},
-    {"id":"scroll", "match":"scroll", "after":"smile", "delay":0.45, "earliest":3.516667, "params":{"nativeScroll":true}},
-    {"id":"shock", "match":"tap", "after":"scroll", "settled":"shock", "delay":0.1, "earliest":4.5, "role":"accent"},
-    {"id":"firstSend", "match":"tap", "after":"shock", "delay":0.7, "earliest":5.316667, "settled":"firstSend", "sends":true, "messageCount":1},
-    {"id":"confirmFirst", "match":"confirmSentMessages", "when":"firstSend", "delay":0.05},
-    {"id":"secondText", "match":"type", "when":"confirmFirst", "delay":0.3, "earliest":5.966667, "checkBottom":true, "typingStagger":0.022},
-    {"id":"pack", "match":"tap", "overlap":"secondText", "earliest":6.0, "settled":"pack"},
-    {"id":"fox", "match":"tap", "after":"pack", "settled":"fox", "delay":0.4, "earliest":7, "role":"accent"},
-    {"id":"partyFox", "match":"tap", "after":"fox", "settled":"partyFox", "delay":0.35, "earliest":7.5},
-    {"id":"secondSend", "match":"tap", "after":"partyFox", "delay":0.15, "earliest":8.066667, "settled":"secondSend", "sends":true, "messageCount":1},
-    {"id":"confirmSecond", "match":"confirmSentMessages", "when":"secondSend", "delay":0.05},
-    {"id":"keyboard", "match":"tap", "when":"confirmSecond", "settled":"keyboard", "checkBottom":true, "delay":0.35, "earliest":9.366667, "ring":true},
-    {"id":"cleanup", "match":"clearChat", "deleteBatch":true, "overlap":"keyboard", "delay":0.016667, "checkBottom":true},
-    {"id":"inlineReturn", "match":"restartInlineEmoji", "when":"cleanup", "earliest":9.483333},
-    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":9.966667, "latest":10.15, "checkBottom":true, "params":{"label":"emojiRestored"}},
-    {"id":"end", "match":"end", "at":10.2}
+    {"id":"showEmoji", "match":"tap", "after":"emojiButtonTurn", "settled":"showEmoji", "delay":1.05, "earliest":2.286},
+    {"id":"scroll", "match":"scroll", "after":"showEmoji", "earliest":2.516, "params":{"nativeScroll":true}},
+    {"id":"smile", "match":"tap", "after":"scroll", "settled":"smile", "delay":0.1, "earliest":2.985, "role":"accent"},
+    {"id":"pack", "match":"tap", "after":"smile", "earliest":3.83, "settled":"pack"},
+    {"id":"frog", "match":"tap", "after":"pack", "settled":"frog", "delay":0.4, "earliest":4.87, "role":"accent"},
+    {"id":"send", "match":"tap", "after":"frog", "delay":0.15, "earliest":5.533333, "settled":"send", "sends":true, "messageCount":1},
+    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.05},
+    {"id":"keyboard", "match":"tap", "when":"confirm", "settled":"keyboard", "checkBottom":true, "delay":0.35, "earliest":6.751},
+    {"id":"reset", "match":"slideReset", "after":"keyboard", "earliest":6.911, "params":{"duration":0.43, "distance":268}},
+    {"id":"partyReturn", "match":"playSticker", "overlap":"reset", "earliest":7.05, "params":{"period":180, "rate":1, "frame":153}},
+    {"id":"inlineReturn", "match":"restartInlineEmoji", "overlap":"partyReturn", "earliest":7.05},
+    {"id":"finish", "match":"logGeometry", "after":"reset", "earliest":7.45, "latest":7.75, "checkBottom":true, "params":{"label":"emojiRestored"}},
+    {"id":"end", "match":"end", "at":8}
   ]
 }

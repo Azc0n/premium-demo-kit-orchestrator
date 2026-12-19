@@ -332,6 +332,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             row['dragRing'] = beat.get('params', {}).get('ring', True)
             if directed:
                 row['dragDuration'] = beat.get('params', {}).get('duration', .6)
+        if directed and beat.get('name') == 'slideReset':
+            row['slideDuration'] = beat.get('params', {}).get('duration', .667)
         if beat.get('name') == 'deleteSent' and beat.get('params', {}).get('dust'):
             row['nativeDust'] = True
         manifest.append(row)

@@ -229,7 +229,7 @@ class ScenarioTests(unittest.TestCase):
 
 
 class ReceiptTests(unittest.TestCase):
-    def test_emoji_keeps_the_4gb_renderer_and_validates_each_phrases_pace(self):
+    def test_emoji_keeps_the_4gb_renderer_and_validates_the_catalog_pace(self):
         catalog = read(P/'catalog.json')
         upload = catalog['more_upload']
         apply_timeline(upload['script'], upload['profile'], directed=True)
@@ -249,12 +249,13 @@ class ReceiptTests(unittest.TestCase):
             beats.append(dict(action='type', actual=i, cue=key))
             receipts.append(dict(cue=key, target=draft['target'], strips=12,
                                  stagger=draft['stagger'], glyph=.133, blur=False))
-        self.assertGreater(receipts[0]['stagger'], receipts[1]['stagger'])
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(receipts[0]['stagger'], .023)
         for warmup in (False, True):
             verify_pass(plan, beats, [], warmup=warmup, typing=receipts)
             with self.assertRaisesRegex(ValueError, 'typing differs'):
                 verify_pass(plan, beats, [], warmup=warmup,
-                            typing=[dict(receipts[0], stagger=reference['stagger']), receipts[1]])
+                            typing=[dict(receipts[0], stagger=reference['stagger'])])
 
     def test_chat_drafts_use_file_upload_typing_in_both_passes(self):
         catalog = read(P/'catalog.json')

@@ -10,51 +10,66 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
-    def test_animated_emoji_returns_to_the_same_keyboard_after_both_sends(self):
+    def test_emoji_preserves_the_localized_catalog_actions_and_loop(self):
         source = read(P/'catalog.json')['animated_emoji']
-        script = source['script']
-        plan = apply_timeline(script, source['profile'], directed=True)
-        beats = {b['cue']['id']: b for b in script['beats']}
-        self.assertEqual(plan['checks']['loop'], [beats[k]['params']['label'] for k in ('start', 'finish')])
-        self.assertEqual([k for k, b in beats.items() if b.get('name') == 'playSticker'], ['party'])
-        self.assertEqual(script['frames'] % beats['party']['params']['period'], 0)
-        self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
-                         script['duration'])
-        self.assertTrue(beats['scroll']['params']['nativeScroll'])
-        self.assertEqual(script['frames'], 600)
-        self.assertEqual(beats['scroll']['cue']['after'], 'smile')
-        self.assertEqual(beats['shock']['cue']['settled'], beats['shock']['target'])
-        self.assertEqual(beats['scroll']['motion']['move']['duration'], .8)
-        self.assertEqual([b['target'] for b in beats.values() if b['action']=='tap'], [
-            'composer.emoji', 'emoji.tile:Telemoji:1', 'emoji.tile:Telemoji:60', 'composer.send',
-            'emoji.tab:RoboEmoji', 'emoji.tile:RoboEmoji:1', 'emoji.tile:RoboEmoji:16',
-            'composer.send', 'composer.keyboard'])
-        self.assertIn('keyboard', plan['checks'])
-        self.assertEqual(script['usefulHeight'], plan['checks']['keyboard']['top'])
-        self.assertEqual(plan['checks']['inlineEmoji'],
-                         [k for k, b in beats.items() if b.get('target', '').startswith('emoji.tile:')])
-        self.assertFalse(any(b.get('name') in ('keyboardInCrop', 'keyboardSlide') for b in beats.values()))
-        for key in ('keyboard', 'showEmoji'):
-            self.assertNotIn('stage', beats[key]['cue'])
-        self.assertEqual(script['textSend']['duration'], .4)
-        self.assertIn('composerPressGap', plan['checks'])
-        for key, release in [('firstSend', 326), ('secondSend', 491)]:
-            send = beats[key]
-            self.assertEqual(round(send['motion']['hold'] * 60), 7)
-            self.assertEqual(round((send['cue']['earliest'] + send['motion']['hold']) * 60), release)
-        self.assertEqual(beats['pack']['cue']['overlap'], 'secondText')
-        self.assertFalse(any(b.get('hidden') for b in beats.values() if b['action'] == 'tap'))
-        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')],
-                         ['firstText', 'secondText'])
-        for key in ('firstSend', 'secondSend'):
-            self.assertEqual(beats[key]['cue']['messageCount'], 1)
-            self.assertNotIn('stage', beats[key]['cue'])
-        self.assertEqual(beats['secondText']['cue']['when'], 'confirmFirst')
-        self.assertEqual(beats['keyboard']['cue']['when'], 'confirmSecond')
-        self.assertEqual(beats['cleanup']['cue']['overlap'], 'keyboard')
-        self.assertEqual(beats['cleanup']['name'], 'deleteSent')
-        self.assertTrue(beats['cleanup']['params']['dust'])
-        self.assertEqual(beats['finish']['cue']['settled'], '@dust:cleanup')
+        original = source['script']['beats']
+        def actions(items):
+            return [(b['action'], b.get('name'), b.get('target')) for b in items
+                    if b.get('name') not in ('keyboardSlide', 'restartInlineEmoji')]
+
+        languages = read(P.parent/'bootstrap/scenes.json')['languages']
+        for code in languages:
+            with self.subTest(code=code):
+                script = copy.deepcopy(source['script'])
+                script['language'] = code
+                draft = f'Localized draft {code} '
+                visible, = [b for b in script['beats'] if b['action'] == 'type' and not b.get('hidden')]
+                visible['text'] = draft
+                plan = apply_timeline(script, copy.deepcopy(source['profile']), directed=True)
+                self.assertEqual(actions(script['beats']), actions(original))
+                self.assertFalse(any(b.get('name') == 'keyboardSlide' for b in script['beats']))
+                self.assertEqual(plan['frames'], 450)
+                self.assertEqual(script['duration'], 7.5)
+                beats = {b['cue']['id']: b for b in script['beats']}
+                self.assertEqual(beats['firstText']['text'], draft)
+                self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')], ['firstText'])
+                self.assertEqual([k for k, b in beats.items() if b['cue'].get('sends')], ['send'])
+                self.assertEqual(beats['send']['cue']['messageCount'], 1)
+                self.assertEqual(beats['confirm']['cue']['when'], 'send')
+                self.assertEqual(beats['keyboard']['cue']['when'], 'confirm')
+                self.assertTrue(beats['keyboard']['hidden'])
+                self.assertEqual(plan['checks']['inlineEmoji'], ['smile', 'frog'])
+                self.assertEqual(beats['pack']['target'], 'emoji.tab:FredThePug')
+                self.assertEqual(beats['frog']['target'], 'emoji.tile:FredThePug:16')
+                self.assertEqual(beats['scroll']['by'], 58)
+                self.assertTrue(beats['scroll']['params']['nativeScroll'])
+                self.assertAlmostEqual(beats['scroll']['motion']['move']['duration'], .194)
+                self.assertEqual(script['usefulHeight'], plan['checks']['keyboard']['top'])
+                self.assertEqual(script['textSend']['duration'], .4)
+                self.assertIn('composerPressGap', plan['checks'])
+                self.assertEqual(round(beats['send']['motion']['hold'] * 60), 7)
+                release = beats['send']['cue']['earliest'] + beats['send']['motion']['hold']
+                self.assertEqual(round(release * 60), 339)
+                for key in ('keyboard', 'showEmoji', 'send'):
+                    self.assertNotIn('stage', beats[key]['cue'])
+                self.assertEqual(sum(b['action'] == 'tap' and not b.get('hidden') for b in beats.values()), 5)
+                self.assertEqual(beats['reset']['name'], 'slideReset')
+                self.assertEqual([b['slideDuration'] for b in plan['beats'] if 'slideDuration' in b], [.43])
+                self.assertEqual(beats['reset']['params'], {'duration': .43, 'distance': 268})
+                self.assertEqual(plan['checks']['loop'], [beats[k]['params']['label'] for k in ('start', 'finish')])
+                self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
+                                 script['duration'])
+                for k, t in [('party', 0), ('partyReturn', script['duration'])]:
+                    cue = beats[k]['cue']
+                    frames = (t - cue.get('at', cue.get('earliest'))) * 60
+                    self.assertEqual((beats[k]['params']['frame'] + round(frames * beats[k]['params']['rate'])) % 180, 0)
+
+    def test_emoji_rejects_pack_substitution_before_capture(self):
+        source = read(P/'catalog.json')['animated_emoji']
+        tab, = [b for b in source['script']['beats'] if b.get('target', '').startswith('emoji.tab:')]
+        tab['target'] = 'emoji.tab:RoboEmoji'
+        with self.assertRaisesRegex(ValueError, 'catalog emoji'):
+            apply_timeline(source['script'], source['profile'], directed=True)
 
     def test_feature_coverage(self):
         names = {name.split('/')[0] for name in read(P/'catalog.json')}

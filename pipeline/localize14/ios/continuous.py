@@ -98,6 +98,28 @@ def check_emoji_landings(log, plan):
     return landings
 
 
+def check_history_slides(log, plan, beats):
+    """The chat model may already be reset while its old snapshot is moving."""
+    durations = {b['cue']['id']: b['slideDuration'] for b in plan['beats'] if 'slideDuration' in b}
+    slides = [b for b in beats if b['cue'] in durations]
+    if not slides:
+        return []
+    delays = re.findall(r'^command slideReset: .*?the slide starts ([0-9]+(?:\.[0-9]+)?) ms after the command',
+                        log, re.M)
+    if len(delays) != len(slides):
+        raise CaptureMiss('Missing or duplicated history slide start')
+    results = []
+    for beat, delay in zip(slides, delays):
+        cue = beat['cue']
+        # OfflineDemoScriptRunner removes the outgoing snapshot 20 ms after
+        # the animation. The receipt already includes the asynchronous delete.
+        end = beat['actual'] + float(delay) / 1000 + durations[cue] + .02
+        if end > plan['frames'] / FPS + .001:
+            raise CaptureMiss(f'History slide {cue} did not finish inside the recording')
+        results.append(dict(cue=cue, delay_ms=float(delay), end=round(end, 3)))
+    return results
+
+
 def events(root):
     """Check the client actually ran the compiled timeline, including the reset."""
     plan = capture_plan(root)
@@ -172,6 +194,9 @@ def events(root):
                 system_keyboard=bool(keyboard), keyboard_image=plan['checks'].get('keyboardImage'), typing=typing)
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
+    slides = check_history_slides(log, plan, beats)
+    if slides:
+        report['history_slides'] = slides
     report['artwork'] = artwork(actions, beats)
     if report['artwork'] and report['artwork']['name'] == 'folderTags':
         geometry, = rows('folderTagsGeometry ')

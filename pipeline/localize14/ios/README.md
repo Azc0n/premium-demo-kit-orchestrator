@@ -48,15 +48,24 @@ lock through setup, installation, every capture, retake and export.
 Direct recordings with `continuous.py` share that lock. A second recording
 waits. Dry runs and `--reuse` do not reserve a device.
 
-Run `./render.sh --ios animated_emoji` for the English emoji demo. On
-the 402 pt simulator, turn off **Device → Keyboard → Simulate Hardware
+Run `./render.sh --ios animated_emoji` for the English demo, or add
+`--lang all` for all 20 languages on one simulator. Each recording uses the
+catalog's single localized draft and its original emoji choices. A cue
+may adjust timing without adding text, taps, or a second message.
+
+On the 402 pt simulator, turn off **Device → Keyboard → Simulate Hardware
 Keyboard** in Device Hub. The composer uses the iOS software keyboard
 and Telegram's emoji picker. At the tap the keys slide down while the
 picker and its tabs rise from the bottom. On return the picker moves
 down and UIKit brings the keys back up. Both keyboard changes run without
-layer retiming or screenshots. The ten-second take spans three cycles
-of the large emoji. The second draft starts with the switch to Fox Emoji.
-After both sends, the keyboard returns while the bubbles dissolve together.
+layer retiming or screenshots. The 450-frame take hides the search field
+with a short scroll, selects a smile, opens Froggo in Love from the pack
+bar, adds the frog, and sends the message once. The closing keyboard
+toggle has no tap marker. The original in-client history slide restores
+the starting chat and the large emoji returns to its opening phase.
+For a directed `slideReset`, `history_slides` records the delay between
+the command and the start of the slide, and the expected snapshot removal
+time. A late start that would cut off the slide triggers a new take.
 Check the end against the start
 in `loop_visual`, including the small emoji in the incoming messages.
 For a light keyboard over a pastel background, `checks.lightKeyboardRegion`
@@ -81,9 +90,9 @@ With `composerIcon` set to the paperclip rectangle at rest, the exporter
 also rejects a return that carries the composer below the keyboard dock.
 
 For an in-field send button, keep the native glass feedback. Give the
-downstroke time to appear before release. In `animated_emoji` both send
-taps start five frames earlier and hold for seven frames, so the intended
-release frames stay at 326 and 491. To check the stretch, set
+downstroke time to appear before release. In `animated_emoji` the send tap
+begins five frames earlier to keep the catalog release time with a
+seven-frame hold. To check the stretch, set
 `checks.composerPressGap` to a small rectangle in the wallpaper gap
 between the paperclip and the field (x, y, width, height in output pixels).
 Use this check for layouts where the two glass surfaces visibly meet on

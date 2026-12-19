@@ -77,32 +77,15 @@ def compose(key, script, data):
     spec = read(path)
     if key == 'animated_emoji':
         beats = script['beats']
-        if script.get('language') != 'en':
-            raise ValueError('Second animated emoji example requires localized copy')
-        if [b.get('target') for b in beats[8:14]] != [
+        # Keep the localized catalog's story, including the pack tab and
+        # its selected tile. Only rephase the inline renderers at the seam.
+        if [b.get('target') for b in beats if b['action'] in ('tap', 'scroll')] != [
                 'composer.emoji', 'emoji', 'emoji.tile:Telemoji:1',
-                'emoji.tab:FredThePug', 'emoji.tile:FredThePug:16', 'composer.send']:
+                'emoji.tab:FredThePug', 'emoji.tile:FredThePug:16', 'composer.send', 'composer.keyboard']:
             raise ValueError('Expected the catalog emoji keyboard, pack and send controls')
-        # The first draft gets two Telemoji. Only the second switches packs.
-        scroll, smile, pack, pick, send, confirm = beats[9:15]
-        scroll['by'] = 282
-        shock = dict(pick, target='emoji.tile:Telemoji:60')
-        pack['target'] = 'emoji.tab:RoboEmoji'
-        second = dict(deepcopy(beats[5]), text='We can get it at the mall ')
-        fox = dict(pick, target='emoji.tile:RoboEmoji:1')
-        party = dict(pick, target='emoji.tile:RoboEmoji:16')
-        # Both bubbles are real sends. Let the same native batch dismissal as
-        # effects own the return, with the original history still on screen.
-        if [b.get('name') for b in beats[16:18]] != ['slideReset', 'playSticker']:
-            raise ValueError('Expected the catalog history reset after the keyboard toggle')
-        beats[16] = dict(action='command', name='clearChat', hidden=True)
-        # Keep the large emoji running. Align only the inline renderers
-        # during the native collapse, at the same offset as in the lead.
-        inline = dict(action='command', name='restartInlineEmoji', hidden=True)
-        beats[17] = deepcopy(inline)
-        beats[9:15] = [smile, scroll, shock, send, confirm, second, pack,
-                       fox, party, deepcopy(send), deepcopy(confirm)]
-        beats.insert(3, inline)
+        for index, beat in reversed(list(enumerate(beats))):
+            if beat.get('name') == 'playSticker':
+                beats.insert(index + 1, dict(action='command', name='restartInlineEmoji', hidden=True))
     beats = script['beats']
     if len(spec['cues']) != len(beats):
         raise ValueError(f'{key}: changed action count')
