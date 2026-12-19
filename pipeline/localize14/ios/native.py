@@ -473,14 +473,19 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
     launch=launch.replace('xcrun simctl boot "$U" 2>/dev/null || true','').replace('xcrun simctl bootstatus "$U" -b > /dev/null','')
     launch=launch.replace('sleep 1.5; fi','sleep 0.95; fi').replace('sleep 0.6','sleep 0.25')
     launch=launch.replace('sleep 0.95; fi','sleep 1.45; fi')
-    if key=='animated_emoji' and lang!='en':
+    capture_keys = key == 'animated_emoji' and (directed or lang != 'en')
+    if capture_keys:
         # The system keyboard lives in a different process. UIKit cannot
         # snapshot it when the emoji panel opens. Get the matching keys
         # during this simulator's warm-up and let the native slide use them.
         wait='wait_for "^positioned" 240 || exit 1'
         assert launch.count(wait)==1
-        launch=launch.replace(wait,'''wait_for "^warmup command openKeyboard" 240 || exit 1
-sleep 1.05
+        # Match shift state at the handoff. The first draft has settled,
+        # while the large emoji button is still turning above the keys.
+        keys_ready = ("""wait_for '^warmup typing .*"cue":"firstText"' 240 || exit 1
+sleep 0.30""" if directed else '''wait_for "^warmup command openKeyboard" 240 || exit 1
+sleep 1.05''')
+        launch=launch.replace(wait,keys_ready+'''
 xcrun simctl io "$U" screenshot "$OUT/keyboard-screen.png" || exit 1
 "$PREMIUM_CAPTURE_PYTHON" -c 'from PIL import Image
 import sys
@@ -489,6 +494,11 @@ assert screen.size==(1206,2622)
 screen.crop((0,1719,1206,2622)).save(sys.argv[2],icc_profile=screen.info.get("icc_profile"))
 assert Image.open(sys.argv[2]).size==(1206,903)' "$OUT/keyboard-screen.png" "$OUT/keyboard-light.png" || exit 1
 rm -f "$OUT/keyboard-screen.png"
+wait_for "^warmup command keyboardSlide" 240 || exit 1
+if ! grep -q '^warmup command keyboardSlide .*source=keyboard-light.png' "$LOG"; then
+    echo 'Missing software keyboard. Disable Device > Keyboard > Simulate Hardware Keyboard in Device Hub.' >&2
+    exit 1
+fi
 '''+wait)
     # Keep using the installed CoreSimulator associated with these booted
     # devices even if the App Store replaces Xcode mid-batch.
@@ -506,7 +516,7 @@ rm -f "$OUT/keyboard-screen.png"
         from motion import compiled_motion
         write(out/'motion.json',compiled_motion(script['beats']))
         write(out/'timeline.json',plan)
-    if key=='animated_emoji' and lang!='en':
+    if capture_keys:
         log=(out/'autopilot.log').read_text()
         if not re.search(r'^command keyboardSlide .*keyboard \(0\.0, 573\.0, 402\.0, 301\.0\).*source=keyboard-light\.png',log,re.M):
             raise ValueError('Native keyboard geometry or source changed: '+str(out))

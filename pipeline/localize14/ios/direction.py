@@ -82,7 +82,17 @@ def compose(key, script, data):
         compose, pick, send, confirm = (deepcopy(beats[i]) for i in (5, 12, 13, 14))
         compose.update(text='We can get one at the mall ')
         pick['target'] = 'emoji.tile:FredThePug:8'
+        # Both bubbles are real sends. Let the same native batch dismissal as
+        # effects own the return, with the original history still on screen.
+        if [b.get('name') for b in beats[16:18]] != ['slideReset', 'playSticker']:
+            raise ValueError('Expected the catalog history reset after the keyboard toggle')
+        beats[16] = dict(action='command', name='clearChat', hidden=True)
+        # Keep the large emoji running. Align only the inline renderers
+        # during the native collapse, at the same offset as in the lead.
+        inline = dict(action='command', name='restartInlineEmoji', hidden=True)
+        beats[17] = deepcopy(inline)
         beats[15:15] = [compose, pick, send, confirm]
+        beats.insert(3, inline)
     beats = script['beats']
     if len(spec['cues']) != len(beats):
         raise ValueError(f'{key}: changed action count')

@@ -10,6 +10,32 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_animated_emoji_returns_to_the_same_keyboard_after_both_sends(self):
+        source = read(P/'catalog.json')['animated_emoji']
+        script = source['script']
+        plan = apply_timeline(script, source['profile'], directed=True)
+        beats = {b['cue']['id']: b for b in script['beats']}
+        self.assertEqual(plan['checks']['loop'], [beats[k]['params']['label'] for k in ('start', 'finish')])
+        self.assertEqual([k for k, b in beats.items() if b.get('name') == 'playSticker'], ['party'])
+        self.assertEqual(script['frames'] % beats['party']['params']['period'], 0)
+        self.assertEqual(beats['inlineReturn']['cue']['earliest'] - beats['inlineStart']['cue']['at'],
+                         script['duration'])
+        self.assertTrue(beats['scroll']['params']['nativeScroll'])
+        self.assertEqual(beats['scroll']['cue']['settled'], beats['smile']['target'])
+        self.assertEqual(beats['scroll']['motion']['move']['duration'], .5)
+        self.assertFalse(any(b.get('hidden') for b in beats.values() if b['action'] == 'tap'))
+        self.assertEqual([b['cue']['id'] for b in plan['beats'] if b.get('typingTarget')],
+                         ['firstText', 'secondText'])
+        for key in ('firstSend', 'secondSend'):
+            self.assertEqual(beats[key]['cue']['messageCount'], 1)
+            self.assertNotIn('stage', beats[key]['cue'])
+        self.assertEqual(beats['secondText']['cue']['when'], 'confirmFirst')
+        self.assertEqual(beats['keyboard']['cue']['when'], 'confirmSecond')
+        self.assertEqual(beats['cleanup']['cue']['settled'], 'composer.emoji')
+        self.assertEqual(beats['cleanup']['name'], 'deleteSent')
+        self.assertTrue(beats['cleanup']['params']['dust'])
+        self.assertEqual(beats['finish']['cue']['settled'], '@dust:cleanup')
+
     def test_feature_coverage(self):
         names = {name.split('/')[0] for name in read(P/'catalog.json')}
         authored = {path.stem for path in (P/'direction').glob('*.json')}

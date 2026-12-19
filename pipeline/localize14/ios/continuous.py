@@ -161,6 +161,8 @@ def events(root):
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
     if 'loopRegions' in plan['checks']:
         report['loop_regions'] = plan['checks']['loopRegions']
+    if 'lightKeyboardRegion' in plan['checks']:
+        report['light_keyboard_region'] = plan['checks']['lightKeyboardRegion']
     if plan.get('directed'):
         from direction import verify_direction
         report['direction'] = verify_direction(plan, report, rows('stage '), rows('navigation '))
@@ -203,6 +205,21 @@ def touches(root, report, geo, size, enabled):
         return clip.Overlay(taps, clip.RING, scale, geo.window_y0_pt, width, height)
 
 
+def check_light_keyboard(rgb, report, frame):
+    """Catch bare wallpaper between two light keyboards before drawing taps."""
+    x, y, w, h = report['light_keyboard_region']
+    if min(x, y) < 0 or min(w, h) <= 0 or x + w > 720 or y + h > 1080:
+        raise ValueError('Invalid keyboard check region')
+    scale = rgb.shape[1] / 720
+    sample = rgb[round(y*scale):round((y+h)*scale):4, round(x*scale):round((x+w)*scale):4]
+    # Both key legends and emoji details have dark pixels, unlike the pastel
+    # wallpaper. This is opt-in for shots with that contrast throughout.
+    ink = float(np.mean(sample.mean(axis=2) < 112))
+    if ink < .001:
+        raise CaptureMiss(f'Light keyboard or picker missing at frame {frame}')
+    report['min_keyboard_ink_pct'] = min(report.get('min_keyboard_ink_pct', 100.), round(100 * ink, 3))
+
+
 def frames(root, report, *, rings=True, temp=None, under_rings=None):
     path = str(root / 'take.raw.mp4')
     width = read(root / 'taps.json')['screen_width_pt']
@@ -228,6 +245,8 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         if draw:
             images = draw(images, report, temp)
         for n, rgb in enumerate(images):
+            if 'light_keyboard_region' in report:
+                check_light_keyboard(rgb, report, n)
             if overlay:
                 if under_rings is not None:
                     under_rings.save(n, rgb, overlay.states.get(n, ()))

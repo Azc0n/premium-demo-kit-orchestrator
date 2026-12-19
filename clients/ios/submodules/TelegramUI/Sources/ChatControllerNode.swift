@@ -3587,11 +3587,17 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
             })
         }
         
-        let demoEmojiHandoff = TelegramOfflineDemo.isEnabled && CommandLine.arguments.contains { $0.contains("/animated_emoji/") }
+        let demoEmojiHandoff = TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.feature == "animated_emoji"
+        // The system keyboard is shorter than the emoji panel. Move the
+        // outgoing pack tabs with the composer's bottom edge while the keys
+        // cover the grid. Keep the old height until iOS reports the new one.
+        func handoffOrigin(_ height: CGFloat) -> CGFloat {
+            return layout.size.height - (insets.bottom > restingBottomInset ? insets.bottom : height)
+        }
         if let disappearingNode = self.disappearingNode {
             let targetY: CGFloat
             if demoEmojiHandoff {
-                targetY = layout.size.height - max(insets.bottom, disappearingNode.bounds.height)
+                targetY = handoffOrigin(disappearingNode.bounds.height)
             } else if restingBottomInset.isLess(than: insets.bottom) {
                 targetY = layout.size.height - insets.bottom
             } else {
@@ -3603,8 +3609,8 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
             self.disappearingNode = dismissedInputNode
             // Let the real system keyboard cover the still-playing panel.
             // Sliding both away from each other leaves a gap of wallpaper.
-            let targetY = demoEmojiHandoff ? layout.size.height - max(insets.bottom, dismissedInputNode.bounds.height) : layout.size.height
-            let dismissal: ContainedViewLayoutTransition = demoEmojiHandoff ? .animated(duration: 0.31, curve: .easeInOut) : transition
+            let targetY = demoEmojiHandoff ? handoffOrigin(dismissedInputNode.bounds.height) : layout.size.height
+            let dismissal: ContainedViewLayoutTransition = demoEmojiHandoff && !transition.isAnimated ? .animated(duration: 0.31, curve: .easeInOut) : transition
             
             if let dismissedInputNodeExternalTopPanelContainer = dismissedInputNodeExternalTopPanelContainer {
                 dismissal.updateFrame(view: dismissedInputNodeExternalTopPanelContainer, frame: CGRect(origin: CGPoint(x: 0.0, y: targetY), size: CGSize(width: layout.size.width, height: 0.0)), force: true, completion: { [weak self, weak dismissedInputNodeExternalTopPanelContainer] completed in

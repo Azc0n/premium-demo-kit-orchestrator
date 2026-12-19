@@ -116,7 +116,7 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
     return selected
 
 
-def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None):
+def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False):
     """Select whole pictures in presentation order. Pin two frames at either end.
 
     An effect can update in a different commit than the menu behind it. The
@@ -184,9 +184,21 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None):
         target = first + i
         default = int(initial[i])
         candidates = [default]
-        if i < len(initial) - 2 and abs(ticks[default] - target) < 1:
+        # Without a tracked effect, a whole-screen score can favour the
+        # moving emoji grid over the smaller chat bubbles during a send.
+        eligible = not scroll_only or (scroll is not None and default in scroll)
+        if i < len(initial) - 2 and eligible and abs(ticks[default] - target) < 1:
             lo, hi = np.searchsorted(ticks, [target - .95, target + .95])
             candidates.extend(k for k in range(lo, hi) if k != default and k in images)
+        elif i < len(initial) - 2 and default == initial[i-1] and initial[i+1] == default + 2:
+            # A single update on the bin boundary can leave one duplicate
+            # and one skipped picture. Offer that picture to the motion
+            # scorer without changing either neighbour or inventing pixels.
+            skipped = default + 1
+            if (skipped in images and abs(ticks[skipped] - target) <= .8
+                    and ticks[default] < ticks[skipped] < ticks[skipped + 1]
+                    and min(energy(default, skipped).max(), energy(skipped, skipped+1).max()) >= 1.5):
+                candidates.append(skipped)
         steps = {}
         for c in candidates:
             offset = .20 * (ticks[c] - target)**2 + .08 * (c != default)
@@ -281,15 +293,20 @@ def recover_phase_runs(ticks, mapping):
                 continue
             run = ticks[source:source+end-i+1]
             spacing = np.diff(run)
+            # At 600 Hz the last late picture can be stamped at n + 6/10
+            # and the next on-time picture at n + 1. Keep that real update
+            # only after three regular ticks, never inside a burst.
+            rejoins = (len(spacing) >= 4 and .399999 <= spacing[-1] <= .44
+                       and np.all(np.abs(spacing[:-1] - 1.) <= .200001))
             if (np.max(np.abs(run - np.arange(i, end+1))) < .800001
-                    and np.all((spacing > .44) & (spacing < 1.56))):
+                    and (rejoins or np.all((spacing > .44) & (spacing < 1.56)))):
                 mapping[i+1:end] = np.arange(source+1, source+end-i)
                 corrected.append(dict(first=i+1, until=end))
             break
     return corrected
 
 
-def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=()):
+def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *, scroll_only=False):
     """Look ahead a few ticks without retaining a full-resolution movie."""
     import cv2 as cv
     clock['original_repeats'] = int(np.sum(np.diff(mapping) == 0))
@@ -322,10 +339,11 @@ def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contact
             if any(begin <= ticks[cursor] < finish for begin, finish in intervals):
                 scroll[cursor] = cv.resize(crop, (360, 540), interpolation=cv.INTER_AREA)
             pictures[cursor] = frame
-        if hi - lo > 4:
+        if hi - lo > 4 and (not scroll_only or scroll or np.any(np.diff(original[lo:hi]) == 0)):
             # Lock the two pictures already delivered, but evaluate repeat
             # permission at the boundary against the original clock.
-            chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2], scroll=scroll)
+            chosen = motion_window(images, ticks, original[lo:hi], lo, prefix=mapping[lo:lo+2],
+                                   scroll=scroll, scroll_only=scroll_only)
             mapping[start:end] = chosen[start-lo:end-lo]
         for k in mapping[start:end]:
             yield pictures[k]
@@ -375,11 +393,15 @@ def select_frames(decoded, pts, time_base, width, report):
     count = report['frames']
     mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock)
     start = float(pts[index] * time_base) - phase / FPS
-    motion = bool(report.get('playback')) and report.get('direction', {}).get('continuous')
+    # A native pager can scroll independently of a message effect. The
+    # client's motion receipt gives us its real start and end on this pass.
+    scroll = any(event.get('part') == 'scroll' for event in report.get('transitions', ()))
+    motion = (scroll or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
     if motion:
         ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
         yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,
-                                 report.get('transitions', ()), report.get('contacts', ()))
+                                 report.get('transitions', ()), report.get('contacts', ()),
+                                 scroll_only=not report.get('playback'))
     chosen = np.asarray(pts)[mapping]
     offsets = (chosen * float(time_base) - start - np.arange(count) / FPS) * 1000
     intervals = np.diff(chosen) * float(time_base) * 1000

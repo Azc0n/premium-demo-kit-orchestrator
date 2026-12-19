@@ -34,6 +34,7 @@ import TextFormat
 import EmojiTextAttachmentView
 import MultiAnimationRenderer
 import ComponentFlow
+import ChatMessageItem
 import ChatMessageItemView
 import ChatSendMessageActionUI
 import ChatControllerInteraction
@@ -6208,6 +6209,15 @@ final class OfflineDemoScriptRunner: NSObject {
     /// ai_compose stage 2 (DECISIONS 6): the render-server table on the big custom emoji's inline layer (its frames
     /// prerendered at the emoji renderer's pixel size); a no-op while attached, re-attached to a re-made layer.
     private func pickUpBigCustomEmoji(_ driver: MessageStickerDriver) {
+        if self.script.feature == "animated_emoji" {
+            // The bottom crop cuts through the date above the large emoji.
+            // Keep the list geometry intact, including when a send recreates a header.
+            self.targets.currentChat?.chatDisplayNode.historyNode.forEachItemHeaderNode { header in
+                if header is ChatMessageDateHeaderNode, !header.isHidden {
+                    header.isHidden = true
+                }
+            }
+        }
         if self.script.feature == "animated_emoji", let layer = driver.renderLayer {
             // A history reset may retain the old renderer in a detached sub-tree. Reconnect to the
             // in-window emoji if it was replaced, even if the previous layer still has a superlayer.

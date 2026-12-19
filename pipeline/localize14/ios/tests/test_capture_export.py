@@ -19,6 +19,33 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_light_keyboard_handoff_rejects_wallpaper_only_frames(self):
+        image = np.full((1080, 720, 3), (236, 190, 218), dtype=np.uint8)
+        report = {'light_keyboard_region': [12, 628, 696, 338]}
+        image[:530] = 0  # dark chat content must not hide a missing keyboard
+        with self.assertRaisesRegex(c.CaptureMiss, 'frame 142'):
+            c.check_light_keyboard(image, report, 142)
+        image[650:690, 80:160] = 32
+        c.check_light_keyboard(image, report, 143)
+        self.assertGreater(report['min_keyboard_ink_pct'], .1)
+
+    def test_native_scroll_uses_motion_sampling_without_message_effects(self):
+        times = list(range(8))
+        scroll = [dict(part='scroll', at=.02, duration=.08)]
+        for continuous, events in [(True, scroll), (False, scroll), (True, [])]:
+            report = dict(region='bottom', frames=8, playback=[], transitions=events,
+                          direction=dict(continuous=continuous))
+            frames = []
+            for t in times:
+                frame = av.VideoFrame(120, 200, 'yuv420p')
+                frame.planes[0].update(bytes(frame.planes[0].buffer_size))
+                frame.pts = t
+                frames.append(frame)
+            with patch('capture_clock.sync_phase', return_value=0):
+                result = list(select_frames(frames, times, Fraction(1, 60), 402, report))
+            self.assertEqual([f.pts for f in result], times)
+            self.assertEqual('motion_resampled' in report['clock'], continuous and bool(events))
+
     def test_native_burst_rejoins_before_the_next_touch(self):
         ticks = np.r_[0., 1., 2., np.arange(5., 19.), 18.2, 18.4, 19., 20.]
         original = c.slots(ticks/60, 21)
@@ -40,8 +67,9 @@ class CaptureExportTests(unittest.TestCase):
         ticks = np.array([0., 1., 2., 2.8, 3.2, 4., 5., 6., 7.])
         selected = np.array([0, 1, 2, 4, 5, 6, 7, 8])
         self.assertEqual(motion_window(proxies, ticks, selected, 0).tolist(), selected.tolist())
-        aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll)
-        self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
+        for scroll_only in (False, True):
+            aligned = motion_window(proxies, ticks, selected, 0, scroll=scroll, scroll_only=scroll_only)
+            self.assertEqual([offsets[i] for i in aligned], list(range(0, 22, 3)))
 
     def test_long_phase_drift_keeps_every_real_frame(self):
         ticks = np.arange(30, dtype=float)
@@ -53,6 +81,29 @@ class CaptureExportTests(unittest.TestCase):
         selected[3:25] -= 1
         ticks[10] = ticks[9]
         self.assertEqual(recover_phase_runs(ticks, selected), [])
+
+    def test_keyboard_slide_keeps_last_late_update_before_tick_boundary(self):
+        ticks = np.array([0., 1.4, 2.5, 3.6, 4.6, 5.6, 6.5, 7.5, 8.6, 9.0, 9.8])
+        initial = np.array([0, 1, 1, 2, 3, 4, 5, 6, 7, 9, 10])
+        fixed = initial.copy()
+        self.assertEqual(recover_phase_runs(ticks, fixed), [dict(first=2, until=9)])
+        self.assertEqual(fixed.tolist(), list(range(len(ticks))))
+        for index, value in [(8, 8.7), (4, 4.1), (6, 5.6)]:
+            burst = ticks.copy()
+            burst[index] = value
+            self.assertEqual(recover_phase_runs(burst, initial.copy()), [])
+
+    def test_isolated_repeat_uses_a_real_intermediate_picture_only(self):
+        ticks = np.array([0., 1., 2.4, 3.5, 3.9, 5., 6.])
+        images = {i: np.full((180, 120), i * 22, np.uint8) for i in range(len(ticks))}
+        initial = np.array([0, 1, 2, 2, 4, 5, 6])
+        fixed = motion_window(images, ticks, initial, 0, scroll_only=True)
+        self.assertEqual(fixed.tolist(), list(range(len(ticks))))
+        ticks[3] = ticks[4]
+        self.assertEqual(motion_window(images, ticks, initial, 0, scroll_only=True).tolist(), initial.tolist())
+        ticks[3] = 3.5
+        images[3] = images[2]
+        self.assertEqual(motion_window(images, ticks, initial, 0, scroll_only=True).tolist(), initial.tolist())
 
     def test_catch_up_after_picker_open_uses_all_real_frames(self):
         ticks = np.array([0., 1., 2.2, 5.4, 6., 6.4, 6.8, 7.1, 7.7, 8.8])
@@ -71,6 +122,9 @@ class CaptureExportTests(unittest.TestCase):
         fixed = motion_window(images, ticks, selected, 0)
         self.assertEqual(fixed.tolist(), [0, 1, 2, 3, 4, 6, 7, 8, 9])
         self.assertEqual(selected[3], 4)
+        # A nearby scroll must not change the clock of the send that follows it.
+        original = motion_window(images, ticks, selected, 0, scroll={0: images[0]}, scroll_only=True)
+        self.assertEqual(original.tolist(), selected.tolist())
 
     def test_video_arrival_recovers_one_slot_only_for_dense_updates(self):
         times = np.array([0., 1., 2.3, 4.2, 4.5, 4.8, 4.9, 5.4, 6.1, 7.])

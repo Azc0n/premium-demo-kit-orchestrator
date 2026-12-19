@@ -39,6 +39,21 @@ the delivery folder in `effects.reports/` for the selection and diagnostics.
 Only scenes with localized scripts for the full catalog can use this mode.
 The effects recipe uses the same fixed keyboard image for every locale.
 
+Run `./render.sh --ios animated_emoji` for the English emoji demo. On
+the 402 pt simulator, turn off **Device → Keyboard → Simulate Hardware
+Keyboard** in Device Hub. The composer uses the iOS software keyboard
+and Telegram's emoji picker. UIKit cannot snapshot the separate system
+keyboard process, so the client uses the keys from its own warm-up for
+the short handoff to the picker. The 12 second take spans four cycles
+of the large emoji. After two confirmed sends, the keyboard returns
+before both bubbles dissolve together. Check the end against the start
+in `loop_visual`, including the small emoji in the incoming messages.
+For a light keyboard over a pastel background, `checks.lightKeyboardRegion`
+can specify an interior rectangle in output pixels. Before taps, the
+exporter rejects a frame with less than 0.1% dark detail in that region.
+This catches empty wallpaper during the switch. It cannot verify
+individual key labels or the exact shape of the panel.
+
 To reproduce the shot on another Mac, use the same checkout including
 the client changes. No files from a previous artist's workspace or review
 MP4s are needed. Compare the printed `script_sha256` with
@@ -51,7 +66,7 @@ when `selection.needs_review` is true. Keep each complete take in
 `.local/locale14/ios/directed/takes/en/effects/` for diagnosis.
 
 The export verifies each packet and decoded frame against the 60 Hz clock.
-For continuous message effects it compares the motion of nearby real source
+For continuous takes with message effects or native scrolling it compares the motion of nearby real source
 pictures, preserving order and the original sync pair. A burst of renders
 after a short stall can replace repeated samples only if timestamps increase
 and rejoin the clock within 12 ticks, or up to 30 ticks for a transition
