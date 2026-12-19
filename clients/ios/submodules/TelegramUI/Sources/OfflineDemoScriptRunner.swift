@@ -34,6 +34,7 @@ import TextFormat
 import EmojiTextAttachmentView
 import MultiAnimationRenderer
 import ComponentFlow
+import GlassBackgroundComponent
 import ChatMessageItem
 import ChatMessageItemView
 import ChatSendMessageActionUI
@@ -195,8 +196,7 @@ final class OfflineDemoScriptRunner: NSObject {
             ReactionContextNode.demoExpandedReactionHeight = params["height"]?.doubleValue.map { CGFloat($0) }
             runner.log("command contentBelowExpandedReactions \(ContextControllerDemoLayout.contentBelowExpandedReactions)")
         },
-        // last_seen (stage 3, DECISIONS 54): an item list (Last Seen) that fits its window gets params.bottomInset pt of
-        // room below, then scrolls its top to params.offset pt with the list's own animated scroll (old f337-387).
+        // A short item list can reserve room below its rows before a later scroll.
         "itemListScroll": { runner, params in
             guard let controller = runner.targets.topController as? ItemListController, let node = controller.displayNode as? ItemListControllerNode else {
                 runner.log("command itemListScroll: the top screen is no item list")
@@ -207,6 +207,31 @@ final class OfflineDemoScriptRunner: NSObject {
             var insets = list.insets
             insets.bottom += extra
             list.transaction(deleteIndices: [], insertIndicesAndItems: [], updateIndicesAndItems: [], options: [.Synchronous], updateSizeAndInsets: ListViewUpdateSizeAndInsets(size: list.bounds.size, insets: insets, duration: 0.0, curve: .Default(duration: nil)), updateOpaqueState: nil)
+            if let offset = params["offset"]?.doubleValue, offset >= 0, let duration = params["duration"]?.doubleValue {
+                guard let listView = list as? ListViewImpl, case .known = listView.visibleContentOffset(),
+                      duration > 0, let curve = params["bezier"]?.arrayValue?.compactMap({ $0.doubleValue }), curve.count == 4 else {
+                    runner.fail("itemListScroll: missing top row or invalid scroll curve")
+                    return
+                }
+                // Match scrollToOffsetFromTop's coordinate space once. ListView can rebase
+                // its scroller as soon as the first row leaves the loaded range.
+                listView.stopScrolling()
+                let origin = listView.scroller.contentOffset.y - listView.tempTopInset
+                let travel = CGFloat(offset) - origin
+                let start = runner.now
+                var applied: CGFloat = 0
+                runner.animations.append((end: start + duration, update: { now in
+                    let t = CGFloat(min(1.0, max(0.0, (now - start) / duration)))
+                    let progress = bezierPoint(CGFloat(curve[0]), CGFloat(curve[1]), CGFloat(curve[2]), CGFloat(curve[3]), t)
+                    let target = t == 1 ? travel : (travel * progress * UIScreenScale).rounded() / UIScreenScale
+                    let delta = target - applied
+                    if delta != 0, listView.scrollWithDirection(delta > 0 ? .down : .up, distance: abs(delta)) {
+                        applied = target
+                    }
+                }))
+                runner.log("command itemListScroll: from \(origin) to \(offset) over \(duration) s bezier \(curve) at \(runner.round3(start))")
+                return
+            }
             if let by = params["by"]?.doubleValue, let duration = params["duration"]?.doubleValue, let listView = list as? ListViewImpl {
                 // message_privacy_legacy: `by` pt towards the end on every display tick, a cosine with a little more
                 // speed in the middle, so the navigation bar's edge effect samples the live rows all the way
@@ -1990,7 +2015,6 @@ final class OfflineDemoScriptRunner: NSObject {
         let start = self.now
         let exit = 0.18
         let deadline = start + 0.75
-        badge.layer.animateScale(from: 1.0, to: 0.84, duration: exit, removeOnCompletion: false)
         for view in [status, badge] {
             ComponentTransition.animateTransientBlur(layer: view.layer, fromRadius: 0, toRadius: 3.5, duration: exit)
             view.layer.animateAlpha(from: 1.0, to: 0.0, duration: exit, removeOnCompletion: false)
@@ -2011,7 +2035,6 @@ final class OfflineDemoScriptRunner: NSObject {
             status.isHidden = false
             guard badge.superview == nil else {
                 badge.layer.removeAnimation(forKey: "opacity")
-                badge.layer.removeAnimation(forKey: "transform.scale")
                 self.fail("revealLastSeen: presence did not change")
                 return
             }
@@ -2735,6 +2758,22 @@ final class OfflineDemoScriptRunner: NSObject {
         } catch {
             self.fail("beat \(index): \(error)")
             return
+        }
+        if kind == "tap", let lift = beat.params?["glassPressScale"]?.doubleValue {
+            guard case let .target(name) = point, let profile = self.targets.topController as? ProfileScreen,
+                  let button = profile.offlineDemoTarget(name),
+                  let glass = OfflineDemoTargets.views(in: button, where: { $0 is GlassBackgroundView }).first as? GlassBackgroundView,
+                  let recognizer = glass.gestureRecognizers?.compactMap({ $0 as? GlassHighlightGestureRecognizer }).first else {
+                self.fail("beat \(index): missing profile glass")
+                return
+            }
+            // Play the control's own lift without firing another action. The
+            // status pill only reveals a presence, while Message gets one tap.
+            let previous = recognizer.pressedScale
+            recognizer.pressedScale = CGFloat(lift)
+            glass.simulatePress(at: glass.convert(resolved.center, from: resolved.window), hold: hold)
+            recognizer.pressedScale = previous
+            self.log("glassPress \(name) scale \(lift) hold \(hold)")
         }
         if beat.touch == false {
             // The ring alone: the control's live centre at the beat's time, no touch sent (a real tap on the composer

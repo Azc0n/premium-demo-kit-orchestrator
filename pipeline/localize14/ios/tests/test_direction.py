@@ -1,15 +1,51 @@
 import copy
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from direction import CROSS_SCREEN, compose, verify_direction
-from native import P, read
+from direction import CROSS_SCREEN, compose, prepare_story, verify_direction
+from native import P, read, write
 from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_last_seen_waits_for_scroll_and_presses_live_profile_controls(self):
+        catalog = read(P/'catalog.json')
+
+        def prepare(lang, key, root):
+            folder = root/key
+            folder.mkdir(parents=True)
+            script = catalog[key]['script']
+            if key == 'last_seen/B':
+                # The original split-screen crop targets a fixed point.
+                script['beats'][4]['target'] = [51, 475]
+            write(folder/'script.json', script)
+            write(folder/'profile.json', catalog[key]['profile'])
+            return folder, {}, {}
+
+        with tempfile.TemporaryDirectory() as root:
+            path, _, _ = prepare_story(prepare, 'en', 'last_seen', Path(root))
+            script = read(path/'script.json')
+            apply_timeline(script, read(path/'profile.json'), directed=True)
+
+        beats = {b['cue']['id']: b for b in script['beats']}
+        for tap in ('lastSeen', 'readTime'):
+            cue = beats[tap]['cue']
+            scroll = beats[cue['after']]
+            self.assertEqual(scroll['name'], 'itemListScroll')
+            self.assertEqual(len(scroll['params']['bezier']), 4)
+            self.assertGreater(cue['delay'], scroll['params']['duration'])
+        for cue, target, touch in [('reveal', 'profile.subtitleBadge', False),
+                                   ('messages', 'profile.action:Message', True)]:
+            tap = beats[cue]
+            self.assertEqual(tap['target'], target)
+            self.assertEqual(tap.get('touch', True), touch)
+            self.assertGreater(tap['params']['glassPressScale'], 1)
+            self.assertGreater(tap['motion']['hold'], 0)
+        self.assertEqual(beats['readReceipt']['target'], catalog['last_seen/B']['script']['beats'][5]['target'])
+
     def test_reaction_snapshot_uses_the_literal_localized_prefix(self):
         from generate_l10n import localize_target
         translation = {"Guys, OMG\nHave you heard?": "Jongens, OMG\nHebben jullie het gehoord?"}

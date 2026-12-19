@@ -479,6 +479,9 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
     private var horizontalExpandDistance: CGFloat = 0.0
     
     private var animateInInfo: (centerX: CGFloat, width: CGFloat)?
+    private var isReadReceiptDemo: Bool {
+        return TelegramOfflineDemo.isEnabled && !TelegramOfflineDemo.outboxReadDates.isEmpty
+    }
     
     private var availableReactions: AvailableReactions?
     private var availableReactionsDisposable: Disposable?
@@ -1683,12 +1686,14 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
         }
         
         if let animateInFromAnchorRect = animateInFromAnchorRect, !self.reduceMotion {
-            let sourceCircleFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateInFromAnchorRect, contentSize: CGSize(width: visualBackgroundFrame.height, height: contentHeight), centerAligned: false).0
-            // In the read receipt demo, UIKit's glass growth and the retimed clip
-            // can drift apart. Materialize both at the final bar frame, keeping
-            // the native drops and the icon stagger from the held message.
-            let isReadReceiptDemo = TelegramOfflineDemo.isEnabled && !TelegramOfflineDemo.outboxReadDates.isEmpty
-            let sourceBackgroundFrame = isReadReceiptDemo ? visualBackgroundFrame : sourceCircleFrame
+            let sourceBackgroundFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateInFromAnchorRect, contentSize: CGSize(width: visualBackgroundFrame.height, height: contentHeight), centerAligned: false).0
+            self.animateInInfo = (sourceBackgroundFrame.minX - visualBackgroundFrame.minX, visualBackgroundFrame.width)
+            if self.isReadReceiptDemo {
+                // The glass, round drops and clip are already laid out together.
+                // Keep those frames through the common fade. Starting the drops
+                // from 1 pt exposes square corners while UIKit retimes the glass.
+                return
+            }
             
             // The content opens on its own just after the bar's scheduled start, on the bar's spring, and restarts on the
             // bar's own animation if the bar starts before that. It never waits for the bar longer: a main queue busy past
@@ -1706,7 +1711,6 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
                 self.animateContentClipIn(from: sourceBackgroundFrame, to: visualBackgroundFrame, duration: barGrowth.duration, delay: 0.0, stiffness: barGrowth.stiffness, damping: barGrowth.damping)
             })
             
-            self.animateInInfo = (sourceCircleFrame.minX - visualBackgroundFrame.minX, visualBackgroundFrame.width)
             self.animateContentClipIn(from: sourceBackgroundFrame, to: visualBackgroundFrame, duration: barGrowth.duration, delay: contentClipDelay, stiffness: barGrowth.stiffness, damping: barGrowth.damping)
         } else if let animateOutToAnchorRect = animateOutToAnchorRect {
             let targetBackgroundFrame = self.calculateBackgroundFrame(containerSize: size, insets: backgroundInsets, anchorRect: animateOutToAnchorRect, contentSize: CGSize(width: visibleContentWidth, height: contentHeight), centerAligned: false).0
@@ -2544,7 +2548,8 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
     }
     
     public func animateIn(from sourceAnchorRect: CGRect) {
-        self.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.15)
+        let revealInPlace = self.isReadReceiptDemo
+        self.layer.animateAlpha(from: 0.0, to: 1.0, duration: revealInPlace ? 0.30 : 0.15)
         
         if let (size, insets, anchorRect, isCoveredByInput, centerAligned) = self.validLayout {
             self.updateLayout(size: size, insets: insets, anchorRect: anchorRect, centerAligned: centerAligned, isCoveredByInput: isCoveredByInput, isAnimatingOut: false, transition: .immediate, animateInFromAnchorRect: sourceAnchorRect, animateOutToAnchorRect: nil)
@@ -2552,7 +2557,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
         
         let mainCircleDelay: Double = 0.01
         
-        if !self.presentationData.reduceMotion && !self.reduceMotion {
+        if !revealInPlace && !self.presentationData.reduceMotion && !self.reduceMotion {
             self.backgroundNode.animateIn()
         }
         
@@ -2573,7 +2578,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
                     let distance = abs(itemNode.frame.center.x - animateInInfo.centerX)
                     let distanceNorm = distance / animateInInfo.width
                     let adjustedDistanceNorm = distanceNorm//listViewAnimationCurveSystem(distanceNorm)
-                    itemDelay = mainCircleDelay + adjustedDistanceNorm * 0.3
+                    itemDelay = mainCircleDelay + adjustedDistanceNorm * (revealInPlace ? 0.10 : 0.3)
                 } else {
                     itemDelay = mainCircleDelay + Double(i) * 0.06
                 }
@@ -2593,7 +2598,7 @@ public final class ReactionContextNode: ASDisplayNode, ASScrollViewDelegate {
                     let distance = abs(expandItemView.frame.center.x - animateInInfo.centerX)
                     let distanceNorm = distance / animateInInfo.width
                     let adjustedDistanceNorm = distanceNorm//listViewAnimationCurveSystem(distanceNorm)
-                    itemDelay = mainCircleDelay + adjustedDistanceNorm * 0.3
+                    itemDelay = mainCircleDelay + adjustedDistanceNorm * (revealInPlace ? 0.10 : 0.3)
                 } else {
                     itemDelay = mainCircleDelay + Double(8) * 0.06
                 }

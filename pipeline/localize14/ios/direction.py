@@ -40,6 +40,9 @@ def prepare_story(prepare, lang, name, root):
     left['tail'] = 1.0
     if name == 'last_seen':
         peer = right['start']['peer']
+        # The old crop used a fixed point. Anchor both the press and its
+        # visual feedback to the live glass in the expanded profile.
+        rhs[4]['target'] = 'profile.action:Message'
         left['beats'] = (lhs[:9] + [open_screen('profile', peer)] + rhs[1:7]
                          + [open_screen('settings', scroll=0)] + lhs[9:])
         # Privacy mutations are intentionally skipped by the settings warm-up.

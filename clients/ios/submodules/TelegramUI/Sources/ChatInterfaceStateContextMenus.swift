@@ -3633,47 +3633,48 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
               script.beats.first?.cue != nil, self.item.info == nil,
               let date = TelegramOfflineDemo.outboxReadDates[self.item.message.id],
               self.currentStats?.readTimestamps.first?.value == date,
-              let size = self.validLayout?.size, size.width > 0, size.height > 0 else {
+              self.validLayout != nil, let text = self.textNode.attributedText,
+              text.length > 0, !self.textNode.bounds.isEmpty else {
             return
         }
         self.didEmphasizeDemoReadTime = true
 
-        // Match the reference's single 70-frame diagonal sweep, in row-local coordinates.
-        let start = CACurrentMediaTime() + 0.52
-        let duration = 70.0 / 60.0
-        let band = CAGradientLayer()
-        let tint = UIColor(red: 0.03, green: 0.58, blue: 0.04, alpha: 0.20)
-        let clear = tint.withAlphaComponent(0.0).cgColor
-        band.colors = [clear, tint.cgColor, tint.cgColor, clear]
-        band.locations = [0, 0.19, 0.81, 1]
-        band.startPoint = CGPoint(x: 0.0, y: 0.5)
-        band.endPoint = CGPoint(x: 1.0, y: 0.5)
-        band.bounds = CGRect(x: 0.0, y: 0.0, width: 72.0, height: size.height * 2.0 + 64.0)
-        band.setAffineTransform(CGAffineTransform(rotationAngle: 0.516))
-        let margin = band.frame.width / 2.0
-        band.position = CGPoint(x: size.width + margin, y: size.height / 2.0)
-        self.backgroundNode.clipsToBounds = true
-        self.backgroundNode.layer.addSublayer(band)
+        // Add weight to the same glyph outlines. Keeping their original
+        // advances prevents text and menu layout from shifting mid-wave.
+        let bounds = self.textNode.bounds
+        let heavier = ImmediateTextNode()
+        heavier.isUserInteractionEnabled = false
+        heavier.isAccessibilityElement = false
+        heavier.displaysAsynchronously = false
+        heavier.attributedText = text
+        heavier.textAlignment = self.textNode.textAlignment
+        heavier.textStroke = (self.presentationData.theme.contextMenu.primaryColor, 0.96)
+        _ = heavier.updateLayout(bounds.size)
+        heavier.frame = bounds
+        self.textNode.addSubnode(heavier)
 
+        // The soft mask touches only the additional stroke, never the glass.
+        let wave = CAGradientLayer()
+        wave.startPoint = CGPoint(x: 0.0, y: 0.5)
+        wave.endPoint = CGPoint(x: 1.0, y: 0.5)
+        wave.colors = [0.0, 0.12, 0.85, 1.0, 0.85, 0.12, 0.0].map {
+            UIColor(white: 1.0, alpha: CGFloat($0)).cgColor
+        }
+        let radius = min(54.0, bounds.width * 0.36)
+        wave.bounds = CGRect(x: 0, y: 0, width: radius * 2, height: bounds.height)
+        let rtl = self.view.effectiveUserInterfaceLayoutDirection == .rightToLeft
+        let start = rtl ? bounds.width + radius : -radius
+        let end = rtl ? -radius : bounds.width + radius
+        wave.position = CGPoint(x: end, y: bounds.midY)
+        heavier.layer.mask = wave
         let travel = CABasicAnimation(keyPath: "position.x")
-        travel.fromValue = -margin
-        travel.toValue = band.position.x
-        travel.beginTime = band.convertTime(start, from: nil)
-        travel.duration = duration
-        travel.timingFunction = CAMediaTimingFunction(controlPoints: 0.35, 0.12, 0.58, 0.95)
-        band.add(travel, forKey: "demoReadTimeSweep")
-
-        // A zero-offset shadow follows the actual localized glyphs without reflow.
-        let text = self.textNode.layer
-        text.shadowColor = self.presentationData.theme.contextMenu.primaryColor.cgColor
-        text.shadowOffset = .zero
-        text.shadowRadius = 0.55
-        let weight = CAKeyframeAnimation(keyPath: "shadowOpacity")
-        weight.values = [0.0, 0.88, 0.88, 0.0]
-        weight.keyTimes = [0.0, 0.15, 0.85, 1.0]
-        weight.beginTime = text.convertTime(start, from: nil)
-        weight.duration = duration
-        text.add(weight, forKey: "demoReadTimeWeight")
+        travel.fromValue = start
+        travel.toValue = end
+        travel.beginTime = wave.convertTime(CACurrentMediaTime() + 0.43, from: nil)
+        travel.duration = 1.23
+        travel.fillMode = .backwards
+        travel.timingFunction = CAMediaTimingFunction(controlPoints: 0.23, 0.11, 0.68, 0.92)
+        wave.add(travel, forKey: "demoReadTimeWeight")
     }
 
     private func timestampText(_ timestamp: Int32, today: @escaping (String) -> String, yesterday: @escaping (String) -> String, date: @escaping (String) -> String) -> String {
