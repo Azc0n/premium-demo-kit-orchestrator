@@ -53,6 +53,20 @@ def check_outline(samples, first, last, baseline, header):
             raise ValueError(f'Second or faded badge outline on frame {i} ({ghost.sum()/original.sum():.1%})')
 
 
+def check_flat(samples, first, last, baseline, header):
+    """A glossy replacement can pass the silhouette and duplicate tests."""
+    original = samples[baseline]
+    signal = original[:, :, 0] - original[:, :, 1 if header else 2]
+    # Avoid the changing glass, the tap ring and compression on the contour.
+    core = cv.erode((signal > (98 if header else 162)).astype('u1'), np.ones((3, 3), 'u1')) > 0
+    if core.sum() < 55:
+        raise ValueError(f'Missing badge colour at frame {baseline}')
+    for i in range(first, last + 1):
+        error = np.abs(samples[i][core] - original[core]).mean()
+        if error > 11:
+            raise ValueError(f'Badge colour changed at rest on frame {i} ({error:.1f}/255)')
+
+
 def check(path):
     report = json.loads(path.with_suffix('.json').read_text())
     flights = report['badge_flights']
@@ -62,6 +76,7 @@ def check(path):
     header, row = [np.rint(center(flights[0][key], report['screen_width_pt'])).astype(int)
                    for key in ('source', 'target')]
     outlines = {'header': [], 'row': []}
+    colours = {'header': [], 'row': []}
     masks = []
     with av.open(str(path)) as movie:
         for i, frame in enumerate(movie.decode(video=0)):
@@ -71,6 +86,8 @@ def check(path):
             for name, (x, y), color in [('header', header, g), ('row', row, r)]:
                 roi = np.s_[y-23:y+23, x-27:x+27]
                 outlines[name].append((b[roi] - color[roi]) * (b[roi] > 135))
+                inner = np.s_[y-16:y+16, x-16:x+16]
+                colours[name].append(np.stack([channel[inner] for channel in (b, g, r)], axis=-1))
             masks.append((b > 150) & (b - np.minimum(r, g) > 62) & (b > r-4))
     if len(masks) != report['frames']:
         raise ValueError('Incomplete video')
@@ -87,6 +104,9 @@ def check(path):
         tap = round(60*cues[flight['cue']])
         check_outline(outlines[source], tap, first + 2, tap - 3, source == 'header')
         check_outline(outlines[target], end - 6, end + 2, end + 4, target == 'header')
+        # Leave one tick for sampling the first and last moving poses.
+        check_flat(colours[source], tap, first - 1, tap - 3, source == 'header')
+        check_flat(colours[target], end - 2, end + 2, end + 4, target == 'header')
         if kind == 'push':
             check_departure(masks, first, a)
         if abs(poses[-1]['yaw'] - poses[0]['yaw'] - (1 if way else -1)*2*np.pi) > 1e-5:

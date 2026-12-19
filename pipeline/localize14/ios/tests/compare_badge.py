@@ -41,7 +41,7 @@ def silhouette(frame, n):
     return max(candidates)
 
 
-def track(path):
+def track(path, screen=None):
     video = cv.VideoCapture(str(path))
     samples = {}
     try:
@@ -54,6 +54,12 @@ def track(path):
             if any(start <= n <= end for start, end in FLIGHTS.values()):
                 image = cv.resize(frame, (720, 1080), interpolation=cv.INTER_AREA)
                 samples[n] = silhouette(image, n)
+                if screen is not None:
+                    # Strip through the pink chat background, below the
+                    # touch ring and away from the flying star.
+                    _, green, red = np.median(image[696:704], axis=0).T
+                    edge = np.flatnonzero((red - green > 32) & (green < 213))
+                    screen[n] = int(edge[0]) if len(edge) else 720
     finally:
         video.release()
     return samples
@@ -76,8 +82,27 @@ def nearest(samples, line):
     return distances.min(axis=1)
 
 
+def landmarks(values, start, limits=None):
+    """First 10/50/90% crossings with linear interpolation between frames."""
+    data = np.asarray(values, dtype=float)
+    low, high = limits if limits is not None else (data[0], data[-1])
+    if abs(high - low) < 1:
+        raise ValueError('Expected visible travel between the endpoints')
+    progress = (data - low) / (high - low)
+    times = []
+    for level in (.1, .5, .9):
+        crossings = np.flatnonzero(progress >= level)
+        if not len(crossings) or crossings[0] == 0:
+            raise ValueError(f'The {level:.0%} crossing is outside the measurement window')
+        i = crossings[0]
+        t = (level - progress[i - 1]) / (progress[i] - progress[i - 1])
+        times.append(start + i - 1 + t)
+    return np.array(times)
+
+
 def compare(reference, take):
-    tracks = [track(path) for path in (reference, take)]
+    slides = [{}, {}]
+    tracks = [track(path, screen) for path, screen in zip((reference, take), slides)]
     for kind, (start, end) in FLIGHTS.items():
         ref, new = [np.array([tr[i] for i in range(start, end+1)]) for tr in tracks]
         a, b = ref[:, 1:3], new[:, 1:3]
@@ -86,6 +111,12 @@ def compare(reference, take):
         print(f'{kind}  path mean {gap.mean():.2f} px  max {gap.max():.2f} px  '
               f'same-frame mean {same_frame.mean():.2f} px  '
               f'max height {ref[:, 4].max():.0f} and {new[:, 4].max():.0f} px')
+        limits = (0, 720) if kind == 'pop' else (720, 0)
+        edges = [[s[i] for i in range(start, end+1)] for s in slides]
+        for label, series, bounds in [('star Y', (a[:, 1], b[:, 1]), None), ('chat edge', edges, limits)]:
+            before, after = [landmarks(row, start, bounds) for row in series]
+            print(f'  {label} 10/50/90% frames: {before.round(2)} and {after.round(2)}, '
+                  f'delta {(after - before).round(2)}')
 
 
 if __name__ == '__main__':

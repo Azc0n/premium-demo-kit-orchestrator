@@ -20,12 +20,25 @@ def arm(script):
     if [beats[i].get('target') for i in taps] != ['nav.back', 'chatList.row:' + row]:
         raise ValueError('Expected a return to the list and the same Premium contact')
     for kind, index in zip(('push', 'pop'), reversed(taps)):
+        if kind == 'push':
+            # Release on the next display tick. The row opens a new chat
+            # controller before the navigation curve can begin.
+            beats[index]['hold'] = 1/60
         beats.insert(index, dict(action='command', name='starFlight', hidden=True,
                                  params=dict(kind=kind, row=row, dir='badge-poses', track='badge-track.json')))
 
 
 def arc(t):
     return sin(pi * min(1., max(0., t))) ** 2
+
+
+def appearance(way, n, ease):
+    """The two independent envelopes from review11/badge/render.py Join."""
+    if n < 12:
+        return 1 - ease(n / 5.5), 1 - ease(n / 8)
+    if way:
+        return ease((n - 35) / 13), ease((n - 28) / 16)
+    return ease((n - 34) / 17), ease((n - 30) / 17)
 
 
 def studio_track():
@@ -56,7 +69,8 @@ def studio_track():
             m = cv.moments(alpha)
             dx -= .54 * lift * (m['m10']/m['m00'] - cx + .5) * scale
             dy -= .47 * lift * (m['m01']/m['m00'] - cy + .5) * scale
-            frames.append(dict(n=n, x=q, y=p, dx=dx, dy=dy, h=rise,
+            flat, tone = appearance(way, n, flight['ease'])
+            frames.append(dict(n=n, x=q, y=p, dx=dx, dy=dy, h=rise, flat=flat, tone=tone,
                                yaw=pose['yaw'], file=name))
         track[kind] = dict(start=dict(x=0, y=0, h=1), end=dict(x=1, y=1, h=1), frames=frames)
     return track
@@ -76,6 +90,8 @@ def verify(log, plan):
     cues = plan['checks']['badgeFlights']
     if not plan['warmup'] or [b['cue']['id'] for b in plan['beats'] if b.get('name') == 'starFlight'] != cues:
         raise ValueError('Missing badge rehearsal or flight cues')
+    if 'warmup starFlight: joined native header and row' not in log.splitlines():
+        raise ValueError('Missing native Premium badge artwork during rehearsal')
     expected = [('pop', 59), ('push', 52)]
     counts = [str(n) for _, n in expected]
     for prefix, mode in [('warmup ', 'prepared'), ('', 'cached')]:

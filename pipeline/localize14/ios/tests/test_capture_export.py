@@ -589,6 +589,23 @@ class CaptureExportTests(unittest.TestCase):
         pts = [0, 10, 29, 30, 40]
         self.assertEqual(c.slots(pts, 5, time_base=Fraction(1, 600)).tolist(), [0, 1, 1, 3, 4])
 
+    def test_ring_leaves_native_contact_and_capture_clock_intact(self):
+        track = SimpleNamespace(width=1206, height=2622)
+        geo = c.geometry(track, 'top', 402)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            taps = [dict(kind='tap', t=t, x=201, y=351) for t in (1, 2)]
+            c.write(path/'taps.json', dict(screen_width_pt=402, taps=taps))
+            baseline = dict(frames=180)
+            report = dict(frames=180, ring_delays={'1': 4})
+            c.touches(path, baseline, geo, (1206, 1809), True)
+            c.touches(path, report, geo, (1206, 1809), True)
+            self.assertEqual(report['contacts'][0], baseline['contacts'][0])
+            self.assertEqual(report['contacts'][1]['frame'], 120)
+            self.assertEqual(report['contacts'][1]['ring_frame'], 124)
+            for key in ('first', 'last'):
+                self.assertEqual(report['contacts'][1][key], baseline['contacts'][1][key] + 4)
+
     def test_drag_uses_sampled_client_path(self):
         track = SimpleNamespace(width=1206, height=2622)
         geo = c.geometry(track, 'bottom', 402)

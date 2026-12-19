@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import Display
 
 /// profile_badge (stage 2, DECISIONS 33): the old clip's 3D star flight between the chat list row's Premium badge and the
 /// chat header's, drawn over the app's own push / pop. The frames are the app's Premium star model
@@ -25,6 +26,8 @@ final class OfflineDemoStarFlight {
             // live badges. The bend and extra height use 780 px art units.
             let dx: Double?
             let dy: Double?
+            let flat: Double?
+            let tone: Double?
         }
         struct Flight: Decodable {
             let start: Point
@@ -40,6 +43,12 @@ final class OfflineDemoStarFlight {
 
     private static var running: [OfflineDemoStarFlight] = []
     private static var prepared: [URL: [UIImage]] = [:]
+    private struct Glyph {
+        let icon: UIImage
+        let tint: UIColor
+        let fraction: CGFloat
+    }
+    private static var glyphs: [String: Glyph] = [:]
     private static var restingBadges: [String: CGRect] = [:]
     /// The badges' frames last seen ("header", "row"): a target not laid out yet is flown to where it was.
     private static var knownFrames: [String: CGRect] = [:]
@@ -67,6 +76,47 @@ final class OfflineDemoStarFlight {
     private var lastFrame = -1
     private var loggedMissingTarget = false
     private let kind: String
+
+    // Use the very same template and theme colour that EmojiStatusComponent
+    // put on the layer. The glass behind it never enters the texture.
+    private static func glyph(_ source: UIView, fraction: CGFloat) -> Glyph? {
+        for layer in source.layer.sublayers ?? [] {
+            guard let contents = layer.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID,
+                  let color = layer.layerTintColor else { continue }
+            let tint = UIColor(cgColor: color)
+            let icon = UIImage(cgImage: contents as! CGImage).withTintColor(tint, renderingMode: .alwaysOriginal)
+            return Glyph(icon: icon, tint: tint, fraction: fraction)
+        }
+        return nil
+    }
+
+    // Match the studio Join's separate outline and lighting envelopes.
+    // Mix premultiplied samples once during rehearsal, in one coordinate
+    // system. No independent opacity animations or UI snapshots.
+    private static func join(_ image: UIImage, glyph: Glyph, frame: Track.Frame, track: Track) -> UIImage {
+        let flat = CGFloat(frame.flat ?? 0)
+        let tone = CGFloat(frame.tone ?? 0)
+        if tone == 0 && flat == 0 { return image }
+        let side = CGFloat(max(96, image.cgImage?.width ?? 0))
+        let rect = CGRect(x: 0, y: 0, width: side, height: side)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: rect.size, format: format).image { renderer in
+            image.draw(in: rect, blendMode: .copy, alpha: 1 - flat)
+            if tone > 0 {
+                renderer.cgContext.setBlendMode(.sourceAtop)
+                renderer.cgContext.setFillColor(glyph.tint.withAlphaComponent(tone).cgColor)
+                renderer.cgContext.fill(rect)
+            }
+            if flat > 0 {
+                let width = side * CGFloat(track.starFill) / glyph.fraction
+                let x = side * CGFloat(track.starCenter[0]) - width * 0.5
+                let y = side * CGFloat(track.starCenter[1]) - width * 0.5
+                glyph.icon.draw(in: CGRect(x: x, y: y, width: width, height: width), blendMode: .plusLighter, alpha: flat)
+            }
+        }
+    }
 
     /// The badge drawn by an EmojiStatusComponent inside `root` (the Premium star of a chat list row or of the chat
     /// title): the visible one with a size, nearest the root's top-right as a tie-break.
@@ -189,7 +239,25 @@ final class OfflineDemoStarFlight {
                     images.append(image.preparingForDisplay() ?? image)
                 }
             }
-            if track.artWidth != nil { self.prepared[key] = images }
+            if track.artWidth != nil {
+                self.prepared[key] = images
+                guard let glyph = self.glyph(source, fraction: (kind == "pop" ? 26.0 : 28.0) / 39.0) else {
+                    log("starFlight: missing \(kind) native glyph")
+                    return false
+                }
+                self.glyphs[kind] = glyph
+                if kind == "push", let header = self.glyphs["pop"] {
+                    for (name, route, start, end) in [("pop", track.pop, header, glyph), ("push", track.push, glyph, header)] {
+                        let routeKey = folder.appendingPathComponent(name)
+                        guard let raw = self.prepared[routeKey] else { return false }
+                        self.prepared[routeKey] = zip(raw, route.frames).map { image, frame in
+                            self.join(image, glyph: frame.n < 12 ? start : end, frame: frame, track: track)
+                        }
+                    }
+                    images = self.prepared[key] ?? images
+                    log("starFlight: joined native header and row")
+                }
+            }
         }
         // the source is a badge seen now: remembered for the flight back
         OfflineDemoStarFlight.knownFrames[kind == "pop" ? "header" : "row"] = source.convert(source.bounds, to: window)
@@ -409,7 +477,8 @@ final class OfflineDemoStarFlight {
             let anchorSize = (entry ? self.sourceFrame.height : targetFrame.height) * OfflineDemoStarFlight.badgeStarFraction
             let adjusted = CGPoint(x: anchor.x + (center.x - anchor.x) * mix, y: anchor.y + (center.y - anchor.y) * mix)
             let side = (anchorSize + (height - anchorSize) * mix) / self.starFill
-            positions.append(NSValue(cgPoint: CGPoint(x: adjusted.x + (0.5 - self.starCenter.x) * side, y: adjusted.y + (0.5 - self.starCenter.y) * side)))
+            let position = CGPoint(x: adjusted.x + (0.5 - self.starCenter.x) * side, y: adjusted.y + (0.5 - self.starCenter.y) * side)
+            positions.append(NSValue(cgPoint: position))
             bounds.append(NSValue(cgRect: CGRect(x: 0.0, y: 0.0, width: side, height: side)))
             if self.artScale == nil {
                 let uIn = min(1.0, Double(n + 1) / 4.0)
@@ -464,6 +533,16 @@ final class OfflineDemoStarFlight {
             let animation = CAKeyframeAnimation(keyPath: key)
             animation.values = values
             animation.keyTimes = keyTimes
+            if self.artScale != nil && key == "contents" && count > 1 {
+                // Select the pose nearest the continuously sampled bounds.
+                // A discrete track has one more boundary than values.
+                var boundaries: [NSNumber] = [0]
+                for i in 1 ..< count {
+                    boundaries.append(NSNumber(value: (Double(i) - 0.5) / Double(count - 1)))
+                }
+                boundaries.append(1)
+                animation.keyTimes = boundaries
+            }
             animation.calculationMode = key == "contents" ? .discrete : .linear
             animation.duration = duration
             animation.beginTime = beginTime

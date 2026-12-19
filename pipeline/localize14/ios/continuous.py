@@ -261,6 +261,17 @@ def events(root):
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     if plan.get('directed'):
+        # A controller can need preparation before its first visible update.
+        # Only the ring moves. Keep the actual touch time for the capture clock.
+        for beat in beats:
+            delay = actions[beat['cue']]['cue'].get('ringDelayFrames')
+            if delay is None:
+                continue
+            matches = [i for i, t in enumerate(taps) if t.get('kind') == 'tap'
+                       and (t['t'], t['x'], t['y']) == (beat['actual'], beat.get('x'), beat.get('y'))]
+            if beat['action'] != 'tap' or len(matches) != 1 or type(delay) is not int or delay < 0:
+                raise ValueError(f'Invalid tap ring delay for {beat["cue"]}')
+            report.setdefault('ring_delays', {})[str(matches[0])] = delay
         # A picker press starts a native burst. Its message and particles
         # can reach the recorder in different commits of one display tick.
         started = None
@@ -353,15 +364,19 @@ def touches(root, report, geo, size, enabled):
     taps = clip.load_taps(str(root / 'taps.json'), geo.crop[2] / geo.px_per_pt)
     markers = []
     for tap in taps:
+        contact = tap.frame
+        tap.frame += report.get('ring_delays', {}).get(str(tap.index), 0)
         if not np.isfinite([tap.x_pt, tap.y_pt]).all():
             raise ValueError('Invalid touch coordinates')
         schedule = clip.tap_schedule(tap, clip.RING, scale, geo.window_y0_pt, width, height)
         visible = [n for n in schedule if 0 <= n < report['frames']]
         if not visible:
             raise ValueError(f'Touch #{tap.index} outside exported window or duration')
-        markers.append(dict(frame=tap.frame, kind=tap.kind, first=min(visible), last=max(visible),
+        markers.append(dict(frame=contact, kind=tap.kind, first=min(visible), last=max(visible),
                             x=round(tap.x_pt * scale * 720 / width, 3),
                             y=round((tap.y_pt - geo.window_y0_pt) * scale * 720 / width, 3)))
+        if contact != tap.frame:
+            markers[-1]['ring_frame'] = tap.frame
     report.update(rings_enabled=enabled, contacts=markers)
     if enabled:
         return clip.Overlay(taps, clip.RING, scale, geo.window_y0_pt, width, height)

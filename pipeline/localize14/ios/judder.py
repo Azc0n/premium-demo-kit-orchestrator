@@ -258,7 +258,7 @@ def effect_holds(steps, report):
     if report.get('badge_flights'):
         cues = {b['cue']: b['actual'] for b in report['beats']}
         for flight in report['badge_flights']:
-            starts.append(dict(id=flight['cue'], frames=flight['frames'], fps=FPS,
+            starts.append(dict(id=flight['cue'], frames=flight['frames'], fps=FPS, badge=True,
                                at=cues[flight['cue']] + flight['scheduled_delay_ms']/1000))
     for i, (start, end) in enumerate(report.get('reaction_windows', [])):
         starts.append(dict(id=f'reaction-{i+1}', at=start, frames=round((end-start)*FPS),
@@ -270,6 +270,17 @@ def effect_holds(steps, report):
         end = min(len(steps), begin + round(effect['frames'] * FPS / effect['fps']))
         if i+1 < len(starts):
             end = min(end, round(starts[i+1]['at'] * FPS))
+        # Pose zero of the badge is static. A repeated source slot on
+        # the very next pose loses the start of the curve and has no
+        # preceding motion for the general two-sided test below.
+        if effect.get('badge') and begin + 2 < end:
+            first = begin + 1
+            after = first
+            while after < end and after in report.get('repeated_source_slots', []):
+                after += 1
+            if first < after < end and max(steps[after:min(end, after + 3)]) >= 6:
+                result.append(dict(id=effect['id'], frame=first, time_s=round(first / FPS, 4),
+                                   held_frames=after-first, **evidence(report, first, after-1)))
         for first in range(begin + 2, end - 1):
             if steps[first-1] < 6 or steps[first] > 2:
                 continue

@@ -13,6 +13,14 @@ import judder as j
 
 
 class JudderTests(unittest.TestCase):
+    def test_badge_first_moving_pose_requires_a_new_source_slot(self):
+        steps = [0, 0, 0, 0, 0, 0, 3, 10, 25, 30]
+        report = dict(beats=[dict(cue='toList', actual=1/60)], repeated_source_slots=[3, 4, 5],
+                      badge_flights=[dict(cue='toList', scheduled_delay_ms=50, frames=6)])
+        self.assertEqual([h['frame'] for h in j.effect_holds(steps, report)], [5])
+        self.assertFalse(j.effect_holds(steps, dict(report, repeated_source_slots=[3, 4])))
+        self.assertFalse(j.effect_holds([0]*len(steps), report))
+
     def test_badge_uses_scheduled_liftoff_and_ignores_the_static_list(self):
         steps = [0, 34, 32, 0, 51, 45, 37, 0, 60, 53, 38, 0, 55, 39]
         report = dict(beats=[dict(cue='toHeader', actual=1/60)],

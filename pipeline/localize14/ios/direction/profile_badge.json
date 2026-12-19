@@ -11,9 +11,9 @@
     {"id":"toList", "match":"starFlight", "after":"start", "settled":"backToChats", "earliest":0.383333, "params":{"delay":0.066667}},
     {"id":"backToChats", "match":"tap", "overlap":"toList", "role":"large"},
     {"id":"list", "match":"wait", "after":"backToChats", "delay":0.783333},
-    {"id":"toHeader", "match":"starFlight", "after":"list", "settled":"premiumChat", "earliest":2.283333, "params":{"delay":0.2}},
-    {"id":"premiumChat", "match":"tap", "overlap":"toHeader", "role":"large"},
-    {"id":"duckReturn", "match":"playSticker", "overlap":"premiumChat", "delay":0.016667, "params":{"frame":108}},
+    {"id":"toHeader", "match":"starFlight", "after":"list", "settled":"premiumChat", "earliest":2.316667, "params":{"delay":0.166667}},
+    {"id":"premiumChat", "match":"tap", "overlap":"toHeader", "role":"large", "ringDelayFrames":4},
+    {"id":"duckReturn", "match":"playSticker", "overlap":"premiumChat", "delay":0.016667, "params":{"frame":110}},
     {"id":"chat", "match":"wait", "after":"duckReturn", "delay":0.6},
     {"id":"finish", "match":"logGeometry", "at":4.95},
     {"id":"end", "match":"end", "at":5.0}
