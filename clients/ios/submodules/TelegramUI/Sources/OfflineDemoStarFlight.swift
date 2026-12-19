@@ -62,6 +62,7 @@ final class OfflineDemoStarFlight {
     private var displayLink: CADisplayLink?
     private var startTime: Double?
     private var armTime = CACurrentMediaTime()
+    private var hiddenSources: [UIView] = []
     private var hiddenTargets: [UIView] = []
     private var lastFrame = -1
     private var loggedMissingTarget = false
@@ -263,7 +264,20 @@ final class OfflineDemoStarFlight {
             }
             self.begin(at: now, target: targetFrame, scheduled: false)
         }
-        guard let startTime = self.startTime, now >= startTime else {
+        guard let startTime = self.startTime else {
+            return
+        }
+        if self.artScale != nil {
+            // The navigation wrapper can already be visible during the lead.
+            // Keep the destination hidden until the sprite is removed.
+            if now - startTime >= Double(self.flight.frames.count) / 60.0 {
+                self.finish()
+                return
+            }
+            _ = self.targetFrame(frame: 0)
+            for view in self.hiddenTargets where view.alpha != 0 {
+                view.alpha = 0
+            }
             return
         }
         let n = Int(((now - startTime) * 60.0).rounded())
@@ -397,13 +411,14 @@ final class OfflineDemoStarFlight {
             let side = (anchorSize + (height - anchorSize) * mix) / self.starFill
             positions.append(NSValue(cgPoint: CGPoint(x: adjusted.x + (0.5 - self.starCenter.x) * side, y: adjusted.y + (0.5 - self.starCenter.y) * side)))
             bounds.append(NSValue(cgRect: CGRect(x: 0.0, y: 0.0, width: side, height: side)))
-            // Before the scheduled start only the original icon is visible.
-            let uIn = min(1.0, self.artScale == nil ? Double(n + 1) / 4.0 : Double(n) / 2.0)
-            let uOut = min(1.0, Double(count - n) / 6.0)
-            let fadeIn = uIn * uIn * (3.0 - 2.0 * uIn)
-            let fadeOut = uOut * uOut * (3.0 - 2.0 * uOut)
-            opacities.append(NSNumber(value: min(fadeIn, fadeOut)))
-            sourceOpacity.append(NSNumber(value: 1.0 - fadeIn))
+            if self.artScale == nil {
+                let uIn = min(1.0, Double(n + 1) / 4.0)
+                let uOut = min(1.0, Double(count - n) / 6.0)
+                let fadeIn = uIn * uIn * (3.0 - 2.0 * uIn)
+                let fadeOut = uOut * uOut * (3.0 - 2.0 * uOut)
+                opacities.append(NSNumber(value: min(fadeIn, fadeOut)))
+                sourceOpacity.append(NSNumber(value: 1.0 - fadeIn))
+            }
             contents.append(self.images[n].cgImage as Any)
             keyTimes.append(NSNumber(value: Double(n) / Double(max(1, count - 1))))
         }
@@ -412,16 +427,28 @@ final class OfflineDemoStarFlight {
         layer.contentsScale = UIScreen.main.scale
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        layer.opacity = 0.0
+        layer.opacity = self.artScale == nil ? 0.0 : 1.0
         layer.position = positions.last?.cgPointValue ?? dst
         layer.bounds = bounds.last?.cgRectValue ?? .zero
         layer.contents = contents.last
         self.window.layer.addSublayer(layer)
         let duration = Double(self.artScale == nil ? count : count - 1) / 60.0
         let beginTime = layer.convertTime(now, from: nil)
-        // Push navigation can hold the main thread just as the star leaves its
-        // row. Run both halves of this handoff on the same render-server clock.
-        if let source = self.source {
+        if self.artScale != nil {
+            // One transaction replaces the resting icon with pose zero before
+            // UIKit moves the glass title or the list. Backwards fill keeps it
+            // at the measured anchor until the scheduled start.
+            if self.kind == "pop" {
+                self.hiddenSources = Self.allChatTitleBadgesInWindows()
+            }
+            if let source = self.source, !self.hiddenSources.contains(where: { $0 === source }) {
+                self.hiddenSources.append(source)
+            }
+            for view in self.hiddenSources {
+                view.isHidden = true
+            }
+            _ = self.targetFrame(frame: 0)
+        } else if let source = self.source {
             source.alpha = 0.0
             let dissolve = CAKeyframeAnimation(keyPath: "opacity")
             dissolve.values = sourceOpacity
@@ -433,6 +460,7 @@ final class OfflineDemoStarFlight {
             source.layer.add(dissolve, forKey: "starFlight.outgoing")
         }
         for (key, values) in [("position", positions as [Any]), ("bounds", bounds as [Any]), ("opacity", opacities as [Any]), ("contents", contents)] {
+            if values.isEmpty { continue }
             let animation = CAKeyframeAnimation(keyPath: key)
             animation.values = values
             animation.keyTimes = keyTimes
@@ -449,10 +477,19 @@ final class OfflineDemoStarFlight {
     private func finish() {
         self.displayLink?.invalidate()
         self.displayLink = nil
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
         self.spriteLayer.removeAllAnimations()
         self.spriteLayer.removeFromSuperlayer()
-        self.source?.layer.removeAnimation(forKey: "starFlight.outgoing")
-        self.source?.alpha = 1.0
+        if self.artScale != nil {
+            for view in self.hiddenSources {
+                view.isHidden = false
+            }
+            self.hiddenSources.removeAll()
+        } else {
+            self.source?.layer.removeAnimation(forKey: "starFlight.outgoing")
+            self.source?.alpha = 1.0
+        }
         for target in self.hiddenTargets {
             target.alpha = 1.0
             if self.artScale != nil { continue }
@@ -464,6 +501,7 @@ final class OfflineDemoStarFlight {
             target.layer.add(settle, forKey: "starFlight.settle")
         }
         self.hiddenTargets.removeAll()
+        CATransaction.commit()
         self.log("starFlight: done (\(self.flight.frames.count) frames)")
         OfflineDemoStarFlight.running.removeAll(where: { $0 === self })
     }

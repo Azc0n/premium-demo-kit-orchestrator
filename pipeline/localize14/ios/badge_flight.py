@@ -10,7 +10,6 @@ import cv2 as cv
 ROOT = Path(__file__).resolve().parents[3]
 STUDIO = ROOT/'pipeline/review9/studio'
 POSES = ROOT/'.local/review9/studio/star'
-HANDOFF = {'pop': 0, 'push': 2}
 
 
 def arm(script):
@@ -59,10 +58,7 @@ def studio_track():
             dy -= .47 * lift * (m['m01']/m['m00'] - cy + .5) * scale
             frames.append(dict(n=n, x=q, y=p, dx=dx, dy=dy, h=rise,
                                yaw=pose['yaw'], file=name))
-        # Give Core Animation time to replace the row badge at rest before
-        # UIKit starts translating the row. Keep every moving pose intact.
-        lead = [dict(frames[0], n=i) for i in range(-HANDOFF[kind], 0)]
-        track[kind] = dict(start=dict(x=0, y=0, h=1), end=dict(x=1, y=1, h=1), frames=lead + frames)
+        track[kind] = dict(start=dict(x=0, y=0, h=1), end=dict(x=1, y=1, h=1), frames=frames)
     return track
 
 
@@ -80,7 +76,7 @@ def verify(log, plan):
     cues = plan['checks']['badgeFlights']
     if not plan['warmup'] or [b['cue']['id'] for b in plan['beats'] if b.get('name') == 'starFlight'] != cues:
         raise ValueError('Missing badge rehearsal or flight cues')
-    expected = [('pop', 59 + HANDOFF['pop']), ('push', 52 + HANDOFF['push'])]
+    expected = [('pop', 59), ('push', 52)]
     counts = [str(n) for _, n in expected]
     for prefix, mode in [('warmup ', 'prepared'), ('', 'cached')]:
         lines = [line[len(prefix):] for line in log.splitlines() if line.startswith(prefix + 'starFlight: ')]
@@ -95,6 +91,5 @@ def verify(log, plan):
             raise ValueError(f'Incomplete {mode} badge flights')
     if len(cues) != 2 or starts[0][2] != starts[1][3] or starts[1][2] != starts[0][3]:
         raise ValueError('Badge flights did not return to the same header and list row')
-    return [dict(cue=cue, frames=int(n), lead_frames=HANDOFF[kind], scheduled_delay_ms=int(delay),
-                 source=source, target=target)
-            for cue, (kind, _), (delay, n, source, target) in zip(cues, expected, starts)]
+    return [dict(cue=cue, frames=int(n), scheduled_delay_ms=int(delay), source=source, target=target)
+            for cue, (delay, n, source, target) in zip(cues, starts)]

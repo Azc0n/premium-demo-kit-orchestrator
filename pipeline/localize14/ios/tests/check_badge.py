@@ -39,29 +39,54 @@ def check_departure(masks, first, anchor):
             raise ValueError(f'Check for a second star leaving the list on frame {i}')
 
 
+def check_outline(samples, first, last, baseline, header):
+    """Find a translucent copy even if it touches the departing star."""
+    weak, strong = (45, 100) if header else (65, 135)
+    original = samples[baseline] > (85 if header else 115)
+    if original.sum() < 100:
+        raise ValueError(f'Missing resting badge at frame {baseline}')
+    for i in range(first, last + 1):
+        # Allow two pixels of antialiasing and codec noise around solid edges.
+        solid = cv.dilate((samples[i] > strong).astype('u1'), np.ones((5, 5), 'u1'))
+        ghost = (samples[i] > weak) & (solid == 0) & original
+        if ghost.sum() > .06 * original.sum():
+            raise ValueError(f'Second or faded badge outline on frame {i} ({ghost.sum()/original.sum():.1%})')
+
+
 def check(path):
     report = json.loads(path.with_suffix('.json').read_text())
     flights = report['badge_flights']
     if not report['direction']['continuous'] or len(flights) != 2:
         raise ValueError('Expected a single recording with two flights')
     cues = {b['cue']: b['actual'] for b in report['beats']}
+    header, row = [np.rint(center(flights[0][key], report['screen_width_pt'])).astype(int)
+                   for key in ('source', 'target')]
+    outlines = {'header': [], 'row': []}
     masks = []
     with av.open(str(path)) as movie:
         for i, frame in enumerate(movie.decode(video=0)):
             if (frame.width, frame.height) != (720, 1080) or frame.pts*frame.time_base != Fraction(i, 60):
                 raise ValueError(f'Unexpected dimensions or timestamp at frame {i}')
             b, g, r = cv.split(frame.to_ndarray(format='bgr24').astype('i2'))
+            for name, (x, y), color in [('header', header, g), ('row', row, r)]:
+                roi = np.s_[y-23:y+23, x-27:x+27]
+                outlines[name].append((b[roi] - color[roi]) * (b[roi] > 135))
             masks.append((b > 150) & (b - np.minimum(r, g) > 62) & (b > r-4))
     if len(masks) != report['frames']:
         raise ValueError('Incomplete video')
     track = studio_track()
     for way, (flight, kind) in enumerate(zip(flights, ('pop', 'push'))):
-        lead = flight['lead_frames']
+        lead = flight.get('lead_frames', 0)
         first = round(60*(cues[flight['cue']] + flight['scheduled_delay_ms']/1000)) + lead
         a, b = [center(flight[key], report['screen_width_pt']) for key in ('source', 'target')]
-        poses = track[kind]['frames'][lead:]
+        poses = track[kind]['frames']
         check_icon(masks, first - 8, a)
         check_icon(masks, first + len(poses) + 3, b)
+        end = first + len(poses) - 1
+        source, target = ('header', 'row') if kind == 'pop' else ('row', 'header')
+        tap = round(60*cues[flight['cue']])
+        check_outline(outlines[source], tap, first + 2, tap - 3, source == 'header')
+        check_outline(outlines[target], end - 6, end + 2, end + 4, target == 'header')
         if kind == 'push':
             check_departure(masks, first, a)
         if abs(poses[-1]['yaw'] - poses[0]['yaw'] - (1 if way else -1)*2*np.pi) > 1e-5:
