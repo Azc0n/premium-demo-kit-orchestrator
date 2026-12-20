@@ -14,10 +14,11 @@ class DirectedTests(unittest.TestCase):
     def test_todo_keeps_the_catalog_story_and_waits_for_each_mark(self):
         take = read(P/'catalog.json')['todo']
         script = take['script']
+        catalog_speed = script['dustSpeed']
         original = [(b.get('target'), b.get('text')) for b in script['beats'] if b.get('target')]
         plan = apply_timeline(script, take['profile'], directed=True)
         self.assertEqual(original, [(b.get('target'), b.get('text')) for b in script['beats'] if b.get('target')])
-        self.assertEqual(plan['frames'], 600)
+        self.assertEqual(plan['frames'], 696)
         self.assertTrue(plan['warmup'])
         self.assertTrue(script['dustServiceMessages'])
         steps = {b['cue']['id']: b for b in script['beats']}
@@ -33,7 +34,18 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual([b['cue']['when'] for b in tasks], ['confirm', 'done1', 'done2', 'done3', 'done4'])
         self.assertTrue(all(b['cue']['messageCount'] == 1 for b in tasks))
         self.assertFalse(any(b.get('name') in ('clearChat', 'freezeHistory') for b in script['beats']))
-        self.assertEqual(sum(b.get('name') == 'playSticker' for b in script['beats']), 1)
+        # Match the catalog sweep itself. Moving the removal later with the
+        # old speed would leave the card disappearing in only eight frames.
+        self.assertAlmostEqual(script['dustSpeed'], catalog_speed)
+        self.assertEqual(round(steps['cleanup']['cue']['earliest'] * 60), 517)
+        self.assertGreater(script['duration'] - steps['cleanup']['cue']['earliest'], 4 / catalog_speed + .1)
+        # Rephase the 150-frame sticker while it is completely out of view.
+        first, back = steps['party'], steps['returnParty']
+        self.assertLess(steps['done5']['cue']['earliest'], back['cue']['at'])
+        self.assertLess(back['cue']['at'], steps['cleanup']['cue']['earliest'])
+        start_phase = first['params']['frame'] - round(60 * first['cue']['at'])
+        end_phase = back['params']['frame'] + plan['frames'] - round(60 * back['cue']['at'])
+        self.assertEqual(start_phase % 150, end_phase % 150)
         self.assertEqual(steps['cleanup']['cue']['when'], 'done5')
         self.assertEqual(steps['cleanup']['name'], 'deleteSent')
         self.assertEqual(steps['cleanup']['params'], dict(dust=True, loadedBatch=True, includeIncoming=True))

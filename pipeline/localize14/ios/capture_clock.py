@@ -244,7 +244,7 @@ def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, sc
     return chosen
 
 
-def recover_bursts(ticks, mapping, contacts=()):
+def recover_bursts(ticks, mapping, contacts=(), *, dust_starts=()):
     """Keep rapid real updates following a short capture stall.
 
     Example: the picker opens, then the simulator delivers three distinct
@@ -289,7 +289,12 @@ def recover_bursts(ticks, mapping, contacts=()):
         leads = gap < 1.5 and np.any((following >= 2.5) & (following <= 5.5))
         if not (leads or (2.5 <= gap <= 5.5 and mapping[i+2] == source) or (1.5 <= gap < 2.5 and dense)):
             continue
-        limit = i + (FPS//2 if after_tap and (gap >= 2.5 or leads) else 12)
+        # Registering all the particle snapshots can delay the first group
+        # of updates. Only use the longer search at the native start event.
+        # Keep the trigger fixed and rejoin before the next tap.
+        dust = i in dust_starts and gap >= 2.5
+        limit = i + (FPS//2 if dust or (after_tap and (gap >= 2.5 or leads)) else 12)
+        max_offset = 5.0 if dust else 4.5
         limit = min(limit, len(mapping)-1, next((frame-1 for frame in taps if frame > i), limit))
         for end in range(i+2, limit+1):
             if mapping[end] < source + end-i:
@@ -297,7 +302,7 @@ def recover_bursts(ticks, mapping, contacts=()):
             indices = np.arange(source+1, source+end-i)
             samples = ticks[indices]
             if (np.all(np.diff(samples) > 0) and samples[-1] < ticks[mapping[end]]
-                    and np.max(np.abs(samples - np.arange(i+1, end))) <= 4.5):
+                    and np.max(np.abs(samples - np.arange(i+1, end))) <= max_offset):
                 mapping[i+1:end] = indices
                 recovered.append(dict(first=i+1, until=end))
             break
@@ -340,12 +345,12 @@ def recover_phase_runs(ticks, mapping):
 
 
 def motion_frames(stream, ticks, mapping, region, clock, transitions=(), contacts=(), *,
-                  scroll_only=False, effects=(), extended_scrolls=(), tight_scroll_search=False):
+                  scroll_only=False, effects=(), extended_scrolls=(), tight_scroll_search=False, dust_starts=()):
     """Look ahead a few ticks without retaining a full-resolution movie."""
     import cv2 as cv
     clock['original_repeats'] = int(np.sum(np.diff(mapping) == 0))
     clock['recovered_phase_runs'] = recover_phase_runs(ticks, mapping)
-    clock['recovered_bursts'] = recover_bursts(ticks, mapping, contacts)
+    clock['recovered_bursts'] = recover_bursts(ticks, mapping, contacts, dust_starts=dust_starts)
     original = mapping.copy()
     text_motion = any(e.get('part') == 'reflow' for e in transitions)
     intervals = [(e['at'] * FPS, (e['at'] + e['duration']) * FPS)
@@ -452,6 +457,8 @@ def select_frames(decoded, pts, time_base, width, report):
         yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,
                                  report.get('transitions', ()), report.get('contacts', ()),
                                  scroll_only=not report.get('playback'), effects=effects,
+                                 dust_starts={round(d['at'] * FPS) for d in report.get('dust', ())
+                                              if d['event'] == 'started'},
                                  extended_scrolls=report.get('extended_scrolls', ()),
                                  tight_scroll_search=report.get('tight_scroll_search', False))
     chosen = np.asarray(pts)[mapping]

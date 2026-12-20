@@ -1,6 +1,6 @@
 {
-  "frames": 600,
-  "dustSpeed": 4.5,
+  "frames": 696,
+  "dustSpeed": 1.825,
   "motion": {
     "attach": {"hold": 0.05},
     "checklist": {"hold": 0.05, "bounce": {
@@ -31,10 +31,10 @@
     {"id":"done3", "match":"remoteTodoCompletion", "when":"done2", "earliest":6.5, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
     {"id":"done4", "match":"remoteTodoCompletion", "when":"done3", "earliest":7.0, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
     {"id":"done5", "match":"remoteTodoCompletion", "when":"done4", "earliest":7.5, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
-    {"match":"playSticker", "omit":true},
+    {"id":"returnParty", "match":"playSticker", "at":8.2, "params":{"frame":126}},
     {"match":"freezeHistory", "omit":true},
     {"id":"cleanup", "match":"clearChat", "deleteBatch":true, "when":"done5", "earliest":8.616667, "delay":0.9, "checkBottom":true, "params":{"loadedBatch":true}},
-    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":9.966667, "latest":10.15, "checkBottom":true},
-    {"id":"end", "match":"end", "after":"finish", "earliest":10.18, "delay":0.05}
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":11.566667, "latest":11.75, "checkBottom":true},
+    {"id":"end", "match":"end", "after":"finish", "earliest":11.78, "delay":0.05}
   ]
 }

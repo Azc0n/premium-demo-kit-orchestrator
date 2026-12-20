@@ -19,6 +19,22 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_checklist_dissolve_is_independent_of_the_hold_before_it(self):
+        from check_todo import dissolve
+
+        def sweep(hold, frames):
+            return dissolve([1.] * hold + np.linspace(1., 0., frames + 1).tolist() + [0.] * 12, 490)
+
+        short = sweep(20, 10)
+        delayed = sweep(35, 10)
+        slow = sweep(20, 25)
+        self.assertEqual(delayed['start'] - short['start'], 15)
+        self.assertEqual(short['frames'], delayed['frames'])
+        self.assertEqual(short['frames'], 8)
+        self.assertEqual(slow['frames'], 20)
+        with self.assertRaisesRegex(ValueError, 'cut'):
+            sweep(20, 1)
+
     def test_blocked_screenshot_covers_reset_in_both_passes(self):
         lines = [
             'beat {"cue":"confirm","actual":4.983}',
@@ -343,6 +359,20 @@ class CaptureExportTests(unittest.TestCase):
             self.assertEqual(unchanged.tolist(), selected.tolist())
         self.assertEqual(recover_bursts(ticks, selected, taps), [dict(first=3, until=4)])
         self.assertEqual(selected.tolist(), [0, 1, 2, 3, 5, 6, 7])
+
+    def test_native_deletion_can_rejoin_the_clock_after_snapshot_capture(self):
+        ticks = np.array([0., 1., 2.2, 7.6, 8.1, 9., 10., 10.3, 11.1, 12.1, 13., 13.3,
+                          14., 14.4, 15., 15.4, 16., 17., 18.])
+        initial = c.slots(ticks / 60, 19)
+        self.assertEqual(recover_bursts(ticks, initial.copy()), [])
+        self.assertEqual(recover_bursts(ticks, initial.copy(), dust_starts={1}), [])
+        self.assertEqual(recover_bursts(ticks, initial.copy(), [dict(frame=11)], dust_starts={2}), [])
+        restored = initial.copy()
+        self.assertEqual(recover_bursts(ticks, restored, dust_starts={2}), [dict(first=3, until=15)])
+        self.assertEqual(restored.tolist(), list(range(19)))
+        # Without a real catch-up the gap must remain visible.
+        missing = np.delete(ticks, 10)
+        self.assertEqual(recover_bursts(missing, c.slots(missing/60, 19), dust_starts={2}), [])
 
     def test_native_scroll_preserves_distance_between_real_updates(self):
         rng = np.random.default_rng(42)
