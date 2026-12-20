@@ -199,6 +199,31 @@ class RetakeTests(unittest.TestCase):
             return c.record_best(self.base, self.dest, 'ar', scene, 1, loop_preview=True,
                                  motion_profile='expressive', capture_codec='hevc', **options)['selection']
 
+    def test_english_checklist_retries_a_missed_landing_even_when_flow_is_clear(self):
+        def capture(lang, scene, device, *, timeline, **settings):
+            self.assertEqual((lang, scene, device), ('en', 'todo', 2))
+            return timeline
+
+        def export(root, path, **settings):
+            path.write_text(root.name)
+            return dict(judder=dict(flagged=0, events=[], excess_px=0, retry=False, status='clear'),
+                        stalls=[], clock=dict(capture_gaps=[]), repeated_source_slots=[], checklist={})
+
+        def arrival(clip, card):
+            return dict(comparison=dict(paperclip_minus_card_frames=clip-card,
+                                        delta_frames=dict(paperclip=clip-252, settled=card-252)))
+
+        landed = arrival(252, 252)
+        checks = [ValueError('abrupt final card step'), arrival(251, 252), arrival(251, 251), landed]
+        with patch.object(c, 'record', side_effect=capture), patch.object(c, 'render', side_effect=export), \
+                patch('checklist_arrival.inspect_export', side_effect=checks):
+            report = c.record_best(self.base, self.dest, 'en', 'todo', 2, directed=True, retakes=3)
+        self.assertIn('abrupt final card step', report['selection']['attempts'][0]['error'])
+        self.assertEqual(report['selection']['winner'], 4)
+        self.assertFalse(report['selection']['needs_review'])
+        self.assertEqual(self.dest.read_text(), '04')
+        self.assertEqual(c.read(self.dest.with_suffix('.json'))['checklist']['arrival'], landed)
+
     def test_select_whole_pass_and_stop_at_first_clear_result(self):
         selection = self.run_passes([(1, 16), (0, 0)])
         self.assertEqual(selection['winner'], 2)

@@ -929,8 +929,14 @@ def take_rank(report):
                if not any(e['retry'] and e['first'] <= h['frame'] + h['held_frames']
                           and e['last'] >= h['frame'] for e in motion['events']))
     held += sum(h['held_frames'] for h in motion.get('capture_holds', []))
+    # Among otherwise equal complete takes prefer a simultaneous finish
+    # at the recorded reference tick. A one-tick miss remains a fallback.
+    arrival = report.get('checklist', {}).get('arrival', {}).get('comparison', {})
+    ticks = arrival.get('delta_frames', {})
+    drift = (abs(arrival.get('paperclip_minus_card_frames', 0))
+             + abs(ticks.get('paperclip', 0)) + abs(ticks.get('settled', 0)))
     return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),
-            len(report.get('loop_visual', {}).get('inspect', [])))
+            len(report.get('loop_visual', {}).get('inspect', [])), drift)
 
 
 def publish_take(take, base, dest, report, loop_preview):
@@ -982,6 +988,15 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
                 write(manifest, selection)
                 continue
             report = render(root, take / 'take.mp4', rings=rings, loop_preview=loop_preview)
+            if lang == 'en' and scene == 'todo' and options.get('directed'):
+                # Smooth flow alone cannot detect two animations ending
+                # on different ticks. Use the same whole-take retry budget.
+                from checklist_arrival import inspect_export
+                try:
+                    report['checklist']['arrival'] = inspect_export(take / 'take.mp4')
+                except ValueError as exc:
+                    raise CaptureMiss(f'Checklist arrival: {exc}') from exc
+                write(take / 'take.json', report)
         except (ValueError, subprocess.SubprocessError, OSError) as exc:
             entry.update(status='failed', error=str(exc))
             write(manifest, selection)
@@ -1005,11 +1020,13 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
                      review=len(motion['events'])-motion['flagged'], loop_regions=rank[3],
                      stalls=len(report['stalls']), gaps=len(report['clock']['capture_gaps']),
                      repeats=len(report['repeated_source_slots']))
+        if 'arrival' in report.get('checklist', {}):
+            entry['arrival'] = report['checklist']['arrival']['comparison']
         if best is None or rank < take_rank(best):
             best, winner = report, take
-            selection.update(winner=number, needs_review=motion['status'] != 'clear' or bool(rank[3]))
+            selection.update(winner=number, needs_review=motion['status'] != 'clear' or bool(rank[3] or rank[4]))
         write(manifest, selection)
-        if not motion['retry']:
+        if not motion['retry'] and not rank[4]:
             break
     if best is None:
         raise ValueError(f'No calibrated recording in {run}')

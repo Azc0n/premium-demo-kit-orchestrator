@@ -319,6 +319,8 @@ struct OfflineDemoScript: Decodable {
     let nativeDurationScale: Double
     // One timing function for the native bubble and its history displacement.
     let textSend: OfflineDemoMotion.Track?
+    // Native list insertion when there is no separate bubble morph.
+    let historySend: OfflineDemoMotion.Track?
     /// todo: the attachment card's resting top inset, pt (`TelegramOfflineDemo.attachmentSheetTopInset`).
     var sheetTopInset: Double?
     /// saved_tags: a message's context menu ends above this line (pt from the top).
@@ -365,7 +367,7 @@ struct OfflineDemoScript: Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, textSend, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
+        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, textSend, historySend, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
     }
 
     init(from decoder: Decoder) throws {
@@ -391,6 +393,10 @@ struct OfflineDemoScript: Decodable {
         self.textSend = try container.decodeIfPresent(OfflineDemoMotion.Track.self, forKey: .textSend)
         if let textSend = self.textSend, textSend.bezier == nil {
             throw DecodingError.dataCorruptedError(forKey: .textSend, in: container, debugDescription: "Native text send requires a cubic Bezier")
+        }
+        self.historySend = try container.decodeIfPresent(OfflineDemoMotion.Track.self, forKey: .historySend)
+        if let historySend = self.historySend, historySend.bezier == nil {
+            throw DecodingError.dataCorruptedError(forKey: .historySend, in: container, debugDescription: "Native history insertion requires a cubic Bezier")
         }
         guard (0.25 ... 4.0).contains(self.nativeDurationScale) else {
             throw DecodingError.dataCorruptedError(forKey: .nativeDurationScale, in: container, debugDescription: "Invalid native duration scale")

@@ -321,15 +321,17 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     apply_motion(by_id, motion if motion is not None else {}, style)
     if style:
         scale = script['nativeDurationScale'] = style['durationScale']
-        if 'textSend' in data:
-            send = data['textSend']
-            track(send, 'textSend')
+        for key_name in ('textSend', 'historySend'):
+            if key_name not in data:
+                continue
+            send = data[key_name]
+            track(send, key_name)
             if 'bezier' not in send or not any(b['cue'].get('sends') for b in beats):
-                raise ValueError('textSend requires a cubic Bezier and a send gesture')
+                raise ValueError(f'{key_name} requires a cubic Bezier and a send gesture')
             if any('stage' in b['cue'] for b in beats if b['cue'].get('sends')):
-                raise ValueError('Native textSend and layer retiming conflict')
-            script['textSend'] = dict(send, duration=send['duration'] * scale)
-            track(script['textSend'], 'textSend')
+                raise ValueError(f'Native {key_name} and layer retiming conflict')
+            script[key_name] = dict(send, duration=send['duration'] * scale)
+            track(script[key_name], key_name)
         if 'dustSpeed' in script:
             script['dustSpeed'] /= scale
         # Hand-authored graphs use after/when and have an explicit loop boundary.

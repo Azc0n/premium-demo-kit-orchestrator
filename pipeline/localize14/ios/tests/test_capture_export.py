@@ -20,7 +20,7 @@ from loop_check import measure
 
 class CaptureExportTests(unittest.TestCase):
     def test_sheet_check_requires_travel_and_a_settled_paperclip(self):
-        from check_todo import sheet_close
+        from checklist_arrival import sheet_close
 
         blank = np.zeros((1080, 189, 3), np.uint8)
         opened = blank.copy()
@@ -38,19 +38,50 @@ class CaptureExportTests(unittest.TestCase):
         frames.update({242: early, 243: midway, 244: blank})
         result = sheet_close(frames)
         self.assertEqual([result[k] for k in ('start', 'midpoint', 'end', 'paperclip')], [242, 243, 244, 245])
+        # A light patch of the chat avatar cannot count as a second sheet.
+        frames[269] = closed.copy()
+        frames[269][255:290, 15:30] = 250
+        self.assertEqual(sheet_close(frames)['paperclip'], 245)
         frames[269] = blank
         with self.assertRaisesRegex(ValueError, 'final paperclip'):
             sheet_close(frames)
 
-    def test_sheet_slowdown_needs_longer_travel_and_a_lower_peak(self):
-        from check_todo import check_slower
+    def test_dense_sheet_updates_share_the_boundary_picture_without_a_skip(self):
+        # One native update followed by three during the glass return.
+        stamps = [0, 10, 18, 25, 29, 33, 40]
+        clock = {}
+        def selected(pts, interval):
+            return c.slots(pts, 5, time_base=Fraction(1, 600), clock=clock, dismissals=interval).tolist()
 
-        fast = dict(travel_frames=6, to_clip_frames=10, peak_step_px=228, peak_step_change_px=148)
-        middle = dict(travel_frames=8, to_clip_frames=13, peak_step_px=165, peak_step_change_px=68)
-        self.assertEqual(check_slower(middle, fast)['added_travel_frames'], 2)
-        for invalid in [fast, dict(middle, travel_frames=10), dict(middle, peak_step_px=228)]:
-            with self.assertRaises(ValueError):
-                check_slower(invalid, fast)
+        self.assertEqual(selected(stamps, []), [0, 1, 2, 5, 6])
+        self.assertEqual(selected(stamps, [(1, 4)]), [0, 1, 3, 5, 6])
+        self.assertEqual(clock['balanced_midpoints'], [2])
+        self.assertEqual(selected([0, 10, 18, 26, 29, 33, 40], [(1, 4)]), [0, 1, 2, 5, 6])
+        self.assertEqual(selected([0, 10, 18, 25, 25, 33, 40], [(1, 4)]), [0, 1, 2, 5, 6])
+        self.assertEqual(selected([0, 10, 18, 25, 33, 40], [(1, 4)]), [0, 1, 2, 4, 5])
+
+    def test_checklist_and_paperclip_must_land_together_with_easing(self):
+        from checklist_arrival import check_arrival
+
+        sheet = dict(start=242, midpoint=244, end=248, paperclip=252)
+        card = dict(first=241, title=245, footer=250, settled=252,
+                    previous_step_px=40, last_step_px=4,
+                    top_offsets_px=[600, 544, 515, 438, 357, 282, 226, 157, 98, 43, 4, 0])
+        original = dict(sheet=sheet, card=card)
+        actual = dict(sheet=dict(sheet, paperclip=253), card=dict(card, title=246))
+        self.assertEqual(check_arrival(actual, original)['paperclip_minus_card_frames'], 1)
+        stalled = card['top_offsets_px'].copy()
+        stalled[5] = stalled[3]
+        jump = [572, 540, 500, 421, 384, 337, 217, 142, 102, 46, 8, 0]
+        for invalid, reason in [
+                (dict(original, card=dict(card, top_offsets_px=jump)), 'jumped'),
+                (dict(original, card=dict(card, title=247)), 'timing'),
+                (dict(original, card=dict(card, top_offsets_px=stalled)), 'card outside'),
+                (dict(actual, card=dict(card, settled=251)), 'frames apart'),
+                (dict(original, card=dict(card, previous_step_px=38, last_step_px=48)), 'abrupt'),
+                (dict(original, card=dict(card, previous_step_px=6, last_step_px=6)), 'abrupt')]:
+            with self.assertRaisesRegex(ValueError, reason):
+                check_arrival(invalid, original)
 
     def test_checklist_dissolve_is_independent_of_the_hold_before_it(self):
         from check_todo import dissolve

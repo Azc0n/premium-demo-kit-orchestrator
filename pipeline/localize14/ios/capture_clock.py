@@ -77,7 +77,7 @@ def retain_cadence(selected, ticks, unit):
     return sorted(retained)
 
 
-def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
+def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None, dismissals=()):
     """Prefer the final complete update before the midpoint of each pair of ticks."""
     pts = np.asarray(times)
     if (count < 1 or not 0 <= marker < len(pts) or not np.isfinite(pts).all()
@@ -109,8 +109,24 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None):
                 and 3 * (ticks[i] - ticks[i - 1]) >= 2 * unit):
             selected[n] -= 1
             recovered.append(int(n))
+    # As a glass sheet shrinks, the simulator can switch from one to
+    # several updates per tick. The first dense sample can lie exactly
+    # halfway between ticks. Divide a 1 + 3 run into 2 + 2 when either
+    # tick can use that picture. Leave every other timestamp untouched.
+    balanced = []
+    for start, finish in dismissals:
+        for i in range(max(1, start), min(count - 1, finish)):
+            left, middle, right = selected[i-1:i+2]
+            if (middle - left == 1 and right - middle >= 3
+                    and ticks[middle] < i * unit
+                    and 2 * ticks[middle + 1] == ends[i]
+                    and ticks[middle + 1] < ticks[middle + 2]):
+                selected[i] += 1
+                balanced.append(i)
     runs = retain_cadence(selected, ticks, unit)
     if clock is not None:
+        if balanced:
+            clock['balanced_midpoints'] = balanced
         clock['retained_cadence'] = runs
         clock['retained_updates'] = recovered
     return selected
@@ -441,7 +457,12 @@ def select_frames(decoded, pts, time_base, width, report):
     else:
         raise CaptureMiss('No sync stripe')
     count = report['frames']
-    mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock)
+    sheet = report.get('sheet', ())
+    dismissals = [(round(a['at'] * FPS), round(b['at'] * FPS))
+                  for a, b in zip(sheet, sheet[1:])
+                  if a['event'] == 'closing' and b['event'] == 'closed' and a['cue'] == b['cue']]
+    mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock,
+                    dismissals=dismissals)
     start = float(pts[index] * time_base) - phase / FPS
     # A native pager can scroll independently of a message effect. The
     # client's motion receipt gives us its real start and end on this pass.
