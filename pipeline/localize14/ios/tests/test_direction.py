@@ -2,6 +2,7 @@ import copy
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -25,6 +26,10 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(steps['attach']['cue']['native'], ['glassIn'])
         self.assertEqual(steps['checklist']['cue']['when'], 'attach')
         self.assertIn('bounce', steps['checklist']['motion'])
+        self.assertNotIn('stage', steps['send']['cue'])
+        self.assertEqual(steps['send']['motion'], {'hold': .05})
+        self.assertEqual(steps['send']['target'], 'todo.done')
+        self.assertEqual(steps['confirm']['cue']['when'], 'send')
         self.assertEqual([b['typingStagger'] for b in plan['beats'] if b['action'] == 'type'],
                          [.031] + [.018] * 5)
         tasks = [b for b in plan['beats'] if 'task' in b]
@@ -50,6 +55,21 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(steps['cleanup']['name'], 'deleteSent')
         self.assertEqual(steps['cleanup']['params'], dict(dust=True, loadedBatch=True, includeIncoming=True))
         self.assertEqual(steps['finish']['cue']['settled'], '@dust:cleanup')
+
+    def test_attachment_without_retiming_still_needs_a_connected_native_track(self):
+        take = read(P/'catalog.json')['todo']
+        for field in ('opening', 'track', 'dependency'):
+            spec = read(P/'direction/todo.json')
+            steps = {c['id']: c for c in spec['cues'] if 'id' in c}
+            if field == 'opening':
+                del steps['attach']['native']
+            elif field == 'track':
+                del spec['motion']['checklist']['bounce']
+            else:
+                steps['checklist']['when'] = 'start'
+            with self.subTest(field=field), patch('direction.read', return_value=spec):
+                with self.assertRaisesRegex(ValueError, 'missing an interface gate or native movement'):
+                    compose('todo', copy.deepcopy(take['script']), {})
 
     def test_saved_tags_keeps_the_catalog_toggle_and_one_native_scroll(self):
         take = read(P/'catalog.json')['saved_tags']
@@ -391,7 +411,8 @@ class DirectedTests(unittest.TestCase):
                 cues = read(P/'direction'/(key+'.json'))['cues']
                 self.assertTrue(any('after' in c for c in cues))
                 self.assertTrue(any('settled' in c for c in cues))
-                self.assertTrue(any('role' in c for c in cues))
+                self.assertTrue(any('role' in c for c in cues)
+                                or {'glassIn', 'bounce'} <= {v for c in cues for v in c.get('native', [])})
                 if key in CROSS_SCREEN:
                     self.assertGreaterEqual(sum(c['match']=='open' for c in cues), 2)
         with self.assertRaises(ValueError):

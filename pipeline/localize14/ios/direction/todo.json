@@ -24,7 +24,7 @@
     {"id":"snacks", "match":"type", "after":"decorations", "earliest":2.666667, "delay":0.12, "typingStagger":0.018},
     {"id":"drinks", "match":"type", "after":"snacks", "earliest":2.833333, "delay":0.12, "typingStagger":0.018},
     {"id":"music", "match":"type", "after":"drinks", "earliest":3.016667, "delay":0.12, "typingStagger":0.018},
-    {"id":"send", "match":"tap", "after":"music", "settled":"send", "role":"large", "window":0.26, "earliest":3.916667, "delay":0.5, "sends":true, "messageCount":1},
+    {"id":"send", "match":"tap", "after":"music", "settled":"send", "earliest":3.916667, "delay":0.5, "sends":true, "messageCount":1},
     {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.066667, "earliest":4.18},
     {"id":"done1", "match":"remoteTodoCompletion", "when":"confirm", "earliest":5.5, "delay":0.95, "checkBottom":true, "tracksMessage":true, "messageCount":1},
     {"id":"done2", "match":"remoteTodoCompletion", "when":"done1", "earliest":6.0, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},

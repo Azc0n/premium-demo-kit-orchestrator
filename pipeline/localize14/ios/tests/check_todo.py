@@ -36,8 +36,36 @@ def dissolve(similarity, anchor):
                 duration_ms=round((end-start) * 1000 / 60, 1))
 
 
+def sheet_close(frames):
+    """Track the light left edge above the composer, away from the new bubble."""
+    tops, landed = [], []
+    # Match the final paperclip at its resting size and position. A large
+    # blurred icon passing across the checklist is still in flight.
+    clip = frames[276][1001:1059, 19:77]
+    for i in range(235, 271):
+        image = frames[i]
+        light = cv.inRange(image[215:985, 10:189], (206, 176, 206), (255, 255, 255))
+        light = cv.morphologyEx(light, cv.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        stats = cv.connectedComponentsWithStats(light)[2][1:]
+        # Ignore isolated bright pixels once the sheet leaves this strip.
+        y = max((row for row in stats if row[4] > 140), key=lambda row: row[4], default=None)
+        tops.append(215 + int(y[1]) if y is not None else 985)
+        match = cv.matchTemplate(image[988:1072, :99], clip, cv.TM_CCOEFF_NORMED)
+        _, score, _, (x, y) = cv.minMaxLoc(match)
+        landed.append(score >= .85 and np.hypot(x - 19, y - 13) <= 8)
+    if max(tops[:4]) > 225 or min(tops[-4:]) < 970 or not all(landed[-4:]):
+        raise ValueError('Missing open checklist or final paperclip')
+    start, middle, end = [235 + int(np.flatnonzero(np.asarray(tops) >= 215 + 770 * p)[0])
+                          for p in (.05, .5, .95)]
+    rest = 235 + next(i for i in range(len(landed)) if all(landed[i:]))
+    if not start < middle < end <= rest:
+        raise ValueError('The checklist did not collapse gradually into the paperclip')
+    return dict(start=start, midpoint=middle, end=end, paperclip=rest, top_y_from_235=tops)
+
+
 def measure(path, export, expected_frames=600):
     counts, card, similarity = [], [], []
+    closing = {}
     anchor = 490  # All five tasks are checked and the list has stopped moving.
     with av.open(str(path)) as movie:
         for i, frame in enumerate(movie.decode(video=0)):
@@ -48,6 +76,8 @@ def measure(path, export, expected_frames=600):
             image = cv.resize(frame.to_ndarray(format='bgr24'), (720, 1080), interpolation=cv.INTER_AREA)
             if i == 0:
                 first = image
+            if 235 <= i <= 270 or i == 276:
+                closing[i] = image[:, :189].copy()
             # The outgoing lavender bubble fills this patch before and
             # after the five service rows move it up. Ignore the sheet.
             b, g, r = cv.split(image[365:705, 310:680].astype('i2'))
@@ -86,12 +116,13 @@ def measure(path, export, expected_frames=600):
     if counts[anchor] != 5:
         raise ValueError('Expected the completed checklist before dissolution')
     return dict(appears=start, checks=(steps + start).tolist(), removed=end, seam_mae=seam,
-                dissolve=dissolve(similarity, anchor))
+                dissolve=dissolve(similarity, anchor), sheet=sheet_close(closing))
 
 
-def compare(video, reference, previous=None):
+def compare(video, reference, previous=None, previous_sheet=None):
     direction = Path(__file__).resolve().parents[1] / 'direction/todo.json'
-    actual = measure(video, True, json.loads(direction.read_text())['frames'])
+    count = json.loads(direction.read_text())['frames']
+    actual = measure(video, True, count)
     original = measure(reference, False)
 
     def frames(row):
@@ -100,6 +131,18 @@ def compare(video, reference, previous=None):
     if np.max(np.abs(offsets)) > 15:
         raise ValueError(f'Checklist timing differs by more than 250 ms: {offsets.tolist()} frames')
     result = dict(video=actual, reference=original, delta_frames=offsets.tolist())
+
+    def sheet_error(sheet):
+        # Use the same display ticks in both movies, with no phase alignment.
+        delta = np.asarray(sheet['top_y_from_235']) - original['sheet']['top_y_from_235']
+        return round(float(np.abs(delta).mean()), 2)
+
+    result['sheet_mae_px'] = sheet_error(actual['sheet'])
+    if previous_sheet:
+        prior = measure(previous_sheet, True, count)['sheet']
+        result.update(previous_sheet=prior, previous_sheet_mae_px=sheet_error(prior))
+        if result['sheet_mae_px'] >= result['previous_sheet_mae_px']:
+            raise ValueError('The sheet trajectory did not get closer to the reference')
     if previous:
         old = measure(previous, True)['dissolve']
         new = actual['dissolve']
@@ -116,5 +159,6 @@ if __name__ == '__main__':
     parser.add_argument('video')
     parser.add_argument('reference')
     parser.add_argument('--previous', help='Earlier ten-second English export')
+    parser.add_argument('--previous-sheet', help='Same-length export before adjusting the sheet closure')
     args = parser.parse_args()
-    print(json.dumps(compare(args.video, args.reference, args.previous)))
+    print(json.dumps(compare(args.video, args.reference, args.previous, args.previous_sheet)))

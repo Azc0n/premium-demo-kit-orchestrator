@@ -287,14 +287,14 @@ def recover_bursts(ticks, mapping, contacts=(), *, dust_starts=()):
         # two. Include the straddling update when recovering that burst.
         following = np.diff(ticks[source+1:source+4])
         leads = gap < 1.5 and np.any((following >= 2.5) & (following <= 5.5))
-        if not (leads or (2.5 <= gap <= 5.5 and mapping[i+2] == source) or (1.5 <= gap < 2.5 and dense)):
+        # Snapshots for a native deletion can arrive together after the
+        # display callback stalls. Bound each sample by its *destination*
+        # time (100 ms), including the first update after the trigger.
+        dust = i in dust_starts and gap >= 2.5 and mapping[i+2] == source
+        if not (dust or leads or (2.5 <= gap <= 5.5 and mapping[i+2] == source) or (1.5 <= gap < 2.5 and dense)):
             continue
-        # Registering all the particle snapshots can delay the first group
-        # of updates. Only use the longer search at the native start event.
-        # Keep the trigger fixed and rejoin before the next tap.
-        dust = i in dust_starts and gap >= 2.5
         limit = i + (FPS//2 if dust or (after_tap and (gap >= 2.5 or leads)) else 12)
-        max_offset = 5.0 if dust else 4.5
+        max_offset = FPS / 10 if dust else 4.5
         limit = min(limit, len(mapping)-1, next((frame-1 for frame in taps if frame > i), limit))
         for end in range(i+2, limit+1):
             if mapping[end] < source + end-i:

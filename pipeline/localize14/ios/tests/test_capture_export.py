@@ -19,6 +19,29 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_sheet_check_requires_travel_and_a_settled_paperclip(self):
+        from check_todo import sheet_close
+
+        blank = np.zeros((1080, 189, 3), np.uint8)
+        opened = blank.copy()
+        opened[215:985] = 250
+        midway = blank.copy()
+        midway[680:985] = 250
+        early = blank.copy()
+        early[300:985] = 250
+        closed = blank.copy()
+        closed[1001:1059, 19:77] = np.random.default_rng(42).integers(
+            0, 255, (58, 58, 3), dtype=np.uint8)
+        frames = {i: opened if i < 242 else closed for i in range(235, 277)}
+        with self.assertRaisesRegex(ValueError, 'gradually'):
+            sheet_close(frames)
+        frames.update({242: early, 243: midway, 244: blank})
+        result = sheet_close(frames)
+        self.assertEqual([result[k] for k in ('start', 'midpoint', 'end', 'paperclip')], [242, 243, 244, 245])
+        frames[269] = blank
+        with self.assertRaisesRegex(ValueError, 'final paperclip'):
+            sheet_close(frames)
+
     def test_checklist_dissolve_is_independent_of_the_hold_before_it(self):
         from check_todo import dissolve
 
@@ -370,6 +393,17 @@ class CaptureExportTests(unittest.TestCase):
         restored = initial.copy()
         self.assertEqual(recover_bursts(ticks, restored, dust_starts={2}), [dict(first=3, until=15)])
         self.assertEqual(restored.tolist(), list(range(19)))
+        # The first update reaches the screen more than five frames late.
+        # Recover only a verified native onset and stay inside the 100 ms bound.
+        burst = np.array([0., 1., 2.1, 8.3, 9.1, 9.5, 10., 10.4, 10.8, 11.1,
+                          11.5, 12., 12.3, 13., 14.])
+        for arrival, recover in [(8.3, True), (9., True), (9.05, False)]:
+            burst[3] = arrival
+            sample = c.slots(burst/60, 15)
+            self.assertEqual(recover_bursts(burst, sample.copy()), [])
+            self.assertEqual(bool(recover_bursts(burst, sample, dust_starts={2})), recover)
+            if recover:
+                self.assertEqual(sample.tolist(), list(range(15)))
         # Without a real catch-up the gap must remain visible.
         missing = np.delete(ticks, 10)
         self.assertEqual(recover_bursts(missing, c.slots(missing/60, 19), dust_starts={2}), [])

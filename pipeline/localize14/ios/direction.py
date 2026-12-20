@@ -189,7 +189,14 @@ def compose(key, script, data):
             for prop in ('duration', 'up', 'down', 'fade'):
                 if prop in params:
                     params[prop] *= profile['durationScale']
-    if not any('settled' in c for c in spec['cues']) or not any('stage' in c for c in spec['cues']):
+    # A directed attachment tab already drives its own native animation.
+    # Retiming unrelated layers just to require a stage breaks glass dismissal.
+    openings = {c['id'] for c in spec['cues'] if 'glassIn' in c.get('native', ())}
+    directed_tab = any(c.get('when') in openings and c.get('match') == 'tap'
+                       and 'bounce' in c.get('native', ())
+                       and 'bounce' in spec.get('motion', {}).get(c['id'], {})
+                       for c in spec['cues'])
+    if not any('settled' in c for c in spec['cues']) or not (directed_tab or any('stage' in c for c in spec['cues'])):
         raise ValueError(f'{key}: missing an interface gate or native movement')
     image = spec.get('checks', {}).get('keyboardImage')
     if image:
