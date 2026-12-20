@@ -42,6 +42,16 @@ class CaptureExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'final paperclip'):
             sheet_close(frames)
 
+    def test_sheet_slowdown_needs_longer_travel_and_a_lower_peak(self):
+        from check_todo import check_slower
+
+        fast = dict(travel_frames=6, to_clip_frames=10, peak_step_px=228, peak_step_change_px=148)
+        middle = dict(travel_frames=8, to_clip_frames=13, peak_step_px=165, peak_step_change_px=68)
+        self.assertEqual(check_slower(middle, fast)['added_travel_frames'], 2)
+        for invalid in [fast, dict(middle, travel_frames=10), dict(middle, peak_step_px=228)]:
+            with self.assertRaises(ValueError):
+                check_slower(invalid, fast)
+
     def test_checklist_dissolve_is_independent_of_the_hold_before_it(self):
         from check_todo import dissolve
 

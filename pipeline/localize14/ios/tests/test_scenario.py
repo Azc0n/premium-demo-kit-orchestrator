@@ -169,6 +169,33 @@ class ScenarioTests(unittest.TestCase):
             with self.subTest(tail=tail), self.assertRaises(ValueError):
                 verify([opening, opened, *tail])
 
+    def test_glass_dismissal_has_its_own_clock_and_does_not_delay_the_tab(self):
+        scale = 4/3
+        button = dict(action='tap', target='composer.attach', cue=dict(id='open', at=0, native=['glassIn']),
+                      params=dict(glassDismissalScale=scale))
+        validate_dependencies([button], 3)
+        for value in (0, -1, True, None, 'slow', float('nan'), float('inf')):
+            with self.subTest(scale=value), self.assertRaisesRegex(ValueError, 'dismissal scale'):
+                validate_dependencies([dict(button, params=dict(glassDismissalScale=value))], 3)
+        with self.assertRaisesRegex(ValueError, 'dismissal scale'):
+            validate_dependencies([dict(button, cue=dict(id='open', at=0))], 3)
+
+        tab = dict(action='tap', cue=dict(id='tab', when='open', settled='sheet.button:Checklist', delay=.1))
+        plan = dict(frames=180, beats=[dict(button, glassDismissalScale=scale), tab],
+                    motionProfile=dict(durationScale=1.25))
+        rows = [dict(action='tap', actual=0, cue='open'), dict(action='tap', actual=.8, cue='tab')]
+        events = [dict(cue='open', event=name, at=t, durationScale=s) for name, t, s in [
+            ('opening', .05, 1.25), ('opened', .55, 1.25), ('closing', 2, scale), ('closed', 2.54, scale)]]
+        for warm in (True, False):
+            def verify(sheet):
+                verify_pass(plan, rows, [], warmup=warm, sheet=sheet, settled=[dict(id='tab', at=.63)])
+            verify(events)
+            for bad in (events[:-1], events[:-2], events + events[-1:], events[:2] + events[:1],
+                        events[:2] + [dict(events[2], durationScale=1.25), events[3]],
+                        events[:3] + [dict(events[3], at=3.1)], events[:2] + events[:1:-1]):
+                with self.assertRaisesRegex(ValueError, 'glass dismissal'):
+                    verify(bad)
+
     def test_reject_stale_history_mapping(self):
         for index, change in [(4, {'media': {'type': 'file'}}), (5, {'replyTo': 3}),
                               (5, {'from': 'me'}), (5, {'from': 'Missing contact'}), (5, {'text': ''})]:

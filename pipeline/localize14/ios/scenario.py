@@ -113,6 +113,12 @@ def validate_dependencies(beats, deadline):
         if 'glassIn' in native and (native != ['glassIn'] or beat['action'] != 'tap'
                                     or beat.get('target') != 'composer.attach' or cue.get('sends')):
             raise ValueError(f'Glass opening requires a dedicated attachment button tap for {name}')
+        params = beat.get('params', {})
+        if 'glassDismissalScale' in params:
+            scale = params['glassDismissalScale']
+            if (native != ['glassIn'] or type(scale) not in (int, float)
+                    or not math.isfinite(scale) or scale <= 0):
+                raise ValueError(f'Invalid glass dismissal scale for {name}')
         if 'preloadTab' in cue and ('glassIn' not in native or cue['preloadTab'] != 'file'):
             raise ValueError(f'Invalid attachment preload for {name}')
         if 'replyFromHistory' in cue and beat.get('name') != 'deliverIncomingMessage':
@@ -346,6 +352,8 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     for beat in beats:
         row = {k: beat[k] for k in fields if k in beat}
         params = beat.get('params', {})
+        if 'glassDismissalScale' in params:
+            row['glassDismissalScale'] = params['glassDismissalScale']
         if 'screenFlip' in params:
             if (beat['action'] != 'open' or params['screenFlip'] not in ('left', 'right')
                     or 'storyTurn' in params or params.get('animated') is not False):
@@ -484,6 +492,16 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
         raise ValueError('Missing or unexpected glass sheet callbacks')
     for key in openings:
         events = [e for e in sheet if e['cue'] == key]
+        # A later dismissal belongs to the same picker. Keep its callbacks
+        # separate so tab readiness only depends on the opening.
+        scale = actions[key].get('glassDismissalScale')
+        if scale is not None:
+            closing = events[-2:]
+            events = events[:-2]
+            if (not events or [e['event'] for e in closing] != ['closing', 'closed']
+                    or not events[-1]['at'] <= closing[0]['at'] < closing[1]['at'] <= plan['frames'] / FPS
+                    or any(not math.isclose(e.get('durationScale', 0), scale) for e in closing)):
+                raise ValueError(f'Invalid native glass dismissal for {key}')
         phases = ['opening', 'opened']
         if actions[key]['cue'].get('preloadTab'):
             phases.append('preloaded')

@@ -38,11 +38,12 @@ def dissolve(similarity, anchor):
 
 def sheet_close(frames):
     """Track the light left edge above the composer, away from the new bubble."""
-    tops, landed = [], []
+    tops, landed, distances = [], [], []
     # Match the final paperclip at its resting size and position. A large
     # blurred icon passing across the checklist is still in flight.
     clip = frames[276][1001:1059, 19:77]
-    for i in range(235, 271):
+    first = 235
+    for i in range(first, 271):
         image = frames[i]
         light = cv.inRange(image[215:985, 10:189], (206, 176, 206), (255, 255, 255))
         light = cv.morphologyEx(light, cv.MORPH_CLOSE, np.ones((7, 7), np.uint8))
@@ -52,15 +53,35 @@ def sheet_close(frames):
         tops.append(215 + int(y[1]) if y is not None else 985)
         match = cv.matchTemplate(image[988:1072, :99], clip, cv.TM_CCOEFF_NORMED)
         _, score, _, (x, y) = cv.minMaxLoc(match)
-        landed.append(score >= .85 and np.hypot(x - 19, y - 13) <= 8)
+        distances.append(float(np.hypot(x - 19, y - 13)))
+        landed.append(score >= .85 and distances[-1] <= 8)
     if max(tops[:4]) > 225 or min(tops[-4:]) < 970 or not all(landed[-4:]):
         raise ValueError('Missing open checklist or final paperclip')
-    start, middle, end = [235 + int(np.flatnonzero(np.asarray(tops) >= 215 + 770 * p)[0])
+    start, middle, end = [first + int(np.flatnonzero(np.asarray(tops) >= 215 + 770 * p)[0])
                           for p in (.05, .5, .95)]
-    rest = 235 + next(i for i in range(len(landed)) if all(landed[i:]))
+    rest = first + next(i for i in range(len(landed)) if all(landed[i:]))
     if not start < middle < end <= rest:
         raise ValueError('The checklist did not collapse gradually into the paperclip')
-    return dict(start=start, midpoint=middle, end=end, paperclip=rest, top_y_from_235=tops)
+    # Include the onset before the 5% crossing and stop at the stable icon.
+    steps = np.diff(tops[:rest-first+1])
+    return dict(start=start, midpoint=middle, end=end, paperclip=rest, top_y_from_235=tops,
+                travel_frames=end-start, to_clip_frames=rest-start,
+                max_landing_error_px=round(max(distances[rest-first:]), 2),
+                peak_step_px=int(np.abs(steps).max()),
+                peak_step_change_px=int(np.abs(np.diff(steps)).max()))
+
+
+def check_slower(new, fast):
+    # The first long closure took ten frames and the fast revision took
+    # six. Compare duration and travel, independent of the send time.
+    if not (6 < new['travel_frames'] < 10 and new['travel_frames'] > fast['travel_frames']):
+        raise ValueError(f"Expected 7–9 frames of sheet travel, got {new['travel_frames']}")
+    if new['peak_step_px'] >= fast['peak_step_px']:
+        raise ValueError(f"Sheet still moves {new['peak_step_px']} px in one frame")
+    return dict(added_travel_frames=new['travel_frames'] - fast['travel_frames'],
+                added_to_clip_frames=new['to_clip_frames'] - fast['to_clip_frames'],
+                peak_step_reduction_px=fast['peak_step_px'] - new['peak_step_px'],
+                peak_step_change_reduction_px=fast['peak_step_change_px'] - new['peak_step_change_px'])
 
 
 def measure(path, export, expected_frames=600):
@@ -119,7 +140,7 @@ def measure(path, export, expected_frames=600):
                 dissolve=dissolve(similarity, anchor), sheet=sheet_close(closing))
 
 
-def compare(video, reference, previous=None, previous_sheet=None):
+def compare(video, reference, previous=None, previous_sheet=None, slower_than=None):
     direction = Path(__file__).resolve().parents[1] / 'direction/todo.json'
     count = json.loads(direction.read_text())['frames']
     actual = measure(video, True, count)
@@ -141,8 +162,11 @@ def compare(video, reference, previous=None, previous_sheet=None):
     if previous_sheet:
         prior = measure(previous_sheet, True, count)['sheet']
         result.update(previous_sheet=prior, previous_sheet_mae_px=sheet_error(prior))
-        if result['sheet_mae_px'] >= result['previous_sheet_mae_px']:
+        if not slower_than and result['sheet_mae_px'] >= result['previous_sheet_mae_px']:
             raise ValueError('The sheet trajectory did not get closer to the reference')
+    if slower_than:
+        fast = measure(slower_than, True, count)['sheet']
+        result.update(fast_sheet=fast, slowdown=check_slower(actual['sheet'], fast))
     if previous:
         old = measure(previous, True)['dissolve']
         new = actual['dissolve']
@@ -160,5 +184,6 @@ if __name__ == '__main__':
     parser.add_argument('reference')
     parser.add_argument('--previous', help='Earlier ten-second English export')
     parser.add_argument('--previous-sheet', help='Same-length export before adjusting the sheet closure')
+    parser.add_argument('--slower-than', help='Fast six-frame closure to compare against the new 7–9 frame motion')
     args = parser.parse_args()
-    print(json.dumps(compare(args.video, args.reference, args.previous, args.previous_sheet)))
+    print(json.dumps(compare(args.video, args.reference, args.previous, args.previous_sheet, args.slower_than)))
