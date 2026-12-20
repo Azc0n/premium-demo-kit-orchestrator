@@ -454,7 +454,7 @@ public class AttachmentController: ViewController, MinimizableController {
     private let roundsTopCornersInRegularLayout: Bool
     private let customEmojiAvailable: Bool
     // Supplied only by an offline demo. Keep the scenario model in TelegramUI.
-    public var demoGlassOpening: (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, report: (String) -> Void)?
+    public var demoGlassOpening: (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?, report: (String) -> Void)?
     public var demoSheetMotion: ((Bool) -> (duration: Double, progress: [Double])?)?
     public var demoTabMotion: (() -> (duration: Double, offsets: [Double])?)?
     public var animateAppearance: Bool = false
@@ -1525,12 +1525,14 @@ public class AttachmentController: ViewController, MinimizableController {
                     self?.layer.removeAllAnimations()
                 })
             case .compact:
-                // Give a completed demo sheet one clock for the whole return.
-                // Keep the native springs, their relative durations and the
-                // handoff to the paperclip intact, including its blur.
+                // A coordinated send uses one native transition for the sheet,
+                // its clipping bounds and the chat item appearing behind it.
+                // Keep spring reversals for interactive and interrupted sheets.
                 let demo = appearanceTransition == nil ? controller.demoGlassOpening : nil
                 let timeScale = demo?.dismissalScale ?? 1.0
-                let alphaTransition: ContainedViewLayoutTransition = .animated(duration: 0.25 * timeScale, curve: .easeInOut)
+                let motion = demo?.returnMotion
+                let shared = motion.map { ContainedViewLayoutTransition.animated(duration: $0.duration, curve: $0.curve) }
+                let alphaTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: 0.25 * timeScale, curve: .easeInOut)
                 alphaTransition.updateAlpha(node: self.dim, alpha: 0.0, beginWithCurrentState: true)
 
                 if appearanceTransition == nil, self.animateDemoSheet(entering: false, completion: { [weak self] in
@@ -1558,11 +1560,13 @@ public class AttachmentController: ViewController, MinimizableController {
                     if let demo, demo.dismissalScale != nil {
                         demo.report("closing")
                     }
-                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalPositionDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalPositionDamping, initialVelocity: positionVelocity))
-                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalCornersDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalCornersDamping, initialVelocity: cornersVelocity))
-                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalScaleDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalScaleDamping, initialVelocity: scaleVelocity))
+                    let positionTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalPositionDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalPositionDamping, initialVelocity: positionVelocity))
+                    let cornersTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalCornersDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalCornersDamping, initialVelocity: cornersVelocity))
+                    let scaleTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalScaleDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalScaleDamping, initialVelocity: scaleVelocity))
 
-                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.22 * timeScale, curve: .easeInOut)
+                    let blurDuration = motion.map { $0.duration * 0.40 } ?? (0.22 * timeScale)
+                    let blurDelay = motion.map { $0.duration * 0.57 } ?? 0.0
+                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: blurDuration, curve: .easeInOut)
 
                     let initialFrame = appearanceTransition?.targetFrame ?? self.container.clipNode.view.convert(self.container.clipNode.view.bounds, to: self.view)
 
@@ -1603,15 +1607,21 @@ public class AttachmentController: ViewController, MinimizableController {
                     self.container.bounds = CGRect(origin: .zero, size: self.container.bounds.size)
                     self.container.frame = CGRect(origin: CGPoint(x: floorToScreenPixels((initialFrame.width - self.container.frame.width) / 2.0), y: -clipInnerFrame.minY), size: self.container.frame.size)
                     self.container.isUserInteractionEnabled = false
-                    self.container.view.layer.animateAlpha(from: CGFloat(self.container.view.layer.presentation()?.opacity ?? 1.0), to: 0.0, duration: 0.12 * timeScale, removeOnCompletion: false)
+                    self.container.view.layer.animateAlpha(from: CGFloat(self.container.view.layer.presentation()?.opacity ?? 1.0), to: 0.0, duration: motion.map { $0.duration * 0.36 } ?? (0.12 * timeScale), delay: motion.map { $0.duration * 0.24 } ?? 0.0, removeOnCompletion: false)
                     containerView.contentView.addSubnode(self.container)
 
                     let buttonIcon = controller.attachmentButtonMorphContent(size: targetButtonFrame.size)
                     buttonIcon.center = CGPoint(x: initialFrame.width * 0.5, y: initialFrame.height * 0.5)
                     buttonIcon.transform = CGAffineTransformMakeScale(1.0 / targetButtonScale, 1.0 / targetButtonScale)
                     localGlassView.contentView.addSubview(buttonIcon)
-                    ComponentTransition(buttonTransition).animateBlur(layer: buttonIcon.layer, fromRadius: buttonBlurRadius, toRadius: 0.0)
-                    ComponentTransition(buttonTransition).animateBlur(layer: sourceGlassView.contentView.layer, fromRadius: buttonBlurRadius, toRadius: 0.0)
+                    for iconLayer in [buttonIcon.layer, sourceGlassView.contentView.layer] {
+                        if let motion {
+                            // Wait until the sheet is small before revealing the
+                            // glyph. Both glass views carry the same icon.
+                            iconLayer.animateAlpha(from: 0.0, to: 1.0, duration: motion.duration * 0.28, delay: motion.duration * 0.57)
+                        }
+                        ComponentTransition(buttonTransition).animateBlur(layer: iconLayer, fromRadius: buttonBlurRadius, toRadius: 0.0, delay: blurDelay)
+                    }
 
                     containerView.update(bounds: CGRect(origin: CGPoint(x: 0.0, y: (initialFrame.height - initialFrame.width) * 0.5), size: CGSize(width: initialFrame.width, height: initialFrame.width)), cornerRadii: CornerRadii(uniform: initialFrame.width * 0.5), boundsTransition: scaleTransition, cornersTransition: cornersTransition)
                     scaleTransition.updateBounds(layer: containerView.layer, bounds: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: initialFrame.width, height: initialFrame.width)))
@@ -1625,7 +1635,7 @@ public class AttachmentController: ViewController, MinimizableController {
                         self?.isAnimating = false
                     })
 
-                    localGlassView.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.15 * timeScale, delay: 0.2 * timeScale, timingFunction: CAMediaTimingFunctionName.linear.rawValue, removeOnCompletion: false)
+                    localGlassView.layer.animateAlpha(from: 1.0, to: 0.0, duration: motion.map { $0.duration * 0.23 } ?? (0.15 * timeScale), delay: motion.map { $0.duration * 0.73 } ?? (0.2 * timeScale), timingFunction: CAMediaTimingFunctionName.linear.rawValue, removeOnCompletion: false)
                     scaleTransition.animateTransformScale(view: sourceGlassView, from: startWidth / targetButtonFrame.width)
 
                     positionTransition.animatePosition(layer: sourceGlassView.layer, from: self.view.convert(startCenter, to: sourceGlassView.superview), to: sourceGlassView.center)

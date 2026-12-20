@@ -14,14 +14,18 @@ ENGLISH = dict(
 
 def sheet_close(frames):
     """Track the light left edge above the composer, away from the new bubble."""
-    tops, landed, distances = [], [], []
+    tops, landed, focused, distances = [], [], [], []
     # Match the final paperclip at its resting size and position. A large
     # blurred icon passing across the checklist is still in flight.
     clip = frames[276][1001:1059, 19:77]
     first = 235
     for i in range(first, 271):
         image = frames[i]
-        light = cv.inRange(image[215:985, 10:189], (206, 176, 206), (255, 255, 255))
+        strip = image[215:985, 10:189]
+        light = cv.inRange(strip, (206, 176, 206), (255, 255, 255))
+        # The dimmed incoming bubble (gray 211) can touch the sheet at
+        # the top. Below the chat midpoint the glass is already translucent.
+        light[:375] = cv.inRange(strip[:375], (214, 214, 214), (255, 255, 255))
         light = cv.morphologyEx(light, cv.MORPH_CLOSE, np.ones((7, 7), np.uint8))
         stats = cv.connectedComponentsWithStats(light)[2][1:]
         # The sheet extends to the bottom of the strip. A bright avatar
@@ -32,17 +36,23 @@ def sheet_close(frames):
         match = cv.matchTemplate(image[988:1072, :99], clip, cv.TM_CCOEFF_NORMED)
         _, score, _, (x, y) = cv.minMaxLoc(match)
         distances.append(float(np.hypot(x - 19, y - 13)))
+        # A recognisable icon may still be moving or sharpening. Keep the
+        # original visibility landmark for old reference comparisons, and
+        # use the fully focused icon to compare actual stops at 1 px.
         landed.append(score >= .85 and distances[-1] <= 8)
+        focused.append(score >= .99 and distances[-1] <= 1)
     if max(tops[:4]) > 225 or min(tops[-4:]) < 970 or not all(landed[-4:]):
         raise ValueError('Missing open checklist or final paperclip')
     start, middle, end = [first + int(np.flatnonzero(np.asarray(tops) >= 215 + 770 * p)[0])
                           for p in (.05, .5, .95)]
     rest = first + next(i for i in range(len(landed)) if all(landed[i:]))
+    settled = next((first+i for i in range(len(focused)-2) if all(focused[i:])), None)
     if not start < middle < end <= rest:
         raise ValueError('The checklist did not collapse gradually into the paperclip')
     # Include the onset before the 5% crossing and stop at the stable icon.
     steps = np.diff(tops[:rest-first+1])
-    return dict(start=start, midpoint=middle, end=end, paperclip=rest, top_y_from_235=tops,
+    return dict(start=start, midpoint=middle, end=end, paperclip=rest, paperclip_settled=settled,
+                top_y_from_235=tops,
                 travel_frames=end-start, to_clip_frames=rest-start,
                 max_landing_error_px=round(max(distances[rest-first:]), 2),
                 peak_step_px=int(np.abs(steps).max()),
@@ -52,7 +62,7 @@ def sheet_close(frames):
 def card_arrival(frames):
     """Track the sent card behind the sheet, in pixels below its resting position."""
     still = cv.cvtColor(frames[276], cv.COLOR_BGR2GRAY)
-    window = {i: cv.cvtColor(frames[i], cv.COLOR_BGR2GRAY) for i in range(238, 261)}
+    window = {i: cv.cvtColor(frames[i], cv.COLOR_BGR2GRAY) for i in range(238, 271)}
 
     def track(x, y, w, h, threshold):
         tile = still[y:y+h, x:x+w]
@@ -75,7 +85,7 @@ def card_arrival(frames):
     moving = [i for i in window if any(abs(row.get(i, 999)) > 1
                                       for row in (top, title, footer, bottom))]
     rest = max(moving, default=237) + 1
-    if (rest > 257 or not min(top) < min(title) < min(footer) <= rest
+    if (rest > 267 or not min(top) < min(title) < min(footer) <= rest
             or min(title) > rest - 2 or any(i not in top for i in range(min(top), rest))):
         raise ValueError('Missing progressive reveal or stable checklist')
     if any(i not in title or abs(title[i] - top.get(i, 999)) > 4
@@ -85,6 +95,52 @@ def card_arrival(frames):
                 last_step_px=abs(title[rest-1] - title[rest]),
                 previous_step_px=abs(title[rest-2] - title[rest-1]),
                 top_offsets_px=[top[i] for i in range(min(top), rest + 1)])
+
+
+def joint_motion(actual):
+    """Compare the two moving surfaces throughout the handoff.
+
+    The list moves by one English checklist (about 600 px). The sheet
+    moves and scales while its bounds change from 720x955 to a square.
+    Its top edge is therefore quadratic in the shared animation progress.
+    """
+    sheet, card = actual['sheet'], actual['card']
+    top = np.asarray(sheet['top_y_from_235'])
+    offsets = np.asarray(card['top_offsets_px'])
+    def crossing(samples, threshold, start):
+        indices = np.flatnonzero(samples >= threshold)
+        if not len(indices):
+            raise ValueError('Incomplete sheet or list motion')
+        return start + int(indices[0])
+
+    # In the 720x1080 crop the open sheet begins at y=125. Its centre
+    # moves from y=602.5 to 1030 as its width falls from 720 to 74 px.
+    differences = []
+    for fraction in (.25, .50, .75):
+        center = 602.5 + (1030 - 602.5) * fraction
+        height = (955 - 235 * fraction) * (1 - (1 - 74 / 720) * fraction)
+        edge = crossing(top, center - height / 2, 235)
+        message = crossing(600 - offsets, 600 * fraction, card['first'])
+        differences.append(edge - message)
+    steps = -np.diff(offsets)
+    peak = int(steps.max())
+    if sheet['paperclip_settled'] is None:
+        raise ValueError('Paperclip still moving or blurred after the send')
+    gap = sheet['paperclip_settled'] - card['settled']
+    # The title can remain behind the glass for the first few frames.
+    # Require progressive disclosure, overlapping travel and a gentle stop.
+    if not (240 <= card['first'] <= 247 and 257 <= card['settled'] <= 266
+            and 10 <= sheet['travel_frames'] <= 19 and 15 <= len(offsets) - 1 <= 25):
+        raise ValueError(f"Unexpected send duration: sheet {sheet['travel_frames']}, "
+                         f"card {card['first']}–{card['settled']}")
+    if max(map(abs, differences)) > 2 or abs(gap) > 2:
+        raise ValueError(f'Glass and chat out of phase: {differences}, landing {gap}')
+    if sheet['peak_step_px'] > 170 or peak > 85 or steps.min() < -1:
+        raise ValueError(f"Jump during coordinated send: sheet {sheet['peak_step_px']}, card {peak}")
+    if card['last_step_px'] > 9 or np.max(steps[-3:]) > 23:
+        raise ValueError('Abrupt stop at the end of the send')
+    return dict(phase_gaps_frames=differences, paperclip_minus_card_frames=gap,
+                peak_card_step_px=peak)
 
 
 def check_arrival(actual, original):
@@ -138,5 +194,5 @@ def inspect_export(path):
     if len(frames) != 37:
         raise ValueError('Missing checklist arrival frames')
     actual = dict(sheet=sheet_close(frames), card=card_arrival(frames))
-    actual['comparison'] = check_arrival(actual, ENGLISH)
+    actual['comparison'] = joint_motion(actual)
     return actual

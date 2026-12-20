@@ -929,14 +929,20 @@ def take_rank(report):
                if not any(e['retry'] and e['first'] <= h['frame'] + h['held_frames']
                           and e['last'] >= h['frame'] for e in motion['events']))
     held += sum(h['held_frames'] for h in motion.get('capture_holds', []))
-    # Among otherwise equal complete takes prefer a simultaneous finish
-    # at the recorded reference tick. A one-tick miss remains a fallback.
+    # A longer authored handoff has its own end time. Prefer matching
+    # progress throughout the movement and a simultaneous landing.
     arrival = report.get('checklist', {}).get('arrival', {}).get('comparison', {})
-    ticks = arrival.get('delta_frames', {})
-    drift = (abs(arrival.get('paperclip_minus_card_frames', 0))
-             + abs(ticks.get('paperclip', 0)) + abs(ticks.get('settled', 0)))
+    drift = abs(arrival.get('paperclip_minus_card_frames', 0))
+    if 'phase_gaps_frames' in arrival:
+        drift += max(0, max(map(abs, arrival['phase_gaps_frames'])) - 1)
+    else:
+        ticks = arrival.get('delta_frames', {})
+        drift += abs(ticks.get('paperclip', 0)) + abs(ticks.get('settled', 0))
+    # A repeated display sample need not be visible on a still press.
+    # Prefer a complete sampling of the checklist without flagging a false jump.
+    repeats = len(report.get('repeated_source_slots', ())) if 'phase_gaps_frames' in arrival else 0
     return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),
-            len(report.get('loop_visual', {}).get('inspect', [])), drift)
+            len(report.get('loop_visual', {}).get('inspect', [])), drift, repeats)
 
 
 def publish_take(take, base, dest, report, loop_preview):
@@ -1026,7 +1032,7 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
             best, winner = report, take
             selection.update(winner=number, needs_review=motion['status'] != 'clear' or bool(rank[3] or rank[4]))
         write(manifest, selection)
-        if not motion['retry'] and not rank[4]:
+        if not motion['retry'] and not any(rank[4:]):
             break
     if best is None:
         raise ValueError(f'No calibrated recording in {run}')

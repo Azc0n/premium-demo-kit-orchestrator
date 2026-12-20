@@ -1,7 +1,7 @@
 {
   "frames": 696,
   "dustSpeed": 1.825,
-  "historySend": {"duration": 0.157333, "bezier": [0.36, 0.18, 0.79, 1.0]},
+  "historySend": {"duration": 0.32, "bezier": [0.32, 0.04, 0.31, 1.0]},
   "motion": {
     "attach": {"hold": 0.05},
     "checklist": {"hold": 0.05, "bounce": {
@@ -17,7 +17,7 @@
   "cues": [
     {"id":"party", "match":"playSticker", "at":-0.5},
     {"id":"start", "match":"logGeometry", "at":0, "checkBottom":true},
-    {"id":"attach", "match":"tap", "after":"start", "settled":"@chat", "earliest":0.416667, "native":["glassIn"], "params":{"glassDismissalScale":1.045}},
+    {"id":"attach", "match":"tap", "after":"start", "settled":"@chat", "earliest":0.416667, "native":["glassIn"], "params":{"glassDismissalScale":1.0}},
     {"id":"checklist", "match":"tap", "when":"attach", "settled":"checklist", "delay":0.10, "earliest":1.316667, "native":["bounce"]},
     {"id":"title", "match":"type", "after":"checklist", "earliest":1.85, "delay":0.35, "typingStagger":0.031},
     {"id":"cake", "match":"type", "after":"title", "earliest":2.333333, "delay":0.38, "typingStagger":0.018},
@@ -26,7 +26,7 @@
     {"id":"drinks", "match":"type", "after":"snacks", "earliest":2.833333, "delay":0.12, "typingStagger":0.018},
     {"id":"music", "match":"type", "after":"drinks", "earliest":3.016667, "delay":0.12, "typingStagger":0.018},
     {"id":"send", "match":"tap", "after":"music", "settled":"send", "earliest":3.916667, "delay":0.5, "sends":true, "messageCount":1},
-    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.066667, "earliest":4.18},
+    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.066667, "earliest":4.4},
     {"id":"done1", "match":"remoteTodoCompletion", "when":"confirm", "earliest":5.5, "delay":0.95, "checkBottom":true, "tracksMessage":true, "messageCount":1},
     {"id":"done2", "match":"remoteTodoCompletion", "when":"done1", "earliest":6.0, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
     {"id":"done3", "match":"remoteTodoCompletion", "when":"done2", "earliest":6.5, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},

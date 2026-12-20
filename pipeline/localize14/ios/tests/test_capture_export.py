@@ -42,6 +42,11 @@ class CaptureExportTests(unittest.TestCase):
         frames[269] = closed.copy()
         frames[269][255:290, 15:30] = 250
         self.assertEqual(sheet_close(frames)['paperclip'], 245)
+        # A dimmed message touching the top of the white sheet should
+        # not delay the measured edge until the two shapes separate.
+        frames[242] = early.copy()
+        frames[242][225:300, 90:180] = 211
+        self.assertEqual(sheet_close(frames)['top_y_from_235'][242-235], 300)
         frames[269] = blank
         with self.assertRaisesRegex(ValueError, 'final paperclip'):
             sheet_close(frames)
@@ -60,13 +65,34 @@ class CaptureExportTests(unittest.TestCase):
         self.assertEqual(selected([0, 10, 18, 25, 25, 33, 40], [(1, 4)]), [0, 1, 2, 5, 6])
         self.assertEqual(selected([0, 10, 18, 25, 33, 40], [(1, 4)]), [0, 1, 2, 4, 5])
 
-    def test_checklist_and_paperclip_must_land_together_with_easing(self):
-        from checklist_arrival import check_arrival
+    def test_joint_motion_checks_the_middle_even_when_both_ends_match(self):
+        from checklist_arrival import joint_motion
 
-        sheet = dict(start=242, midpoint=244, end=248, paperclip=252)
-        card = dict(first=241, title=245, footer=250, settled=252,
-                    previous_step_px=40, last_step_px=4,
-                    top_offsets_px=[600, 544, 515, 438, 357, 282, 226, 157, 98, 43, 4, 0])
+        # Measured at 60 Hz. The surfaces move in opposite directions.
+        y = [215] * 9 + [248, 314, 390, 471, 549, 622, 686, 742, 790, 831,
+                        865, 894, 918, 938, 954, 967, 977, 984] + [985] * 9
+        offsets = [556, 523, 481, 431, 378, 325, 275, 229, 189, 154, 124, 98,
+                   76, 58, 43, 30, 20, 13, 7, 3, 0]
+        sheet = dict(top_y_from_235=y, travel_frames=13, peak_step_px=81, paperclip=261, paperclip_settled=263)
+        card = dict(first=243, settled=263, top_offsets_px=offsets, last_step_px=3)
+        motion = joint_motion(dict(sheet=sheet, card=card))
+        self.assertLessEqual(max(map(abs, motion['phase_gaps_frames'])), 1)
+        for faulty, reason in [
+                (dict(sheet, top_y_from_235=y[:6] + y[10:] + [985] * 4), 'out of phase'),
+                (dict(sheet, travel_frames=6), 'duration'),
+                (dict(sheet, peak_step_px=255), 'Jump'),
+                (dict(sheet, paperclip_settled=259), 'out of phase'),
+                (dict(sheet, paperclip_settled=None), 'blurred')]:
+            with self.assertRaisesRegex(ValueError, reason):
+                joint_motion(dict(sheet=faulty, card=card))
+        with self.assertRaisesRegex(ValueError, 'Abrupt'):
+            joint_motion(dict(sheet=sheet, card=dict(card, last_step_px=25)))
+
+    def test_checklist_and_paperclip_must_land_together_with_easing(self):
+        from checklist_arrival import check_arrival, ENGLISH
+
+        sheet = ENGLISH['sheet']
+        card = dict(ENGLISH['card'], previous_step_px=40)
         original = dict(sheet=sheet, card=card)
         actual = dict(sheet=dict(sheet, paperclip=253), card=dict(card, title=246))
         self.assertEqual(check_arrival(actual, original)['paperclip_minus_card_frames'], 1)

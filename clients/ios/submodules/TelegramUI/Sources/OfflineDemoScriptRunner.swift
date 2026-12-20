@@ -2594,11 +2594,17 @@ final class OfflineDemoScriptRunner: NSObject {
     // touch-up. Commands like confirmSentMessages must not reset that tap.
     // Bind once at presentation. The current tap can change while the sheet
     // animates, and a late warm-up callback must never release a capture cue.
-    func attachmentOpening() -> (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, report: (String) -> Void)? {
+    func attachmentOpening() -> (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?, report: (String) -> Void)? {
         guard let cue = self.tapBeat?.cue, cue.native?.contains("glassIn") == true,
               let timeline = self.timeline else { return nil }
         let dismissalScale = self.tapBeat?.params?["glassDismissalScale"]?.doubleValue
-        return (cue.preloadTab == "file", self.script.nativeDurationScale, dismissalScale, { [weak self, weak timeline] event in
+        // A sheet that sends a list item can use its insertion clock. Keep
+        // the attachment module independent of the offline script types.
+        var returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?
+        if let dismissalScale, let track = self.script.historySend, let p = track.bezier?.map({ Float($0) }) {
+            returnMotion = (track.duration * dismissalScale, .custom(p[0], p[1], p[2], p[3]))
+        }
+        return (cue.preloadTab == "file", self.script.nativeDurationScale, dismissalScale, returnMotion, { [weak self, weak timeline] event in
             guard let self, let timeline, self.timeline === timeline,
                   !self.didFinishPass, !self.isAborted else { return }
             // A completion can arrive between display ticks or after a stall.

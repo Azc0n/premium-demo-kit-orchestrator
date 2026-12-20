@@ -10,7 +10,7 @@ import cv2 as cv
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checklist_arrival import card_arrival, check_arrival, sheet_close
+from checklist_arrival import card_arrival, check_arrival, sheet_close, joint_motion
 
 
 def checks(image):
@@ -97,7 +97,7 @@ def measure(path, export, expected_frames=600):
                 card=card_arrival(closing))
 
 
-def compare(video, reference, previous=None, previous_sheet=None):
+def compare(video, reference, previous=None, previous_sheet=None, *, match_timing=False):
     direction = Path(__file__).resolve().parents[1] / 'direction/todo.json'
     count = json.loads(direction.read_text())['frames']
     original = measure(reference, False)
@@ -109,7 +109,7 @@ def compare(video, reference, previous=None, previous_sheet=None):
     if np.max(np.abs(offsets)) > 15:
         raise ValueError(f'Checklist timing differs by more than 250 ms: {offsets.tolist()} frames')
     result = dict(video=actual, reference=original, delta_frames=offsets.tolist(),
-                  arrival=check_arrival(actual, original))
+                  arrival=check_arrival(actual, original) if match_timing else joint_motion(actual))
 
     def sheet_error(sheet):
         # Use the same display ticks in both movies, with no phase alignment.
@@ -120,8 +120,11 @@ def compare(video, reference, previous=None, previous_sheet=None):
     if previous_sheet:
         prior = measure(previous_sheet, True, count)['sheet']
         result.update(previous_sheet=prior, previous_sheet_mae_px=sheet_error(prior))
-        if result['sheet_mae_px'] >= result['previous_sheet_mae_px']:
-            raise ValueError('The sheet trajectory did not get closer to the reference')
+        if match_timing:
+            if result['sheet_mae_px'] >= result['previous_sheet_mae_px']:
+                raise ValueError('The sheet trajectory did not get closer to the reference')
+        elif actual['sheet']['peak_step_px'] >= prior['peak_step_px']:
+            raise ValueError('Sheet peak speed did not decrease')
     if previous:
         old = measure(previous, True)['dissolve']
         new = actual['dissolve']
@@ -141,5 +144,7 @@ if __name__ == '__main__':
     reference.add_argument('--reference', help='Generated English iOS reference')
     parser.add_argument('--previous', help='Earlier ten-second English export')
     parser.add_argument('--previous-sheet', help='Same-length export before adjusting the sheet closure')
+    parser.add_argument('--match-timing', action='store_true', help='Check the older, short reference timing')
     args = parser.parse_args()
-    print(json.dumps(compare(args.video, args.reference or args.reference_path, args.previous, args.previous_sheet)))
+    print(json.dumps(compare(args.video, args.reference or args.reference_path, args.previous, args.previous_sheet,
+                             match_timing=args.match_timing)))
