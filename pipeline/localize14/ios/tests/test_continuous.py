@@ -11,6 +11,25 @@ import continuous as c
 
 
 class TimelineTests(unittest.TestCase):
+    def test_checklist_uses_the_stored_members_and_live_emoji(self):
+        plan = dict(warmup=True, beats=[dict(cue=dict(id='done'), task=dict(item=1, member='Martin Lee'))])
+        lines = [
+            'beat ' + json.dumps(dict(action='type', target='todo.title', text='Party')),
+            'beat ' + json.dumps(dict(action='type', target='todo.item[0]', text='🎂 Cake', emoji=1, emojiDrawn=1)),
+            'message ' + json.dumps(dict(cue='done', event='received', ids=['42:0:102'], at=5.5)),
+            'command remoteTodoCompletion: task 1 by Martin Lee -> service 102 (asked 5.5, stored 5.5)',
+            'message ' + json.dumps(dict(cue='cleanup', event='removed', ids=['42:0:101', '42:0:102']))]
+        live = '\n'.join(lines)
+        cold = '\n'.join('warmup ' + line for line in lines).replace('"emojiDrawn": 1', '"emojiDrawn": 0') + '\n'
+        result = c.check_checklist(cold + live, plan)
+        self.assertEqual(result['emoji_drawn'], 1)
+        self.assertEqual(result['completions'][0]['at'], 5.5)
+        for bad in (live.replace('Martin Lee', 'Alice'), live.replace('service 102', 'service 112'),
+                    live.replace('"emojiDrawn": 1', '"emojiDrawn": 0'), live.replace('"42:0:101", ', ''),
+                    live + '\nbeat {"action":"command","name":"freezeHistory"}'):
+            with self.assertRaises(ValueError):
+                c.check_checklist(cold + bad, plan)
+
     def test_tag_selection_requires_two_native_swaps_on_the_pressed_chip(self):
         plan = dict(warmup=True, checks=dict(savedTags=dict(chip='t05✅', scrollTo='t03🔑')))
         rows = [dict(cue='browse', action='scroll', toItem='t03🔑', to=98, actual=4.9, duration=1,

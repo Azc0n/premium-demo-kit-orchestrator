@@ -1,27 +1,40 @@
 {
-  "frames": 654,
+  "frames": 600,
+  "dustSpeed": 4.5,
+  "motion": {
+    "attach": {"hold": 0.05},
+    "checklist": {"hold": 0.05, "bounce": {
+      "distance": 14, "rebound": 0.11,
+      "down": {"duration": 0.116667}, "up": {"duration": 0.316667}
+    }},
+    "send": {"hold": 0.05}
+  },
+  "checks": {
+    "loop": ["t0", "end"],
+    "loopRegions": {"header":[0,0,720,211], "party":[0,211,720,669], "messages":[0,880,720,100], "composer":[0,980,720,100]}
+  },
   "cues": [
-    {"id": "playSticker0", "match": "playSticker", "at": -0.5},
-    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
-    {"id": "attach", "match": "tap", "after": "logGeometry1", "delay": 0.4, "settled": "@chat", "role": "large"},
-    {"id": "checklist", "match": "tap", "after": "attach", "delay": 0.566667, "settled": "checklist", "role": "accent"},
-    {"id": "type4", "match": "type", "after": "checklist", "delay": 0.583333, "role": "text"},
-    {"id": "type5", "match": "type", "after": "type4", "delay": 0.566667, "role": "text"},
-    {"id": "type6", "match": "type", "after": "type5", "delay": 0.216667, "role": "text"},
-    {"id": "type7", "match": "type", "after": "type6", "delay": 0.216667, "role": "text"},
-    {"id": "type8", "match": "type", "after": "type7", "delay": 0.233333, "role": "text"},
-    {"id": "type9", "match": "type", "after": "type8", "delay": 0.233333, "role": "text"},
-    {"id": "send", "match": "tap", "after": "type9", "delay": 1.0, "settled": "send", "role": "large", "sends": true},
-    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.083333},
-    {"id": "remoteTodoCompletion12", "match": "remoteTodoCompletion", "after": "confirmSentMessages", "delay": 1.316667, "role": "accent"},
-    {"id": "remoteTodoCompletion13", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion12", "delay": 0.516667, "role": "accent"},
-    {"id": "remoteTodoCompletion14", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion13", "delay": 0.516667, "role": "accent"},
-    {"id": "remoteTodoCompletion15", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion14", "delay": 0.516667, "role": "accent"},
-    {"id": "remoteTodoCompletion16", "match": "remoteTodoCompletion", "after": "remoteTodoCompletion15", "delay": 0.516667, "role": "accent"},
-    {"id": "playSticker17", "match": "playSticker", "at": 8.7, "params": {"frame": 48}},
-    {"id": "freezeHistory", "match": "freezeHistory", "after": "playSticker17", "delay": 0.333333, "role": "large"},
-    {"id": "clearChat", "match": "clearChat", "after": "freezeHistory", "delay": 0.116667, "role": "large"},
-    {"id": "logGeometry20", "match": "logGeometry", "at": 10.833333},
-    {"id": "end", "match": "end", "at": 11.1}
+    {"id":"party", "match":"playSticker", "at":-0.5},
+    {"id":"start", "match":"logGeometry", "at":0, "checkBottom":true},
+    {"id":"attach", "match":"tap", "after":"start", "settled":"@chat", "earliest":0.416667, "native":["glassIn"]},
+    {"id":"checklist", "match":"tap", "when":"attach", "settled":"checklist", "delay":0.10, "earliest":1.316667, "native":["bounce"]},
+    {"id":"title", "match":"type", "after":"checklist", "earliest":1.85, "delay":0.35, "typingStagger":0.031},
+    {"id":"cake", "match":"type", "after":"title", "earliest":2.333333, "delay":0.38, "typingStagger":0.018},
+    {"id":"decorations", "match":"type", "after":"cake", "earliest":2.5, "delay":0.12, "typingStagger":0.018},
+    {"id":"snacks", "match":"type", "after":"decorations", "earliest":2.666667, "delay":0.12, "typingStagger":0.018},
+    {"id":"drinks", "match":"type", "after":"snacks", "earliest":2.833333, "delay":0.12, "typingStagger":0.018},
+    {"id":"music", "match":"type", "after":"drinks", "earliest":3.016667, "delay":0.12, "typingStagger":0.018},
+    {"id":"send", "match":"tap", "after":"music", "settled":"send", "role":"large", "window":0.26, "earliest":3.916667, "delay":0.5, "sends":true, "messageCount":1},
+    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.066667, "earliest":4.18},
+    {"id":"done1", "match":"remoteTodoCompletion", "when":"confirm", "earliest":5.5, "delay":0.95, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"id":"done2", "match":"remoteTodoCompletion", "when":"done1", "earliest":6.0, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"id":"done3", "match":"remoteTodoCompletion", "when":"done2", "earliest":6.5, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"id":"done4", "match":"remoteTodoCompletion", "when":"done3", "earliest":7.0, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"id":"done5", "match":"remoteTodoCompletion", "when":"done4", "earliest":7.5, "delay":0.35, "checkBottom":true, "tracksMessage":true, "messageCount":1},
+    {"match":"playSticker", "omit":true},
+    {"match":"freezeHistory", "omit":true},
+    {"id":"cleanup", "match":"clearChat", "deleteBatch":true, "when":"done5", "earliest":8.616667, "delay":0.9, "checkBottom":true, "params":{"loadedBatch":true}},
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":9.966667, "latest":10.15, "checkBottom":true},
+    {"id":"end", "match":"end", "after":"finish", "earliest":10.18, "delay":0.05}
   ]
 }

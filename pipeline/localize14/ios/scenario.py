@@ -124,9 +124,10 @@ def validate_dependencies(beats, deadline):
         if cue.get('tracksEffect') and not (cue.get('sends') or beat.get('name') == 'deliver'):
             raise ValueError(f'No message for effect {name}')
         if cue.get('tracksMessage'):
-            if (cue.get('sends') or (beat['action'] != 'tap' and beat.get('name') != 'injectMessage')
+            single = beat.get('name') in ('injectMessage', 'remoteTodoCompletion')
+            if (cue.get('sends') or (beat['action'] != 'tap' and not single)
                     or type(cue.get('messageCount')) is not int or cue['messageCount'] < 1
-                    or (beat.get('name') == 'injectMessage' and cue['messageCount'] != 1)):
+                    or (single and cue['messageCount'] != 1)):
                 raise ValueError(f'Invalid direct message for {name}')
         target = cue.get('settled', '')
         if target == '@articleEnd' and (beat.get('target') != 'editor.send' or
@@ -385,6 +386,10 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             row['dragRing'] = beat.get('params', {}).get('ring', True)
             if directed:
                 row['dragDuration'] = beat.get('params', {}).get('duration', .6)
+        if beat.get('name') == 'remoteTodoCompletion' and beat['cue'].get('tracksMessage'):
+            if type(params.get('itemId')) is not int or params['itemId'] < 1 or not params.get('by'):
+                raise ValueError('Missing task or member for a checklist completion')
+            row['task'] = dict(item=params['itemId'], member=params['by'])
         if directed and beat.get('name') == 'slideReset':
             row['slideDuration'] = beat.get('params', {}).get('duration', .667)
         if beat.get('name') == 'deleteSent' and beat.get('params', {}).get('dust'):
@@ -529,7 +534,12 @@ def verify_pass(plan, beats, receipts, warmup=False, bottom=(), dust=(), sheet=(
     if len(bottom) != len(required) or {row['cue'] for row in bottom} != required:
         raise ValueError('Missing or unexpected chat position checks')
     for row in bottom:
-        parent = completed.get(actions[row['cue']]['cue'].get('when'))
+        # demoHistoryMessage(0) reports the last content bubble. A chain of
+        # service notices moves it up but never replaces the checklist.
+        source = actions[row['cue']]['cue'].get('when')
+        while source and actions[source].get('name') == 'remoteTodoCompletion':
+            source = actions[source]['cue'].get('when')
+        parent = completed.get(source)
         if not math.isfinite(row['gap']) or row['gap'] < 0:
             raise ValueError('Latest message covered by the composer')
         if parent and parent['event'] in ('received', 'confirmed', 'shortcut') and row['id'] not in parent['ids']:

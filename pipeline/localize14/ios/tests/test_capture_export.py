@@ -330,6 +330,20 @@ class CaptureExportTests(unittest.TestCase):
         recover_bursts(ticks, protected, [dict(frame=2), dict(frame=12)])
         self.assertEqual(protected.tolist(), original.tolist())
 
+    def test_tap_can_use_its_first_late_update_without_moving_either_neighbour(self):
+        ticks = np.array([0., 1., 1.9, 3.6, 3.9, 4.3, 4.9, 6.])
+        selected = c.slots(ticks / 60, 7)
+        self.assertEqual(selected.tolist(), [0, 1, 2, 2, 5, 6, 7])
+        taps = [dict(frame=3)]
+        for t in (3.9, 3.85):
+            late = ticks.copy()
+            late[3] = t
+            unchanged = selected.copy()
+            self.assertEqual(recover_bursts(late, unchanged, taps), [])
+            self.assertEqual(unchanged.tolist(), selected.tolist())
+        self.assertEqual(recover_bursts(ticks, selected, taps), [dict(first=3, until=4)])
+        self.assertEqual(selected.tolist(), [0, 1, 2, 3, 5, 6, 7])
+
     def test_native_scroll_preserves_distance_between_real_updates(self):
         rng = np.random.default_rng(42)
         page = rng.integers(0, 230, (620, 360), dtype=np.uint8)

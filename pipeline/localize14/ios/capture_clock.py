@@ -274,6 +274,15 @@ def recover_bursts(ticks, mapping, contacts=()):
         # only when it immediately catches up, leaving the choice of phase
         # within each tick to the image comparisons below.
         dense = i+3 < len(mapping) and mapping[i+3] - source >= 4
+        # A tap can delay the next vsync just past the midpoint. If a
+        # burst follows, take the first real post-contact picture for that
+        # slot only. The main recovery below must never cross the touch.
+        if (dense and i + 1 in taps and 1.5 <= gap < 2.5
+                and i + 1 <= ticks[source+1] <= i + 1.8
+                and ticks[source+1] < ticks[source+2] <= ticks[mapping[i+2]]):
+            mapping[i+1] = source+1
+            recovered.append(dict(first=i+1, until=i+2))
+            continue
         # A phase crossing just before the stall can split one freeze in
         # two. Include the straddling update when recovering that burst.
         following = np.diff(ticks[source+1:source+4])

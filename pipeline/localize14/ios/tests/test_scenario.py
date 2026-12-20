@@ -541,6 +541,28 @@ class ReceiptTests(unittest.TestCase):
             dict(cue='reset', at=2.25, event='removed', ids=['peer:c2', 'peer:c1']),
         ]
 
+    def test_marks_keep_the_confirmed_checklist_above_the_composer(self):
+        plan = dict(beats=self.plan['beats'][:2] + [
+            dict(action='command', name='remoteTodoCompletion', cue=dict(
+                id=key, when=parent, tracksMessage=True, messageCount=1, checkBottom=True))
+            for key, parent in [('first', 'ack1'), ('second', 'first')]] + [
+            dict(action='command', name='deleteSent', cue=dict(id='reset', when='second', checkBottom=True))])
+        validate_dependencies(plan['beats'], 3)
+        rows = [dict(cue=b['cue']['id'], action=b['action'], actual=i / 2)
+                for i, b in enumerate(plan['beats'])]
+        events = self.events[:2] + [
+            dict(cue='first', at=1.04, event='received', ids=['peer:notice1']),
+            dict(cue='second', at=1.54, event='received', ids=['peer:notice2']),
+            dict(cue='reset', at=2.1, event='removed', ids=['peer:c1', 'peer:notice1', 'peer:notice2'])]
+        bottom = [dict(cue=key, id='peer:c1', gap=gap)
+                  for key, gap in [('first', 10), ('second', 34), ('reset', 58)]]
+        verify_pass(plan, rows, events, bottom=bottom)
+        with self.assertRaisesRegex(ValueError, 'different message'):
+            verify_pass(plan, rows, events, bottom=bottom[:2] + [dict(bottom[2], id='peer:notice2')])
+        plan['beats'][2]['cue']['messageCount'] = 2
+        with self.assertRaisesRegex(ValueError, 'Invalid direct message'):
+            validate_dependencies(plan['beats'], 3)
+
     def test_two_sends_one_reset(self):
         validate_dependencies(self.plan['beats'], 3)
         verify_pass(self.plan, self.rows, self.events, warmup=True)

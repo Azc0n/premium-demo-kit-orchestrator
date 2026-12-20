@@ -284,6 +284,14 @@ The files under `direction/` specify the order, overlaps, interface readiness ch
 
 The demo client applies the selected curve to eligible short layer animations in each cue's window. Repeating animations and media retain their clocks. The JSON report records layer counts, gestures, navigation and readiness under `direction`. A count of zero means that the cue did not retime any matching layer. The checks reject incomplete gestures, missing receipts and actions outside the clip. Review the MP4 for content and pacing even if the motion detector is clear.
 
+### Checklists
+
+Run `./render.sh --ios todo --check` and then `./render.sh --ios todo` on the same simulator. The [600-frame timeline](direction/todo.json) opens the attachment picker from the paperclip and waits for the glass transition and the Checklist button. The title and five tasks use the shared text animation with the catalog’s delay between letters. Rehearsal loads the animated emoji before recording.
+
+The first check waits for the sent checklist. Each following check waits for the previous service message to be stored, with the original half-second rhythm as the earliest schedule. The client tracks all six message IDs for a single native deletion. The content bubble above the composer remains the checklist while the service rows accumulate. The pug keeps one clock for the full loop. During the 400 ms after a task is typed or checked, the exporter uses the same motion tracking as the article editor to select whole source frames when a row and its emoji update separately.
+
+Use `python pipeline/localize14/ios/tests/check_todo.py outputs/Directed-iOS/todo.mp4 /path/to/english/reference.mp4` to compare the exported frames against the English reference. It checks presentation timestamps, the visible card, five purple checkmarks, removal and the loop seam. The color and position tests assume the English light theme. The client log verifies task IDs, authors and emoji readiness. Inspect text and movement in the video as well.
+
 ### Saved Messages tags
 
 Run `./render.sh --ios saved_tags --check` and then `./render.sh --ios saved_tags` on the same simulator. The [601-frame timeline](direction/saved_tags.json) opens Saved Messages and long-presses the anniversary reminder. Rehearsal dismisses the menu so the message starts untagged. During recording a single ✅ flies from the menu to the reminder. Search opens without focusing the field. The strip moves once to the key, then two taps on ✅ filter the list and clear the filter before returning to Chats.
@@ -423,6 +431,7 @@ The adjacent JSON keeps these measurements separate.
 | `clock.source_pts`, `clock.time_base`, `clock.offset_ms` | Selected source timestamps, their unit and deviation from the 60 Hz grid |
 | `clock.long_intervals` | More than 25 ms between selected pictures, even when intermediate updates exist |
 | `clock.reordered_at`, `clock.retained_updates` | Reordered source indices and output indices where a separate update was kept |
+| `clock.recovered_bursts` | Output intervals filled with real updates from the same take. A late update on a tap can fill that slot alone if it arrived within 0.8 frames and the following slot has a later image. |
 | `repeated_source_slots` | Output frames that reused the previous source index |
 
 A unique source index does not guarantee a distinct visual frame. None of these measurements alone estimates perceptual judder.

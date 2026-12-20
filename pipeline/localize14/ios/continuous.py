@@ -55,6 +55,36 @@ def list_scroll_intervals(log):
     return [(float(start), float(duration)) for duration, start in events]
 
 
+def check_checklist(log, plan):
+    """Match the localized task order, client writes and native service IDs."""
+    tasks = [(b['cue']['id'], b['task']) for b in plan['beats'] if 'task' in b]
+    expected = [(t['item'], t['member']) for _, t in tasks]
+    fields = ['todo.title'] + [f'todo.item[{i}]' for i in range(len(tasks))]
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        beats = log_rows(log, prefix + 'beat ')
+        typed = [b for b in beats if b['action'] == 'type']
+        if ([b['target'] for b in typed] != fields or any(not b.get('text') for b in typed)
+                or any(b.get('name') == 'freezeHistory' for b in beats)):
+            raise ValueError('Expected a live checklist with a title and all tasks in order')
+        # Rehearsal populates the emoji cache. Every attachment must be drawn
+        # on insertion during capture, before the first glyph is animated.
+        if not prefix and any(b.get('emoji') != 1 or b.get('emojiDrawn') != 1 for b in typed[1:]):
+            raise CaptureMiss('Checklist emoji missing at the start of typing')
+        writes = re.findall('^' + prefix + r'command remoteTodoCompletion: task (\d+) by (.+?) -> service (\d+) ', log, re.M)
+        if [(int(n), name) for n, name, _ in writes] != expected:
+            raise ValueError('Wrong checklist completion order or member')
+        messages = log_rows(log, prefix + 'message ')
+        services = [e for e in messages if e['event'] == 'received']
+        if [(e['cue'], e['ids'][0].split(':')[-1]) for e in services] != [
+                (key, write[2]) for (key, _), write in zip(tasks, writes)]:
+            raise ValueError('Checklist service message does not match the stored completion')
+        removed = [e['ids'] for e in messages if e['event'] == 'removed']
+        if len(removed) != 1 or len(removed[0]) != len(tasks) + 1:
+            raise ValueError('Expected one deletion for the checklist and its service messages')
+    return dict(emoji_drawn=sum(b['emojiDrawn'] for b in typed[1:]), removed=len(removed[0]),
+                completions=[dict(**task, cue=cue, at=e['at']) for (cue, task), e in zip(tasks, services)])
+
+
 def check_saved_tags(log, plan):
     """Verify one strip movement and both real list swaps in each pass."""
     spec = plan['checks']['savedTags']
@@ -436,6 +466,16 @@ def events(root):
     if 'stickerFlight' in plan['checks']:
         from sticker_flight import verify
         report['sticker_flight'] = verify(plan['checks']['stickerFlight'], log, plan['warmup'], actions, beats, FPS)
+    if any('task' in b for b in plan['beats']):
+        checklist = report['checklist'] = check_checklist(log, plan)
+        # A new row and its emoji can commit separately within a display
+        # tick. Use the same whole-frame selection as the article reflow
+        # while the native rows move, anchored to the actual insertions.
+        for b in beats:
+            if b['action'] == 'type' and b['target'].startswith('todo.item['):
+                report['transitions'].append(dict(id=b['cue'], part='reflow', at=b['actual'], duration=.4))
+        for task in checklist['completions']:
+            report['transitions'].append(dict(id=task['cue'], part='reflow', at=task['at'], duration=.4))
     if 'savedTags' in plan['checks']:
         report['saved_tags'] = check_saved_tags(log, plan)
     if 'article' in plan['checks']:

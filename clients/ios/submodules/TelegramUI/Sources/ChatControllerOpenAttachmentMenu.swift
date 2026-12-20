@@ -531,6 +531,8 @@ extension ChatControllerImpl {
                     attachmentController.demoSheetMotion = { entering in
                         OfflineDemoScriptRunner.shared?.attachmentMotion(entering: entering)
                     }
+                }
+                if attachmentController.demoGlassOpening != nil || OfflineDemoScript.sendsDraftAsCaption {
                     attachmentController.demoTabMotion = {
                         OfflineDemoScriptRunner.shared?.tabMotion()
                     }

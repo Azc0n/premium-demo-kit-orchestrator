@@ -2734,6 +2734,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 self.animateBlockedScreenshot(move, entering: name == "hideMessages")
             } else if let cue = beat.cue, name == "confirmSentMessages" {
                 self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, cue.tracksMessage == true, name == "remoteTodoCompletion" {
+                self.remoteTodoCompletion(taskId: Int32(beat.params?["itemId"]?.doubleValue ?? 0),
+                                          by: beat.params?["by"]?.stringValue ?? "", cue: cue.id)
             } else if let cue = beat.cue, cue.tracksMessage == true, name == "injectMessage" {
                 self.injectMessage(markdown: beat.params?["text"]?.stringValue ?? "",
                                    timestampOffset: Int32(beat.params?["timestampOffset"]?.doubleValue ?? 1), cue: cue.id)
@@ -3706,7 +3709,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// todo: member `by` (a seeded contact's name) marks task `taskId` of the open chat's newest checklist done, as the
     /// server would deliver it (`offlineDemoRemoteTodoCompletion`: the completion and the "… marked … as done" service
     /// message, which the warm-up reset and clearChat delete with the session's messages).
-    func remoteTodoCompletion(taskId: Int32, by name: String) {
+    func remoteTodoCompletion(taskId: Int32, by name: String, cue: String? = nil) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("remoteTodoCompletion: no chat on screen")
             return
@@ -3716,18 +3719,28 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         let start = self.now
-        self.resolvePeers(named: [name]) { [weak self] ids in
-            guard let self, let authorId = ids.first else {
-                self?.fail("remoteTodoCompletion: no seeded peer '\(name)'")
+        let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
+        self.resolvePeers(named: [name]) { [weak self, weak pass] ids in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            guard let authorId = ids.first else {
+                self.fail("remoteTodoCompletion: no seeded peer '\(name)'")
                 return
             }
             let timestamp = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
-            let pass = self.messagePass
             let _ = (offlineDemoRemoteTodoCompletion(account: self.context.account, peerId: peerId, taskId: taskId, authorId: authorId, timestamp: timestamp)
             |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
-                if let id { pass?.owned.insert(id) }
-                guard let self else {
-                    return
+                guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+                if let cue {
+                    guard let id, id.peerId == peerId, pass.owned.insert(id).inserted else {
+                        self.fail("remoteTodoCompletion: missing or duplicate service message for \(cue)")
+                        return
+                    }
+                    pass.inFlight.remove(cue)
+                    self.messageEvent("received", cue: cue, ids: [id])
+                    self.timeline?.didComplete(cue, at: self.now)
+                } else if let id {
+                    pass.owned.insert(id)
                 }
                 self.log("command remoteTodoCompletion: task \(taskId) by \(name) -> service \(id.map { "\($0.id)" } ?? "none: no checklist") (asked \(self.round3(start)), stored \(self.round3(self.now)))")
             })

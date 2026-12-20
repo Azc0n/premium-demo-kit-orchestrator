@@ -11,6 +11,34 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_todo_keeps_the_catalog_story_and_waits_for_each_mark(self):
+        take = read(P/'catalog.json')['todo']
+        script = take['script']
+        original = [(b.get('target'), b.get('text')) for b in script['beats'] if b.get('target')]
+        plan = apply_timeline(script, take['profile'], directed=True)
+        self.assertEqual(original, [(b.get('target'), b.get('text')) for b in script['beats'] if b.get('target')])
+        self.assertEqual(plan['frames'], 600)
+        self.assertTrue(plan['warmup'])
+        self.assertTrue(script['dustServiceMessages'])
+        steps = {b['cue']['id']: b for b in script['beats']}
+        self.assertEqual(steps['attach']['cue']['native'], ['glassIn'])
+        self.assertEqual(steps['checklist']['cue']['when'], 'attach')
+        self.assertIn('bounce', steps['checklist']['motion'])
+        self.assertEqual([b['typingStagger'] for b in plan['beats'] if b['action'] == 'type'],
+                         [.031] + [.018] * 5)
+        tasks = [b for b in plan['beats'] if 'task' in b]
+        self.assertEqual([b['task']['member'] for b in tasks], ['Alice', 'Martin Lee', 'Patrick Brown', 'Alice', 'Emily'])
+        self.assertEqual([b['task']['item'] for b in tasks], [1, 2, 3, 4, 5])
+        self.assertEqual([b['cue']['earliest'] for b in tasks], [5.5, 6, 6.5, 7, 7.5])
+        self.assertEqual([b['cue']['when'] for b in tasks], ['confirm', 'done1', 'done2', 'done3', 'done4'])
+        self.assertTrue(all(b['cue']['messageCount'] == 1 for b in tasks))
+        self.assertFalse(any(b.get('name') in ('clearChat', 'freezeHistory') for b in script['beats']))
+        self.assertEqual(sum(b.get('name') == 'playSticker' for b in script['beats']), 1)
+        self.assertEqual(steps['cleanup']['cue']['when'], 'done5')
+        self.assertEqual(steps['cleanup']['name'], 'deleteSent')
+        self.assertEqual(steps['cleanup']['params'], dict(dust=True, loadedBatch=True, includeIncoming=True))
+        self.assertEqual(steps['finish']['cue']['settled'], '@dust:cleanup')
+
     def test_saved_tags_keeps_the_catalog_toggle_and_one_native_scroll(self):
         take = read(P/'catalog.json')['saved_tags']
         script = take['script']
