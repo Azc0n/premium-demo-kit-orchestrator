@@ -608,17 +608,21 @@ class DirectedTests(unittest.TestCase):
         archive = catalog['advanced_chat_management']
         plan = apply_timeline(archive['script'], archive['profile'], directed=True)
         drags = [b for b in plan['beats'] if b.get('dragRing')]
-        self.assertEqual(plan['frames'], 285)
+        self.assertEqual(plan['frames'], 345)
         self.assertTrue(plan['checks']['folderReorder'])
         self.assertEqual([round(b['cue']['earliest'] * 60) for b in drags], [99, 218])
         self.assertEqual([round(b['dragDuration'] * 60) for b in drags], [50, 50])
         self.assertEqual([b['cue']['ringDelayFrames'] for b in drags], [1, 1])
         self.assertEqual([c['messages'][0]['time'] for c in archive['profile']['contacts'][:2]],
                          ['7:45:05 PM', '7:30:05 PM'])
-        for b in archive['script']['beats']:
+        movements = [b for b in archive['script']['beats'] if b.get('name') in ('dragTab', 'unarchiveFly')]
+        self.assertEqual([b['name'] for b in movements], ['dragTab', 'dragTab', 'unarchiveFly'])
+        self.assertEqual(movements[-1]['cue']['after'], 'restoreAll')
+        self.assertFalse(movements[-1]['params']['offscreen'])
+        for b in movements:
             if b.get('name') == 'dragTab':
                 self.assertEqual(b['duration'], b['params']['duration'])
-                self.assertLess(b['params']['pageLead'], b['duration'])
+                self.assertEqual(b['params']['select'], 'none')
 
     def test_dismissal_checks_the_real_layers_without_changing_other_cues(self):
         plan = dict(beats=[dict(action='command', name='dismissOverlays',

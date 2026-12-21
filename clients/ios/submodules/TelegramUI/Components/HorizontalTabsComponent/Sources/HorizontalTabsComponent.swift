@@ -468,14 +468,17 @@ public final class HorizontalTabsComponent: Component {
         private var demoReorderEnded: (() -> Void)?
         /// The dragged order is kept until the component's tabs arrive in that order (the save is asynchronous).
         private var demoPendingOrder: Bool = false
+        // The travelling glass owns selection until the order has settled.
+        private var demoSelectionInFlight = false
 
         private var demoDragAnimator: ConstantDisplayLinkAnimator?
         private var demoLastOffset: CGFloat = 0.0
 
         /// Reorder using the live strip. Export the exact centre of the lifted
         /// label at 60 Hz so the touch indicator follows its lift and settling.
-        public func demoDragTab(id: AnyHashable, onto: AnyHashable, duration: Double, ended: @escaping () -> Void) -> [CGPoint]? {
+        public func demoDragTab(id: AnyHashable, onto: AnyHashable, duration: Double, keepSelection: Bool = false, ended: @escaping () -> Void) -> [CGPoint]? {
             guard let component = self.component, self.reorderingItem == nil, self.window != nil,
+                  !self.demoSelectionInFlight,
                   let regular = self.itemViews[id]?.regularView.view, let target = self.itemViews[onto]?.regularView.view,
                   let adjacent = component.tabs.first(where: { $0.id == onto }), case let .title(otherTitle) = adjacent.content,
                   let tab = component.tabs.first(where: { $0.id == id }), case let .title(title) = tab.content, !title.text.isEmpty else {
@@ -489,26 +492,32 @@ public final class HorizontalTabsComponent: Component {
             }
             let startFrame = regular.convert(regular.bounds, to: self)
             let targetFrame = target.convert(target.bounds, to: self)
-            // to the dragged tab's own slot after the swap (stage 2: the pill sets down into it): right of the tab
-            // dropped onto when moving right, on its left edge when moving left. The strip swaps the two once the lifted
-            // tab's centre passes the other's, which this end lies beyond (the tab dropped onto is the wider one here).
+            // The two labels move by the widths of each other's original slots.
+            let carriesSelection = keepSelection && component.selectedTab == id
+            let ownWidth = self.itemViews[id]?.selectionFrame.width ?? startFrame.width
+            let restingSize = CGSize(width: ownWidth, height: self.layoutData?.lensSize.height ?? startFrame.height)
             let movesRight = targetFrame.midX >= startFrame.midX
             let slotWidth = self.itemViews[onto]?.selectionFrame.width ?? targetFrame.width
             let endMidX = startFrame.midX + (movesRight ? slotWidth : -slotWidth)
             let distance = endMidX - startFrame.midX
-            let adjacentDistance = (movesRight ? -1.0 : 1.0) * (self.itemViews[id]?.selectionFrame.width ?? startFrame.width)
+            let adjacentDistance = (movesRight ? -1.0 : 1.0) * ownWidth
             let start = CGPoint(x: startFrame.midX, y: startFrame.midY)
             self.demoLastOffset = 0.0
+            if carriesSelection {
+                self.demoSelectionInFlight = true
+                self.updateScrolling(transition: .immediate)
+            }
             self.beginReordering(at: start)
             guard self.reorderingItem != nil else {
                 HorizontalTabsComponent.View.demoReorderArmed = false
                 self.demoReorderEnded = nil
+                self.demoPendingOrder = false
+                self.demoSelectionInFlight = false
+                self.updateScrolling(transition: .immediate)
                 return nil
             }
             let startTime = CACurrentMediaTime()
-            // The glass capsule carries a single copy of the tab label
-            // with a shadow carrying the tab's label, over the strip (the strip's own lifted item is translucent and its
-            // label printed over the tab it passed); the dragged item itself is hidden under it
+            // Use one view for the selected background, glass, shadow and title.
             var pill: UIView?
             let neighbour = UILabel()
             let replicas: [UIView?] = [regular, self.itemViews[id]?.selectedView.view, target, self.itemViews[onto]?.selectedView.view]
@@ -521,10 +530,14 @@ public final class HorizontalTabsComponent: Component {
                 snapshot.font = Font.medium(15.0)
                 snapshot.textColor = UIColor(white: 0.1, alpha: 1.0)
                 snapshot.sizeToFit()
-                // as wide as the tab itself: wider, the pill resting in its slot after the drop covered the neighbour's
-                // unread badge (take acm_ios_s2_9 f147-f160)
-                let plate = UIView(frame: self.convert(startFrame, to: window).insetBy(dx: -1.0, dy: -1.0))
-                plate.backgroundColor = .clear
+                let origin = self.convert(startFrame, to: window)
+                let plate = UIView(frame: origin.insetBy(dx: -1.0, dy: -1.0))
+                if carriesSelection {
+                    plate.bounds.size = restingSize
+                    plate.center = origin.center
+                    plate.backgroundColor = component.theme.overallDarkAppearance
+                        ? UIColor(white: 1.0, alpha: 0.1) : UIColor(white: 0.0, alpha: 0.075)
+                }
                 plate.layer.allowsGroupOpacity = true
                 plate.layer.cornerRadius = plate.bounds.height / 2.0
                 plate.layer.shadowColor = UIColor.black.cgColor
@@ -567,12 +580,12 @@ public final class HorizontalTabsComponent: Component {
                     let settle = smooth((u - 0.74) / 0.26)
                     let p = smooth((u - 0.10) / 0.66) * 1.032 - 0.032 * settle
                     let smoothLift = smooth(u / 0.24) * (1 - smooth((u - 0.60) / 0.37))
-                    let lift = movesRight ? 0.305 : 0.235
-                    let y = center.y - CGFloat(smoothLift * (movesRight ? 4.2 : 2.8))
+                    let lift = carriesSelection ? 0.19 : (movesRight ? 0.305 : 0.235)
+                    let y = center.y - CGFloat(smoothLift * (carriesSelection ? 6.0 : (movesRight ? 4.2 : 2.8)))
                     let point = CGPoint(x: center.x + distance * CGFloat(p), y: y)
                     positions.append(NSValue(cgPoint: point))
                     path.append(point)
-                    let crossing = smooth((u - 0.20) / 0.44)
+                    let crossing = smooth((u - 0.18) / 0.50)
                     neighbourPositions.append(NSNumber(value: Double(neighbourCenter.x) + Double(adjacentDistance) * crossing))
                     scales.append(NSNumber(value: 1.0 + lift * smoothLift - 0.018 * sin(settle * .pi)))
                     glassAlphas.append(NSNumber(value: smoothLift))
@@ -625,7 +638,7 @@ public final class HorizontalTabsComponent: Component {
                 slide.fillMode = .both
                 neighbour.layer.add(slide, forKey: "demoDragTab.neighbour")
                 let alpha = CAKeyframeAnimation(keyPath: "opacity")
-                alpha.values = [1.0, 1.0, 0.06, 0.06, 1.0, 1.0]
+                alpha.values = [1.0, 1.0, 0.17, 0.17, 1.0, 1.0]
                 alpha.keyTimes = [0, 0.21, 0.355, 0.485, 0.63, 1]
                 alpha.beginTime = slide.beginTime
                 alpha.duration = duration
@@ -666,6 +679,10 @@ public final class HorizontalTabsComponent: Component {
                         replica.layer.sublayerTransform = CATransform3DIdentity
                         replica.alpha = 1
                         replica.isHidden = false
+                    }
+                    if let self, self.demoSelectionInFlight {
+                        self.demoSelectionInFlight = false
+                        self.updateScrolling(transition: .immediate)
                     }
                     neighbour.removeFromSuperview()
                     liftedPlate?.removeFromSuperview()
@@ -1136,7 +1153,7 @@ public final class HorizontalTabsComponent: Component {
                 isLifted = false
             }
             let lensSize = layoutData.lensSize
-            self.lensView.update(size: lensSize, selectionOrigin: CGPoint(x:  -self.scrollView.contentOffset.x + layoutData.selectedItemFrame.minX, y: 0.0), selectionSize: CGSize(width: layoutData.selectedItemFrame.width, height: lensSize.height), inset: 0.0, liftedInset: 6.0, isDark: component.theme.overallDarkAppearance, isLifted: isLifted, isCollapsed: layoutData.isSelectionHidden, transition: transition)
+            self.lensView.update(size: lensSize, selectionOrigin: CGPoint(x:  -self.scrollView.contentOffset.x + layoutData.selectedItemFrame.minX, y: 0.0), selectionSize: CGSize(width: layoutData.selectedItemFrame.width, height: lensSize.height), inset: 0.0, liftedInset: 6.0, isDark: component.theme.overallDarkAppearance, isLifted: isLifted && !self.demoSelectionInFlight, isCollapsed: layoutData.isSelectionHidden || self.demoSelectionInFlight, transition: self.demoSelectionInFlight ? .immediate : transition)
             
             transition.setPosition(view: self.selectedScrollView, position: CGRect(origin: CGPoint(), size: lensSize).center)
             transition.setBounds(view: self.selectedScrollView, bounds: CGRect(origin: CGPoint(x: self.scrollView.contentOffset.x, y: 0.0), size: lensSize))

@@ -8295,7 +8295,7 @@ enum OfflineDemoResetSlide {
                 self?.demoSlidePage(to: entry, returning: select == "dragged", start: start, log: log)
             }
         }
-        return tabsView.demoDragTab(id: fromId, onto: ontoId, duration: duration, ended: { [weak self, weak tabsView] in
+        return tabsView.demoDragTab(id: fromId, onto: ontoId, duration: duration, keepSelection: select == "none", ended: { [weak self, weak tabsView] in
             log?("tabs drop: ids \(tabsView?.reorderedItemIds.map { $0.map { "\($0.base)" }.joined(separator: ",") } ?? "nil")")
             let saved = self?.reorderingDonePressed() ?? false
             log?("tabs drop saved \(saved)")

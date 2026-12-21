@@ -68,12 +68,17 @@ def chat_sticker_window(log, beats):
 def check_folder_reorder(log, plan, taps):
     """Verify both real reorder operations and the two sampled contacts."""
     expected = ['archiveFly: prepared 3 cards in ', 'archiveFly: 3 rows, one transaction, ',
-                'page slide to ', 'tabs drop saved true', 'archiveFly: restored 3 rows while Family is visible',
-                'page slide to ', 'tabs drop saved true']
-    markers = '|'.join(map(re.escape, dict.fromkeys(expected)))
+                'tabs drop saved true', 'tabs drop saved true', 'unarchiveFly: following rows travel ',
+                'unarchiveFly: 3 cards, ',
+                'unarchiveFly: card 1 unarchived', 'unarchiveFly: card 2 unarchived',
+                'unarchiveFly: card 3 unarchived', 'unarchiveFly: cards fade at ']
+    markers = '|'.join(map(re.escape, dict.fromkeys(expected + ['page slide to ', 'archiveFly: restored '])))
     for prefix in ('warmup ', '') if plan['warmup'] else ('',):
         if re.findall('^' + prefix + '(' + markers + ')', log, re.M) != expected:
-            raise CaptureMiss(f'Incomplete archive and folder switch during {prefix or "recording"}')
+            raise CaptureMiss(f'Expected two reorders on the same page before the archive return during {prefix or "recording"}')
+        rows = re.findall('^' + prefix + r'unarchiveFly: cards fade at .* rows (.+)$', log, re.M)
+        if rows != [', '.join(f'{i}: dy 0 alpha 1.0' for i in range(1, 4))]:
+            raise CaptureMiss(f'The returning cards did not land on their rows: {rows}')
         orders = [ids.split(',') for ids in re.findall('^' + prefix + r'tabs drop: ids (.+)$', log, re.M)]
         # HorizontalTabsComponent represents All by Int32.min.
         if (len(orders) != 2 or len(orders[1]) < 2 or orders[1][0] != str(-2**31)
@@ -1162,6 +1167,13 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
                 write(manifest, selection)
                 continue
             report = render(root, take / 'take.mp4', rings=rings, loop_preview=loop_preview)
+            if lang == 'en' and 'folder_reorder' in report and rings:
+                from folder_reorder import inspect_export
+                try:
+                    report['folder_reorder']['visual'] = inspect_export(take / 'take.mp4', report)
+                except ValueError as exc:
+                    raise CaptureMiss(f'Folder reorder: {exc}') from exc
+                write(take / 'take.json', report)
             if lang == 'en' and scene == 'todo' and options.get('directed'):
                 # Smooth flow alone cannot detect two animations ending
                 # on different ticks. Use the same whole-take retry budget.

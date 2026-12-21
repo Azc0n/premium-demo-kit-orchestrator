@@ -92,6 +92,16 @@ def compose(key, script, data):
     if '/' in key or not path.is_file():
         raise ValueError(f'No whole-feature direction for {key}')
     spec = read(path)
+    if spec.get('checks', {}).get('folderReorder'):
+        # All remains selected. Keep the localized rows in the archive
+        # until both drops have completed on the unchanged chat list.
+        beats = script['beats']
+        outward, back = [b for b in beats if b.get('name') == 'dragTab']
+        restore, = [b for b in beats if b.get('name') == 'unarchiveFly']
+        beats.remove(restore)
+        beats.insert(beats.index(back) + 1, restore)
+        if outward['params']['from'] != back['params']['from']:
+            raise ValueError('Both drags must carry the same folder')
     if spec.get('checks', {}).get('badgeFlights'):
         from badge_flight import arm
         arm(script)

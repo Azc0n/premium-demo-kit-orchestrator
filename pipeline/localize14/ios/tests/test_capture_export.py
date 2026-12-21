@@ -19,18 +19,42 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
-    def test_folder_reorder_requires_both_drops_and_hidden_restoration(self):
+    def test_folder_selection_follows_all_in_both_slots(self):
+        from folder_reorder import inspect_order
+
+        def strip(all_x, family_x, selected_x):
+            pixels = np.full((142, 365, 3), 250, dtype=np.uint8)
+            pixels[48:105, selected_x-48:selected_x+48] = 231
+            pixels[67:86, all_x-13:all_x+13] = 20
+            pixels[70:81, family_x-36:family_x+36] = 20
+            return pixels
+
+        initial = strip(91, 220, 91)
+        frames = {0: initial, 1: strip(231, 104, 231), 2: initial}
+        self.assertEqual(len(inspect_order(frames, [0, 1, 2])), 3)
+        for bad in (initial, strip(231, 104, 104), strip(91, 220, 231)):
+            frames[1] = bad
+            with self.assertRaisesRegex(ValueError, 'selected All'):
+                inspect_order(frames, [0, 1, 2])
+
+    def test_folder_reorder_requires_both_drops_on_one_page_before_restoring_rows(self):
         events = ['archiveFly: prepared 3 cards in 10 ms', 'archiveFly: 3 rows, one transaction, rise 220 pt',
-                  'page slide to filter(2), list top 212', 'tabs drop: ids 2,-2147483648,3', 'tabs drop saved true',
-                  'archiveFly: restored 3 rows while Family is visible', 'page slide to all, list top 212',
-                  'tabs drop: ids -2147483648,2,3', 'tabs drop saved true']
+                  'tabs drop: ids 2,-2147483648,3', 'tabs drop saved true',
+                  'tabs drop: ids -2147483648,2,3', 'tabs drop saved true',
+                  'unarchiveFly: following rows travel 228 pt with card 3',
+                  'unarchiveFly: 3 cards, 23 frames each, landed by 550 ms',
+                  *[f'unarchiveFly: card {i} unarchived at +{i*83+227} ms' for i in range(1, 4)],
+                  'unarchiveFly: cards fade at +700 ms; rows 1: dy 0 alpha 1.0, 2: dy 0 alpha 1.0, 3: dy 0 alpha 1.0']
         log = '\n'.join(['warmup ' + line for line in events] + events)
         plan = dict(warmup=True, beats=[dict(dragRing=True, dragDuration=2/60)] * 2)
         taps = [dict(kind='drag', duration=2/60, x=x, y=170, to=[end, 170],
                      path=[[x, 170], [95, 166], [end, 170]]) for x, end in [(60, 130), (130, 60)]]
         self.assertEqual(c.check_folder_reorder(log, plan, taps)['lift_pt'], [4, 4])
         for bad in (log.replace('warmup tabs drop saved true', 'warmup tabs drop saved false'),
-                    log.replace('restored 3', 'restored 2'), log.replace(events[7], events[3])):
+                    log.replace(events[4], events[2]), log.replace('dy 0', 'dy 16'),
+                    log.replace('card 2 unarchived', 'card 1 unarchived'), log.replace(events[6], ''),
+                    log + '\npage slide to filter(2), list top 212',
+                    log + '\nwarmup archiveFly: restored 3 rows while Family is visible'):
             with self.assertRaises(c.CaptureMiss):
                 c.check_folder_reorder(bad, plan, taps)
         with self.assertRaises(ValueError):

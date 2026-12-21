@@ -309,23 +309,22 @@ The check reports timing differences on the original 60 Hz clocks. The new hando
 
 Run `./render.sh --ios advanced_chat_management --check` and then
 `./render.sh --ios advanced_chat_management` on the same slot. The
-[285-frame timeline](direction/advanced_chat_management.json) archives
-three chats in one transaction. The first drag selects Family. The app
-restores the chats while Family is visible and returns All to its first
-slot on the second drag. Each drag occupies its full `params.duration`
-on the client clock. Set `pageLead` in seconds from pickup to the start
-of the page slide. The client exports the moving label's centre at 60 Hz
-in `path`, including lift and overshoot. The finisher draws a single
-contact per drag using those coordinates. A one-frame `ringDelayFrames`
-allows for the first visible client update after pickup.
+[345-frame timeline](direction/advanced_chat_management.json) archives
+three chats, swaps All with Family and swaps them back. Both drags use
+`select: "none"` to keep All selected and the chat list stationary.
+The selected background, glass, shadow and label travel on the same view.
+The strip resumes drawing the selection when that view is removed.
+The client exports its centre at 60 Hz in `path`, including lift and overshoot.
+A one-frame `ringDelayFrames` follows the first visible client update.
+The original pickup times are unchanged. The extra second at the end lets
+the three chats return from the archive after both drops.
 
-The recorder checks the archive and both tab orders during warm-up and
-recording. To check the English export against the generated master,
-keep the capture JSON beside the MP4 and run the following command.
-It measures when each title moves and when each incoming page crosses
-the centre. It checks the contact against the moving letters of All, looks
-for clipping of Family or a second label at landing, and compares the
-visible rows and timestamps before and after the reset.
+The recorder verifies both saved orders and the three restored rows
+during warm-up and recording. The English export check also rejects
+a page slide, a detached selection, clipped labels or a mismatched contact
+and retries the whole take. For comparison with the generated master,
+keep the capture JSON beside the MP4. This command checks the archive
+timing, the visible rows and timestamps, and both in-place swaps.
 
 ```sh
 .venv/bin/python pipeline/localize14/ios/tests/check_advanced_chat_management.py \

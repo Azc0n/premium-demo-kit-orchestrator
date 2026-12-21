@@ -57,6 +57,7 @@ final class OfflineDemoArchiveFly {
     private static var preview: UIImageView?
     private static var stack: CALayer?
     private static var backdrop: CALayer?
+    private static var returnList: (paper: CALayer, stack: CALayer, preview: UIImageView?)?
 
 
     /// cards prepared for the next archive flight, by key
@@ -140,6 +141,7 @@ final class OfflineDemoArchiveFly {
         CATransaction.setDisableActions(true)
         // Build the rest of the list in its original geometry before Postbox changes
         // the row order. The following cells are already laid out beyond the fold.
+        Self.returnList = nil
         Self.preview?.removeFromSuperview()
         Self.preview = nil
         Self.stack?.removeFromSuperlayer()
@@ -286,6 +288,7 @@ final class OfflineDemoArchiveFly {
         Self.kept = [:]
         let summary = Self.preview
         Self.preview = nil
+        Self.returnList = (paper, stack, summary)
         let finalLaunch = cards.map { $0.delay }.max() ?? 0
         let settleStart = now + finalLaunch
         let settleDuration = Double(Self.collapse.count - 1) / 60
@@ -404,6 +407,41 @@ final class OfflineDemoArchiveFly {
         var maxEnd = 0.0
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        // The list inserts three rows independently. Keep the following
+        // rows on the same display clock as the last returning card until
+        // they reach the exact positions of the live cells underneath.
+        let list = Self.returnList
+        Self.returnList = nil
+        if let list, let last = cards.last {
+            let paper = list.paper
+            let stack = list.stack
+            for layer in [paper, stack] {
+                layer.removeAllAnimations()
+                layer.isHidden = false
+                layer.opacity = 1.0
+                window.layer.addSublayer(layer)
+            }
+            let rise = Double(stack.frame.minY - paper.frame.minY)
+            let positions = (0 ... flightFrames).map { frame -> NSNumber in
+                let t = Double(frame) / Double(flightFrames)
+                let progress = Self.ease(t)
+                // Let the card open space first, while its rounded lower
+                // edge is still smaller than the full-width row.
+                let expansion = progress - 0.13 * progress * (1.0 - progress)
+                return NSNumber(value: Double(stack.position.y) - rise * (1.0 - expansion))
+            }
+            Self.animate(stack, "position.y", positions, begin: now + last.delay, duration: duration)
+            if let preview = list.preview {
+                // The original archive caption is already rendered. Reveal
+                // it once, before the individual database inserts start.
+                preview.layer.removeAllAnimations()
+                preview.isHidden = false
+                window.addSubview(preview)
+                let finish = now + max(0, duration - landingLead - 1.0 / 60.0)
+                Self.animate(preview.layer, "opacity", [0.0, 0.08, 0.3, 0.7, 0.92, 1.0], begin: finish - 0.12, duration: 0.12)
+            }
+            log("unarchiveFly: following rows travel \(Int(rise)) pt with card \(cards.count)")
+        }
         for card in cards {
             guard let kept = OfflineDemoArchiveFly.kept[card.key] else {
                 log("unarchiveFly: no card kept for \(card.key) (no archive flight before)")
@@ -500,6 +538,12 @@ final class OfflineDemoArchiveFly {
         // in place). Faded one by one from main-thread polls, two cards' fades left a single still frame between them
         // in half the takes (a held frame at f267 / f269, takes acm_ios_s2_10 / s2_11).
         let fadeBegin = now + maxEnd + 9.0 / 60.0
+        if let list {
+            // Retire the white underlay before fading the row snapshots
+            // so the handoff cannot expose a white frame.
+            Self.animate(list.paper, "opacity", [1.0, 0.0], begin: fadeBegin - 1.0 / 60.0, duration: 1.0 / 60.0)
+            Self.animate(list.stack, "opacity", [1.0, 0.8, 0.5, 0.2, 0.0], begin: fadeBegin, duration: 6.0 / 60.0)
+        }
         for plate in flight.layers {
             let fade = CABasicAnimation(keyPath: "opacity")
             fade.fromValue = 1.0
@@ -530,6 +574,9 @@ final class OfflineDemoArchiveFly {
         DispatchQueue.main.asyncAfter(deadline: .now() + max(0.0, fadeBegin - CACurrentMediaTime()) + 6.0 / 60.0 + 0.05, execute: {
             CATransaction.begin()
             CATransaction.setDisableActions(true)
+            list?.paper.removeFromSuperlayer()
+            list?.stack.removeFromSuperlayer()
+            list?.preview?.removeFromSuperview()
             for plate in flight.layers {
                 plate.removeAllAnimations()
                 plate.opacity = 0.0

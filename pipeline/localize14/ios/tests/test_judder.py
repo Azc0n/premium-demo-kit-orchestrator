@@ -203,6 +203,22 @@ class RetakeTests(unittest.TestCase):
             return c.record_best(self.base, self.dest, 'ar', scene, 1, loop_preview=True,
                                  motion_profile='expressive', capture_codec='hevc', **options)['selection']
 
+    def test_folder_reorder_retries_a_detached_selection_even_when_flow_is_clear(self):
+        def export(root, path, **settings):
+            path.write_text(root.name)
+            return dict(judder=dict(flagged=0, events=[], excess_px=0, retry=False, status='clear'),
+                        stalls=[], clock=dict(capture_gaps=[]), repeated_source_slots=[], folder_reorder={})
+
+        visual = dict(max_list_change_pct=0.0)
+        with patch.object(c, 'record', side_effect=lambda *args, **kw: kw['timeline']), \
+                patch.object(c, 'render', side_effect=export), \
+                patch('folder_reorder.inspect_export', side_effect=[ValueError('detached selection'), visual]):
+            report = c.record_best(self.base, self.dest, 'en', 'advanced_chat_management', 2, directed=True)
+        self.assertIn('detached selection', report['selection']['attempts'][0]['error'])
+        self.assertEqual(report['selection']['winner'], 2)
+        self.assertEqual(self.dest.read_text(), '02')
+        self.assertEqual(c.read(self.dest.with_suffix('.json'))['folder_reorder']['visual'], visual)
+
     def test_english_checklist_retries_a_missed_landing_even_when_flow_is_clear(self):
         def capture(lang, scene, device, *, timeline, **settings):
             self.assertEqual((lang, scene, device), ('en', 'todo', 2))
