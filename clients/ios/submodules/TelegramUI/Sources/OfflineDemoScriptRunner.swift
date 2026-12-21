@@ -1013,6 +1013,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// business_links: the header animation stepped from a frame (`restartHeaderLottie` with frame > 1)
     private var headerLottieLink: CADisplayLink?
     private var fingers: [OfflineDemoFinger] = []
+    private var heldDrag: OfflineDemoFinger?
     private var animations: [(end: Double, update: (Double) -> Void)] = []
     /// playGreetingSticker's driver (the sticker stepped one frame per display-link tick, phase-locked to the display), until
     /// the next playGreetingSticker or the pass's end: the node, the clip time of the restart, the frames stepped since.
@@ -1181,6 +1182,8 @@ final class OfflineDemoScriptRunner: NSObject {
             finger.cancel()
         }
         self.fingers.removeAll()
+        self.heldDrag?.touch.cancel()
+        self.heldDrag = nil
         self.pendingBeats.removeAll()
         if self.displayLink == nil {
             self.finishPass()
@@ -2264,6 +2267,9 @@ final class OfflineDemoScriptRunner: NSObject {
         self.resolvedPoints = [:]
         self.passCompletion = completion
         let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
+        WallpaperGalleryToolbarNode.demoScrubFromEdge = self.script.feature == "wallpapers" && active.contains {
+            $0.element.action == "drag" && $0.element.params?["keepDown"]?.boolValue == true
+        }
         self.timeline = nil
         self.messagePass = MessagePass()
         self.tapBeat = nil
@@ -2485,6 +2491,9 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         if !self.isAborted && now >= self.passEnd && self.timeline?.hasWaitingCues == true {
             self.fail("timeline: missing native callback at the end of the pass")
+        }
+        if now >= self.passEnd && self.pendingBeats.isEmpty && self.heldDrag != nil {
+            self.fail("timeline: drag still down at the end of the pass")
         }
         if self.isAborted || (now >= self.passEnd && self.pendingBeats.isEmpty && self.fingers.isEmpty && self.animations.isEmpty) {
             self.finishPass()
@@ -3034,6 +3043,8 @@ final class OfflineDemoScriptRunner: NSObject {
                 "kind": "drag", "to": [self.round1(endX), self.round1(to.center.y)],
                 "duration": duration, "easing": easing.rawValue
             ]
+            if beat.params?["keepDown"]?.boolValue == true { tap["keepDown"] = true }
+            if beat.params?["resumeDrag"]?.boolValue == true { tap["resumeDrag"] = true }
             if beat.cue != nil {
                 tap["progress"] = OfflineDemoMotion.dragProgress(
                     duration: duration, settle: finger ? (beat.motion?.settle ?? 0.05) : 0.0,
@@ -3109,10 +3120,37 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
         }
-        let touch = OfflineDemoSyntheticTouch(at: from.center, in: from.window)
+        // Consecutive legs of a scrub share one UITouch, including any
+        // pause at the turnaround. Keep both cue times in the receipt.
+        let resume = beat.params?["resumeDrag"]?.boolValue == true
+        let touch: OfflineDemoSyntheticTouch
+        if resume {
+            // The scheduler fires before fingers advance on the same display
+            // tick. Finish the previous leg even on a zero-dwell turnaround.
+            if let held = self.heldDrag, self.now + 0.002 >= held.end {
+                held.advance(to: held.end)
+            }
+            guard let held = self.heldDrag, held.isDone,
+                  abs(held.touch.location.x - from.center.x) < 0.001,
+                  abs(held.touch.location.y - from.center.y) < 0.001,
+                  held.touch.hitView?.window === from.window else {
+                self.fail("drag continuation must start at the held finger")
+                return
+            }
+            touch = held.touch
+        } else {
+            guard self.heldDrag == nil else {
+                self.fail("cannot begin a new drag with a finger down")
+                return
+            }
+            touch = OfflineDemoSyntheticTouch(at: from.center, in: from.window)
+        }
         let actual = self.now
-        touch.begin()
-        self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing, move: beat.motion?.move, settle: beat.motion?.settle ?? 0.05, release: beat.motion?.release ?? 0.05))
+        if !resume { touch.begin() }
+        let finger = OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing, move: beat.motion?.move, settle: beat.motion?.settle ?? 0.05, release: beat.motion?.release ?? 0.05)
+        finger.keepDown = beat.params?["keepDown"]?.boolValue == true
+        self.heldDrag = finger.keepDown ? finger : nil
+        self.fingers.append(finger)
         self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": from.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none"])
         logDrag(at: actual, endX: to.center.x, finger: true)
     }

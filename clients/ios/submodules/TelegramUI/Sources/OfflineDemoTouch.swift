@@ -207,6 +207,7 @@ final class OfflineDemoFinger {
     private let easing: Easing
     private var move: OfflineDemoMotion.Track?
     private(set) var isDone = false
+    var keepDown = false
     var completion: (() -> Void)?
 
     /// A tap or a hold: down at `start`, up at `start + hold`.
@@ -250,7 +251,7 @@ final class OfflineDemoFinger {
             }
         }
         if time >= self.end {
-            self.touch.end()
+            if !self.keepDown { self.touch.end() }
             self.isDone = true
             self.completion?()
         }

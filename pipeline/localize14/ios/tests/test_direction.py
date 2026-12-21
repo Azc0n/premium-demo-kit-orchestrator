@@ -26,14 +26,23 @@ class DirectedTests(unittest.TestCase):
         self.assertFalse(any(b.get('hidden') for b in taps))
         self.assertEqual([t['emoticon'] for t in profile['chatThemes'][2:4]], ['🏠', '💜'])
         self.assertEqual([(b['x'], b['y']) for b in taps[3:5]], [(291, 469.5), (201, 469.5)])
+        self.assertEqual(taps[7]['cue']['stage']['role'], 'large')
+        self.assertLess(taps[7]['cue']['stage']['window'], .15)  # Leave the delayed intensity ramp alone.
         self.assertFalse(any(b.get('name') == 'selectTheme' for b in beats))
         for beat in beats:
             if beat['action'] in ('scroll', 'swipe'):
                 self.assertLess(beat['cue']['at'], 0)
         dim, brighten = [b for b in beats if b['action'] == 'drag']
+        self.assertAlmostEqual(dim['from']['x'], 67 + 268 * .70)
+        self.assertEqual(dim['from']['y'], 442)
+        self.assertTrue(dim['params']['keepDown'])
+        self.assertTrue(brighten['params']['resumeDrag'])
+        flags = [b for b in plan['beats'] if b['action'] == 'drag']
+        self.assertTrue(flags[0]['keepDown'] and flags[1]['resumeDrag'])
         self.assertLess(dim['to']['x'], dim['from']['x'])
         self.assertEqual((dim['from'], dim['to']), (brighten['to'], brighten['from']))
         for beat in (dim, brighten):
+            self.assertFalse(beat.get('hidden'))
             self.assertGreater(beat['motion']['move']['duration'], 0)
 
     def test_wallpapers_waits_for_the_heart_and_loops_the_sticker(self):

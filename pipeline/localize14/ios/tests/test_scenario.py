@@ -246,6 +246,23 @@ class ScenarioTests(unittest.TestCase):
             other = 'bottom' if region == 'top' else 'top'
             self.assertFalse(continuous.sync_frame(frame, other))
 
+    def test_held_drag_requires_the_same_point_and_client_confirmation(self):
+        take = self.catalog['wallpapers']
+        plan = apply_timeline(take['script'], take['profile'], directed=True)
+        out, back = [b for b in take['script']['beats'] if b['action'] == 'drag']
+        out['cue'] = dict(id='dim', at=0)
+        validate_dependencies([out, back], 4)
+        for pair in ([out], [out, dict(back, params={})], [out, {**back, 'from': out['from']}]):
+            with self.assertRaises(ValueError):
+                validate_dependencies(pair, 4)
+        actions = {b['cue']['id']: b for b in plan['beats']}
+        rows = [dict(cue='dim', actual=1, **out['from']), dict(cue='brighten', actual=2, **back['from'])]
+        taps = [dict(t=1, **out['from'], keepDown=True), dict(t=2, **back['from'], resumeDrag=True)]
+        verify_touches(actions, rows, taps)
+        del taps[0]['keepDown']
+        with self.assertRaises(ValueError):
+            verify_touches(actions, rows, taps)
+
     def test_touches_follow_visible_actions(self):
         actions = {'a': dict(action='tap', hidden=True), 'b': dict(action='press')}
         rows = [dict(cue='a', actual=.5), dict(cue='b', actual=1, x=42, y=12)]

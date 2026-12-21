@@ -666,11 +666,35 @@ def touches(root, report, geo, size, enabled):
         markers.append(dict(frame=contact, kind=tap.kind, first=min(visible), last=max(visible),
                             x=round(tap.x_pt * scale * 720 / width, 3),
                             y=round((tap.y_pt - geo.window_y0_pt) * scale * 720 / width, 3)))
+        if tap.path_pt and 'wallpaper' in report:
+            report['wallpaper']['scrub'] = dict(first=tap.frame, last=tap.frame + len(tap.path_pt) - 1)
         if contact != tap.frame:
             markers[-1]['ring_frame'] = tap.frame
     report.update(rings_enabled=enabled, contacts=markers)
     if enabled:
         return clip.Overlay(taps, clip.RING, scale, geo.window_y0_pt, width, height)
+
+
+def follow_dimmer(rgb, states, scrub, frame):
+    """Keep the contact on the presented fill edge, including late display commits."""
+    if len(states) != 1:
+        raise CaptureMiss(f'Expected one held finger on the dimmer at frame {frame}')
+    x, y, *ring = states[0]
+    scale = rgb.shape[1] / 720
+    # The middle of the track has a sharp light-to-dark step. Search
+    # locally about the touch path, excluding the two sun icons.
+    left = round(x - 38 * scale)
+    band = rgb[round(y-11*scale):round(y+11*scale), left:round(x+38*scale)]
+    row = band.mean(axis=(0, 2))
+    gradient = row[:-2] - row[2:]
+    peak = int(gradient.argmax())
+    edge = left + peak + 1
+    delta = abs(x - edge) / scale
+    if gradient[peak] < 24 or delta > 34:
+        raise CaptureMiss(f'Dimmer left the finger path at frame {frame}')
+    states[0] = (edge, y, *ring)
+    scrub['max_adjustment_px'] = max(scrub.get('max_adjustment_px', 0), round(delta, 2))
+    scrub['tracked_frames'] = scrub.get('tracked_frames', 0) + 1
 
 
 def check_light_keyboard(rgb, report, frame):
@@ -890,6 +914,9 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
             for press in report.get('composer_presses', ()):
                 track_composer_press(rgb, press, n)
             if overlay:
+                scrub = report.get('wallpaper', {}).get('scrub')
+                if scrub and scrub['first'] <= n <= scrub['last']:
+                    follow_dimmer(rgb, overlay.states.get(n, []), scrub, n)
                 # The single-screen camera can return a read-only PIL view.
                 if n in overlay.states and not rgb.flags.writeable:
                     rgb = rgb.copy()
@@ -1040,7 +1067,9 @@ def take_rank(report):
     # Prefer a complete sampling of the checklist without flagging a false jump.
     # A repeat can be invisible to optical flow while a notification fades
     # and the pushed chat begins animating. Use the actual on-screen interval.
+    scrub = report.get('wallpaper', {}).get('scrub')
     repeats = sum('phase_gaps_frames' in arrival or
+                  (scrub is not None and scrub['first'] <= frame <= scrub['last']) or
                   any(start <= frame / FPS < stop for start, stop in report.get('sticker_windows', ()))
                   for frame in report.get('repeated_source_slots', ()))
     return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),

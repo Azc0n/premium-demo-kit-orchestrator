@@ -119,10 +119,13 @@ def compose(key, script, data):
         for beat, x in ((choices[0], 291), (choices[2], 201)):
             beat.clear()
             beat.update(action='tap', x=x, y=469.5)
-        for beat in script['beats']:
-            if beat['action'] == 'drag':
-                # The moving dimmer edge provides its own feedback.
-                beat['hidden'] = True
+        # The gallery starts at 70% of a centred 268pt track. The old
+        # relative pan started 43pt past the edge and lost 10pt to slop.
+        dim, brighten = (b for b in script['beats'] if b['action'] == 'drag')
+        edge = dict(x=254.6, y=442)
+        turn = dict(x=126, y=442)
+        dim.update({'from': edge, 'to': turn, 'hidden': False})
+        brighten.update({'from': turn, 'to': edge, 'hidden': False})
     if key == 'voice_to_text':
         # Focus the real button before the first tap on the incoming voice.
         beats = script['beats']

@@ -97,6 +97,7 @@ def pass_beats(beats, warmup):
 
 def validate_dependencies(beats, deadline):
     known, sends, confirms = {}, set(), set()
+    held = None
     for beat in beats:
         cue = beat['cue']
         name = cue['id']
@@ -114,6 +115,15 @@ def validate_dependencies(beats, deadline):
                                     or beat.get('target') != 'composer.attach' or cue.get('sends')):
             raise ValueError(f'Glass opening requires a dedicated attachment button tap for {name}')
         params = beat.get('params', {})
+        if held is not None or params.get('keepDown') or params.get('resumeDrag'):
+            if (beat['action'] != 'drag' or beat.get('hidden') or not beat.get('motion', {}).get('move')
+                    or not beat.get('from') or not beat.get('to') or params.get('scrollHorizontal')
+                    or beat['from'] == 'settings.slider'):
+                raise ValueError(f'Expected a visible sampled finger drag at {name}')
+            if ((held is not None) != bool(params.get('resumeDrag')) or
+                    (held and (cue.get('after') != held or beat['from'] != known[held]['to']))):
+                raise ValueError(f'Invalid drag continuation at {name}')
+            held = name if params.get('keepDown') else None
         if 'glassDismissalScale' in params:
             scale = params['glassDismissalScale']
             if (native != ['glassIn'] or type(scale) not in (int, float)
@@ -175,6 +185,8 @@ def validate_dependencies(beats, deadline):
                 or max(cue.get('at', -math.inf), cue.get('earliest', -math.inf)) > latest + .002):
             raise ValueError(f'Impossible timing for {name}')
         known[name] = beat
+    if held:
+        raise ValueError(f'Unreleased finger after {held}')
     if sends != confirms:
         raise ValueError(f'Unconfirmed sends: {sends - confirms}')
 
@@ -379,6 +391,9 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     for beat in beats:
         row = {k: beat[k] for k in fields if k in beat}
         params = beat.get('params', {})
+        for flag in ('keepDown', 'resumeDrag'):
+            if params.get(flag):
+                row[flag] = True
         if 'glassDismissalScale' in params:
             row['glassDismissalScale'] = params['glassDismissalScale']
         if 'screenFlip' in params:
@@ -622,6 +637,13 @@ def verify_touches(actions, beats, taps):
         if finger not in actual:
             raise ValueError('Touch log and client clock disagree')
         actual.remove(finger)
+    # A legacy client could otherwise satisfy both cue times by lifting
+    # and pressing again at the turnaround.
+    expected = [(b['actual'], key) for b in beats for key in ('keepDown', 'resumeDrag')
+                if actions[b['cue']].get(key)]
+    logged = [(tap['t'], key) for tap in taps for key in ('keepDown', 'resumeDrag') if tap.get(key)]
+    if expected != logged:
+        raise ValueError('Drag contact differs from the directed gesture')
     for t in collection_times:
         hits = [(t, tap['x'], tap['y']) for tap in taps if tap['t'] == t and tap.get('kind') == 'tap']
         if len(hits) != 1 or hits[0] not in actual:

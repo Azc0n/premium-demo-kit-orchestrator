@@ -316,8 +316,15 @@ simulator so unrelated photos never appear in Recents.
 
 The conversation, two theme previews, camera roll, night preview, upload
 card and incoming heart run on one client clock. The nine taps follow
-the generated iOS master. The two slider gestures use the live dimmer for
-feedback. Adjust their curves in `motion.dim` and `motion.brighten`.
+the generated iOS master. The selected theme plays a single scale animation
+without recentering the strip. One continuous touch moves the live dimmer
+from its 70% edge and back. Adjust the two legs in `motion.dim` and
+`motion.brighten`. Set `params.keepDown` on a sampled drag and
+`params.resumeDrag` on its continuation at the same point to keep the
+same touch and ring through a change in direction. The renderer follows
+the visible dimmer edge during contact and rejects a missing edge or a
+large mismatch. The English check measures the blue ring and the fill
+separately in the encoded video and checks both icons for scale jumps.
 The effect starts from the actual incoming message. Keep `fire.params.fadeAt`
 on the presentation clock if you move the reset.
 

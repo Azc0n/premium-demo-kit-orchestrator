@@ -9,11 +9,31 @@ import cv2 as cv
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from continuous import CaptureMiss, check_wallpaper_chat
+from continuous import CaptureMiss, check_wallpaper_chat, follow_dimmer, take_rank
 from wallpaper_gallery import gallery, remaining, tower_score
 
 
 class WallpaperTests(unittest.TestCase):
+    def test_prefer_uninterrupted_scrub_to_repeat_during_drag(self):
+        report = dict(wallpaper=dict(scrub=dict(first=516, last=610)),
+                      judder=dict(flagged=0, excess_px=0, events=[]))
+        idle = take_rank(dict(report, repeated_source_slots=[623]))
+        self.assertEqual(idle, take_rank(report))
+        self.assertLess(idle, take_rank(dict(report, repeated_source_slots=[534])))
+
+    def test_ring_tracks_native_edge_and_rejects_missing_or_split_gesture(self):
+        rgb = np.zeros((1080, 720, 3), 'u1')
+        rgb[770:815, 120:324] = 190
+        state = (336, 792, 21, 56, .152)
+        states, report = [state], {}
+        follow_dimmer(rgb, states, report, 551)
+        self.assertAlmostEqual(states[0][0], 324, delta=1)
+        self.assertEqual(states[0][1:], state[1:])
+        self.assertEqual(report['tracked_frames'], 1)
+        for invalid in ([], [state, state], [(380, *state[1:])]):
+            with self.assertRaises(CaptureMiss):
+                follow_dimmer(rgb, invalid, report, 552)
+
     def test_seed_resumes_and_does_not_duplicate_a_complete_roll(self):
         photos = gallery()
         with tempfile.TemporaryDirectory() as work:

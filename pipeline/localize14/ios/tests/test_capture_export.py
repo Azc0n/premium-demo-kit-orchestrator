@@ -847,6 +847,32 @@ class CaptureExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.geometry(SimpleNamespace(width=1206, height=1809), 'top', 402)
 
+    def test_held_drag_follows_both_legs_without_lifting_at_turn(self):
+        track = SimpleNamespace(width=1206, height=2622)
+        geo = c.geometry(track, 'top', 402)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            out = dict(kind='drag', t=1, x=255, y=442, to=[126, 442],
+                       keepDown=True, progress=[0, .5, 1])
+            back = dict(kind='drag', t=1.1, x=126, y=442, to=[255, 442],
+                        resumeDrag=True, progress=[0, .25, 1])
+            def draw(taps):
+                c.write(path/'taps.json', dict(screen_width_pt=402, taps=taps))
+                report = dict(frames=180)
+                result = c.touches(path, report, geo, (1206, 1809), True)
+                self.assertEqual(len(report['contacts']), 1)
+                return result
+            rings = draw([out, back])
+            for frame, x in enumerate([255, 190.5, 126, 126, 126, 126, 126, 158.25, 255], 60):
+                state, = rings.states[frame]
+                self.assertEqual(state[:2], (x * 3, 442 * 3))
+                self.assertEqual(state[2:], rings.states[60][0][2:])
+            self.assertEqual(rings.states[69][0][:2], (255 * 3, 442 * 3))
+            for taps in ([out], [back], [out, dict(back, x=128)], [out, dict(back, t=1)],
+                         [out, dict(back, resumeDrag=False)]):
+                with self.assertRaises(ValueError):
+                    draw(taps)
+
     def test_folder_tags_keep_the_live_tail(self):
         actions = {0: dict(name='folderTagsGeometry'), 1: dict(name='playTitleEmojiStatus')}
         rows = [dict(cue=0, actual=.1), dict(cue=1, actual=0)]

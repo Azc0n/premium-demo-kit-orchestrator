@@ -571,6 +571,14 @@ final class WallpaperSliderNode: ASDisplayNode {
     override func didLoad() {
         super.didLoad()
                 
+        // The promo starts exactly on the fill edge. Track absolute finger
+        // positions from touch down, without the pan recognizer's dead zone.
+        if WallpaperGalleryToolbarNode.demoScrubFromEdge {
+            let scrub = UILongPressGestureRecognizer(target: self, action: #selector(self.tapGesture(_:)))
+            scrub.minimumPressDuration = 0
+            self.view.addGestureRecognizer(scrub)
+            return
+        }
         let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(self.panGesture(_:)))
         self.view.addGestureRecognizer(panGestureRecognizer)
         
@@ -646,10 +654,11 @@ final class WallpaperSliderNode: ASDisplayNode {
         }
     }
     
-    @objc private func tapGesture(_ gestureRecognizer: UITapGestureRecognizer) {
+    @objc private func tapGesture(_ gestureRecognizer: UIGestureRecognizer) {
+        guard gestureRecognizer.state == .began || gestureRecognizer.state == .changed || gestureRecognizer.state == .ended else { return }
         let range = self.maxValue - self.minValue
         let location = gestureRecognizer.location(in: gestureRecognizer.view)
         self.value = max(self.minValue, min(self.maxValue, self.minValue + location.x / self.bounds.width * range))
-        self.valueChanged(self.value, true)
+        self.valueChanged(self.value, gestureRecognizer.state == .ended)
     }
 }

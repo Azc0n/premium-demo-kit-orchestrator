@@ -43,14 +43,51 @@ def caption_overlap(images):
     return round(max(0., float(scores.min(axis=0).max())), 3)
 
 
-def measure(path):
+def icon_top(rgb, heart):
+    """Track the heart or the roof near the end of the focus animation."""
+    x = 520 if heart else 360
+    r, g, b = rgb[770:903, x-55:x+55].astype('i2').transpose(2, 0, 1)
+    if heart:
+        mask = (b-g > 120) & (r-g > 40)
+    else:
+        mask = ((r-b > 50) & (g < 110)) | ((r < 100) & (g < 100) & (b < 100))
+    stats = cv.connectedComponentsWithStats(mask.astype('u1'))[2][1:]
+    if not len(stats):
+        raise ValueError('Missing theme icon')
+    return int(stats[stats[:, 4].argmax(), 1])
+
+
+def scrub_sample(rgb):
+    """Locate the glass ring and the fill edge independently in the encoded frame."""
+    row = rgb[785:799].mean(axis=0)
+    light = row.mean(axis=1)
+    edge = 176 + int(np.argmax(light[175:556] - light[177:558]))
+    # At contact the ring is blue on both sides of a transparent centre.
+    # Locate its centre using both rims, independent of the slider gradient.
+    blue = row[:, 2] - row[:, 0]
+    distance = np.abs(np.arange(-68, 68) + .5)
+    band = (distance >= 21) & (distance < 56)
+    kernel = band / band.sum() - (~band) / (~band).sum()
+    score = np.correlate(blue[105:625], kernel, 'valid')
+    center = 105 + 68 + int(score.argmax())
+    return edge, abs(center - edge), float(score.max())
+
+
+def measure(path, scrub=None):
     images, light, fire = {}, {}, []
+    icons, contact = {'purple': [], 'home': []}, []
     wanted = {row[0] for row in LANDMARKS.values()} | set(range(790, 841))
     i = -1
     with av.open(str(path)) as clip:
         for i, frame in enumerate(clip.decode(video=0)):
             if frame.pts is None or frame.pts * frame.time_base != Fraction(i, 60):
                 raise ValueError(f'Irregular timestamp at frame {i}')
+            if scrub:
+                for key, start in (('purple', 249), ('home', 309)):
+                    if start <= i <= start + 24:
+                        icons[key].append(icon_top(frame.to_ndarray(format='rgb24'), key == 'purple'))
+                if scrub['first'] <= i <= scrub['last']:
+                    contact.append(scrub_sample(frame.to_ndarray(format='rgb24')))
             if i in wanted or 515 <= i <= 620:
                 image = cv.resize(frame.to_ndarray(format='gray'), (360, 540), interpolation=cv.INTER_AREA)
                 if i in wanted:
@@ -67,8 +104,18 @@ def measure(path):
     dim = min(light, key=light.get)
     if not (540 < dim < 580 and light[dim] < .6 * min(light[515], light[620])):
         raise ValueError('Missing dimmer round trip')
-    return images, dict(heart_interval=[fire[0], fire[-1]], darkest=dim,
-                        caption_overlap=caption_overlap(images))
+    stats = dict(heart_interval=[fire[0], fire[-1]], darkest=dim, caption_overlap=caption_overlap(images))
+    if scrub:
+        jumps = {key: int(np.max(np.abs(np.diff(ys)))) for key, ys in icons.items()}
+        if max(jumps.values()) > 8:
+            raise ValueError(f'Theme icon jumped after selection: {jumps}')
+        edges, offset, contrast = zip(*contact)
+        if (len(edges) < 80 or len(edges) != scrub['tracked_frames'] or min(contrast) < 17
+                or max(offset) > 5 or edges[0] - min(edges) < 210 or abs(edges[-1] - edges[0]) > 3):
+            raise ValueError(f'Check held dimmer contact: {len(edges)} frames, {max(offset)} px, {min(contrast):.1f}')
+        stats.update(theme_max_step_px=jumps, held_frames=len(edges), ring_max_offset_px=max(offset),
+                     slider_px=[edges[0], min(edges), edges[-1]])
+    return images, stats
 
 
 def compare(movie, reference):
@@ -81,7 +128,12 @@ def compare(movie, reference):
     if len(taps) != len(TAPS) or max(map(abs, delta)) > 4:
         raise ValueError(f'Unexpected tap frames {taps}')
     source, original = measure(reference)
-    current, result = measure(movie)
+    if [t['kind'] for t in report['contacts']] != ['tap'] * 8 + ['drag', 'tap']:
+        raise ValueError('Expected one continuous scrub between Night and Apply')
+    if not any(stage['cue'] == 'night' and stage['role'] == 'large'
+               and 'position' in stage['properties'] for stage in report['direction']['stages']):
+        raise ValueError('Night mode did not retime the native movement')
+    current, result = measure(movie, report['wallpaper']['scrub'])
     scores = {}
     for key, (frame, (x, y, right, bottom)) in LANDMARKS.items():
         tile = source[frame][y:bottom, x:right]
