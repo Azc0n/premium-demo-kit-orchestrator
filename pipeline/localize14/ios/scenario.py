@@ -234,6 +234,14 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     if directed:
         from direction import compose
         data = compose(key, script, data)
+        if key == 'voice_to_text':
+            # The response, not the next tap, removes voicets_progress.
+            # Allow the native stroke to shrink back to a dot on each button.
+            delay = data['checks']['voiceProgressFrames'] / FPS
+            for arrival in profile['arrivals']:
+                arrival['media']['transcriptionDelay'] = delay
+            profile['voiceToText']['outgoingDelay'] = delay
+            profile['reportDemo']['reactionPack'] = 'voice-reactions'
         if article := data.get('checks', {}).get('article'):
             # The seeder converts wall time to a whole-second age. At :00
             # rounding can put a post one minute before the reference.

@@ -1,5 +1,5 @@
 {
-  "frames": 720,
+  "frames": 900,
   "dustSpeed": 6.0,
   "textSend": {"duration":0.32, "bezier":[0.26, 0, 0.23, 1]},
   "motion": {
@@ -9,26 +9,27 @@
     "replyText": {"hold":0.066667}
   },
   "checks": {
+    "voiceProgressFrames": 118,
     "loop": ["voiceStart", "voiceRestored"],
     "loopRegions": {"header":[0,0,720,198], "photo":[0,198,720,407], "singer":[0,605,340,376], "composer":[0,981,720,99]}
   },
   "cues": [
-    {"id":"singer", "match":"playSticker", "at":-0.5, "params":{"frame":150, "period":720, "rate":1, "renderServer":true}},
+    {"id":"singer", "match":"playSticker", "at":-0.5, "params":{"frame":150, "period":900, "rate":1, "renderServer":true}},
     {"id":"start", "match":"logGeometry", "at":0, "params":{"label":"voiceStart"}, "checkBottom":true},
     {"id":"recording", "match":"setActivity", "after":"start", "earliest":0.066667, "settled":"@chat", "role":"text"},
     {"id":"voice", "match":"deliver", "after":"recording", "delay":0.933333, "role":"large", "window":0.16, "tracksMessage":true, "messageCount":1},
     {"id":"hint", "match":"voiceTranscriptionHint", "when":"voice", "settled":"voiceText", "earliest":1.35, "params":{"duration":1.05, "poses":"voice-poses"}, "checkBottom":true},
     {"id":"voiceText", "match":"tap", "overlap":"hint", "delay":1.066667, "role":"accent", "window":0.14},
-    {"id":"online", "match":"setActivity", "after":"voiceText", "delay":0.366667, "role":"text", "window":0.82},
-    {"id":"video", "match":"deliver", "after":"online", "delay":1.1, "earliest":4, "role":"large", "window":0.16, "tracksMessage":true, "messageCount":1},
-    {"id":"videoText", "match":"tap", "when":"video", "settled":"videoText", "delay":0.30, "earliest":4.866667, "role":"large", "window":0.61, "checkBottom":true},
-    {"id":"record", "match":"longPress", "after":"videoText", "delay":0.45, "settled":"record", "sends":true, "messageCount":1},
+    {"id":"online", "match":"setActivity", "after":"voiceText", "delay":0.366667, "role":"text", "window":1.90},
+    {"id":"video", "match":"deliver", "after":"online", "delay":2.1, "earliest":5, "role":"large", "window":0.16, "tracksMessage":true, "messageCount":1},
+    {"id":"videoText", "match":"tap", "when":"video", "settled":"videoText", "delay":0.18, "earliest":5.733333, "role":"large", "window":2.25, "checkBottom":true},
+    {"id":"record", "match":"longPress", "after":"videoText", "delay":1.983333, "settled":"record", "sends":true, "messageCount":1},
     {"id":"confirm", "match":"confirmSentMessages", "when":"record", "delay":0.083333},
-    {"id":"replyText", "match":"tap", "when":"confirm", "settled":"replyText", "delay":0.30, "earliest":7.733333, "role":"text", "window":1.35, "checkBottom":true},
-    {"id":"thumb", "match":"addReaction", "after":"replyText", "delay":1.766667, "params":{"big":false}, "role":"accent", "window":0.16},
-    {"id":"fade", "match":"fadeReactionEffects", "after":"thumb", "delay":0.8},
-    {"id":"cleanup", "match":"slideReset", "deleteBatch":true, "after":"fade", "delay":0.216667, "checkBottom":true, "params":{"loadedBatch":true}},
-    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":11.95, "latest":12.15, "params":{"label":"voiceRestored"}, "checkBottom":true},
-    {"id":"end", "match":"end", "at":12.35}
+    {"id":"replyText", "match":"tap", "when":"confirm", "settled":"replyText", "delay":0.25, "earliest":10.033333, "role":"text", "window":2.24, "checkBottom":true},
+    {"id":"thumb", "match":"addReaction", "after":"replyText", "delay":2.5, "params":{"big":false}, "role":"accent", "window":0.16},
+    {"id":"fade", "match":"fadeReactionEffects", "after":"thumb", "delay":1.15, "params":{"duration":0.1}},
+    {"id":"cleanup", "match":"slideReset", "deleteBatch":true, "after":"fade", "delay":0.116667, "checkBottom":true, "params":{"loadedBatch":true}},
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "settled":"@dust:cleanup", "earliest":14.95, "latest":15.15, "params":{"label":"voiceRestored"}, "checkBottom":true},
+    {"id":"end", "match":"end", "at":15.35}
   ]
 }

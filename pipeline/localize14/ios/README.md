@@ -310,8 +310,8 @@ The check reports timing differences on the original 60 Hz clocks. The new hando
 Run `./render.sh --ios voice_to_text --check` and then
 `./render.sh --ios voice_to_text` on the same slot. The [English
 timeline](direction/voice_to_text.json) starts with the hot sauce photo
-and singing duck. Warm-up renders the sticker once. Four 180-frame loops
-keep the sticker in phase across the 12-second cut.
+and singing duck. Warm-up renders the sticker once. Five 180-frame loops
+keep the sticker in phase throughout the 15-second take.
 
 The two incoming media messages use `deliver` with `tracksMessage` so their
 dependents can wait for storage without requesting a message effect. The
@@ -321,8 +321,23 @@ them before warm-up and plays them on one Core Animation clock with the
 button opacity, lift, size and shadow. The recorder
 checks the three button IDs against the voice, round video and confirmed
 microphone recording, and checks that the thumbs-up lands on the reply.
+All three responses wait 118 frames for the native two-second progress
+stroke to shrink back to a dot. The round message plays the original 79 silent
+frames at 24 fps so its opening does not repeat while transcription is
+pending. This only changes timestamps in the input media. The client
+and export run at 60 fps.
+The native reaction chip plays the studio press as its animated center.
+An empty surrounding effect keeps the avatar clear.
 The same native deletion removes all three messages. Only the original
 photo and sticker remain at the end.
+
+Check the three visible strokes against the native progress curve using
+the tap positions and release times in the adjacent JSON report.
+
+```sh
+.venv/bin/python pipeline/localize14/ios/tests/check_voice_progress.py \
+  outputs/Directed-iOS/voice_to_text.mp4
+```
 
 Compare the delivered frames against the generated English iOS reference.
 This optional check uses the reference only for review.

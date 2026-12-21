@@ -1,4 +1,6 @@
 import copy
+import gzip
+import json
 import sys
 import tempfile
 import unittest
@@ -7,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from direction import CROSS_SCREEN, compose, prepare_story, verify_client_effects, verify_direction
-from native import P, prepare_translation_history, read, write
+from native import P, prepare_translation_history, read, stage_voice_reaction, write
 from scenario import apply_timeline, initial_history
 
 
@@ -40,9 +42,35 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(steps['replyText']['cue']['when'], 'confirm')
         self.assertEqual(steps['thumb']['params']['emoji'], '👍')
         self.assertFalse(steps['thumb']['params']['big'])
+        self.assertEqual(profile['reportDemo']['reactionPack'], 'voice-reactions')
+        duration = plan['checks']['voiceProgressFrames'] / 60
+        self.assertGreaterEqual(duration, 118 / 60)
+        self.assertEqual([msg['media']['transcriptionDelay'] for msg in profile['arrivals']],
+                         [duration, duration])
+        self.assertEqual(profile['voiceToText']['outgoingDelay'], duration)
+        self.assertGreater(steps['record']['cue']['delay'], duration)
+        self.assertGreater(steps['thumb']['cue']['delay'], duration)
+        self.assertGreaterEqual(steps['fade']['cue']['delay'], 61 / 60)
         self.assertEqual(steps['cleanup']['params'], dict(dust=True, loadedBatch=True, includeIncoming=True))
         self.assertEqual(steps['finish']['cue']['settled'], '@dust:cleanup')
         self.assertFalse(any(b.get('name') == 'slideReset' for b in script['beats']))
+
+    def test_voice_reaction_uses_one_animated_center(self):
+        with tempfile.TemporaryDirectory() as work:
+            stage_voice_reaction(Path(work))
+            root = Path(work)/'voice-reactions'/'👍'
+            self.assertFalse(list(root.glob('*.webp')))
+            with gzip.open(root/'Reaction MINI.tgs') as src:
+                press = json.load(src)
+            self.assertEqual(press['fr'], 60)
+            center, = press['layers']
+            keys = center['ks']['s']['k']
+            self.assertEqual(keys[0]['s'], keys[-1]['s'])
+            self.assertGreater(max(k['s'][0] for k in keys), 1.5 * keys[0]['s'][0])
+            with gzip.open(root/'SUPER.tgs') as src:
+                around = json.load(src)
+            self.assertEqual(around['layers'], [])
+            self.assertEqual(around['op'], press['op'])
 
     def test_translations_keeps_the_two_chats_and_real_language_menu(self):
         take = read(P/'catalog.json')['translations']

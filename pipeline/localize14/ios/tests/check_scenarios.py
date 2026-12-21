@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from native import I, P, R, locate, prepare, read, write
+from native import I, P, R, locate, prepare, read, stage_voice_media, write
 from motion import compiled_motion
 from scenario import apply_timeline
 from direction import CROSS_SCREEN, prepare_story
@@ -21,10 +21,13 @@ def compile_fixture(language, scene, folder, motion_profile=None, directed=False
         else:
             dst, _, _ = prepare(language, scene, Path(temp))
         script = read(dst / 'script.json')
-        plan = apply_timeline(script, read(dst / 'profile.json'), scene=scene, motion_profile=motion_profile, directed=directed)
+        profile = read(dst / 'profile.json')
+        plan = apply_timeline(script, profile, scene=scene, motion_profile=motion_profile, directed=directed)
         if plan['checks'].get('badgeFlights'):
             from badge_flight import stage
             stage(dst)
+        if directed and scene == 'voice_to_text':
+            stage_voice_media(dst, profile)
         motion = compiled_motion(script['beats'])
         if directed:
             print(language + '/' + scene, 'script_sha256', plan['script_sha256'], file=sys.stderr)

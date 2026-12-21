@@ -112,6 +112,35 @@ def compare_spin(video, reference, offset):
                 median_overlap=round(float(np.median(scores[best])), 3))
 
 
+def check_motion(video, marks):
+    """Track the open round video and the single yellow thumb in the English layout."""
+    steps, widths = [], []
+    previous = None
+    with av.open(str(video)) as clip:
+        for i, frame in enumerate(clip.decode(video=0)):
+            if marks['round_video'] + 16 <= i < marks['video_text'] - 15:
+                # Inside the circle, away from its controls and the tap indicator.
+                face = frame.to_ndarray(format='gray')[610:835, 120:342]
+                if previous is not None:
+                    steps.append(float(cv.absdiff(face, previous).mean()))
+                previous = face
+            age = i - marks['thumb_and_avatar']
+            if age >= 60:
+                break
+            if age >= 0:
+                rgb = frame.to_ndarray(format='rgb24')[879:982, 280:354]
+                r, g, b = cv.split(rgb.astype(np.int16))
+                yellow = (r > 207) & (g > 114) & (r - b > 93) & (r - g < 121)
+                blobs = cv.connectedComponentsWithStats(yellow.astype(np.uint8))[2][1:]
+                widths.append(max((int(w) for x, y, w, h, area in blobs if area > 30), default=0))
+    if not steps or max(steps) > 18:
+        raise ValueError(f'Round video restarted during transcription: {max(steps, default=None)}')
+    if len(widths) != 60 or max(widths) < 33 or not 14 <= widths[-1] <= 25 or max(-np.diff(widths)) > 8:
+        raise ValueError(f'Incomplete thumbs-up press or abrupt handoff: {widths}')
+    return dict(round_max_step=round(max(steps), 2), thumb_peak_width=max(widths),
+                thumb_end_width=widths[-1], thumb_max_drop=int(max(-np.diff(widths))))
+
+
 def compare(video, reference):
     indexes = {value[0] for value in MARKS.values()}
     anchors = {i: image for i, image in enumerate(frames(reference, True)) if i in indexes}
@@ -123,6 +152,7 @@ def compare(video, reference):
     actual = measure(video, anchors)
     delta = {key: n - original['first_visible'][key] for key, n in actual['first_visible'].items()}
     return dict(video=actual, reference=original, delta_frames=delta,
+                motion=check_motion(video, actual['first_visible']),
                 spin=compare_spin(video, reference, delta['hint_back']))
 
 

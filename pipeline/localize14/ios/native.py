@@ -1,5 +1,6 @@
 """Prepare and capture localized iOS takes against the real simulator client."""
 import os, json, sys, time, subprocess, re, shutil
+import gzip
 from pathlib import Path
 R=Path(__file__).resolve().parents[3]
 P=Path(__file__).resolve().parent
@@ -18,6 +19,53 @@ def locate(path):
         f=root/path
         if f.is_file():return f
     raise FileNotFoundError(path)
+
+def stage_voice_reaction(dst):
+    """Play one press in the moving native reaction chip, including its return."""
+    target = dst/'voice-reactions'/'👍'
+    target.mkdir(parents=True, exist_ok=True)
+    with gzip.open(R/'pipeline/clips/voice_to_text/assets/thumbsup-activate.tgs') as src:
+        press = json.load(src)
+    layer, = press['layers']
+
+    def eased(points):
+        keys = [dict(t=t, s=values) for t, *values in points]
+        for key in keys[:-1]:
+            key.update(o=dict(x=[.33]*3, y=[0]*3), i=dict(x=[.67]*3, y=[1]*3))
+        return dict(a=1, k=keys)
+
+    # Marat's press lifts, holds, then settles at the native glyph size.
+    # Compensate for the upward swing within the 512 px sticker canvas.
+    layer['ks']['s'] = eased([(t, s, s, 100) for t, s in
+                               [(0, 64), (9, 97), (16, 113), (29, 94), (46, 94), (60, 64)]])
+    layer['ks']['p'] = eased([(0, 256, 252, 0), (10, 256, 254, 0),
+                              (19, 256, 311, 0), (29, 256, 252, 0)])
+
+    def save(name, animation):
+        data = json.dumps(animation, separators=(',', ':')).encode()
+        (target/name).write_bytes(gzip.compress(data, mtime=0))
+
+    # A MINI WebP replaces the animated center. An omitted around role
+    # falls back to another copy of the press over the avatar.
+    save('Reaction MINI.tgs', press)
+    # Both roles must have the same lifetime. The client hides the moving
+    # center as soon as the surrounding effect ends.
+    save('SUPER.tgs', dict(press, assets=[], layers=[]))
+
+
+def stage_voice_media(dst, profile):
+    stage_voice_reaction(dst)
+    video, = (msg['media'] for msg in profile['arrivals'] if msg['media']['type'] == 'round')
+    # The source contains 79 silent frames. Give them one continuous pass
+    # through the expanded circle, including the 2s progress stroke. This
+    # changes only input timestamps and copies the original H.264 packets.
+    movie = dst/'lane-preview.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-itsscale', '2.5',
+                    '-i', video['path'], '-an', '-c:v', 'copy', '-movflags', '+faststart',
+                    str(movie)], check=True)
+    video['path'] = str(movie.resolve())
+
+
 def prepare_translation_history(script, lang):
     """Keep the original actions, independent of the catalog timecodes."""
     beats = script['beats']
@@ -451,6 +499,7 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
             from badge_flight import stage
             stage(dst)
         if directed and key == 'voice_to_text':
+            stage_voice_media(dst, profile)
             # art/bootstrap.py renders the original SceneKit model before capture.
             poses = R/'.local/review9/studio/voice'
             for index in range(63):
