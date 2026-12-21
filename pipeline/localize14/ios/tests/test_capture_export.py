@@ -400,10 +400,13 @@ class CaptureExportTests(unittest.TestCase):
         times = list(range(8))
         scroll = [dict(part='scroll', at=.02, duration=.08)]
         sticker = [[.02, .10]]
-        for continuous, events, windows in [(True, scroll, []), (False, scroll, []), (True, [], []),
-                                            (True, [], sticker), (False, [], sticker)]:
+        for continuous, events, windows in [(True, scroll, {}), (False, scroll, {}), (True, [], {}),
+                                            (True, [], dict(sticker_windows=sticker)),
+                                            (False, [], dict(sticker_windows=sticker)),
+                                            (True, [], dict(motion_windows=[[0, 8/60]])),
+                                            (False, [], dict(motion_windows=[[0, 8/60]]))]:
             report = dict(region='bottom', frames=8, playback=[], transitions=events,
-                          sticker_windows=windows, direction=dict(continuous=continuous))
+                          direction=dict(continuous=continuous), **windows)
             frames = []
             for t in times:
                 frame = av.VideoFrame(120, 200, 'yuv420p')

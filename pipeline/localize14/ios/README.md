@@ -305,6 +305,38 @@ Compare the export with the English iOS video from Marat’s generator. Supply t
 
 The check reports timing differences on the original 60 Hz clocks. The new handoff deliberately takes longer than the generated reference. Track the sheet’s left edge and the card’s upper corner during travel, then confirm the title, footer and paperclip settle. The test also covers timestamps, all five checkmarks, deletion and the loop seam. Use `--previous-sheet` with a 696-frame export to compare peak sheet speed, or `--previous` with the earlier ten-second export to compare deletion. For regression checks of the older reference-paced version use `--match-timing`. Image measurements assume the English light theme. The client log verifies task IDs, authors and emoji readiness.
 
+### Chat wallpapers
+
+Run `./render.sh --ios wallpapers --check` and then `./render.sh --ios wallpapers`.
+Both use the [17.5 second timeline](direction/wallpapers.json). The recording
+step imports the 12 gallery photos into the project simulator with
+`simctl addmedia`. It reuses an intact set on subsequent runs and resumes a
+partial import. Existing photos stay in the library. Use a dedicated demo
+simulator so unrelated photos never appear in Recents.
+
+The conversation, two theme previews, camera roll, night preview, upload
+card and incoming heart run on one client clock. The nine taps follow
+the generated iOS master. The two slider gestures use the live dimmer for
+feedback. Adjust their curves in `motion.dim` and `motion.brighten`.
+The effect starts from the actual incoming message. Keep `fire.params.fadeAt`
+on the presentation clock if you move the reset.
+
+The recorder checks the selected tower thumbnail before drawing the tap.
+It verifies the service card appears before the heart and moves up on
+receipt. The exporter selects whole frames of the same take, including
+during the sheet transition. The report keeps the original frame indices,
+the tap times and any repeated samples.
+
+For the English review, keep the capture report beside the MP4. Compare the
+nine taps, caption handoff, dimmer, heart and chat restoration against the
+generated reference with the following command.
+
+```sh
+.venv/bin/python pipeline/localize14/ios/tests/check_wallpapers.py \
+  outputs/Directed-iOS/wallpapers.mp4 \
+  --reference ~/Downloads/ar-be-nl-en/english/iOS/wallpapers.mp4
+```
+
 ### Voice and video transcription
 
 Run `./render.sh --ios voice_to_text --check` and then

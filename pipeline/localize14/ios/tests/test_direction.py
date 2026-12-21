@@ -14,6 +14,47 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_wallpapers_uses_two_live_swatches_and_one_round_trip_on_the_slider(self):
+        take = read(P/'catalog.json')['wallpapers']
+        script, profile = take['script'], take['profile']
+        plan = apply_timeline(script, profile, directed=True)
+        self.assertTrue(plan['checks']['wallpaperGallery'])
+        beats = script['beats']
+        taps = [b for b in beats if b['action'] == 'tap']
+        self.assertEqual([b['cue']['id'] for b in taps], [
+            'profile', 'more', 'wallpaper', 'purple', 'home', 'photos', 'paris', 'night', 'apply'])
+        self.assertFalse(any(b.get('hidden') for b in taps))
+        self.assertEqual([t['emoticon'] for t in profile['chatThemes'][2:4]], ['🏠', '💜'])
+        self.assertEqual([(b['x'], b['y']) for b in taps[3:5]], [(291, 469.5), (201, 469.5)])
+        self.assertFalse(any(b.get('name') == 'selectTheme' for b in beats))
+        for beat in beats:
+            if beat['action'] in ('scroll', 'swipe'):
+                self.assertLess(beat['cue']['at'], 0)
+        dim, brighten = [b for b in beats if b['action'] == 'drag']
+        self.assertLess(dim['to']['x'], dim['from']['x'])
+        self.assertEqual((dim['from'], dim['to']), (brighten['to'], brighten['from']))
+        for beat in (dim, brighten):
+            self.assertGreater(beat['motion']['move']['duration'], 0)
+
+    def test_wallpapers_waits_for_the_heart_and_loops_the_sticker(self):
+        take = read(P/'catalog.json')['wallpapers']
+        script, profile = take['script'], take['profile']
+        plan = apply_timeline(script, profile, directed=True)
+        steps = {b['cue']['id']: b for b in script['beats']}
+        reply, fire = steps['reply'], steps['fire']
+        self.assertEqual((reply['name'], fire['name']), ('deliver', 'playEmojiEffect'))
+        self.assertTrue(reply['cue']['tracksMessage'])
+        self.assertEqual(fire['cue']['when'], 'reply')
+        self.assertEqual(fire['params']['emoji'], profile['arrivals'][reply['params']['message']]['text'])
+        self.assertEqual(steps['reset']['name'], 'resetWallpaperChat')
+        self.assertEqual(plan['checks']['loop'], [steps[k]['params']['label'] for k in ('start', 'finish')])
+        sticker = steps['sticker']['params']
+        self.assertTrue(sticker['renderServer'])
+        self.assertEqual(sticker['period'], plan['frames'])
+        cycles = sticker['period'] * sticker['rate'] / 180
+        self.assertGreaterEqual(cycles, 1)
+        self.assertAlmostEqual(cycles, round(cycles))
+
     def test_voice_story_tracks_two_real_arrivals_and_one_mic_send(self):
         take = read(P/'catalog.json')['voice_to_text']
         script, profile = take['script'], take['profile']

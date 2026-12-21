@@ -110,6 +110,19 @@ def compose(key, script, data):
         if len(posts) != 1:
             raise ValueError('Expected a single article send')
         script['beats'].insert(posts[0] + 1, dict(action='command', name='dismissOverlays', hidden=True))
+    if key == 'wallpapers':
+        # The old montage took the two visible themes from a separate pass.
+        # The same two taps now drive the live preview and the touch rings.
+        choices = [b for b in script['beats'] if b.get('name') == 'selectTheme']
+        if [b['params']['emoticon'] for b in choices] != ['💜', '🎄', '🏠']:
+            raise ValueError('Unexpected wallpaper preview sequence')
+        for beat, x in ((choices[0], 291), (choices[2], 201)):
+            beat.clear()
+            beat.update(action='tap', x=x, y=469.5)
+        for beat in script['beats']:
+            if beat['action'] == 'drag':
+                # The moving dimmer edge provides its own feedback.
+                beat['hidden'] = True
     if key == 'voice_to_text':
         # Focus the real button before the first tap on the incoming voice.
         beats = script['beats']

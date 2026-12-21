@@ -478,6 +478,9 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
     if timeline is not None:
         (out/'timeline.json').unlink(missing_ok=True)
     device=(I/'dev'/str(n)).read_text().strip()
+    if directed and key == 'wallpapers':
+        from wallpaper_gallery import ensure_gallery
+        ensure_gallery(device)
     if lang=='en' and (I/'timer/TimerProbe.app').exists() and not (I/'timer/en/ok.json').is_file():
         import fcntl
         with (I/'timer/probe-lock').open('a') as probe:

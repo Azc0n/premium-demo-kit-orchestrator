@@ -234,6 +234,15 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     if directed:
         from direction import compose
         data = compose(key, script, data)
+        if key == 'wallpapers':
+            # Keep one spare swatch past the five visible ones. The old eight-theme
+            # ribbon duplicates cells and scrolls to the second house on tap.
+            themes = profile['chatThemes']
+            if [x['emoticon'] for x in themes[2:4]] != ['🏠', '💜']:
+                raise ValueError('Wallpaper taps require adjacent home and purple swatches')
+            profile['chatThemes'] = themes[:6]
+            # Integer age conversion can show 9:40 on the photo at :00.
+            initial_history(script, profile)[0]['time'] = '9:41:05 PM'
         if key == 'voice_to_text':
             # The response, not the next tap, removes voicets_progress.
             # Allow the native stroke to shrink back to a dot on each button.

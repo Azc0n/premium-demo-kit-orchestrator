@@ -92,6 +92,37 @@ def check_voice_chat(log, beats, messages, frames):
     return dict(transcribed=ids, pressed=presses, hint=[start, start + duration], sticker_frames=int(tables[0][0]))
 
 
+def check_wallpaper_chat(log, beats, receipts):
+    """Require the confirmed wallpaper before the reply in the recorded pass."""
+    def rows(label):
+        match = re.search(r'^geometry ' + label + r': (.+)$', log, re.M)
+        if not match:
+            raise CaptureMiss(f'Missing wallpaper layout at {label}')
+        return {key: int(y) for key, y in re.findall(r'msg(\d+)=-?\d+,(-?\d+),', match[1])}
+
+    times = {b['cue']: b['actual'] for b in beats}
+    initial = rows('t0')
+    before, after = rows('card'), rows('heart')
+    replies = [e['ids'][0].split(':')[-1] for e in receipts if e['event'] == 'received' and e['cue'] == 'reply']
+    effects = re.findall(r'^command playEmojiEffect .*: prerendered at [\d.]+, message (\d+),', log, re.M)
+    if len(replies) != 1 or effects != replies:
+        raise CaptureMiss('The preloaded fire effect must follow the incoming heart')
+    if not initial:
+        raise CaptureMiss('Missing initial sticker in wallpaper chat')
+    sticker = max(initial, key=initial.get)
+    service = set(before) - set(initial)
+    if len(service) != 1 or replies[0] in before:
+        raise CaptureMiss('Expected just the wallpaper confirmation before the reply')
+    card, = service
+    if not (sticker in before and before[sticker] < before[card]
+            and {sticker, card, replies[0]} <= after.keys()
+            and after[sticker] < after[card] < after[replies[0]]
+            and after[card] < before[card]):
+        raise CaptureMiss('Wallpaper confirmation, sticker and heart out of order')
+    return dict(photo_frame=round(times['paris'] * FPS) - 6, card=card, reply=replies[0],
+                card_y=[before[card], after[card]])
+
+
 def check_checklist(log, plan):
     """Match the localized task order, client writes and native service IDs."""
     tasks = [(b['cue']['id'], b['task']) for b in plan['beats'] if 'task' in b]
@@ -500,6 +531,14 @@ def events(root):
         # display interval. Only sample frames from this continuous capture.
         if plan['scene'] == 'translations' and any(b.get('name') == 'playSticker' for b in beats):
             report['sticker_windows'] = [chat_sticker_window(log, beats)]
+        if plan['checks'].get('wallpaperGallery'):
+            report['wallpaper'] = check_wallpaper_chat(log, beats, receipts)
+            # Sample complete frames across the modal transitions and the
+            # upload. The sticker and sheet commit on independent clocks.
+            times = {b['cue']: b['actual'] for b in beats}
+            report['motion_windows'] = [[0, plan['frames'] / FPS]]
+            report['sticker_windows'] = [[0, times['profile']], [times['wallpaper'], times['photos']],
+                                         [times['upload'], plan['frames'] / FPS]]
         if plan['scene'] == 'voice_to_text':
             report['voice_chat'] = check_voice_chat(log, beats, receipts, plan['frames'])
             report['sticker_windows'] = [[0, plan['frames'] / FPS]]
@@ -507,6 +546,8 @@ def events(root):
     if slides:
         report['history_slides'] = slides
     report['artwork'] = artwork(actions, beats)
+    if 'wallpaper' in report and report['artwork']:
+        raise ValueError('Wallpaper transitions must be recorded in the client')
     if report['artwork'] and report['artwork']['name'] == 'folderTags':
         geometry, = rows('folderTagsGeometry ')
         report['folder_tags'] = geometry['folderTags']
@@ -830,6 +871,12 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
         for n, rgb in enumerate(images):
             if 'heading_frames' in report.get('article', {}):
                 heading = track_heading(rgb, report['article'], n, heading)
+            if 'wallpaper' in report and n == report['wallpaper']['photo_frame']:
+                from wallpaper_gallery import tower_score
+                score = tower_score(rgb)
+                if score < .8:
+                    raise CaptureMiss(f'Expected the Eiffel Tower in the centre of Recents, got {score:.2f}')
+                report['wallpaper']['photo_score'] = round(score, 4)
             if n in turns:
                 check_story_turn(rgb, turns[n], n)
             if 'blocked_screenshot' in report:
