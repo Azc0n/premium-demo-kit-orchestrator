@@ -68,17 +68,16 @@ def chat_sticker_window(log, beats):
 def check_folder_reorder(log, plan, taps):
     """Verify both real reorder operations and the two sampled contacts."""
     expected = ['archiveFly: prepared 3 cards in ', 'archiveFly: 3 rows, one transaction, ',
-                'tabs drop saved true', 'tabs drop saved true', 'unarchiveFly: following rows travel ',
-                'unarchiveFly: 3 cards, ',
-                'unarchiveFly: card 1 unarchived', 'unarchiveFly: card 2 unarchived',
-                'unarchiveFly: card 3 unarchived', 'unarchiveFly: cards fade at ']
-    markers = '|'.join(map(re.escape, dict.fromkeys(expected + ['page slide to ', 'archiveFly: restored '])))
+                'tabs drop saved true', 'tabs drop saved true', 'archiveList: 3 rows in one strip, ',
+                'archiveList: restored 3 rows in one transaction', 'archiveList: aligned true']
+    markers = '|'.join(map(re.escape, dict.fromkeys(expected + ['page slide to ', 'archiveFly: restored ', 'unarchiveFly: '])))
     for prefix in ('warmup ', '') if plan['warmup'] else ('',):
         if re.findall('^' + prefix + '(' + markers + ')', log, re.M) != expected:
             raise CaptureMiss(f'Expected two reorders on the same page before the archive return during {prefix or "recording"}')
-        rows = re.findall('^' + prefix + r'unarchiveFly: cards fade at .* rows (.+)$', log, re.M)
-        if rows != [', '.join(f'{i}: dy 0 alpha 1.0' for i in range(1, 4))]:
-            raise CaptureMiss(f'The returning cards did not land on their rows: {rows}')
+        rise = re.findall('^' + prefix + r'archiveFly: 3 rows, one transaction, rise ([\d.]+) pt', log, re.M)
+        travel = re.findall('^' + prefix + r'archiveList: 3 rows in one strip, travel (\d+) pt', log, re.M)
+        if len(rise) != 1 or len(travel) != 1 or abs(float(rise[0]) - int(travel[0])) > 1:
+            raise CaptureMiss('The list did not return by the original distance')
         orders = [ids.split(',') for ids in re.findall('^' + prefix + r'tabs drop: ids (.+)$', log, re.M)]
         # HorizontalTabsComponent represents All by Int32.min.
         if (len(orders) != 2 or len(orders[1]) < 2 or orders[1][0] != str(-2**31)

@@ -44,8 +44,8 @@ def compare(movie, reference):
     tabs = inspect_export(movie, report)
     delta = {key: events[key] - v for key, v in original.items()}
     scores, times = {}, {}
-    # The master switches pages. In this direction the active list
-    # stays on All until the cards fly back out of the archive.
+    # All stays selected through both swaps. Compare the archived
+    # state until the list scrolls back to its original position.
     for i, source in ((0, 0), (93, 93), (tabs['order'][1]['frame'], 93),
                       (tabs['gestures'][-1]['start'] + 53, 93), (len(current) - 1, 284)):
         for j in range(1, 6):

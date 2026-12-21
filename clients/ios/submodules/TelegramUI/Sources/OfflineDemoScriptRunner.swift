@@ -633,6 +633,27 @@ final class OfflineDemoScriptRunner: NSObject {
         // chat unarchived just before its card lands (params: rows, delays [s], frames, landingLead [s])
         "unarchiveFly": { runner, params in
             let rows = (params["rows"]?.arrayValue ?? []).compactMap { $0.stringValue }
+            if params["asList"]?.boolValue == true {
+                let frames = Int(params["frames"]?.doubleValue ?? 40)
+                runner.resolvePeers(named: rows) { [weak runner] ids in
+                    guard let runner, let window = runner.chatListController?.view.window,
+                          ids.count == rows.count else {
+                        runner?.fail("archiveList: missing peers or chat list")
+                        return
+                    }
+                    let ready = OfflineDemoArchiveFly.restoreList(keys: ids.map { AnyHashable($0) }, window: window, frames: frames, restore: {
+                        let _ = runner.context.engine.peers.updatePeersGroupIdInteractively(peerIds: ids, groupId: .root).startStandalone()
+                        runner.log("archiveList: restored \(ids.count) rows in one transaction")
+                    }, landed: {
+                        return rows.allSatisfy { title in
+                            guard let row = runner.targets.chatListRowView(titled: title) else { return false }
+                            return row.window === window && row.alpha > 0.99
+                        }
+                    }, log: { runner.log($0) })
+                    if !ready { runner.fail("archiveList: missing original list layout") }
+                }
+                return
+            }
             if params["offscreen"]?.boolValue == true {
                 runner.resolvePeers(named: rows) { ids in
                     let _ = runner.context.engine.peers.updatePeersGroupIdInteractively(peerIds: ids, groupId: .root).startStandalone()

@@ -74,6 +74,34 @@ def inspect_order(strips, states):
     return samples
 
 
+def list_positions(original, current):
+    """Track Mom and the three preceding rows as one strip under the pinned archive."""
+    header = original[401:436, 155:360]
+    if cv.matchTemplate(current[401:436, 155:360], header, cv.TM_CCOEFF_NORMED)[0, 0] < .90:
+        raise ValueError('A moving row crossed the pinned archive title')
+    # Mom is visible all the way through. Its centre determines where
+    # every other row, including a partially revealed row, must be.
+    region = current[520:1070, 32:346]
+    _, score, _, (x, y) = cv.minMaxLoc(cv.matchTemplate(
+        region, original[958:1038, 41:331], cv.TM_CCOEFF_NORMED))
+    if score < .88 or abs(x-9) > 2:
+        raise ValueError('Lost the first row below the archive')
+    offset = y + 520 - 958
+    drift = 0
+    for top in (550, 686, 822):
+        y = top + offset
+        skip = max(0, 526-y)
+        if skip > 52:
+            continue
+        label = original[top+skip:top+80, 41:331]
+        area = current[y+skip-4:y+84, 37:335]
+        _, score, _, (dx, dy) = cv.minMaxLoc(cv.matchTemplate(area, label, cv.TM_CCOEFF_NORMED))
+        drift = max(drift, abs(dx-4), abs(dy-4))
+        if score < .85 or drift > 2:
+            raise ValueError(f'Row at {top} moved independently of the list')
+    return offset+408, drift
+
+
 def inspect_export(path, report):
     contacts = report['contacts']
     if [t['kind'] for t in contacts] != ['drag', 'drag'] or len(report['taps']) != 2:
@@ -87,10 +115,10 @@ def inspect_export(path, report):
         raise ValueError('No pause to show the reordered folders')
     states = [0, (first['last'] + last['first']) // 2, report['frames'] - 1]
     strips, changes = {}, []
-    return_at, = [round(60 * beat['actual']) for beat in report['beats'] if beat['cue'] == 'unarchiveFly']
+    return_at, = [round(60 * beat['actual']) for beat in report['beats'] if beat['cue'] == 'restoreList']
     if not states[1] < gestures[1][1] + 15 <= return_at < states[-1]:
         raise ValueError('The archive return overlaps the second drop or falls outside the recording')
-    travel = []
+    travel, drift = [], []
     initial = None
     with av.open(str(path)) as clip:
         for i, frame in enumerate(clip.decode(video=0)):
@@ -105,24 +133,17 @@ def inspect_export(path, report):
                 if initial is None:
                     initial = rows.copy()
                 changes.append(float((cv.absdiff(initial, rows) > 32).mean()))
-            if i == states[1]:
-                # The descending cards briefly cover Mom. Charlie travels
-                # on the same stack until he leaves the bottom of the crop.
-                frame_gray = frame.to_ndarray(format='gray')
-                portraits = [(top, frame_gray[top:top+39, 50:112].copy()) for top in (590, 726)]
+            if i == 0:
+                original = frame.to_ndarray(format='gray')
             if i >= return_at:
-                region = frame.to_ndarray(format='gray')[520:1060, 36:134]
-                candidates = []
-                for top, portrait in portraits:
-                    _, score, _, (_, y) = cv.minMaxLoc(cv.matchTemplate(region, portrait, cv.TM_CCOEFF_NORMED))
-                    candidates.append((score, 520 + y - top))
-                score, offset = max(candidates)
-                if score > .8:
-                    travel.append((i, offset))
+                offset, error = list_positions(original, frame.to_ndarray(format='gray'))
+                travel.append(offset)
+                drift.append(error)
     if states[-1] not in strips or not changes or max(changes) > .01:
         raise ValueError('The chat list moved during a folder reorder or the recording ended early')
-    if (len(travel) < 2 or abs(travel[0][1]) > 2 or abs(travel[-1][1] - 408) > 2
-            or any(b - a > 2 or not -2 <= next_y - y <= 55 for (a, y), (b, next_y) in zip(travel, travel[1:]))):
+    if (len(travel) < 2 or abs(travel[0]) > 2 or abs(travel[-1] - 408) > 2
+            or any(not -2 <= b - a <= 32 for a, b in zip(travel, travel[1:]))):
         raise ValueError(f'The rows below the archive did not move together: {travel}')
     return dict(order=inspect_order(strips, states), gestures=inspect_tabs(strips, gestures),
-                max_list_change_pct=round(100 * max(changes), 3), return_travel_px=travel[-1][1])
+                max_list_change_pct=round(100 * max(changes), 3), return_travel_px=travel[-1],
+                max_row_drift_px=max(drift))

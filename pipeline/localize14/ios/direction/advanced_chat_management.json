@@ -13,9 +13,9 @@
      "params":{"ring":true, "log":true, "duration":0.8333333333333334, "select":"none"}},
     {"id":"restoreAll", "match":"dragTab", "after":"dragFamily", "delay":1.1, "earliest":3.633333, "role":"large", "ringDelayFrames":1,
      "params":{"ring":true, "log":true, "select":"none"}},
-    {"id":"unarchiveFly", "match":"unarchiveFly", "after":"restoreAll", "earliest":4.75, "settled":"@idle", "role":"accent", "window":0.5,
-     "params":{"offscreen":false, "delays":[0,0.083333,0.166667], "frames":23, "landingLead":0.073}},
-    {"id":"finish", "match":"logGeometry", "after":"unarchiveFly", "delay":0.9, "earliest":5.70, "latest":5.733333},
+    {"id":"restoreList", "match":"unarchiveFly", "after":"restoreAll", "earliest":4.75, "settled":"@idle", "role":"large", "window":0.5,
+     "params":{"offscreen":false, "asList":true, "frames":40}},
+    {"id":"finish", "match":"logGeometry", "after":"restoreList", "delay":0.9, "earliest":5.70, "latest":5.733333},
     {"id":"end", "match":"end", "after":"finish", "earliest":5.90}
   ]
 }

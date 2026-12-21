@@ -619,6 +619,8 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual([b['name'] for b in movements], ['dragTab', 'dragTab', 'unarchiveFly'])
         self.assertEqual(movements[-1]['cue']['after'], 'restoreAll')
         self.assertFalse(movements[-1]['params']['offscreen'])
+        self.assertTrue(movements[-1]['params']['asList'])
+        self.assertNotIn('delays', movements[-1]['params'])
         for b in movements:
             if b.get('name') == 'dragTab':
                 self.assertEqual(b['duration'], b['params']['duration'])

@@ -19,6 +19,23 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_return_preserves_the_header_and_row_spacing(self):
+        from folder_reorder import list_positions
+
+        original = np.random.default_rng(42).integers(0, 256, (1080, 720), dtype=np.uint8)
+        current = original.copy()
+        for offset in (408, 275, 120, 0):
+            # Rows that scrolled in from below must not duplicate Mom.
+            current[1080-offset:] = 255
+            current[520:1080-offset] = original[520+offset:1080]
+            self.assertEqual(list_positions(original, current), (408-offset, 0))
+        current[550:630] = original[546:626]
+        with self.assertRaisesRegex(ValueError, 'independently'):
+            list_positions(original, current)
+        current[401:436] = 255
+        with self.assertRaisesRegex(ValueError, 'pinned archive'):
+            list_positions(original, current)
+
     def test_folder_selection_follows_all_in_both_slots(self):
         from folder_reorder import inspect_order
 
@@ -38,21 +55,20 @@ class CaptureExportTests(unittest.TestCase):
                 inspect_order(frames, [0, 1, 2])
 
     def test_folder_reorder_requires_both_drops_on_one_page_before_restoring_rows(self):
-        events = ['archiveFly: prepared 3 cards in 10 ms', 'archiveFly: 3 rows, one transaction, rise 220 pt',
+        events = ['archiveFly: prepared 3 cards in 10 ms', 'archiveFly: 3 rows, one transaction, rise 228.0 pt',
                   'tabs drop: ids 2,-2147483648,3', 'tabs drop saved true',
                   'tabs drop: ids -2147483648,2,3', 'tabs drop saved true',
-                  'unarchiveFly: following rows travel 228 pt with card 3',
-                  'unarchiveFly: 3 cards, 23 frames each, landed by 550 ms',
-                  *[f'unarchiveFly: card {i} unarchived at +{i*83+227} ms' for i in range(1, 4)],
-                  'unarchiveFly: cards fade at +700 ms; rows 1: dy 0 alpha 1.0, 2: dy 0 alpha 1.0, 3: dy 0 alpha 1.0']
+                  'archiveList: 3 rows in one strip, travel 228 pt over 40 frames',
+                  'archiveList: restored 3 rows in one transaction', 'archiveList: aligned true']
         log = '\n'.join(['warmup ' + line for line in events] + events)
         plan = dict(warmup=True, beats=[dict(dragRing=True, dragDuration=2/60)] * 2)
         taps = [dict(kind='drag', duration=2/60, x=x, y=170, to=[end, 170],
                      path=[[x, 170], [95, 166], [end, 170]]) for x, end in [(60, 130), (130, 60)]]
         self.assertEqual(c.check_folder_reorder(log, plan, taps)['lift_pt'], [4, 4])
         for bad in (log.replace('warmup tabs drop saved true', 'warmup tabs drop saved false'),
-                    log.replace(events[4], events[2]), log.replace('dy 0', 'dy 16'),
-                    log.replace('card 2 unarchived', 'card 1 unarchived'), log.replace(events[6], ''),
+                    log.replace(events[4], events[2]), log.replace('travel 228', 'travel 152'),
+                    log.replace('aligned true', 'aligned false'), log.replace(events[6], ''),
+                    log + '\nunarchiveFly: card 1 unarchived at +330 ms',
                     log + '\npage slide to filter(2), list top 212',
                     log + '\nwarmup archiveFly: restored 3 rows while Family is visible'):
             with self.assertRaises(c.CaptureMiss):

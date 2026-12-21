@@ -396,6 +396,71 @@ final class OfflineDemoArchiveFly {
         }
     }
 
+    /// Return the original list as one scrolling surface below the pinned
+    /// archive. Use the same row contents prepared for the outgoing flight.
+    /// No plate, shadow, opacity or scale animation is replayed on any row.
+    static func restoreList(keys: [AnyHashable], window: UIWindow, frames: Int, restore: @escaping () -> Void,
+                            landed: @escaping () -> Bool, log: @escaping (String) -> Void) -> Bool {
+        guard let list = Self.returnList, frames > 0, !keys.isEmpty else { return false }
+        let rows = keys.compactMap { Self.kept[$0] }
+        let viewport = list.paper
+        let travel = list.stack.frame.minY - viewport.frame.minY
+        guard rows.count == keys.count, travel > 0, rows.allSatisfy({ $0.snapshot.contents != nil }) else { return false }
+        Self.returnList = nil
+        Self.kept.removeAll()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        viewport.removeAllAnimations()
+        viewport.isHidden = false
+        viewport.opacity = 1
+        viewport.masksToBounds = true
+        let content = CALayer()
+        content.frame = CGRect(x: 0, y: 0, width: viewport.bounds.width, height: viewport.bounds.height + travel)
+        content.backgroundColor = UIColor.white.cgColor
+        viewport.addSublayer(content)
+        for row in rows {
+            let item = CALayer()
+            item.contents = row.snapshot.contents
+            item.contentsScale = row.snapshot.contentsScale
+            item.frame = row.rowFrame.offsetBy(dx: -viewport.frame.minX, dy: -viewport.frame.minY)
+            content.addSublayer(item)
+        }
+        let following = list.stack
+        following.removeAllAnimations()
+        following.isHidden = false
+        following.opacity = 1
+        following.frame = CGRect(origin: CGPoint(x: 0, y: travel), size: following.bounds.size)
+        content.addSublayer(following)
+        window.layer.addSublayer(viewport)
+        let now = CACurrentMediaTime()
+        let duration = Double(frames) / 60.0
+        let positions = (0 ... frames).map { frame -> NSNumber in
+            let progress = Self.ease(Double(frame) / Double(frames))
+            return NSNumber(value: Double(content.position.y) - Double(travel) * (1.0 - progress))
+        }
+        Self.animate(content, "position.y", positions, begin: now, duration: duration)
+        if let preview = list.preview {
+            preview.layer.removeAllAnimations()
+            preview.isHidden = false
+            window.addSubview(preview)
+            Self.animate(preview.layer, "opacity", [0.0, 0.08, 0.3, 0.7, 0.92, 1.0], begin: now, duration: 0.15)
+        }
+        CATransaction.commit()
+        log("archiveList: \(rows.count) rows in one strip, travel \(Int(travel)) pt over \(frames) frames")
+        // The live order changes once, while the scrolling surface covers it.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.16, execute: restore)
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.06) {
+            let aligned = landed()
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            viewport.removeFromSuperlayer()
+            list.preview?.removeFromSuperview()
+            CATransaction.commit()
+            log("archiveList: aligned \(aligned)")
+        }
+        return true
+    }
+
     /// The way back: each kept card comes out of the archive row (fading in at its end point, its end scale) and flies
     /// down on the same curve into its row; `landingLead` s before it lands the chat is unarchived (the list inserts the
     /// row under it); 9 frames after the last landing all cards fade out together (6 frames).

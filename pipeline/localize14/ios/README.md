@@ -316,13 +316,16 @@ The selected background, glass, shadow and label travel on the same view.
 The strip resumes drawing the selection when that view is removed.
 The client exports its centre at 60 Hz in `path`, including lift and overshoot.
 A one-frame `ringDelayFrames` follows the first visible client update.
-The original pickup times are unchanged. The extra second at the end lets
-the three chats return from the archive after both drops.
+The original pickup times are unchanged. After the second drop, the
+`restoreList` cue uses `asList` to scroll all rows together under the pinned
+archive for 40 frames. The client restores the live order in one transaction
+behind that surface. Only the opening uses individual flying cards.
 
 The recorder verifies both saved orders and the three restored rows
 during warm-up and recording. The English export check also rejects
-a page slide, a detached selection, clipped labels or a mismatched contact
-and retries the whole take. For comparison with the generated master,
+a page slide, a detached selection, clipped labels, a mismatched contact
+or any returning chat that moves separately from the other rows. It retries
+the whole take. For comparison with the generated master,
 keep the capture JSON beside the MP4. This command checks the archive
 timing, the visible rows and timestamps, and both in-place swaps.
 
