@@ -450,6 +450,16 @@ def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_co
         if plan['checks'].get('badgeFlights'):
             from badge_flight import stage
             stage(dst)
+        if directed and key == 'voice_to_text':
+            # art/bootstrap.py renders the original SceneKit model before capture.
+            poses = R/'.local/review9/studio/voice'
+            for index in range(63):
+                pose = poses / f'{index:03d}.png'
+                if not pose.is_file():
+                    raise FileNotFoundError(pose)
+            link = dst/'voice-poses'
+            if not link.exists():
+                link.symlink_to(poses, target_is_directory=True)
         if plan['checks'].get('blockedScreenshot'):
             shutil.copyfile(R/'pipeline/review5-ios/post/pm-keyboard.png',dst/'pm-keyboard.png')
         write(dst/'profile.json',profile)

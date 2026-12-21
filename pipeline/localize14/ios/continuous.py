@@ -65,6 +65,32 @@ def chat_sticker_window(log, beats):
     return [float(attached[0]), leave]
 
 
+def check_voice_chat(log, beats, messages, frames):
+    """All three taps use the same selector. Check the actual message under each one."""
+    ids = [m['ids'][0].rsplit(':', 1)[-1] for m in messages if m['event'] in ('received', 'confirmed')]
+    taps = [b for b in beats if b['action'] == 'tap']
+    if len(ids) != 3 or [b.get('kind') for b in taps] != ['transcribe button id=' + i for i in ids]:
+        raise ValueError('Transcription did not target the voice, video and confirmed reply in order')
+    reactions = re.findall(r'^command addReaction 👍 from .+ on (\d+): stored ', log, re.M)
+    if reactions != [ids[-1]]:
+        raise ValueError('The thumbs-up must land on the outgoing voice')
+    hints = re.findall(r'^voiceTranscriptionHint from \(([\d.]+), ([\d.]+)\) for ([\d.]+) s$', log, re.M)
+    start, = [b['actual'] for b in beats if b.get('name') == 'voiceTranscriptionHint']
+    if len(hints) != 1 or re.findall(r'^voiceTranscriptionHint poses: (\d+)$', log, re.M) != ['63']:
+        raise CaptureMiss('Missing native 3D transcription hint')
+    x, y, duration = map(float, hints[0])
+    if (round(duration * FPS) != 63 or max(abs(x - taps[0]['x']), abs(y - taps[0]['y'])) > 1
+            or start + duration > taps[0]['actual']):
+        raise CaptureMiss('The rotating hint did not land on the live button before the first tap')
+    # A full TGS loop must already be running when the visible pass starts.
+    tables = re.findall(r'^playSticker renderServer: (\d+) frames, a table of (\d+) clip frames,', log, re.M)
+    attached = re.findall(r'^playSticker renderServer: attached at (-?[\d.]+)$', log, re.M)
+    if (len(tables) != 1 or int(tables[0][1]) != frames or int(tables[0][0]) <= 0 or frames % int(tables[0][0])
+            or not attached or float(attached[0]) > 0):
+        raise CaptureMiss('Expected preloaded whole sticker loops before the opening frame')
+    return dict(transcribed=ids, hint=[start, start + duration], sticker_frames=int(tables[0][0]))
+
+
 def check_checklist(log, plan):
     """Match the localized task order, client writes and native service IDs."""
     tasks = [(b['cue']['id'], b['task']) for b in plan['beats'] if 'task' in b]
@@ -461,7 +487,8 @@ def events(root):
         # can reach the recorder in different commits of one display tick.
         started = None
         for beat in beats:
-            if str(beat.get('target', '')).startswith('reactions.tile:'):
+            if (str(beat.get('target', '')).startswith('reactions.tile:')
+                    or beat.get('name') == 'addReaction'):
                 started = beat['actual']
             elif beat.get('name') == 'fadeReactionEffects' and started is not None:
                 report.setdefault('reaction_windows', []).append([started, beat['actual']])
@@ -470,6 +497,9 @@ def events(root):
         # display interval. Only sample frames from this continuous capture.
         if plan['scene'] == 'translations' and any(b.get('name') == 'playSticker' for b in beats):
             report['sticker_windows'] = [chat_sticker_window(log, beats)]
+        if plan['scene'] == 'voice_to_text':
+            report['voice_chat'] = check_voice_chat(log, beats, receipts, plan['frames'])
+            report['sticker_windows'] = [[0, plan['frames'] / FPS]]
     slides = check_history_slides(log, plan, beats)
     if slides:
         report['history_slides'] = slides

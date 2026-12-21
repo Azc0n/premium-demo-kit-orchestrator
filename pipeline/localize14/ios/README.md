@@ -305,6 +305,34 @@ Compare the export with the English iOS video from Marat’s generator. Supply t
 
 The check reports timing differences on the original 60 Hz clocks. The new handoff deliberately takes longer than the generated reference. Track the sheet’s left edge and the card’s upper corner during travel, then confirm the title, footer and paperclip settle. The test also covers timestamps, all five checkmarks, deletion and the loop seam. Use `--previous-sheet` with a 696-frame export to compare peak sheet speed, or `--previous` with the earlier ten-second export to compare deletion. For regression checks of the older reference-paced version use `--match-timing`. Image measurements assume the English light theme. The client log verifies task IDs, authors and emoji readiness.
 
+### Voice and video transcription
+
+Run `./render.sh --ios voice_to_text --check` and then
+`./render.sh --ios voice_to_text` on the same slot. The [English
+timeline](direction/voice_to_text.json) starts with the hot sauce photo
+and singing duck. Warm-up renders the sticker once. Four 180-frame loops
+keep the sticker in phase across the 12-second cut.
+
+The two incoming media messages use `deliver` with `tracksMessage` so their
+dependents can wait for storage without requesting a message effect. The
+client rotates the 3D arrow from the live transcription button. The existing
+SceneKit build produces 63 poses of the isolated arrow. The client decodes
+them before warm-up and plays them on one Core Animation clock with the
+button opacity, lift, size and shadow. The recorder
+checks the three button IDs against the voice, round video and confirmed
+microphone recording, and checks that the thumbs-up lands on the reply.
+The same native deletion removes all three messages. Only the original
+photo and sticker remain at the end.
+
+Compare the delivered frames against the generated English iOS reference.
+This optional check uses the reference only for review.
+
+```sh
+.venv/bin/python pipeline/localize14/ios/tests/check_voice_to_text.py \
+  outputs/Directed-iOS/voice_to_text.mp4 \
+  --reference ~/Downloads/ar-be-nl-en/english/iOS/voice_to_text.mp4
+```
+
 ### Whole-chat translation
 
 Use `./render.sh --ios translations --check` and then `./render.sh --ios translations`.

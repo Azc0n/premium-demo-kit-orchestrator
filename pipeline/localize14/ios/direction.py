@@ -110,6 +110,18 @@ def compose(key, script, data):
         if len(posts) != 1:
             raise ValueError('Expected a single article send')
         script['beats'].insert(posts[0] + 1, dict(action='command', name='dismissOverlays', hidden=True))
+    if key == 'voice_to_text':
+        # The localized catalog delegated the rotating arrow to the old export.
+        # Anchor the client's original 3D hint to the first real voice button.
+        beats = script['beats']
+        incoming = [i for i, b in enumerate(beats) if b.get('name') == 'deliver']
+        if ([beats[i]['params']['message'] for i in incoming] != [0, 1]
+                or [b.get('target') for b in beats if b['action'] in ('tap', 'longPress')]
+                != ['chat.message[0].transcribe'] * 2 + ['composer.mic', 'chat.message[0].transcribe']):
+            raise ValueError('Expected two arrivals, three transcriptions and a microphone hold')
+        hint = incoming[0] + 1
+        if beats[hint].get('name') != 'voiceTranscriptionHint':
+            beats.insert(hint, dict(action='command', name='voiceTranscriptionHint', hidden=True))
     if key == 'translations':
         # The banner opens a chat containing the dragon. Drive that existing
         # sticker in place using the client's cached TGS frames in both passes.

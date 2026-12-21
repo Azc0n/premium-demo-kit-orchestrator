@@ -19,6 +19,27 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_voice_chat_checks_target_ids_hint_landing_and_sticker_period(self):
+        messages = [dict(event=e, ids=['9:0:' + str(i)]) for i, e in
+                    enumerate(('received', 'received', 'confirmed'), 1)]
+        beats = [dict(name='voiceTranscriptionHint', action='command', actual=1.35)]
+        beats.extend(dict(action='tap', actual=t, x=255, y=489, kind=f'transcribe button id={i}')
+                     for i, t in enumerate((2.45, 4.9, 7.8), 1))
+        log = '\n'.join(['playSticker renderServer: 180 frames, a table of 720 clip frames, at -0.5',
+                         'playSticker renderServer: attached at -0.5',
+                         'voiceTranscriptionHint poses: 63',
+                         'voiceTranscriptionHint from (255.0, 489.0) for 1.05 s',
+                         'command addReaction 👍 from Lane on 3: stored 15 ms after the command'])
+        self.assertEqual(c.check_voice_chat(log, beats, messages, 720)['transcribed'], ['1', '2', '3'])
+        for bad in ['720 clip', '255.0', '1.05 s', 'attached at -0.5', 'poses: 63']:
+            with self.subTest(bad=bad), self.assertRaises(c.CaptureMiss):
+                c.check_voice_chat(log.replace(bad, '999.0'), beats, messages, 720)
+        with self.assertRaisesRegex(ValueError, 'thumbs-up'):
+            c.check_voice_chat(log.replace('on 3:', 'on 2:'), beats, messages, 720)
+        beats[2]['kind'] = beats[1]['kind']
+        with self.assertRaisesRegex(ValueError, 'Transcription'):
+            c.check_voice_chat(log, beats, messages, 720)
+
     def test_group_sticker_must_use_the_attached_layer_from_the_recorded_pass(self):
         beats = [dict(name='playSticker', actual=4.2), dict(name='pop', actual=8.9)]
         warm = 'warmup playSticker renderServer: attached at 4.6\n'

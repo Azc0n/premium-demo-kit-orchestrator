@@ -130,7 +130,7 @@ def validate_dependencies(beats, deadline):
         if cue.get('tracksEffect') and not (cue.get('sends') or beat.get('name') == 'deliver'):
             raise ValueError(f'No message for effect {name}')
         if cue.get('tracksMessage'):
-            single = beat.get('name') in ('injectMessage', 'remoteTodoCompletion')
+            single = beat.get('name') in ('injectMessage', 'remoteTodoCompletion', 'deliver')
             if (cue.get('sends') or (beat['action'] != 'tap' and not single)
                     or type(cue.get('messageCount')) is not int or cue['messageCount'] < 1
                     or (single and cue['messageCount'] != 1)):

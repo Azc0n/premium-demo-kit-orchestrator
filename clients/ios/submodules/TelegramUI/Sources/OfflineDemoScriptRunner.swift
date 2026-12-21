@@ -2263,6 +2263,29 @@ final class OfflineDemoScriptRunner: NSObject {
         self.animations = []
         self.resolvedPoints = [:]
         self.passCompletion = completion
+        if self.transcriptionPoses.isEmpty, let hint = self.script.beats.first(where: { $0.name == "voiceTranscriptionHint" }),
+           let folder = hint.params?["poses"]?.stringValue {
+            guard let base = OfflineDemoScript.scriptDirectory else {
+                self.fail("voiceTranscriptionHint: no script directory")
+                return
+            }
+            // Decode once before the warm-up clock. These are isolated poses of
+            // the studio model, without the button, message or chat background.
+            let directory = base.appendingPathComponent(folder)
+            for index in 0 ... 62 {
+                let path = directory.appendingPathComponent(String(format: "%03d.png", index)).path
+                guard let image = UIImage(contentsOfFile: path) else {
+                    self.fail("voiceTranscriptionHint: missing pose \(index)")
+                    return
+                }
+                let pose = image.preparingThumbnail(of: CGSize(width: 480, height: 320)) ?? image
+                guard let pixels = (pose.preparingForDisplay() ?? pose).cgImage else {
+                    self.fail("voiceTranscriptionHint: cannot decode pose \(index)")
+                    return
+                }
+                self.transcriptionPoses.append(pixels)
+            }
+        }
         let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
         self.timeline = nil
         self.messagePass = MessagePass()
@@ -2749,7 +2772,7 @@ final class OfflineDemoScriptRunner: NSObject {
             } else if let cue = beat.cue, cue.tracksMessage == true, name == "injectMessage" {
                 self.injectMessage(markdown: beat.params?["text"]?.stringValue ?? "",
                                    timestampOffset: Int32(beat.params?["timestampOffset"]?.doubleValue ?? 1), cue: cue.id)
-            } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true {
+            } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true || cue.tracksMessage == true {
                 self.deliver(index: Int(beat.params?["message"]?.doubleValue ?? -1),
                              after: beat.params?["after"]?.boolValue ?? false,
                              now: beat.params?["now"]?.boolValue ?? false,
@@ -4179,9 +4202,65 @@ final class OfflineDemoScriptRunner: NSObject {
         })
     }
 
-    /// voice_to_text: `peerName` shows `action` in the title of its chat ("recording audio..."), or nothing ("none").
-    /// Lift the button's →A symbol while the recording comes in, then settle
-    /// back to its real location immediately before the transcription tap.
+    private var transcriptionPoses: [CGImage] = []
+
+    /// Studio voice3d.py, in points relative to the live transcription button.
+    /// Use one solid model throughout the spin. A replicated layer gets flattened
+    /// under perspective and leaves a visible gap between its two faces.
+    private func playTranscriptionPoses(on button: UIView, in window: UIWindow, origin: CGPoint, duration: Double) {
+        let icon = CALayer()
+        icon.position = origin
+        icon.zPosition = 900
+        icon.opacity = 0
+        icon.shadowOffset = CGSize(width: 0, height: 3.1)
+        icon.shadowRadius = 3.8
+        let count = self.transcriptionPoses.count
+        let times = (0 ... count).map { NSNumber(value: Double($0) / Double(count)) }
+        func track(_ name: String, _ values: [Any]) -> CAKeyframeAnimation {
+            let animation = CAKeyframeAnimation(keyPath: name)
+            animation.duration = duration
+            animation.values = values
+            animation.keyTimes = times
+            animation.calculationMode = .discrete
+            return animation
+        }
+        func ease(_ value: CGFloat) -> CGFloat {
+            let u = min(1.0, max(0.0, value))
+            return u * u * (3.0 - 2.0 * u)
+        }
+        var positions: [NSValue] = []
+        var sizes: [NSValue] = []
+        var alpha: [NSNumber] = []
+        var shadows: [NSNumber] = []
+        var buttonAlpha: [NSNumber] = []
+        for i in 0 ..< count {
+            let t = CGFloat(i) / CGFloat(count - 1)
+            let lift = ease(t / 0.325) * ease((1 - t) / 0.405)
+            let wave = sin(2 * CGFloat.pi * t)
+            let width = 21 + 136 * lift
+            let point = CGPoint(x: origin.x + lift * (18 + 8 * wave),
+                                y: origin.y - 56 * lift * (1 + 0.036 * wave))
+            positions.append(NSValue(cgPoint: point))
+            sizes.append(NSValue(cgRect: CGRect(x: 0, y: 0, width: width, height: width * 2 / 3)))
+            alpha.append(NSNumber(value: Double(ease(t / 0.09) * ease((1 - t) / 0.135))))
+            shadows.append(NSNumber(value: Double(0.21 * lift)))
+            let hidden = ease(CGFloat(i) / 6) * ease(CGFloat(count - 1 - i) / 6)
+            buttonAlpha.append(NSNumber(value: Double(button.alpha * (1 - hidden))))
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        window.layer.addSublayer(icon)
+        icon.add(track("contents", self.transcriptionPoses), forKey: "spin")
+        icon.add(track("bounds", sizes), forKey: "size")
+        icon.add(track("position", positions), forKey: "lift")
+        icon.add(track("opacity", alpha), forKey: "reveal")
+        icon.add(track("shadowOpacity", shadows), forKey: "shadow")
+        button.layer.add(track("opacity", buttonAlpha), forKey: "demoTranscriptionHint")
+        CATransaction.commit()
+        Queue.mainQueue().after(duration + 0.05) { icon.removeFromSuperlayer() }
+        self.log("voiceTranscriptionHint poses: \(count)")
+    }
+
     private func voiceTranscriptionHint(_ params: [String: OfflineDemoScript.JSONValue]) {
         guard let button = try? self.targets.resolve("chat.message[0].transcribe"),
               let window = button.window else {
@@ -4191,6 +4270,11 @@ final class OfflineDemoScriptRunner: NSObject {
         let start = self.now
         let duration = params["duration"]?.doubleValue ?? 1.06
         let origin = button.center
+        if !self.transcriptionPoses.isEmpty {
+            self.playTranscriptionPoses(on: button.view, in: window, origin: origin, duration: duration)
+            self.log("voiceTranscriptionHint from \(origin) for \(duration) s")
+            return
+        }
         let destination = CGPoint(x: min(window.bounds.width - 79.0, origin.x + 70.0), y: origin.y - 56.0)
         let holder = CATransformLayer()
         holder.bounds = CGRect(x: 0.0, y: 0.0, width: 112.0, height: 78.0)

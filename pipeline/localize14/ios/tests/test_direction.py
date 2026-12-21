@@ -12,6 +12,38 @@ from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_voice_story_tracks_two_real_arrivals_and_one_mic_send(self):
+        take = read(P/'catalog.json')['voice_to_text']
+        script, profile = take['script'], take['profile']
+        self.assertEqual([m['media']['type'] for m in profile['arrivals']], ['voice', 'round'])
+        self.assertEqual([m['media']['type'] for m in profile['contacts'][0]['messages']], ['photo', 'sticker'])
+        plan = apply_timeline(script, profile, directed=True)
+        steps = {b['cue']['id']: b for b in script['beats']}
+        sticker = steps['singer']['params']
+        self.assertEqual((sticker['period'], sticker['rate'], sticker['renderServer']), (plan['frames'], 1, True))
+        self.assertEqual((sticker['frame'] - 60 * steps['singer']['cue']['at']) % 180, 0)
+        self.assertEqual(sticker['period'] % 180, 0)
+        for index, (source, target) in enumerate([('voice', 'hint'), ('video', 'videoText')]):
+            self.assertEqual(steps[source]['params']['message'], index)
+            self.assertTrue(steps[source]['cue']['tracksMessage'])
+            self.assertNotIn('tracksEffect', steps[source]['cue'])
+            self.assertEqual(steps[target]['cue']['when'], source)
+            self.assertEqual(steps[target]['cue']['settled'], 'chat.message[0].transcribe')
+        self.assertEqual(steps['hint']['name'], 'voiceTranscriptionHint')
+        self.assertEqual(steps['hint']['params']['poses'], 'voice-poses')
+        self.assertEqual(round(steps['hint']['params']['duration'] * 60), 63)
+        self.assertEqual(plan['checks']['loop'], [steps[k]['params']['label'] for k in ('start', 'finish')])
+        self.assertNotIn('start', plan['checks']['loop'])
+        self.assertGreater(steps['voiceText']['cue']['delay'], steps['hint']['params']['duration'])
+        self.assertEqual(steps['record']['target'], 'composer.mic')
+        self.assertEqual(steps['confirm']['params'], {'newest': True, 'read': True})
+        self.assertEqual(steps['replyText']['cue']['when'], 'confirm')
+        self.assertEqual(steps['thumb']['params']['emoji'], '👍')
+        self.assertFalse(steps['thumb']['params']['big'])
+        self.assertEqual(steps['cleanup']['params'], dict(dust=True, loadedBatch=True, includeIncoming=True))
+        self.assertEqual(steps['finish']['cue']['settled'], '@dust:cleanup')
+        self.assertFalse(any(b.get('name') == 'slideReset' for b in script['beats']))
+
     def test_translations_keeps_the_two_chats_and_real_language_menu(self):
         take = read(P/'catalog.json')['translations']
         script = take['script']
