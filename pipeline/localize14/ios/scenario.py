@@ -243,6 +243,13 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             profile['voiceToText']['outgoingDelay'] = delay
             profile['voiceToText']['previewRate'] = data['checks']['previewRate']
             profile['reportDemo']['reactionPack'] = 'voice-reactions'
+            # Classic chat themes without explicit message fills share their
+            # accent with outgoing controls. A custom fill derives a second hue.
+            chat = profile['contacts'][0]
+            chat['chatTheme'] = '💜'
+            profile['chatThemes'] = [dict(emoticon=chat['chatTheme'], title='Purple',
+                                          accent=data['checks']['chatAccent'],
+                                          wallpaperPath=chat['wallpaperPath'])]
         if article := data.get('checks', {}).get('article'):
             # The seeder converts wall time to a whole-second age. At :00
             # rounding can put a post one minute before the reference.

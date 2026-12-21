@@ -111,9 +111,31 @@ def live_controls(video, report):
     return result
 
 
+def player_colors(rgb):
+    # The two 44 pt play disks flank a white triangle and a cut-out.
+    # Only measure solid interior pixels, away from antialiased edges.
+    colors = []
+    r, g, b = cv.split(rgb.astype(np.int16))
+    purple = (b-r > 22) & (b-g > 45) & (g < 154)
+    _, labels, stats, _ = cv.connectedComponentsWithStats(purple.astype(np.uint8))
+    for label, (x, y, w, h, area) in enumerate(stats[1:], 1):
+        if 72 <= w <= 86 and 72 <= h <= 86 and area > 3200:
+            patch = rgb[y:y+h, x:x+w]
+            mask = (labels[y:y+h, x:x+w] == label).astype(np.uint8)
+            inside = cv.erode(mask, np.ones((9, 9), np.uint8), borderValue=0)
+            colors.append(np.median(patch[inside != 0], axis=0).astype(int))
+    if len(colors) != 2:
+        raise ValueError(f'Expected two visible voice play controls, got {len(colors)}')
+    return colors
+
+
 def check_motion(video, marks):
     """Track the open round video and the single yellow thumb in the English layout."""
     steps, widths, heights = [], [], []
+    # Sample before, during and after transcription, then during the reaction.
+    samples = [marks['sent_voice'] + 22, marks['sent_voice'] + 85,
+               marks['sent_text'] + 12, marks['thumb_and_avatar'] + 16]
+    accents = []
     previous = None
     with av.open(str(video)) as clip:
         for i, frame in enumerate(clip.decode(video=0)):
@@ -123,6 +145,12 @@ def check_motion(video, marks):
                 if previous is not None:
                     steps.append(float(cv.absdiff(face, previous).mean()))
                 previous = face
+            if i in samples:
+                incoming, outgoing = player_colors(frame.to_ndarray(format='rgb24', src_colorspace='ITU709'))
+                delta = int(np.abs(incoming - outgoing).max())
+                if delta > 4:
+                    raise ValueError(f'Voice accent mismatch at frame {i}: {incoming} vs {outgoing}')
+                accents.append(dict(frame=i, incoming=incoming.tolist(), outgoing=outgoing.tolist()))
             age = i - marks['thumb_and_avatar']
             if age >= 60:
                 break
@@ -142,7 +170,9 @@ def check_motion(video, marks):
     if (len(widths) != 60 or max(widths) > 32 or not 18 <= widths[-1] <= 27
             or max(heights) - min(heights[6:30]) < 6 or max(-np.diff(widths)) > 8):
         raise ValueError(f'Incomplete thumbs-up press or abrupt handoff: {widths}')
-    return dict(round_max_step=round(max(steps), 2), thumb_peak_width=max(widths),
+    if len(accents) != len(samples):
+        raise ValueError('Missing voice accent samples')
+    return dict(accents=accents, round_max_step=round(max(steps), 2), thumb_peak_width=max(widths),
                 thumb_peak_height=max(heights), thumb_end_width=widths[-1], thumb_max_drop=int(max(-np.diff(widths))))
 
 

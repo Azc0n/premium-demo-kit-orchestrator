@@ -11,6 +11,7 @@
   "checks": {
     "voiceProgressFrames": 118,
     "previewRate": 0.4,
+    "chatAccent": "8758C5",
     "directCapture": true,
     "loop": ["voiceStart", "voiceRestored"],
     "loopRegions": {"header":[0,0,720,198], "photo":[0,198,720,407], "singer":[0,605,340,376], "composer":[0,981,720,99]}

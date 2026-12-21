@@ -35,6 +35,11 @@ class DirectedTests(unittest.TestCase):
         self.assertEqual(steps['hint']['params'], {'liveButton': True, 'duration': .75})
         self.assertTrue(plan['checks']['directCapture'])
         self.assertEqual(profile['voiceToText']['previewRate'], .4)
+        theme, = profile['chatThemes']
+        self.assertEqual(profile['contacts'][0]['chatTheme'], theme['emoticon'])
+        self.assertEqual(theme['accent'], '8758C5')
+        self.assertEqual(theme['wallpaperPath'], profile['contacts'][0]['wallpaperPath'])
+        self.assertNotIn('messageColors', theme)
         self.assertTrue(profile['arrivals'][1]['media']['path'].endswith('/lane-video.mp4'))
         for key in ('voiceText', 'videoText', 'replyText'):
             self.assertTrue(steps[key]['params']['pressControl'])

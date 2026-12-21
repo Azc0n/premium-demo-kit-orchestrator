@@ -321,6 +321,13 @@ The long press uses the recorder's own feedback. The recorder checks all
 three message IDs and the target of the thumbs-up. Each response waits
 118 frames for the native stroke to shrink back to a dot.
 
+The chat uses the Classic theme with a single `chatAccent` and the existing
+wallpaper. Omit explicit message fills here so Telegram carries the same
+accent to the outgoing play and transcription controls. An explicit fill
+would cause the client to derive another hue. Keep native inactive waveform
+opacity. The English comparison samples the solid interiors of both play
+buttons before, during and after transcription and during the reaction.
+
 The round message uses the original 79-frame Lane file. During this offline
 preview only, the client's video player runs at 0.4× to avoid a restart
 during transcription. The reaction chip plays the original activation TGS
