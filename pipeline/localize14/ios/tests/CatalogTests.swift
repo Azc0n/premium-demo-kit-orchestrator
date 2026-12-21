@@ -13,6 +13,7 @@ import Foundation
         let cue: OfflineDemoTimeline.Cue
         let warmup, warmupOnly: Bool?
         let hold: Double?
+        let dragDuration: Double?
     }
     static func main() throws {
         let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
@@ -33,7 +34,7 @@ import Foundation
                 let active = plan.beats.enumerated().filter { warmup ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
                 let entries = active.map { i,b -> OfflineDemoTimeline.Entry in
                     let m = plan.motion[b.cue.id]
-                    var duration = m?.move?.duration ?? 0
+                    var duration = m?.move?.duration ?? b.dragDuration ?? 0
                     if b.action == "tap" { duration = m?.hold ?? b.hold ?? 0.033 }
                     if ["hold", "longPress", "press"].contains(b.action) { duration = m?.hold ?? b.hold ?? 0.6 }
                     if ["drag", "swipe"].contains(b.action) {

@@ -19,6 +19,37 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_folder_reorder_requires_both_drops_and_hidden_restoration(self):
+        events = ['archiveFly: prepared 3 cards in 10 ms', 'archiveFly: 3 rows, one transaction, rise 220 pt',
+                  'page slide to filter(2), list top 212', 'tabs drop: ids 2,-2147483648,3', 'tabs drop saved true',
+                  'archiveFly: restored 3 rows while Family is visible', 'page slide to all, list top 212',
+                  'tabs drop: ids -2147483648,2,3', 'tabs drop saved true']
+        log = '\n'.join(['warmup ' + line for line in events] + events)
+        plan = dict(warmup=True, beats=[dict(dragRing=True, dragDuration=2/60)] * 2)
+        taps = [dict(kind='drag', duration=2/60, x=x, y=170, to=[end, 170],
+                     path=[[x, 170], [95, 166], [end, 170]]) for x, end in [(60, 130), (130, 60)]]
+        self.assertEqual(c.check_folder_reorder(log, plan, taps)['lift_pt'], [4, 4])
+        for bad in (log.replace('warmup tabs drop saved true', 'warmup tabs drop saved false'),
+                    log.replace('restored 3', 'restored 2'), log.replace(events[7], events[3])):
+            with self.assertRaises(c.CaptureMiss):
+                c.check_folder_reorder(bad, plan, taps)
+        with self.assertRaises(ValueError):
+            c.check_folder_reorder(log, plan, taps[::-1])
+
+    def test_drag_ring_preserves_lift_and_overshoot_from_the_client(self):
+        arc = [[60, 170], [78, 166], [133, 168], [130, 170]]
+        drag = dict(kind='drag', t=.5, duration=3/60, x=60, y=170, to=[130, 170], path=arc)
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / 'taps.json'
+            c.write(path, dict(taps=[drag]))
+            tap, = c.clip.load_taps(str(path), 390)
+            self.assertEqual(tap.path_pt, [tuple(p) for p in arc])
+            for bad in (dict(path=arc[:-1]), dict(to=[125, 170]), dict(progress=[0, 1]),
+                        dict(path=[arc[0], [1, float('inf')], *arc[2:]])):
+                c.write(path, dict(taps=[dict(drag, **bad)]))
+                with self.assertRaisesRegex(ValueError, 'sampled path'):
+                    c.clip.load_taps(str(path), 390)
+
     def test_voice_chat_checks_target_ids_hint_landing_and_sticker_period(self):
         messages = [dict(event=e, ids=['9:0:' + str(i)]) for i, e in
                     enumerate(('received', 'received', 'confirmed'), 1)]

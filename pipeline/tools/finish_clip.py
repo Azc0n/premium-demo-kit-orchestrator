@@ -225,6 +225,18 @@ def load_taps(path: str, screen_w_pt: float) -> List[Tap]:
             tap.to_pt = (float(item["to"][0]), float(item["to"][1]))
             tap.duration_s = float(item.get("duration", 0.4))
             tap.easing = str(item.get("easing", "easeInOut"))
+            if "path" in item:
+                # The client sampled a two-dimensional movement, including
+                # lift and overshoot. Preserve both axes on the output clock.
+                path_pt = item["path"]
+                if (not isinstance(path_pt, list) or "progress" in item
+                        or not math.isfinite(tap.duration_s) or tap.duration_s < 1 / FPS
+                        or len(path_pt) != round(tap.duration_s * FPS) + 1
+                        or any(not isinstance(p, list) or len(p) != 2 or any(
+                            type(v) not in (int, float) or not math.isfinite(v) for v in p) for p in path_pt)
+                        or path_pt[0] != [tap.x_pt, tap.y_pt] or tuple(path_pt[-1]) != tap.to_pt):
+                    raise ValueError(f"Invalid sampled path for tap #{i}")
+                tap.path_pt = [(x, y) for x, y in path_pt]
             if "progress" in item:
                 values = item["progress"]
                 if (not isinstance(values, list) or len(values) < 2 or values[0] != 0 or values[-1] != 1

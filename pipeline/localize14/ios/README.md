@@ -305,6 +305,34 @@ Compare the export with the English iOS video from Marat’s generator. Supply t
 
 The check reports timing differences on the original 60 Hz clocks. The new handoff deliberately takes longer than the generated reference. Track the sheet’s left edge and the card’s upper corner during travel, then confirm the title, footer and paperclip settle. The test also covers timestamps, all five checkmarks, deletion and the loop seam. Use `--previous-sheet` with a 696-frame export to compare peak sheet speed, or `--previous` with the earlier ten-second export to compare deletion. For regression checks of the older reference-paced version use `--match-timing`. Image measurements assume the English light theme. The client log verifies task IDs, authors and emoji readiness.
 
+### Advanced chat management
+
+Run `./render.sh --ios advanced_chat_management --check` and then
+`./render.sh --ios advanced_chat_management` on the same slot. The
+[285-frame timeline](direction/advanced_chat_management.json) archives
+three chats in one transaction. The first drag selects Family. The app
+restores the chats while Family is visible and returns All to its first
+slot on the second drag. Each drag occupies its full `params.duration`
+on the client clock. Set `pageLead` in seconds from pickup to the start
+of the page slide. The client exports the moving label's centre at 60 Hz
+in `path`, including lift and overshoot. The finisher draws a single
+contact per drag using those coordinates. A one-frame `ringDelayFrames`
+allows for the first visible client update after pickup.
+
+The recorder checks the archive and both tab orders during warm-up and
+recording. To check the English export against the generated master,
+keep the capture JSON beside the MP4 and run the following command.
+It measures when each title moves and when each incoming page crosses
+the centre. It checks the contact against the moving letters of All, looks
+for clipping of Family or a second label at landing, and compares the
+visible rows and timestamps before and after the reset.
+
+```sh
+.venv/bin/python pipeline/localize14/ios/tests/check_advanced_chat_management.py \
+  outputs/Directed-iOS/advanced_chat_management.mp4 \
+  --reference ~/Downloads/ar-be-nl-en/english/iOS/advanced_chat_management.mp4
+```
+
 ### Chat wallpapers
 
 Run `./render.sh --ios wallpapers --check` and then `./render.sh --ios wallpapers`.

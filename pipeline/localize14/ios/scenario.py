@@ -246,6 +246,14 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
     if directed:
         from direction import compose
         data = compose(key, script, data)
+        if data.get('checks', {}).get('folderReorder'):
+            # The seeder rounds a message's age to integer seconds. Start
+            # inside each displayed minute to keep the catalog timestamps.
+            for contact in profile['contacts']:
+                for message in contact['messages']:
+                    clock, period = message['time'].split()
+                    if clock.count(':') == 1:
+                        message['time'] = f'{clock}:05 {period}'
         if key == 'wallpapers':
             # Keep one spare swatch past the five visible ones. The old eight-theme
             # ribbon duplicates cells and scrolls to the second house on tap.
@@ -351,6 +359,10 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
                 for field in ('at', 'videoAt'):
                     beat.get('params', {}).pop(field, None)
             beat.setdefault('params', {}).update(params)
+        if directed and action == 'dragTab':
+            # The native reorder is a command with its own lifetime. "after"
+            # must start at drop, even if a different locale widens the tab.
+            beat['duration'] = beat['params']['duration']
         beat.pop('t', None)
         beat['cue'] = cue
         if directed:

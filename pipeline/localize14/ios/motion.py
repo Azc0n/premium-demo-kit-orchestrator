@@ -207,6 +207,14 @@ def compiled_motion(beats):
 
 def verify_motion(config, beats, events, actions=None):
     active = {b['cue'] for b in beats if 'motionDuration' in b}
+    for beat in beats:
+        action = (actions or {}).get(beat['cue'], {})
+        if action.get('name') == 'dragTab':
+            # A scripted tab reports its own sampled path rather than a
+            # generic motion track. Older catalog passes omit the duration.
+            if 'dragDuration' in action and abs(beat.get('motionDuration', -1) - action['dragDuration']) > .00051:
+                raise ValueError(f"Folder reorder duration mismatch for {beat['cue']}")
+            active.discard(beat['cue'])
     if active != config.keys():
         raise ValueError(f'Client motion mismatch on cues {sorted(active ^ config.keys())}')
     durations = {b['cue']: b['motionDuration'] for b in beats if b['cue'] in active}

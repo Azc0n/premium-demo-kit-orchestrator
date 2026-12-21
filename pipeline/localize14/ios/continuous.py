@@ -65,6 +65,36 @@ def chat_sticker_window(log, beats):
     return [float(attached[0]), leave]
 
 
+def check_folder_reorder(log, plan, taps):
+    """Verify both real reorder operations and the two sampled contacts."""
+    expected = ['archiveFly: prepared 3 cards in ', 'archiveFly: 3 rows, one transaction, ',
+                'page slide to ', 'tabs drop saved true', 'archiveFly: restored 3 rows while Family is visible',
+                'page slide to ', 'tabs drop saved true']
+    markers = '|'.join(map(re.escape, dict.fromkeys(expected)))
+    for prefix in ('warmup ', '') if plan['warmup'] else ('',):
+        if re.findall('^' + prefix + '(' + markers + ')', log, re.M) != expected:
+            raise CaptureMiss(f'Incomplete archive and folder switch during {prefix or "recording"}')
+        orders = [ids.split(',') for ids in re.findall('^' + prefix + r'tabs drop: ids (.+)$', log, re.M)]
+        # HorizontalTabsComponent represents All by Int32.min.
+        if (len(orders) != 2 or len(orders[1]) < 2 or orders[1][0] != str(-2**31)
+                or orders[0] != orders[1][:2][::-1] + orders[1][2:]):
+            raise CaptureMiss(f'The All folder did not swap and return: {orders}')
+
+    durations = [b['dragDuration'] for b in plan['beats'] if b.get('dragRing')]
+    if len(taps) != 2 or len(durations) != 2:
+        raise ValueError('Expected an outward and a return folder gesture')
+    lifts = []
+    for tap, duration, direction in zip(taps, durations, (1, -1)):
+        path = tap.get('path', [])
+        if (tap.get('kind') != 'drag' or abs(tap.get('duration', -1) - duration) > .00051
+                or len(path) != round(duration * FPS) + 1 or (path[-1][0] - path[0][0]) * direction <= 0):
+            raise ValueError('The folder gesture does not match the client animation')
+        lifts.append(round(path[0][1] - min(y for x, y in path), 1))
+    if min(lifts) <= 0 or abs(taps[0]['x'] - taps[1]['to'][0]) > 1:
+        raise CaptureMiss('The All tab did not lift or return to its original position')
+    return dict(archived=3, restored=3, orders=orders, lift_pt=lifts)
+
+
 def check_voice_chat(log, beats, messages, frames):
     """All three taps use the same selector. Check the actual message under each one."""
     ids = [m['ids'][0].rsplit(':', 1)[-1] for m in messages if m['event'] in ('received', 'confirmed')]
@@ -512,9 +542,13 @@ def events(root):
             delay = actions[beat['cue']]['cue'].get('ringDelayFrames')
             if delay is None:
                 continue
-            matches = [i for i, t in enumerate(taps) if t.get('kind') == 'tap'
-                       and (t['t'], t['x'], t['y']) == (beat['actual'], beat.get('x'), beat.get('y'))]
-            if beat['action'] != 'tap' or len(matches) != 1 or type(delay) is not int or delay < 0:
+            if actions[beat['cue']].get('dragRing'):
+                matches = [i for i, t in enumerate(taps) if t.get('kind') == 'drag' and t.get('path')
+                           and t['t'] == beat['actual']]
+            else:
+                matches = [i for i, t in enumerate(taps) if beat['action'] == 'tap' and t.get('kind') == 'tap'
+                           and (t['t'], t['x'], t['y']) == (beat['actual'], beat.get('x'), beat.get('y'))]
+            if len(matches) != 1 or type(delay) is not int or delay < 0:
                 raise ValueError(f'Invalid tap ring delay for {beat["cue"]}')
             report.setdefault('ring_delays', {})[str(matches[0])] = delay
         # A picker press starts a native burst. Its message and particles
@@ -531,6 +565,9 @@ def events(root):
         # display interval. Only sample frames from this continuous capture.
         if plan['scene'] == 'translations' and any(b.get('name') == 'playSticker' for b in beats):
             report['sticker_windows'] = [chat_sticker_window(log, beats)]
+        if plan['checks'].get('folderReorder'):
+            report['folder_reorder'] = check_folder_reorder(log, plan, taps)
+            report['motion_windows'] = [[0, plan['frames'] / FPS]]
         if plan['checks'].get('wallpaperGallery'):
             report['wallpaper'] = check_wallpaper_chat(log, beats, receipts)
             # Sample complete frames across the modal transitions and the

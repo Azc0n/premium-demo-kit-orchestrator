@@ -608,8 +608,17 @@ class DirectedTests(unittest.TestCase):
         archive = catalog['advanced_chat_management']
         plan = apply_timeline(archive['script'], archive['profile'], directed=True)
         drags = [b for b in plan['beats'] if b.get('dragRing')]
-        self.assertEqual(len(drags), 2)
-        self.assertAlmostEqual(drags[-1]['dragDuration'], 2 / 3 * 1.25)
+        self.assertEqual(plan['frames'], 285)
+        self.assertTrue(plan['checks']['folderReorder'])
+        self.assertEqual([round(b['cue']['earliest'] * 60) for b in drags], [99, 218])
+        self.assertEqual([round(b['dragDuration'] * 60) for b in drags], [50, 50])
+        self.assertEqual([b['cue']['ringDelayFrames'] for b in drags], [1, 1])
+        self.assertEqual([c['messages'][0]['time'] for c in archive['profile']['contacts'][:2]],
+                         ['7:45:05 PM', '7:30:05 PM'])
+        for b in archive['script']['beats']:
+            if b.get('name') == 'dragTab':
+                self.assertEqual(b['duration'], b['params']['duration'])
+                self.assertLess(b['params']['pageLead'], b['duration'])
 
     def test_dismissal_checks_the_real_layers_without_changing_other_cues(self):
         plan = dict(beats=[dict(action='command', name='dismissOverlays',

@@ -600,20 +600,20 @@ final class OfflineDemoScriptRunner: NSObject {
             let from = params["from"]?.stringValue ?? "All"
             let onto = params["onto"]?.stringValue ?? ""
             let duration = params["duration"]?.doubleValue ?? 0.6
-            // stage 2 (advanced_chat_management): `select` "onto" = the tab dropped onto is selected 15 % into the move
-            // (the page slides to it), "dragged" = the dragged tab is selected then, its page sliding in from the side
-            // it moves to; "none". Without it the script's `selectTabOnDrag` (true = "onto"). `ring: false` = no drag
-            // ring (a programmatic step, DECISIONS 7).
+            // The folder page slides under the moving glass after pickup.
             let select = params["select"]?.stringValue ?? ((runner.script.selectTabOnDrag ?? false) ? "onto" : "none")
             let start = runner.now
-            if let points = runner.chatListController?.demoDragTab(from: from, onto: onto, duration: duration, select: select, log: params["log"]?.boolValue == true ? { [weak runner] line in runner?.log(line) } : nil) {
-                if params["ring"]?.boolValue ?? true {
-                    runner.appendDragRing(t: start, from: points.from, to: points.to, duration: duration)
-                }
-                runner.log("command dragTab \(from) -> \(onto) (select \(select)): (\(points.from.x), \(points.from.y)) -> (\(points.to.x), \(points.to.y)) over \(duration) s")
-            } else {
-                runner.log("command dragTab FAILED: no tab \(from) or \(onto) on screen")
+            let pageLead = params["pageLead"]?.doubleValue ?? 0.12
+            guard let path = runner.chatListController?.demoDragTab(from: from, onto: onto, duration: duration, select: select, pageLead: pageLead, log: params["log"]?.boolValue == true ? { [weak runner] line in runner?.log(line) } : nil),
+                  let first = path.first, let last = path.last else {
+                runner.fail("dragTab: missing tab \(from) or \(onto)")
+                return
             }
+            if (params["ring"]?.boolValue ?? true) && !runner.isWarmUp {
+                let samples = path.map { [runner.round1($0.x), runner.round1($0.y)] }
+                runner.taps.append(["t": runner.round3(start), "x": runner.round1(first.x), "y": runner.round1(first.y), "kind": "drag", "to": [runner.round1(last.x), runner.round1(last.y)], "duration": duration, "path": samples])
+            }
+            runner.log("command dragTab \(from) -> \(onto) (select \(select)): (\(first.x), \(first.y)) -> (\(last.x), \(last.y)) over \(duration) s")
         },
         // advanced_chat_management: the selection toolbar's Archive (the toolbar is below the clip's window).
         // advanced_chat_management (stage 2, DECISIONS 35): the rows fly as cards into the "Archived Chats" row, the chats
@@ -1682,13 +1682,6 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         self.context.sharedContext.navigateToChatController(NavigateToChatControllerParams(navigationController: navigationController, context: self.context, chatLocation: .peer(peer), keepStack: .never, animated: false))
         self.log("command switchChat \(name): opened \(self.round3((self.now - start) * 1000.0)) ms after the command, previous chat \(overlaid ? "handed over for a \(fade) s fade" : "not on screen (cut)")")
-    }
-
-    /// A drag ring for the finisher, for a drag the app made without a touch (`command dragTab`).
-    func appendDragRing(t: Double, from: CGPoint, to: CGPoint, duration: Double) {
-        if !self.isWarmUp {
-            self.taps.append(["t": self.round3(t), "x": self.round1(from.x), "y": self.round1(from.y), "kind": "drag", "to": [self.round1(to.x), self.round1(to.y)], "duration": duration])
-        }
     }
 
     /// Several peers by name, in order; the ones not found are left out.
@@ -2785,7 +2778,7 @@ final class OfflineDemoScriptRunner: NSObject {
             line[key] = value
         }
         if let cue = beat.cue { line["cue"] = cue.id }
-        if beat.motion != nil { line["motionDuration"] = self.round3(beat.timelineDuration) }
+        if beat.motion != nil || beat.name == "dragTab" { line["motionDuration"] = self.round3(beat.timelineDuration) }
         if let note = beat.note {
             line["note"] = note
         }
