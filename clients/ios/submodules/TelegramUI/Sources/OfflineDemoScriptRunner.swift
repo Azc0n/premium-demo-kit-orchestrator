@@ -2263,29 +2263,6 @@ final class OfflineDemoScriptRunner: NSObject {
         self.animations = []
         self.resolvedPoints = [:]
         self.passCompletion = completion
-        if self.transcriptionPoses.isEmpty, let hint = self.script.beats.first(where: { $0.name == "voiceTranscriptionHint" }),
-           let folder = hint.params?["poses"]?.stringValue {
-            guard let base = OfflineDemoScript.scriptDirectory else {
-                self.fail("voiceTranscriptionHint: no script directory")
-                return
-            }
-            // Decode once before the warm-up clock. These are isolated poses of
-            // the studio model, without the button, message or chat background.
-            let directory = base.appendingPathComponent(folder)
-            for index in 0 ... 62 {
-                let path = directory.appendingPathComponent(String(format: "%03d.png", index)).path
-                guard let image = UIImage(contentsOfFile: path) else {
-                    self.fail("voiceTranscriptionHint: missing pose \(index)")
-                    return
-                }
-                let pose = image.preparingThumbnail(of: CGSize(width: 480, height: 320)) ?? image
-                guard let pixels = (pose.preparingForDisplay() ?? pose).cgImage else {
-                    self.fail("voiceTranscriptionHint: cannot decode pose \(index)")
-                    return
-                }
-                self.transcriptionPoses.append(pixels)
-            }
-        }
         let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
         self.timeline = nil
         self.messagePass = MessagePass()
@@ -2988,6 +2965,24 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         if kind == "tap", case let .target(name) = point, name.hasPrefix("emoji.tile:") {
             self.launchFlyingEmojiSnapshot(from: resolved.center, in: resolved.window)
+        }
+        if kind == "tap", beat.params?["pressControl"]?.boolValue == true {
+            guard case let .target(name) = point, let target = try? self.targets.resolve(name),
+                  let control = target.view as? UIControl, control.window === resolved.window else {
+                self.fail("beat \(index): expected a live control")
+                return
+            }
+            // Touch-up invokes the component's own action and starts the
+            // progress stroke. This presentation-only spring leaves hit testing intact.
+            let down = CAKeyframeAnimation(keyPath: "transform.scale")
+            down.duration = hold + 0.29
+            down.values = [1.0, 0.84, 1.035, 1.0]
+            down.keyTimes = [0, NSNumber(value: hold / down.duration), 0.64, 1]
+            down.timingFunctions = [CAMediaTimingFunction(name: .easeOut),
+                                    CAMediaTimingFunction(controlPoints: 0.22, 0, 0.2, 1),
+                                    CAMediaTimingFunction(name: .easeInEaseOut)]
+            control.layer.add(down, forKey: "offlineDemo.control.press")
+            self.log("pressControl: \(target.kind)")
         }
         let touch = OfflineDemoSyntheticTouch(at: resolved.center, in: resolved.window)
         let actual = self.now
@@ -4202,65 +4197,6 @@ final class OfflineDemoScriptRunner: NSObject {
         })
     }
 
-    private var transcriptionPoses: [CGImage] = []
-
-    /// Studio voice3d.py, in points relative to the live transcription button.
-    /// Use one solid model throughout the spin. A replicated layer gets flattened
-    /// under perspective and leaves a visible gap between its two faces.
-    private func playTranscriptionPoses(on button: UIView, in window: UIWindow, origin: CGPoint, duration: Double) {
-        let icon = CALayer()
-        icon.position = origin
-        icon.zPosition = 900
-        icon.opacity = 0
-        icon.shadowOffset = CGSize(width: 0, height: 3.1)
-        icon.shadowRadius = 3.8
-        let count = self.transcriptionPoses.count
-        let times = (0 ... count).map { NSNumber(value: Double($0) / Double(count)) }
-        func track(_ name: String, _ values: [Any]) -> CAKeyframeAnimation {
-            let animation = CAKeyframeAnimation(keyPath: name)
-            animation.duration = duration
-            animation.values = values
-            animation.keyTimes = times
-            animation.calculationMode = .discrete
-            return animation
-        }
-        func ease(_ value: CGFloat) -> CGFloat {
-            let u = min(1.0, max(0.0, value))
-            return u * u * (3.0 - 2.0 * u)
-        }
-        var positions: [NSValue] = []
-        var sizes: [NSValue] = []
-        var alpha: [NSNumber] = []
-        var shadows: [NSNumber] = []
-        var buttonAlpha: [NSNumber] = []
-        for i in 0 ..< count {
-            let t = CGFloat(i) / CGFloat(count - 1)
-            let lift = ease(t / 0.325) * ease((1 - t) / 0.405)
-            let wave = sin(2 * CGFloat.pi * t)
-            let width = 21 + 136 * lift
-            let point = CGPoint(x: origin.x + lift * (18 + 8 * wave),
-                                y: origin.y - 56 * lift * (1 + 0.036 * wave))
-            positions.append(NSValue(cgPoint: point))
-            sizes.append(NSValue(cgRect: CGRect(x: 0, y: 0, width: width, height: width * 2 / 3)))
-            alpha.append(NSNumber(value: Double(ease(t / 0.09) * ease((1 - t) / 0.135))))
-            shadows.append(NSNumber(value: Double(0.21 * lift)))
-            let hidden = ease(CGFloat(i) / 6) * ease(CGFloat(count - 1 - i) / 6)
-            buttonAlpha.append(NSNumber(value: Double(button.alpha * (1 - hidden))))
-        }
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        window.layer.addSublayer(icon)
-        icon.add(track("contents", self.transcriptionPoses), forKey: "spin")
-        icon.add(track("bounds", sizes), forKey: "size")
-        icon.add(track("position", positions), forKey: "lift")
-        icon.add(track("opacity", alpha), forKey: "reveal")
-        icon.add(track("shadowOpacity", shadows), forKey: "shadow")
-        button.layer.add(track("opacity", buttonAlpha), forKey: "demoTranscriptionHint")
-        CATransaction.commit()
-        Queue.mainQueue().after(duration + 0.05) { icon.removeFromSuperlayer() }
-        self.log("voiceTranscriptionHint poses: \(count)")
-    }
-
     private func voiceTranscriptionHint(_ params: [String: OfflineDemoScript.JSONValue]) {
         guard let button = try? self.targets.resolve("chat.message[0].transcribe"),
               let window = button.window else {
@@ -4270,9 +4206,17 @@ final class OfflineDemoScriptRunner: NSObject {
         let start = self.now
         let duration = params["duration"]?.doubleValue ?? 1.06
         let origin = button.center
-        if !self.transcriptionPoses.isEmpty {
-            self.playTranscriptionPoses(on: button.view, in: window, origin: origin, duration: duration)
-            self.log("voiceTranscriptionHint from \(origin) for \(duration) s")
+        if params["liveButton"]?.boolValue == true {
+            // Keep the real transcription component in its bubble, including
+            // its theme, glyph and current appearance. Never hide or clone it.
+            let emphasis = CAKeyframeAnimation(keyPath: "transform.scale")
+            emphasis.values = [1.0, 1.21, 1.0]
+            emphasis.keyTimes = [0, 0.39, 1]
+            emphasis.timingFunctions = [CAMediaTimingFunction(controlPoints: 0.26, 0, 0.19, 1),
+                                       CAMediaTimingFunction(controlPoints: 0.32, 0, 0.18, 1)]
+            emphasis.duration = duration
+            button.view.layer.add(emphasis, forKey: "offlineDemo.transcription.focus")
+            self.log("voiceTranscriptionHint live button from \(origin) for \(duration) s")
             return
         }
         let destination = CGPoint(x: min(window.bounds.width - 79.0, origin.x + 70.0), y: origin.y - 56.0)

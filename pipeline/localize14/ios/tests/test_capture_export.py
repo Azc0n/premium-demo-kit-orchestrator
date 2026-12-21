@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import continuous as c
 from capture_art import artwork, BiteSource, project_screen, screen_flips, screen_pose
-from capture_clock import motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
+from capture_clock import distinct_samples, motion_frames, motion_window, ordered_frames, recover_bursts, recover_phase_runs, select_frames
 from loop_check import measure
 
 
@@ -27,11 +27,11 @@ class CaptureExportTests(unittest.TestCase):
                      for i, t in enumerate((2.45, 4.9, 7.8), 1))
         log = '\n'.join(['playSticker renderServer: 180 frames, a table of 720 clip frames, at -0.5',
                          'playSticker renderServer: attached at -0.5',
-                         'voiceTranscriptionHint poses: 63',
-                         'voiceTranscriptionHint from (255.0, 489.0) for 1.05 s',
+                         'voiceTranscriptionHint live button from (255.0, 489.0) for 0.75 s',
+                         *[f'pressControl: transcribe button id={i}' for i in range(1, 4)],
                          'command addReaction 👍 from Lane on 3: stored 15 ms after the command'])
         self.assertEqual(c.check_voice_chat(log, beats, messages, 720)['transcribed'], ['1', '2', '3'])
-        for bad in ['720 clip', '255.0', '1.05 s', 'attached at -0.5', 'poses: 63']:
+        for bad in ['720 clip', '255.0', '0.75 s', 'attached at -0.5', 'pressControl: transcribe button id=2']:
             with self.subTest(bad=bad), self.assertRaises(c.CaptureMiss):
                 c.check_voice_chat(log.replace(bad, '999.0'), beats, messages, 720)
         with self.assertRaisesRegex(ValueError, 'thumbs-up'):
@@ -386,6 +386,16 @@ class CaptureExportTests(unittest.TestCase):
         c.check_light_keyboard(image, report, 143)
         self.assertGreater(report['min_keyboard_ink_pct'], .1)
 
+    def test_direct_capture_retains_distinct_samples_without_retiming_a_gap(self):
+        # A late update in the previous slot is still within half a frame.
+        ticks = np.array([0., .9, 1.4, 2.7, 4.])
+        self.assertEqual(distinct_samples(ticks, np.array([0, 2, 2, 3, 4])).tolist(),
+                         [0, 1, 2, 3, 4])
+        # Do not replace a real gap with a duplicate timestamp or distant sample.
+        missing = np.array([0., 1., 1., 3., 4.])
+        self.assertEqual(distinct_samples(missing, np.array([0, 2, 2, 3, 4])).tolist(),
+                         [0, 2, 2, 3, 4])
+
     def test_native_scroll_and_sticker_use_motion_sampling_without_message_effects(self):
         times = list(range(8))
         scroll = [dict(part='scroll', at=.02, duration=.08)]
@@ -736,6 +746,16 @@ class CaptureExportTests(unittest.TestCase):
             self.assertNotEqual(one[-1], one[0])
             self.assertNotEqual(one[3], pictures('b.mp4')[3])
             self.assertEqual(pictures('a.loop.mp4'), one * 3)
+
+            # A direct take must never acquire rings or a motion-based frame
+            # selection even when the ordinary export asks for both.
+            with patch('continuous.events', return_value=dict(
+                    region='bottom', frames=8, stalls=[], loop_geometry_matches=True,
+                    direct_capture=True, direction=dict(continuous=True), sticker_windows=[[0, 1]])):
+                direct = c.render(root, root / 'direct.mp4', rings=True)
+            self.assertFalse(direct['rings_enabled'])
+            self.assertNotIn('motion_resampled', direct['clock'])
+            self.assertEqual(pictures('direct.mp4'), pictures('b.mp4'))
 
     def test_order_and_equal_time_updates(self):
         pts = [0, 10, 11, 11, 20]

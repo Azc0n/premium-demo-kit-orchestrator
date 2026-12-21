@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from native import I, P, R, locate, prepare, read, stage_voice_media, write
+from native import I, P, R, locate, prepare, read, stage_voice_reaction, write
 from motion import compiled_motion
 from scenario import apply_timeline
 from direction import CROSS_SCREEN, prepare_story
@@ -27,7 +27,7 @@ def compile_fixture(language, scene, folder, motion_profile=None, directed=False
             from badge_flight import stage
             stage(dst)
         if directed and scene == 'voice_to_text':
-            stage_voice_media(dst, profile)
+            stage_voice_reaction(dst)
         motion = compiled_motion(script['beats'])
         if directed:
             print(language + '/' + scene, 'script_sha256', plan['script_sha256'], file=sys.stderr)

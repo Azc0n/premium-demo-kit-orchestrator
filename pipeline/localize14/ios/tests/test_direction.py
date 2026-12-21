@@ -32,8 +32,12 @@ class DirectedTests(unittest.TestCase):
             self.assertEqual(steps[target]['cue']['when'], source)
             self.assertEqual(steps[target]['cue']['settled'], 'chat.message[0].transcribe')
         self.assertEqual(steps['hint']['name'], 'voiceTranscriptionHint')
-        self.assertEqual(steps['hint']['params']['poses'], 'voice-poses')
-        self.assertEqual(round(steps['hint']['params']['duration'] * 60), 63)
+        self.assertEqual(steps['hint']['params'], {'liveButton': True, 'duration': .75})
+        self.assertTrue(plan['checks']['directCapture'])
+        self.assertEqual(profile['voiceToText']['previewRate'], .4)
+        self.assertTrue(profile['arrivals'][1]['media']['path'].endswith('/lane-video.mp4'))
+        for key in ('voiceText', 'videoText', 'replyText'):
+            self.assertTrue(steps[key]['params']['pressControl'])
         self.assertEqual(plan['checks']['loop'], [steps[k]['params']['label'] for k in ('start', 'finish')])
         self.assertNotIn('start', plan['checks']['loop'])
         self.assertGreater(steps['voiceText']['cue']['delay'], steps['hint']['params']['duration'])
@@ -63,10 +67,8 @@ class DirectedTests(unittest.TestCase):
             with gzip.open(root/'Reaction MINI.tgs') as src:
                 press = json.load(src)
             self.assertEqual(press['fr'], 60)
-            center, = press['layers']
-            keys = center['ks']['s']['k']
-            self.assertEqual(keys[0]['s'], keys[-1]['s'])
-            self.assertGreater(max(k['s'][0] for k in keys), 1.5 * keys[0]['s'][0])
+            original = P.parents[1]/'clips/voice_to_text/assets/thumbsup-activate.tgs'
+            self.assertEqual((root/'Reaction MINI.tgs').read_bytes(), original.read_bytes())
             with gzip.open(root/'SUPER.tgs') as src:
                 around = json.load(src)
             self.assertEqual(around['layers'], [])

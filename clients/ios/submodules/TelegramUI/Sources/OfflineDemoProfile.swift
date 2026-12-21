@@ -3,6 +3,7 @@ import UIKit
 import SwiftSignalKit
 import TelegramCore
 import TelegramNotices
+import ChatMessageInteractiveInstantVideoNode
 import AppBundle
 import ImageCompression
 import BrowserUI
@@ -581,6 +582,7 @@ private struct OfflineDemoProfileFile: Decodable {
     struct VoiceToText: Decodable {
         var outgoingTranscription: String?
         var outgoingDelay: Double?
+        var previewRate: Double?
         var recordedDuration: Int?
     }
     var voiceToText: VoiceToText?
@@ -1317,6 +1319,7 @@ private func offlineDemoProfile(fromFile path: String) -> OfflineDemoProfile? {
         TextProcessingOfflineDemo.reveals = reveals
         TextProcessingOfflineDemo.steps = steps
     }
+    ChatMessageInteractiveInstantVideoNode.offlineTranscriptionPreviewRate = min(1.0, max(0.25, file.voiceToText?.previewRate ?? 1.0))
     if let voiceToText = file.voiceToText {
         if let text = voiceToText.outgoingTranscription, !text.isEmpty {
             TelegramOfflineDemo.outgoingTranscription = (text, voiceToText.outgoingDelay ?? 1.0)

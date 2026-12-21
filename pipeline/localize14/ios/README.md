@@ -314,22 +314,27 @@ and singing duck. Warm-up renders the sticker once. Five 180-frame loops
 keep the sticker in phase throughout the 15-second take.
 
 The two incoming media messages use `deliver` with `tracksMessage` so their
-dependents can wait for storage without requesting a message effect. The
-client rotates the 3D arrow from the live transcription button. The existing
-SceneKit build produces 63 poses of the isolated arrow. The client decodes
-them before warm-up and plays them on one Core Animation clock with the
-button opacity, lift, size and shadow. The recorder
-checks the three button IDs against the voice, round video and confirmed
-microphone recording, and checks that the thumbs-up lands on the reply.
-All three responses wait 118 frames for the native two-second progress
-stroke to shrink back to a dot. The round message plays the original 79 silent
-frames at 24 fps so its opening does not repeat while transcription is
-pending. This only changes timestamps in the input media. The client
-and export run at 60 fps.
-The native reaction chip plays the studio press as its animated center.
-An empty surrounding effect keeps the avatar clear.
-The same native deletion removes all three messages. Only the original
-photo and sticker remain at the end.
+dependents wait for storage. The first cue gently enlarges the actual
+transcription control. Each `pressControl` tap compresses its live button
+while Telegram handles the touch and runs its normal transcription animation.
+The long press uses the recorder's own feedback. The recorder checks all
+three message IDs and the target of the thumbs-up. Each response waits
+118 frames for the native stroke to shrink back to a dot.
+
+The round message uses the original 79-frame Lane file. During this offline
+preview only, the client's video player runs at 0.4× to avoid a restart
+during transcription. The reaction chip plays the original activation TGS
+without changing its keyframes. Its empty surrounding effect prevents a
+duplicate thumb over the avatar. Native deletion removes the three new
+messages together, leaving the original photo and sticker.
+
+With `checks.directCapture`, the exporter uses only source timestamps for
+60 Hz frame selection, crops and encodes the recording. If a slot would reuse
+a frame, the clock can instead take an unused source picture within 12.5 ms
+of the target timestamp. The report lists these slots under
+`clock.retained_direct_updates`. The exporter skips motion-based
+selection and touch overlays, and rejects export artwork. The tap log and
+effect windows remain available to the verifier and judder detector.
 
 Check the three visible strokes against the native progress curve using
 the tap positions and release times in the adjacent JSON report.
@@ -339,8 +344,10 @@ the tap positions and release times in the adjacent JSON report.
   outputs/Directed-iOS/voice_to_text.mp4
 ```
 
-Compare the delivered frames against the generated English iOS reference.
-This optional check uses the reference only for review.
+Compare the English message order, text and loop against the generated iOS
+reference. This check also measures the live control feedback, the motion
+inside the round video and the change in the thumb silhouette. Keep the
+capture JSON next to the MP4.
 
 ```sh
 .venv/bin/python pipeline/localize14/ios/tests/check_voice_to_text.py \

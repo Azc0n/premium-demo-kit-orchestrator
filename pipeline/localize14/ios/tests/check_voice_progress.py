@@ -41,7 +41,7 @@ def measure(values, start):
     u = np.where(frames < 59, frames / 59, (119 - frames) / 60)
     expected = .01 + .69 * u**2 * (3 - 2 * u)
     arc = np.asarray(values)
-    # First frames are obscured by the tap. Leave the final two frames
+    # Allow for button press feedback at touch-up. Leave the final two frames
     # for the native transition to the transcript.
     check = slice(18, 118)
     error = abs(arc - expected)

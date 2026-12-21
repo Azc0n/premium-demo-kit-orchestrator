@@ -74,21 +74,22 @@ def check_voice_chat(log, beats, messages, frames):
     reactions = re.findall(r'^command addReaction 👍 from .+ on (\d+): stored ', log, re.M)
     if reactions != [ids[-1]]:
         raise ValueError('The thumbs-up must land on the outgoing voice')
-    hints = re.findall(r'^voiceTranscriptionHint from \(([\d.]+), ([\d.]+)\) for ([\d.]+) s$', log, re.M)
+    hints = re.findall(r'^voiceTranscriptionHint live button from \(([\d.]+), ([\d.]+)\) for ([\d.]+) s$', log, re.M)
     start, = [b['actual'] for b in beats if b.get('name') == 'voiceTranscriptionHint']
-    if len(hints) != 1 or re.findall(r'^voiceTranscriptionHint poses: (\d+)$', log, re.M) != ['63']:
-        raise CaptureMiss('Missing native 3D transcription hint')
+    presses = re.findall(r'^pressControl: transcribe button id=(\d+)$', log, re.M)
+    if len(hints) != 1 or presses != ids:
+        raise CaptureMiss('Missing live button emphasis or press feedback')
     x, y, duration = map(float, hints[0])
-    if (round(duration * FPS) != 63 or max(abs(x - taps[0]['x']), abs(y - taps[0]['y'])) > 1
+    if (round(duration * FPS) != 45 or max(abs(x - taps[0]['x']), abs(y - taps[0]['y'])) > 1
             or start + duration > taps[0]['actual']):
-        raise CaptureMiss('The rotating hint did not land on the live button before the first tap')
+        raise CaptureMiss('The live hint must settle on the first transcription button before the tap')
     # A full TGS loop must already be running when the visible pass starts.
     tables = re.findall(r'^playSticker renderServer: (\d+) frames, a table of (\d+) clip frames,', log, re.M)
     attached = re.findall(r'^playSticker renderServer: attached at (-?[\d.]+)$', log, re.M)
     if (len(tables) != 1 or int(tables[0][1]) != frames or int(tables[0][0]) <= 0 or frames % int(tables[0][0])
             or not attached or float(attached[0]) > 0):
         raise CaptureMiss('Expected preloaded whole sticker loops before the opening frame')
-    return dict(transcribed=ids, hint=[start, start + duration], sticker_frames=int(tables[0][0]))
+    return dict(transcribed=ids, pressed=presses, hint=[start, start + duration], sticker_frames=int(tables[0][0]))
 
 
 def check_checklist(log, plan):
@@ -472,6 +473,8 @@ def events(root):
     if 'motionProfile' in plan:
         report['motionProfile'] = plan['motionProfile']
     if plan.get('directed'):
+        if plan['checks'].get('directCapture'):
+            report['direct_capture'] = True
         # A controller can need preparation before its first visible update.
         # Only the ring moves. Keep the actual touch time for the capture clock.
         for beat in beats:
@@ -807,7 +810,15 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
     else:
         w_out, h_out = w, h
     report['working_size'] = [w_out, h_out]
-    overlay = touches(root, report, geo, (w_out, h_out), rings)
+    if report.get('direct_capture'):
+        if effect:
+            raise ValueError('Direct capture cannot contain export artwork')
+        # The live controls already provided feedback. Keep the actual
+        # gesture log for verification, without painting touch markers.
+        report.update(rings_enabled=False, contacts=[])
+        overlay = None
+    else:
+        overlay = touches(root, report, geo, (w_out, h_out), rings)
     with av.open(path) as movie:
         track = movie.streams.video[0]
         track.thread_count = 3

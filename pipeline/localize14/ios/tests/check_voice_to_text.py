@@ -16,7 +16,6 @@ MARKS = {
     'sauces': (0, (88, 257, 335, 275), 18),
     'recording_voice': (47, (149, 80, 234, 93), 6),
     'incoming_voice': (114, (65, 434, 222, 465), 44),
-    'hint_back': (101, (212, 357, 320, 420), 42),
     'incoming_text': (208, (17, 442, 218, 478), 42),
     'round_video': (248, (68, 308, 168, 412), 55),
     'video_text': (367, (17, 400, 219, 457), 96),
@@ -57,11 +56,9 @@ def measure(path, anchors, reference=False):
                 continue
             score = similarity(image, name, anchors)
             peaks[name] = max(score, peaks[name])
-            # The rotating →A only presents its reverse side briefly.
-            hold = 1 if name == 'hint_back' else 3
             runs[name] = runs[name] + 1 if score > .63 else 0
-            if runs[name] == hold:
-                found[name] = i - hold + 1
+            if runs[name] == 3:
+                found[name] = i - 2
     missing = {name: round(peaks[name], 3) for name in MARKS if name not in found}
     if missing:
         raise ValueError(f'{path.name}: missing landmarks and peak correlations {missing}, found {found}')
@@ -78,43 +75,45 @@ def measure(path, anchors, reference=False):
     return dict(frames=i+1, first_visible=found, seam_mae=seam)
 
 
-def spin_masks(path, first, last):
-    """Isolate violet ink above the first button, excluding the moving duck."""
-    masks = []
-    with av.open(str(path)) as clip:
+def live_controls(video, report):
+    """Measure the real arrow glyph at rest, during focus and on touch-down."""
+    if (not report.get('direct_capture') or report['rings_enabled'] or report['artwork']
+            or 'motion_resampled' in report['clock']):
+        raise ValueError('Expected a timestamp-only take without artwork or touch overlays')
+    taps = [tap for tap in report['taps'] if tap['kind'] == 'tap']
+    if len(taps) != 3:
+        raise ValueError('Expected three transcription taps')
+    focus = round(report['voice_chat']['hint'][0] * 60)
+    widths = [{} for _ in taps]
+    with av.open(str(video)) as clip:
         for i, frame in enumerate(clip.decode(video=0)):
-            if i >= last:
+            for k, tap in enumerate(taps):
+                t = round(tap['t'] * 60)
+                if (focus if k == 0 else t - 8) <= i <= t + 10:
+                    x, y = [round(tap[axis] * 720 / 402) for axis in ('x', 'y')]
+                    roi = frame.to_ndarray(format='gray')[y-13:y+14, x-21:x+22]
+                    ink = roi > 207 if k == 1 else roi < 164
+                    columns = np.flatnonzero(ink.sum(axis=0) >= 2)
+                    widths[k][i] = int(np.ptp(columns)) + 1 if columns.size else 0
+            if i > round(taps[-1]['t'] * 60) + 10:
                 break
-            if i < first:
-                continue
-            rgb = cv.resize(frame.to_ndarray(format='rgb24'), (720, 1080), interpolation=cv.INTER_AREA)
-            r, g, b = cv.split(rgb[660:886, 376:718].astype(np.float32))
-            ink = np.clip((b-r-6)/32, 0, 1) * np.clip((b-g-18)/14, 0, 1)
-            masks.append(cv.GaussianBlur(cv.resize(ink, (171, 113)), (3, 3), .7))
-    return np.array(masks)
-
-
-def compare_spin(video, reference, offset):
-    # Match the entire turn with ONE shift. Aligning each frame separately
-    # would hide a dropped pose, especially when the symbol turns edge-on.
-    poses = spin_masks(reference, 84, 127)
-    window = spin_masks(video, 84 + offset - 4, 127 + offset + 4)
-    if len(window) != len(poses) + 8:
-        raise ValueError('Incomplete 3D hint')
-    def overlap(candidate):
-        union = np.maximum(poses, candidate).sum(axis=(1, 2))
-        return np.minimum(poses, candidate).sum(axis=(1, 2)) / np.maximum(union, 1)
-    scores = np.stack([overlap(window[k:k+len(poses)]) for k in range(9)])
-    best = int(scores.mean(axis=1).argmax())
-    if scores[best].min() < .55:
-        raise ValueError(f'Check the rotating hint near reference frame {84 + scores[best].argmin()}')
-    return dict(frames=len(poses), offset=offset + best - 4,
-                median_overlap=round(float(np.median(scores[best])), 3))
+    result = []
+    for k, series in enumerate(widths):
+        t = round(taps[k]['t'] * 60)
+        rest = int(np.median([series[i] for i in range(t-6, t)]))
+        pressed = min(series[i] for i in range(t+1, t+9))
+        if not (28 <= rest <= 37 and 22 <= pressed <= rest - 3):
+            raise ValueError(f'Check press {k+1}: {series}')
+        result.append(dict(rest=rest, pressed=pressed))
+    result[0]['focus'] = max(widths[0].values())
+    if result[0]['focus'] < result[0]['rest'] + 4:
+        raise ValueError('Missing live button emphasis')
+    return result
 
 
 def check_motion(video, marks):
     """Track the open round video and the single yellow thumb in the English layout."""
-    steps, widths = [], []
+    steps, widths, heights = [], [], []
     previous = None
     with av.open(str(video)) as clip:
         for i, frame in enumerate(clip.decode(video=0)):
@@ -132,13 +131,19 @@ def check_motion(video, marks):
                 r, g, b = cv.split(rgb.astype(np.int16))
                 yellow = (r > 207) & (g > 114) & (r - b > 93) & (r - g < 121)
                 blobs = cv.connectedComponentsWithStats(yellow.astype(np.uint8))[2][1:]
-                widths.append(max((int(w) for x, y, w, h, area in blobs if area > 30), default=0))
+                _, w, h = max(((area, int(w), int(h)) for x, y, w, h, area in blobs
+                               if area > 30), default=(0, 0, 0))
+                widths.append(w)
+                heights.append(h)
     if not steps or max(steps) > 18:
         raise ValueError(f'Round video restarted during transcription: {max(steps, default=None)}')
-    if len(widths) != 60 or max(widths) < 33 or not 14 <= widths[-1] <= 25 or max(-np.diff(widths)) > 8:
+    # The unmodified TGS goes from a closed fist to a raised thumb.
+    # Measure that change in silhouette instead of demanding a larger sprite.
+    if (len(widths) != 60 or max(widths) > 32 or not 18 <= widths[-1] <= 27
+            or max(heights) - min(heights[6:30]) < 6 or max(-np.diff(widths)) > 8):
         raise ValueError(f'Incomplete thumbs-up press or abrupt handoff: {widths}')
     return dict(round_max_step=round(max(steps), 2), thumb_peak_width=max(widths),
-                thumb_end_width=widths[-1], thumb_max_drop=int(max(-np.diff(widths))))
+                thumb_peak_height=max(heights), thumb_end_width=widths[-1], thumb_max_drop=int(max(-np.diff(widths))))
 
 
 def compare(video, reference):
@@ -153,7 +158,7 @@ def compare(video, reference):
     delta = {key: n - original['first_visible'][key] for key, n in actual['first_visible'].items()}
     return dict(video=actual, reference=original, delta_frames=delta,
                 motion=check_motion(video, actual['first_visible']),
-                spin=compare_spin(video, reference, delta['hint_back']))
+                controls=live_controls(video, json.loads(video.with_suffix('.json').read_text())))
 
 
 if __name__ == '__main__':

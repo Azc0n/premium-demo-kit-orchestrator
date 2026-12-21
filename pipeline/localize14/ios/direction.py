@@ -111,8 +111,7 @@ def compose(key, script, data):
             raise ValueError('Expected a single article send')
         script['beats'].insert(posts[0] + 1, dict(action='command', name='dismissOverlays', hidden=True))
     if key == 'voice_to_text':
-        # The localized catalog delegated the rotating arrow to the old export.
-        # Anchor the client's original 3D hint to the first real voice button.
+        # Focus the real button before the first tap on the incoming voice.
         beats = script['beats']
         incoming = [i for i, b in enumerate(beats) if b.get('name') == 'deliver']
         if ([beats[i]['params']['message'] for i in incoming] != [0, 1]

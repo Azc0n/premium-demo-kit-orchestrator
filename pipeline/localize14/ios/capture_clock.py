@@ -132,6 +132,34 @@ def slots(times, count, *, time_base=None, marker=0, phase=0, clock=None, dismis
     return selected
 
 
+def distinct_samples(ticks, mapping):
+    """Use a nearby unused real sample when a 60 Hz tick falls between updates."""
+    # At the midpoint boundary two updates may fall into the same slot
+    # and leave the next one empty. Prefer the shortest adjustment, then
+    # the closest timestamps. Pin the sync frame and keep all pictures
+    # within 3/4 of a tick, without looking at image content.
+    if not np.any(np.diff(mapping) == 0):
+        return mapping
+    paths = [{mapping[0]: ((0, 0, 0.), None)}]
+    for i, original in enumerate(mapping[1:], 1):
+        choices = {}
+        lo, hi = np.searchsorted(ticks, [i - .75, i + .75])
+        for j in sorted(set(range(lo, hi)) | {original}):
+            options = [((misses + (j == prev), changes + (j != original),
+                         error + (ticks[j] - i)**2), prev)
+                       for prev, ((misses, changes, error), _) in paths[-1].items()
+                       if j == prev or ticks[j] > ticks[prev]]
+            if options:
+                choices[j] = min(options)
+        paths.append(choices)
+    pick = min(paths[-1], key=paths[-1].get)
+    selected = mapping.copy()
+    for i in reversed(range(len(paths))):
+        selected[i] = pick
+        pick = paths[i][pick][1]
+    return selected
+
+
 def motion_window(images, ticks, initial, first, *, prefix=None, scroll=None, scroll_only=False,
                   effects=(), extended_scrolls=(), text_motion=False):
     """Select whole pictures in presentation order. Pin two frames at either end.
@@ -463,6 +491,11 @@ def select_frames(decoded, pts, time_base, width, report):
                   if a['event'] == 'closing' and b['event'] == 'closed' and a['cue'] == b['cue']]
     mapping = slots(pts, count, time_base=time_base, marker=index, phase=phase, clock=clock,
                     dismissals=dismissals)
+    if report.get('direct_capture'):
+        ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
+        distinct = distinct_samples(ticks, mapping)
+        clock['retained_direct_updates'] = np.flatnonzero(distinct != mapping).tolist()
+        mapping = distinct
     start = float(pts[index] * time_base) - phase / FPS
     # A native pager can scroll independently of a message effect. The
     # client's motion receipt gives us its real start and end on this pass.
@@ -473,7 +506,10 @@ def select_frames(decoded, pts, time_base, width, report):
     effects.extend((round(a * FPS), round(b * FPS)) for a, b in report.get('editor_windows', ()))
     effects.extend((e['at'] * FPS, (e['at'] + e['duration']) * FPS)
                    for e in report.get('transitions', ()) if e.get('part') == 'reflow')
-    motion = (scroll or effects or bool(report.get('playback'))) and report.get('direction', {}).get('continuous')
+    # A direct take follows source timestamps only. Keep effect windows
+    # for judder detection, without selecting frames by their contents.
+    motion = (not report.get('direct_capture') and report.get('direction', {}).get('continuous')
+              and (scroll or effects or bool(report.get('playback'))))
     if motion:
         ticks = (np.asarray(pts) - pts[index]) * (float(time_base) * FPS) + phase
         yield from motion_frames(chain(recent, stream), ticks, mapping, report['region'], clock,

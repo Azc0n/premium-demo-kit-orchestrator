@@ -241,6 +241,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
             for arrival in profile['arrivals']:
                 arrival['media']['transcriptionDelay'] = delay
             profile['voiceToText']['outgoingDelay'] = delay
+            profile['voiceToText']['previewRate'] = data['checks']['previewRate']
             profile['reportDemo']['reactionPack'] = 'voice-reactions'
         if article := data.get('checks', {}).get('article'):
             # The seeder converts wall time to a whole-second age. At :00
