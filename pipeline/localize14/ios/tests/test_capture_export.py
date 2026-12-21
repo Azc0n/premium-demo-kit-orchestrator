@@ -747,15 +747,20 @@ class CaptureExportTests(unittest.TestCase):
             self.assertNotEqual(one[3], pictures('b.mp4')[3])
             self.assertEqual(pictures('a.loop.mp4'), one * 3)
 
-            # A direct take must never acquire rings or a motion-based frame
-            # selection even when the ordinary export asks for both.
-            with patch('continuous.events', return_value=dict(
+            # A direct take uses the same touch indicators as every other
+            # scene, without changing its timestamp-only frame selection.
+            with patch('continuous.events', side_effect=lambda _: dict(
                     region='bottom', frames=8, stalls=[], loop_geometry_matches=True,
                     direct_capture=True, direction=dict(continuous=True), sticker_windows=[[0, 1]])):
-                direct = c.render(root, root / 'direct.mp4', rings=True)
-            self.assertFalse(direct['rings_enabled'])
+                direct = c.render(root, root / 'direct.mp4')
+                clean = c.render(root, root / 'clean.mp4', rings=False)
+            self.assertTrue(direct['rings_enabled'])
+            self.assertFalse(clean['rings_enabled'])
+            self.assertEqual(direct['contacts'], clean['contacts'])
+            self.assertEqual(direct['source_frames'], clean['source_frames'])
             self.assertNotIn('motion_resampled', direct['clock'])
-            self.assertEqual(pictures('direct.mp4'), pictures('b.mp4'))
+            self.assertEqual(pictures('direct.mp4'), one)
+            self.assertEqual(pictures('clean.mp4'), pictures('b.mp4'))
 
     def test_order_and_equal_time_updates(self):
         pts = [0, 10, 11, 11, 20]

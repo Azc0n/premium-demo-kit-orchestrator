@@ -339,9 +339,12 @@ With `checks.directCapture`, the exporter uses only source timestamps for
 60 Hz frame selection, crops and encodes the recording. If a slot would reuse
 a frame, the clock can instead take an unused source picture within 12.5 ms
 of the target timestamp. The report lists these slots under
-`clock.retained_direct_updates`. The exporter skips motion-based
-selection and touch overlays, and rejects export artwork. The tap log and
-effect windows remain available to the verifier and judder detector.
+`clock.retained_direct_updates`. The exporter skips motion-based selection
+and rejects export artwork. It draws the shared indicators at all three
+transcription taps and throughout the microphone hold using the recorded
+touch positions and times. Use `--reuse --no-rings` for a clean comparison
+from the same source frames. The judder detector checks the original
+pixels underneath each indicator.
 
 Check the three visible strokes against the native progress curve using
 the tap positions and release times in the adjacent JSON report.

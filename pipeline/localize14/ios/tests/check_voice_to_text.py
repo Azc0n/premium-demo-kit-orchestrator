@@ -77,9 +77,18 @@ def measure(path, anchors, reference=False):
 
 def live_controls(video, report):
     """Measure the real arrow glyph at rest, during focus and on touch-down."""
-    if (not report.get('direct_capture') or report['rings_enabled'] or report['artwork']
+    if (not report.get('direct_capture') or report['artwork']
             or 'motion_resampled' in report['clock']):
-        raise ValueError('Expected a timestamp-only take without artwork or touch overlays')
+        raise ValueError('Expected a timestamp-only take without export artwork')
+    contacts = report['contacts']
+    if not report['rings_enabled'] or [c['kind'] for c in contacts] != ['tap', 'tap', 'press', 'tap']:
+        raise ValueError('Expected visible markers for three transcription taps and the mic hold')
+    for contact, tap in zip(contacts, report['taps']):
+        first = round(tap['t'] * 60)
+        last = first + round(tap.get('hold', 0) * 60)
+        if (contact['frame'] != first or not contact['first'] < first <= last < contact['last']
+                or any(abs(contact[axis] - tap[axis] * 720 / 402) > 1 for axis in ('x', 'y'))):
+            raise ValueError(f'Touch marker missed the live control at frame {first}')
     taps = [tap for tap in report['taps'] if tap['kind'] == 'tap']
     if len(taps) != 3:
         raise ValueError('Expected three transcription taps')

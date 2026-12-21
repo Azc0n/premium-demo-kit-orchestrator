@@ -810,15 +810,11 @@ def frames(root, report, *, rings=True, temp=None, under_rings=None):
     else:
         w_out, h_out = w, h
     report['working_size'] = [w_out, h_out]
-    if report.get('direct_capture'):
-        if effect:
-            raise ValueError('Direct capture cannot contain export artwork')
-        # The live controls already provided feedback. Keep the actual
-        # gesture log for verification, without painting touch markers.
-        report.update(rings_enabled=False, contacts=[])
-        overlay = None
-    else:
-        overlay = touches(root, report, geo, (w_out, h_out), rings)
+    # Direct capture keeps the original UI and source clock. Gesture
+    # markers are independent of both and follow the usual --no-rings flag.
+    if report.get('direct_capture') and effect:
+        raise ValueError('Direct capture cannot contain export artwork')
+    overlay = touches(root, report, geo, (w_out, h_out), rings)
     with av.open(path) as movie:
         track = movie.streams.video[0]
         track.thread_count = 3
