@@ -19,6 +19,15 @@ from loop_check import measure
 
 
 class CaptureExportTests(unittest.TestCase):
+    def test_group_sticker_must_use_the_attached_layer_from_the_recorded_pass(self):
+        beats = [dict(name='playSticker', actual=4.2), dict(name='pop', actual=8.9)]
+        warm = 'warmup playSticker renderServer: attached at 4.6\n'
+        start = 'playSticker renderServer: attached at '
+        self.assertEqual(c.chat_sticker_window(warm + start + '4.233\n', beats), [4.233, 8.9])
+        for log in (warm, start + '3.2', start + '9.0'):
+            with self.assertRaises(c.CaptureMiss):
+                c.chat_sticker_window(log, beats)
+
     def test_sheet_check_requires_travel_and_a_settled_paperclip(self):
         from checklist_arrival import sheet_close
 
@@ -356,12 +365,14 @@ class CaptureExportTests(unittest.TestCase):
         c.check_light_keyboard(image, report, 143)
         self.assertGreater(report['min_keyboard_ink_pct'], .1)
 
-    def test_native_scroll_uses_motion_sampling_without_message_effects(self):
+    def test_native_scroll_and_sticker_use_motion_sampling_without_message_effects(self):
         times = list(range(8))
         scroll = [dict(part='scroll', at=.02, duration=.08)]
-        for continuous, events in [(True, scroll), (False, scroll), (True, [])]:
+        sticker = [[.02, .10]]
+        for continuous, events, windows in [(True, scroll, []), (False, scroll, []), (True, [], []),
+                                            (True, [], sticker), (False, [], sticker)]:
             report = dict(region='bottom', frames=8, playback=[], transitions=events,
-                          direction=dict(continuous=continuous))
+                          sticker_windows=windows, direction=dict(continuous=continuous))
             frames = []
             for t in times:
                 frame = av.VideoFrame(120, 200, 'yuv420p')
@@ -371,7 +382,7 @@ class CaptureExportTests(unittest.TestCase):
             with patch('capture_clock.sync_phase', return_value=0):
                 result = list(select_frames(frames, times, Fraction(1, 60), 402, report))
             self.assertEqual([f.pts for f in result], times)
-            self.assertEqual('motion_resampled' in report['clock'], continuous and bool(events))
+            self.assertEqual('motion_resampled' in report['clock'], continuous and bool(events or windows))
 
     def test_retry_only_confirmed_scroll_jumps_over_recorded_pictures(self):
         events = [dict(frame=f, retry=True, kind='jump') for f in (2, 4, 5, 6)]

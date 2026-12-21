@@ -7,11 +7,46 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from direction import CROSS_SCREEN, compose, prepare_story, verify_client_effects, verify_direction
-from native import P, read, write
+from native import P, prepare_translation_history, read, write
 from scenario import apply_timeline, initial_history
 
 
 class DirectedTests(unittest.TestCase):
+    def test_translations_keeps_the_two_chats_and_real_language_menu(self):
+        take = read(P/'catalog.json')['translations']
+        script = take['script']
+        original = copy.deepcopy(script['beats'])
+        for beat in script['beats']:
+            beat['t'] = 0  # Old timestamps must not decide which scroll to remove.
+        prepare_translation_history(script, 'en')
+        plan = apply_timeline(script, take['profile'], directed=True)
+        self.assertTrue(plan['warmup'])
+        self.assertEqual(plan['checks']['loop'], ['t0', 'end'])
+        steps = {b['cue']['id']: b for b in script['beats']}
+        self.assertEqual(steps['banner']['params'], original[5]['params'])
+        self.assertEqual(steps['dragon']['params'], dict(frame=0, renderServer=True))
+        self.assertEqual(steps['dragon']['cue']['overlap'], 'nextChat')
+        self.assertNotIn('stage', steps['language']['cue'])
+        self.assertNotIn('delay', steps['replies']['cue'])
+        self.assertEqual(steps['resetTranslation']['params']['peer'], script['start']['peer'])
+        self.assertEqual(steps['pop']['params']['repin'], dict(toMessage=2, topOffset=150))
+        taps = [b for b in script['beats'] if b['action'] == 'tap']
+        self.assertEqual([b.get('target') for b in taps], [
+            'chat.translateBar', None, 'chat.translateBar', 'chat.translateMenu',
+            'contextMenu.item:Choose Another Language', 'contextMenu.item:Arabic'])
+        self.assertEqual((taps[1]['x'], taps[1]['y']), (201, 95))
+        for b in taps:
+            self.assertFalse(b.get('hidden'))
+            if b.get('target'):
+                self.assertEqual(b['cue']['settled'], b['target'])
+        scrolls = [b for b in script['beats'] if b['action'] == 'scroll']
+        self.assertEqual([b.get('by') for b in scrolls], [980, -923, None])
+        self.assertEqual(scrolls[-1]['params']['topOffset'], 303)
+        self.assertEqual([round(b['motion']['move']['duration'] * 60) for b in scrolls], [100, 60, 27])
+        self.assertEqual(steps['banner']['cue']['overlap'], 'returnPost')
+        self.assertLess(steps['banner']['cue']['delay'], steps['returnPost']['motion']['move']['duration'])
+        self.assertEqual(steps['pop']['cue']['after'], 'resetTranslation')
+
     def test_todo_keeps_the_catalog_story_and_waits_for_each_mark(self):
         take = read(P/'catalog.json')['todo']
         script = take['script']

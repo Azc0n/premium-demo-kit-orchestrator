@@ -305,6 +305,40 @@ Compare the export with the English iOS video from Marat’s generator. Supply t
 
 The check reports timing differences on the original 60 Hz clocks. The new handoff deliberately takes longer than the generated reference. Track the sheet’s left edge and the card’s upper corner during travel, then confirm the title, footer and paperclip settle. The test also covers timestamps, all five checkmarks, deletion and the loop seam. Use `--previous-sheet` with a 696-frame export to compare peak sheet speed, or `--previous` with the earlier ten-second export to compare deletion. For regression checks of the older reference-paced version use `--match-timing`. Image measurements assume the English light theme. The client log verifies task IDs, authors and emoji readiness.
 
+### Whole-chat translation
+
+Use `./render.sh --ios translations --check` and then `./render.sh --ios translations`.
+The [English timeline](direction/translations.json) follows the generated iOS clip.
+Two continuous history scrolls show the Ukrainian article and its translation.
+An actual incoming message triggers the banner during the return scroll. The tap
+opens the Chinese group, where a third scroll positions the question and reply.
+The translate bar, menu and language rows must settle before their taps.
+The English interface selects Arabic in the story. Keep the native submenu
+transition intact so its growing bounds stay aligned with the title. Start
+the original dragon sticker on the client's render server during the push.
+Warm-up caches all 180 frames for playback at 60 Hz. The recorded attachment
+time and the return command delimit the `sticker_windows` interval. The sampler
+compares whole recorded frames while the menu and sticker update on different
+ticks. A review event or repeated source frame in that interval can trigger
+a full retake within the existing three-retry limit.
+
+During the switch, the offline client keeps the last translation in the message
+and reply quote while Telegram loads the new text. The native ink animation
+runs over that layout. Reset the covered channel before navigating back.
+The recorder verifies the original chat geometry, then checks the header,
+translation bar and post separately at the loop boundary.
+
+Compare the finished English export with the generated 540-frame reference
+on their original 60 Hz clocks. The check follows visible text, the notification,
+both menu levels and the quote in all three languages. It also checks for a
+flash of the original Chinese during the switch from English to Arabic.
+
+```sh
+.venv/bin/python pipeline/localize14/ios/tests/check_translations.py \
+  outputs/Directed-iOS/translations.mp4 \
+  --reference ~/Downloads/ar-be-nl-en/english/iOS/translations.mp4
+```
+
 ### Saved Messages tags
 
 Run `./render.sh --ios saved_tags --check` and then `./render.sh --ios saved_tags` on the same simulator. The [601-frame timeline](direction/saved_tags.json) opens Saved Messages and long-presses the anniversary reminder. Rehearsal dismisses the menu so the message starts untagged. During recording a single ✅ flies from the menu to the reminder. Search opens without focusing the field. The strip moves once to the key, then two taps on ✅ filter the list and clear the filter before returning to Chats.

@@ -468,7 +468,8 @@ def select_frames(decoded, pts, time_base, width, report):
     # client's motion receipt gives us its real start and end on this pass.
     scroll = bool(report.get('extended_scrolls')) or any(
         event.get('part') == 'scroll' for event in report.get('transitions', ()))
-    effects = [(a * FPS, b * FPS) for a, b in report.get('reaction_windows', ())]
+    effects = [(a * FPS, b * FPS) for field in ('reaction_windows', 'sticker_windows')
+               for a, b in report.get(field, ())]
     effects.extend((round(a * FPS), round(b * FPS)) for a, b in report.get('editor_windows', ()))
     effects.extend((e['at'] * FPS, (e['at'] + e['duration']) * FPS)
                    for e in report.get('transitions', ()) if e.get('part') == 'reflow')

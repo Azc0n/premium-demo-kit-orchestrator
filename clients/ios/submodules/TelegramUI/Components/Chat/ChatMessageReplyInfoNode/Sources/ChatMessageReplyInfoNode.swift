@@ -512,12 +512,21 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
 
                 // A rich message's translation is a page, not text to show in place of the quote.
                 if let translateToLanguage = arguments.associatedData.translateToLanguage, !text.isEmpty, arguments.quote?.quote.richText == nil {
-                    for attribute in message.attributes {
-                        if let attribute = attribute as? TranslationMessageAttribute, !attribute.text.isEmpty, attribute.toLang == translateToLanguage {
-                            text = attribute.text
-                            messageEntities = attribute.entities
+                    // Use the same pending language as the message body. The reply
+                    // should never flash its original text between two translations.
+                    var previous: TranslationMessageAttribute?
+                    for case let attribute as TranslationMessageAttribute in message.attributes where !attribute.text.isEmpty {
+                        if attribute.toLang == translateToLanguage {
+                            previous = attribute
                             break
                         }
+                        if TelegramOfflineDemo.isEnabled && TelegramOfflineDemo.translationsEnabled {
+                            previous = attribute
+                        }
+                    }
+                    if let translation = previous {
+                        text = translation.text
+                        messageEntities = translation.entities
                     }
                 }
                     

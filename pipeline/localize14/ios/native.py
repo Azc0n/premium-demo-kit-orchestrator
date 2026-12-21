@@ -18,6 +18,34 @@ def locate(path):
         f=root/path
         if f.is_file():return f
     raise FileNotFoundError(path)
+def prepare_translation_history(script, lang):
+    """Keep the original actions, independent of the catalog timecodes."""
+    beats = script['beats']
+    scrolls = [i for i, b in enumerate(beats) if b['action'] == 'scroll']
+    if (scrolls != [1, 3, 4, 7, 9, 13, 14] or beats[4].get('params', {}).get('toMessage') != 2
+            or beats[7].get('params', {}).get('toMessage') != 2):
+        raise ValueError('Expected the channel return and the two group replies')
+    # The translated row can be recycled while it enters the viewport.
+    # Measure distance once, without chasing its live top every other tick.
+    offsets = {'en':1183,'ar':953,'de':1116,'es':1138,'fa':975,'fr':1024,'id':1183,'it':1003,
+               'he':912,'ko':841,'ms':1183,'nl':1115,'pl':1113,'ru':1276,'tr':1069,
+               'uk':1252,'uz':1137,'pt-br':1183}
+    if lang in offsets:
+        beats[4].pop('params')
+        beats[4]['by'] = beats[3]['by'] - offsets[lang]
+    else:
+        beats[4]['params']['track'] = False
+    if lang in ('uk', 'be', 'pl', 'kk'):
+        from targets import menu_language
+        beats[12]['target'] = 'contextMenu.item:' + menu_language(lang)
+    # No extra forward scroll or corrections under the translating text.
+    # The replies share one lower edge through both changes of language.
+    # In English the list hits its upper limit after 175 pt of travel.
+    # End the curve there so the last 43 pt do not run against the stop.
+    beats[7]['params']['topOffset'] = 303 if lang == 'en' else 346
+    script['beats'] = [b for i, b in enumerate(beats) if i not in (3, 9, 13, 14)]
+
+
 def prepare(lang,key,destination=None):
     ent=read(BASE/'takes.json')[key]
     if not ent.get('portable'):raise RuntimeError('Run rebuild.py bootstrap for the current scene catalog')
@@ -129,36 +157,7 @@ def prepare(lang,key,destination=None):
             b['params'].update(glyph=.207,blur=True,growLines=True)
     if scene=='translations':
         if lang!='en':complete_translations(profile,script,lang,tr)
-        # During the return to the first post, a translated bubble entering
-        # the visible node pool can supply a stale live top every other tick.
-        # The chat is stable here. Use the initial measured distance and
-        # ease native delta steps, independently of cell reuse on the way.
-        for beat in script['beats']:
-            if beat.get('action')=='scroll' and 2.7<beat['t']<3:
-                beat['params']['track']=False
-                # The offscreen Ukrainian source and translated post may
-                # have different line counts. Calibrate the true shift of
-                # the localized row in points before playback.
-                offsets={'en':1183,'ar':953,'de':1116,'es':1138,'fa':975,'fr':1024,'id':1183,'it':1003,
-                         'he':912,'ko':841,'ms':1183,'nl':1115,'pl':1113,'ru':1276,'tr':1069,
-                         'uk':1252,'uz':1137,'pt-br':1183}
-                if lang in offsets:
-                    beat.pop('params')
-                    beat['by']=-offsets[lang]
-        # The native menu lists Foundation display names in the nominative.
-        if lang in ('uk','be','pl','kk'):
-            from targets import menu_language
-            script['beats'][12]['target']='contextMenu.item:'+menu_language(lang)
-        # Let the translated articles settle at their original reading
-        # position. Eliminate the extra forward scroll and its equivalent
-        # return distance. The Chinese replies share one stable lower edge,
-        # including the switch to a third language.
-        beats=script['beats']
-        assert all(beats[i]['action']=='scroll' for i in (3,4,7,9,13,14))
-        if 'by' in beats[4]:
-            beats[4]['by']+=beats[3]['by']
-        beats[7]['params']['topOffset']=346
-        script['beats']=[b for i,b in enumerate(beats) if i not in (3,9,13,14)]
+        prepare_translation_history(script,lang)
     # Preserve release and menu selection times. Offset the recognizer
     # against real grid settling and locale-specific menu creation latency.
     # The earliest press is still after scrollReactionPanel ends at 6.803 s.

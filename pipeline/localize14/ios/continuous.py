@@ -55,6 +55,16 @@ def list_scroll_intervals(log):
     return [(float(start), float(duration)) for duration, start in events]
 
 
+def chat_sticker_window(log, beats):
+    """Use actual render-server playback while the pushed chat is visible."""
+    enter, = [b['actual'] for b in beats if b.get('name') == 'playSticker']
+    leave, = [b['actual'] for b in beats if b.get('name') == 'pop']
+    attached = re.findall(r'^playSticker renderServer: attached at ([\d.]+)$', log, re.M)
+    if not attached or not enter - .002 <= float(attached[0]) < leave:
+        raise CaptureMiss('The preloaded chat sticker did not start before leaving the group')
+    return [float(attached[0]), leave]
+
+
 def check_checklist(log, plan):
     """Match the localized task order, client writes and native service IDs."""
     tasks = [(b['cue']['id'], b['task']) for b in plan['beats'] if 'task' in b]
@@ -456,6 +466,10 @@ def events(root):
             elif beat.get('name') == 'fadeReactionEffects' and started is not None:
                 report.setdefault('reaction_windows', []).append([started, beat['actual']])
                 started = None
+        # The group sticker and the menu can commit separately within one
+        # display interval. Only sample frames from this continuous capture.
+        if plan['scene'] == 'translations' and any(b.get('name') == 'playSticker' for b in beats):
+            report['sticker_windows'] = [chat_sticker_window(log, beats)]
     slides = check_history_slides(log, plan, beats)
     if slides:
         report['history_slides'] = slides
@@ -940,7 +954,11 @@ def take_rank(report):
         drift += abs(ticks.get('paperclip', 0)) + abs(ticks.get('settled', 0))
     # A repeated display sample need not be visible on a still press.
     # Prefer a complete sampling of the checklist without flagging a false jump.
-    repeats = len(report.get('repeated_source_slots', ())) if 'phase_gaps_frames' in arrival else 0
+    # A repeat can be invisible to optical flow while a notification fades
+    # and the pushed chat begins animating. Use the actual on-screen interval.
+    repeats = sum('phase_gaps_frames' in arrival or
+                  any(start <= frame / FPS < stop for start, stop in report.get('sticker_windows', ()))
+                  for frame in report.get('repeated_source_slots', ()))
     return (motion['flagged'] + held, motion['excess_px'], len(motion['events']),
             len(report.get('loop_visual', {}).get('inspect', [])), drift, repeats)
 
@@ -1030,9 +1048,14 @@ def record_best(base, dest, lang, scene, device, *, retakes=3, rings=True, loop_
             entry['arrival'] = report['checklist']['arrival']['comparison']
         if best is None or rank < take_rank(best):
             best, winner = report, take
-            selection.update(winner=number, needs_review=motion['status'] != 'clear' or bool(rank[3] or rank[4]))
+            selection.update(winner=number, needs_review=motion['status'] != 'clear' or any(rank[3:]))
         write(manifest, selection)
-        if not motion['retry'] and not any(rank[4:]):
+        # A small jump in the quote or sticker can be the only moving
+        # detail in the chat. Give a review event there the same retry budget.
+        check_chat = any(start <= event['frame'] / FPS < stop
+                         for start, stop in report.get('sticker_windows', ())
+                         for event in motion['events'])
+        if not motion['retry'] and not any(rank[4:]) and not check_chat:
             break
     if best is None:
         raise ValueError(f'No calibrated recording in {run}')

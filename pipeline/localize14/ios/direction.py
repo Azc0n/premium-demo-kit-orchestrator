@@ -110,6 +110,14 @@ def compose(key, script, data):
         if len(posts) != 1:
             raise ValueError('Expected a single article send')
         script['beats'].insert(posts[0] + 1, dict(action='command', name='dismissOverlays', hidden=True))
+    if key == 'translations':
+        # The banner opens a chat containing the dragon. Drive that existing
+        # sticker in place using the client's cached TGS frames in both passes.
+        beats = script['beats']
+        banner, = (i for i, b in enumerate(beats) if b.get('name') == 'deliverIncomingMessage')
+        if beats[banner + 1]['action'] != 'tap' or beats[banner + 2]['action'] != 'scroll':
+            raise ValueError('Expected the notification tap and the group history')
+        beats.insert(banner + 2, dict(action='command', name='playSticker', hidden=True))
     if key == 'animated_emoji':
         beats = script['beats']
         # Keep the localized catalog's story, including the pack tab and

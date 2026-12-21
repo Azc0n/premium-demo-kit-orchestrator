@@ -185,13 +185,17 @@ class RetakeTests(unittest.TestCase):
                 raise ValueError('incomplete timeline')
             if result == 'miss':
                 raise c.CaptureMiss('No sync stripe')
-            count, excess = result
+            count, excess, *repeats = result
             status = 'retry' if count else ('review' if excess else 'clear')
             motion = dict(flagged=count, excess_px=excess, events=[{}]*(count or int(bool(excess))),
                           retry=bool(count), status=status)
             path.write_text(number)
             path.with_suffix('.loop.mp4').write_text(number*3)
-            report = dict(judder=motion, stalls=[], clock=dict(capture_gaps=[]), repeated_source_slots=[])
+            report = dict(judder=motion, stalls=[], clock=dict(capture_gaps=[]), repeated_source_slots=repeats)
+            if scene == 'translations':
+                report['sticker_windows'] = [[4.2, 8.9]]
+                for event in motion['events']:
+                    event['frame'] = 347
             c.write(path.with_suffix('.json'), report)
             return report
 
@@ -225,6 +229,22 @@ class RetakeTests(unittest.TestCase):
                 self.assertFalse(report['selection']['needs_review'])
                 self.assertEqual(self.dest.read_text(), '04')
                 self.assertEqual(c.read(self.dest.with_suffix('.json'))['checklist']['arrival'], landed)
+
+    def test_review_in_translated_replies_uses_the_same_retake_budget(self):
+        selection = self.run_passes([(0, 1), (0, 0)], scene='translations')
+        self.assertEqual(selection['winner'], 2)
+        self.assertFalse(selection['needs_review'])
+        self.assertEqual(self.dest.read_text(), '02')
+
+    def test_repeat_during_chat_push_retries_even_with_clear_flow(self):
+        selection = self.run_passes([(0, 0, 255), (0, 0, 180)], scene='translations')
+        self.assertEqual(selection['winner'], 2)
+        self.assertFalse(selection['needs_review'])
+        self.assertEqual(self.dest.read_text(), '02')
+
+    def test_repeat_in_sticker_window_after_last_try_needs_review(self):
+        selection = self.run_passes([(0, 0, 255)], scene='translations', retakes=0)
+        self.assertTrue(selection['needs_review'])
 
     def test_select_whole_pass_and_stop_at_first_clear_result(self):
         selection = self.run_passes([(1, 16), (0, 0)])
