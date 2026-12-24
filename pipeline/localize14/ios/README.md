@@ -1,5 +1,9 @@
 # iOS Simulator
 
+For the continuous workflow, start with [one directed capture](#authoring-one-feature)
+or the [stage guide](../../../docs/IOS_ORCHESTRATOR.md). The first example
+below uses the separate two-platform pipeline in iOS-only mode.
+
 For both platforms, follow the [root instructions](../../../README.md) and run `./render.sh`. These commands assume the checkout root and an active project virtual environment.
 
 Use Apple silicon, Xcode 27.1, Metal, the iOS 27.2 runtime and the iPhone 18 Pro simulator. Complete Xcode setup first. If `xcrun metal --version` fails, run `xcodebuild -downloadComponent MetalToolchain`. Keep the checkout, `BAZEL_USER_ROOT` and `BAZEL_CACHE` paths free of spaces.
@@ -154,7 +158,10 @@ To reproduce the shot on another Mac, use the same checkout including
 the client changes. No files from a previous artist's workspace or review
 MP4s are needed. Compare the printed `script_sha256` with
 `direction.script_sha256` in `outputs/Directed-iOS/effects.json`. This
-fingerprint covers the compiled localized script and its checks. It does
+fingerprint covers the compiled localized script and its checks. Resolved
+sticker paths use their catalog-relative names for this comparison. For
+`no_ads`, compare runs with the same per-language scroll calibration in
+`.local/locale14/ios/channel-travel.json`. The fingerprint does
 not cover the simulator, client binary or capture clock. Compare
 `beats`, `playback`, `bottom`, `dust`, `loop_visual`, `stalls` and
 `judder` as well. A live capture can differ by frames. Review the MP4
@@ -257,7 +264,8 @@ Use [the effects recipe](direction/effects.json) as a worked example.
 
 For quick iterations with a prepared checkout and the current build,
 use the single-scene command below. Rebuild and install after client changes.
-The single-scene entry point is English iOS only. Shipping a new feature
+The single-scene command defaults to English. Use `--lang all` with a
+localized feature to record every catalog language. Shipping a new feature
 in the full matrix also requires its translations and delivery metadata.
 
 ### Directed English set
@@ -733,9 +741,10 @@ xcrun swiftc clients/ios/submodules/TelegramUI/Sources/OfflineDemoTimeline.swift
 .local/timeline-tests
 ```
 
-After preparing the localization assets, test the compiled Swift tracks and run every localized take through the scheduler with simulated native callbacks. The second command exercises the shared profile across the entire catalog. These checks assume settled UI targets and verify cue delivery without launching a device or rendering videos.
+After preparing the localization assets, run every localized story through the scheduler with simulated native callbacks. The first command checks the directed timelines. The other two exercise the individual catalog takes with their base settings and with the shared profile. These checks assume settled UI targets and verify cue delivery without launching a device or rendering videos.
 
 ```sh
+python pipeline/localize14/ios/tests/check_scenarios.py --lang all --directed
 python pipeline/localize14/ios/tests/check_scenarios.py --lang all
 python pipeline/localize14/ios/tests/check_scenarios.py --lang all --motion-profile expressive
 ```
