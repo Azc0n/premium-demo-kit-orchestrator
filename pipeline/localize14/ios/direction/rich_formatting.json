@@ -1,0 +1,46 @@
+{
+  "frames": 840,
+  "motion": {
+    "expand": {"hold":0.116667},
+    "format": {"hold":0.133333},
+    "heading": {"hold":0.15},
+    "photo": {"hold":0.10},
+    "table": {"hold":0.116667},
+    "send": {"hold":0.133333}
+  },
+  "checks": {
+    "loop": ["t0","end"],
+    "loopRegions": {"article":[0,210,630,675],"reactions":[8,885,600,90],"composer":[0,975,720,105]},
+    "article": {"tableFrames":35, "headingFrames":28, "postTime":"9:41:30 PM"}
+  },
+  "cues": [
+    {"id":"start", "match":"logGeometry", "at":0, "checkBottom":true},
+    {"id":"empty", "match":"type", "after":"start"},
+    {"id":"armPhoto", "match":"richEditorArmPhoto", "after":"empty", "earliest":0.1},
+    {"id":"armTable", "match":"richEditorArmTable", "after":"armPhoto", "earliest":0.15},
+    {"id":"intro", "match":"type", "after":"armTable", "settled":"@chat", "earliest":0.566667, "typingStagger":0.000885},
+    {"id":"pencils", "match":"effectBurst", "overlap":"intro", "delay":0.25},
+    {"id":"media", "match":"richEditorAnimate", "after":"pencils", "earliest":1.6, "params":{
+      "tableDuration":0.583333, "headingDuration":0.466667,
+      "headingCurve":[0.32,0,0.29,1], "headingBlend":0.05
+    }},
+    {"id":"expand", "match":"tap", "params":{"controlPressScale":1.026}, "after":"media", "settled":"expand", "earliest":1.983333},
+    {"id":"release", "match":"effectBurst", "overlap":"expand", "delay":0.45},
+    {"id":"selectTitle", "match":"richEditorFocus", "after":"release", "settled":"format", "earliest":2.5},
+    {"id":"format", "match":"tap", "params":{"controlPressScale":1.19}, "after":"selectTitle", "delay":0.533333},
+    {"id":"heading", "match":"tap", "params":{"controlPressScale":0.963}, "after":"format", "settled":"heading", "earliest":3.983333, "delay":0.35, "role":"text", "window":0.28},
+    {"id":"photoCaret", "match":"richEditorFocus", "after":"heading", "settled":"photo", "earliest":4.95},
+    {"id":"photo", "match":"tap", "params":{"controlPressScale":1.175}, "after":"photoCaret", "delay":0.033333, "latest":5.11},
+    {"id":"scroll", "match":"richEditorScroll", "overlap":"photo", "delay":0.1, "params":{"from":5.083333,"until":11.933333,"finalAt":7.35,"renderServer":true}},
+    {"id":"dubai", "match":"richEditorReveal", "overlap":"photo", "delay":0.526667},
+    {"id":"tableCaret", "match":"richEditorFocus", "after":"dubai", "earliest":5.96, "delay":0.36, "settled":"table"},
+    {"id":"table", "match":"tap", "params":{"controlPressScale":1.175}, "after":"tableCaret", "earliest":6.0, "delay":0.033333},
+    {"id":"sights", "match":"richEditorReveal", "overlap":"table", "delay":0.61},
+    {"id":"rest", "match":"richEditorReveal", "after":"sights", "delay":0.345},
+    {"id":"send", "match":"tap", "params":{"controlPressScale":1.16}, "after":"rest", "settled":"@articleEnd", "earliest":11.983333, "latest":12.2},
+    {"id":"publish", "match":"richEditorSend", "after":"send"},
+    {"id":"close", "match":"dismissOverlays", "after":"publish", "settled":"@articleClosed", "delay":0.2},
+    {"id":"finish", "match":"logGeometry", "after":"close", "settled":"@chat", "earliest":13.8, "latest":13.98, "checkBottom":true},
+    {"id":"end", "match":"end", "after":"finish", "earliest":14.25}
+  ]
+}

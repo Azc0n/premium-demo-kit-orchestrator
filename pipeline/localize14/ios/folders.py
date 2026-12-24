@@ -14,6 +14,9 @@ def expand(layer,x,y,s,dx):
     return cv.warpAffine(layer,m,layer.shape[1::-1],flags=cv.INTER_CUBIC)
 def spotlight(seq,root):
     info=next(json.loads(x.split(' ',1)[1])['folderTags'] for x in (root/'autopilot.log').read_text().splitlines() if x.startswith('folderTagsGeometry '))
+    yield from highlight(seq,info,live_tail=False)
+
+def highlight(seq,info,*,live_tail):
     names={v['title']:i for i,v in enumerate(info['tabs'][1:5])}
     def slot(name,t):return t-31-27*names.get(name,1000)
     src=iter(seq);first=next(src)
@@ -55,8 +58,11 @@ def spotlight(seq,root):
         rows.append((y0row,y1row,l,r,plate,items))
     yield first.copy()
     for i,f in enumerate(src,1):
-        if i>=182:yield rest.copy();continue
-        if i==181:rest=f.copy()
+        if i>=182:
+            yield f if live_tail else rest.copy()
+            continue
+        if i==181 and not live_tail:
+            rest=f.copy()
         d=ramp((i-2)/27.)*ramp((179-i)/27.)
         if not d:yield f;continue
         k=1.-.70*d

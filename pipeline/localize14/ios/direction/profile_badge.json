@@ -1,0 +1,21 @@
+{
+  "frames": 300,
+  "checks": {
+    "loop": ["t0", "tEnd"],
+    "loopRegions": {"header":[0,0,720,200],"messages":[0,205,720,285],"duck":[390,490,330,375],"text":[0,875,720,205]},
+    "badgeFlights": ["toList","toHeader"]
+  },
+  "cues": [
+    {"id":"duckStart", "match":"playSticker", "at":-0.5},
+    {"id":"start", "match":"logGeometry", "at":0},
+    {"id":"toList", "match":"starFlight", "after":"start", "settled":"backToChats", "earliest":0.383333, "params":{"delay":0.066667}},
+    {"id":"backToChats", "match":"tap", "overlap":"toList", "role":"large"},
+    {"id":"list", "match":"wait", "after":"backToChats", "delay":0.783333},
+    {"id":"toHeader", "match":"starFlight", "after":"list", "settled":"premiumChat", "earliest":2.316667, "params":{"delay":0.166667}},
+    {"id":"premiumChat", "match":"tap", "overlap":"toHeader", "role":"large", "ringDelayFrames":4},
+    {"id":"duckReturn", "match":"playSticker", "overlap":"premiumChat", "delay":0.016667, "params":{"frame":110}},
+    {"id":"chat", "match":"wait", "after":"duckReturn", "delay":0.6},
+    {"id":"finish", "match":"logGeometry", "at":4.95},
+    {"id":"end", "match":"end", "at":5.0}
+  ]
+}

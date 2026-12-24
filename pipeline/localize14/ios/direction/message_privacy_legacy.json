@@ -1,0 +1,21 @@
+{
+  "frames": 570,
+  "screenFlip": {"frames": 48, "easing": "easeInOutQuad"},
+  "motion": {
+    "scroll": {"move": {"duration": 1.04, "bezier": [0.32, 0, 0.24, 1]}}
+  },
+  "checks": {"loop": ["t0", "end"]},
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "scroll", "match": "scroll", "after": "logGeometry0", "delay": 0.233333, "settled": "@idle", "role": "large"},
+    {"id": "privacy", "match": "tap", "after": "scroll", "delay": 0.083333, "earliest": 1.716667, "settled": "privacy", "role": "large"},
+    {"id": "itemListScroll3", "match": "itemListScroll", "after": "privacy", "delay": 0.6, "role": "large"},
+    {"id": "itemListScroll4", "match": "itemListScroll", "after": "itemListScroll3", "delay": 0.15, "params": {"duration": 1.466667}, "role": "large"},
+    {"id": "messages", "match": "tap", "after": "itemListScroll4", "delay": 1.28, "earliest": 4.35, "settled": "messages", "role": "large"},
+    {"id": "premium", "match": "tap", "after": "messages", "delay": 0.85, "earliest": 6, "settled": "premium", "role": "large"},
+    {"id": "visitor", "match": "open", "after": "premium", "delay": 0.65, "params": {"screenFlip": "left", "animated": false}, "role": "large"},
+    {"id": "return", "match": "open", "after": "visitor", "delay": 0.70, "earliest": 8.75, "settled": "@chat", "params": {"screenFlip": "right", "animated": false}, "role": "large"},
+    {"id": "logGeometry9", "match": "logGeometry", "after": "return", "settled": "@idle", "delay": 0.05},
+    {"id": "end", "match": "end", "at": 9.8}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "expressive": {
+    "durationScale": 1.25,
+    "storyTurn": {"duration": 0.48, "bezier": [0.34, 0, 0.29, 1]},
+    "typing": {
+      "stagger": 0.00353,
+      "params": {"glyph": 0.133, "blur": false, "growLines": false, "hintFade": true, "hintFadeLag": -1.5, "caret": false}
+    },
+    "curves": {
+      "large": {"quint": 0.34},
+      "text": {"quint": 0.26},
+      "accent": {"quint": 0.20},
+      "sheetExit": {"bezier": [0.34, 0, 0.25, 1]}
+    },
+    "roles": {
+      "move": "large",
+      "sheet": "large",
+      "sheetOut": "sheetExit",
+      "flight": "large",
+      "reveal": "text",
+      "zoomIn": "text",
+      "zoomOut": "text",
+      "bounce": "accent"
+    }
+  }
+}

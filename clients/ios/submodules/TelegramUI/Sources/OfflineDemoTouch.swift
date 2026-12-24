@@ -205,7 +205,9 @@ final class OfflineDemoFinger {
     private let moveStart: Double
     private let moveEnd: Double
     private let easing: Easing
+    private var move: OfflineDemoMotion.Track?
     private(set) var isDone = false
+    var keepDown = false
     var completion: (() -> Void)?
 
     /// A tap or a hold: down at `start`, up at `start + hold`.
@@ -223,7 +225,7 @@ final class OfflineDemoFinger {
     /// A drag: down at `start`, the finger moves from its point to `to` between `start + settle` and
     /// `start + settle + duration` along `easing`, and lifts `release` seconds after it stops (a still finger lifts
     /// without a fling).
-    init(touch: OfflineDemoSyntheticTouch, start: Double, to: CGPoint, duration: Double, easing: Easing, settle: Double = 0.05, release: Double = 0.05) {
+    init(touch: OfflineDemoSyntheticTouch, start: Double, to: CGPoint, duration: Double, easing: Easing, move: OfflineDemoMotion.Track? = nil, settle: Double = 0.05, release: Double = 0.05) {
         self.touch = touch
         self.start = start
         self.from = touch.location
@@ -232,6 +234,7 @@ final class OfflineDemoFinger {
         self.moveEnd = start + settle + max(duration, 1.0 / 60.0)
         self.end = self.moveEnd + release
         self.easing = easing
+        self.move = move
     }
 
     /// Advances the finger to `time` (clip seconds): sends the moves due and the lift.
@@ -240,14 +243,15 @@ final class OfflineDemoFinger {
             return
         }
         if let to = self.to, time >= self.moveStart {
-            let progress = self.easing.apply((time - self.moveStart) / (self.moveEnd - self.moveStart))
+            let fraction = (time - self.moveStart) / (self.moveEnd - self.moveStart)
+            let progress = self.move?.value(fraction) ?? self.easing.apply(fraction)
             let point = CGPoint(x: self.from.x + (to.x - self.from.x) * CGFloat(progress), y: self.from.y + (to.y - self.from.y) * CGFloat(progress))
             if point != self.touch.location || time < self.moveEnd {
                 self.touch.move(to: point)
             }
         }
         if time >= self.end {
-            self.touch.end()
+            if !self.keepDown { self.touch.end() }
             self.isDone = true
             self.completion?()
         }

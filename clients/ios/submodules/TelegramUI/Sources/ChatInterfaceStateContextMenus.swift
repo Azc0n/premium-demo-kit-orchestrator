@@ -3618,6 +3618,32 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
     }
 
     private var validLayout: (calculatedWidth: CGFloat, maximumWidth: CGFloat?, size: CGSize)?
+    private var didEmphasizeDemoReadTime = false
+
+    override func didEnterHierarchy() {
+        super.didEnterHierarchy()
+        self.emphasizeDemoReadTimeIfReady()
+    }
+
+    private func emphasizeDemoReadTimeIfReady() {
+        // The menu can attach before the offline read date arrives, or vice versa.
+        // Only the timeline uses this effect. The old two-pass clip has its own sweep.
+        guard TelegramOfflineDemo.isEnabled, !self.didEmphasizeDemoReadTime, self.isInHierarchy,
+              let script = OfflineDemoScript.current, script.feature == "last_seen",
+              script.beats.first?.cue != nil, self.item.info == nil,
+              let date = TelegramOfflineDemo.outboxReadDates[self.item.message.id],
+              self.currentStats?.readTimestamps.first?.value == date,
+              self.validLayout != nil, let text = self.textNode.attributedText,
+              text.length > 0, !self.textNode.bounds.isEmpty else {
+            return
+        }
+        self.didEmphasizeDemoReadTime = true
+
+        offlineDemoTextWave(on: self.textNode, text: text, alignment: self.textNode.textAlignment,
+            color: self.presentationData.theme.contextMenu.primaryColor, stroke: 0.96,
+            rtl: self.view.effectiveUserInterfaceLayoutDirection == .rightToLeft,
+            delay: 0.43, duration: 1.23)
+    }
 
     private func timestampText(_ timestamp: Int32, today: @escaping (String) -> String, yesterday: @escaping (String) -> String, date: @escaping (String) -> String) -> String {
         return humanReadableStringForTimestamp(strings: self.presentationData.strings, dateTimeFormat: self.presentationData.dateTimeFormat, timestamp: timestamp, alwaysShowTime: true, allowYesterday: true, format: HumanReadableStringFormat(
@@ -3949,6 +3975,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
 
             transition.updateFrame(node: self.backgroundNode, frame: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: size.width, height: size.height)))
             transition.updateFrame(node: self.buttonNode, frame: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: size.width, height: size.height)))
+            self.emphasizeDemoReadTimeIfReady()
         })
     }
 

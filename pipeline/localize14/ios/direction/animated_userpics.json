@@ -1,0 +1,18 @@
+{
+  "frames": 513,
+  "cues": [
+    {"id": "avatarVideo", "match": "avatarVideo", "at": -13.2},
+    {"id": "restartAvatarVideos1", "match": "restartAvatarVideos", "at": -0.302},
+    {"id": "logGeometry2", "match": "logGeometry", "at": 0},
+    {"id": "avatarPop", "match": "avatarPop", "after": "logGeometry2", "delay": 0.5, "settled": "@idle", "role": "accent"},
+    {"id": "enterChat", "match": "tap", "after": "avatarPop", "delay": 1.3, "settled": "enterChat", "role": "large"},
+    {"id": "avatarFlyToChat", "match": "avatarFlyToChat", "overlap": "enterChat", "delay": 0.083333, "role": "large"},
+    {"id": "playSticker", "match": "playSticker", "after": "avatarFlyToChat", "delay": 0.433333},
+    {"id": "avatarHeaderPop", "match": "avatarHeaderPop", "after": "playSticker", "delay": 0.3, "role": "accent"},
+    {"id": "showProfile", "match": "tap", "after": "avatarHeaderPop", "delay": 1.35, "settled": "showProfile", "role": "large"},
+    {"id": "popToRoot", "match": "popToRoot", "after": "showProfile", "delay": 3.1, "role": "large"},
+    {"id": "restartAvatarVideos10", "match": "restartAvatarVideos", "overlap": "popToRoot", "delay": 0.3, "role": "large"},
+    {"id": "logGeometry11", "match": "logGeometry", "at": 8.483333},
+    {"id": "end", "match": "end", "at": 8.75}
+  ]
+}

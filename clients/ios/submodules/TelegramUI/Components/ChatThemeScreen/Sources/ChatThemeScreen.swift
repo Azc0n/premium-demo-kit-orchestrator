@@ -432,6 +432,9 @@ private final class ThemeSettingsThemeItemIconNode : ListViewItemNode {
     override func selected() {
         let wasSelected = self.item?.selected ?? false
         super.selected()
+        // The ribbon already plays the sticker and animates its presentation
+        // in demoThemeFocus. A second 2.6x spring snaps back when it expires.
+        guard !demoThemeRibbon else { return }
         
         if let animatedStickerNode = self.animatedStickerNode {
             Queue.mainQueue().after(0.1) { [animatedStickerNode, weak self] in
@@ -717,8 +720,8 @@ public final class ChatThemeScreen: ViewController {
     /// (the chat behind previews it, the carousel scrolls to it). Set while a theme sheet is on screen.
     public static var demoSelectTheme: ((String) -> Void)?
 
-    public static let themeCrossfadeDuration: Double = 0.3
-    public static let themeCrossfadeDelay: Double = 0.25
+    public static let themeCrossfadeDuration: Double = demoThemeRibbon ? 0.39 : 0.3
+    public static let themeCrossfadeDelay: Double = demoThemeRibbon ? 0.04 : 0.25
     
     private var controllerNode: ChatThemeSheetScreenNode {
         return self.displayNode as! ChatThemeSheetScreenNode
@@ -1511,7 +1514,7 @@ private final class ChatThemeSheetContentComponent: Component {
                     let motion = ListViewScrollToItem(index: index, position: .center(.top), animated: true, curve: .Custom(duration: 1.20, 0.21, 0.05, 0.67, 0.99), directionHint: .Down)
                     self.listNode.transaction(deleteIndices: [], insertIndicesAndItems: [], updateIndicesAndItems: [], options: [.Synchronous], scrollToItem: motion, updateSizeAndInsets: nil, updateOpaqueState: nil, completion: { _ in })
                 }
-            } else {
+            } else if !demoThemeRibbon {
                 let _ = ensureThemeVisible(listNode: self.listNode, themeId: chatTheme?.id, animated: true)
             }
             self.state?.updated(transition: ComponentTransition(animation: .curve(duration: ChatThemeScreen.themeCrossfadeDuration, curve: .easeInOut)))
@@ -1825,6 +1828,13 @@ private final class ChatThemeSheetContentComponent: Component {
                 )
             }
             
+            if demoThemeRibbon, let previousComponent, previousComponent.presentationData.theme !== component.presentationData.theme {
+                let fade = CATransition()
+                fade.type = .fade
+                fade.duration = ChatThemeScreen.themeCrossfadeDuration
+                fade.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                self.primaryButton.view?.layer.add(fade, forKey: "demoThemeTint")
+            }
             let primaryButtonSize = self.primaryButton.update(
                 transition: transition,
                 component: AnyComponent(ButtonComponent(

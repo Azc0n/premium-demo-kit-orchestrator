@@ -453,6 +453,10 @@ public class AttachmentController: ViewController, MinimizableController {
     private let isFullSize: Bool
     private let roundsTopCornersInRegularLayout: Bool
     private let customEmojiAvailable: Bool
+    // Supplied only by an offline demo. Keep the scenario model in TelegramUI.
+    public var demoGlassOpening: (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?, report: (String) -> Void)?
+    public var demoSheetMotion: ((Bool) -> (duration: Double, progress: [Double])?)?
+    public var demoTabMotion: (() -> (duration: Double, offsets: [Double])?)?
     public var animateAppearance: Bool = false
 
     public var willDismiss: () -> Void = {}
@@ -1108,6 +1112,22 @@ public class AttachmentController: ViewController, MinimizableController {
             return shouldSwitch
         }
 
+        // The chat caches this same controller for the real tab tap. Lay out
+        // the list offscreen during the gallery hold, without switching tabs.
+        private func preloadDemoFiles() {
+            guard !self.isDismissing, self.currentType == .gallery,
+                  let controller = self.controller, let demo = controller.demoGlassOpening, demo.preloadFiles,
+                  let layout = self.currentControllers.last?.currentlyAppliedLayout else { return }
+            let _ = controller.requestController(.file, { [weak self] files, _ in
+                guard let self, !self.isDismissing, self.currentType == .gallery, let files else { return }
+                files._hasGlassStyle = true
+                files._presentedInModal = true
+                files.loadViewIfNeeded()
+                files.containerLayoutUpdated(layout, transition: .immediate)
+                demo.report("preloaded")
+            })
+        }
+
         private func animateSwitchTransition(_ controller: AttachmentContainable, previousController: AttachmentContainable?) {
             guard let snapshotView = self.container.container.view.snapshotView(afterScreenUpdates: false) else {
                 return
@@ -1116,6 +1136,7 @@ public class AttachmentController: ViewController, MinimizableController {
             snapshotView.frame = self.container.container.frame
             self.container.bottomClipNode.view.insertSubview(snapshotView, at: self.container.bottomClipNode.view.subviews.count)
 
+            let demoBounce = self.controller?.demoTabMotion?()
             let _ = (controller.ready.get()
             |> filter {
                 $0
@@ -1126,7 +1147,10 @@ public class AttachmentController: ViewController, MinimizableController {
                     return
                 }
                 let _ = layout
-                if case .compact = layout.metrics.widthClass {
+                if let demoBounce {
+                    let values: [AnyObject] = demoBounce.offsets.map { NSNumber(value: $0) }
+                    strongSelf.container.wrappingNode.layer.animateKeyframes(values: values, duration: demoBounce.duration, keyPath: "position.y", additive: true)
+                } else if case .compact = layout.metrics.widthClass {
                     let offset = 10.0
 
                     let initialPosition = strongSelf.container.wrappingNode.layer.position
@@ -1147,7 +1171,8 @@ public class AttachmentController: ViewController, MinimizableController {
                     })
                 }
 
-                snapshotView?.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.23, removeOnCompletion: false, completion: { [weak snapshotView] _ in
+                let fadeDuration = 0.23 * (strongSelf.controller?.demoGlassOpening?.durationScale ?? 1)
+                snapshotView?.layer.animateAlpha(from: 1.0, to: 0.0, duration: fadeDuration, removeOnCompletion: false, completion: { [weak snapshotView] _ in
                     snapshotView?.removeFromSuperview()
                     previousController?.resetForReuse()
                 })
@@ -1272,7 +1297,7 @@ public class AttachmentController: ViewController, MinimizableController {
             }
         }
 
-        // Attachment sheets in these two demo clips open from the bottom edge.
+        // Legacy attachment sheets open from the bottom edge.
         // Keep live content, bar and backdrop. The measured curves use points
         // over 60 Hz ticks and are scaled to the current, cropped sheet height.
         private func animateDemoSheet(entering: Bool, completion: @escaping () -> Void) -> Bool {
@@ -1297,8 +1322,9 @@ public class AttachmentController: ViewController, MinimizableController {
                 samples = [531, 488, 409, 337, 276, 225, 183, 148, 118, 93, 72, 55, 40, 29, 19, 12, 7, 3, 1, 0]
             }
             let scale = distance / (entering ? samples[0] : samples[samples.count - 1])
-            let offsets = samples.map { $0 * scale }
-            let duration = Double(offsets.count - 1) / 60.0
+            let motion = isUpload ? self.controller?.demoSheetMotion?(entering) : nil
+            let offsets = motion?.progress.map { distance * (entering ? 1.0 - $0 : $0) } ?? samples.map { $0 * scale }
+            let duration = motion?.duration ?? (Double(offsets.count - 1) / 60.0)
             if !entering {
                 // The parent can detach a tick after the additive translation is
                 // removed. Keep the resting sheet hidden during that last tick.
@@ -1366,19 +1392,20 @@ public class AttachmentController: ViewController, MinimizableController {
                 }
                 ContainedViewLayoutTransition.animated(duration: 0.3, curve: .linear).updateAlpha(node: self.dim, alpha: 0.1)
             } else {
-                ContainedViewLayoutTransition.animated(duration: 0.3, curve: .linear).updateAlpha(node: self.dim, alpha: 1.0)
+                let durationScale = controller.demoGlassOpening?.durationScale ?? 1
+                ContainedViewLayoutTransition.animated(duration: 0.3 * durationScale, curve: .linear).updateAlpha(node: self.dim, alpha: 1.0)
 
-                if self.animateDemoSheet(entering: true, completion: { [weak self] in
+                if controller.demoGlassOpening == nil && self.animateDemoSheet(entering: true, completion: { [weak self] in
                     self?.isAnimating = false
                 }) {
                     return
                 }
                 if case .glass = controller.style, let attachmentButton = controller.attachmentButton {
-                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearancePositionDuration, curve: Node.glassAppearancePositionCurve)
-                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceCornersDuration, curve: Node.glassAppearanceCornersCurve)
-                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceScaleDuration, curve: Node.glassAppearanceScaleCurve)
+                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearancePositionDuration * durationScale, curve: Node.glassAppearancePositionCurve)
+                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceCornersDuration * durationScale, curve: Node.glassAppearanceCornersCurve)
+                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassAppearanceScaleDuration * durationScale, curve: Node.glassAppearanceScaleCurve)
 
-                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.15, curve: .easeInOut)
+                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.15 * durationScale, curve: .easeInOut)
 
                     let targetFrame = self.container.clipNode.view.convert(self.container.clipNode.view.bounds, to: self.view)
 
@@ -1408,7 +1435,7 @@ public class AttachmentController: ViewController, MinimizableController {
                         let clipInnerFrame = self.container.container.view.convert(self.container.container.view.bounds, to: self.container.view)
                         self.container.bounds = CGRect(origin: .zero, size: self.container.bounds.size)
                         self.container.frame = CGRect(origin: CGPoint(x: floorToScreenPixels((targetFrame.width - self.container.frame.width) / 2.0), y: -clipInnerFrame.minY), size: self.container.frame.size)
-                        self.container.view.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2)
+                        self.container.view.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.2 * durationScale)
                         self.container.suppressesBottomCorners = true
                         self.isAppearing = true
                         self.updateCornersHeldRounded(transition: .immediate)
@@ -1422,17 +1449,27 @@ public class AttachmentController: ViewController, MinimizableController {
 
                         let appearanceTransition = GlassAppearanceTransition(containerView: containerView, localGlassView: localGlassView, buttonIcon: buttonIcon, sourceGlassView: sourceGlassView, targetFrame: targetFrame, initialContainerBounds: initialContainerBounds, initialContainerFrame: initialContainerFrame, startTime: CACurrentMediaTime())
                         self.glassAppearanceTransition = appearanceTransition
+                        let demo = controller.demoGlassOpening
+                        demo?.report("opening")
 
                         containerView.update(bounds: CGRect(origin: .zero, size: targetFrame.size), cornerRadii: self.container.sheetCornerRadii, boundsTransition: scaleTransition, cornersTransition: cornersTransition)
                         scaleTransition.animateBounds(layer: containerView.layer, from: CGRect(origin: .zero, size: CGSize(width: targetFrame.width, height: targetFrame.width)))
                         scaleTransition.animateTransformScale(view: containerView, from: sourceButtonScale)
-                        positionTransition.animatePosition(layer: containerView.layer, from: sourceButtonFrame.center, to: containerView.center, completion: { _ in
+                        positionTransition.animatePosition(layer: containerView.layer, from: sourceButtonFrame.center, to: containerView.center, completion: { finished in
                             guard self.glassAppearanceTransition === appearanceTransition else {
                                 // A dismiss took the morph over (see animateOut).
                                 return
                             }
                             self.glassAppearanceTransition = nil
                             self.restoreAfterGlassAppearance(appearanceTransition)
+                            if finished, let demo {
+                                demo.report("opened")
+                                if demo.preloadFiles {
+                                    DispatchQueue.main.async {
+                                        self.preloadDemoFiles()
+                                    }
+                                }
+                            }
                         })
                         sourceGlassView.isHidden = true
                     }
@@ -1488,7 +1525,14 @@ public class AttachmentController: ViewController, MinimizableController {
                     self?.layer.removeAllAnimations()
                 })
             case .compact:
-                let alphaTransition: ContainedViewLayoutTransition = .animated(duration: 0.25, curve: .easeInOut)
+                // A coordinated send uses one native transition for the sheet,
+                // its clipping bounds and the chat item appearing behind it.
+                // Keep spring reversals for interactive and interrupted sheets.
+                let demo = appearanceTransition == nil ? controller.demoGlassOpening : nil
+                let timeScale = demo?.dismissalScale ?? 1.0
+                let motion = demo?.returnMotion
+                let shared = motion.map { ContainedViewLayoutTransition.animated(duration: $0.duration, curve: $0.curve) }
+                let alphaTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: 0.25 * timeScale, curve: .easeInOut)
                 alphaTransition.updateAlpha(node: self.dim, alpha: 0.0, beginWithCurrentState: true)
 
                 if appearanceTransition == nil, self.animateDemoSheet(entering: false, completion: { [weak self] in
@@ -1513,11 +1557,16 @@ public class AttachmentController: ViewController, MinimizableController {
                         }
                     }
                     
-                    let positionTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalPositionDuration, curve: .customSpring(damping: Node.glassDismissalPositionDamping, initialVelocity: positionVelocity))
-                    let cornersTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalCornersDuration, curve: .customSpring(damping: Node.glassDismissalCornersDamping, initialVelocity: cornersVelocity))
-                    let scaleTransition: ContainedViewLayoutTransition = .animated(duration: Node.glassDismissalScaleDuration, curve: .customSpring(damping: Node.glassDismissalScaleDamping, initialVelocity: scaleVelocity))
+                    if let demo, demo.dismissalScale != nil {
+                        demo.report("closing")
+                    }
+                    let positionTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalPositionDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalPositionDamping, initialVelocity: positionVelocity))
+                    let cornersTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalCornersDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalCornersDamping, initialVelocity: cornersVelocity))
+                    let scaleTransition: ContainedViewLayoutTransition = shared ?? .animated(duration: Node.glassDismissalScaleDuration * timeScale, curve: .customSpring(damping: Node.glassDismissalScaleDamping, initialVelocity: scaleVelocity))
 
-                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: 0.22, curve: .easeInOut)
+                    let blurDuration = motion.map { $0.duration * 0.40 } ?? (0.22 * timeScale)
+                    let blurDelay = motion.map { $0.duration * 0.57 } ?? 0.0
+                    let buttonTransition = ContainedViewLayoutTransition.animated(duration: blurDuration, curve: .easeInOut)
 
                     let initialFrame = appearanceTransition?.targetFrame ?? self.container.clipNode.view.convert(self.container.clipNode.view.bounds, to: self.view)
 
@@ -1558,26 +1607,35 @@ public class AttachmentController: ViewController, MinimizableController {
                     self.container.bounds = CGRect(origin: .zero, size: self.container.bounds.size)
                     self.container.frame = CGRect(origin: CGPoint(x: floorToScreenPixels((initialFrame.width - self.container.frame.width) / 2.0), y: -clipInnerFrame.minY), size: self.container.frame.size)
                     self.container.isUserInteractionEnabled = false
-                    self.container.view.layer.animateAlpha(from: CGFloat(self.container.view.layer.presentation()?.opacity ?? 1.0), to: 0.0, duration: 0.12, removeOnCompletion: false)
+                    self.container.view.layer.animateAlpha(from: CGFloat(self.container.view.layer.presentation()?.opacity ?? 1.0), to: 0.0, duration: motion.map { $0.duration * 0.36 } ?? (0.12 * timeScale), delay: motion.map { $0.duration * 0.24 } ?? 0.0, removeOnCompletion: false)
                     containerView.contentView.addSubnode(self.container)
 
                     let buttonIcon = controller.attachmentButtonMorphContent(size: targetButtonFrame.size)
                     buttonIcon.center = CGPoint(x: initialFrame.width * 0.5, y: initialFrame.height * 0.5)
                     buttonIcon.transform = CGAffineTransformMakeScale(1.0 / targetButtonScale, 1.0 / targetButtonScale)
                     localGlassView.contentView.addSubview(buttonIcon)
-                    ComponentTransition(buttonTransition).animateBlur(layer: buttonIcon.layer, fromRadius: buttonBlurRadius, toRadius: 0.0)
-                    ComponentTransition(buttonTransition).animateBlur(layer: sourceGlassView.contentView.layer, fromRadius: buttonBlurRadius, toRadius: 0.0)
+                    for iconLayer in [buttonIcon.layer, sourceGlassView.contentView.layer] {
+                        if let motion {
+                            // Wait until the sheet is small before revealing the
+                            // glyph. Both glass views carry the same icon.
+                            iconLayer.animateAlpha(from: 0.0, to: 1.0, duration: motion.duration * 0.28, delay: motion.duration * 0.57)
+                        }
+                        ComponentTransition(buttonTransition).animateBlur(layer: iconLayer, fromRadius: buttonBlurRadius, toRadius: 0.0, delay: blurDelay)
+                    }
 
                     containerView.update(bounds: CGRect(origin: CGPoint(x: 0.0, y: (initialFrame.height - initialFrame.width) * 0.5), size: CGSize(width: initialFrame.width, height: initialFrame.width)), cornerRadii: CornerRadii(uniform: initialFrame.width * 0.5), boundsTransition: scaleTransition, cornersTransition: cornersTransition)
                     scaleTransition.updateBounds(layer: containerView.layer, bounds: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: initialFrame.width, height: initialFrame.width)))
 
                     scaleTransition.updateTransformScale(layer: containerView.layer, scale: targetButtonScale)
-                    positionTransition.updatePosition(layer: containerView.layer, position: targetButtonFrame.center, completion: { [weak self] _ in
+                    positionTransition.updatePosition(layer: containerView.layer, position: targetButtonFrame.center, completion: { [weak self] finished in
+                        if finished, let demo, demo.dismissalScale != nil {
+                            demo.report("closed")
+                        }
                         let _ = self?.container.dismiss(transition: .immediate, completion: completion)
                         self?.isAnimating = false
                     })
 
-                    localGlassView.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.15, delay: 0.2, timingFunction: CAMediaTimingFunctionName.linear.rawValue, removeOnCompletion: false)
+                    localGlassView.layer.animateAlpha(from: 1.0, to: 0.0, duration: motion.map { $0.duration * 0.23 } ?? (0.15 * timeScale), delay: motion.map { $0.duration * 0.73 } ?? (0.2 * timeScale), timingFunction: CAMediaTimingFunctionName.linear.rawValue, removeOnCompletion: false)
                     scaleTransition.animateTransformScale(view: sourceGlassView, from: startWidth / targetButtonFrame.width)
 
                     positionTransition.animatePosition(layer: sourceGlassView.layer, from: self.view.convert(startCenter, to: sourceGlassView.superview), to: sourceGlassView.center)

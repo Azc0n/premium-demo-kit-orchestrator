@@ -70,32 +70,25 @@ extension ChatControllerImpl {
             guard frame.height > 20.0, frame.intersects(window.bounds) else {
                 continue
             }
-            // Freeze only the selected row ink, before the list receives its
-            // empty cell. A deferred snapshot can include the white cover.
+            // The chat transition runs behind the dismissing sheet. Leave
+            // Recents intact while it moves away, including the slow start of
+            // the closing curve. Only the chat owns the transition snapshot.
             let bitmap = UIGraphicsImageRenderer(size: region.size).image { output in
                 output.cgContext.translateBy(x: -region.minX, y: -region.minY)
                 row.layer.render(in: output.cgContext)
             }
             let snapshot = UIImageView(image: bitmap)
-            let cover = UIView(frame: region)
-            cover.backgroundColor = .white
-            cover.isUserInteractionEnabled = false
-            row.addSubview(cover)
             snapshot.frame = frame
             snapshot.isUserInteractionEnabled = false
             snapshot.layer.cornerRadius = 9.0
             snapshot.layer.cornerCurve = .continuous
             snapshot.clipsToBounds = true
-            window.addSubview(snapshot)
             let id = Int64.random(in: 0 ..< Int64.max)
             let input = ChatMessageTransitionNodeImpl.Source.MediaInput(extractSnapshot: {
                 return snapshot
             })
+            input.demoFlight = OfflineDemoScriptRunner.shared?.fileMotion()
             self.chatDisplayNode.messageTransitionNode.add(correlationId: id, source: .mediaInput(input), initiated: {})
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak cover, weak snapshot] in
-                cover?.removeFromSuperview()
-                snapshot?.removeFromSuperview()
-            }
             return id
         }
         return nil
@@ -533,6 +526,17 @@ extension ChatControllerImpl {
                 strongSelf.canReadHistory.set(false)
                 
                 let attachmentController = AttachmentController(context: strongSelf.context, updatedPresentationData: strongSelf.updatedPresentationData, style: .glass, chatLocation: strongSelf.chatLocation, isScheduledMessages: isScheduledMessages, isEditingMessage: isEditingMessage, buttons: buttons, initialButton: initialButton, customEmojiAvailable: strongSelf.presentationInterfaceState.customEmojiAvailable)
+                attachmentController.demoGlassOpening = OfflineDemoScriptRunner.shared?.attachmentOpening()
+                if OfflineDemoScript.sendsDraftAsCaption {
+                    attachmentController.demoSheetMotion = { entering in
+                        OfflineDemoScriptRunner.shared?.attachmentMotion(entering: entering)
+                    }
+                }
+                if attachmentController.demoGlassOpening != nil || OfflineDemoScript.sendsDraftAsCaption {
+                    attachmentController.demoTabMotion = {
+                        OfflineDemoScriptRunner.shared?.tabMotion()
+                    }
+                }
                 attachmentController.attachmentButton = strongSelf.chatDisplayNode.getAttachmentButton()
                 attachmentController.shouldMinimizeOnSwipe = { [weak attachmentController] button in
                     if case .app = button {
@@ -635,11 +639,13 @@ extension ChatControllerImpl {
                             }
                             var caption = caption
                             if caption == nil, !isEditingMessage, OfflineDemoScript.sendsDraftAsCaption {
-                                // demo (more_upload): the draft becomes the file's caption, the composer empties
-                                let draft = self.presentationInterfaceState.interfaceState.effectiveInputState.inputText
-                                if draft.length > 0 {
-                                    caption = draft
-                                    self.clearInputText()
+                                caption = OfflineDemoScriptRunner.shared?.takeAttachmentCaption(for: self.chatLocation.peerId)
+                                if caption == nil {
+                                    let draft = self.presentationInterfaceState.interfaceState.effectiveInputState.inputText
+                                    if draft.length > 0 {
+                                        caption = draft
+                                        self.clearInputText()
+                                    }
                                 }
                             }
                             var messages: [EnqueueMessage] = []

@@ -106,6 +106,9 @@ public enum ChatMessageInteractiveInstantVideoNodeStatusType {
 }
 
 public class ChatMessageInteractiveInstantVideoNode: ASDisplayNode {
+    /// Only the offline, scripted video transcript can request a different preview speed.
+    public static var offlineTranscriptionPreviewRate: Double = 1.0
+
     /// Whether the time is hidden because the round video has no bubble, so that it comes back with bubbles.
     private var hidesDateWithoutBubbles = false
     private var hierarchyTrackingLayer: HierarchyTrackingLayer?
@@ -912,7 +915,9 @@ public class ChatMessageInteractiveInstantVideoNode: ASDisplayNode {
                             if dualPresentation != nil {
                                 decoration.updateContentShape(.canvas(path: nil, scale: DualRoundVideoLayout.canvasScale))
                             }
-                            let videoNode = UniversalVideoNode(context: item.context, postbox: item.context.account.postbox, audioSession: mediaManager.audioSession, manager: mediaManager.universalVideoManager, decoration: decoration, content: NativeVideoContent(id: .message(item.message.stableId, telegramFile.fileId), userLocation: .peer(item.message.id.peerId), fileReference: .message(message: MessageReference(item.message), media: telegramFile), streamVideo: streamVideo ? .conservative : .none, enableSound: false, fetchAutomatically: false, isAudioVideoMessage: true, captureProtected: captureProtected, customPresentation: dualPresentation, storeAfterDownload: nil), priority: item.associatedData.isStandalone ? .overlay : .embedded, autoplay: item.context.sharedContext.energyUsageSettings.autoplayVideo && !isViewOnceMessage)
+                            let previewRate = TelegramOfflineDemo.isEnabled && TelegramOfflineDemo.transcriptions[item.message.id] != nil
+                                ? ChatMessageInteractiveInstantVideoNode.offlineTranscriptionPreviewRate : 1.0
+                            let videoNode = UniversalVideoNode(context: item.context, postbox: item.context.account.postbox, audioSession: mediaManager.audioSession, manager: mediaManager.universalVideoManager, decoration: decoration, content: NativeVideoContent(id: .message(item.message.stableId, telegramFile.fileId), userLocation: .peer(item.message.id.peerId), fileReference: .message(message: MessageReference(item.message), media: telegramFile), streamVideo: streamVideo ? .conservative : .none, enableSound: false, baseRate: previewRate, fetchAutomatically: false, isAudioVideoMessage: true, captureProtected: captureProtected, customPresentation: dualPresentation, storeAfterDownload: nil), priority: item.associatedData.isStandalone ? .overlay : .embedded, autoplay: item.context.sharedContext.energyUsageSettings.autoplayVideo && !isViewOnceMessage)
                             if let previousVideoNode = previousVideoNode {
                                 videoNode.bounds = previousVideoNode.bounds
                                 videoNode.position = previousVideoNode.position

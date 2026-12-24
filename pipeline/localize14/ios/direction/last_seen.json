@@ -1,0 +1,28 @@
+{
+  "frames": 1104,
+  "motion": {
+    "reveal": {"hold": 0.15},
+    "messages": {"hold": 0.17}
+  },
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "scroll", "match": "scroll", "after": "logGeometry0", "delay": 0.216667, "settled": "@idle", "role": "large"},
+    {"id": "privacy", "match": "tap", "after": "scroll", "delay": 0.35, "settled": "privacy", "role": "large"},
+    {"id": "itemListScroll3", "match": "itemListScroll", "after": "privacy", "delay": 0.666667, "params": {"duration": 0.783333, "bezier": [0.31, 0, 0.26, 1]}, "role": "large"},
+    {"id": "lastSeen", "match": "tap", "after": "itemListScroll3", "delay": 0.933333, "settled": "lastSeen", "role": "large"},
+    {"id": "nobody", "match": "tap", "after": "lastSeen", "delay": 1.416667, "role": "large"},
+    {"id": "itemListScroll6", "match": "itemListScroll", "after": "nobody", "delay": 0.533333, "role": "large"},
+    {"id": "itemListScroll7", "match": "itemListScroll", "after": "itemListScroll6", "delay": 0.55, "params": {"duration": 0.7, "bezier": [0.31, 0, 0.26, 1]}, "role": "large"},
+    {"id": "readTime", "match": "tap", "after": "itemListScroll7", "delay": 0.833333, "role": "large"},
+    {"id": "profile", "match": "open", "after": "readTime", "delay": 1.216667, "role": "large"},
+    {"id": "revealLastSeen10", "match": "revealLastSeen", "after": "profile", "delay": 0.566667, "role": "large"},
+    {"id": "reveal", "match": "tap", "after": "revealLastSeen10", "delay": 1.133333, "settled": "reveal", "params": {"glassPressScale": 1.16}, "role": "large"},
+    {"id": "revealLastSeen12", "match": "revealLastSeen", "after": "reveal", "delay": 0.066667, "params": {"transition": "blur"}, "role": "text"},
+    {"id": "messages", "match": "tap", "after": "revealLastSeen12", "delay": 1.3, "settled": "@idle", "params": {"glassPressScale": 1.17}, "role": "large"},
+    {"id": "readReceipt", "match": "press", "after": "messages", "delay": 1.333333, "role": "large", "window": 1},
+    {"id": "closeMenu", "match": "tap", "after": "readReceipt", "delay": 1.866667, "role": "large"},
+    {"id": "return", "match": "open", "after": "closeMenu", "delay": 0.74, "role": "large"},
+    {"id": "logGeometry17", "match": "logGeometry", "at": 18.333333},
+    {"id": "end", "match": "end", "at": 18.6}
+  ]
+}

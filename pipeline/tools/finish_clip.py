@@ -186,6 +186,8 @@ class Tap:
     to_pt: Optional[Tuple[float, float]] = None   # drag
     duration_s: float = 0.0   # drag
     easing: str = "easeInOut" # drag easing matching OfflineDemoFinger.Easing
+    progress: Optional[List[float]] = None  # Client samples, including rests at both ends.
+    path_pt: Optional[List[Tuple[float, float]]] = None  # Multi-leg drag, one sample per frame.
 
     def describe(self) -> str:
         s = f"#{self.index} {self.kind} T=frame {self.frame} ({self.frame / FPS:.3f} s) at ({self.x_pt:g}, {self.y_pt:g}) pt"
@@ -203,6 +205,7 @@ def load_taps(path: str, screen_w_pt: float) -> List[Tap]:
         raise SystemExit(f"taps.json screen_width_pt={doc['screen_width_pt']} does not match "
                          f"--screen-width-pt {screen_w_pt:g}; tap coordinates would be ambiguous")
     taps = []
+    held = None
     for i, item in enumerate(doc.get("taps", [])):
         kind = str(item.get("kind", "tap")).lower()
         if kind not in ("tap", "press", "drag"):
@@ -222,7 +225,51 @@ def load_taps(path: str, screen_w_pt: float) -> List[Tap]:
             tap.to_pt = (float(item["to"][0]), float(item["to"][1]))
             tap.duration_s = float(item.get("duration", 0.4))
             tap.easing = str(item.get("easing", "easeInOut"))
+            if "path" in item:
+                # The client sampled a two-dimensional movement, including
+                # lift and overshoot. Preserve both axes on the output clock.
+                path_pt = item["path"]
+                if (not isinstance(path_pt, list) or "progress" in item
+                        or not math.isfinite(tap.duration_s) or tap.duration_s < 1 / FPS
+                        or len(path_pt) != round(tap.duration_s * FPS) + 1
+                        or any(not isinstance(p, list) or len(p) != 2 or any(
+                            type(v) not in (int, float) or not math.isfinite(v) for v in p) for p in path_pt)
+                        or path_pt[0] != [tap.x_pt, tap.y_pt] or tuple(path_pt[-1]) != tap.to_pt):
+                    raise ValueError(f"Invalid sampled path for tap #{i}")
+                tap.path_pt = [(x, y) for x, y in path_pt]
+            if "progress" in item:
+                values = item["progress"]
+                if (not isinstance(values, list) or len(values) < 2 or values[0] != 0 or values[-1] != 1
+                        or any(type(v) not in (int, float) or not math.isfinite(v) for v in values)):
+                    raise ValueError(f"Invalid drag progress for tap #{i}")
+                tap.progress = values
+        if held is not None or item.get("resumeDrag") or item.get("keepDown"):
+            if (held is not None) != bool(item.get("resumeDrag")) or tap.progress is None or tap.to_pt is None:
+                raise ValueError(f"Missing sampled drag or continuation at tap #{i}")
+            tx, ty = tap.to_pt
+            points = [(tap.x_pt + (tx - tap.x_pt) * u, tap.y_pt + (ty - tap.y_pt) * u)
+                      for u in tap.progress]
+            if held is None:
+                tap.path_pt = points
+            else:
+                # The runner keeps the finger down while waiting for the
+                # next cue. Include the actual time spent at the turnaround.
+                offset = tap.frame - held.frame
+                gap = offset - len(held.path_pt)
+                if held.to_pt != (tap.x_pt, tap.y_pt) or not -1 <= gap <= 60 * FPS:
+                    raise ValueError(f"Discontinuous drag at tap #{i}")
+                held.path_pt = held.path_pt[:offset] + [held.to_pt] * gap + points
+                held.to_pt = tap.to_pt
+                held.duration_s = (len(held.path_pt) - 1) / FPS
+                tap = held
+            tap.progress = None
+            if item.get("keepDown"):
+                held = tap
+                continue
+            held = None
         taps.append(tap)
+    if held is not None:
+        raise ValueError("Unreleased drag at end of tap log")
     return taps
 
 
@@ -279,12 +326,18 @@ def tap_schedule(tap: Tap, style: RingStyle, px_per_pt: float, window_y0_pt: flo
         hold_frames = list(range(T, T + n))       # held T .. T+n-1
         release_start = T + n
         end_pos = (cx, cy)
+    elif tap.path_pt is not None:
+        for j, point in enumerate(tap.path_pt):
+            sched[T + j] = (*to_px(*point), hri * px_per_pt, hro * px_per_pt, ha)
+        hold_frames = []
+        release_start = T + len(tap.path_pt)
+        end_pos = to_px(*tap.path_pt[-1])
     else:  # drag: moves from T to T+n (ease in-out), releases after arriving
-        n = max(1, int(round(tap.duration_s * FPS)))
+        n = len(tap.progress) - 1 if tap.progress is not None else max(1, int(round(tap.duration_s * FPS)))
         tx, ty = to_px(*tap.to_pt)
         hold_frames = []
         for j in range(0, n + 1):
-            u = apply_drag_easing(j / n, tap.easing)
+            u = tap.progress[j] if tap.progress is not None else apply_drag_easing(j / n, tap.easing)
             sched[T + j] = (cx + (tx - cx) * u, cy + (ty - cy) * u, hri * px_per_pt, hro * px_per_pt, ha)
         release_start = T + n + 1
         end_pos = (tx, ty)

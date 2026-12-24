@@ -35,6 +35,15 @@ public struct NavigationSpringCurve: Equatable {
     public let rest: NavigationSpringRest
     /// When the curve comes to rest (or, not overshooting, reaches its target); on the same clock as `startTime`.
     public let restTime: Double
+    private var studioSlide = false
+
+    // Same sixth-order slide as the reference's art/icons.py. Keep the
+    // native navigation clock, including rebakes and interactive reversals.
+    static func premiumSlide(frames: Int) -> NavigationSpringCurve {
+        var curve = NavigationSpringCurve(startTime: 0, from: 0, velocity: 0, target: 1, spring: .noninteractive, overshoots: false, rest: .progress, restTime: Double(frames) / 60)
+        curve.studioSlide = true
+        return curve
+    }
 
     /// How finely rest and the crossing are searched for, before the crossing is bisected.
     private static let searchStep: Double = 1.0 / 480.0
@@ -69,12 +78,21 @@ public struct NavigationSpringCurve: Equatable {
         if time <= self.startTime {
             return self.from
         }
+        if self.studioSlide {
+            let t = (time - self.startTime) / (self.restTime - self.startTime)
+            return CGFloat(1 - pow(1 - t, 6) * (1 + 6 * t))
+        }
         return self.spring.advance(value: self.from, velocity: self.initialVelocity, target: self.target, time: CGFloat(time - self.startTime)).value
     }
 
     public func velocity(at time: Double) -> CGFloat {
         if time >= self.restTime || time < self.startTime {
             return 0.0
+        }
+        if self.studioSlide {
+            let duration = self.restTime - self.startTime
+            let t = (time - self.startTime) / duration
+            return CGFloat(42 * t * pow(1 - t, 5) / duration)
         }
         return self.spring.advance(value: self.from, velocity: self.initialVelocity, target: self.target, time: CGFloat(time - self.startTime)).velocity
     }
@@ -86,7 +104,12 @@ public struct NavigationSpringCurve: Equatable {
 
     /// The same motion on a clock whose zero is this one's `time` (a new bake's origin).
     public func rebased(by time: Double) -> NavigationSpringCurve {
-        return NavigationSpringCurve(startTime: self.startTime - time, from: self.from, velocity: self.initialVelocity, target: self.target, spring: self.spring, overshoots: self.overshoots, rest: self.rest, restTime: self.restTime - time)
+        var result = self
+        if time != 0 {
+            result = NavigationSpringCurve(startTime: self.startTime - time, from: self.from, velocity: self.initialVelocity, target: self.target, spring: self.spring, overshoots: self.overshoots, rest: self.rest, restTime: self.restTime - time)
+            result.studioSlide = self.studioSlide
+        }
+        return result
     }
 
     private static func settleDuration(from: CGFloat, velocity: CGFloat, target: CGFloat, spring: NavigationTransitionSpring, overshoots: Bool, rest: NavigationSpringRest) -> Double {

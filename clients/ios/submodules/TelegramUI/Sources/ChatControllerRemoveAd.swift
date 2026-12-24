@@ -29,11 +29,11 @@ public extension ChatControllerImpl {
         self.chatDisplayNode.adMessagesContext?.remove(opaqueId: opaqueId)
     }
 
-    private func liftSponsoredCard(_ node: ChatMessageItemView) -> Bool {
+    func demoSponsoredCard(_ node: ChatMessageItemView) -> UIImageView? {
         let view = node.view
         let rect = node.contentFrame()
         guard let window = view.window, rect.width > 32.0, rect.height > 32.0 else {
-            return false
+            return nil
         }
         let initial = view.convert(rect, to: window)
         let format = UIGraphicsImageRendererFormat()
@@ -50,6 +50,14 @@ public extension ChatControllerImpl {
         card.layer.shadowPath = UIBezierPath(roundedRect: card.bounds, cornerRadius: 15.0).cgPath
         card.layer.shadowRadius = 6.0
         card.layer.shadowOffset = CGSize(width: 0, height: 3)
+        return card
+    }
+
+    private func liftSponsoredCard(_ node: ChatMessageItemView) -> Bool {
+        guard let window = node.view.window, let card = self.demoSponsoredCard(node) else {
+            return false
+        }
+        let initial = card.frame
         window.addSubview(card)
 
         // Offsets follow the live list settling, then the two short wing movements.

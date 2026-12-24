@@ -20,6 +20,69 @@ import ChatEntityKeyboardInputNode
 import notify
 import TelegramNotices
 
+/// A Stories page uses this transform on its CATransformLayer parent.
+/// Its content and shading are both positioned on the front face.
+public struct StoryCubeTransform {
+    private static let perspectiveConstant: CGFloat = 500.0
+    private let width: CGFloat
+    private let sideAngle: CGFloat
+
+    public init(width: CGFloat, isCardLayout: Bool = false) {
+        self.width = width
+        let perspectiveConstant = Self.perspectiveConstant
+        let sideDistance: CGFloat = isCardLayout ? 0.0 : 40.0
+        let sideAngle_d: CGFloat = -pow(perspectiveConstant, 2)*pow(sideDistance, 2)
+        let sideAngle_e: CGFloat = pow(perspectiveConstant, 2)*pow(width, 2)
+        let sideAngle_f: CGFloat = pow(sideDistance, 2)*pow(width, 2)
+        let sideAngle_c: CGFloat = sqrt(sideAngle_d + sideAngle_e + sideAngle_f + sideDistance*pow(width, 3) + 0.25*pow(width, 4))
+        let sideAngle_a: CGFloat = (2.0*perspectiveConstant*width - 2.0*sideAngle_c)
+        let sideAngle_b: CGFloat = (-2.0*perspectiveConstant*sideDistance + 2.0*sideDistance*width + pow(width, 2))
+
+        self.sideAngle = 2.0*atan(sideAngle_a / sideAngle_b)
+    }
+
+    public var faceTransform: CATransform3D {
+        return CATransform3DMakeTranslation(0, 0, self.width * 0.5)
+    }
+
+    public static var tintColors: [CGColor] {
+        return [
+            UIColor.black.withAlphaComponent(1.0).cgColor,
+            UIColor.black.withAlphaComponent(0.8).cgColor,
+            UIColor.black.withAlphaComponent(0.5).cgColor
+        ]
+    }
+
+    /// The caller restores identity on the focused page once motion settles.
+    public func transform(_ rotationFraction: CGFloat) -> CATransform3D {
+        let t = rotationFraction
+        let absT = abs(rotationFraction)
+        let sideAngle = self.sideAngle
+        let currentAngle = t * (CGFloat.pi * 0.5 + sideAngle)
+        let width = self.width
+
+        let cubeDistance_a: CGFloat = -1.4142135623731*absT*cos(sideAngle + 0.785398163397448)
+        let cubeDistance_b: CGFloat = sin(sideAngle*absT + 1.5707963267949*absT + 0.785398163397448)
+        let cubeDistance: CGFloat = 0.5*width*(cubeDistance_a + absT + 1.4142135623731*cubeDistance_b - 1.0)
+
+        let backDistance_a = sqrt(pow(width, 2.0))
+        let backDistance_b = tan(sideAngle) / 2.0
+        let backDistance_c = sqrt(pow(width, 2.0))
+        let backDistance_d = (2*cos(sideAngle))
+        let backDistance: CGFloat = width / 2.0 + backDistance_a * backDistance_b - backDistance_c / backDistance_d
+
+        var perspective = CATransform3DIdentity
+        perspective.m34 = -1 / Self.perspectiveConstant
+        let initialCubeTransform = CATransform3DTranslate(perspective, 0.0, 0.0, -width * 0.5)
+
+        var targetTransform = initialCubeTransform
+        targetTransform = CATransform3DTranslate(targetTransform, 0.0, 0.0, -cubeDistance + backDistance)
+        targetTransform = CATransform3DConcat(CATransform3DMakeRotation(currentAngle, 0, 1, 0), targetTransform)
+        targetTransform = CATransform3DTranslate(targetTransform, 0.0, 0.0, -backDistance)
+        return targetTransform
+    }
+}
+
 func hasFirstResponder(_ view: UIView) -> Bool {
     if view.isFirstResponder {
         return true
@@ -328,15 +391,9 @@ private final class StoryContainerScreenComponent: Component {
             
             self.tintLayer.opacity = 0.0
             
-            let colors: [CGColor] = [
-                UIColor.black.withAlphaComponent(1.0).cgColor,
-                UIColor.black.withAlphaComponent(0.8).cgColor,
-                UIColor.black.withAlphaComponent(0.5).cgColor
-            ]
-            
             self.tintLayer.startPoint = CGPoint(x: 0.0, y: 0.0)
             self.tintLayer.endPoint = CGPoint(x: 1.0, y: 0.0)
-            self.tintLayer.colors = colors
+            self.tintLayer.colors = StoryCubeTransform.tintColors
             self.tintLayer.type = .axial
         }
         
@@ -2074,56 +2131,8 @@ private final class StoryContainerScreenComponent: Component {
                             itemSetTransition.setPosition(layer: itemSetView.tintLayer, position: CGRect(origin: CGPoint(), size: itemTintSize).center)
                             itemSetTransition.setBounds(layer: itemSetView.tintLayer, bounds: CGRect(origin: CGPoint(), size: itemTintSize))
                             
-                            let perspectiveConstant: CGFloat = 500.0
-                            let width = itemFrame.width
-                            
-                            let sideDistance: CGFloat
-                            if self.isCardLayout {
-                                sideDistance = 0.0
-                            } else {
-                                sideDistance = 40.0
-                            }
-                            
-                            let sideAngle_d: CGFloat = -pow(perspectiveConstant, 2)*pow(sideDistance, 2)
-                            let sideAngle_e: CGFloat = pow(perspectiveConstant, 2)*pow(width, 2)
-                            let sideAngle_f: CGFloat = pow(sideDistance, 2)*pow(width, 2)
-                            let sideAngle_c: CGFloat = sqrt(sideAngle_d + sideAngle_e + sideAngle_f + sideDistance*pow(width, 3) + 0.25*pow(width, 4))
-                            let sideAngle_a: CGFloat = (2.0*perspectiveConstant*width - 2.0*sideAngle_c)
-                            let sideAngle_b: CGFloat = (-2.0*perspectiveConstant*sideDistance + 2.0*sideDistance*width + pow(width, 2))
-                            
-                            let sideAngle: CGFloat = 2.0*atan(sideAngle_a / sideAngle_b)
-                            
-                            let faceTransform = CATransform3DMakeTranslation(0, 0, itemFrame.width * 0.5)
-                            
-                            func calculateCubeTransform(rotationFraction: CGFloat, sideAngle: CGFloat, cubeSize: CGSize) -> CATransform3D {
-                                let t = rotationFraction
-                                let absT = abs(rotationFraction)
-                                let currentAngle = t * (CGFloat.pi * 0.5 + sideAngle)
-                                let width = cubeSize.width
-                                
-                                let cubeDistance_a: CGFloat = -1.4142135623731*absT*cos(sideAngle + 0.785398163397448)
-                                let cubeDistance_b: CGFloat = sin(sideAngle*absT + 1.5707963267949*absT + 0.785398163397448)
-                                var cubeDistance: CGFloat = 0.5*width*(cubeDistance_a + absT + 1.4142135623731*cubeDistance_b - 1.0)
-                                cubeDistance *= 1.0
-                                
-                                let backDistance_a = sqrt(pow(width, 2.0))
-                                let backDistance_b = tan(sideAngle) / 2.0
-                                let backDistance_c = sqrt(pow(width, 2.0))
-                                let backDistance_d = (2*cos(sideAngle))
-                                let backDistance: CGFloat = width / 2.0 + backDistance_a * backDistance_b - backDistance_c / backDistance_d
-                                
-                                var perspective = CATransform3DIdentity
-                                perspective.m34 = -1 / perspectiveConstant
-                                let initialCubeTransform = CATransform3DTranslate(perspective, 0.0, 0.0, -cubeSize.width * 0.5)
-                                
-                                var targetTransform = initialCubeTransform
-                                targetTransform = CATransform3DTranslate(targetTransform, 0.0, 0.0, -cubeDistance + backDistance)
-                                targetTransform = CATransform3DConcat(CATransform3DMakeRotation(currentAngle, 0, 1, 0), targetTransform)
-                                targetTransform = CATransform3DTranslate(targetTransform, 0.0, 0.0, -backDistance)
-                                
-                                return targetTransform
-                            }
-                                                        
+                            let cube = StoryCubeTransform(width: itemFrame.width, isCardLayout: self.isCardLayout)
+                            let faceTransform = cube.faceTransform
                             ComponentTransition.immediate.setTransform(view: itemSetComponentView, transform: faceTransform)
                             ComponentTransition.immediate.setTransform(layer: itemSetView.tintLayer, transform: faceTransform)
                             
@@ -2139,7 +2148,7 @@ private final class StoryContainerScreenComponent: Component {
                                             }
                                         }
                                         
-                                        return calculateCubeTransform(rotationFraction: t, sideAngle: sideAngle, cubeSize: itemFrame.size)
+                                        return cube.transform(t)
                                     })
                                 }
                             } else {
@@ -2147,7 +2156,7 @@ private final class StoryContainerScreenComponent: Component {
                                 if abs(panFraction + cubeAdditionalRotationFraction) <= 0.0001 {
                                     updatedTransform = CATransform3DIdentity
                                 } else {
-                                    updatedTransform = calculateCubeTransform(rotationFraction: panFraction + cubeAdditionalRotationFraction, sideAngle: sideAngle, cubeSize: itemFrame.size)
+                                    updatedTransform = cube.transform(panFraction + cubeAdditionalRotationFraction)
                                 }
                                 itemSetTransition.setTransform(view: itemSetView, transform: updatedTransform)
                             }

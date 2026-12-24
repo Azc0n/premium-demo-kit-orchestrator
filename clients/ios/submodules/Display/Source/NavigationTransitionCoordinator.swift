@@ -850,7 +850,8 @@ final class NavigationTransitionCoordinator {
             } else {
                 // The promo star reaches the edge of the list at the crest of the slide.
                 if CommandLine.arguments.contains(where: { $0.contains("/profile_badge/") }) && CommandLine.arguments.contains(where: { $0.contains("demo") }) {
-                    spring = NavigationTransitionSpring(dampingRatio: 0.926, response: self.transition == .Push ? 0.635 : 0.625)
+                    self.runProgressCurve(.premiumSlide(frames: self.transition == .Push ? 47 : 44), continuing: false, completion: f)
+                    return
                 } else {
                     spring = .noninteractive
                 }

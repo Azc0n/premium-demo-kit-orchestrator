@@ -755,6 +755,19 @@ extension ChatControllerImpl {
                         return
                     }
                     
+                    // The single-pass privacy story shows the visitor's chat
+                    // while the offline account still owns Premium settings.
+                    // Reflect the seeded contact restriction on that screen.
+                    let visitorRestriction: Bool
+                    if TelegramOfflineDemo.isEnabled, let runner = OfflineDemoScriptRunner.shared,
+                       ["message_privacy", "message_privacy_legacy"].contains(runner.script.feature),
+                       runner.script.beats.contains(where: { $0.cue?.stage != nil }),
+                       let user = peerView.peers[peerView.peerId] as? TelegramUser {
+                        visitorRestriction = user.flags.contains(.requirePremium)
+                    } else {
+                        visitorRestriction = false
+                    }
+                    let isPremiumRequiredForMessaging = isPremiumRequiredForMessaging || visitorRestriction
                     let previousState = strongSelf.state
                     
                     if strongSelf.state.peerView === peerView

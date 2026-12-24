@@ -1,0 +1,9 @@
+{
+  "frames": 219,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "expand", "match": "tap", "after": "logGeometry0", "delay": 0.4, "settled": "expand", "role": "accent"},
+    {"id": "collapse", "match": "tap", "after": "expand", "delay": 1.833333, "settled": "collapse", "role": "accent"},
+    {"id": "logGeometry3", "match": "logGeometry", "at": 3.583333}
+  ]
+}

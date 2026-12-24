@@ -1,0 +1,23 @@
+{
+  "frames": 507,
+  "cues": [
+    {"id": "resetPeerColors0", "match": "resetPeerColors", "at": -1.2},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "tap2", "match": "tap", "after": "logGeometry1", "delay": 0.45, "settled": "@chat", "role": "large", "ring": true},
+    {"id": "studioIn", "match": "studioIn", "overlap": "tap2", "role": "large"},
+    {"id": "tap4", "match": "tap", "after": "studioIn", "delay": 0.7, "settled": "@idle", "role": "accent", "ring": true},
+    {"id": "tap5", "match": "tap", "after": "tap4", "delay": 0.85, "role": "accent", "ring": true},
+    {"id": "tap6", "match": "tap", "after": "tap5", "delay": 0.833333, "role": "accent", "ring": true},
+    {"id": "tap7", "match": "tap", "after": "tap6", "delay": 0.75, "role": "large", "ring": true},
+    {"id": "tap8", "match": "tap", "after": "tap7", "delay": 0.633333, "role": "accent", "ring": true},
+    {"id": "tap9", "match": "tap", "after": "tap8", "delay": 0.883333, "role": "accent", "ring": true},
+    {"id": "tap10", "match": "tap", "after": "tap9", "delay": 0.933333, "role": "accent", "ring": true},
+    {"id": "resetPeerColors11", "match": "resetPeerColors", "after": "tap10", "delay": 0.466667, "role": "large"},
+    {"id": "resetPeerColors12", "match": "resetPeerColors", "overlap": "resetPeerColors11", "delay": 0.016667, "role": "large"},
+    {"id": "tap13", "match": "tap", "overlap": "resetPeerColors11", "delay": 0.1, "role": "large"},
+    {"id": "studioOut", "match": "studioOut", "after": "tap13", "delay": 0.533333, "role": "large"},
+    {"id": "resetPeerColors15", "match": "resetPeerColors", "after": "studioOut", "delay": 0.05, "role": "large"},
+    {"id": "logGeometry16", "match": "logGeometry", "at": 8.383333},
+    {"id": "end", "match": "end", "at": 8.65}
+  ]
+}

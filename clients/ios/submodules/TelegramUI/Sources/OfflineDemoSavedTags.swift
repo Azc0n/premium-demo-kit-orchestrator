@@ -5,6 +5,7 @@ import AsyncDisplayKit
 import SwiftSignalKit
 import TelegramCore
 import ChatMessageItem
+import ChatSearchNavigationContentNode
 import ChatMessageItemView
 import ChatMessageBubbleItemNode
 import ReactionSelectionNode
@@ -40,6 +41,12 @@ import ReactionSelectionNode
 /// faded layer by layer shows each bubble's layers through each other). What was found and done is logged
 /// ("tagFilterCrossfade: …") for the take's check.
 final class OfflineDemoSavedTags {
+    // The catalog's optional crossfade is independent of directed recordings.
+    // These only observe the live list, including during rehearsal.
+    static var nativeFilter: Bool {
+        OfflineDemoScript.current?.beats.contains(where: { $0.name == "observeTagFilter" }) == true
+    }
+
     final class Pending {
         let image: UIImage
         /// The tapped chip's centre on the strip's bottom line, window pt.
@@ -58,7 +65,6 @@ final class OfflineDemoSavedTags {
         let springDuration: Double
         let groupOpacity: Bool
         var cover: UIImageView?
-
         init(image: UIImage, anchor: CGPoint?, land: String?, inset: CGFloat, windowBottom: CGFloat, maxCut: CGFloat, fade: Double, hold: Double, scaleFrom: Double, scaleDelay: Double, springOmega: Double, springDamping: Double, springDuration: Double, groupOpacity: Bool) {
             self.image = image
             self.anchor = anchor
@@ -310,8 +316,39 @@ extension OfflineDemoScriptRunner {
         let singleTagEffect = params["singleTagEffect"]?.boolValue ?? true
         let forwardAuthorOnMedia = params["forwardAuthorOnMedia"]?.boolValue ?? true
         ReactionContextNode.demoSuppressesApplicationEffect = singleTagEffect
+        ReactionContextNode.demoRevealTagsInPlace = params["revealInPlace"]?.boolValue ?? false
         ChatMessageBubbleItemNode.demoSavedForwardAuthorOnMedia = forwardAuthorOnMedia
         self.log("command savedTagsDemo: singleTagEffect \(singleTagEffect), forwardAuthorOnMedia \(forwardAuthorOnMedia)")
+    }
+
+    // SearchBarTextField repositions its placeholder in a single layout
+    // pass while the token is still animating. Fade just the native label
+    // through that pass, keeping the field, magnifier and chip live.
+    func easeTagPlaceholder(hold: Double) {
+        guard let root = self.targets.currentChat?.chatDisplayNode.searchNavigationNode?.view else { return }
+        let labels = OfflineDemoTargets.views(in: root, where: { view in
+            guard view.superview is UITextField, let text = view.asyncdisplaykit_node as? ImmediateTextNode else { return false }
+            return (text.attributedText?.length ?? 0) > 0
+        })
+        guard let label = labels.first else { return }
+        let duration = hold + 0.29
+        let fade = CAKeyframeAnimation(keyPath: "opacity")
+        fade.duration = duration
+        fade.keyTimes = [0, NSNumber(value: hold * 0.8 / duration), NSNumber(value: (hold + 0.09) / duration), 1]
+        fade.values = [1, 0, 0, 1]
+        fade.timingFunctions = Array(repeating: CAMediaTimingFunction(name: .easeInEaseOut), count: 3)
+        label.layer.add(fade, forKey: "demoTagPlaceholder")
+        self.log("tagFilterPlaceholder")
+    }
+
+    func observeTagFilter(_ params: [String: OfflineDemoScript.JSONValue]) {
+        guard let name = params["chip"]?.stringValue,
+              let item = try? self.targets.resolve("searchTags.item:" + name),
+              let history = self.targets.currentChat?.chatDisplayNode.historyNode, !history.usesCoreListBackend else {
+            self.fail("observeTagFilter: missing tag or native ListView")
+            return
+        }
+        self.log("observeTagFilter chip \(name) at x \(Int(item.center.x.rounded()))")
     }
 
     func armTagFilterCrossfade(_ params: [String: OfflineDemoScript.JSONValue]) {

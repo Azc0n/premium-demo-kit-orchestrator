@@ -18091,6 +18091,10 @@
     "bytes": 3256,
     "sha256": "376aa81ed73be1e2b661124e0c5d69b0d9dddc20af94bc929356822e4d1193ad"
   },
+  "pipeline/clips/no_ads/assets/ducks/duck-premium.tgs": {
+    "bytes": 14878,
+    "sha256": "cc37dddcda40a6e702c1671a54cace34cdf2721dc32a2f46616bdcae3e30e39b"
+  },
   "pipeline/clips/no_ads/assets/ducks/duck-shades.tgs": {
     "bytes": 2362,
     "sha256": "9d4e6cf6f1c82d15b6ab9896a6eb05e5e7ff11e4e805a97278d141b6fbad3f82"

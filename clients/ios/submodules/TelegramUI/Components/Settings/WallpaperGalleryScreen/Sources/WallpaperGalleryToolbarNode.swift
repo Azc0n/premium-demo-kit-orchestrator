@@ -38,6 +38,7 @@ public final class WallpaperGalleryToolbarNode: ASDisplayNode, WallpaperGalleryT
     /// Offline promo demo (wallpapers): "Apply for Me and <name>" shows the Premium lock although the account is
     /// Premium, until `demoUnlockApplyForBoth()` opens it.
     public static var demoLockApplyForBoth = false
+    public static var demoScrubFromEdge = false
     private static weak var demoCurrent: WallpaperGalleryToolbarNode?
 
     public static func demoUnlockApplyForBoth() {

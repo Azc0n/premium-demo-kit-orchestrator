@@ -438,11 +438,14 @@ public class ChatMessageTextBubbleContentNode: ChatMessageBubbleContentNode {
                                 messageEntities = summary.entities
                                 isTranslating = false
                                 isSummaryApplied = true
-                            } else if let attribute = item.message.attributes.first(where: { $0 is TranslationMessageAttribute }) as? TranslationMessageAttribute, !attribute.text.isEmpty, attribute.toLang == translateToLanguage {
-                                rawText = attribute.text
-                                messageEntities = attribute.entities
-                                if !isSummarized {
-                                    isTranslating = false
+                            } else if let attribute = item.message.attributes.first(where: { $0 is TranslationMessageAttribute }) as? TranslationMessageAttribute, !attribute.text.isEmpty {
+                                let ready = attribute.toLang == translateToLanguage
+                                // While switching translated languages, keep the previous layout
+                                // under the native ink until the replacement arrives from Postbox.
+                                if ready || (TelegramOfflineDemo.isEnabled && TelegramOfflineDemo.translationsEnabled && translateToLanguage != nil && !isSummarized) {
+                                    rawText = attribute.text
+                                    messageEntities = attribute.entities
+                                    isTranslating = !ready || isSummarized
                                 }
                             }
                         }

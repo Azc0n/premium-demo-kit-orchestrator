@@ -1221,6 +1221,12 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
         if context.sharedContext.immediateExperimentalUISettings.coreListChatBackend {
             useCoreListBackend = true
         }
+        // The native per-item tag transition (.AnimateFullTransition) is
+        // implemented by ListViewImpl. CoreList ignores that transaction flag.
+        if TelegramOfflineDemo.isEnabled, rotated, !forcesCoreListBackend,
+           chatLocation.peerId == context.account.peerId, OfflineDemoSavedTags.nativeFilter {
+            useCoreListBackend = false
+        }
         self.usesCoreListBackend = useCoreListBackend
         self.pinsSentMessagesAtOnce = rotated && chatIsAgentChat(appConfiguration: context.currentAppConfiguration.with { $0 }, peerId: chatLocation.peerId)
         self.listView = ChatHistoryListNodeImpl.makeListView(rotated: rotated, useCoreListBackend: useCoreListBackend, scrollTrace: context.sharedContext.immediateExperimentalUISettings.coreListScrollTrace)
@@ -1743,7 +1749,8 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                 }
             }
             
-            if OfflineDemoScript.isEnabled, OfflineDemoScript.current?.tagSearchUnfocused == true {
+            if OfflineDemoScript.isEnabled, OfflineDemoScript.current?.tagSearchUnfocused == true,
+               !OfflineDemoSavedTags.nativeFilter {
                 resetScrollingMessageId = nil
             }
             if let resetScrollingMessageId {
@@ -4735,11 +4742,15 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                         }
                         self.dustEffectLayer?.removeFromSuperlayer()
                         self.dustEffectLayer = nil
+                        let event = self.demoDustEvent
+                        self.demoDustEvent = nil
+                        event?(nil)
                     }
                 }
                 if let dustEffectLayer = self.dustEffectLayer {
                     let demoStart = CACurrentMediaTime()
                     var demoTimings: [String] = []
+                    var demoSnapshots = Set<MessageId>()
                     for itemNode in foundItemNodes {
                         let demoItemStart = CACurrentMediaTime()
                         defer {
@@ -4752,8 +4763,12 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                         }
                         let itemFrame = itemNode.layer.convert(subFrame, to: dustEffectLayer)
                         dustEffectLayer.addItem(frame: itemFrame, image: image)
+                        if self.demoDustEvent != nil, let item = itemNode.item {
+                            demoSnapshots.formUnion(item.content.map { $0.0.id })
+                        }
                         itemNode.isHidden = true
                     }
+                    self.demoDustEvent?(demoSnapshots)
                     if TelegramOfflineDemo.isEnabled {
                         // demo (todo clip): the dust's start cost, logged by the script runner after clearChat
                         TelegramOfflineDemo.lastDustTiming = "\(Int((CACurrentMediaTime() - demoStart) * 1000)) ms: " + demoTimings.joined(separator: ", ")
@@ -5235,6 +5250,12 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
                 }
                 strongSelf.hasActiveTransition = false
                 
+                if TelegramOfflineDemo.isEnabled, transition.animateFromPreviousFilter, !strongSelf.usesCoreListBackend,
+                   transition.options.contains(.AnimateFullTransition), OfflineDemoSavedTags.nativeFilter,
+                   let runner = OfflineDemoScriptRunner.shared {
+                    let state = strongSelf.tag == nil ? "off" : "on"
+                    runner.log("nativeTagFilter \(state) at \(String(format: "%.3f", runner.now)) rows \(transition.historyView.filteredEntries.count)")
+                }
                 if TelegramOfflineDemo.isEnabled, OfflineDemoSavedTags.pendingFilterSwap != nil {
                     // saved_tags (offline demo, stage 2, DECISIONS 51): a tag filter's new list cross-fades in over a still
                     // picture of the old one, grows out of the tapped chip and lands under the tag strip
@@ -6034,6 +6055,8 @@ public final class ChatHistoryListNodeImpl: ASDisplayNode, ChatHistoryNode, Chat
     }
     
     private var currentDeleteAnimationCorrelationIds = Set<UInt32>()
+    // A timeline observes one native batch. nil marks the layer's becameEmpty callback.
+    var demoDustEvent: ((Set<MessageId>?) -> Void)?
     func setCurrentDeleteAnimationCorrelationIds(_ value: Set<UInt32>) {
         self.currentDeleteAnimationCorrelationIds = value
     }

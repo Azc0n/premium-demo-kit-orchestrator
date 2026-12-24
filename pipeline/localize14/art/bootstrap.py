@@ -20,7 +20,8 @@ def build():
               for i in range(last+1) for j in range(len(SAMPLES))]
     expected.extend(ART/f'voice/{i:03}.png' for i in range(63))
     expected.extend(SMILE/f'{i:03}-{j}.png' for i in range(55) for j in (0,1,2))
-    if stamp.exists() and stamp.read_text()==version and all(p.is_file() for p in expected):
+    assets=expected+[ART/'star/box.json',ART/'star/poses.json']
+    if stamp.exists() and stamp.read_text()==version and all(p.is_file() and p.stat().st_size for p in assets):
         return
     ART.mkdir(parents=True,exist_ok=True)
     SMILE.mkdir(parents=True,exist_ok=True)
@@ -29,7 +30,7 @@ def build():
         app=Path(tmp)/'smile'
         subprocess.run(['swiftc','-O','-suppress-warnings',MODEL,'-o',app],check=True)
         subprocess.run([app,SMILE],check=True)
-    for entry in expected:
+    for entry in assets:
         if not entry.is_file() or not entry.stat().st_size:
             raise FileNotFoundError(entry)
     stamp.write_text(version)

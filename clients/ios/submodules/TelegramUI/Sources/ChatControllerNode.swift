@@ -2946,9 +2946,9 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 rect: blurFrame,
                 edge: WallpaperEdgeEffectEdge(edge: .bottom, size: min(60.0, blurFrame.height)),
                 alpha: edgeEffectAlpha,
-                // Keep the same wallpaper fade and native input glass in
-                // offline captures as in a regular conversation.
-                blur: false,
+                // Keep the wallpaper blurred behind both keyboards while
+                // UIKit and the emoji panel hand the bottom inset across.
+                blur: TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true,
                 containerSize: wallpaperBounds.size,
                 transition: edgeTransition
             )
@@ -3408,16 +3408,31 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
             let inputNodeFrame = CGRect(origin: CGPoint(x: 0.0, y: layout.size.height - inputNodeHeight), size: CGSize(width: layout.size.width, height: inputNodeHeight))
             if immediatelyLayoutInputNodeAndAnimateAppearance {
                 var adjustedForPreviousInputHeightFrame = inputNodeFrame
-                let heightDifference = inputNodeHeight
-                adjustedForPreviousInputHeightFrame.origin.y += heightDifference
+                // Use the full native travel for both the picker and its
+                // tab strip. Only the composer keeps the docked inset.
+                let keyboardSwap = TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true && self.textInputPanelNode?.isFocused == true
+                adjustedForPreviousInputHeightFrame.origin.y += inputNodeHeight
                 inputNode.frame = adjustedForPreviousInputHeightFrame
-                transition.updateFrame(node: inputNode, frame: inputNodeFrame)
+                let appearance: ContainedViewLayoutTransition = keyboardSwap && !transition.isAnimated ? .animated(duration: 0.3832, curve: .spring) : transition
+                appearance.updateFrame(node: inputNode, frame: inputNodeFrame)
+                if keyboardSwap {
+                    // reloadInputViews() alone removes the remote keyboard
+                    // instantly in CoreSimulator. Resign it through UIKit.
+                    DispatchQueue.main.async { [weak self, weak inputNode] in
+                        guard let self, let inputNode, self.inputNode === inputNode,
+                              case .media = self.chatPresentationInterfaceState.inputMode,
+                              let panel = self.textInputPanelNode, panel.isFocused else { return }
+                        panel.skipPresentationInterfaceStateUpdate = true
+                        panel.ensureUnfocused()
+                        panel.skipPresentationInterfaceStateUpdate = false
+                    }
+                }
                 
-                inputNode.updateAbsoluteRect(inputNodeFrame, within: layout.size, transition: transition)
+                inputNode.updateAbsoluteRect(inputNodeFrame, within: layout.size, transition: appearance)
                 
                 if let externalTopPanelContainer = inputNode.externalTopPanelContainer {
                     externalTopPanelContainer.frame = CGRect(origin: adjustedForPreviousInputHeightFrame.offsetBy(dx: 0.0, dy: 0.0).origin, size: CGSize(width: adjustedForPreviousInputHeightFrame.width, height: 0.0))
-                    transition.updateFrame(view: externalTopPanelContainer, frame: CGRect(origin: inputNodeFrame.origin, size: CGSize(width: inputNodeFrame.width, height: 0.0)))
+                    appearance.updateFrame(view: externalTopPanelContainer, frame: CGRect(origin: inputNodeFrame.origin, size: CGSize(width: inputNodeFrame.width, height: 0.0)))
                 }
             } else {
                 transition.updateFrame(node: inputNode, frame: inputNodeFrame)
@@ -3587,11 +3602,18 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
             })
         }
         
-        let demoEmojiHandoff = TelegramOfflineDemo.isEnabled && CommandLine.arguments.contains { $0.contains("/animated_emoji/") }
-        if let disappearingNode = self.disappearingNode {
+        let liveSwitch = TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true
+        let demoEmojiHandoff = !liveSwitch && TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.feature == "animated_emoji"
+        // Historical captures with a keyboard image keep the original layout.
+        func handoffOrigin(_ height: CGFloat) -> CGFloat {
+            return layout.size.height - (insets.bottom > restingBottomInset ? insets.bottom : height)
+        }
+        // A second layout from UIKit must not pull the departing grid back
+        // to the new keyboard's height halfway through its exit.
+        if !liveSwitch, let disappearingNode = self.disappearingNode {
             let targetY: CGFloat
             if demoEmojiHandoff {
-                targetY = layout.size.height - max(insets.bottom, disappearingNode.bounds.height)
+                targetY = handoffOrigin(disappearingNode.bounds.height)
             } else if restingBottomInset.isLess(than: insets.bottom) {
                 targetY = layout.size.height - insets.bottom
             } else {
@@ -3601,10 +3623,13 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
         }
         if let dismissedInputNode = dismissedInputNode {
             self.disappearingNode = dismissedInputNode
-            // Let the real system keyboard cover the still-playing panel.
-            // Sliding both away from each other leaves a gap of wallpaper.
-            let targetY = demoEmojiHandoff ? layout.size.height - max(insets.bottom, dismissedInputNode.bounds.height) : layout.size.height
-            let dismissal: ContainedViewLayoutTransition = demoEmojiHandoff ? .animated(duration: 0.31, curve: .easeInOut) : transition
+            let targetY = demoEmojiHandoff ? handoffOrigin(dismissedInputNode.bounds.height) : layout.size.height
+            let dismissal: ContainedViewLayoutTransition
+            if liveSwitch && !transition.isAnimated {
+                dismissal = .animated(duration: 0.3832, curve: .spring)
+            } else {
+                dismissal = demoEmojiHandoff && !transition.isAnimated ? .animated(duration: 0.31, curve: .easeInOut) : transition
+            }
             
             if let dismissedInputNodeExternalTopPanelContainer = dismissedInputNodeExternalTopPanelContainer {
                 dismissal.updateFrame(view: dismissedInputNodeExternalTopPanelContainer, frame: CGRect(origin: CGPoint(x: 0.0, y: targetY), size: CGSize(width: layout.size.width, height: 0.0)), force: true, completion: { [weak self, weak dismissedInputNodeExternalTopPanelContainer] completed in
@@ -4442,7 +4467,8 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 } else {
                     if richTextInputNode.keyboardInputView !== updatedInputView {
                         richTextInputNode.keyboardInputView = updatedInputView
-                        if richTextInputNode.isInputFirstResponder {
+                        let dismissWithPicker = updatedInputView === self.emptyInputView && TelegramOfflineDemo.isEnabled && OfflineDemoScript.current?.switchesLiveKeyboard == true
+                        if richTextInputNode.isInputFirstResponder && !dismissWithPicker {
                             if self.chatPresentationInterfaceStateRequiresInputFocus(chatPresentationInterfaceState), let validLayout = self.validLayout {
                                 if case .compact = validLayout.0.metrics.widthClass {
                                     waitForKeyboardLayout = true
@@ -4464,6 +4490,8 @@ class ChatControllerNode: ASDisplayNode, ASScrollViewDelegate {
                 if self.chatPresentationInterfaceStateRequiresInputFocus(chatPresentationInterfaceState) {
                     if let customTextView {
                         customTextView.activateInput()
+                    } else if TelegramOfflineDemo.isEnabled, OfflineDemoScript.current?.switchesLiveKeyboard == true, case .text = chatPresentationInterfaceState.inputMode {
+                        self.textInputPanelNode?.ensureFocused()
                     } else {
                         self.ensureInputViewFocused()
                     }

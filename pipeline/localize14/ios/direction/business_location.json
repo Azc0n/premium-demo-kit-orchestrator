@@ -1,0 +1,10 @@
+{
+  "frames": 228,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "map", "match": "tap", "after": "logGeometry0", "delay": 0.366667, "settled": "map", "role": "large"},
+    {"id": "logGeometry2", "match": "logGeometry", "after": "map", "delay": 1.05},
+    {"id": "dismiss", "match": "tap", "after": "logGeometry2", "delay": 1.0, "settled": "@idle", "role": "large"},
+    {"id": "logGeometry4", "match": "logGeometry", "at": 3.733333}
+  ]
+}

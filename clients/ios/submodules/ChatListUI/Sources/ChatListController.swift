@@ -8242,7 +8242,7 @@ enum OfflineDemoResetSlide {
     /// dragged over the tab `onto` in `duration` s by the tab strip's own reorder steps on a clock (no touch: a
     /// synthetic touch on the glass strip is cancelled by the system mid-drag); the drop saves the order as the reorder
     /// mode's Done does. Returns the drag ring's window points.
-    func demoDragTab(from: String, onto: String, duration: Double, select: String = "none", log: ((String) -> Void)? = nil) -> (from: CGPoint, to: CGPoint)? {
+    func demoDragTab(from: String, onto: String, duration: Double, select: String = "none", pageLead: Double = 0.12, log: ((String) -> Void)? = nil) -> [CGPoint]? {
         HorizontalTabsComponent.View.demoLog = log
         guard TelegramOfflineDemo.isEnabled, let tabsView = self.demoFolderTabsView as? HorizontalTabsComponent.View, let data = self.tabContainerData else {
             return nil
@@ -8290,11 +8290,12 @@ enum OfflineDemoResetSlide {
         // loading the new folder behind the outgoing page at pickup, not
         // halfway through the drag, and keep its glass strip live throughout.
         if select == "onto" || select == "dragged", let entry = entryId(select == "onto" ? ontoId : fromId) {
+            let start = CACurrentMediaTime() + pageLead
             DispatchQueue.main.async { [weak self] in
-                self?.demoSlidePage(to: entry, returning: select == "dragged", log: log)
+                self?.demoSlidePage(to: entry, returning: select == "dragged", start: start, log: log)
             }
         }
-        return tabsView.demoDragTab(id: fromId, onto: ontoId, duration: duration, ended: { [weak self, weak tabsView] in
+        return tabsView.demoDragTab(id: fromId, onto: ontoId, duration: duration, keepSelection: select == "none", ended: { [weak self, weak tabsView] in
             log?("tabs drop: ids \(tabsView?.reorderedItemIds.map { $0.map { "\($0.base)" }.joined(separator: ",") } ?? "nil")")
             let saved = self?.reorderingDonePressed() ?? false
             log?("tabs drop saved \(saved)")
@@ -8313,7 +8314,7 @@ enum OfflineDemoResetSlide {
 
     /// Synchronized page motion for the offline folder demo. The outgoing
     /// page and incoming live list share one timeline and one exact offset.
-    func demoSlidePage(to id: ChatListFilterTabEntryId, returning: Bool, log: ((String) -> Void)? = nil) {
+    func demoSlidePage(to id: ChatListFilterTabEntryId, returning: Bool, start: Double, log: ((String) -> Void)? = nil) {
         guard TelegramOfflineDemo.isEnabled, self.isNodeLoaded, let window = self.view.window, let tabsView = self.demoFolderTabsView, let snapshot = window.snapshotView(afterScreenUpdates: false) else {
             self.selectTab(id: id)
             return
@@ -8336,7 +8337,6 @@ enum OfflineDemoResetSlide {
         let forward: [Double] = [0, 1, 3, 8, 16, 29, 48, 76, 116, 155, 190, 219, 243, 263, 280, 295, 308, 319, 329, 337, 345, 352, 358, 364, 369, 374, 378, 381.5, 385, 388, 390.5, 392.7, 394.7, 396.4, 397.9, 399.2, 400.2, 401, 401.6, 402]
         let back: [Double] = [0, 1, 3, 8, 16, 28, 44, 65, 91, 120, 151, 180, 206, 230, 250, 268, 284, 299, 311, 322, 332, 341, 349, 356, 363, 368.5, 373.5, 378, 382, 386, 389, 391.8, 394.2, 396.2, 397.9, 399.2, 400.3, 401.1, 401.7, 402]
         let samples = returning ? back : forward
-        let start = CACurrentMediaTime() + 0.12
         let duration = Double(samples.count - 1) / 60.0
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -8352,7 +8352,7 @@ enum OfflineDemoResetSlide {
             layer.add(animation, forKey: "demo.folder.page")
         }
         CATransaction.commit()
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.17) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + max(0, start - CACurrentMediaTime()) + duration + 0.05) {
             page.removeFromSuperview()
             list.layer.removeAnimation(forKey: "demo.folder.page")
         }

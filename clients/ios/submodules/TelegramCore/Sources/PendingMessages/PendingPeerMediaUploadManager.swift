@@ -191,7 +191,7 @@ private final class PendingPeerMediaUploadManagerImpl {
     
     /// The offline demo (wallpapers): no upload; the progress runs 0 → 1 over `TelegramOfflineDemo.wallpaperUploadDuration`,
     /// then the chat takes the wallpaper and the pending local message becomes the cloud "set a new wallpaper" message.
-    private func demoComplete(peerId: EnginePeer.Id, messageId: EngineMessage.Id, content: PeerMediaUploadingItem.Content, context: PendingPeerMediaUploadContext) {
+    private func demoComplete(peerId: EnginePeer.Id, messageId: EngineMessage.Id, content: PeerMediaUploadingItem.Content, context: PendingPeerMediaUploadContext, receipt: (([MessageId]) -> Void)?) {
         let duration = max(0.05, TelegramOfflineDemo.wallpaperUploadDuration)
         let steps = max(1, Int(duration * 30.0))
         let postbox = self.postbox
@@ -209,7 +209,7 @@ private final class PendingPeerMediaUploadManagerImpl {
                 guard case let .wallpaper(wallpaper, forBoth) = content else {
                     return
                 }
-                let _ = (postbox.transaction { transaction -> Void in
+                let _ = (postbox.transaction { transaction -> MessageId in
                     transaction.updatePeerCachedData(peerIds: Set([peerId]), update: { _, current in
                         if let current = current as? CachedUserData {
                             return current.withUpdatedWallpaper(wallpaper)
@@ -222,9 +222,15 @@ private final class PendingPeerMediaUploadManagerImpl {
                     if let top = transaction.getTopPeerMessageId(peerId: peerId, namespace: Namespaces.Message.Cloud) {
                         nextId = max(nextId, top.id + 1)
                     }
-                    let _ = transaction.addMessages([StoreMessage(id: MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: nextId), customStableId: nil, globallyUniqueId: nil, groupingKey: nil, threadId: nil, timestamp: timestamp, flags: [], tags: [], globalTags: [], localTags: [], forwardInfo: nil, authorId: accountPeerId, text: "", attributes: [], media: [TelegramMediaAction(action: .setChatWallpaper(wallpaper: wallpaper, forBoth: forBoth))])], location: .Random)
+                    let serviceId = MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: nextId)
+                    let _ = transaction.addMessages([StoreMessage(id: serviceId, customStableId: nil, globallyUniqueId: nil, groupingKey: nil, threadId: nil, timestamp: timestamp, flags: [], tags: [], globalTags: [], localTags: [], forwardInfo: nil, authorId: accountPeerId, text: "", attributes: [], media: [TelegramMediaAction(action: .setChatWallpaper(wallpaper: wallpaper, forBoth: forBoth))])], location: .Random)
+                    return serviceId
                 }
-                |> deliverOn(self.queue)).start(completed: { [weak self, weak context] in
+                |> deliverOn(self.queue)).start(next: { serviceId in
+                    if let receipt {
+                        Queue.mainQueue().async { receipt([serviceId]) }
+                    }
+                }, completed: { [weak self, weak context] in
                     guard let self, let context, let current = self.contexts[peerId], current === context else {
                         return
                     }
@@ -236,7 +242,7 @@ private final class PendingPeerMediaUploadManagerImpl {
         }
     }
 
-    func add(peerId: EnginePeer.Id, content: PeerMediaUploadingItem.Content) {
+    func add(peerId: EnginePeer.Id, content: PeerMediaUploadingItem.Content, receipt: (([MessageId]) -> Void)?) {
         if let context = self.contexts[peerId] {
             self.contexts.removeValue(forKey: peerId)
             context.disposable.dispose()
@@ -277,7 +283,7 @@ private final class PendingPeerMediaUploadManagerImpl {
                     strongSelf.sentMessageEventPipe.putNext(peerId)
                     
                     if TelegramOfflineDemo.isEnabled {
-                        strongSelf.demoComplete(peerId: peerId, messageId: messageId, content: content, context: initialContext)
+                        strongSelf.demoComplete(peerId: peerId, messageId: messageId, content: content, context: initialContext, receipt: receipt)
                         return
                     }
                     
@@ -422,8 +428,12 @@ public final class PendingPeerMediaUploadManager {
     }
     
     public func add(peerId: EnginePeer.Id, content: PeerMediaUploadingItem.Content) {
+        // The upload replaces its local placeholder in a separate transaction.
+        // The pass that started it owns the final service message, even if a new
+        // pass has installed another hook when that transaction completes.
+        let receipt = TelegramOfflineDemo.isEnabled ? TelegramOfflineDemo.captureGeneratedMessages : nil
         self.impl.with { impl in
-            impl.add(peerId: peerId, content: content)
+            impl.add(peerId: peerId, content: content, receipt: receipt)
         }
     }
     

@@ -1,0 +1,15 @@
+{
+  "frames": 582,
+  "cues": [
+    {"id": "playGreetingSticker0", "match": "playGreetingSticker", "at": -1.0, "params": {"drive": true}},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "cardPop", "match": "cardPop", "after": "logGeometry1", "delay": 0.466667, "settled": "@chat", "role": "accent"},
+    {"id": "pizza", "match": "switchChat", "after": "cardPop", "delay": 1.4, "role": "large"},
+    {"id": "repair", "match": "switchChat", "after": "pizza", "delay": 2.4, "settled": "@idle", "role": "large"},
+    {"id": "playGreetingSticker5", "match": "playGreetingSticker", "overlap": "repair", "delay": 0.3},
+    {"id": "clothes", "match": "switchChat", "overlap": "repair", "delay": 3.183333, "role": "large"},
+    {"id": "playGreetingSticker7", "match": "playGreetingSticker", "params": {"drive": true}, "overlap": "clothes", "delay": 0.283333, "earliest": 8.7, "latest": 8.783333},
+    {"id": "logGeometry8", "match": "logGeometry", "at": 9.633333},
+    {"id": "end", "match": "end", "at": 9.9}
+  ]
+}

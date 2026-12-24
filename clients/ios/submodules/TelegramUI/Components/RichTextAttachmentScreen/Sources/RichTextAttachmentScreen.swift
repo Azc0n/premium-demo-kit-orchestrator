@@ -329,6 +329,8 @@ public class RichTextAttachmentScreen: ViewControllerComponentContainer, Attachm
     /// Stage 2 (DECISIONS 55): the top-level block (index) the next Heading 1…6 also turns italic, in the same frame
     /// (consumed by that step: the old clip's Heading step italicises the lead paragraph).
     public static var demoItalicBlockOnHeading: Int?
+    /// The directed take measures the title on both sides of the same editor mutation.
+    public static var demoWrapHeading: ((_ measure: () -> [CGRect], _ apply: () -> Void) -> Void)?
     /// Stage 2 (DECISIONS 55): wraps the demo's photo ("photo") and prefilled table ("table") insertions; the wrapper
     /// runs the insertion synchronously and animates what it added (TelegramUI OfflineDemoRichFormattingReveal.swift).
     public static var demoWrapInsert: ((String, () -> Void) -> Void)?
@@ -941,6 +943,8 @@ final class RichTextAttachmentScreenComponent: Component {
                             self.editor.composerSelectedRange = NSRange(location: 0, length: selected)
                         }
                     }
+                    // The directed editor releases the selection when Heading commits.
+                    if RichTextAttachmentScreen.demoWrapHeading != nil { return }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.54) { [weak self] in
                         guard let self, self.demoSelectingTitle else { return }
                         self.editor.composerSelectedRange = NSRange(location: length, length: 0)
@@ -1317,9 +1321,26 @@ final class RichTextAttachmentScreenComponent: Component {
                     
                     // In the recorded article the one title has a single heading level.
                     if TelegramOfflineDemo.isEnabled && hasCursor, let block = RichTextAttachmentScreen.demoItalicBlockOnHeading {
-                        self.editor.setParagraphStyle(.heading1)
                         RichTextAttachmentScreen.demoItalicBlockOnHeading = nil
-                        self.demoItalicize(block: block)
+                        func applyHeading() {
+                            self.editor.setParagraphStyle(.heading1)
+                            self.demoItalicize(block: block)
+                        }
+                        if let wrap = RichTextAttachmentScreen.demoWrapHeading,
+                           case let .paragraph(title)? = self.editor.document.blocks.first {
+                            RichTextAttachmentScreen.demoWrapHeading = nil
+                            let text = title.runs.map { $0.text }.joined()
+                            let ranges = text.split(whereSeparator: { $0.isWhitespace }).map { NSRange($0.startIndex ..< $0.endIndex, in: text) }
+                            wrap({
+                                ranges.compactMap { self.editor.composerFirstSelectionRect(forFlatRange: $0) }
+                            }, {
+                                self.editor.composerSelectedRange = NSRange(location: text.utf16.count, length: 0)
+                                self.demoSelectingTitle = false
+                                applyHeading()
+                            })
+                        } else {
+                            applyHeading()
+                        }
                         finish(.default)
                         return
                     }

@@ -1,0 +1,31 @@
+{
+  "frames": 601,
+  "motion": {
+    "search": {"hold":0.1},
+    "browse": {"move":{"duration":0.813333,"bezier":[0.37,0,0.31,1]}},
+    "filterOn": {"hold":0.083333},
+    "filterOff": {"hold":0.083333}
+  },
+  "checks": {
+    "loop":["t0","end"],
+    "loopRegions":{"header":[0,0,720,265],"saved":[0,265,720,190],"chats":[0,455,720,625]},
+    "savedTags":{"chip":"t05✅","scrollTo":"t03🔑"}
+  },
+  "cues": [
+    {"id":"start","match":"logGeometry","at":0},
+    {"id":"tags","match":"savedTagsDemo","after":"start","params":{"revealInPlace":true}},
+    {"id":"saved","match":"tap","after":"tags","settled":"saved","earliest":0.883333,"role":"large"},
+    {"id":"menu","match":"longPress","after":"saved","settled":"menu","delay":0.15,"earliest":1.65,"role":"large","window":0.95},
+    {"id":"apply","match":"tap","after":"menu","settled":"apply","delay":0.55,"earliest":3.416667,"latest":3.65,"role":"large","window":0.16,"params":{"reactionFlightFrames":30,"menuFrames":23,"landingScale":1.4}},
+    {"id":"rehearse","match":"dismissOverlays","after":"menu","earliest":3.416667},
+    {"id":"search","match":"tap","after":"menu","settled":"@chat","earliest":4.233333,"role":"large","window":0.4},
+    {"id":"browse","match":"scroll","after":"search","settled":"filterOn","delay":0.15,"earliest":4.9,"params":{"nativeScroll":true}},
+    {"id":"prepareOn","match":"tagFilterCrossfade","after":"browse","settled":"filterOn","delay":0.13,"earliest":6.15,"nativeFilter":true},
+    {"id":"filterOn","match":"tap","after":"prepareOn","delay":0.233333,"earliest":6.383333,"role":"large","window":0.24},
+    {"id":"prepareOff","match":"tagFilterCrossfade","after":"filterOn","settled":"filterOff","delay":0.92,"earliest":7.65,"nativeFilter":true},
+    {"id":"filterOff","match":"tap","after":"prepareOff","delay":0.233333,"earliest":7.883333,"role":"large","window":0.24},
+    {"id":"return","match":"pop","after":"filterOff","delay":1.10,"earliest":9.45,"latest":9.50,"role":"large"},
+    {"id":"finish","match":"logGeometry","after":"return","settled":"saved","earliest":9.983333,"latest":10.15},
+    {"id":"end","match":"end","after":"finish","earliest":10.216667}
+  ]
+}

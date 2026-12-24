@@ -54,6 +54,7 @@ extension OfflineDemoScriptRunner {
             guard let itemNode = itemNode as? ChatMessageItemView, let item = itemNode.item, !itemNode.isHidden else {
                 return
             }
+            guard item.content.contains(where: { self.ownsDemoMessage($0.0.id, includeLegacyHistory: true) }) else { return }
             guard let (image, subFrame) = itemNode.makeContentSnapshot() else {
                 return
             }
@@ -77,7 +78,7 @@ extension OfflineDemoScriptRunner {
         Queue.mainQueue().after(duration + 0.1) { [weak container] in
             container?.removeFromSuperview()
         }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId])
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return

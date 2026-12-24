@@ -34,7 +34,11 @@ import TextFormat
 import EmojiTextAttachmentView
 import MultiAnimationRenderer
 import ComponentFlow
+import GlassBackgroundComponent
+import StoryContainerScreen
+import ChatMessageItem
 import ChatMessageItemView
+import ChatSendMessageActionUI
 import ChatControllerInteraction
 import ChatMessageAnimatedStickerItemNode
 import DustEffect
@@ -193,8 +197,7 @@ final class OfflineDemoScriptRunner: NSObject {
             ReactionContextNode.demoExpandedReactionHeight = params["height"]?.doubleValue.map { CGFloat($0) }
             runner.log("command contentBelowExpandedReactions \(ContextControllerDemoLayout.contentBelowExpandedReactions)")
         },
-        // last_seen (stage 3, DECISIONS 54): an item list (Last Seen) that fits its window gets params.bottomInset pt of
-        // room below, then scrolls its top to params.offset pt with the list's own animated scroll (old f337-387).
+        // A short item list can reserve room below its rows before a later scroll.
         "itemListScroll": { runner, params in
             guard let controller = runner.targets.topController as? ItemListController, let node = controller.displayNode as? ItemListControllerNode else {
                 runner.log("command itemListScroll: the top screen is no item list")
@@ -205,6 +208,31 @@ final class OfflineDemoScriptRunner: NSObject {
             var insets = list.insets
             insets.bottom += extra
             list.transaction(deleteIndices: [], insertIndicesAndItems: [], updateIndicesAndItems: [], options: [.Synchronous], updateSizeAndInsets: ListViewUpdateSizeAndInsets(size: list.bounds.size, insets: insets, duration: 0.0, curve: .Default(duration: nil)), updateOpaqueState: nil)
+            if let offset = params["offset"]?.doubleValue, offset >= 0, let duration = params["duration"]?.doubleValue {
+                guard let listView = list as? ListViewImpl, case .known = listView.visibleContentOffset(),
+                      duration > 0, let curve = params["bezier"]?.arrayValue?.compactMap({ $0.doubleValue }), curve.count == 4 else {
+                    runner.fail("itemListScroll: missing top row or invalid scroll curve")
+                    return
+                }
+                // Match scrollToOffsetFromTop's coordinate space once. ListView can rebase
+                // its scroller as soon as the first row leaves the loaded range.
+                listView.stopScrolling()
+                let origin = listView.scroller.contentOffset.y - listView.tempTopInset
+                let travel = CGFloat(offset) - origin
+                let start = runner.now
+                var applied: CGFloat = 0
+                runner.animations.append((end: start + duration, update: { now in
+                    let t = CGFloat(min(1.0, max(0.0, (now - start) / duration)))
+                    let progress = bezierPoint(CGFloat(curve[0]), CGFloat(curve[1]), CGFloat(curve[2]), CGFloat(curve[3]), t)
+                    let target = t == 1 ? travel : (travel * progress * UIScreenScale).rounded() / UIScreenScale
+                    let delta = target - applied
+                    if delta != 0, listView.scrollWithDirection(delta > 0 ? .down : .up, distance: abs(delta)) {
+                        applied = target
+                    }
+                }))
+                runner.log("command itemListScroll: from \(origin) to \(offset) over \(duration) s bezier \(curve) at \(runner.round3(start))")
+                return
+            }
             if let by = params["by"]?.doubleValue, let duration = params["duration"]?.doubleValue, let listView = list as? ListViewImpl {
                 // message_privacy_legacy: `by` pt towards the end on every display tick, a cosine with a little more
                 // speed in the middle, so the navigation bar's edge effect samples the live rows all the way
@@ -233,9 +261,18 @@ final class OfflineDemoScriptRunner: NSObject {
         "startDownload": { runner, params in
             runner.demoStartDownload(message: Int(params["message"]?.doubleValue ?? -1))
         },
-        // more_upload's rewind: message n's download clock (and its inline video) back to params.at seconds.
+        // A covered player can seek to the phase of a previous cue, even if the sheet opened late.
         "restartDownload": { runner, params in
-            runner.demoRestartDownload(message: Int(params["message"]?.doubleValue ?? -1), at: params["at"]?.doubleValue ?? 0.0, videoAt: params["videoAt"]?.doubleValue)
+            let n = Int(params["message"]?.doubleValue ?? -1)
+            if let source = params["loopFrom"]?.stringValue {
+                guard let phase = runner.timeline?.loopPhase(from: source, at: runner.now, duration: runner.script.duration) else {
+                    runner.fail("restartDownload: no loop phase for " + source)
+                    return
+                }
+                runner.demoRestartDownload(message: n, at: phase, videoAt: phase)
+            } else {
+                runner.demoRestartDownload(message: n, at: params["at"]?.doubleValue ?? 0.0, videoAt: params["videoAt"]?.doubleValue)
+            }
         },
         // more_upload's rewind: the session's sent messages deleted locally, message params.toMessage re-pinned at
         // params.topOffset (the list keeps its place).
@@ -262,8 +299,11 @@ final class OfflineDemoScriptRunner: NSObject {
             runner.demoPop(repin: params["repin"])
         },
         // pm_noforwards: the next message menu is built as if sharing were still on (no footer).
-        "contextMenuShowsRestrictedItemsOnce": { runner, _ in
+        "contextMenuShowsRestrictedItemsOnce": { runner, params in
             OfflineDemoNoForwards.menuShowsAll = true
+            if let duration = params["noticeWave"]?.doubleValue {
+                runner.emphasizeSharingNotice(duration: duration)
+            }
             runner.log("command contextMenuShowsRestrictedItemsOnce")
         },
         // pm_noforwards: red boxes around rows of the open menu (params: items "Copy,Save Image|Forward").
@@ -280,6 +320,10 @@ final class OfflineDemoScriptRunner: NSObject {
         "openNoAdsDemo": { runner, params in
             guard let chat = runner.targets.currentChat, let interaction = chat.controllerInteraction else {
                 runner.log("command openNoAdsDemo: no chat")
+                return
+            }
+            if let flight = params["stickerFlight"] {
+                runner.flyAdToSticker(flight, params: params)
                 return
             }
             // card false: the ad leaves the list without its flying copy
@@ -325,8 +369,20 @@ final class OfflineDemoScriptRunner: NSObject {
                     runner.log("command revealLastSeen \(name) hidden")
                     return
                 }
-                if let speed = params["dustSpeed"]?.doubleValue,
+                if params["transition"]?.stringValue == "blur" {
+                    guard let profile = runner.targets.topController as? ProfileScreen,
+                          let status = profile.offlineDemoTarget("profile.subtitle"),
+                          let badge = profile.offlineDemoTarget("profile.subtitleBadge"),
+                          status.window != nil, badge.window != nil else {
+                        runner.fail("revealLastSeen: missing profile status or when button")
+                        return
+                    }
+                    runner.revealProfileTime(status: status, badge: badge) {
+                        let _ = offlineDemoSetPresence(account: runner.context.account, peerId: peer.id, until: until).start()
+                    }
+                } else if let speed = params["dustSpeed"]?.doubleValue,
                    let badge = (runner.targets.topController as? ProfileScreen)?.offlineDemoTarget("profile.subtitleBadge") ?? (runner.targets.topController as? PeerInfoScreenImpl)?.demoSubtitleBadgeView,
+                   !(runner.targets.topController is ProfileScreen),
                    let subtitle = badge.superview, let window = badge.window {
                     // The subtitle is centered by an unbounded container. Render it
                     // on transparent pixels, preserving its sublayer transform.
@@ -401,7 +457,13 @@ final class OfflineDemoScriptRunner: NSObject {
         "tagFilterCrossfade": { runner, params in
             runner.armTagFilterCrossfade(params)
         },
+        "observeTagFilter": { runner, params in
+            runner.observeTagFilter(params)
+        },
         "logGeometry": { runner, params in
+            if params["rememberPosition"]?.boolValue == true {
+                runner.demoRecordStartTops()
+            }
             if params["label"]?.stringValue == "t0" {
                 // gifts: popToStart returns here
                 OfflineDemoScriptRunner.startController = runner.navigationController?.topViewController as? ViewController
@@ -538,20 +600,20 @@ final class OfflineDemoScriptRunner: NSObject {
             let from = params["from"]?.stringValue ?? "All"
             let onto = params["onto"]?.stringValue ?? ""
             let duration = params["duration"]?.doubleValue ?? 0.6
-            // stage 2 (advanced_chat_management): `select` "onto" = the tab dropped onto is selected 15 % into the move
-            // (the page slides to it), "dragged" = the dragged tab is selected then, its page sliding in from the side
-            // it moves to; "none". Without it the script's `selectTabOnDrag` (true = "onto"). `ring: false` = no drag
-            // ring (a programmatic step, DECISIONS 7).
+            // The folder page slides under the moving glass after pickup.
             let select = params["select"]?.stringValue ?? ((runner.script.selectTabOnDrag ?? false) ? "onto" : "none")
             let start = runner.now
-            if let points = runner.chatListController?.demoDragTab(from: from, onto: onto, duration: duration, select: select, log: params["log"]?.boolValue == true ? { [weak runner] line in runner?.log(line) } : nil) {
-                if params["ring"]?.boolValue ?? true {
-                    runner.appendDragRing(t: start, from: points.from, to: points.to, duration: duration)
-                }
-                runner.log("command dragTab \(from) -> \(onto) (select \(select)): (\(points.from.x), \(points.from.y)) -> (\(points.to.x), \(points.to.y)) over \(duration) s")
-            } else {
-                runner.log("command dragTab FAILED: no tab \(from) or \(onto) on screen")
+            let pageLead = params["pageLead"]?.doubleValue ?? 0.12
+            guard let path = runner.chatListController?.demoDragTab(from: from, onto: onto, duration: duration, select: select, pageLead: pageLead, log: params["log"]?.boolValue == true ? { [weak runner] line in runner?.log(line) } : nil),
+                  let first = path.first, let last = path.last else {
+                runner.fail("dragTab: missing tab \(from) or \(onto)")
+                return
             }
+            if (params["ring"]?.boolValue ?? true) && !runner.isWarmUp {
+                let samples = path.map { [runner.round1($0.x), runner.round1($0.y)] }
+                runner.taps.append(["t": runner.round3(start), "x": runner.round1(first.x), "y": runner.round1(first.y), "kind": "drag", "to": [runner.round1(last.x), runner.round1(last.y)], "duration": duration, "path": samples])
+            }
+            runner.log("command dragTab \(from) -> \(onto) (select \(select)): (\(first.x), \(first.y)) -> (\(last.x), \(last.y)) over \(duration) s")
         },
         // advanced_chat_management: the selection toolbar's Archive (the toolbar is below the clip's window).
         // advanced_chat_management (stage 2, DECISIONS 35): the rows fly as cards into the "Archived Chats" row, the chats
@@ -571,6 +633,27 @@ final class OfflineDemoScriptRunner: NSObject {
         // chat unarchived just before its card lands (params: rows, delays [s], frames, landingLead [s])
         "unarchiveFly": { runner, params in
             let rows = (params["rows"]?.arrayValue ?? []).compactMap { $0.stringValue }
+            if params["asList"]?.boolValue == true {
+                let frames = Int(params["frames"]?.doubleValue ?? 40)
+                runner.resolvePeers(named: rows) { [weak runner] ids in
+                    guard let runner, let window = runner.chatListController?.view.window,
+                          ids.count == rows.count else {
+                        runner?.fail("archiveList: missing peers or chat list")
+                        return
+                    }
+                    let ready = OfflineDemoArchiveFly.restoreList(keys: ids.map { AnyHashable($0) }, window: window, frames: frames, restore: {
+                        let _ = runner.context.engine.peers.updatePeersGroupIdInteractively(peerIds: ids, groupId: .root).startStandalone()
+                        runner.log("archiveList: restored \(ids.count) rows in one transaction")
+                    }, landed: {
+                        return rows.allSatisfy { title in
+                            guard let row = runner.targets.chatListRowView(titled: title) else { return false }
+                            return row.window === window && row.alpha > 0.99
+                        }
+                    }, log: { runner.log($0) })
+                    if !ready { runner.fail("archiveList: missing original list layout") }
+                }
+                return
+            }
             if params["offscreen"]?.boolValue == true {
                 runner.resolvePeers(named: rows) { ids in
                     let _ = runner.context.engine.peers.updatePeersGroupIdInteractively(peerIds: ids, groupId: .root).startStandalone()
@@ -837,7 +920,7 @@ final class OfflineDemoScriptRunner: NSObject {
             let now = Int32(Date().timeIntervalSince1970)
             let account = runner.context.account
             let _ = (offlineDemoSetChatWallpaper(account: account, peerId: peerId, wallpaper: nil)
-            |> then(offlineDemoDeleteSessionMessages(account: account, peerIds: [peerId]))
+            |> then(runner.removePassMessages(peerIds: [peerId]))
             |> then(offlineDemoSetPresence(account: account, peerId: peerId, until: now - 30))).start()
             runner.log("command resetWallpaperChat \(name)")
         },
@@ -937,12 +1020,21 @@ final class OfflineDemoScriptRunner: NSObject {
     private var syncFrameState: Int = 0
     /// The clock's origin: the clip's first frame (`go` + `lead`), in `CACurrentMediaTime()`.
     private var passStart: CFTimeInterval = 0.0
+    private var stage = OfflineDemoStage()
+    private var restoreScreen: ((Bool) -> Void)?
+    private var storyTurn: OfflineDemoStoryTurn?
+    private var blockedScreenshot: OfflineDemoBlockedScreenshot?
+    private var effectMotion: OfflineDemoMotion?
+    private var stickerMotion: [String: OfflineDemoMotion.Sticker]?
+    private var tapBeat: OfflineDemoScript.Beat?
+    private var timeline: OfflineDemoTimeline?
     private var pendingBeats: [(time: Double, index: Int, beat: OfflineDemoScript.Beat)] = []
     /// `type` beats whose placeholder fade has started (per pass).
     private var hintFadedBeats = Set<Int>()
     /// business_links: the header animation stepped from a frame (`restartHeaderLottie` with frame > 1)
     private var headerLottieLink: CADisplayLink?
     private var fingers: [OfflineDemoFinger] = []
+    private var heldDrag: OfflineDemoFinger?
     private var animations: [(end: Double, update: (Double) -> Void)] = []
     /// playGreetingSticker's driver (the sticker stepped one frame per display-link tick, phase-locked to the display), until
     /// the next playGreetingSticker or the pass's end: the node, the clip time of the restart, the frames stepped since.
@@ -1111,6 +1203,8 @@ final class OfflineDemoScriptRunner: NSObject {
             finger.cancel()
         }
         self.fingers.removeAll()
+        self.heldDrag?.touch.cancel()
+        self.heldDrag = nil
         self.pendingBeats.removeAll()
         if self.displayLink == nil {
             self.finishPass()
@@ -1121,6 +1215,15 @@ final class OfflineDemoScriptRunner: NSObject {
 
     private func start() {
         self.openLog()
+        if self.script.beats.contains(where: { $0.params?["paymentStars"]?.boolValue == true }) {
+            guard let path = Bundle.main.path(forResource: "star_reaction_effect", ofType: "tgs"),
+                  let image = UIImage(bundleImageName: "Premium/Stars/StarLarge")?.cgImage else {
+                self.fail("paymentStars: missing Stars resources")
+                return
+            }
+            self.paymentStar = image
+            self.warmEffect(path: path, pixelSize: CGSize(width: 336, height: 336))
+        }
         // todo: the attachment sheet inside the clip's window, the deletion dust on service pills too
         if self.script.sheetInCrop == true, let usefulHeight = self.script.usefulHeight {
             TelegramOfflineDemo.attachmentSheetHeight = CGFloat(usefulHeight)
@@ -1602,13 +1705,6 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command switchChat \(name): opened \(self.round3((self.now - start) * 1000.0)) ms after the command, previous chat \(overlaid ? "handed over for a \(fade) s fade" : "not on screen (cut)")")
     }
 
-    /// A drag ring for the finisher, for a drag the app made without a touch (`command dragTab`).
-    func appendDragRing(t: Double, from: CGPoint, to: CGPoint, duration: Double) {
-        if !self.isWarmUp {
-            self.taps.append(["t": self.round3(t), "x": self.round1(from.x), "y": self.round1(from.y), "kind": "drag", "to": [self.round1(to.x), self.round1(to.y)], "duration": duration])
-        }
-    }
-
     /// Several peers by name, in order; the ones not found are left out.
     func resolvePeers(named names: [String], completion: @escaping ([EnginePeer.Id]) -> Void) {
         var result: [EnginePeer.Id] = []
@@ -1832,6 +1928,12 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }
         case "settings":
+            // Return to the same header the take began with. Restore the
+            // covered settings list before the navigation stack reveals it.
+            if self.script.feature == "last_seen", animated, let scroll,
+               let profile = self.rootController?.accountSettingsController as? PeerInfoScreenImpl {
+                self.applyProfileScroll(profile, scroll)
+            }
             navigationController.popToRoot(animated: animated)
             guard self.selectTab(self.rootController?.accountSettingsController as? ViewController) else {
                 self.log("navigate: no settings tab")
@@ -1895,10 +1997,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
                 self.log("navigate: Chatbots pushed")
             })
-        case "messagePrivacy":
+        case "messagePrivacy", "freshMessagePrivacy":
             // message_privacy: Settings, then Privacy ▸ Messages pushed without animation, on Everybody, with the profile's
             // "Remove Fee" exceptions (the Privacy and Security list waits for privacy settings that never come offline)
-            navigationController.popToRoot(animated: false)
+            if screen == "messagePrivacy" { navigationController.popToRoot(animated: false) }
             guard self.selectTab(self.rootController?.accountSettingsController as? ViewController) else {
                 self.log("navigate: no settings tab")
                 completion(false)
@@ -1912,7 +2014,11 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 let controller = incomingMessagePrivacyScreen(context: self.context, value: .everybody, exceptions: .enableContacts(enableFor: exceptionPeers, disableFor: [:], enableForPremium: false, enableForBots: false), update: { _ in })
-                navigationController.pushViewController(controller, animated: false)
+                if screen == "freshMessagePrivacy", let root = navigationController.viewControllers.first {
+                    navigationController.setViewControllers([root, controller], animated: animated)
+                } else {
+                    navigationController.pushViewController(controller, animated: false)
+                }
                 Queue.mainQueue().after(0.6) {
                     settled(true)
                 }
@@ -1935,6 +2041,44 @@ final class OfflineDemoScriptRunner: NSObject {
             self.log("navigate: unknown screen \"\(screen)\" (chatList, chat, profile, myProfile, settings, businessLinks, chatbots, messagePrivacy)")
             completion(false)
         }
+    }
+
+    // The title, avatar and action row share the badge's superview in Profile v2.
+    // Animate the two live controls, then wait for the real presence update
+    // to remove the badge before exposing the new localized status.
+    private func revealProfileTime(status: UIView, badge: UIView, updatePresence: @escaping () -> Void) {
+        let start = self.now
+        let exit = 0.18
+        let deadline = start + 0.75
+        for view in [status, badge] {
+            ComponentTransition.animateTransientBlur(layer: view.layer, fromRadius: 0, toRadius: 3.5, duration: exit)
+            view.layer.animateAlpha(from: 1.0, to: 0.0, duration: exit, removeOnCompletion: false)
+        }
+        status.layer.animatePosition(from: .zero, to: CGPoint(x: 0, y: -4), duration: exit, additive: true)
+        var requested = false
+        var finished = false
+        self.animations.append((end: deadline, update: { [weak self] now in
+            guard let self, !finished, now >= start + exit else { return }
+            if !requested {
+                status.isHidden = true
+                requested = true
+                updatePresence()
+            }
+            guard badge.superview == nil || now >= deadline else { return }
+            finished = true
+            status.layer.removeAnimation(forKey: "opacity")
+            status.isHidden = false
+            guard badge.superview == nil else {
+                badge.layer.removeAnimation(forKey: "opacity")
+                self.fail("revealLastSeen: presence did not change")
+                return
+            }
+            let ease = CAMediaTimingFunction(controlPoints: 0.19, 0.84, 0.23, 1.0)
+            status.layer.animatePosition(from: CGPoint(x: 0, y: 6), to: .zero, duration: 0.42, mediaTimingFunction: ease, additive: true)
+            status.layer.animateAlpha(from: 0, to: 1, duration: 0.27)
+            ComponentTransition.animateTransientBlur(layer: status.layer, fromRadius: 4.5, toRadius: 0, duration: 0.39)
+            self.log("revealLastSeen: native status changed at \(self.round3(now))")
+        }))
     }
 
     private func positionDemoProfile(_ profile: ProfileScreen, scroll: OfflineDemoScript.Scroll, attempts: Int) {
@@ -2078,7 +2222,56 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: - Passes
 
+    private func timelineTargetSettled(_ name: String) -> Bool {
+        if self.storyTurn != nil { return false }
+        if name.hasPrefix("@effect:") {
+            return self.messagePass.playing.contains(String(name.dropFirst("@effect:".count)))
+        }
+        if name.hasPrefix("@dust:") {
+            return self.messagePass.dissolved.contains(String(name.dropFirst("@dust:".count)))
+        }
+        if name == "@idle" { return self.stage.settled }
+        if name == "@chat" { return self.stage.settled && self.targets.currentChat != nil }
+        if name == "@articleClosed" {
+            if let editor = RichTextAttachmentScreen.demoCurrent, editor.isNodeLoaded, editor.view.window != nil { return false }
+            guard let chat = self.targets.currentChat, self.targets.topController === chat else { return false }
+            return chat.presentationInterfaceState.interfaceState.effectiveInputState.inputText.length == 0
+        }
+        if name == "@articleEnd" {
+            guard OfflineDemoRichFormattingReveal.atDocumentEnd else { return false }
+            return self.timelineTargetSettled("editor.send")
+        }
+        guard let target = try? self.targets.resolve(name), let window = target.window,
+              window.bounds.contains(target.center),
+              let layer = target.view.layer.presentation(), let root = window.layer.presentation() else {
+            return false
+        }
+        let local = target.view.layer.convert(target.center, from: window.layer)
+        let visible = layer.convert(local, to: root)
+        return layer.opacity > 0.95 && hypot(visible.x - target.center.x, visible.y - target.center.y) < 0.75
+    }
+
+    private func scheduleReadyBeats(at now: Double) {
+        guard let timeline = self.timeline else { return }
+        do {
+            let ready = try timeline.release(now: now, isSettled: self.timelineTargetSettled)
+            guard !ready.isEmpty else { return }
+            for item in ready {
+                let beat = self.script.beats[item.index]
+                self.pendingBeats.append((item.time, item.index, beat))
+                if let cue = beat.cue, cue.settled != nil {
+                    self.log("settled " + self.jsonLine(["id": cue.id, "at": self.round3(now)]))
+                }
+            }
+            self.pendingBeats.sort { a, b in a.time == b.time ? a.index < b.index : a.time < b.time }
+        } catch {
+            self.fail("timeline: \(error)")
+        }
+    }
+
     private func runPass(warmUp: Bool, completion: @escaping () -> Void) {
+        self.stage = OfflineDemoStage()
+        self.restoreScreen = nil
         self.isWarmUp = warmUp
         self.isAborted = false
         self.didFinishPass = false
@@ -2087,7 +2280,35 @@ final class OfflineDemoScriptRunner: NSObject {
         self.animations = []
         self.resolvedPoints = [:]
         self.passCompletion = completion
-        self.pendingBeats = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }.map { (time: $0.element.t, index: $0.offset, beat: $0.element) }.sorted(by: { $0.time < $1.time })
+        let active = self.script.beats.enumerated().filter { warmUp ? ($0.element.warmup ?? true) : !($0.element.warmupOnly ?? false) }
+        WallpaperGalleryToolbarNode.demoScrubFromEdge = self.script.feature == "wallpapers" && active.contains {
+            $0.element.action == "drag" && $0.element.params?["keepDown"]?.boolValue == true
+        }
+        self.timeline = nil
+        self.messagePass = MessagePass()
+        self.tapBeat = nil
+        self.stickerMotion = nil
+        self.pendingBeats = []
+        let entries = active.compactMap { index, beat in
+            beat.cue.map { OfflineDemoTimeline.Entry(index: index, cue: $0, duration: beat.timelineDuration) }
+        }
+        guard active.allSatisfy({ ($0.element.cue == nil) != ($0.element.t == nil) }),
+              entries.isEmpty || entries.count == active.count else {
+            self.fail("expected either a list of timed beats or a list of timeline cues")
+            return
+        }
+        if entries.isEmpty {
+            self.pendingBeats = active.map { (time: $0.element.t ?? 0, index: $0.offset, beat: $0.element) }.sorted(by: { $0.time < $1.time })
+        } else {
+            do {
+                self.timeline = try OfflineDemoTimeline(entries: entries, deadline: self.script.duration + self.script.tail)
+                self.installMessageReceipts()
+                self.log("timeline: \(entries.count) cues")
+            } catch {
+                self.fail("timeline: \(error)")
+                return
+            }
+        }
         self.hintFadedBeats.removeAll()
         self.syncFrameState = 0
         if !warmUp {
@@ -2098,7 +2319,7 @@ final class OfflineDemoScriptRunner: NSObject {
         self.passEnd = max(self.script.duration + self.script.tail, (self.pendingBeats.last?.time ?? 0.0) + 0.5)
         if warmUp {
             self.log("warm-up: the \(self.script.beats.count) beats play once unrecorded")
-            self.startClock(lead: 0.5)
+            self.startClock(lead: self.timeline == nil ? 0.5 : self.script.lead)
         } else {
             self.logGeometry("start")
             self.log("positioned " + self.jsonLine(["wall": Date().timeIntervalSince1970, "lead": self.script.lead, "duration": self.script.duration, "tail": self.script.tail, "uptime": ProcessInfo.processInfo.systemUptime, "missingSelectors": OfflineDemoSyntheticTouch.missingSelectors]))
@@ -2145,6 +2366,7 @@ final class OfflineDemoScriptRunner: NSObject {
         // of 1/60) fires on the tick exactly t × 60 frames later, instead of 0–16 ms after it (the phase between
         // `go` and the next vsync is random; it showed as a +10 ms offset on every beat of a take).
         self.passStart = CACurrentMediaTime() + lead
+        self.tickClipTime = -lead
         self.pendingLead = lead
         let displayLink = CADisplayLink(target: self, selector: #selector(self.tick))
         if #available(iOS 15.0, *) {
@@ -2156,7 +2378,7 @@ final class OfflineDemoScriptRunner: NSObject {
 
     /// Clip seconds now.
     var now: Double {
-        return CACurrentMediaTime() - self.passStart
+        return self.timeline == nil ? CACurrentMediaTime() - self.passStart : self.tickClipTime
     }
 
     @objc private func tick() {
@@ -2164,18 +2386,24 @@ final class OfflineDemoScriptRunner: NSObject {
             self.tickLateness = max(0.0, CACurrentMediaTime() - displayLink.timestamp)
             // a main-thread stall shows as a long gap between ticks: logged in clip seconds (a dropped frame's cause)
             if self.lastTickTimestamp > 0.0, displayLink.timestamp - self.lastTickTimestamp > 0.025, self.pendingLead == nil {
-                self.log("stall: \(self.round3((displayLink.timestamp - self.lastTickTimestamp) * 1000.0)) ms before \(self.round3(self.now))\(self.isWarmUp ? " (warm-up)" : "")")
+                self.log("stall: \(self.round3((displayLink.timestamp - self.lastTickTimestamp) * 1000.0)) ms before \(self.round3(displayLink.timestamp - self.passStart))\(self.isWarmUp ? " (warm-up)" : "")")
             }
             self.lastTickTimestamp = displayLink.timestamp
         }
         if let lead = self.pendingLead {
             self.pendingLead = nil
-            self.passStart = CACurrentMediaTime() + lead
+            let origin = self.timeline == nil ? CACurrentMediaTime() : (self.displayLink?.timestamp ?? CACurrentMediaTime())
+            self.passStart = origin + lead
         }
         self.tickClipTime = (self.displayLink?.timestamp).map { $0 - self.passStart } ?? self.now
         let now = self.now
         if !self.isWarmUp, let bar = self.syncBarView {
-            if self.syncFrameState == 0 && now >= -0.004 {
+            if self.timeline != nil && self.syncFrameState == 0 && now >= -0.6 && now < -0.004 {
+                // simctl can coalesce the first updates after a static settings
+                // screen. Wake the encoder before the two sync colors. Only the
+                // off-crop strip changes, and neutral gray cannot trigger sync.
+                bar.backgroundColor = Int((now * 60.0).rounded()).isMultiple(of: 2) ? .darkGray : .black
+            } else if self.syncFrameState == 0 && now >= -0.004 {
                 bar.backgroundColor = UIColor(red: 1.0, green: 0.0, blue: 1.0, alpha: 1.0)
                 self.syncFrameState = 1
             } else if self.syncFrameState == 1 {
@@ -2188,9 +2416,18 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         // A beat at an exact frame time fires on that frame's tick (the clock is tick-aligned; the epsilon covers the
         // callback's sub-millisecond jitter).
+        self.scheduleReadyBeats(at: now)
         while !self.isAborted, let first = self.pendingBeats.first, first.time <= now + 0.002 {
             self.pendingBeats.removeFirst()
+            if let cue = first.beat.cue, now > (cue.latest ?? self.passEnd) + 0.020 {
+                self.fail("timeline: missed deadline for \(cue.id)")
+                break
+            }
             self.perform(first.beat, index: first.index, scheduled: first.time)
+            if let cue = first.beat.cue, !self.isAborted {
+                self.timeline?.didStart(.init(index: first.index, cue: cue, duration: first.beat.timelineDuration), at: now)
+                self.scheduleReadyBeats(at: now)
+            }
         }
         // The next beat's targets are resolved a frame early (their live centre barely moves in a frame).
         if !self.isAborted, let next = self.pendingBeats.first, next.time - now <= 1.0 / 60.0 + 0.004 {
@@ -2266,6 +2503,12 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }
         }
+        if !self.isAborted && now >= self.passEnd && self.timeline?.hasWaitingCues == true {
+            self.fail("timeline: missing native callback at the end of the pass")
+        }
+        if now >= self.passEnd && self.pendingBeats.isEmpty && self.heldDrag != nil {
+            self.fail("timeline: drag still down at the end of the pass")
+        }
         if self.isAborted || (now >= self.passEnd && self.pendingBeats.isEmpty && self.fingers.isEmpty && self.animations.isEmpty) {
             self.finishPass()
         }
@@ -2307,6 +2550,26 @@ final class OfflineDemoScriptRunner: NSObject {
     private func finishPass() {
         guard !self.didFinishPass else {
             return
+        }
+        if self.timeline != nil {
+            TelegramOfflineDemo.captureEnqueue = nil
+            self.stage.finish { self.log("stage " + self.jsonLine($0)) }
+            if let preview = self.blockedScreenshot {
+                self.blockedScreenshot = nil
+                preview.remove()
+                self.log("error: blocked screenshot unfinished")
+            }
+            if let turn = self.storyTurn {
+                turn.remove()
+                self.storyTurn = nil
+                self.log("error: story transition unfinished")
+            }
+            self.restoreScreen = nil
+            TelegramOfflineDemo.captureGeneratedMessages = nil
+            if !self.isAborted && (self.timeline?.hasWaitingCues == true || !self.messagePass.inFlight.isEmpty || !self.messagePass.pending.isEmpty || self.messagePass.caption != nil) {
+                self.log("error: incomplete timeline or native message callback")
+                self.isAborted = true
+            }
         }
         self.didFinishPass = true
         self.greetingDriverNode = nil
@@ -2350,10 +2613,114 @@ final class OfflineDemoScriptRunner: NSObject {
 
     // MARK: - Beats
 
+    // A native controller may start its transition asynchronously after
+    // touch-up. Commands like confirmSentMessages must not reset that tap.
+    // Bind once at presentation. The current tap can change while the sheet
+    // animates, and a late warm-up callback must never release a capture cue.
+    func attachmentOpening() -> (preloadFiles: Bool, durationScale: Double, dismissalScale: Double?, returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?, report: (String) -> Void)? {
+        guard let cue = self.tapBeat?.cue, cue.native?.contains("glassIn") == true,
+              let timeline = self.timeline else { return nil }
+        let dismissalScale = self.tapBeat?.params?["glassDismissalScale"]?.doubleValue
+        // A sheet that sends a list item can use its insertion clock. Keep
+        // the attachment module independent of the offline script types.
+        var returnMotion: (duration: Double, curve: ContainedViewLayoutTransitionCurve)?
+        if let dismissalScale, let track = self.script.historySend, let p = track.bezier?.map({ Float($0) }) {
+            returnMotion = (track.duration * dismissalScale, .custom(p[0], p[1], p[2], p[3]))
+        }
+        return (cue.preloadTab == "file", self.script.nativeDurationScale, dismissalScale, returnMotion, { [weak self, weak timeline] event in
+            guard let self, let timeline, self.timeline === timeline,
+                  !self.didFinishPass, !self.isAborted else { return }
+            // A completion can arrive between display ticks or after a stall.
+            let at = max(self.now, CACurrentMediaTime() - self.passStart)
+            let closing = event == "closing" || event == "closed"
+            let scale = closing ? (dismissalScale ?? 1.0) : self.script.nativeDurationScale
+            self.log("sheet " + self.jsonLine(["cue": cue.id, "event": event, "at": self.round3(at), "durationScale": scale]))
+            if event == "opened" {
+                timeline.didComplete(cue.id, at: at)
+            }
+        })
+    }
+
+    func attachmentMotion(entering: Bool) -> (duration: Double, progress: [Double])? {
+        guard let track = self.tapBeat?.motion?.sheet else { return nil }
+        self.logMotion(entering ? "sheetIn" : "sheetOut", duration: track.duration)
+        return (track.duration, track.values)
+    }
+
+    func tabMotion() -> (duration: Double, offsets: [Double])? {
+        guard let bounce = self.tapBeat?.motion?.bounce else { return nil }
+        self.logMotion("bounce", duration: bounce.duration)
+        return (bounce.duration, bounce.offsets)
+    }
+
+    func fileMotion() -> OfflineDemoMotion.Flight? {
+        guard let flight = self.tapBeat?.motion?.flight else { return nil }
+        self.logMotion("flight", duration: flight.duration)
+        if let reveal = flight.reveal { self.logMotion("reveal", duration: reveal.duration) }
+        return flight
+    }
+
+    private func logMotion(_ part: String, duration: Double) {
+        self.log("motion " + self.jsonLine(["id": self.tapBeat?.cue?.id ?? "", "part": part, "duration": duration, "at": self.round3(self.now)]))
+    }
+
     private func perform(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let actual = self.now
+        if let cue = beat.cue {
+            if cue.tracksEffect == true {
+                guard self.messagePass.awaitingEffect == nil else {
+                    self.fail("A message effect has not started before \(cue.id)")
+                    return
+                }
+                self.messagePass.awaitingEffect = cue.id
+            }
+            self.stage.start(cue, scale: self.script.nativeDurationScale,
+                             dismissal: beat.name == "dismissOverlays" ? beat.motion?.move : nil)
+            if beat.name == "folderTagsGeometry", let tabs = self.chatListController?.demoFolderTabsView {
+                self.stage.accent(tabs.layer)
+            }
+        }
+        // Once the picker covers the composer, move its attributed draft to the
+        // attachment. Let the input collapse before measuring the file flight.
+        if beat.cue != nil, beat.params?["prepareCaption"]?.boolValue == true {
+            guard self.script.draftAsCaption == true, self.messagePass.caption == nil,
+                  let chat = self.targets.currentChat, let peer = chat.chatLocation.peerId else {
+                self.fail("no chat for the attachment caption")
+                return
+            }
+            let draft = chat.presentationInterfaceState.interfaceState.effectiveInputState.inputText
+            guard draft.length > 0 else {
+                self.fail("empty attachment caption")
+                return
+            }
+            self.messagePass.caption = (peer, NSAttributedString(attributedString: draft))
+            chat.clearInputText()
+        }
+        if let cue = beat.cue, cue.checkBottom == true {
+            guard let newest = self.demoHistoryMessage(0), let node = newest.node, node.view.window != nil,
+                  let panel = self.targets.currentChat?.chatDisplayNode.textInputPanelNode?.view else {
+                self.fail("latest message not visible at \(cue.id)")
+                return
+            }
+            let gap = panel.convert(panel.bounds, to: nil).minY - node.view.convert(node.contentFrame(), to: nil).maxY
+            self.log("bottom " + self.jsonLine(["cue": cue.id, "gap": self.round1(gap),
+                "id": "\(newest.id.peerId.toInt64()):\(newest.id.namespace):\(newest.id.id)"]))
+            guard gap >= 0 else {
+                self.fail("latest message covered by the composer at \(cue.id)")
+                return
+            }
+        }
+        if let cue = beat.cue, cue.sends == true {
+            guard self.messagePass.armed == nil, let peer = self.targets.currentChat?.chatLocation.peerId else {
+                self.fail("overlapping or unbound send for " + cue.id)
+                return
+            }
+            self.messagePass.armed = (cue.id, peer)
+            self.messagePass.inFlight.insert(cue.id)
+        }
         switch beat.action {
         case "tap":
+            self.tapBeat = beat
             self.finger(beat, index: index, scheduled: scheduled, kind: "tap", hold: beat.hold ?? 0.033)
         case "longPress", "press", "hold":
             self.finger(beat, index: index, scheduled: scheduled, kind: "press", hold: beat.hold ?? 0.6)
@@ -2379,7 +2746,9 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["name": name])
+            self.effectMotion = beat.motion
             effect(self, beat.params ?? [:], beat.until)
+            self.effectMotion = nil
         case "command":
             guard let name = beat.name else {
                 self.fail("beat \(index): a command needs a name")
@@ -2390,7 +2759,35 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["name": name])
-            command(self, beat.params ?? [:])
+            if name == "playSticker" {
+                self.stickerMotion = beat.motion?.stickers
+            }
+            if (name == "hideMessages" || name == "showMessages"), let move = beat.motion?.move {
+                self.animateBlockedScreenshot(move, entering: name == "hideMessages")
+            } else if let cue = beat.cue, name == "confirmSentMessages" {
+                self.confirmEnqueued(cue, read: beat.params?["read"]?.boolValue ?? false, newest: beat.params?["newest"]?.boolValue ?? false)
+            } else if let cue = beat.cue, cue.tracksMessage == true, name == "remoteTodoCompletion" {
+                self.remoteTodoCompletion(taskId: Int32(beat.params?["itemId"]?.doubleValue ?? 0),
+                                          by: beat.params?["by"]?.stringValue ?? "", cue: cue.id)
+            } else if let cue = beat.cue, cue.tracksMessage == true, name == "injectMessage" {
+                self.injectMessage(markdown: beat.params?["text"]?.stringValue ?? "",
+                                   timestampOffset: Int32(beat.params?["timestampOffset"]?.doubleValue ?? 1), cue: cue.id)
+            } else if let cue = beat.cue, name == "deliver", cue.tracksEffect == true || cue.tracksMessage == true {
+                self.deliver(index: Int(beat.params?["message"]?.doubleValue ?? -1),
+                             after: beat.params?["after"]?.boolValue ?? false,
+                             now: beat.params?["now"]?.boolValue ?? false,
+                             unseen: beat.params?["unseen"]?.boolValue ?? false, cue: cue.id)
+            } else if let cue = beat.cue, cue.replyFromHistory != nil, name == "deliverIncomingMessage", let params = beat.params, let n = params["replyToMessage"]?.doubleValue {
+                self.deliverReply(cue: cue.id, params: params, message: Int(n))
+            } else if let cue = beat.cue, name == "deleteSent" {
+                self.demoDeleteSent(toMessage: beat.params?["toMessage"]?.doubleValue.map { Int($0) },
+                                    topOffset: CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0),
+                                    cue: cue.id, includeIncoming: beat.params?["includeIncoming"]?.boolValue ?? false,
+                                    dust: beat.params?["dust"]?.boolValue ?? false,
+                                    loadedBatch: beat.params?["loadedBatch"]?.boolValue ?? false)
+            } else {
+                command(self, beat.params ?? [:])
+            }
         default:
             self.fail("beat \(index): unknown action \"\(beat.action)\"")
         }
@@ -2401,6 +2798,8 @@ final class OfflineDemoScriptRunner: NSObject {
         for (key, value) in fields {
             line[key] = value
         }
+        if let cue = beat.cue { line["cue"] = cue.id }
+        if beat.motion != nil || beat.name == "dragTab" { line["motionDuration"] = self.round3(beat.timelineDuration) }
         if let note = beat.note {
             line["note"] = note
         }
@@ -2427,6 +2826,60 @@ final class OfflineDemoScriptRunner: NSObject {
         }
     }
 
+    /// Play the lift on the same live control as the touch, including a
+    /// command-backed button. A segmented bar shares its glass between
+    /// items, so lift only the pressed item and leave the bar at rest.
+    private func pressControl(_ control: OfflineDemoResolvedTarget, scale: CGFloat, hold: Double) -> Bool {
+        let view = control.view
+        guard view.window != nil, !view.bounds.isEmpty else { return false }
+        let name = control.name
+        if name == "composer.expand" || name == "editor.send" {
+            var surface: UIView? = view
+            if name == "composer.expand" {
+                while let current = surface, !(current is GlassBackgroundView) {
+                    surface = current.superview
+                }
+            } else {
+                surface = OfflineDemoTargets.views(in: view, where: { $0 is GlassBackgroundView }).first
+            }
+            guard let glass = surface as? GlassBackgroundView,
+                  let lift = glass.gestureRecognizers?.compactMap({ $0 as? GlassHighlightGestureRecognizer }).first else { return false }
+            let previous = lift.pressedScale
+            lift.pressedScale = scale
+            glass.simulatePress(at: glass.convert(control.center, from: control.window), hold: hold)
+            lift.pressedScale = previous
+            return true
+        }
+
+        let row = name.hasPrefix("contextMenu.item:")
+        let lift = GlassHighlightGestureRecognizer(target: nil, action: nil)
+        lift.isEnabled = false
+        lift.pressedScale = scale
+        view.addGestureRecognizer(lift)
+        lift.simulatePress(at: nil, hold: hold)
+        view.removeGestureRecognizer(lift)
+
+        // After a sustained touch the menu draws its own rounded highlight.
+        if row { return true }
+        // Toolbar items have no individual glass background.
+        let tint = CALayer()
+        tint.frame = view.bounds.insetBy(dx: 5, dy: 3)
+        tint.cornerRadius = tint.bounds.height / 2
+        tint.backgroundColor = UIColor.label.resolvedColor(with: view.traitCollection).cgColor
+        tint.opacity = 0
+        let pulse = CAKeyframeAnimation(keyPath: "opacity")
+        pulse.values = [0, 0.115, 0.115, 0]
+        pulse.duration = hold + 0.18
+        pulse.keyTimes = [0, NSNumber(value: hold * 0.65 / pulse.duration), NSNumber(value: hold / pulse.duration), 1]
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { tint.removeFromSuperlayer() }
+        view.layer.insertSublayer(tint, at: 0)
+        tint.add(pulse, forKey: "demo.press")
+        CATransaction.commit()
+        return true
+    }
+
     private func finger(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double, kind: String, hold: Double) {
         guard let point = beat.point else {
             self.fail("beat \(index): \(beat.action) needs a target or x,y")
@@ -2438,6 +2891,46 @@ final class OfflineDemoScriptRunner: NSObject {
         } catch {
             self.fail("beat \(index): \(error)")
             return
+        }
+        if kind == "tap", let frames = beat.params?["reactionFlightFrames"]?.doubleValue {
+            guard case let .target(name) = point, name.hasPrefix("reactions.item:"),
+                  let item = try? self.targets.resolve(name), let menu = beat.params?["menuFrames"]?.doubleValue,
+                  (1 ... 120).contains(frames), (1 ... frames).contains(menu), beat.cue?.stage != nil else {
+                self.fail("beat \(index): invalid reaction flight")
+                return
+            }
+            let landingScale = beat.params?["landingScale"]?.doubleValue ?? 1.0
+            self.stage.directReaction(item.view.layer, center: resolved.center, window: resolved.window,
+                                      flight: frames / 60, menu: menu / 60, landingScale: landingScale)
+        }
+        if kind == "tap", case let .target(name) = point, name.hasPrefix("searchTags.item:"),
+           OfflineDemoSavedTags.nativeFilter, let history = self.targets.currentChat?.chatDisplayNode.historyNode {
+            self.stage.nativeList = history.layer
+            self.easeTagPlaceholder(hold: hold)
+        }
+        if kind == "tap", let lift = beat.params?["controlPressScale"]?.doubleValue {
+            guard case let .target(name) = point, let control = try? self.targets.resolve(name),
+                  let cue = beat.cue, self.pressControl(control, scale: CGFloat(lift), hold: hold) else {
+                self.fail("beat \(index): missing press target")
+                return
+            }
+            self.log("control press " + cue.id)
+        }
+        if kind == "tap", let lift = beat.params?["glassPressScale"]?.doubleValue {
+            guard case let .target(name) = point, let profile = self.targets.topController as? ProfileScreen,
+                  let button = profile.offlineDemoTarget(name),
+                  let glass = OfflineDemoTargets.views(in: button, where: { $0 is GlassBackgroundView }).first as? GlassBackgroundView,
+                  let recognizer = glass.gestureRecognizers?.compactMap({ $0 as? GlassHighlightGestureRecognizer }).first else {
+                self.fail("beat \(index): missing profile glass")
+                return
+            }
+            // Play the control's own lift without firing another action. The
+            // status pill only reveals a presence, while Message gets one tap.
+            let previous = recognizer.pressedScale
+            recognizer.pressedScale = CGFloat(lift)
+            glass.simulatePress(at: glass.convert(resolved.center, from: resolved.window), hold: hold)
+            recognizer.pressedScale = previous
+            self.log("glassPress \(name) scale \(lift) hold \(hold)")
         }
         if beat.touch == false {
             // The ring alone: the control's live centre at the beat's time, no touch sent (a real tap on the composer
@@ -2465,9 +2958,28 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         if kind == "tap", case let .target(name) = point, name.hasPrefix("quickReplies.row:") {
+            if let cue = beat.cue, cue.tracksMessage == true {
+                guard self.messagePass.shortcut == nil, let peer = self.targets.currentChat?.chatLocation.peerId else {
+                    self.fail("overlapping or unbound quick reply for " + cue.id)
+                    return
+                }
+                self.messagePass.shortcut = (cue.id, peer)
+                self.messagePass.inFlight.insert(cue.id)
+            }
             self.demoTypingCaret?.removeFromSuperview()
         }
         if kind == "tap", case let .target(name) = point, name == "composer.send" {
+            if beat.params?["paymentStars"]?.boolValue == true {
+                // Save both live targets before the payment dialog or input
+                // collapse can hide the price button. The first tap only arms it.
+                guard let chat = self.targets.currentChat, let peer = chat.chatLocation.peerId,
+                      let avatar = try? self.targets.resolve("nav.avatar"), let window = avatar.window,
+                      self.messagePass.payment == nil else {
+                    self.fail("paymentStars: missing or overlapping payment")
+                    return
+                }
+                self.messagePass.payment = (peer, chat.view.convert(resolved.center, from: resolved.window), chat.view.convert(avatar.center, from: window))
+            }
             self.clearComposerRollInOverlays()
             if self.script.feature == "animated_emoji", let panel = self.targets.currentChat?.chatDisplayNode.textInputPanelNode {
                 let count = InlineStickerItemLayer.carryDemoEmojiFrames(from: panel.view.layer)
@@ -2477,10 +2989,29 @@ final class OfflineDemoScriptRunner: NSObject {
         if kind == "tap", case let .target(name) = point, name.hasPrefix("emoji.tile:") {
             self.launchFlyingEmojiSnapshot(from: resolved.center, in: resolved.window)
         }
+        if kind == "tap", beat.params?["pressControl"]?.boolValue == true {
+            guard case let .target(name) = point, let target = try? self.targets.resolve(name),
+                  let control = target.view as? UIControl, control.window === resolved.window else {
+                self.fail("beat \(index): expected a live control")
+                return
+            }
+            // Touch-up invokes the component's own action and starts the
+            // progress stroke. This presentation-only spring leaves hit testing intact.
+            let down = CAKeyframeAnimation(keyPath: "transform.scale")
+            down.duration = hold + 0.29
+            down.values = [1.0, 0.84, 1.035, 1.0]
+            down.keyTimes = [0, NSNumber(value: hold / down.duration), 0.64, 1]
+            down.timingFunctions = [CAMediaTimingFunction(name: .easeOut),
+                                    CAMediaTimingFunction(controlPoints: 0.22, 0, 0.2, 1),
+                                    CAMediaTimingFunction(name: .easeInEaseOut)]
+            control.layer.add(down, forKey: "offlineDemo.control.press")
+            self.log("pressControl: \(target.kind)")
+        }
         let touch = OfflineDemoSyntheticTouch(at: resolved.center, in: resolved.window)
         let actual = self.now
+        let handlingStart = CACurrentMediaTime()
         touch.begin()
-        let handled = self.now - actual
+        let handled = CACurrentMediaTime() - handlingStart
         self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, hold: hold))
         var fields: [String: Any] = ["x": self.round1(resolved.center.x), "y": self.round1(resolved.center.y), "kind": resolved.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none", "handledMs": (handled * 10000.0).rounded() / 10.0]
         if kind == "press" {
@@ -2519,6 +3050,23 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let duration = beat.duration ?? 0.4
         let easing = OfflineDemoFinger.Easing(rawValue: beat.easing ?? "easeInOut") ?? .easeInOut
+        func logDrag(at time: Double, endX: CGFloat, finger: Bool) {
+            guard !(beat.hidden ?? false), !self.isWarmUp else { return }
+            var tap: [String: Any] = [
+                "t": self.round3(time), "x": self.round1(from.center.x), "y": self.round1(from.center.y),
+                "kind": "drag", "to": [self.round1(endX), self.round1(to.center.y)],
+                "duration": duration, "easing": easing.rawValue
+            ]
+            if beat.params?["keepDown"]?.boolValue == true { tap["keepDown"] = true }
+            if beat.params?["resumeDrag"]?.boolValue == true { tap["resumeDrag"] = true }
+            if beat.cue != nil {
+                tap["progress"] = OfflineDemoMotion.dragProgress(
+                    duration: duration, settle: finger ? (beat.motion?.settle ?? 0.05) : 0.0,
+                    release: finger ? (beat.motion?.release ?? 0.05) : 0.0
+                ) { beat.motion?.move?.value($0) ?? easing.apply($0) }
+            }
+            self.taps.append(tap)
+        }
         if case let .target(fromName) = fromPoint, fromName == "settings.slider", case let .target(toName)? = beat.to, let stars = toName.split(separator: ":").last.flatMap({ Int($0) }), let top = self.navigationController?.topViewController as? ViewController, top.isNodeLoaded, let slider = self.targets.demoSlider(in: top.displayNode.view) {
             // message_privacy: the price slider driven along the finger's eased path (its pan recogniser would swallow
             // the first ~10 pt of a synthetic drag, so the knob would stop short); the item answers every value change
@@ -2530,7 +3078,7 @@ final class OfflineDemoScriptRunner: NSObject {
             var ended = false
             self.animations.append((end: actual + duration, update: { now in
                 let progress = min(1.0, max(0.0, (now - actual) / duration))
-                let value = fromValue + (toValue - fromValue) * CGFloat(easing.apply(progress))
+                let value = fromValue + (toValue - fromValue) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                 slider.value = value
                 slider.setNeedsLayout()
                 if Int(value) != lastSent || progress >= 1.0 {
@@ -2543,9 +3091,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 }
             }))
             self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": "slider \(Int(fromValue)) -> \(Int(toValue)) (\(stars) Stars)"])
-            if !(beat.hidden ?? false) && !self.isWarmUp {
-                self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
-            }
+            logDrag(at: actual, endX: to.center.x, finger: false)
             return
         }
         if beat.params?["scrollHorizontal"]?.boolValue == true {
@@ -2580,30 +3126,67 @@ final class OfflineDemoScriptRunner: NSObject {
                         return
                     }
                     let progress = min(1.0, max(0.0, (now - actual) / dur))
-                    let x = startX + (targetX - startX) * CGFloat(easing.apply(progress))
+                    let x = startX + (targetX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                     sv.setContentOffset(CGPoint(x: x, y: sv.contentOffset.y), animated: false)
                 }))
                 self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(effectiveToX), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": "scrollHorizontal \(self.round1(startX)) -> \(self.round1(targetX))"])
-                if !(beat.hidden ?? false) && !self.isWarmUp {
-                    self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(effectiveToX), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
-                }
+                logDrag(at: actual, endX: effectiveToX, finger: false)
                 return
             }
         }
-        let touch = OfflineDemoSyntheticTouch(at: from.center, in: from.window)
-        let actual = self.now
-        touch.begin()
-        self.fingers.append(OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing))
-        self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": from.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none"])
-        if !(beat.hidden ?? false) && !self.isWarmUp {
-            self.taps.append(["t": self.round3(actual), "x": self.round1(from.center.x), "y": self.round1(from.center.y), "kind": "drag", "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue])
+        // Consecutive legs of a scrub share one UITouch, including any
+        // pause at the turnaround. Keep both cue times in the receipt.
+        let resume = beat.params?["resumeDrag"]?.boolValue == true
+        let touch: OfflineDemoSyntheticTouch
+        if resume {
+            // The scheduler fires before fingers advance on the same display
+            // tick. Finish the previous leg even on a zero-dwell turnaround.
+            if let held = self.heldDrag, self.now + 0.002 >= held.end {
+                held.advance(to: held.end)
+            }
+            guard let held = self.heldDrag, held.isDone,
+                  abs(held.touch.location.x - from.center.x) < 0.001,
+                  abs(held.touch.location.y - from.center.y) < 0.001,
+                  held.touch.hitView?.window === from.window else {
+                self.fail("drag continuation must start at the held finger")
+                return
+            }
+            touch = held.touch
+        } else {
+            guard self.heldDrag == nil else {
+                self.fail("cannot begin a new drag with a finger down")
+                return
+            }
+            touch = OfflineDemoSyntheticTouch(at: from.center, in: from.window)
         }
+        let actual = self.now
+        if !resume { touch.begin() }
+        let finger = OfflineDemoFinger(touch: touch, start: actual, to: to.center, duration: duration, easing: easing, move: beat.motion?.move, settle: beat.motion?.settle ?? 0.05, release: beat.motion?.release ?? 0.05)
+        finger.keepDown = beat.params?["keepDown"]?.boolValue == true
+        self.heldDrag = finger.keepDown ? finger : nil
+        self.fingers.append(finger)
+        self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["x": self.round1(from.center.x), "y": self.round1(from.center.y), "to": [self.round1(to.center.x), self.round1(to.center.y)], "duration": duration, "easing": easing.rawValue, "kind": from.kind, "hit": touch.hitView.map { "\(type(of: $0))" } ?? "none"])
+        logDrag(at: actual, endX: to.center.x, finger: true)
+    }
+
+    /// One render-server trajectory for both a tag strip and a vertical list.
+    private func presentScroll(on layer: CALayer, horizontal: Bool, from: CGFloat, by delta: CGFloat,
+                               move: OfflineDemoMotion.Track, cue: String, at time: Double, link: CADisplayLink) {
+        let path = CAKeyframeAnimation(keyPath: horizontal ? "bounds.origin.x" : "bounds.origin.y")
+        path.values = move.values.map { NSNumber(value: Double(from) + Double(delta) * $0) }
+        path.duration = move.duration
+        path.calculationMode = .linear
+        path.beginTime = layer.convertTime(link.targetTimestamp, from: nil)
+        path.fillMode = .backwards
+        layer.add(path, forKey: "offlineDemoScroll")
+        self.log("motion " + self.jsonLine(["id": cue, "part": "scroll",
+            "at": self.round3(time), "duration": self.round3(move.duration)]))
     }
 
     /// A programmatic scroll of a list by `by` points (+ down) over `duration`, eased: a list's own scroll view
     /// (a `ListView`'s scroller) animates its content offset. Best effort; a `drag` is the finger's way.
     private func scroll(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
-        let by = CGFloat(beat.by ?? 0.0)
+        var by = CGFloat(beat.by ?? 0.0)
         if case let .target(name)? = beat.point, name == "searchTags" {
             // saved_tags: the chat's tag strip until params.toItem's chip stands at the left edge (no finger), eased
             let item = (beat.params?["toItem"]?.stringValue ?? "").replacingOccurrences(of: "searchTags.item:", with: "")
@@ -2615,23 +3198,45 @@ final class OfflineDemoScriptRunner: NSObject {
             let startX = scrollView.contentOffset.x
             let maxX = max(0.0, scrollView.contentSize.width - scrollView.bounds.width)
             let endX = min(maxX, max(0.0, chip.frame.minX - 8.0))
-            let duration = max(beat.params?["duration"]?.doubleValue ?? beat.duration ?? 0.5, 1.0 / 60.0)
+            let duration = max(beat.motion?.move?.duration ?? beat.params?["duration"]?.doubleValue ?? beat.duration ?? 0.5, 1.0 / 60.0)
             let easing = OfflineDemoFinger.Easing(rawValue: beat.params?["easing"]?.stringValue ?? beat.easing ?? "easeOut") ?? .easeOut
             let startTime = self.now
-            self.animations.append((end: startTime + duration, update: { now in
-                let progress = min(1.0, max(0.0, (now - startTime) / duration))
-                scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(easing.apply(progress)), y: 0.0), animated: false)
-            }))
+            if beat.params?["nativeScroll"]?.boolValue == true {
+                guard let move = beat.motion?.move, let cue = beat.cue, let link = self.displayLink,
+                      abs(endX - startX) > 0.5 else {
+                    self.fail("beat \(index): no tag strip travel or motion clock")
+                    return
+                }
+                // All chips are already laid out. Set the destination once
+                // and animate the presentation layer from its original edge.
+                scrollView.setContentOffset(CGPoint(x: endX, y: scrollView.contentOffset.y), animated: false)
+                self.presentScroll(on: scrollView.layer, horizontal: true, from: startX, by: endX - startX,
+                                   move: move, cue: cue.id, at: startTime, link: link)
+            } else {
+                self.animations.append((end: startTime + duration, update: { now in
+                    let progress = min(1.0, max(0.0, (now - startTime) / duration))
+                    scrollView.setContentOffset(CGPoint(x: startX + (endX - startX) * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress)), y: 0.0), animated: false)
+                }))
+            }
             self.logBeat(beat, index: index, scheduled: scheduled, actual: startTime, fields: ["toItem": item, "from": Double(startX), "to": Double(endX), "duration": duration])
             return
         }
         if let n = beat.params?["toMessage"]?.doubleValue {
             // faster_download: message n (from the newest) to params.topOffset pt of the screen over the beat's duration,
             // moved through the history backend's own scroll, eased
-            let y = CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0.0)
             guard let history = self.targets.currentChat?.chatDisplayNode.historyNode, let found = self.demoHistoryMessage(Int(n)) else {
                 self.fail("beat \(index): scroll toMessage \(Int(n)): the message is not loaded")
                 return
+            }
+            let y: CGFloat
+            if beat.params?["topAtStart"]?.boolValue == true {
+                guard let start = self.demoStartTops[found.id] else {
+                    self.fail("beat \(index): missing initial position for message \(found.id.id)")
+                    return
+                }
+                y = start
+            } else {
+                y = CGFloat(beat.params?["topOffset"]?.doubleValue ?? 0.0)
             }
             let distance: CGFloat
             if let node = found.node, let top = self.demoBubbleTop(node) {
@@ -2653,7 +3258,7 @@ final class OfflineDemoScriptRunner: NSObject {
             let startTop = y + distance
             self.animations.append((end: startTime + duration, update: { [weak self] now in
                 let progress = min(1.0, max(0.0, (now - startTime) / duration))
-                let target = distance * CGFloat(easing.apply(progress))
+                let target = distance * CGFloat(beat.motion?.move?.value(progress) ?? easing.apply(progress))
                 if track, let self, let live = self.demoLiveTop(targetId) {
                     // more_upload: the message's live top follows the eased path, absorbing what moves the list meanwhile
                     // (the sent file deleted below, the composer growing with the retyped draft)
@@ -2684,7 +3289,9 @@ final class OfflineDemoScriptRunner: NSObject {
             self.animations.append((end: startTime + duration, update: { [weak self] now in
                 let progress = min(1.0, max(0.0, (now - startTime) / duration))
                 let fraction: Double
-                if travel.count > 1 {
+                if let move = beat.motion?.move {
+                    fraction = move.value(progress)
+                } else if travel.count > 1 {
                     let index = progress * Double(travel.count - 1)
                     let i = min(Int(index), travel.count - 2)
                     fraction = travel[i] + (travel[i + 1] - travel[i]) * (index - Double(i))
@@ -2710,12 +3317,26 @@ final class OfflineDemoScriptRunner: NSObject {
                 if let chatView = self.targets.currentChat?.view {
                     root = OfflineDemoTargets.views(in: chatView, where: { String(reflecting: type(of: $0)).contains("EmojiPagerContentComponent.View") }).first
                 }
-            case "effectPicker":
+            case "effectPicker", "reactionPanel":
                 // With a software keyboard, the picker lives in the system keyboard
                 // window. Use the exact window hierarchy and pager used for taps.
                 for window in self.targets.windows().reversed() where root == nil {
                     if let pager = OfflineDemoTargets.views(in: window, where: { $0 is EmojiPagerContentComponent.View && $0.window != nil }).last as? EmojiPagerContentComponent.View {
                         root = pager.demoScrollView
+                        if name == "reactionPanel" {
+                            // Resolve the pack on the live pager once. The existing
+                            // native scroll track then drives the entire trip.
+                            guard let section = beat.params?["section"]?.stringValue,
+                                  let top = pager.demoGroupOffset(title: section) else {
+                                self.fail("beat \(index): missing reaction pack")
+                                return
+                            }
+                            let view = pager.demoScrollView
+                            let offset = CGFloat(beat.params?["offset"]?.doubleValue ?? 0)
+                            let target = max(0, min(top + offset, view.contentSize.height - view.bounds.height))
+                            by = target - view.contentOffset.y
+                            self.log("reactionPanel \(section): \(self.round1(view.contentOffset.y)) -> \(self.round1(target))")
+                        }
                     }
                 }
             case "chatList", "chatList.list":
@@ -2763,12 +3384,26 @@ final class OfflineDemoScriptRunner: NSObject {
             scrollBy += max(0.0, min(135.0, measured - CGFloat(base)))
         }
         let finalBy = scrollBy
+        if beat.params?["nativeScroll"]?.boolValue == true {
+            guard let scrollView, let move = beat.motion?.move, let cue = beat.cue,
+                  let link = self.displayLink else {
+                self.fail("nativeScroll requires a scroll view, a motion track and a display clock")
+                return
+            }
+            // Let Core Animation present a single trajectory. Still advance
+            // the model below so the pager can load and recycle real cells.
+            // An expensive layout tick must not freeze the visible offset.
+            self.presentScroll(on: scrollView.layer, horizontal: false, from: start.y, by: finalBy,
+                               move: move, cue: cue.id, at: startTime, link: link)
+        }
         let profileCurve = beat.params?["galleryCurve"]?.boolValue == true
         let marketCurve = beat.params?["revealCurve"]?.boolValue == true
         self.animations.append((end: startTime + duration, update: { now in
             let elapsed = min(1.0, max(0.0, (now - startTime) / duration))
             var progress = easing.apply(elapsed)
-            if profileCurve || marketCurve {
+            if let move = beat.motion?.move {
+                progress = move.value(elapsed)
+            } else if profileCurve || marketCurve {
                 // Integrate a smooth velocity profile. The profile has a broad
                 // middle and a soft finish. The catalog is a short flick,
                 // where the finger leaves early and the list coasts to rest.
@@ -2820,8 +3455,14 @@ final class OfflineDemoScriptRunner: NSObject {
         return best
     }
 
-    /// The composer takes the text at once and rolls its glyphs in (`OfflineDemoRollInTextView`); it stays
-    /// unfocused, so no keyboard and no caret appear.
+    // Record the renderer starting, so a missing editor cannot pass as a typed beat.
+    private func logTyping(_ beat: OfflineDemoScript.Beat, _ overlay: OfflineDemoRollInTextView, stagger: Double, glyph: Double, blur: Bool) {
+        guard let cue = beat.cue else { return }
+        let event: [String: Any] = ["cue": cue.id, "target": beat.targetDescription, "strips": overlay.animatedStrips, "stagger": stagger, "glyph": glyph, "blur": blur]
+        self.log("typing " + self.jsonLine(event))
+    }
+
+    /// Keep the current keyboard state. All fields roll the glyphs into their final layout.
     private func typeText(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         if case .target("chatbots.field")? = beat.target {
             self.typeIntoChatbotField(beat, index: index, scheduled: scheduled)
@@ -2985,7 +3626,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     panel.offlineDemoTypingLines = nil
                     panel.updateHeight(true)
                 }
-                if self.script.feature == "more_upload", let panel {
+                if self.script.draftAsCaption == true, let panel {
                     // The inline party emoji is a live attachment, outside
                     // TextKit's captured glyph strips. Soften its first four
                     // frames without changing the sticker's playhead.
@@ -3002,6 +3643,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 overlay?.removeFromSuperview()
                 CATransaction.commit()
             })
+            self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
             if overlay.superview != nil {
                 inputView.alpha = 0.0
                 let showCaret = self.script.feature == "quick_replies" || self.script.feature == "animated_emoji"
@@ -3093,7 +3735,8 @@ final class OfflineDemoScriptRunner: NSObject {
             for emojiView in emojiViews {
                 emojiView.isHidden = true
             }
-            overlay.run(textView: textView, textFrame: textView.convert(textView.bounds, to: fieldView), stagger: stagger, glyph: glyph, completion: { [weak overlay] in
+            let blur = beat.params?["blur"]?.boolValue ?? true
+            overlay.run(textView: textView, textFrame: textView.convert(textView.bounds, to: fieldView), stagger: stagger, glyph: glyph, blur: blur, completion: { [weak overlay] in
                 textView.alpha = 1.0
                 overlay?.removeFromSuperview()
                 for emojiView in emojiViews {
@@ -3109,11 +3752,10 @@ final class OfflineDemoScriptRunner: NSObject {
                 overlay.layer.addSublayer(mirror)
                 emojiView.contentLayer.mirrorLayer = mirror
                 // delay 0: each task's emoji is its first glyph, which the roll-in starts at once
-                mirror.animateAlpha(from: 0.0, to: 1.0, duration: glyph * 0.6, removeOnCompletion: false)
-                mirror.animatePosition(from: CGPoint(x: 0.0, y: floor(lineHeight * 0.6)), to: CGPoint(), duration: glyph, timingFunction: kCAMediaTimingFunctionSpring, additive: true)
-                ComponentTransition(animation: .curve(duration: glyph * 0.8, curve: .easeInOut)).animateBlur(layer: mirror, fromRadius: 5.0, toRadius: 0.0)
+                overlay.animateGlyph(mirror, lineHeight: lineHeight, stagger: stagger, glyph: glyph, blur: blur, delay: 0)
             }
-            textView.alpha = 0.0
+            self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
+            if overlay.superview != nil { textView.alpha = 0.0 }
         }
     }
 
@@ -3146,7 +3788,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// todo: member `by` (a seeded contact's name) marks task `taskId` of the open chat's newest checklist done, as the
     /// server would deliver it (`offlineDemoRemoteTodoCompletion`: the completion and the "… marked … as done" service
     /// message, which the warm-up reset and clearChat delete with the session's messages).
-    func remoteTodoCompletion(taskId: Int32, by name: String) {
+    func remoteTodoCompletion(taskId: Int32, by name: String, cue: String? = nil) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("remoteTodoCompletion: no chat on screen")
             return
@@ -3156,24 +3798,35 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         let start = self.now
-        self.resolvePeers(named: [name]) { [weak self] ids in
-            guard let self, let authorId = ids.first else {
-                self?.fail("remoteTodoCompletion: no seeded peer '\(name)'")
+        let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
+        self.resolvePeers(named: [name]) { [weak self, weak pass] ids in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            guard let authorId = ids.first else {
+                self.fail("remoteTodoCompletion: no seeded peer '\(name)'")
                 return
             }
             let timestamp = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
             let _ = (offlineDemoRemoteTodoCompletion(account: self.context.account, peerId: peerId, taskId: taskId, authorId: authorId, timestamp: timestamp)
-            |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
-                guard let self else {
-                    return
+            |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+                guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+                if let cue {
+                    guard let id, id.peerId == peerId, pass.owned.insert(id).inserted else {
+                        self.fail("remoteTodoCompletion: missing or duplicate service message for \(cue)")
+                        return
+                    }
+                    pass.inFlight.remove(cue)
+                    self.messageEvent("received", cue: cue, ids: [id])
+                    self.timeline?.didComplete(cue, at: self.now)
+                } else if let id {
+                    pass.owned.insert(id)
                 }
                 self.log("command remoteTodoCompletion: task \(taskId) by \(name) -> service \(id.map { "\($0.id)" } ?? "none: no checklist") (asked \(self.round3(start)), stored \(self.round3(self.now)))")
             })
         }
     }
 
-    /// business_bots: the Chatbots screen's bot field gets the text as typed (its query runs) and the glyphs roll in over
-    /// it — a text view laid out like the field is rendered once, the field hidden until the roll-in lands.
+    /// The bot lookup starts immediately. Use its own text field for the glyphs.
     private func typeIntoChatbotField(_ beat: OfflineDemoScript.Beat, index: Int, scheduled: Double) {
         let text = beat.text ?? ""
         let stagger = beat.stagger ?? 0.01
@@ -3185,33 +3838,22 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         field.resignFirstResponder()
         self.logBeat(beat, index: index, scheduled: scheduled, actual: actual, fields: ["text": text, "stagger": stagger, "glyph": glyph])
-        guard beat.rollIn ?? true, !text.isEmpty, field.superview != nil, let font = field.font else {
+        guard beat.rollIn ?? true, !text.isEmpty, let parent = field.superview else {
             return
         }
-        // Reveal the actual field with a keyboard-paced mask so the URL never swaps
-        // to a second text layout and shifts baseline when the last letter lands.
+        parent.layoutIfNeeded()
         field.layoutIfNeeded()
-        let textRect = field.textRect(forBounds: field.bounds)
-        let mask = CAGradientLayer()
-        mask.frame = field.bounds.insetBy(dx: -field.bounds.width, dy: 0)
-        mask.colors = [UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor, UIColor.clear.cgColor]
-        mask.startPoint = CGPoint(x: 0, y: 0.5)
-        mask.endPoint = CGPoint(x: 1, y: 0.5)
-        mask.locations = [0, 0.475, 0.525, 1]
-        let advance = (text as NSString).size(withAttributes: [.font: font]).width
-        let duration = glyph * 0.7 + Double(text.count - 1) * stagger
-        let slide = CABasicAnimation(keyPath: "position.x")
-        slide.fromValue = textRect.minX - mask.bounds.width * 0.03
-        slide.toValue = textRect.minX + advance + mask.bounds.width * 0.03
-        slide.duration = duration
-        slide.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        slide.fillMode = .both
-        slide.isRemovedOnCompletion = false
-        field.layer.mask = mask
-        mask.add(slide, forKey: "demoBotURL")
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.02) { [weak field] in
-            if field?.layer.mask === mask { field?.layer.mask = nil }
-        }
+        let blur = beat.params?["blur"]?.boolValue ?? true
+        let overlay = OfflineDemoRollInTextView(frame: field.frame)
+        overlay.isUserInteractionEnabled = false
+        parent.insertSubview(overlay, aboveSubview: field)
+        let alpha = field.alpha
+        overlay.run(field: field, stagger: stagger, glyph: glyph, blur: blur, completion: { [weak field, weak overlay] in
+            field?.alpha = alpha
+            overlay?.removeFromSuperview()
+        })
+        self.logTyping(beat, overlay, stagger: stagger, glyph: glyph, blur: blur)
+        if overlay.animatedStrips > 0 { field.alpha = 0 }
     }
 
     /// quick_replies: the loop's reset as a list scroll — a snapshot of the history lies over it, every message the
@@ -3226,8 +3868,10 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         self.demoKeyboardObserver = NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main, using: { [weak self] notification in
-            if let frame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
-                self?.demoKeyboardFrame = frame
+            if let self, let frame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+                self.demoKeyboardFrame = frame
+                let duration = (notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? NSNumber)?.doubleValue ?? 0
+                self.log("systemKeyboard " + self.jsonLine(["at": self.round3(self.now), "top": self.round1(frame.minY), "height": self.round1(frame.height), "duration": duration]))
             }
         })
     }
@@ -3450,7 +4094,7 @@ final class OfflineDemoScriptRunner: NSObject {
         historyView.transform = original.concatenating(CGAffineTransform(translationX: 0.0, y: distance))
         let start = self.now
         let visibleBefore = self.targets.visibleMessages().map { $0.id }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId])
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 historyView.isHidden = false
@@ -3558,7 +4202,7 @@ final class OfflineDemoScriptRunner: NSObject {
     /// `after` (effects): dated just after the session's fixed send time (an answer to a sent message) instead of
     /// just before it (business_bots' arrivals precede the sends).
     /// `now` (message_privacy): dated now — after the chat's sends so far, before the next one.
-    func deliver(index: Int, after: Bool = false, now: Bool = false, unseen: Bool = false) {
+    func deliver(index: Int, after: Bool = false, now: Bool = false, unseen: Bool = false, cue: String? = nil) {
         let arrivals = TelegramOfflineDemo.arrivals
         guard index >= 0 && index < arrivals.count else {
             self.fail("deliver: no arrival \(index) (\(arrivals.count) in the profile)")
@@ -3586,18 +4230,25 @@ final class OfflineDemoScriptRunner: NSObject {
             interaction.seenOneTimeAnimatedMedia = interaction.seenOneTimeAnimatedMedia.filter { !($0.peerId == peerId && $0.namespace == Namespaces.Message.Cloud && $0.id >= 1_900_000) }
         }
         let start = self.now
+        let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
         let _ = (offlineDemoAddArrival(account: self.context.account, peerId: peerId, arrival: arrival, botId: botId, customEmojiIds: TelegramOfflineDemo.customEmojiFileIds, timestamp: timestamp)
-        |> deliverOnMainQueue).startStandalone(next: { [weak self] ids in
-            guard let self else {
-                return
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] ids in
+            guard let self, let pass, pass === self.messagePass, !self.didFinishPass else { return }
+            pass.owned.formUnion(ids)
+            if let cue {
+                guard ids.count == 1 else {
+                    self.fail("Expected one incoming message for \(cue)")
+                    return
+                }
+                pass.inFlight.remove(cue)
+                self.messageEvent("received", cue: cue, ids: Array(ids))
+                self.timeline?.didComplete(cue, at: self.now)
             }
             self.log("command deliver \(index): ids \(ids.map { $0.id }), stored \(self.round3((self.now - start) * 1000.0)) ms after the command")
         })
     }
 
-    /// voice_to_text: `peerName` shows `action` in the title of its chat ("recording audio..."), or nothing ("none").
-    /// Lift the button's →A symbol while the recording comes in, then settle
-    /// back to its real location immediately before the transcription tap.
     private func voiceTranscriptionHint(_ params: [String: OfflineDemoScript.JSONValue]) {
         guard let button = try? self.targets.resolve("chat.message[0].transcribe"),
               let window = button.window else {
@@ -3607,6 +4258,19 @@ final class OfflineDemoScriptRunner: NSObject {
         let start = self.now
         let duration = params["duration"]?.doubleValue ?? 1.06
         let origin = button.center
+        if params["liveButton"]?.boolValue == true {
+            // Keep the real transcription component in its bubble, including
+            // its theme, glyph and current appearance. Never hide or clone it.
+            let emphasis = CAKeyframeAnimation(keyPath: "transform.scale")
+            emphasis.values = [1.0, 1.21, 1.0]
+            emphasis.keyTimes = [0, 0.39, 1]
+            emphasis.timingFunctions = [CAMediaTimingFunction(controlPoints: 0.26, 0, 0.19, 1),
+                                       CAMediaTimingFunction(controlPoints: 0.32, 0, 0.18, 1)]
+            emphasis.duration = duration
+            button.view.layer.add(emphasis, forKey: "offlineDemo.transcription.focus")
+            self.log("voiceTranscriptionHint live button from \(origin) for \(duration) s")
+            return
+        }
         let destination = CGPoint(x: min(window.bounds.width - 79.0, origin.x + 70.0), y: origin.y - 56.0)
         let holder = CATransformLayer()
         holder.bounds = CGRect(x: 0.0, y: 0.0, width: 112.0, height: 78.0)
@@ -3839,12 +4503,100 @@ final class OfflineDemoScriptRunner: NSObject {
     private static var demoEffectFrames: [String: (frames: [CGImage], fps: Double)] = [:]
     private static var demoEffectPending = Set<String>()
 
-    /// effects stage 2 (DECISIONS 46): `ChatMessageItemView.offlineDemoEffectLayer` — an effect whose frames exist plays as a
-    /// discrete `contents` keyframe animation (one key per lottie frame at the file's frame rate, at the renderer's
-    /// 1.4 px/pt); the first play of an effect file renders its frames off the main thread and lets the app's renderer
-    /// play it. The simulator's renderer dropped a frame every ~10 frames during the strawberry effect (take 04:40).
+    private func warmEffect(path: String, pixelSize: CGSize) {
+        if !OfflineDemoScriptRunner.demoEffectPending.contains(path) {
+            OfflineDemoScriptRunner.demoEffectPending.insert(path)
+            let started = CACurrentMediaTime()
+            let size = CGSize(width: floor(pixelSize.width), height: floor(pixelSize.height))
+            DispatchQueue.global(qos: .utility).async { [weak self] in
+                var rendered: [CGImage] = []
+                var fps = 60.0
+                if let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let instance = makeLottieInstance(data: TGGUnzipData(data, 32 * 1024 * 1024) ?? data, fitzModifier: .none, colorReplacements: nil) {
+                    fps = Double(max(1, instance.frameRate))
+                    for index in 0 ..< Int(instance.frameCount) {
+                        guard let context = DrawingContext(size: size, scale: 1.0, opaque: false, clear: true) else {
+                            rendered = []
+                            break
+                        }
+                        instance.renderFrame(with: Int32(index), into: context.bytes.assumingMemoryBound(to: UInt8.self), width: Int32(size.width), height: Int32(size.height), bytesPerRow: Int32(context.bytesPerRow))
+                        guard let image = context.generateImage()?.cgImage else {
+                            rendered = []
+                            break
+                        }
+                        rendered.append(image)
+                    }
+                }
+                let frames = rendered
+                let frameRate = fps
+                DispatchQueue.main.async {
+                    OfflineDemoScriptRunner.demoEffectPending.remove(path)
+                    if !frames.isEmpty {
+                        OfflineDemoScriptRunner.demoEffectFrames[path] = (frames, frameRate)
+                    }
+                    self?.log("effect: \((path as NSString).lastPathComponent) prerendered \(frames.count) frames \(Int(size.width))x\(Int(size.height)) at \(Int(frameRate)) fps in \(Int((CACurrentMediaTime() - started) * 1000.0)) ms")
+                }
+            }
+        }
+    }
+
+    private func playWarmedEffect(_ entry: (frames: [CGImage], fps: Double)) -> (CALayer, Double) {
+        // Handing CA 180 images at once stalls the display link
+        // at precisely the moment the bubble enters. Reuse the
+        // warmed frames on the same display clock as scrolling.
+        let layer = CALayer()
+        layer.contentsGravity = .resizeAspect
+        layer.contents = entry.frames[0]
+        let start = self.now
+        let duration = Double(entry.frames.count) / entry.fps
+        var previous = 0
+        self.animations.append((end: start + duration, update: { [weak layer] now in
+            guard let layer else { return }
+            let frame = min(entry.frames.count - 1, max(0, Int(((now - start) * entry.fps).rounded())))
+            guard frame != previous else { return }
+            previous = frame
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            layer.contents = entry.frames[frame]
+            CATransaction.commit()
+        }))
+        return (layer, duration)
+    }
+
     func installEffectPrerender() {
+        ChatSendMessageContextScreenDemo.previewEffect = nil
+        if self.script.warmup && self.script.beats.contains(where: { $0.cue?.tracksEffect == true }) {
+            ChatSendMessageContextScreenDemo.previewEffect = { [weak self] path, pixelSize in
+                guard let self, !self.didFinishPass else { return nil }
+                let entry = OfflineDemoScriptRunner.demoEffectFrames[path]
+                self.log("previewEffect " + self.jsonLine(["at": self.round3(self.now),
+                    "frames": entry?.frames.count ?? 0, "fps": entry?.fps ?? 0.0]))
+                if let entry, !entry.frames.isEmpty {
+                    return self.playWarmedEffect(entry)
+                }
+                if self.isWarmUp {
+                    self.warmEffect(path: path, pixelSize: pixelSize)
+                } else {
+                    self.fail("Effect preview was not warmed")
+                }
+                return nil
+            }
+        }
         ChatMessageItemView.offlineDemoEffectLayer = { [weak self] path, pixelSize in
+            // A tracked effect belongs to a single live message. Register its
+            // actual first frame, even when warm-up is using the stock renderer.
+            if let self, let cue = self.messagePass.awaitingEffect, !self.didFinishPass {
+                let entry = OfflineDemoScriptRunner.demoEffectFrames[path]
+                self.messagePass.awaitingEffect = nil
+                self.messagePass.playing.insert(cue)
+                self.log("playback " + self.jsonLine(["id": cue, "at": self.round3(self.now),
+                    "frames": entry?.frames.count ?? 0, "fps": entry?.fps ?? 0.0]))
+                if let entry, !entry.frames.isEmpty {
+                    return self.playWarmedEffect(entry)
+                } else if !self.isWarmUp {
+                    self.fail("Effect was not warmed for \(cue)")
+                    return nil
+                }
+            }
             if let entry = OfflineDemoScriptRunner.demoEffectFrames[path], !entry.frames.isEmpty {
                 let count = entry.frames.count
                 let layer = CALayer()
@@ -3867,39 +4619,7 @@ final class OfflineDemoScriptRunner: NSObject {
                 self?.log("effect: \((path as NSString).lastPathComponent) from \(count) prerendered frames at \(Int(entry.fps)) fps")
                 return (layer, animation.duration)
             }
-            if !OfflineDemoScriptRunner.demoEffectPending.contains(path) {
-                OfflineDemoScriptRunner.demoEffectPending.insert(path)
-                let started = CACurrentMediaTime()
-                let size = CGSize(width: floor(pixelSize.width), height: floor(pixelSize.height))
-                DispatchQueue.global(qos: .utility).async {
-                    var rendered: [CGImage] = []
-                    var fps = 60.0
-                    if let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let instance = makeLottieInstance(data: TGGUnzipData(data, 32 * 1024 * 1024) ?? data, fitzModifier: .none, colorReplacements: nil) {
-                        fps = Double(max(1, instance.frameRate))
-                        for index in 0 ..< Int(instance.frameCount) {
-                            guard let context = DrawingContext(size: size, scale: 1.0, opaque: false, clear: true) else {
-                                rendered = []
-                                break
-                            }
-                            instance.renderFrame(with: Int32(index), into: context.bytes.assumingMemoryBound(to: UInt8.self), width: Int32(size.width), height: Int32(size.height), bytesPerRow: Int32(context.bytesPerRow))
-                            guard let image = context.generateImage()?.cgImage else {
-                                rendered = []
-                                break
-                            }
-                            rendered.append(image)
-                        }
-                    }
-                    let frames = rendered
-                    let frameRate = fps
-                    DispatchQueue.main.async {
-                        OfflineDemoScriptRunner.demoEffectPending.remove(path)
-                        if !frames.isEmpty {
-                            OfflineDemoScriptRunner.demoEffectFrames[path] = (frames, frameRate)
-                        }
-                        self?.log("effect: \((path as NSString).lastPathComponent) prerendered \(frames.count) frames \(Int(size.width))x\(Int(size.height)) at \(Int(frameRate)) fps in \(Int((CACurrentMediaTime() - started) * 1000.0)) ms")
-                    }
-                }
-            }
+            self?.warmEffect(path: path, pixelSize: pixelSize)
             return nil
         }
         self.log("command prerenderEffects: armed")
@@ -4156,51 +4876,49 @@ final class OfflineDemoScriptRunner: NSObject {
             return
         }
         let tileSize = item.convert(item.bounds, to: window.layer).size
+        // A tap inserts its attachment on touch-up. Let TextKit decide
+        // which line it occupies, then mirror that exact animation surface
+        // until it lands. A caret measured on touch-down predates wrapping.
+        func attachments(in root: UIView) -> [EmojiTextAttachmentView] {
+            if let emoji = root as? EmojiTextAttachmentView { return [emoji] }
+            return root.subviews.flatMap { attachments(in: $0) }
+        }
+        let existing = Set(attachments(in: inputView).map { ObjectIdentifier($0) })
+        let start = self.now
+        let travel = 0.30 * self.script.nativeDurationScale
+        let limit = start + travel * 0.55
+        var launched = false
+        self.animations.append((end: limit, update: { [weak self, weak inputView, weak window] now in
+            guard !launched, let self, let inputView, let window else { return }
+            let inserted = attachments(in: inputView).filter { !existing.contains(ObjectIdentifier($0)) }
+            guard let emoji = inserted.last, emoji.window === window, !emoji.bounds.isEmpty else {
+                if now >= limit {
+                    self.fail("emoji flight: no attachment after the tile tap")
+                }
+                return
+            }
+            launched = true
+            self.flyEmoji(emoji, from: sourceCenter, size: tileSize, in: window, duration: max(0.12, travel - (now - start)))
+        }))
+    }
+
+    private func flyEmoji(_ emoji: EmojiTextAttachmentView, from sourceCenter: CGPoint, size tileSize: CGSize, in window: UIWindow, duration: Double) {
+        let landing = emoji.convert(emoji.bounds, to: window)
+        let targetCenter = CGPoint(x: landing.midX, y: landing.midY)
         let snap = UIView(frame: CGRect(origin: .zero, size: tileSize))
         snap.center = sourceCenter
-        snap.layer.contents = item.contents
-        let previousRefresh = item.onContentsUpdate
-        item.onContentsUpdate = { [weak item, weak snap] in
-            previousRefresh()
-            guard let item, let snap else { return }
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            snap.layer.contents = item.contents
-            CATransaction.commit()
-        }
-        snap.layer.contentsScale = item.contentsScale
+        snap.layer.contentsScale = emoji.contentLayer.contentsScale
         snap.layer.contentsGravity = .resizeAspect
         snap.isUserInteractionEnabled = false
         snap.layer.zPosition = 500.0
         window.addSubview(snap)
-        // The input's insertion point includes the advance of the final space and
-        // any previous custom emoji. usedRect neglects trailing whitespace.
-        let caret = textView.caretRect(for: textView.endOfDocument)
-        let cursor = textView.convert(caret, to: window)
-        let textFrame = textView.convert(textView.bounds, to: window)
-        let start = textView.convert(textView.caretRect(for: textView.beginningOfDocument), to: window)
-        let rtl = cursor.minX < start.minX
-        let targetX = rtl ? max(textFrame.minX + 11.0, cursor.minX - 10.5) : min(textFrame.maxX - 11.0, max(textFrame.minX, cursor.minX) + 10.5)
-        let targetCenter = CGPoint(x: targetX, y: textFrame.midY)
-        // The edit is committed as soon as the keyboard recognizes the hit.
-        // Keep the insertion point clear until the flying tile reaches it.
-        if inputView.layer.mask == nil, cursor.minX > textFrame.minX + 1.0 {
-            let landing = inputView.convert(cursor, from: window)
-            let clip = CALayer()
-            clip.backgroundColor = UIColor.black.cgColor
-            let left = rtl ? landing.maxX : inputView.bounds.minX - 12.0
-            let right = rtl ? inputView.bounds.maxX + 12.0 : landing.minX
-            clip.frame = CGRect(x: left, y: inputView.bounds.minY - 12.0, width: max(1.0, right - left), height: inputView.bounds.height + 24.0)
-            inputView.layer.mask = clip
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.252) { [weak inputView] in
-                guard let inputView, inputView.layer.mask === clip else { return }
-                CATransaction.begin()
-                CATransaction.setDisableActions(true)
-                inputView.layer.mask = nil
-                CATransaction.commit()
-            }
-        }
-        self.log("emoji flight: transparent tile to \(targetCenter)")
+        let previousAlpha = emoji.alpha
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        emoji.alpha = 0
+        emoji.contentLayer.mirrorLayer = snap.layer
+        CATransaction.commit()
+        self.log("emoji flight: attachment at \(targetCenter)")
         let control = CGPoint(
             x: targetCenter.x + (sourceCenter.x - targetCenter.x) * 0.19,
             y: targetCenter.y + max(31.0, (sourceCenter.y - targetCenter.y) * 0.24)
@@ -4209,7 +4927,6 @@ final class OfflineDemoScriptRunner: NSObject {
         path.move(to: sourceCenter)
         path.addQuadCurve(to: targetCenter, controlPoint: control)
 
-        let duration: Double = 0.30
         let pos = CAKeyframeAnimation(keyPath: "position")
         pos.path = path.cgPath
         pos.duration = duration
@@ -4218,27 +4935,29 @@ final class OfflineDemoScriptRunner: NSObject {
         pos.isRemovedOnCompletion = false
 
         let scale = CAKeyframeAnimation(keyPath: "transform.scale")
-        scale.values = [1.0, 1.96, NSNumber(value: Double(21.0 / max(1.0, tileSize.width)))]
+        scale.values = [1.0, 1.96, NSNumber(value: Double(landing.width / max(1.0, tileSize.width)))]
         scale.keyTimes = [0.0, 0.48, 1.0]
         scale.duration = duration
         scale.timingFunction = CAMediaTimingFunction(name: .easeOut)
         scale.fillMode = .forwards
         scale.isRemovedOnCompletion = false
 
-        let opacity = CAKeyframeAnimation(keyPath: "opacity")
-        opacity.values = [1.0, 1.0, 0.0]
-        opacity.keyTimes = [0.0, 0.82, 1.0]
-        opacity.duration = duration
-        opacity.fillMode = .forwards
-        opacity.isRemovedOnCompletion = false
-
+        CATransaction.begin()
+        CATransaction.setCompletionBlock { [weak self, weak emoji, weak window] in
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            emoji?.contentLayer.mirrorLayer = nil
+            emoji?.alpha = previousAlpha
+            snap.removeFromSuperview()
+            CATransaction.commit()
+            guard let self, let emoji, let window, emoji.window === window else { return }
+            let final = emoji.convert(emoji.bounds, to: window)
+            let error = hypot(final.midX - targetCenter.x, final.midY - targetCenter.y)
+            self.log("emojiLanding " + self.jsonLine(["at": self.round3(self.now), "errorPt": self.round1(error), "x": self.round1(final.midX), "y": self.round1(final.midY)]))
+        }
         snap.layer.add(pos, forKey: "demoEmojiFlyPos")
         snap.layer.add(scale, forKey: "demoEmojiFlyScale")
-        snap.layer.add(opacity, forKey: "demoEmojiFlyAlpha")
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration + 0.03) { [weak item] in
-            item?.onContentsUpdate = previousRefresh
-            snap.removeFromSuperview()
-        }
+        CATransaction.commit()
     }
 
     private func installSyncBar() {
@@ -4299,7 +5018,57 @@ final class OfflineDemoScriptRunner: NSObject {
         }
         let path = beat.params?["path"]?.arrayValue?.compactMap { $0.stringValue }
         self.logBeat(beat, index: index, scheduled: scheduled, actual: self.now, fields: ["screen": screen])
-        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: beat.params?["animated"]?.boolValue ?? true, settle: 0.0) { [weak self] ok in
+        if screen == "settings", beat.cue?.stage != nil, let scroll,
+           let profile = self.rootController?.accountSettingsController as? PeerInfoScreenImpl {
+            // Restore the underlying screen before it slides back into view.
+            self.applyProfileScroll(profile, scroll)
+        }
+        let turn = beat.params?["storyTurn"]?.stringValue
+        let animated = turn == nil && (beat.params?["animated"]?.boolValue ?? true)
+        if let turn {
+            guard self.storyTurn == nil, let outgoing = self.targets.topController,
+                  let navigation = self.navigationController, let id = beat.cue?.id,
+                  let height = self.script.usefulHeight, turn == "next" || turn == "previous",
+                  let transition = OfflineDemoStoryTurn(controller: outgoing, navigation: navigation, height: CGFloat(height)) else {
+                self.fail("beat \(index): no live pair for a Stories transition")
+                return
+            }
+            self.storyTurn = transition
+            let move = beat.motion?.move
+            let duration = move?.duration ?? (0.4 * self.script.nativeDurationScale)
+            transition.prepare(controller: outgoing, backwards: turn == "previous", duration: duration, move: move, started: { [weak self] in
+                guard let self else { return }
+                self.log("storyTurn " + self.jsonLine(["id": id, "direction": turn, "at": self.round3(self.now), "duration": duration]))
+            }, completed: { [weak self, weak transition] finished in
+                guard let self, let transition, self.storyTurn === transition else { return }
+                self.storyTurn = nil
+                if !finished { self.fail("beat \(index): story transition interrupted") }
+            })
+        }
+        if screen == "resumeSettings" {
+            guard let restore = self.restoreScreen else {
+                self.fail("no saved settings controller")
+                return
+            }
+            self.restoreScreen = nil
+            restore(animated)
+            self.log("navigation " + self.jsonLine(["id": beat.cue?.id ?? "", "screen": screen, "at": self.round3(self.now)]))
+            return
+        }
+        if beat.params?["remember"]?.boolValue == true, let navigation = self.navigationController {
+            let stack = navigation.viewControllers
+            self.restoreScreen = { [weak navigation] animated in
+                navigation?.setViewControllers(stack, animated: animated)
+            }
+        }
+        let stage = self.stage
+        stage.navigatingScreen(true)
+        self.navigate(screen: screen, peer: beat.peer ?? beat.params?["peer"]?.stringValue, folder: beat.folder ?? beat.params?["folder"]?.stringValue, path: path, scroll: scroll, animated: animated, settle: 0.0) { [weak self, weak stage] ok in
+            guard let stage, self?.stage === stage else { return }
+            stage.navigatingScreen(false)
+            if let self, ok, beat.cue?.stage != nil {
+                self.log("navigation " + self.jsonLine(["id": beat.cue?.id ?? "", "screen": screen, "at": self.round3(self.now)]))
+            }
             if !ok {
                 self?.fail("beat \(index): could not open \(screen)")
             }
@@ -4329,6 +5098,266 @@ final class OfflineDemoScriptRunner: NSObject {
     }
 
     // MARK: - Commands
+
+    // Each run owns its own native enqueue receipts. Neither pending messages
+    // left by a different action nor callbacks from the warm-up can satisfy a cue.
+    private final class MessagePass {
+        var payment: (peer: EnginePeer.Id, from: CGPoint, to: CGPoint)?
+        var caption: (peer: EnginePeer.Id, text: NSAttributedString)?
+        var armed: (cue: String, peer: EnginePeer.Id)?
+        var shortcut: (cue: String, peer: EnginePeer.Id)?
+        var pending: [String: [EngineMessage.Id]] = [:]
+        var owned = Set<EngineMessage.Id>()
+        var sent = Set<EngineMessage.Id>()
+        var inFlight = Set<String>()
+        var awaitingEffect: String?
+        var playing = Set<String>()
+        var dissolved = Set<String>()
+    }
+
+    private var messagePass = MessagePass()
+    private var paymentStar: CGImage?
+
+    func takeAttachmentCaption(for peer: EnginePeer.Id?) -> NSAttributedString? {
+        guard let peer, let caption = self.messagePass.caption, caption.peer == peer,
+              let action = self.messagePass.armed, action.peer == peer else { return nil }
+        self.messagePass.caption = nil
+        self.log("attachment caption handed to " + action.cue)
+        return caption.text
+    }
+
+    private func installMessageReceipts() {
+        let pass = self.messagePass
+        guard let timeline = self.timeline else { return }
+        TelegramOfflineDemo.captureGeneratedMessages = { [weak self, weak pass, weak timeline] ids in
+            guard let self, let pass, let timeline, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            if let action = pass.shortcut {
+                guard !ids.isEmpty, Set(ids).count == ids.count, pass.owned.isDisjoint(with: ids),
+                      ids.allSatisfy({ $0.peerId == action.peer && $0.namespace == Namespaces.Message.Cloud }) else {
+                    self.fail("invalid quick reply for " + action.cue)
+                    return
+                }
+                pass.shortcut = nil
+                pass.sent.formUnion(ids)
+                pass.inFlight.remove(action.cue)
+                self.messageEvent("shortcut", cue: action.cue, ids: ids)
+                timeline.didComplete(action.cue, at: self.now)
+            }
+            pass.owned.formUnion(ids)
+        }
+        TelegramOfflineDemo.captureEnqueue = { [weak self, weak pass, weak timeline] peer in
+            guard let self, let pass, let timeline, self.messagePass === pass else { return nil }
+            guard let action = pass.armed, action.peer == peer else {
+                self.fail("unexpected native enqueue without a matching send cue")
+                return nil
+            }
+            pass.armed = nil
+            return { [weak self, weak pass, weak timeline] result in
+                guard let self, let pass, let timeline, self.messagePass === pass,
+                      !self.didFinishPass, !self.isAborted else { return }
+                let ids = result.compactMap { $0 }
+                guard !ids.isEmpty, ids.count == result.count, Set(ids).count == ids.count,
+                      ids.allSatisfy({ $0.peerId == peer && $0.namespace == Namespaces.Message.Local }) else {
+                    self.fail("invalid native enqueue for \(action.cue)")
+                    return
+                }
+                pass.pending[action.cue] = ids
+                pass.inFlight.remove(action.cue)
+                self.messageEvent("enqueued", cue: action.cue, ids: ids)
+                timeline.didComplete(action.cue, at: self.now)
+                if let payment = pass.payment, payment.peer == peer {
+                    pass.payment = nil
+                    self.playPaymentStars(cue: action.cue, from: payment.from, to: payment.to)
+                }
+            }
+        }
+    }
+
+    // Marat's five arcs expressed relative to the price pill and the recipient.
+    // The Stars icon and the reaction burst are Telegram's bundled resources.
+    private func playPaymentStars(cue: String, from source: CGPoint, to target: CGPoint) {
+        guard let chat = self.targets.currentChat, let image = self.paymentStar,
+              let path = Bundle.main.path(forResource: "star_reaction_effect", ofType: "tgs"),
+              let burst = Self.demoEffectFrames[path], !burst.frames.isEmpty else {
+            self.fail("paymentStars: native effect was not warmed")
+            return
+        }
+        let arcs: [(delay: CGFloat, span: CGFloat, ax: CGFloat, ay: CGFloat, bx: CGFloat, by: CGFloat, size: CGFloat, spin: CGFloat)] = [
+            (-9, 64, 11, -242, -78, 120, 57, 24), (-1, 71, -55, -176, -110, 117, 68, -18),
+            (3, 70, 21, -201, 6, 92, 53, 17), (-4, 77, -165, -88, -238, 95, 68, -22),
+            (8, 65, -84, -72, -149, 172, 55, 30)
+        ]
+        let host = CALayer()
+        host.frame = chat.view.bounds
+        chat.view.layer.addSublayer(host)
+        let stars = arcs.map { arc -> CALayer in
+            let star = CALayer()
+            star.contents = image
+            star.bounds = CGRect(x: 0, y: 0, width: arc.size, height: arc.size)
+            star.opacity = 0
+            star.shadowColor = UIColor.black.cgColor
+            star.shadowOffset = CGSize(width: 0, height: 1.5)
+            star.shadowRadius = 2
+            star.shadowOpacity = 0.13
+            host.addSublayer(star)
+            return star
+        }
+        let hit = CALayer()
+        hit.bounds = CGRect(x: 0, y: 0, width: 112, height: 112)
+        hit.position = target
+        host.addSublayer(hit)
+        let start = self.now
+        let end = start + 2.15
+        let direction: CGFloat = target.x < host.bounds.midX ? -1 : 1
+        func smooth(_ value: CGFloat) -> CGFloat {
+            let x = min(1, max(0, value))
+            return x * x * (3 - 2 * x)
+        }
+        self.log("paymentStars " + self.jsonLine(["id": cue, "at": self.round3(start), "end": self.round3(end),
+            "from": [source.x, source.y], "to": [target.x, target.y], "count": stars.count, "burstFrames": burst.frames.count]))
+        // Commit all five paths together. Delivery callbacks can occupy a UI
+        // tick without stopping the render server mid-flight.
+        for (star, arc) in zip(stars, arcs) {
+            var positions: [NSValue] = []
+            var transforms: [NSValue] = []
+            var opacity: [NSNumber] = []
+            for step in 0 ... Int(arc.span) {
+                let t = CGFloat(step) / arc.span
+                let u = 0.48 * t + 0.52 * smooth(t)
+                let a = 1 - u
+                func coordinate(_ start: CGFloat, _ first: CGFloat, _ last: CGFloat, _ end: CGFloat) -> CGFloat {
+                    let left = a * a * (a * start + 3 * u * first)
+                    let right = u * u * (3 * a * last + u * end)
+                    return left + right
+                }
+                let position = CGPoint(x: coordinate(source.x, source.x + direction * arc.ax, target.x + direction * arc.bx, target.x),
+                                       y: coordinate(source.y, source.y + arc.ay, target.y + arc.by, target.y))
+                positions.append(NSValue(cgPoint: position))
+                let appear = smooth(t / 0.15)
+                let fade = smooth((1 - t) / 0.17)
+                let lift = 1 + 0.12 * sin(smooth((t - 0.12) / 0.31) * .pi)
+                let scale = (0.15 + 0.85 * appear) * (0.31 + 0.69 * fade) * lift
+                let angle = -direction * arc.spin * .pi / 180 * sin(.pi * (t * 1.6 - 0.2))
+                let transform = CGAffineTransform(rotationAngle: angle).scaledBy(x: scale, y: scale)
+                transforms.append(NSValue(caTransform3D: CATransform3DMakeAffineTransform(transform)))
+                opacity.append(NSNumber(value: Double(appear * fade)))
+            }
+            func track(_ key: String, _ values: [Any]) -> CAKeyframeAnimation {
+                let animation = CAKeyframeAnimation(keyPath: key)
+                animation.values = values
+                animation.duration = Double(arc.span) / 60
+                return animation
+            }
+            let flight = CAAnimationGroup()
+            flight.animations = [track("position", positions), track("transform", transforms), track("opacity", opacity)]
+            flight.duration = Double(arc.span) / 60
+            flight.beginTime = star.convertTime(CACurrentMediaTime(), from: nil) + Double(17 + arc.delay) / 60
+            star.add(flight, forKey: "paidMessage")
+        }
+        self.animations.append((end: end, update: { now in
+            if now >= end {
+                host.removeFromSuperlayer()
+                return
+            }
+            let frame = CGFloat((now - start) * 60) - 17
+            if frame >= 50 {
+                CATransaction.begin()
+                CATransaction.setDisableActions(true)
+                let index = min(burst.frames.count - 1, Int((frame - 50) * CGFloat(burst.frames.count) / 62))
+                hit.contents = burst.frames[index]
+                CATransaction.commit()
+            }
+        }))
+    }
+
+    private func messageEvent(_ event: String, cue: String, ids: [EngineMessage.Id]) {
+        self.log("message " + self.jsonLine([
+            "event": event, "cue": cue, "at": self.round3(self.now),
+            "ids": ids.map { "\($0.peerId.toInt64()):\($0.namespace):\($0.id)" }
+        ]))
+    }
+
+    // A reply in the open chat participates in the same pass as an outgoing
+    // gesture. Its reference is resolved before inserting anything in history.
+    private func deliverReply(cue: String, params: [String: OfflineDemoScript.JSONValue], message: Int) {
+        guard let peer = self.targets.currentChat?.chatLocation.peerId,
+              let name = params["peer"]?.stringValue, TelegramOfflineDemo.peerIdsByName[name] == peer,
+              let from = params["from"]?.stringValue, let author = TelegramOfflineDemo.peerIdsByName[from],
+              let text = params["text"]?.stringValue, !text.isEmpty,
+              let target = self.demoHistoryMessage(message)?.id, target.peerId == peer else {
+            self.fail("invalid incoming reply for \(cue)")
+            return
+        }
+        let pass = self.messagePass
+        pass.inFlight.insert(cue)
+        let timestamp = (TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)) - 1
+        let _ = (offlineDemoDeliverIncomingMessage(account: self.context.account, peerId: peer, authorId: author,
+            text: text, translations: [:], timestamp: timestamp, replyTo: target, notify: false)
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted else { return }
+            pass.owned.insert(id)
+            pass.inFlight.remove(cue)
+            self.messageEvent("received", cue: cue, ids: [id])
+            self.timeline?.didComplete(cue, at: self.now)
+        })
+    }
+
+    private func confirmEnqueued(_ cue: OfflineDemoTimeline.Cue, read: Bool, newest: Bool) {
+        let pass = self.messagePass
+        guard let source = cue.when, let ids = pass.pending.removeValue(forKey: source),
+              let peer = self.targets.currentChat?.chatLocation.peerId, ids.first?.peerId == peer else {
+            self.fail("no native receipt for \(cue.id)")
+            return
+        }
+        pass.inFlight.insert(cue.id)
+        let _ = (offlineDemoConfirmEnqueuedMessages(account: self.context.account, ids: ids, markRead: read, newest: newest)
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] confirmed in
+            guard let self, let pass, self.messagePass === pass, !self.didFinishPass else { return }
+            guard confirmed.count == ids.count, pass.owned.isDisjoint(with: confirmed) else {
+                self.fail("confirmation failed for \(source)")
+                return
+            }
+            pass.owned.formUnion(confirmed)
+            pass.sent.formUnion(confirmed)
+            pass.inFlight.remove(cue.id)
+            self.log("command confirmSentMessages: \(ids.map { $0.id }) read=\(read) at \(self.round3(self.now))")
+            self.messageEvent("confirmed", cue: cue.id, ids: confirmed)
+            self.timeline?.didComplete(cue.id, at: self.now)
+        })
+    }
+
+    func ownsDemoMessage(_ id: EngineMessage.Id, includeLegacyHistory: Bool = false) -> Bool {
+        if self.timeline == nil { return includeLegacyHistory || Self.isSessionMessage(id) }
+        return self.messagePass.owned.contains(id)
+    }
+
+    func removePassMessages(peerIds: [EnginePeer.Id], cue: String? = nil, includeIncoming: Bool = false) -> Signal<Void, NoError> {
+        guard let timeline = self.timeline else {
+            return offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: peerIds)
+        }
+        let pass = self.messagePass
+        // A loop may also remove arrivals from this pass. Earlier chat history
+        // is never in scope, even when it contains other outgoing messages.
+        let scope = cue == nil || includeIncoming ? pass.owned : pass.sent
+        let ids = scope.filter { peerIds.contains($0.peerId) }
+        if let cue { pass.inFlight.insert(cue) }
+        return offlineDemoRemoveMessages(account: self.context.account, ids: Array(ids))
+        |> deliverOnMainQueue
+        |> map { [weak self, weak pass, weak timeline] removed -> Void in
+            guard let self, let pass, let timeline, self.messagePass === pass else { return }
+            guard removed else {
+                self.fail("could not restore the message history")
+                return
+            }
+            pass.owned.subtract(ids)
+            pass.sent.subtract(ids)
+            if let cue {
+                pass.inFlight.remove(cue)
+                self.messageEvent("removed", cue: cue, ids: Array(ids))
+                timeline.didComplete(cue, at: self.now)
+            }
+        }
+    }
 
     /// Offline a send is never answered: every pending outgoing message of the chat on screen becomes a sent one
     /// (clock to check), in place; `params.read` also marks it read (check-check). The Postbox holds the pending
@@ -4361,17 +5390,25 @@ final class OfflineDemoScriptRunner: NSObject {
     /// The away_message clip: an incoming text from the chat's peer, stored as the server would deliver it
     /// (`offlineDemoAddIncomingMessage`); `**…**` marks bold. Its time is the pinned send time (`sendTime`) plus
     /// `timestampOffset` seconds, or the clock's, so both bubbles read the same minute.
-    func injectMessage(markdown: String, timestampOffset: Int32) {
+    func injectMessage(markdown: String, timestampOffset: Int32, cue: String? = nil) {
         guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
             self.fail("injectMessage: no chat on screen")
             return
         }
         let (text, entities) = OfflineDemoScriptRunner.parseBoldMarkdown(markdown)
         let base = TelegramOfflineDemo.fixedSendTimestamp ?? Int32(Date().timeIntervalSince1970)
+        let pass = self.messagePass
+        if let cue { pass.inFlight.insert(cue) }
         let _ = (offlineDemoAddIncomingMessage(account: self.context.account, peerId: peerId, text: text, entities: entities, timestamp: base + timestampOffset)
-        |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
+        |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+            pass?.owned.insert(id)
             guard let self else {
                 return
+            }
+            if let cue, let pass, self.messagePass === pass, !self.didFinishPass, !self.isAborted {
+                pass.inFlight.remove(cue)
+                self.messageEvent("received", cue: cue, ids: [id])
+                self.timeline?.didComplete(cue, at: self.now)
             }
             self.log("command injectMessage: id \(id.id), \(text.count) chars, \(entities.count) entities, stored at \(self.round3(self.now))")
         })
@@ -4579,7 +5616,7 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 for (message, _) in item.content {
-                    if message.id.namespace == Namespaces.Message.Local || (message.id.namespace == Namespaces.Message.Cloud && message.id.id >= 1_000_000) {
+                    if self.ownsDemoMessage(message.id) {
                         stableIds.insert(message.stableId)
                     }
                 }
@@ -4587,7 +5624,7 @@ final class OfflineDemoScriptRunner: NSObject {
             chat.chatDisplayNode.historyNode.setCurrentDeleteAnimationCorrelationIds(stableIds)
             self.log("command clearChat: dust for \(stableIds.count) messages")
         }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        let _ = (self.removePassMessages(peerIds: [peerId])
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return
@@ -4767,8 +5804,10 @@ final class OfflineDemoScriptRunner: NSObject {
                     return
                 }
                 let timestamp = Int32(Date().timeIntervalSince1970)
+                let pass = self.messagePass
                 let _ = (offlineDemoDeliverIncomingMessage(account: account, peerId: peer.id, authorId: author.id, text: text, translations: translations, timestamp: timestamp)
-                |> deliverOnMainQueue).startStandalone(next: { [weak self] id in
+                |> deliverOnMainQueue).startStandalone(next: { [weak self, weak pass] id in
+                    pass?.owned.insert(id)
                     self?.log("command deliverIncomingMessage: id=\(id.id) in \(peerName) at \(self.map { "\($0.round3($0.now))" } ?? "?")")
                 })
             }
@@ -4822,7 +5861,148 @@ final class OfflineDemoScriptRunner: NSObject {
         }
     }
 
+    private var preparedAd: (id: Data, card: UIImageView)?
+
+    // Keep the sticker on its own clock. Only the localized card leaves the list.
+    private func flyAdToSticker(_ flight: OfflineDemoScript.JSONValue, params: [String: OfflineDemoScript.JSONValue]) {
+        guard let chat = self.targets.currentChat, let interaction = chat.controllerInteraction,
+              let index = params["message"]?.doubleValue, let sticker = self.demoHistoryMessage(Int(index))?.node as? ChatMessageAnimatedStickerItemNode,
+              let window = sticker.view.window, case let .array(samples) = flight,
+              let release = params["releaseFrame"]?.doubleValue, release >= 1, release < Double(samples.count) else {
+            self.fail("sticker flight: missing sticker or clock")
+            return
+        }
+        var ad: ChatMessageItemView?
+        chat.chatDisplayNode.historyNode.forEachVisibleMessageItemNode { node in
+            if node.item?.message.adAttribute != nil {
+                ad = node
+            }
+        }
+        guard let ad, let id = ad.item?.message.adAttribute?.opaqueId else {
+            self.fail("sticker flight: no sponsored card")
+            return
+        }
+        let frame = ad.view.convert(ad.contentFrame(), to: window)
+        // Avoid drawing the bubble on the tap tick. Only reuse the same
+        // localized message at the same size, and take its live position.
+        let card: UIImageView
+        if !self.isWarmUp, let prepared = self.preparedAd, prepared.id == id, prepared.card.bounds.size == frame.size {
+            card = prepared.card
+            card.frame = frame
+        } else if let snapshot = chat.demoSponsoredCard(ad) {
+            card = snapshot
+            card.layer.minificationFilter = .trilinear
+        } else {
+            self.fail("sticker flight: cannot lift sponsored card")
+            return
+        }
+        if self.isWarmUp {
+            self.preparedAd = (id, card)
+            self.log("sticker flight: prepared")
+            return
+        }
+        self.preparedAd = nil
+        var poses: [[CGFloat]] = []
+        for sample in samples {
+            guard case let .array(values) = sample, values.count == 7 else {
+                self.fail("sticker flight: invalid sample")
+                return
+            }
+            let pose = values.compactMap { $0.doubleValue.map { CGFloat($0) } }
+            guard pose.count == 7, pose.allSatisfy({ $0.isFinite }) else {
+                self.fail("sticker flight: invalid transform")
+                return
+            }
+            poses.append(pose)
+        }
+        let initial = card.frame
+        let anchor = sticker.view.convert(sticker.contentFrame(), to: window)
+        let start = self.now
+        let end = start + Double(poses.count) / 60.0
+        window.addSubview(card)
+        ad.view.isHidden = true
+        self.log("sticker flight: lifted \(initial) to \(anchor)")
+        var released = false
+        self.animations.append((end: end, update: { [weak self, weak sticker, weak window] now in
+            // A rounded frame can reach the end just before the floating-point
+            // deadline. The runner may call us once more on the next tick.
+            guard card.superview != nil else { return }
+            let frame = max(0, Int(((now - start) * 60.0).rounded()))
+            if !released && frame >= Int(release) {
+                released = true
+                TelegramOfflineDemo.liftsRemovedAd = false
+                interaction.openNoAdsDemo()
+                self?.log("sticker flight: released \(frame)")
+            }
+            guard frame < poses.count, now < end else {
+                card.removeFromSuperview()
+                self?.log("sticker flight: finished \(frame)")
+                return
+            }
+            guard let window, let sticker, sticker.view.window === window else {
+                card.removeFromSuperview()
+                self?.fail("sticker flight: sticker left the list")
+                return
+            }
+            // Two independent weights: lift off the original bubble and follow
+            // the list to its new layout. Positions and sizes are sticker units.
+            let p = poses[frame]
+            let target = sticker.view.convert(sticker.contentFrame(), to: window)
+            let x = anchor.minX + p[2] * anchor.width
+            let y = anchor.minY + p[3] * anchor.height + p[1] * (target.minY - anchor.minY)
+            let sx = 1.0 + p[0] * (p[4] * anchor.width / initial.width - 1.0)
+            let sy = 1.0 + p[0] * (p[5] * anchor.height / initial.height - 1.0)
+            card.center = CGPoint(x: initial.midX + p[0] * (x - initial.midX), y: initial.midY + p[0] * (y - initial.midY))
+            card.transform = CGAffineTransform(rotationAngle: p[6] * .pi / 180.0).scaledBy(x: sx, y: sy)
+        }))
+    }
+
     // MARK: more_upload
+
+    /// The file flight finishes while the history is still easing into place.
+    /// Keep the same live bubble until its chat cell takes over at the same origin.
+    func settleDemoFile(_ flight: UIView, into cell: UIView, completion: @escaping () -> Void) {
+        guard self.timeline != nil, self.script.draftAsCaption == true, self.displayLink != nil,
+              let parent = flight.superview, let window = parent.window, cell.window === window else {
+            completion()
+            return
+        }
+        let start = self.now
+        let easeDuration = 0.2
+        let deadline = start + 0.5
+        let tolerance = 0.5 / window.traitCollection.displayScale
+        let origin = flight.frame.origin
+        var finished = false
+        self.animations.append((end: deadline, update: { [weak self, weak flight, weak cell, weak parent] now in
+            guard !finished else { return }
+            guard let flight, let cell, let parent, flight.superview === parent, parent.window != nil, cell.window === parent.window else {
+                finished = true
+                completion()
+                return
+            }
+            // Follow the cell's model position as the caption clears.
+            let target = cell.convert(flight.bounds.origin, to: parent)
+            let t = CGFloat(min(1.0, max(0.0, (now - start) / easeDuration)))
+            let weight = t * t * (3.0 - 2.0 * t)
+            flight.frame.origin = CGPoint(x: origin.x + (target.x - origin.x) * weight,
+                                          y: origin.y + (target.y - origin.y) * weight)
+
+            // CoreList can still be scrolling even after the model reaches its
+            // destination. Hand off only when the rendered origins also match.
+            guard t >= 1.0 else { return }
+            var aligned = false
+            if let source = flight.layer.presentation(), let destination = cell.layer.presentation() {
+                let a = source.convert(source.bounds.origin, to: nil)
+                let b = destination.convert(source.bounds.origin, to: nil)
+                aligned = hypot(a.x - b.x, a.y - b.y) <= tolerance
+            }
+            if aligned || now >= deadline {
+                finished = true
+                self?.log("file landing: \(aligned ? "aligned" : "timeout") at \(now)")
+                completion()
+            }
+        }))
+    }
 
     fileprivate func demoRecordStartTops() {
         self.demoStartTops = [:]
@@ -4924,12 +6104,54 @@ final class OfflineDemoScriptRunner: NSObject {
         self.log("command restartDownload message \(n) at \(at) video \(seeked ? "\(videoAt ?? at)" : "not laid out") at \(self.round3(self.now))")
     }
 
-    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat) {
-        guard let peerId = self.targets.currentChat?.chatLocation.peerId else {
+    fileprivate func demoDeleteSent(toMessage: Int?, topOffset: CGFloat, cue: String? = nil, includeIncoming: Bool = false, dust: Bool = false, loadedBatch: Bool = false) {
+        guard let chat = self.targets.currentChat, let peerId = chat.chatLocation.peerId else {
             self.fail("deleteSent: no chat on screen")
             return
         }
-        let _ = (offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: [peerId])
+        if dust, let cue {
+            let history = chat.chatDisplayNode.historyNode
+            let pass = self.messagePass
+            let ids = (includeIncoming ? pass.owned : pass.sent).filter { $0.peerId == peerId }
+            var stableIds = Set<UInt32>()
+            func collect(_ node: ChatMessageItemView) {
+                guard let item = node.item, !node.isHidden, loadedBatch || node.view.window != nil else { return }
+                for (message, _) in item.content where ids.contains(message.id) {
+                    stableIds.insert(message.stableId)
+                }
+            }
+            if loadedBatch {
+                // A video can push the first bubble just beyond the viewport.
+                // Match the native dust renderer's loaded nodes, still requiring
+                // snapshots for every single ID owned by this pass.
+                history.forEachItemNode { node in
+                    if let message = node as? ChatMessageItemView { collect(message) }
+                }
+            } else {
+                history.forEachVisibleMessageItemNode(collect)
+            }
+            guard !ids.isEmpty, stableIds.count == ids.count, history.demoDustEvent == nil else {
+                self.fail("deleteSent: matched \(stableIds.count) of \(ids.count) messages for native dust")
+                return
+            }
+            // Register every bubble before the single Postbox transaction. The
+            // list owns both the particle effect and the collapse of the gap.
+            history.demoDustEvent = { [weak self, weak pass] snapshots in
+                guard let self, let pass, self.messagePass === pass, !self.didFinishPass else { return }
+                if let snapshots, snapshots != ids {
+                    self.fail("deleteSent: incomplete native dust batch")
+                    return
+                }
+                if snapshots == nil { pass.dissolved.insert(cue) }
+                self.log("dust " + self.jsonLine([
+                    "cue": cue, "event": snapshots == nil ? "finished" : "started",
+                    "at": self.round3(self.now),
+                    "ids": ids.map { "\($0.peerId.toInt64()):\($0.namespace):\($0.id)" }.sorted()
+                ]))
+            }
+            history.setCurrentDeleteAnimationCorrelationIds(stableIds)
+        }
+        let _ = (self.removePassMessages(peerIds: [peerId], cue: cue, includeIncoming: includeIncoming)
         |> deliverOnMainQueue).startStandalone(completed: { [weak self] in
             guard let self else {
                 return
@@ -4944,32 +6166,60 @@ final class OfflineDemoScriptRunner: NSObject {
         })
     }
 
+    private func zoomAnimation(_ zoomed: CATransform3D, inDuration: Double, hold: Double, outDuration: Double) -> CAKeyframeAnimation {
+        let total = inDuration + hold + outDuration
+        let animation = CAKeyframeAnimation(keyPath: "transform")
+        var values = [NSValue(caTransform3D: CATransform3DIdentity)]
+        var times: [NSNumber] = [0]
+        var curves: [CAMediaTimingFunction] = []
+        func phase(_ track: OfflineDemoMotion.Track?, start: Double, length: Double, expanding: Bool) {
+            let samples = track?.values ?? [0, 1]
+            let fallback: CAMediaTimingFunctionName = expanding ? .easeOut : .easeInEaseOut
+            for index in 1 ..< samples.count {
+                let progress = CGFloat(expanding ? samples[index] : 1 - samples[index])
+                // Interpolate both translation and scale to keep the pivot fixed.
+                var transform = CATransform3DIdentity
+                transform.m11 += (zoomed.m11 - 1) * progress
+                transform.m22 += (zoomed.m22 - 1) * progress
+                transform.m41 = zoomed.m41 * progress
+                transform.m42 = zoomed.m42 * progress
+                values.append(NSValue(caTransform3D: transform))
+                let time = start + length * (Double(index) / Double(samples.count - 1))
+                times.append(NSNumber(value: time / total))
+                curves.append(CAMediaTimingFunction(name: track == nil ? fallback : .linear))
+            }
+        }
+        phase(self.effectMotion?.zoomIn, start: 0, length: inDuration, expanding: true)
+        if hold > 0 {
+            values.append(NSValue(caTransform3D: zoomed))
+            times.append(NSNumber(value: (inDuration + hold) / total))
+            curves.append(CAMediaTimingFunction(name: .linear))
+        }
+        phase(self.effectMotion?.zoomOut, start: inDuration + hold, length: outDuration, expanding: false)
+        animation.values = values
+        animation.keyTimes = times
+        animation.timingFunctions = curves
+        animation.duration = total
+        return animation
+    }
+
     fileprivate func demoPillZoom(message n: Int, scale: Double, inDuration: Double, hold: Double, outDuration: Double) {
         guard let found = self.demoHistoryMessage(n), let node = found.node as? ChatMessageBubbleItemNode, let badge = node.contentNodes.compactMap({ ($0 as? ChatMessageMediaBubbleContentNode)?.demoBadgeNode }).first else {
             self.fail("pillZoom: message \(n) has no pill on screen")
             return
         }
         let layer = badge.layer
-        let highScale = UIScreen.main.scale * max(1.0, CGFloat(scale))
-        func boostScale(_ l: CALayer) {
-            l.contentsScale = max(l.contentsScale, highScale)
-            l.rasterizationScale = max(l.rasterizationScale, highScale)
-            for sub in l.sublayers ?? [] {
-                boostScale(sub)
-            }
-        }
-        boostScale(layer)
+        // The size and duration labels redraw independently as playback and
+        // download progress advance. Changing their contentsScale mid-draw
+        // shrinks the pending bitmap until the next update. Zoom the parent
+        // only, keeping each text node's native rendering scale throughout.
         let size = layer.bounds.size
         let dx = -size.width * layer.anchorPoint.x, dy = -size.height * layer.anchorPoint.y
         var zoomed = CATransform3DMakeTranslation(dx, dy, 0.0)
         zoomed = CATransform3DScale(zoomed, CGFloat(scale), CGFloat(scale), 1.0)
         zoomed = CATransform3DTranslate(zoomed, -dx, -dy, 0.0)
         let total = inDuration + hold + outDuration
-        let animation = CAKeyframeAnimation(keyPath: "transform")
-        animation.values = [CATransform3DIdentity, zoomed, zoomed, CATransform3DIdentity].map { NSValue(caTransform3D: $0) }
-        animation.keyTimes = [0.0, inDuration / total, (inDuration + hold) / total, 1.0].map { NSNumber(value: $0) }
-        animation.timingFunctions = [CAMediaTimingFunction(name: .easeOut), CAMediaTimingFunction(name: .linear), CAMediaTimingFunction(name: .easeInEaseOut)]
-        animation.duration = total
+        let animation = self.zoomAnimation(zoomed, inDuration: inDuration, hold: hold, outDuration: outDuration)
         layer.zPosition = 10.0
         layer.add(animation, forKey: "demoPillZoom")
         Queue.mainQueue().after(total) {
@@ -5002,11 +6252,7 @@ final class OfflineDemoScriptRunner: NSObject {
         zoomed = CATransform3DScale(zoomed, CGFloat(scale), CGFloat(scale), 1.0)
         zoomed = CATransform3DTranslate(zoomed, -dx, -dy, 0.0)
         let total = inDuration + hold + outDuration
-        let animation = CAKeyframeAnimation(keyPath: "transform")
-        animation.values = [CATransform3DIdentity, zoomed, zoomed, CATransform3DIdentity].map { NSValue(caTransform3D: $0) }
-        animation.keyTimes = [0.0, inDuration / total, (inDuration + hold) / total, 1.0].map { NSNumber(value: $0) }
-        animation.timingFunctions = [CAMediaTimingFunction(name: .easeOut), CAMediaTimingFunction(name: .linear), CAMediaTimingFunction(name: .easeInEaseOut)]
-        animation.duration = total
+        let animation = self.zoomAnimation(zoomed, inDuration: inDuration, hold: hold, outDuration: outDuration)
         layer.zPosition = 10.0
         layer.add(animation, forKey: "demoSizePulse")
         // the text drawn purple: a purple layer masked by the text's own rendering
@@ -5134,7 +6380,18 @@ final class OfflineDemoScriptRunner: NSObject {
                 return
             }
             let count = impl.currentFrameCount
-            let target = ((clock.frame + elapsed) % count + count) % count
+            var target = ((clock.frame + elapsed) % count + count) % count
+            if let styles = self.stickerMotion, let file = item.message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile {
+                for attribute in file.attributes {
+                    if case let .Sticker(emoji, _, _) = attribute, let style = styles[emoji] ?? styles["*"] {
+                        target = style.frame(at: self.tickClipTime, count: count)
+                        if !self.allStickersNodes.contains(impl) {
+                            self.log("motion " + self.jsonLine(["part": "sticker", "emoji": emoji, "rate": style.rate, "phase": style.phase, "frames": count, "at": self.round3(self.now)]))
+                        }
+                        break
+                    }
+                }
+            }
             if !self.allStickersNodes.contains(impl) {
                 impl.demoExternalClock = true
                 impl.play(firstFrame: false, fromIndex: target)
@@ -5189,7 +6446,8 @@ final class OfflineDemoScriptRunner: NSObject {
         animation.duration = duration
         animation.timingFunction = CAMediaTimingFunction(name: up ? .easeOut : .easeInEaseOut)
         layer.transform = target
-        layer.add(animation, forKey: "demoBubbleZoom")
+        let zoom = self.stage.bubbleZoom(animation, from: from, to: target)
+        layer.add(zoom, forKey: "demoBubbleZoom")
         if self.script.feature == "faster_download", n == 11 || n == 7 {
             // Keep the visual gutters as the document grows. Apply a presentation offset
             // in the history's own axis, without fighting the scrolling list's layout.
@@ -5211,8 +6469,12 @@ final class OfflineDemoScriptRunner: NSObject {
                     movement.fillMode = .forwards
                     movement.isRemovedOnCompletion = false
                 } else {
-                    guard let previous = siblingLayer.animation(forKey: roomKey) as? CABasicAnimation else { continue }
-                    movement.fromValue = previous.toValue
+                    // The stage may have replaced the outward animation by
+                    // sampled keys. Read the final additive offset in both cases.
+                    let previous = siblingLayer.animation(forKey: roomKey)
+                    guard let offset = (previous as? CABasicAnimation)?.toValue
+                        ?? (previous as? CAKeyframeAnimation)?.values?.last else { continue }
+                    movement.fromValue = offset
                     movement.toValue = NSNumber(value: 0.0)
                 }
                 siblingLayer.add(movement, forKey: roomKey)
@@ -5221,12 +6483,12 @@ final class OfflineDemoScriptRunner: NSObject {
         let shadow = CABasicAnimation(keyPath: "shadowOpacity")
         shadow.fromValue = layer.presentation()?.shadowOpacity ?? layer.shadowOpacity
         shadow.toValue = up ? 0.22 : 0.0
-        shadow.duration = duration
+        shadow.duration = zoom.duration
         layer.shadowOpacity = up ? 0.22 : 0.0
         layer.add(shadow, forKey: "demoBubbleZoomShadow")
         if !up {
             self.zoomBaseTransforms[key] = nil
-            Queue.mainQueue().after(duration) {
+            Queue.mainQueue().after(zoom.duration) {
                 layer.zPosition = 0.0
             }
         }
@@ -5466,6 +6728,15 @@ final class OfflineDemoScriptRunner: NSObject {
     /// ai_compose stage 2 (DECISIONS 6): the render-server table on the big custom emoji's inline layer (its frames
     /// prerendered at the emoji renderer's pixel size); a no-op while attached, re-attached to a re-made layer.
     private func pickUpBigCustomEmoji(_ driver: MessageStickerDriver) {
+        if self.script.feature == "animated_emoji" {
+            // The bottom crop cuts through the date above the large emoji.
+            // Keep the list geometry intact, including when a send recreates a header.
+            self.targets.currentChat?.chatDisplayNode.historyNode.forEachItemHeaderNode { header in
+                if header is ChatMessageDateHeaderNode, !header.isHidden {
+                    header.isHidden = true
+                }
+            }
+        }
         if self.script.feature == "animated_emoji", let layer = driver.renderLayer {
             // A history reset may retain the old renderer in a detached sub-tree. Reconnect to the
             // in-window emoji if it was replaced, even if the previous layer still has a superlayer.
@@ -5724,7 +6995,8 @@ final class OfflineDemoScriptRunner: NSObject {
         self.dismissOverlays()
         let peerIds = Array(self.touchedPeerIds)
         self.log("warm-up reset: \(peerIds.count) chats to clean")
-        var cleanup: Signal<Void, NoError> = offlineDemoDeleteSessionMessages(account: self.context.account, peerIds: peerIds)
+        let resetPeers = Set(peerIds).union(self.messagePass.owned.map { $0.peerId })
+        var cleanup: Signal<Void, NoError> = self.removePassMessages(peerIds: Array(resetPeers))
         // animated_emoji: the warm-up's picks and sends must not leave a "Recently used" group in the emoji keyboard
         cleanup = cleanup |> then(self.context.engine.stickers.clearRecentlyUsedEmoji() |> map { _ -> Void in } |> then(.single(Void())))
         if TelegramOfflineDemo.translationsEnabled {
@@ -5911,6 +7183,35 @@ extension OfflineDemoScriptRunner {
         self.log("removeRestrictedItems: \(rows.count) rows")
     }
 
+    private func animateBlockedScreenshot(_ move: OfflineDemoMotion.Track, entering: Bool) {
+        if entering {
+            guard self.blockedScreenshot == nil, let chat = self.targets.currentChat,
+                  let screen = self.navigationController?.view, let height = self.script.usefulHeight else {
+                self.fail("blocked screenshot: missing live chat")
+                return
+            }
+            let original = chat.statusBar.statusBarStyle
+            self.blockedScreenshot = OfflineDemoBlockedScreenshot(
+                screen: screen, history: chat.chatDisplayNode.historyNode.view, height: CGFloat(height),
+                title: chat.presentationData.strings.Story_ScreenshotBlockedTitle,
+                restoreStatus: { [weak chat] in chat?.statusBar.statusBarStyle = original }
+            )
+            if self.blockedScreenshot != nil { chat.statusBar.statusBarStyle = .White }
+        }
+        guard let preview = self.blockedScreenshot else {
+            self.fail("blocked screenshot: missing preview or resources")
+            return
+        }
+        preview.animate(move, entering: entering) { [weak self, weak preview] in
+            guard let self, let preview, self.blockedScreenshot === preview else { return }
+            if !entering {
+                self.blockedScreenshot = nil
+                preview.remove()
+            }
+            self.log("blockedScreenshot " + self.jsonLine(["state": entering ? "redacted" : "restored", "at": self.round3(self.now)]))
+        }
+    }
+
     fileprivate func noForwardsReset() {
         OfflineDemoNoForwards.menuShowsAll = false
         guard let chat = self.targets.currentChat, let peerId = chat.chatLocation.peerId else {
@@ -5949,5 +7250,382 @@ final class OfflineDemoLottieStepper: NSObject {
             link.invalidate()
             self.link = nil
         }
+    }
+}
+
+// The navigation controller installs the real destination synchronously after
+// releasing the outgoing view. Keep the latter alive for just the turn. No
+// snapshots of glass, sticker frames or the status bar are needed.
+private final class OfflineDemoStoryTurn {
+    private let front = UIView()
+    private let back = UIView()
+    private let belowCrop = CALayer()
+    private let tint = CAGradientLayer()
+    private let incoming: UIView
+    private let rect: CGRect
+
+    init?(controller: ViewController, navigation: NavigationController, height: CGFloat) {
+        guard controller.isNodeLoaded, let incoming = navigation.view, incoming.window != nil,
+              controller.view.window === incoming.window, let container = incoming.superview,
+              height > 0, height <= incoming.bounds.height else { return nil }
+        self.incoming = incoming
+        self.rect = CGRect(origin: .zero, size: CGSize(width: incoming.bounds.width, height: height))
+        self.back.frame = incoming.frame
+        self.back.backgroundColor = .black
+        // The far edges rotate *behind* the original screen plane. A sibling
+        // at z = 0 would occlude both faces except for the central hinge.
+        self.back.layer.zPosition = -4 * self.rect.width
+        self.back.isUserInteractionEnabled = false
+        container.insertSubview(self.back, belowSubview: incoming)
+        self.front.frame = incoming.convert(self.rect, to: container)
+        self.front.backgroundColor = .black
+        self.front.clipsToBounds = true
+        self.front.isUserInteractionEnabled = false
+        self.front.isHidden = true
+        container.insertSubview(self.front, aboveSubview: incoming)
+    }
+
+    func prepare(controller: ViewController, backwards: Bool, duration: Double, move: OfflineDemoMotion.Track?, started: @escaping () -> Void, completed: @escaping (Bool) -> Void) {
+        NavigationContainer.demoLeavingController = { [weak self] previous in
+            guard let self, previous === controller else { return }
+            NavigationContainer.demoLeavingController = nil
+            self.front.addSubview(previous.view)
+            self.front.isHidden = false
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                started()
+                self.animate(backwards: backwards, duration: duration, move: move, completed: completed)
+            }
+        }
+    }
+
+    private func animate(backwards: Bool, duration: Double, move: OfflineDemoMotion.Track?, completed: @escaping (Bool) -> Void) {
+        let geometry = StoryCubeTransform(width: self.rect.width)
+        let sign: CGFloat = backwards ? -1 : 1
+        // Both faces and their shadows share one timeline. Clamp authored
+        // overshoot so the outer edge cannot expose the back of a page.
+        let progress: [CGFloat] = OfflineDemoMotion.samples(duration) { time in
+            let t = time / duration
+            if let move {
+                return CGFloat(min(1.0, max(0.0, move.value(t))))
+            }
+            return ComponentTransition.Animation.Curve.spring.solve(at: CGFloat(t))
+        }
+        // Move the pivot of the full-height navigation layer to the centre of
+        // the delivered viewport. Its layout and hit testing remain unchanged.
+        func face(_ layer: CALayer, _ shade: CAGradientLayer, entering: Bool) {
+            let fractions = progress.map { sign * ((entering ? 1 : 0) - $0) }
+            let dy = layer.bounds.midY - self.rect.midY
+            let matrices = fractions.map { fraction -> NSValue in
+                let rotation = CATransform3DConcat(geometry.faceTransform, geometry.transform(fraction))
+                let centred = CATransform3DConcat(rotation, CATransform3DMakeTranslation(0, -dy, 0))
+                return NSValue(caTransform3D: CATransform3DTranslate(centred, 0, dy, 0))
+            }
+            shade.frame = self.rect
+            shade.colors = StoryCubeTransform.tintColors
+            let right = entering != backwards
+            shade.startPoint = CGPoint(x: right ? 1 : 0, y: 0)
+            shade.endPoint = CGPoint(x: right ? 0 : 1, y: 0)
+            shade.opacity = 0
+            layer.addSublayer(shade)
+            let shadows = CAKeyframeAnimation(keyPath: "opacity")
+            shadows.values = fractions.map { NSNumber(value: Double(min(1, abs($0) * 1.3))) }
+            shadows.duration = duration
+            shade.add(shadows, forKey: "storyShade")
+            let movement = CAKeyframeAnimation(keyPath: "transform")
+            movement.values = matrices
+            movement.duration = duration
+            movement.fillMode = .forwards
+            movement.isRemovedOnCompletion = false
+            layer.add(movement, forKey: "storyTurn")
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { [weak self] in
+            guard let self else { return }
+            self.remove()
+            completed(true)
+        }
+        // Apply the same depth offset to both pages without changing their
+        // internal perspective or the navigation controller's model state.
+        for layer in [self.incoming.layer, self.front.layer] {
+            let depth = CAKeyframeAnimation(keyPath: "zPosition")
+            depth.values = [self.rect.width * 2, self.rect.width * 2]
+            depth.duration = duration
+            depth.fillMode = .forwards
+            depth.isRemovedOnCompletion = false
+            layer.add(depth, forKey: "storyDepth")
+        }
+        // The native chat extends under the 603 pt movie. Keep the hidden
+        // portion from rotating into view along the far edge.
+        self.belowCrop.frame = CGRect(x: 0, y: self.rect.maxY, width: self.rect.width, height: self.incoming.bounds.height - self.rect.height)
+        self.belowCrop.backgroundColor = UIColor.black.cgColor
+        self.incoming.layer.addSublayer(self.belowCrop)
+        face(self.front.layer, CAGradientLayer(), entering: false)
+        face(self.incoming.layer, self.tint, entering: true)
+        CATransaction.commit()
+    }
+
+    func remove() {
+        NavigationContainer.demoLeavingController = nil
+        self.incoming.layer.removeAnimation(forKey: "storyTurn")
+        self.incoming.layer.removeAnimation(forKey: "storyDepth")
+        self.tint.removeFromSuperlayer()
+        self.belowCrop.removeFromSuperlayer()
+        self.front.subviews.forEach { $0.removeFromSuperview() }
+        self.front.removeFromSuperview()
+        self.back.removeFromSuperview()
+    }
+}
+
+// MARK: - Native cue motion
+
+
+// Only staged promo cues can opt into this adapter. Limit it to short,
+// non-repeating UI transitions. The renderers for stickers, video and the
+// display-link scroll tracks keep their own clocks.
+private final class OfflineDemoStage {
+    private static var installed = false
+    private static weak var current: OfflineDemoStage?
+    private var cue: String = ""
+    private var role: String = ""
+    private var peak: Double = 0.34
+    private var deadline: Double = 0
+    private var scale: Double = 1
+    private var busyUntil: Double = 0
+    private var dismissal: OfflineDemoMotion.Track?
+    weak var nativeList: CALayer?
+    private weak var reactionLayer: CALayer?
+    private weak var reactionWindow: UIWindow?
+    private var reactionSource = CGPoint.zero
+    private var barOffset = CGPoint.zero
+    private var reactionLandingScale = 1.0
+    private var visibleGlyphs = Set<ObjectIdentifier>()
+    private var reactionFlight: OfflineDemoMotion.Track?
+    private var navigating = 0
+    private var counts: [String: Int] = [:]
+    private var roles: [String: String] = [:]
+    private var longest: [String: Double] = [:]
+    private var layerKeys: [String: Set<String>] = [:]
+
+    func start(_ cue: OfflineDemoTimeline.Cue, scale: Double, dismissal: OfflineDemoMotion.Track?) {
+        guard let stage = cue.stage, TelegramOfflineDemo.isEnabled else { return }
+        Self.install()
+        Self.current = self
+        self.cue = cue.id
+        self.role = stage.role
+        self.peak = stage.peak
+        self.scale = scale
+        self.dismissal = dismissal
+        self.nativeList = nil
+        self.reactionLayer = nil
+        self.reactionWindow = nil
+        self.visibleGlyphs.removeAll()
+        self.reactionFlight = nil
+        self.deadline = CACurrentMediaTime() + stage.window
+        self.roles[cue.id] = stage.role
+    }
+
+    var settled: Bool { self.navigating == 0 && CACurrentMediaTime() >= self.busyUntil }
+    func navigatingScreen(_ began: Bool) { self.navigating += began ? 1 : -1 }
+
+    func finish(_ report: ([String: Any]) -> Void) {
+        if Self.current === self { Self.current = nil }
+        for (key, role) in self.roles.sorted(by: { $0.key < $1.key }) {
+            report(["cue": key, "role": role, "layers": self.counts[key] ?? 0,
+                    "longest": self.longest[key] ?? 0, "properties": (self.layerKeys[key] ?? []).sorted()])
+        }
+    }
+
+    // Same hook mechanism as the demo-only frame-rate cap. Leave the caller's
+    // animation object untouched and submit exactly one animation per key.
+    private static func install() {
+        guard !self.installed else { return }
+        let selector = NSSelectorFromString("addAnimation:forKey:")
+        guard let method = class_getInstanceMethod(CALayer.self, selector) else { return }
+        typealias Add = @convention(c) (CALayer, Selector, CAAnimation, NSString?) -> Void
+        let add = unsafeBitCast(method_getImplementation(method), to: Add.self)
+        let block: @convention(block) (CALayer, CAAnimation, NSString?) -> Void = { layer, animation, key in
+            if Thread.isMainThread, let current = Self.current, let replacement = current.retime(animation, layer: layer) {
+                add(layer, selector, replacement, key)
+            } else {
+                add(layer, selector, animation, key)
+            }
+        }
+        method_setImplementation(method, imp_implementationWithBlock(block))
+        self.installed = true
+    }
+
+    private func register(_ key: String, _ duration: Double) {
+        self.counts[self.cue, default: 0] += 1
+        self.layerKeys[self.cue, default: []].insert(key)
+        self.longest[self.cue] = max(duration, self.longest[self.cue, default: 0])
+        self.busyUntil = max(self.busyUntil, CACurrentMediaTime() + duration)
+    }
+
+    func accent(_ layer: CALayer) {
+        guard Self.current === self else { return }
+        let track = OfflineDemoMotion.Track(duration: 0.32 * self.scale, peak: self.peak)
+        let pulse = CAKeyframeAnimation(keyPath: "transform.scale")
+        pulse.values = track.values.map { 1.0 + $0 * 0.035 } + track.values.dropFirst().map { 1.035 - $0 * 0.035 }
+        pulse.duration = 2 * track.duration
+        layer.add(pulse, forKey: "offlineDemo.tags")
+        self.register("transform.scale", pulse.duration)
+    }
+
+    func bubbleZoom(_ original: CABasicAnimation, from: CATransform3D, to: CATransform3D) -> CAAnimation {
+        guard Self.current === self, CACurrentMediaTime() <= self.deadline,
+              CATransform3DIsAffine(from), CATransform3DIsAffine(to) else { return original }
+        let a = CATransform3DGetAffineTransform(from)
+        let b = CATransform3DGetAffineTransform(to)
+        let track = OfflineDemoMotion.Track(duration: original.duration * self.scale, peak: self.peak)
+        let zoom = CAKeyframeAnimation(keyPath: "transform")
+        zoom.values = track.values.map { progress -> NSValue in
+            func mix(_ start: CGFloat, _ end: CGFloat) -> CGFloat {
+                return start + (end - start) * CGFloat(progress)
+            }
+            let value = CGAffineTransform(a: mix(a.a, b.a), b: mix(a.b, b.b), c: mix(a.c, b.c),
+                                          d: mix(a.d, b.d), tx: mix(a.tx, b.tx), ty: mix(a.ty, b.ty))
+            return NSValue(caTransform3D: CATransform3DMakeAffineTransform(value))
+        }
+        zoom.duration = track.duration
+        self.register("transform", zoom.duration)
+        return zoom
+    }
+
+    func directReaction(_ layer: CALayer, center: CGPoint, window: UIWindow, flight: Double, menu: Double, landingScale: Double) {
+        self.reactionLayer = layer
+        self.reactionLandingScale = landingScale
+        self.reactionWindow = window
+        self.reactionSource = center
+        self.barOffset = .zero
+        // Keep the original emoji renderer until the native inline handoff.
+        // The expanded reaction's animation can have empty frames mid-flight.
+        self.visibleGlyphs = Set((layer.sublayers ?? []).filter { !$0.isHidden && $0.opacity > 0.9 }.map { ObjectIdentifier($0) })
+        self.reactionFlight = OfflineDemoMotion.Track(duration: flight, bezier: [0.34, 0.0, 0.26, 1.0])
+        self.dismissal = OfflineDemoMotion.Track(duration: menu, bezier: [0.33, 0.0, 0.31, 1.0])
+    }
+
+    private func retime(_ animation: CAAnimation, layer: CALayer) -> CAAnimation? {
+        guard CACurrentMediaTime() <= self.deadline else { return nil }
+        // Keep the actual ListView springs, removal callbacks and geometry.
+        // The motion profile changes only playback speed inside this list.
+        if let root = self.nativeList {
+            guard let property = animation as? CAPropertyAnimation, let key = property.keyPath,
+                  ["opacity", "transform.scale", "position"].contains(key), property.speed > 0,
+                  (0.08 ... 0.5).contains(property.duration / Double(property.speed)) else { return nil }
+            var owner = layer.superlayer
+            while let node = owner, node !== root { owner = node.superlayer }
+            guard owner === root, let slowed = property.copy() as? CAPropertyAnimation else { return nil }
+            slowed.speed /= Float(self.scale)
+            slowed.delegate = property.delegate
+            self.register("list." + key, slowed.duration / Double(slowed.speed))
+            return slowed
+        }
+        // Keep the live item's native endpoints and completion (handoff to
+        // the inline icon). Only the picked reaction gets the longer arc.
+        if layer === self.reactionLayer, let track = self.reactionFlight,
+           let native = animation as? CAKeyframeAnimation, native.keyPath == "position",
+           !native.isAdditive, native.speed > 0, let points = native.values as? [NSValue],
+           let b = points.last?.cgPointValue, let parent = layer.superlayer,
+           let window = self.reactionWindow, let menu = self.dismissal,
+           let arc = native.copy() as? CAKeyframeAnimation {
+            // Adding the chip grows the message and relays out the menu.
+            // Start at the original touch in window space. Subtract the
+            // closing bar's additive travel from the child's local path.
+            let a = parent.convert(self.reactionSource, from: window.layer)
+            let offset = self.barOffset
+            let lift = min(52, abs(b.y - a.y) * 0.22)
+            arc.keyTimes = nil
+            arc.timingFunctions = nil
+            arc.timingFunction = CAMediaTimingFunction(name: .linear)
+            arc.calculationMode = .linear
+            arc.duration = track.duration * Double(native.speed)
+            arc.values = OfflineDemoMotion.samples(track.duration) { time -> NSValue in
+                let t = CGFloat(track.value(time / track.duration))
+                let remaining = CGFloat(1 - menu.value(time / menu.duration))
+                let x = a.x + (b.x - a.x) * t * (2 - t)
+                let y = a.y + (b.y - a.y) * t * t - 2 * lift * t * (1 - t)
+                return NSValue(cgPoint: CGPoint(x: x - offset.x * remaining, y: y - offset.y * remaining))
+            }
+            // The picker and the inline renderer use different optical
+            // insets. Match their ink as the item's bounds shrink, and
+            // keep the last sample until the native callback hides it.
+            if self.reactionLandingScale != 1.0 {
+                let fit = CAKeyframeAnimation(keyPath: "transform.scale")
+                let ratio = self.reactionLandingScale
+                fit.values = menu.values.map { 1.0 + (ratio - 1.0) * $0 }
+                fit.duration = menu.duration
+                fit.timingFunction = CAMediaTimingFunction(name: .linear)
+                fit.fillMode = .forwards
+                fit.isRemovedOnCompletion = false
+                layer.add(fit, forKey: "demoReactionLanding")
+            }
+            arc.delegate = native.delegate
+            self.reactionFlight = nil
+            self.register("reactionFlight", track.duration)
+            return arc
+        }
+        guard let basic = animation as? CABasicAnimation, let key = basic.keyPath,
+              !basic.isCumulative, !basic.autoreverses, basic.repeatCount == 0, basic.repeatDuration == 0,
+              basic.timeOffset == 0, basic.speed > 0, basic.byValue == nil,
+              (0.10 ... 0.72).contains(basic.duration / Double(basic.speed)) else { return nil }
+        if let flight = self.reactionFlight {
+            if key == "position", basic.isAdditive,
+               (layer.delegate as? UIView)?.asyncdisplaykit_node is ReactionContextNode,
+               let offset = basic.fromValue as? CGPoint, (basic.toValue as? CGPoint) == .zero {
+                self.barOffset = offset
+                self.register("reactionBarTravel", flight.duration)
+            }
+            if key == "opacity", let item = self.reactionLayer, layer.superlayer === item,
+               !self.visibleGlyphs.isEmpty, let hold = basic.copy() as? CABasicAnimation {
+                hold.fromValue = self.visibleGlyphs.contains(ObjectIdentifier(layer)) ? 1.0 : 0.0
+                hold.toValue = hold.fromValue
+                // Completion runs on the next main-thread turn. The reaction
+                // node leaves the hierarchy as soon as the inline icon takes over.
+                hold.duration = (flight.duration + 3.0 / 60.0) * Double(basic.speed)
+                hold.fillMode = .forwards
+                hold.isRemovedOnCompletion = false
+                hold.delegate = basic.delegate
+                self.register("reactionGlyph", flight.duration)
+                return hold
+            }
+        }
+        // A directed dismissal keeps the menu, dimming and extracted message
+        // on the same curve. The track is already in scaled timeline seconds.
+        let track = self.dismissal ?? OfflineDemoMotion.Track(duration: basic.duration * self.scale, peak: self.peak)
+        let length = self.dismissal == nil ? track.duration : track.duration * Double(basic.speed)
+        let result = CAKeyframeAnimation(keyPath: key)
+        switch key {
+        case "opacity", "cornerRadius", "transform.scale", "transform.scale.x", "transform.scale.y",
+             "position.x", "position.y", "bounds.origin.x", "bounds.origin.y", "bounds.size.height", "bounds.size.width",
+             "transform.translation.x", "transform.translation.y":
+            let from: Any? = basic.fromValue ?? (key == "opacity" && !basic.isAdditive ? layer.presentation()?.opacity : nil)
+            let to: Any? = basic.toValue ?? (key == "opacity" && !basic.isAdditive ? layer.opacity : nil)
+            guard let a = (from as? NSNumber)?.doubleValue, let b = (to as? NSNumber)?.doubleValue, abs(a-b) > 0.001 else { return nil }
+            result.values = track.values.map { a + (b-a) * $0 }
+        case "position", "bounds.origin":
+            guard let a = basic.fromValue as? CGPoint, let b = basic.toValue as? CGPoint, a != b else { return nil }
+            result.values = track.values.map { NSValue(cgPoint: CGPoint(x: a.x + (b.x-a.x) * CGFloat($0), y: a.y + (b.y-a.y) * CGFloat($0))) }
+        case "bounds":
+            guard let a = basic.fromValue as? CGRect, let b = basic.toValue as? CGRect, a != b else { return nil }
+            result.values = track.values.map { value -> NSValue in
+                let t = CGFloat(value)
+                let origin = CGPoint(x: a.origin.x + (b.origin.x - a.origin.x) * t, y: a.origin.y + (b.origin.y - a.origin.y) * t)
+                let size = CGSize(width: a.width + (b.width - a.width) * t, height: a.height + (b.height - a.height) * t)
+                return NSValue(cgRect: CGRect(origin: origin, size: size))
+            }
+        default: return nil
+        }
+        result.duration = length
+        result.beginTime = basic.beginTime
+        result.speed = basic.speed
+        result.isAdditive = basic.isAdditive
+        result.isRemovedOnCompletion = basic.isRemovedOnCompletion
+        result.fillMode = basic.fillMode
+        result.delegate = basic.delegate
+        result.timingFunction = CAMediaTimingFunction(name: .linear)
+        self.register(key, length / Double(result.speed))
+        return result
     }
 }

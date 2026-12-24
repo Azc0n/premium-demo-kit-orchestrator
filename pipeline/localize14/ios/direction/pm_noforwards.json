@@ -1,0 +1,25 @@
+{
+  "frames": 828,
+  "motion": {
+    "dismissOverlays": {"move": {"duration": 0.44, "bezier": [0.32, 0.04, 0.32, 1]}},
+    "hideMessages": {"move": {"duration": 0.52, "bezier": [0.18, 0.88, 0.24, 1]}},
+    "showMessages": {"move": {"duration": 0.40, "bezier": [0.38, 0, 0.20, 1]}}
+  },
+  "checks": {"loop": ["start", "end"], "blockedScreenshot": true},
+  "cues": [
+    {"id": "playSticker", "match": "playSticker", "at": -0.5, "params": {"frame": 131, "period": 828, "rate": 0.966183574879227}},
+    {"id": "profile", "match": "tap", "at": 0.316667, "settled": "profile"},
+    {"id": "more", "match": "tap", "after": "profile", "delay": 0.45, "earliest": 1.45, "settled": "more", "role": "accent"},
+    {"id": "restrict", "match": "tap", "after": "more", "delay": 0.80, "earliest": 2.933333, "settled": "restrict", "role": "large"},
+    {"id": "confirm", "match": "tap", "after": "restrict", "delay": 1.25, "earliest": 4.983333, "settled": "confirm", "role": "large"},
+    {"id": "armMenu", "match": "contextMenuShowsRestrictedItemsOnce", "after": "confirm", "delay": 0.766667, "params": {"noticeWave": 1.0}},
+    {"id": "menu", "match": "longPress", "after": "armMenu", "delay": 0.50, "earliest": 6.666667, "settled": "@chat", "role": "large", "window": 1.04},
+    {"id": "redHighlight", "match": "redHighlight", "after": "menu", "delay": 0.35},
+    {"id": "removeRestrictedItems", "match": "removeRestrictedItems", "after": "redHighlight", "delay": 0.90, "params": {"speed": 1.42, "collapseDelay": 0.21}},
+    {"id": "dismissOverlays", "match": "dismissOverlays", "after": "removeRestrictedItems", "delay": 1.633333, "role": "large", "window": 0.08},
+    {"id": "hideMessages", "match": "hideMessages", "after": "dismissOverlays", "delay": 0.15},
+    {"id": "resetNoForwards", "match": "resetNoForwards", "after": "hideMessages", "delay": 1.383333},
+    {"id": "showMessages", "match": "showMessages", "after": "resetNoForwards", "delay": 0.016667},
+    {"id": "end", "match": "end", "at": 14.0}
+  ]
+}

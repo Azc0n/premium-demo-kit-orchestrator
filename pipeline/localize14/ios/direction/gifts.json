@@ -1,0 +1,26 @@
+{
+  "frames": 1296,
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "scroll1", "match": "scroll", "after": "logGeometry0", "delay": 0.316667, "settled": "@idle", "role": "large"},
+    {"id": "chooseGift", "match": "tap", "after": "scroll1", "delay": 0.15, "settled": "chooseGift", "role": "large"},
+    {"id": "upgrade", "match": "tap", "after": "chooseGift", "delay": 0.983333, "role": "large"},
+    {"id": "confirm", "match": "tap", "after": "upgrade", "delay": 1.183333, "role": "large"},
+    {"id": "view", "match": "tap", "after": "confirm", "delay": 3.883333, "role": "large"},
+    {"id": "openAppearance", "match": "openAppearance", "after": "view", "delay": 0.366667, "role": "large"},
+    {"id": "scroll7", "match": "scroll", "after": "openAppearance", "delay": 0.533333, "role": "large"},
+    {"id": "apply", "match": "tap", "after": "scroll7", "delay": 0.2, "settled": "apply", "role": "large"},
+    {"id": "profile", "match": "tap", "after": "apply", "delay": 1.083333, "role": "large"},
+    {"id": "stageGiftPage10", "match": "stageGiftPage", "after": "profile", "delay": 0.55, "role": "large"},
+    {"id": "openPeerGifts", "match": "openPeerGifts", "after": "stageGiftPage10", "delay": 0.65, "role": "large"},
+    {"id": "firstCollection", "match": "giftCollection", "after": "openPeerGifts", "delay": 0.7, "role": "accent"},
+    {"id": "secondCollection", "match": "giftCollection", "after": "firstCollection", "delay": 1.5, "role": "accent"},
+    {"id": "stageGiftPage14", "match": "stageGiftPage", "after": "secondCollection", "delay": 0.566667, "role": "large"},
+    {"id": "openResale", "match": "openResale", "after": "stageGiftPage14", "delay": 0.65, "role": "large"},
+    {"id": "scroll16", "match": "scroll", "after": "openResale", "delay": 2.05, "role": "large"},
+    {"id": "resetStartScroll", "match": "resetStartScroll", "after": "scroll16", "delay": 0.033333, "role": "large"},
+    {"id": "popToStart", "match": "popToStart", "after": "resetStartScroll", "delay": 0.166667, "role": "large"},
+    {"id": "logGeometry19", "match": "logGeometry", "at": 21.533333},
+    {"id": "end", "match": "end", "at": 21.8}
+  ]
+}

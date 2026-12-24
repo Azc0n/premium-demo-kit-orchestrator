@@ -8,6 +8,10 @@ def pace(base,lang=None,key=None):
     # is restarted. Four devices may remain booted but at most three take
     # frames. On a busy machine avoid a new launch while two are rolling.
     started=time.monotonic()
+    # A calibration retry runs in this same process and still owns the
+    # original lock. Keep pacing starts even when no new lock is needed.
+    i='retained'
+    pressure=os.getloadavg()[0]
     waiting=base/'waiting';waiting.mkdir(exist_ok=True)
     order=waiting/(str(time.time_ns())+'-'+str(os.getpid()))
     order.touch()

@@ -1,0 +1,36 @@
+{
+  "frames": 582,
+  "motion": {
+    "browse": {"move": {"duration": 1.333333, "bezier": [0.37, 0, 0.37, 1]}},
+    "english": {"hold": 0.083333},
+    "returnPost": {"move": {"duration": 0.8, "bezier": [0.37, 0, 0.4, 1]}},
+    "nextChat": {"hold": 0.066667},
+    "replies": {"move": {"duration": 0.36, "bezier": [0.32, 0, 0.29, 1]}},
+    "translateChat": {"hold": 0.083333},
+    "options": {"hold": 0.083333},
+    "language": {"hold": 0.083333},
+    "arabic": {"hold": 0.083333}
+  },
+  "checks": {
+    "loop": ["t0", "end"],
+    "loopRegions": {"header":[0,0,720,205], "translateBar":[0,205,720,85], "post":[0,290,720,790]}
+  },
+  "cues": [
+    {"id":"start", "match":"logGeometry", "at":0},
+    {"id":"browse", "match":"scroll", "after":"start", "settled":"@idle"},
+    {"id":"english", "match":"tap", "overlap":"browse", "delay":1.5, "settled":"english", "params":{"controlPressScale":1.035}, "role":"text"},
+    {"id":"returnPost", "match":"scroll", "after":"browse", "delay":1.05},
+    {"id":"banner", "match":"deliverIncomingMessage", "overlap":"returnPost", "delay":0.666667, "role":"large"},
+    {"id":"nextChat", "match":"tap", "after":"banner", "delay":0.616667},
+    {"id":"dragon", "match":"playSticker", "overlap":"nextChat", "delay":0.166667, "params":{"frame":0, "renderServer":true}},
+    {"id":"replies", "match":"scroll", "after":"nextChat", "earliest":4.65, "settled":"@chat"},
+    {"id":"translateChat", "match":"tap", "after":"replies", "delay":0.10, "settled":"translateChat", "params":{"controlPressScale":1.035}, "role":"text"},
+    {"id":"options", "match":"tap", "after":"replies", "delay":0.916667, "settled":"options", "params":{"controlPressScale":1.1}, "role":"large"},
+    {"id":"language", "match":"tap", "after":"options", "delay":0.133333, "earliest":6.95, "settled":"language"},
+    {"id":"arabic", "match":"tap", "after":"language", "delay":0.15, "earliest":7.733333, "settled":"arabic", "role":"text"},
+    {"id":"resetTranslation", "match":"resetTranslation", "after":"arabic", "delay":0.966667},
+    {"id":"pop", "match":"pop", "after":"resetTranslation", "delay":0.133333},
+    {"id":"finish", "match":"logGeometry", "after":"pop", "settled":"@chat", "earliest":9.633333},
+    {"id":"end", "match":"end", "at":10.1}
+  ]
+}

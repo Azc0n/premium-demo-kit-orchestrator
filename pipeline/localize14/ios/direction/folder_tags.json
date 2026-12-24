@@ -1,0 +1,8 @@
+{
+  "frames": 210,
+  "cues": [
+    {"id": "playTitleEmojiStatus", "match": "playTitleEmojiStatus", "at": 0},
+    {"id": "logGeometry", "match": "logGeometry", "after": "playTitleEmojiStatus", "delay": 0.033333},
+    {"id": "highlight", "match": "folderTagsGeometry", "after": "logGeometry", "delay": 0.033333, "settled": "@idle", "role": "accent"}
+  ]
+}

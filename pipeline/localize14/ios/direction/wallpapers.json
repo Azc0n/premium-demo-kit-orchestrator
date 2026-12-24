@@ -1,0 +1,50 @@
+{
+  "frames": 1050,
+  "motion": {
+    "dim": {"move":{"duration":0.56, "bezier":[0.31,0.06,0.28,1]}, "settle":0.05, "release":0.05},
+    "brighten": {"move":{"duration":0.493333, "bezier":[0.4,0,0.32,1]}, "settle":0.05, "release":0.05}
+  },
+  "checks": {
+    "wallpaperGallery": true,
+    "loop": ["t0","end"],
+    "loopRegions": {"header":[0,0,720,200], "paris":[0,200,720,415], "wallpaper":[0,615,322,366], "composer":[0,981,720,99]}
+  },
+  "cues": [
+    {"id":"position", "match":"scroll", "at":-1.14},
+    {"id":"sticker", "match":"playSticker", "at":-0.5, "params":{"frame":149,"period":1050,"rate":1.0285714285714285,"renderServer":true}},
+    {"id":"emoji", "match":"restartInlineEmoji", "at":-0.5},
+    {"id":"start", "match":"logGeometry", "at":0},
+    {"id":"lock", "match":"applyForBothLock", "after":"start"},
+    {"id":"follow", "match":"followChatWallpaper", "after":"lock"},
+    {"id":"setup", "match":"wallpapersSetup", "after":"follow"},
+    {"id":"profile", "match":"tap", "after":"setup", "earliest":0.833333, "settled":"profile"},
+    {"id":"more", "match":"tap", "after":"profile", "delay":0.10, "earliest":1.783333, "settled":"more", "role":"accent"},
+    {"id":"wallpaper", "match":"tap", "after":"more", "delay":0.52, "earliest":2.8, "settled":"wallpaper"},
+    {"id":"purple", "match":"tap", "after":"wallpaper", "delay":0.14, "earliest":3.75, "settled":"photos"},
+    {"match":"selectTheme","omit":true},
+    {"id":"preview", "match":"logGeometry", "after":"purple", "delay":0.55, "params":{"label":"purple"}},
+    {"id":"home", "match":"tap", "after":"preview", "delay":0.16, "earliest":4.75, "settled":"photos"},
+    {"id":"photos", "match":"tap", "after":"home", "delay":0.49, "earliest":5.75, "settled":"photos"},
+    {"id":"paris", "match":"tap", "after":"photos", "delay":0.78, "earliest":6.75},
+    {"id":"night", "match":"tap", "after":"paris", "delay":0.95, "earliest":7.95, "role":"large", "window":0.14},
+    {"id":"dim", "match":"drag", "after":"night", "delay":0.56, "earliest":8.6, "params":{"keepDown":true}},
+    {"id":"brighten", "match":"drag", "after":"dim", "delay":0.05, "params":{"resumeDrag":true}},
+    {"id":"unlock", "match":"applyForBothLock", "after":"brighten", "delay":0.40, "earliest":10.766667},
+    {"id":"unlocked", "match":"logGeometry", "after":"unlock", "delay":0.85, "params":{"label":"unlocked"}},
+    {"id":"apply", "match":"tap", "after":"unlocked", "delay":0.26, "earliest":12.083333, "settled":"@idle"},
+    {"id":"return", "match":"logGeometry", "after":"apply", "delay":0.49, "params":{"label":"return"}},
+    {"id":"upload", "match":"startWallpaperUpload", "after":"return", "delay":0.14, "earliest":12.8, "settled":"@chat"},
+    {"id":"progress", "match":"logGeometry", "after":"upload", "delay":0.18, "params":{"label":"progress"}},
+    {"id":"online", "match":"setPresence", "after":"progress", "delay":0.51, "earliest":13.6, "role":"text", "window":0.18},
+    {"id":"card", "match":"logGeometry", "after":"online", "delay":0.28, "params":{"label":"card"}},
+    {"id":"reply", "match":"deliver", "after":"card", "delay":0.26, "earliest":14.25, "tracksMessage":true, "messageCount":1},
+    {"id":"fire", "match":"playEmojiEffect", "when":"reply", "delay":0.1, "params":{"fadeAt":16.733333,"fade":0.25}},
+    {"id":"heart", "match":"logGeometry", "after":"fire", "delay":1.0, "params":{"label":"heart"}},
+    {"id":"fade", "match":"logGeometry", "after":"heart", "delay":1.28, "params":{"label":"fade"}},
+    {"id":"reset", "match":"resetWallpaperChat", "after":"fade", "delay":0.18, "earliest":16.966667},
+    {"id":"restoreEmoji", "match":"restartInlineEmoji", "after":"reset", "delay":0.30},
+    {"id":"restoreStatus", "match":"restoreStatusBar", "after":"reset", "delay":0.316667},
+    {"id":"finish", "match":"logGeometry", "after":"restoreStatus", "earliest":17.45, "latest":17.65},
+    {"id":"end", "match":"end", "after":"finish", "earliest":17.75}
+  ]
+}

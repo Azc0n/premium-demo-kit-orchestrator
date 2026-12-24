@@ -28,6 +28,7 @@ public class ChatMessageWallpaperBubbleContentNode: ChatMessageBubbleContentNode
     private let mediaBackgroundNode: NavigationBackgroundNode
     private let subtitleNode: TextNode
     private let progressNode: ImmediateTextNode
+    private var fadingUploadCaption = false
     private let imageNode: TransformImageNode
     private var transcriptionPendingIndicator: ComponentHostView<Empty>?
     
@@ -221,12 +222,32 @@ public class ChatMessageWallpaperBubbleContentNode: ChatMessageBubbleContentNode
             self.progressNode.attributedText = NSAttributedString(string: "\(Int(progress * 100.0))%", font: Font.semibold(13.0), textColor: primaryTextColor, paragraphAlignment: .center)
             let progressSize = self.progressNode.updateLayout(CGSize(width: 100.0, height: 100.0))
             let progressFrame = CGRect(origin: CGPoint(x: floorToScreenPixels(self.subtitleNode.frame.midX - progressSize.width / 2.0), y: self.subtitleNode.frame.maxY + 1.0), size: progressSize)
+            if TelegramOfflineDemo.isEnabled, !self.fadingUploadCaption {
+                self.subtitleNode.alpha = 1.0
+                self.transcriptionPendingIndicator?.alpha = 1.0
+            }
             self.progressNode.isHidden = false
             self.progressNode.frame = progressFrame
+            // The local and confirmed messages briefly share the same frame.
+            // End the pending caption on the last progress step, while its
+            // background and photo continue through Telegram's transition.
+            if TelegramOfflineDemo.isEnabled, !self.fadingUploadCaption,
+               Double(1.0 - progress) * TelegramOfflineDemo.wallpaperUploadDuration <= 0.065 {
+                self.fadingUploadCaption = true
+                UIView.animate(withDuration: 0.083, delay: 0.0, options: [.curveEaseInOut], animations: {
+                    self.subtitleNode.alpha = 0.0
+                    self.progressNode.alpha = 0.0
+                    self.transcriptionPendingIndicator?.alpha = 0.0
+                })
+            }
         } else {
             self.statusNode.transitionToState(.none)
             transition.updateAlpha(node: self.statusOverlayNode, alpha: 0.0)
             self.progressNode.isHidden = true
+            if TelegramOfflineDemo.isEnabled, item.message.id.namespace == Namespaces.Message.Local {
+                self.subtitleNode.alpha = 0.0
+                self.transcriptionPendingIndicator?.alpha = 0.0
+            }
         }
     }
                 
@@ -328,7 +349,16 @@ public class ChatMessageWallpaperBubbleContentNode: ChatMessageBubbleContentNode
                 return (backgroundSize.width, { [weak self] boundingWidth in
                     return (backgroundSize, { [weak self] animation, synchronousLoads, _ in
                         if let strongSelf = self {
+                            let newMessage = strongSelf.item?.message.id != item.message.id
                             strongSelf.item = item
+                            if TelegramOfflineDemo.isEnabled, newMessage {
+                                strongSelf.fadingUploadCaption = false
+                                strongSelf.subtitleNode.alpha = 1.0
+                                strongSelf.progressNode.alpha = 1.0
+                                if fromYou, !displayTrailingAnimatedDots {
+                                    strongSelf.subtitleNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.16, delay: 0.083)
+                                }
+                            }
                             
                             strongSelf.buttonNode.isHidden = fromYou || isGroupOrChannel
                             strongSelf.buttonTitleNode.isHidden = fromYou || isGroupOrChannel

@@ -1,0 +1,34 @@
+{
+  "frames": 1020,
+  "textSend": {"duration": 0.32, "bezier": [0.26, 0.0, 0.23, 1.0]},
+  "motion": {
+    "price": {"move": {"duration": 0.44, "bezier": [0.32, 0.0, 0.28, 1.0]}},
+    "send": {"hold": 0.083333},
+    "sendAgain": {"hold": 0.083333}
+  },
+  "checks": {"loop": ["t0", "end"]},
+  "cues": [
+    {"id": "logGeometry0", "match": "logGeometry", "at": 0},
+    {"id": "premium", "match": "tap", "after": "logGeometry0", "delay": 0.433333, "settled": "premium", "role": "large"},
+    {"id": "preview", "match": "open", "after": "premium", "delay": 0.433333, "params": {"storyTurn": "next"}, "role": "large"},
+    {"id": "settings", "match": "open", "after": "preview", "delay": 1.05, "earliest": 3, "settled": "@chat", "params": {"storyTurn": "previous"}, "role": "large"},
+    {"id": "charge", "match": "tap", "after": "settings", "delay": 0.333333, "earliest": 3.983333, "settled": "charge", "role": "large"},
+    {"id": "price", "match": "drag", "after": "charge", "delay": 0.95, "earliest": 5, "role": "large"},
+    {"id": "setRequirement", "match": "setRequirement", "after": "price", "delay": 0.6, "role": "large"},
+    {"id": "visitor", "match": "open", "after": "setRequirement", "delay": 0.15, "params": {"storyTurn": "next"}, "role": "large"},
+    {"id": "type8", "match": "type", "after": "visitor", "settled": "@chat", "delay": 1.33, "earliest": 8.8, "typingStagger": 0.009},
+    {"id": "send", "match": "tap", "after": "type8", "delay": 0.48, "earliest": 9.733333, "settled": "send", "params": {"paymentStars": true}, "role": "large"},
+    {"id": "remember", "match": "tap", "after": "send", "delay": 0.42, "earliest": 10.5, "settled": "remember", "role": "accent"},
+    {"id": "pay", "match": "tap", "after": "remember", "delay": 0.56, "earliest": 11.233333, "settled": "pay", "sends": true},
+    {"id": "confirmSentMessages12", "match": "confirmSentMessages", "when": "pay", "delay": 0.083333},
+    {"id": "deliver13", "match": "deliver", "after": "confirmSentMessages12", "delay": 0.4, "role": "text"},
+    {"id": "deliver14", "match": "deliver", "after": "deliver13", "delay": 0.15, "role": "text"},
+    {"id": "type15", "match": "type", "after": "deliver14", "delay": 0.9, "earliest": 12.8, "typingStagger": 0.009},
+    {"id": "sendAgain", "match": "tap", "after": "type15", "delay": 0.46, "earliest": 13.75, "settled": "sendAgain", "params": {"paymentStars": true}, "sends": true},
+    {"id": "confirmSentMessages17", "match": "confirmSentMessages", "when": "sendAgain", "delay": 0.116667},
+    {"id": "deliver18", "match": "deliver", "after": "confirmSentMessages17", "delay": 0.65, "role": "text"},
+    {"id": "return", "match": "open", "after": "deliver18", "delay": 1.5, "earliest": 16.083333, "params": {"storyTurn": "previous"}, "role": "large"},
+    {"id": "logGeometry20", "match": "logGeometry", "after": "return", "settled": "@idle", "delay": 0.05},
+    {"id": "end", "match": "end", "at": 17.3}
+  ]
+}

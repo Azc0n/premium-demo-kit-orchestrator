@@ -931,10 +931,24 @@ extension ChatControllerImpl {
                     }
                     let hasScheduledTransitions = strongSelf.chatDisplayNode.messageTransitionNode.hasScheduledTransitions
                     let sendAnimationParameters = strongSelf.chatDisplayNode.messageTransitionNode.animationParameters
-                    let duration: Double = hasScheduledTransitions ? sendAnimationParameters.duration : 0.18
-                    let curve: ContainedViewLayoutTransitionCurve = hasScheduledTransitions ? sendAnimationParameters.verticalCurve : .easeInOut
-                    // The list scrolls on the bubble's own vertical curve, or the new bubble drifts against its neighbours.
-                    let listCurve: ListViewAnimationCurve = hasScheduledTransitions ? sendAnimationParameters.verticalListCurve : .Custom(duration: duration, 0.5, 0.33, 0.0, 0.0)
+                    let duration: Double
+                    let curve: ContainedViewLayoutTransitionCurve
+                    let listCurve: ListViewAnimationCurve
+                    if hasScheduledTransitions {
+                        // A morphing bubble and the history behind it share a vertical curve.
+                        duration = sendAnimationParameters.duration
+                        curve = sendAnimationParameters.verticalCurve
+                        listCurve = sendAnimationParameters.verticalListCurve
+                    } else if TelegramOfflineDemo.isEnabled, let track = OfflineDemoScript.current?.historySend, let p = track.bezier?.map({ Float($0) }) {
+                        // For sheet sends the list itself brings the message into view.
+                        duration = track.duration
+                        curve = .custom(p[0], p[1], p[2], p[3])
+                        listCurve = .Custom(duration: duration, p[0], p[1], p[2], p[3])
+                    } else {
+                        duration = 0.18
+                        curve = .easeInOut
+                        listCurve = .Custom(duration: duration, 0.5, 0.33, 0.0, 0.0)
+                    }
 
                     let shouldUseFastMessageSendAnimation = strongSelf.chatDisplayNode.shouldUseFastMessageSendAnimation
                     

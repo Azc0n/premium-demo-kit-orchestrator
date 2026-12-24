@@ -1,0 +1,17 @@
+{
+  "frames": 297,
+  "cues": [
+    {"id": "playGreetingSticker0", "match": "playGreetingSticker", "at": -0.4167},
+    {"id": "logGeometry1", "match": "logGeometry", "at": 0},
+    {"id": "focus", "match": "tap", "after": "logGeometry1", "delay": 0.433333, "settled": "@chat", "role": "large"},
+    {"id": "type", "match": "type", "overlap": "focus", "delay": 0.033333, "role": "text"},
+    {"id": "send", "match": "tap", "after": "type", "delay": 0.966667, "settled": "send", "role": "large", "sends": true},
+    {"id": "confirmSentMessages", "match": "confirmSentMessages", "when": "send", "delay": 0.05},
+    {"id": "greeting", "match": "injectMessage", "after": "confirmSentMessages", "delay": 0.566667, "role": "text"},
+    {"id": "logGeometry7", "match": "logGeometry", "after": "greeting", "delay": 0.533333},
+    {"id": "reset", "match": "splitClearChat", "after": "logGeometry7", "delay": 1.483333, "role": "large"},
+    {"id": "playGreetingSticker9", "match": "playGreetingSticker", "at": 4.533333},
+    {"id": "logGeometry10", "match": "logGeometry", "at": 4.883333},
+    {"id": "end", "match": "end", "at": 5.15}
+  ]
+}

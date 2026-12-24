@@ -184,7 +184,41 @@ struct OfflineDemoScript: Decodable {
     }
 
     struct Beat: Decodable {
-        var t: Double
+        var t: Double?
+        var cue: OfflineDemoTimeline.Cue?
+        var motion: OfflineDemoMotion?
+
+        // Apply timing to both the runner and the dependency graph before
+        // either pass starts. With no override the catalog stays untouched.
+        mutating func applyMotion() {
+            guard let motion else { return }
+            if self.action == "effect" {
+                var params = self.params ?? [:]
+                if let value = motion.zoomIn { params["in"] = .number(value.duration) }
+                if let value = motion.zoomOut { params["out"] = .number(value.duration) }
+                if let value = motion.scale { params["scale"] = .number(value) }
+                if let value = motion.hold { params["hold"] = .number(value) }
+                self.params = params
+            } else if let hold = motion.hold {
+                self.hold = hold
+            }
+            if let move = motion.move {
+                self.duration = move.duration
+            }
+        }
+
+        var timelineDuration: Double {
+            if self.action == "tap" { return self.hold ?? 0.033 }
+            if ["longPress", "press", "hold"].contains(self.action) { return self.hold ?? 0.6 }
+            if self.action == "drag" || self.action == "swipe" {
+                return (self.motion?.settle ?? 0.05) + (self.duration ?? 0.4) + (self.motion?.release ?? 0.05)
+            }
+            if self.action == "effect", let params = self.params {
+                return ["in", "hold", "out"].reduce(0.0) { $0 + (params[$1]?.doubleValue ?? 0.0) }
+            }
+            return self.duration ?? 0.0
+        }
+
         var action: String
         var target: Point?
         var x: Double?
@@ -280,6 +314,13 @@ struct OfflineDemoScript: Decodable {
     var dustServiceMessages: Bool?
     /// todo: the deletion dust runs this much faster (`DustEffectLayer.demoTimeScale`).
     var dustSpeed: Double?
+    // Sampled tracks are already scaled by the compiler. This factor only
+    // applies to transitions whose durations are owned by the native client.
+    let nativeDurationScale: Double
+    // One timing function for the native bubble and its history displacement.
+    let textSend: OfflineDemoMotion.Track?
+    // Native list insertion when there is no separate bubble morph.
+    let historySend: OfflineDemoMotion.Track?
     /// todo: the attachment card's resting top inset, pt (`TelegramOfflineDemo.attachmentSheetTopInset`).
     var sheetTopInset: Double?
     /// saved_tags: a message's context menu ends above this line (pt from the top).
@@ -318,9 +359,15 @@ struct OfflineDemoScript: Decodable {
     }
     var zoomTransition: ZoomTransition?
     var beats: [Beat]
+    // Keep historical takes using the captured keyboard on their original path.
+    var switchesLiveKeyboard: Bool {
+        return self.beats.contains { $0.name == "openKeyboard" }
+            && self.beats.contains { $0.targetDescription == "composer.emoji" }
+            && !self.beats.contains { $0.name == "keyboardSlide" }
+    }
 
     private enum CodingKeys: String, CodingKey {
-        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
+        case feature, region, duration, theme, language, start, lead, tail, warmup, usefulHeight, editorInCrop, windowHeight, menuBottom, tagSearchUnfocused, stillBackground, sheetInCrop, dustServiceMessages, dustSpeed, nativeDurationScale, textSend, historySend, sheetTopInset, hidePagedown, draftAsCaption, fileRowsSizeOnly, plainGreetingCard, greetingCardColor, selectTabOnDrag, listClipBottom, zoomTransition, maxFrameRate, beats
     }
 
     init(from decoder: Decoder) throws {
@@ -342,6 +389,18 @@ struct OfflineDemoScript: Decodable {
         self.windowHeight = try container.decodeIfPresent(Double.self, forKey: .windowHeight)
         self.dustServiceMessages = try container.decodeIfPresent(Bool.self, forKey: .dustServiceMessages)
         self.dustSpeed = try container.decodeIfPresent(Double.self, forKey: .dustSpeed)
+        self.nativeDurationScale = try container.decodeIfPresent(Double.self, forKey: .nativeDurationScale) ?? 1
+        self.textSend = try container.decodeIfPresent(OfflineDemoMotion.Track.self, forKey: .textSend)
+        if let textSend = self.textSend, textSend.bezier == nil {
+            throw DecodingError.dataCorruptedError(forKey: .textSend, in: container, debugDescription: "Native text send requires a cubic Bezier")
+        }
+        self.historySend = try container.decodeIfPresent(OfflineDemoMotion.Track.self, forKey: .historySend)
+        if let historySend = self.historySend, historySend.bezier == nil {
+            throw DecodingError.dataCorruptedError(forKey: .historySend, in: container, debugDescription: "Native history insertion requires a cubic Bezier")
+        }
+        guard (0.25 ... 4.0).contains(self.nativeDurationScale) else {
+            throw DecodingError.dataCorruptedError(forKey: .nativeDurationScale, in: container, debugDescription: "Invalid native duration scale")
+        }
         self.sheetTopInset = try container.decodeIfPresent(Double.self, forKey: .sheetTopInset)
         self.menuBottom = try container.decodeIfPresent(Double.self, forKey: .menuBottom)
         self.tagSearchUnfocused = try container.decodeIfPresent(Bool.self, forKey: .tagSearchUnfocused)
@@ -354,6 +413,9 @@ struct OfflineDemoScript: Decodable {
         self.zoomTransition = try container.decodeIfPresent(ZoomTransition.self, forKey: .zoomTransition)
         self.maxFrameRate = try container.decodeIfPresent(Double.self, forKey: .maxFrameRate)
         self.beats = try container.decodeIfPresent([Beat].self, forKey: .beats) ?? []
+        for i in self.beats.indices {
+            self.beats[i].applyMotion()
+        }
     }
 
     /// The script named by `--demo-script`, decoded once; nil without the argument or on a decoding error (logged).
@@ -465,9 +527,17 @@ struct OfflineDemoScript: Decodable {
     /// the quote clip's `OfflineDemoQuoteScript.layoutWithKeyboardSpace`. Nil when there is nothing to change, so
     /// applying it twice is harmless.
     static func layoutWithKeyboardSpace(_ layout: ContainerViewLayout) -> ContainerViewLayout? {
-        guard OfflineDemoScript.isEnabled, let usefulHeight = OfflineDemoScript.current?.usefulHeight, layout.size.height > CGFloat(usefulHeight) else {
+        guard OfflineDemoScript.isEnabled, let script = OfflineDemoScript.current, let usefulHeight = script.usefulHeight else {
             return nil
         }
+        // A continuous take can open a taller chat from a cropped settings
+        // window. Lay the chat out at its own catalog height before the push.
+        // The window still crops the bottom, as it did in the separate take.
+        if let windowHeight = script.windowHeight, usefulHeight > windowHeight,
+           abs(layout.size.height - CGFloat(windowHeight)) < 0.5 {
+            return layout.withUpdatedSize(CGSize(width: layout.size.width, height: CGFloat(usefulHeight)))
+        }
+        guard layout.size.height > CGFloat(usefulHeight) else { return nil }
         // a modal card (business_links' preset editor) is laid out shorter than the screen and starts that far down:
         // its useful area ends at the same screen line as a full-screen chat's
         let modalOffset = max(0.0, UIScreen.main.bounds.height - layout.size.height)

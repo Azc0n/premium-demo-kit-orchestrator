@@ -468,30 +468,62 @@ private func demoFindTextView(in view: UIView) -> UITextView? {
 /// animation and the real editor. Each pixel belongs to one glyph strip.
 /// Adjacent overlapping strips used to double-darken strokes until handoff.
 final class OfflineDemoRollInTextView: UIView {
+    private(set) var animatedStrips = 0
+
     func run(textView: UITextView, textFrame: CGRect, stagger: Double, glyph: Double = 0.42, blur: Bool = true, prefixUTF16: Int = 0, revealLines: (([Double]) -> Void)? = nil, completion: @escaping () -> Void) {
-        guard textView.bounds.width > 0.0, textView.bounds.height > 0.0 else {
-            completion()
-            return
-        }
         let layout = textView.layoutManager
         let container = textView.textContainer
         layout.ensureLayout(for: container)
+        let inset = textView.textContainerInset
+        let offset = textView.contentOffset
+        let start = textView.beginningOfDocument
+        let rtl = textView.baseWritingDirection(for: start, in: .forward) == .rightToLeft
+        self.run(view: textView, text: textView.text ?? "", textFrame: textFrame, lineHeight: textView.font?.lineHeight ?? 21.0, stagger: stagger, glyph: glyph, blur: blur, prefixUTF16: prefixUTF16, revealLines: revealLines, bounds: { group in
+            // TextKit's ink bounds overlap for connected Arabic letters.
+            // Measure the selection instead, keeping the already shaped text.
+            if rtl, let from = textView.position(from: start, offset: group.location),
+               let to = textView.position(from: start, offset: NSMaxRange(group)),
+               let selection = textView.textRange(from: from, to: to) {
+                let rect = textView.firstRect(for: selection)
+                if !rect.isEmpty {
+                    return rect.offsetBy(dx: -offset.x, dy: -offset.y)
+                }
+            }
+            let range = layout.glyphRange(forCharacterRange: group, actualCharacterRange: nil)
+            guard range.length > 0 else { return .null }
+            return layout.boundingRect(forGlyphRange: range, in: container).offsetBy(dx: inset.left - offset.x, dy: inset.top - offset.y)
+        }, completion: completion)
+    }
+
+    // Sample the real field, including its text insets. No second editor at handoff.
+    func run(field: UITextField, stagger: Double, glyph: Double, blur: Bool, completion: @escaping () -> Void) {
+        let start = field.beginningOfDocument
+        self.run(view: field, text: field.text ?? "", textFrame: self.bounds, lineHeight: field.font?.lineHeight ?? 21.0, stagger: stagger, glyph: glyph, blur: blur, prefixUTF16: 0, revealLines: nil, bounds: { group in
+            guard let from = field.position(from: start, offset: group.location),
+                  let to = field.position(from: start, offset: NSMaxRange(group)),
+                  let range = field.textRange(from: from, to: to) else { return .null }
+            return field.firstRect(for: range).offsetBy(dx: -field.bounds.minX, dy: -field.bounds.minY)
+        }, completion: completion)
+    }
+
+    private func run(view: UIView, text content: String, textFrame: CGRect, lineHeight: CGFloat, stagger: Double, glyph: Double, blur: Bool, prefixUTF16: Int, revealLines: (([Double]) -> Void)?, bounds: (NSRange) -> CGRect, completion: @escaping () -> Void) {
+        guard !view.bounds.isEmpty else {
+            completion()
+            return
+        }
         let format = UIGraphicsImageRendererFormat()
         format.scale = UIScreenScale
         format.opaque = false
-        let image = UIGraphicsImageRenderer(size: textView.bounds.size, format: format).image { context in
-            textView.layer.render(in: context.cgContext)
+        let image = UIGraphicsImageRenderer(size: view.bounds.size, format: format).image { context in
+            view.layer.render(in: context.cgContext)
         }
         guard let cgImage = image.cgImage else {
             completion()
             return
         }
-        let text = (textView.text ?? "") as NSString
-        let inset = textView.textContainerInset
-        let offset = textView.contentOffset
+        let text = content as NSString
         let layerSize = image.size
         let scale = image.scale
-        let lineHeight = textView.font?.lineHeight ?? 21.0
         var delays: [Double] = []
         var lastLanding: Double = 0.0
         var cursor = 0
@@ -504,11 +536,9 @@ final class OfflineDemoRollInTextView: UIView {
             let fixed = group.location < prefixUTF16
             let starts = delay
             if !fixed { delay += stagger }
-            let range = layout.glyphRange(forCharacterRange: group, actualCharacterRange: nil)
-            if range.length == 0 || text.substring(with: group).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { continue }
-            let box = layout.boundingRect(forGlyphRange: range, in: container)
-            if box.isNull || box.width < 0.25 { continue }
-            let pos = box.offsetBy(dx: inset.left - offset.x, dy: inset.top - offset.y)
+            if text.substring(with: group).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { continue }
+            let pos = bounds(group)
+            if pos.isEmpty || pos.width < 0.25 { continue }
             let left = (pos.minX * scale).rounded() / scale
             let top = (pos.minY * scale).rounded() / scale
             let right = (pos.maxX * scale).rounded() / scale
@@ -522,19 +552,21 @@ final class OfflineDemoRollInTextView: UIView {
             if sameLine, let previous = strips.last, previous.fixed == fixed {
                 // Coalesce the part of a rapid draft that lands on the same
                 // half-display tick. Ligatures must also be drawn only once.
-                if starts - previous.delay < 0.008 || previous.rect.maxX > rect.minX + 0.75 {
+                // In RTL scripts the next glyph is left of the previous one.
+                // Use actual overlap, or the whole line becomes one strip.
+                let overlap = min(previous.rect.maxX, rect.maxX) - max(previous.rect.minX, rect.minX)
+                if (starts - previous.delay < 0.008 && overlap >= -lineHeight * 0.5) || overlap > 0.75 {
                     strips[strips.count - 1].rect = previous.rect.union(rect)
                     continue
                 }
-                if rect.minX < previous.rect.maxX {
-                    rect.size.width = max(0, rect.maxX - previous.rect.maxX)
-                    rect.origin.x = previous.rect.maxX
+                if overlap > 0 {
+                    if rect.minX > previous.rect.minX { rect.origin.x += overlap }
+                    rect.size.width = max(0, rect.width - overlap)
                 }
             }
             strips.append((rect, starts, fixed))
         }
         revealLines?(delays)
-        let rise = max(4.0, floor(lineHeight * (stagger < 0.01 ? 0.28 : 0.40)))
         for strip in strips {
             let rect = strip.rect.intersection(CGRect(origin: .zero, size: layerSize))
             if rect.isEmpty { continue }
@@ -546,15 +578,20 @@ final class OfflineDemoRollInTextView: UIView {
             snippet.frame = rect.offsetBy(dx: textFrame.minX, dy: textFrame.minY)
             self.layer.addSublayer(snippet)
             if strip.fixed { continue }
-            let t = strip.delay
-            snippet.opacity = 0.0
-            snippet.animateAlpha(from: 0.0, to: 1.0, duration: glyph * 0.65, delay: t, removeOnCompletion: false)
-            snippet.animatePosition(from: CGPoint(x: 0.0, y: rise), to: .zero, duration: glyph, delay: t, timingFunction: CAMediaTimingFunctionName.easeOut.rawValue, additive: true)
-            if blur {
-                ComponentTransition(animation: .curve(duration: glyph * 0.72, curve: .easeInOut)).animateBlur(layer: snippet, fromRadius: 2.75, toRadius: 0.0, delay: t)
-            }
-            lastLanding = max(lastLanding, t + glyph)
+            self.animateGlyph(snippet, lineHeight: lineHeight, stagger: stagger, glyph: glyph, blur: blur, delay: strip.delay)
+            lastLanding = max(lastLanding, strip.delay + glyph)
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + lastLanding + 0.025, execute: completion)
+    }
+
+    func animateGlyph(_ layer: CALayer, lineHeight: CGFloat, stagger: Double, glyph: Double, blur: Bool, delay: Double) {
+        self.animatedStrips += 1
+        let rise = max(4.0, floor(lineHeight * (stagger < 0.01 ? 0.28 : 0.40)))
+        layer.opacity = 0.0
+        layer.animateAlpha(from: 0.0, to: 1.0, duration: glyph * 0.65, delay: delay, removeOnCompletion: false)
+        layer.animatePosition(from: CGPoint(x: 0.0, y: rise), to: .zero, duration: glyph, delay: delay, timingFunction: CAMediaTimingFunctionName.easeOut.rawValue, additive: true)
+        if blur {
+            ComponentTransition(animation: .curve(duration: glyph * 0.72, curve: .easeInOut)).animateBlur(layer: layer, fromRadius: 2.75, toRadius: 0.0, delay: delay)
+        }
     }
 }

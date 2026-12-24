@@ -1,0 +1,48 @@
+{
+  "frames": 1080,
+  "motion": {
+    "browseDuck": {"move": {"duration": 1.44, "bezier": [0.31, 0, 0.26, 1]}},
+    "toFestival": {"move": {"duration": 0.76, "bezier": [0.34, 0, 0.25, 1]}},
+    "browseRobot": {"move": {"duration": 1.32, "bezier": [0.31, 0, 0.26, 1]}},
+    "return": {"move": {"duration": 0.76, "bezier": [0.34, 0, 0.25, 1]}}
+  },
+  "checks": {
+    "loop": ["t0", "end"],
+    "loopRegions": {"header":[0,0,720,195], "stickers":[0,195,720,280], "message":[0,475,720,95], "grid":[0,570,720,338], "composer":[0,908,720,172]}
+  },
+  "cues": [
+    {"id":"panelLayout", "match":"contentBelowExpandedReactions", "at":-0.5},
+    {"id":"stickers", "match":"playSticker", "at":-0.5, "params":{"frame":150, "rate":1}},
+    {"id":"inlineStart", "match":"restartInlineEmoji", "at":-0.5},
+    {"id":"start", "match":"logGeometry", "at":0},
+    {"id":"snapshot", "match":"snapshotReactions", "after":"start"},
+    {"id":"firstMenu", "match":"press", "after":"snapshot", "delay":0.55, "settled":"firstMenu"},
+    {"id":"expand", "match":"tap", "after":"firstMenu", "settled":"expand", "delay":0.78, "earliest":2.0},
+    {"match":"scrollReactionPanel", "omit":true},
+    {"id":"browseDuck", "match":"scrollReactionPanel", "nativePanel":true, "after":"expand", "delay":0.616667},
+    {"id":"choose", "match":"tap", "after":"browseDuck", "settled":"choose", "delay":0.366667},
+    {"id":"frog", "match":"addReactions", "after":"choose", "delay":0.8, "role":"accent"},
+    {"id":"pink", "match":"addReactions", "after":"frog", "delay":0.3, "role":"accent"},
+    {"id":"firstFade", "match":"fadeReactionEffects", "after":"pink", "delay":0.4},
+    {"id":"toFestival", "match":"scroll", "after":"pink", "delay":0.733333},
+    {"id":"secondMenu", "match":"press", "after":"toFestival", "delay":0.166667, "settled":"secondMenu"},
+    {"id":"pull", "match":"pullReactionBar", "after":"secondMenu", "delay":0.85},
+    {"id":"browseRobot", "match":"scrollReactionPanel", "nativePanel":true, "after":"pull", "delay":0.983333},
+    {"id":"react", "match":"press", "after":"browseRobot", "settled":"react", "delay":0.25, "role":"large"},
+    {"id":"robot", "match":"logGeometry", "after":"react", "delay":0.516667},
+    {"id":"moreRobots", "match":"addReactions", "after":"robot", "delay":0.233333, "role":"accent", "window":0.16},
+    {"id":"skull", "match":"addReactions", "after":"moreRobots", "delay":0.283333},
+    {"id":"fitRow", "match":"scroll", "after":"skull", "delay":0.016667},
+    {"id":"face", "match":"addReactions", "overlap":"fitRow", "delay":0.233333},
+    {"id":"row", "match":"logGeometry", "overlap":"fitRow", "delay":0.466667},
+    {"id":"cherry", "match":"addReactions", "overlap":"fitRow", "delay":0.483333, "role":"accent"},
+    {"id":"lastFrog", "match":"addReactions", "overlap":"fitRow", "delay":0.75, "role":"accent"},
+    {"id":"secondFade", "match":"fadeReactionEffects", "after":"lastFrog", "delay":0.866667},
+    {"id":"held", "match":"logGeometry", "after":"lastFrog", "delay":1.15},
+    {"id":"reset", "match":"resetReactions", "after":"held", "delay":0.316667},
+    {"id":"return", "match":"scroll", "overlap":"reset"},
+    {"id":"inlineReturn", "match":"restartInlineEmoji", "overlap":"return", "earliest":17.5, "latest":17.55},
+    {"id":"finish", "match":"logGeometry", "after":"return", "earliest":17.933333, "latest":18.0},
+    {"id":"end", "match":"end", "at":18.2}
+  ]
+}

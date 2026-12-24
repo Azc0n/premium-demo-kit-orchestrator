@@ -3,6 +3,7 @@ import UIKit
 import SwiftSignalKit
 import TelegramCore
 import TelegramNotices
+import ChatMessageInteractiveInstantVideoNode
 import AppBundle
 import ImageCompression
 import BrowserUI
@@ -103,6 +104,12 @@ func offlineDemoSuppressTips(accountManager: AccountManager<TelegramAccountManag
         done(updateMediaDownloadSettingsInteractively(accountManager: accountManager, { settings in
             var settings = settings
             if !TelegramOfflineDemo.loopStickers {
+                settings.energyUsageSettings.loopStickers = false
+            }
+            // The picker can run dozens of thumbnail loops while the selected
+            // full-size preview is playing. Use Telegram's own idle posters.
+            if !TelegramOfflineDemo.messageEffects.isEmpty {
+                settings.energyUsageSettings.loopEmoji = false
                 settings.energyUsageSettings.loopStickers = false
             }
             return settings
@@ -575,6 +582,7 @@ private struct OfflineDemoProfileFile: Decodable {
     struct VoiceToText: Decodable {
         var outgoingTranscription: String?
         var outgoingDelay: Double?
+        var previewRate: Double?
         var recordedDuration: Int?
     }
     var voiceToText: VoiceToText?
@@ -1311,6 +1319,7 @@ private func offlineDemoProfile(fromFile path: String) -> OfflineDemoProfile? {
         TextProcessingOfflineDemo.reveals = reveals
         TextProcessingOfflineDemo.steps = steps
     }
+    ChatMessageInteractiveInstantVideoNode.offlineTranscriptionPreviewRate = min(1.0, max(0.25, file.voiceToText?.previewRate ?? 1.0))
     if let voiceToText = file.voiceToText {
         if let text = voiceToText.outgoingTranscription, !text.isEmpty {
             TelegramOfflineDemo.outgoingTranscription = (text, voiceToText.outgoingDelay ?? 1.0)

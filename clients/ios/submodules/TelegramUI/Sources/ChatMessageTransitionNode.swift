@@ -568,6 +568,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
         }
 
         final class MediaInput {
+            var demoFlight: OfflineDemoMotion.Flight?
             let extractSnapshot: () -> UIView?
 
             init(extractSnapshot: @escaping () -> UIView?) {
@@ -756,15 +757,21 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                 bridge.removeFromSuperview()
             }
             if let portalTargetView = self.portalTargetView {
+                let fadeScale: Double
+                if case .textInput = self.source, !fromEditor, TelegramOfflineDemo.isEnabled, OfflineDemoScript.current?.textSend != nil {
+                    fadeScale = self.parameters.duration / 0.3
+                } else {
+                    fadeScale = 1.0
+                }
                 portalTargetView.view.alpha = 0.0
                 portalTargetView.view.layer.allowsGroupOpacity = true
-                portalTargetView.view.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.14, delay: 0.14)
+                portalTargetView.view.layer.animateAlpha(from: 1.0, to: 0.0, duration: 0.14 * fadeScale, delay: 0.14 * fadeScale)
                 
                 // Media and round videos fade in above everything instead (below): under the panels' glass the message
                 // is shown from the first frame, as the portal above the input panel shows it.
                 if self.overlayController == nil || TelegramOfflineDemo.isEnabled {
                     self.portalSourceView.layer.allowsGroupOpacity = true
-                    self.portalSourceView.layer.animateAlpha(from: 0.01, to: 1.0, duration: 0.1, delay: 0.12)
+                    self.portalSourceView.layer.animateAlpha(from: 0.01, to: 1.0, duration: 0.1 * fadeScale, delay: 0.12 * fadeScale)
                 }
             }
             
@@ -1224,6 +1231,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                             let targetAbsoluteRect = self.contextSourceNode.view.convertAcrossWindows(self.contextSourceNode.contentRect, to: self.view)
                             let sourceBackgroundAbsoluteRect = snapshotView.frame
                             let fromFileRow = TelegramOfflineDemo.isEnabled && TelegramOfflineDemo.fileRowsSizeOnly
+                            let fileScale = fromFileRow ? (OfflineDemoScriptRunner.shared?.script.nativeDurationScale ?? 1.0) : 1.0
                             var sourceAbsoluteRect = CGRect(origin: CGPoint(x: sourceBackgroundAbsoluteRect.midX - self.contextSourceNode.contentRect.size.width / 2.0, y: sourceBackgroundAbsoluteRect.midY - self.contextSourceNode.contentRect.size.height / 2.0), size: self.contextSourceNode.contentRect.size)
 
                             let combinedTransition = CombinedTransition(horizontal: .animated(duration: horizontalDuration, curve: self.parameters.horizontalCurve), vertical: .animated(duration: verticalDuration, curve: self.parameters.verticalCurve))
@@ -1234,7 +1242,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 // Scaling a file row into the whole message would stretch
                                 // the title and overlap the second copy for seven frames.
                                 sourceAbsoluteRect.origin = sourceBackgroundAbsoluteRect.origin
-                                self.contextSourceNode.contentNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.048)
+                                self.contextSourceNode.contentNode.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.048 * fileScale)
                             } else if let itemNode = self.itemNode as? ChatMessageBubbleItemNode {
                                 itemNode.animateContentFromMediaInput(snapshotView: snapshotView, transition: combinedTransition)
                             }
@@ -1249,13 +1257,31 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
 
                             self.contextSourceNode.updateAbsoluteRect?(self.containerNode.frame, mainWindowScreenBounds.size)
 
-                            self.containerNode.layer.animatePosition(from: CGPoint(x: 0.0, y: sourceAbsoluteRect.midY - targetAbsoluteRect.midY), to: CGPoint(), duration: horizontalDuration, delay: delay, timingFunction: self.parameters.horizontalCurve.timingFunction, mediaTimingFunction: self.parameters.horizontalCurve.mediaTimingFunction, additive: true, force: true)
-                            self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: { [weak self] _ in
-                                guard let strongSelf = self else {
+                            let finishFlight: (Bool) -> Void = { [weak self] finished in
+                                guard let self else {
                                     return
                                 }
-                                strongSelf.endAnimation()
-                            })
+                                if finished, fromFileRow, let runner = OfflineDemoScriptRunner.shared {
+                                    runner.settleDemoFile(self.containerNode.view, into: self.contextSourceNode.view) { [weak self] in
+                                        self?.endAnimation()
+                                    }
+                                } else {
+                                    self.endAnimation()
+                                }
+                            }
+                            if fromFileRow, let flight = mediaInput.demoFlight {
+                                let dx = sourceAbsoluteRect.midX - targetAbsoluteRect.midX
+                                let dy = sourceAbsoluteRect.midY - targetAbsoluteRect.midY
+                                let points: [AnyObject] = OfflineDemoMotion.samples(flight.duration) { time in
+                                    let x = dx * CGFloat(1.0 - flight.x.value(time / flight.x.duration))
+                                    let y = dy * CGFloat(1.0 - flight.y.value(time / flight.y.duration))
+                                    return NSValue(cgPoint: CGPoint(x: x, y: y))
+                                }
+                                self.containerNode.layer.animateKeyframes(values: points, duration: flight.duration, keyPath: "position", additive: true, completion: finishFlight)
+                            } else {
+                                self.containerNode.layer.animatePosition(from: CGPoint(x: 0.0, y: sourceAbsoluteRect.midY - targetAbsoluteRect.midY), to: CGPoint(), duration: horizontalDuration, delay: delay, timingFunction: self.parameters.horizontalCurve.timingFunction, mediaTimingFunction: self.parameters.horizontalCurve.mediaTimingFunction, additive: true, force: true)
+                                self.containerNode.layer.animatePosition(from: CGPoint(x: sourceAbsoluteRect.midX - targetAbsoluteRect.midX, y: 0.0), to: CGPoint(), duration: verticalDuration, delay: delay, timingFunction: self.parameters.verticalCurve.timingFunction, mediaTimingFunction: self.parameters.verticalCurve.mediaTimingFunction, additive: true, force: true, completion: finishFlight)
+                            }
 
                             if fromFileRow {
                                 // Expand the message from the selected file, keeping
@@ -1269,13 +1295,28 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 mask.position = visibleRect.origin
                                 mask.cornerRadius = 12.0
                                 content.layer.mask = mask
-                                let expand = CABasicAnimation(keyPath: "bounds.size")
-                                expand.fromValue = NSValue(cgSize: sourceBackgroundAbsoluteRect.size)
-                                expand.toValue = NSValue(cgSize: mask.bounds.size)
-                                expand.duration = 0.155
-                                expand.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                                let expand: CAPropertyAnimation
+                                if let reveal = mediaInput.demoFlight?.reveal {
+                                    let animation = CAKeyframeAnimation(keyPath: "bounds.size")
+                                    let start = sourceBackgroundAbsoluteRect.size
+                                    let end = mask.bounds.size
+                                    animation.values = reveal.values.map { progress in
+                                        let width = start.width + (end.width - start.width) * CGFloat(progress)
+                                        let height = start.height + (end.height - start.height) * CGFloat(progress)
+                                        return NSValue(cgSize: CGSize(width: width, height: height))
+                                    }
+                                    animation.duration = reveal.duration
+                                    expand = animation
+                                } else {
+                                    let animation = CABasicAnimation(keyPath: "bounds.size")
+                                    animation.fromValue = NSValue(cgSize: sourceBackgroundAbsoluteRect.size)
+                                    animation.toValue = NSValue(cgSize: mask.bounds.size)
+                                    animation.duration = 0.155 * fileScale
+                                    animation.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                                    expand = animation
+                                }
                                 mask.add(expand, forKey: "demo.fileCaptionReveal")
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.165) { [weak content, weak mask] in
+                                DispatchQueue.main.asyncAfter(deadline: .now() + expand.duration + 0.01) { [weak content, weak mask] in
                                     if let mask, content?.layer.mask === mask {
                                         content?.layer.mask = nil
                                     }
@@ -1285,7 +1326,7 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
                                 combinedTransition.horizontal.updateTransformScale(layer: snapshotView.layer, scale: CGPoint(x: 1.0 / (sourceBackgroundAbsoluteRect.width / targetAbsoluteRect.width), y: 1.0 / (sourceBackgroundAbsoluteRect.height / targetAbsoluteRect.height)))
                             }
 
-                            snapshotView.layer.animateAlpha(from: 1.0, to: 0.0, duration: fromFileRow ? 0.046 : 0.12, removeOnCompletion: false, completion: { [weak snapshotView] _ in
+                            snapshotView.layer.animateAlpha(from: 1.0, to: 0.0, duration: fromFileRow ? 0.046 * fileScale : 0.12, removeOnCompletion: false, completion: { [weak snapshotView] _ in
                                 snapshotView?.removeFromSuperview()
                             })
 
@@ -1541,7 +1582,19 @@ public final class ChatMessageTransitionNodeImpl: ASDisplayNode, ChatMessageTran
 
     init(listNode: ChatHistoryListNodeImpl, animationParameters: AnimationParameters, getContentAreaInScreenSpace: @escaping () -> CGRect, onTransitionEvent: @escaping (ContainedViewLayoutTransition) -> Void) {
         self.listNode = listNode
-        self.animationParameters = animationParameters
+        // Keep real CABasicAnimations. The source geometry calculation uses
+        // the list's pending displacement at the start of the transition.
+        if TelegramOfflineDemo.isEnabled, let track = OfflineDemoScript.current?.textSend, let p = track.bezier?.map({ Float($0) }) {
+            self.animationParameters = AnimationParameters(
+                duration: track.duration, textHorizontalDuration: track.duration,
+                verticalCurve: .custom(p[0], p[1], p[2], p[3]),
+                horizontalCurve: .custom(p[0], p[1], p[2], p[3]),
+                verticalListCurve: .Custom(duration: track.duration, p[0], p[1], p[2], p[3]),
+                textScaleDip: false
+            )
+        } else {
+            self.animationParameters = animationParameters
+        }
         self.getContentAreaInScreenSpace = getContentAreaInScreenSpace
         self.onTransitionEvent = onTransitionEvent
         self.overlayContainerNode = ASDisplayNode()

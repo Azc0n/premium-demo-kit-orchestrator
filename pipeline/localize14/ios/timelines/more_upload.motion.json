@@ -1,0 +1,39 @@
+{
+  "stickers": {
+    "stickers": {
+      "🦆": {"phase": 0.6, "rate": 0.821917808219178}
+    }
+  },
+  "badge": {
+    "scale": 1.9,
+    "zoomIn": {"duration": 0.366667},
+    "hold": 0.5,
+    "zoomOut": {"duration": 0.233333}
+  },
+  "attach": {
+    "hold": 0.05
+  },
+  "files": {
+    "hold": 0.033,
+    "bounce": {
+      "distance": 14,
+      "rebound": 0.11,
+      "down": {"duration": 0.116667},
+      "up": {"duration": 0.316667}
+    }
+  },
+  "size": {
+    "scale": 1.95,
+    "zoomIn": {"duration": 0.25},
+    "hold": 0.35,
+    "zoomOut": {"duration": 0.212}
+  },
+  "send": {
+    "sheet": {"duration": 0.316667},
+    "flight": {
+      "x": {"duration": 0.333333},
+      "y": {"duration": 0.25},
+      "reveal": {"duration": 0.155}
+    }
+  }
+}

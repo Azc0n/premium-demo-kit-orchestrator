@@ -1025,6 +1025,8 @@ final class ProfileScreenComponent: Component {
                 return self.headerView.avatarView
             case "settings.status", "profile.status":
                 return self.headerView.badgeView
+            case "profile.subtitle":
+                return self.headerView.statusContainer
             case "profile.subtitlebadge":
                 return self.headerView.pillViews.first
             case "profile.action:more", "profile.action:message":

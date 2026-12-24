@@ -1,0 +1,25 @@
+{
+  "frames": 1191,
+  "cues": [
+    {"id": "effectBurst0", "match": "effectBurst", "at": -1.0},
+    {"id": "playSticker1", "match": "playSticker", "at": -0.5},
+    {"id": "playSticker2", "match": "playSticker", "at": -0.5, "params": {"frame": 148, "period": 1191, "rate": 1.057934508816121}},
+    {"id": "logGeometry3", "match": "logGeometry", "at": 0},
+    {"id": "draft", "match": "type", "after": "logGeometry3", "delay": 0.5, "settled": "@chat", "role": "text"},
+    {"id": "effectBurst5", "match": "effectBurst", "after": "draft", "delay": 2.483333, "role": "accent"},
+    {"id": "assistant", "match": "tap", "after": "effectBurst5", "delay": 0.083333, "settled": "assistant", "role": "large"},
+    {"id": "tap7", "match": "tap", "after": "assistant", "delay": 1.15, "role": "large"},
+    {"id": "playSticker8", "match": "playSticker", "at": 5.95, "params": {"frame": 30}},
+    {"id": "tap9", "match": "tap", "after": "playSticker8", "delay": 0.916667, "role": "large"},
+    {"id": "sendFirst", "match": "tap", "after": "tap9", "delay": 1.2, "settled": "sendFirst", "role": "large", "sends": true},
+    {"id": "confirmSentMessages11", "match": "confirmSentMessages", "when": "sendFirst", "delay": 0.083333},
+    {"id": "secondDraft", "match": "type", "after": "confirmSentMessages11", "delay": 1.183333, "role": "text"},
+    {"id": "tap13", "match": "tap", "after": "secondDraft", "delay": 2.083333, "role": "large"},
+    {"id": "tap14", "match": "tap", "after": "tap13", "delay": 1.35, "role": "large"},
+    {"id": "sendAgain", "match": "tap", "after": "tap14", "delay": 3.25, "settled": "sendAgain", "role": "large", "sends": true},
+    {"id": "confirmSentMessages16", "match": "confirmSentMessages", "when": "sendAgain", "delay": 0.083333},
+    {"id": "clearChat", "match": "clearChat", "after": "confirmSentMessages16", "delay": 1.7, "role": "large"},
+    {"id": "logGeometry18", "match": "logGeometry", "at": 19.783333},
+    {"id": "end", "match": "end", "at": 20.05}
+  ]
+}

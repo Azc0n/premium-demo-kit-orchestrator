@@ -1,0 +1,36 @@
+{
+  "motionProfile": "expressive",
+  "frames": 438,
+  "history": {"through":4, "media":"video", "tailCount":3},
+  "dustSpeed": 4.5,
+  "checks": {
+    "loop": ["t0", "end"],
+    "loopRegions": {
+      "sticker": [72, 0, 375, 300],
+      "video": [95, 393, 500, 343],
+      "input": [0, 866, 720, 214]
+    },
+    "attachments": [
+      {"attach": "attach", "picker": "files", "selection": "send", "size": "size", "draft": "draft", "restore": "restore", "prepareCaptionAt": "size"}
+    ]
+  },
+  "cues": [
+    {"id":"download", "match":"startDownload", "at":-5.0, "params":{"message":0}},
+    {"id":"stickers", "match":"playSticker", "after":"download", "delay":0.1},
+    {"id":"draft", "match":"type", "at":-1.0},
+    {"id":"start", "match":"logGeometry", "at":0.0, "checkBottom":true},
+    {"id":"badge", "match":"pillZoom", "at":0.1, "params":{"message":0}},
+    {"id":"reply", "match":"deliverIncomingMessage", "replyFromHistory":5, "after":"badge", "delay":0.05, "latest":1.53},
+    {"id":"attach", "match":"tap", "when":"reply", "delay":0.65, "earliest":2.116667, "checkBottom":true, "native":["glassIn"], "preloadTab":"file"},
+    {"id":"files", "match":"tap", "when":"attach", "settled":"files", "delay":0.38, "earliest":3.2, "latest":3.45, "native":["bounce"]},
+    {"id":"size", "match":"sizePulse", "after":"files", "settled":"send", "delay":0.18, "earliest":3.95},
+    {"id":"send", "match":"tap", "after":"size", "delay":0.033333, "latest":5.28, "sends":true, "messageCount":1, "native":["sheetOut","flight"]},
+    {"id":"confirm", "match":"confirmSentMessages", "when":"send", "delay":0.05, "latest":5.4, "params":{"newest":true}},
+    {"id":"rewind", "match":"restartDownload", "after":"files", "settled":"send", "delay":0.06, "earliest":3.82, "latest":4.4, "params":{"message":1, "loopFrom":"download"}},
+    {"id":"restore", "match":"type", "when":"confirm", "delay":1.1, "earliest":6.45, "latest":6.6, "params":{"growLines":false}},
+    {"match":"scroll", "omit":true},
+    {"id":"cleanup", "match":"deleteSent", "when":"confirm", "delay":0.72, "earliest":6.0, "latest":6.1, "checkBottom":true, "params":{"includeIncoming":true, "dust":true}},
+    {"id":"finish", "match":"logGeometry", "when":"cleanup", "delay":0.12, "earliest":7.29, "checkBottom":true},
+    {"id":"stop", "match":"end", "at":7.8}
+  ]
+}

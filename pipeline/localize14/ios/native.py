@@ -1,5 +1,6 @@
 """Prepare and capture localized iOS takes against the real simulator client."""
 import os, json, sys, time, subprocess, re, shutil
+import gzip
 from pathlib import Path
 R=Path(__file__).resolve().parents[3]
 P=Path(__file__).resolve().parent
@@ -18,6 +19,49 @@ def locate(path):
         f=root/path
         if f.is_file():return f
     raise FileNotFoundError(path)
+
+def stage_voice_reaction(dst):
+    """Use the original press unmodified in Telegram's native reaction chip."""
+    target = dst/'voice-reactions'/'👍'
+    target.mkdir(parents=True, exist_ok=True)
+    source = R/'pipeline/clips/voice_to_text/assets/thumbsup-activate.tgs'
+    shutil.copyfile(source, target/'Reaction MINI.tgs')
+    # A missing around role makes Telegram draw the same thumb twice.
+    # Preserve the TGS clock so the center can play through to the end.
+    with gzip.open(source) as src:
+        press = json.load(src)
+    empty = json.dumps(dict(press, assets=[], layers=[]), separators=(',', ':')).encode()
+    (target/'SUPER.tgs').write_bytes(gzip.compress(empty, mtime=0))
+
+
+def prepare_translation_history(script, lang):
+    """Keep the original actions, independent of the catalog timecodes."""
+    beats = script['beats']
+    scrolls = [i for i, b in enumerate(beats) if b['action'] == 'scroll']
+    if (scrolls != [1, 3, 4, 7, 9, 13, 14] or beats[4].get('params', {}).get('toMessage') != 2
+            or beats[7].get('params', {}).get('toMessage') != 2):
+        raise ValueError('Expected the channel return and the two group replies')
+    # The translated row can be recycled while it enters the viewport.
+    # Measure distance once, without chasing its live top every other tick.
+    offsets = {'en':1183,'ar':953,'de':1116,'es':1138,'fa':975,'fr':1024,'id':1183,'it':1003,
+               'he':912,'ko':841,'ms':1183,'nl':1115,'pl':1113,'ru':1276,'tr':1069,
+               'uk':1252,'uz':1137,'pt-br':1183}
+    if lang in offsets:
+        beats[4].pop('params')
+        beats[4]['by'] = beats[3]['by'] - offsets[lang]
+    else:
+        beats[4]['params']['track'] = False
+    if lang in ('uk', 'be', 'pl', 'kk'):
+        from targets import menu_language
+        beats[12]['target'] = 'contextMenu.item:' + menu_language(lang)
+    # No extra forward scroll or corrections under the translating text.
+    # The replies share one lower edge through both changes of language.
+    # In English the list hits its upper limit after 175 pt of travel.
+    # End the curve there so the last 43 pt do not run against the stop.
+    beats[7]['params']['topOffset'] = 303 if lang == 'en' else 346
+    script['beats'] = [b for i, b in enumerate(beats) if i not in (3, 9, 13, 14)]
+
+
 def prepare(lang,key,destination=None):
     ent=read(BASE/'takes.json')[key]
     if not ent.get('portable'):raise RuntimeError('Run rebuild.py bootstrap for the current scene catalog')
@@ -129,36 +173,7 @@ def prepare(lang,key,destination=None):
             b['params'].update(glyph=.207,blur=True,growLines=True)
     if scene=='translations':
         if lang!='en':complete_translations(profile,script,lang,tr)
-        # During the return to the first post, a translated bubble entering
-        # the visible node pool can supply a stale live top every other tick.
-        # The chat is stable here. Use the initial measured distance and
-        # ease native delta steps, independently of cell reuse on the way.
-        for beat in script['beats']:
-            if beat.get('action')=='scroll' and 2.7<beat['t']<3:
-                beat['params']['track']=False
-                # The offscreen Ukrainian source and translated post may
-                # have different line counts. Calibrate the true shift of
-                # the localized row in points before playback.
-                offsets={'en':1183,'ar':953,'de':1116,'es':1138,'fa':975,'fr':1024,'id':1183,'it':1003,
-                         'he':912,'ko':841,'ms':1183,'nl':1115,'pl':1113,'ru':1276,'tr':1069,
-                         'uk':1252,'uz':1137,'pt-br':1183}
-                if lang in offsets:
-                    beat.pop('params')
-                    beat['by']=-offsets[lang]
-        # The native menu lists Foundation display names in the nominative.
-        if lang in ('uk','be','pl','kk'):
-            from targets import menu_language
-            script['beats'][12]['target']='contextMenu.item:'+menu_language(lang)
-        # Let the translated articles settle at their original reading
-        # position. Eliminate the extra forward scroll and its equivalent
-        # return distance. The Chinese replies share one stable lower edge,
-        # including the switch to a third language.
-        beats=script['beats']
-        assert all(beats[i]['action']=='scroll' for i in (3,4,7,9,13,14))
-        if 'by' in beats[4]:
-            beats[4]['by']+=beats[3]['by']
-        beats[7]['params']['topOffset']=346
-        script['beats']=[b for i,b in enumerate(beats) if i not in (3,9,13,14)]
+        prepare_translation_history(script,lang)
     # Preserve release and menu selection times. Offset the recognizer
     # against real grid settling and locale-specific menu creation latency.
     # The earliest press is still after scrollReactionPanel ends at 6.803 s.
@@ -365,18 +380,20 @@ def prepare(lang,key,destination=None):
     print('Localized display names',lang,key,renamed,flush=True)
     write(dst/'profile.json',profile);write(dst/'script.json',script)
     return dst,strings,options
-def capture(lang,key,n):
-    out=record(lang,key,n)
-    if key=='no_ads':
-        # Captions wrap to a different number of lines. Film once more with
-        # the measured travel, so the native loop closes without a montage.
-        from channel_scroll import calibrate
-        for attempt in range(3):
-            if calibrate(I,lang,(out/'autopilot.log').read_text()):break
-            out=record(lang,key,n)
-        else:raise ValueError('Channel scroll did not return to the first post')
-    return out
-def record(lang,key,n):
+def calibrated(lang,key,out):
+    # Captions can wrap to a different number of lines. Save the measured
+    # travel for the next recording, leaving the attempt budget to the caller.
+    if key!='no_ads':return True
+    from channel_scroll import calibrate
+    return calibrate(I,lang,(out/'autopilot.log').read_text())
+def capture(lang,key,n,**options):
+    for attempt in range(3):
+        out=record(lang,key,n,**options)
+        if calibrated(lang,key,out):return out
+    raise ValueError('Channel scroll did not return to the first post')
+def record(lang,key,n,*,timeline=None,motion=None,motion_profile=None,capture_codec='h264',directed=False):
+    if capture_codec not in ('h264', 'hevc'):
+        raise ValueError('Unsupported simulator capture codec')
     from load import pace
     if key=="ai_compose" and (I/"hold-ai").exists():raise RuntimeError("AI retake deferred pending shorter copy")
     # Permit a clean checkout to borrow one idle simulator after the
@@ -436,10 +453,34 @@ def record(lang,key,n):
         script['duration']=round(script['duration']+extension,6)
         script['frames']=round(script['duration']*60)
         write(dst/'script.json',script)
+    elif timeline is not None:
+        from direction import CROSS_SCREEN, prepare_story
+        if directed and key in CROSS_SCREEN:
+            dst,strings,options=prepare_story(prepare,lang,key,timeline/'prep')
+        else:
+            dst,strings,options=prepare(lang,key,timeline/'prep')
+        script=read(dst/'script.json')
+        from scenario import apply_timeline
+        profile=read(dst/'profile.json')
+        plan=apply_timeline(script,profile,motion,scene=key,motion_profile=motion_profile,directed=directed)
+        if plan['checks'].get('badgeFlights'):
+            from badge_flight import stage
+            stage(dst)
+        if directed and key == 'voice_to_text':
+            stage_voice_reaction(dst)
+        if plan['checks'].get('blockedScreenshot'):
+            shutil.copyfile(R/'pipeline/review5-ios/post/pm-keyboard.png',dst/'pm-keyboard.png')
+        write(dst/'profile.json',profile)
+        write(dst/'script.json',script)
     else:
         dst,strings,options=prepare(lang,key)
-    out=I/'raw'/lang/key;out.mkdir(exist_ok=True,parents=True)
+    out=(timeline or I)/'raw'/lang/key;out.mkdir(exist_ok=True,parents=True)
+    if timeline is not None:
+        (out/'timeline.json').unlink(missing_ok=True)
     device=(I/'dev'/str(n)).read_text().strip()
+    if directed and key == 'wallpapers':
+        from wallpaper_gallery import ensure_gallery
+        ensure_gallery(device)
     if lang=='en' and (I/'timer/TimerProbe.app').exists() and not (I/'timer/en/ok.json').is_file():
         import fcntl
         with (I/'timer/probe-lock').open('a') as probe:
@@ -449,18 +490,25 @@ def record(lang,key,n):
                 timer.take(device,['en'])
     cfg={q['code']:q for q in read(locate('languages.json'))['languages']}.get(lang,{'iosLocale':{'he':'he_IL','be':'be_BY'}.get(lang,lang),'iosLanguage':lang,'hour12':False})
     launch=(BASE/'record.sh').read_text()
+    if capture_codec != 'h264':
+        if launch.count('recordVideo --codec h264') != 1:
+            raise ValueError('Cannot identify the simulator capture command')
+        launch=launch.replace('recordVideo --codec h264','recordVideo --codec '+capture_codec)
     launch=launch.replace('"${EXTRA[@]}" > /dev/null','"${EXTRA[@]}" -AppleLocale '+cfg['iosLocale']+' -AppleLanguages "('+cfg['iosLanguage']+')" -AppleICUForce24HourTime '+('NO' if cfg['hour12'] else 'YES')+' -AppleICUForce12HourTime '+('YES' if cfg['hour12'] else 'NO')+' > /dev/null')
     launch=launch.replace('xcrun simctl boot "$U" 2>/dev/null || true','').replace('xcrun simctl bootstatus "$U" -b > /dev/null','')
     launch=launch.replace('sleep 1.5; fi','sleep 0.95; fi').replace('sleep 0.6','sleep 0.25')
     launch=launch.replace('sleep 0.95; fi','sleep 1.45; fi')
-    if key=='animated_emoji' and lang!='en':
+    # Only the historical catalog uses a screenshot to cover a keyboard swap.
+    capture_keys = key == 'animated_emoji' and not directed and lang != 'en'
+    if capture_keys:
         # The system keyboard lives in a different process. UIKit cannot
         # snapshot it when the emoji panel opens. Get the matching keys
         # during this simulator's warm-up and let the native slide use them.
         wait='wait_for "^positioned" 240 || exit 1'
         assert launch.count(wait)==1
-        launch=launch.replace(wait,'''wait_for "^warmup command openKeyboard" 240 || exit 1
-sleep 1.05
+        keys_ready = '''wait_for "^warmup command openKeyboard" 240 || exit 1
+sleep 1.05'''
+        launch=launch.replace(wait,keys_ready+'''
 xcrun simctl io "$U" screenshot "$OUT/keyboard-screen.png" || exit 1
 "$PREMIUM_CAPTURE_PYTHON" -c 'from PIL import Image
 import sys
@@ -469,6 +517,11 @@ assert screen.size==(1206,2622)
 screen.crop((0,1719,1206,2622)).save(sys.argv[2],icc_profile=screen.info.get("icc_profile"))
 assert Image.open(sys.argv[2]).size==(1206,903)' "$OUT/keyboard-screen.png" "$OUT/keyboard-light.png" || exit 1
 rm -f "$OUT/keyboard-screen.png"
+wait_for "^warmup command keyboardSlide" 240 || exit 1
+if ! grep -q '^warmup command keyboardSlide .*source=keyboard-light.png' "$LOG"; then
+    echo 'Missing software keyboard. Disable Device > Keyboard > Simulate Hardware Keyboard in Device Hub.' >&2
+    exit 1
+fi
 '''+wait)
     # Keep using the installed CoreSimulator associated with these booted
     # devices even if the App Store replaces Xcode mid-batch.
@@ -482,7 +535,11 @@ rm -f "$OUT/keyboard-screen.png"
     (out/'ui.sha256').write_text(hashlib.sha256(strings.read_bytes()).hexdigest()+'\n')
     with (out/'capture.log').open('w') as file:
         subprocess.run(cmd,env={**os.environ,'T':str(C/'telegram-ios-master'),'PREMIUM_CAPTURE_PYTHON':sys.executable},cwd=C,stdout=file,stderr=subprocess.STDOUT,check=True,timeout=150)
-    if key=='animated_emoji' and lang!='en':
+    if timeline is not None:
+        from motion import compiled_motion
+        write(out/'motion.json',compiled_motion(script['beats']))
+        write(out/'timeline.json',plan)
+    if capture_keys:
         log=(out/'autopilot.log').read_text()
         if not re.search(r'^command keyboardSlide .*keyboard \(0\.0, 573\.0, 402\.0, 301\.0\).*source=keyboard-light\.png',log,re.M):
             raise ValueError('Native keyboard geometry or source changed: '+str(out))
