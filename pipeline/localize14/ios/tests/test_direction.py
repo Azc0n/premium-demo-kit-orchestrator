@@ -9,11 +9,22 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from direction import CROSS_SCREEN, compose, prepare_story, verify_client_effects, verify_direction
-from native import P, prepare_translation_history, read, stage_voice_reaction, write
-from scenario import apply_timeline, initial_history
+from native import P, R, prepare_translation_history, read, stage_voice_reaction, write
+from scenario import apply_timeline, initial_history, script_fingerprint
 
 
 class DirectedTests(unittest.TestCase):
+    def test_resolved_sticker_path_is_portable_and_client_keeps_absolute_path(self):
+        script = read(P/'catalog.json')['rich_formatting']['script']
+        expected = script_fingerprint(script, {})
+        params, = [b['params'] for b in script['beats'] if 'directTGS' in b.get('params', {})]
+        path = str(R / params['directTGS'].removeprefix('@root/'))
+        params['directTGS'] = path
+        self.assertEqual(script_fingerprint(script, {}), expected)
+        self.assertEqual(params['directTGS'], path)
+        params['directTGS'] = str(Path(path).with_name('other.tgs'))
+        self.assertNotEqual(script_fingerprint(script, {}), expected)
+
     def test_wallpapers_uses_two_live_swatches_and_one_round_trip_on_the_slider(self):
         take = read(P/'catalog.json')['wallpapers']
         script, profile = take['script'], take['profile']

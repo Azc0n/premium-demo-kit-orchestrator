@@ -4,11 +4,25 @@ import json
 import math
 from pathlib import Path
 
-from native import P, read
+from native import P, R, read
 from motion import apply_typing, apply_motion, load_profile, track
 
 FPS = 60
 FINGERS = {'tap', 'press', 'hold', 'longPress', 'drag', 'swipe'}
+
+
+def script_fingerprint(script, checks):
+    """Keep the catalog identity of resolved stickers without changing the client script."""
+    beats = []
+    for beat in script['beats']:
+        params = beat.get('params') or {}
+        tgs = params.get('directTGS')
+        if tgs and Path(tgs).is_relative_to(R):
+            reference = '@root/' + Path(tgs).relative_to(R).as_posix()
+            beat = dict(beat, params=dict(params, directTGS=reference))
+        beats.append(beat)
+    encoded = json.dumps([dict(script, beats=beats), checks], sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
 
 
 def catalog_cues(beats):
@@ -466,8 +480,7 @@ def apply_timeline(script, profile, motion=None, *, scene=None, motion_profile=N
         # A check and a recording should compile the same localized actions,
         # targets, curves and holds. Exclude runtime measurements and paths
         # to take folders, which are different on each machine.
-        encoded = json.dumps([script, checks], sort_keys=True, separators=(',', ':'), allow_nan=False)
-        plan['script_sha256'] = hashlib.sha256(encoded.encode()).hexdigest()
+        plan['script_sha256'] = script_fingerprint(script, checks)
     return plan
 
 
